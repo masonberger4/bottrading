@@ -1,0 +1,5 @@
+<!-- proposal by dreamer at 2026-11-23 06:07:03Z; target: ACL.json; reason: A1 remove two closed curator threads from writers (needs Mase); link: cmsg_01FAHERC1Lsrg2bYtrKuRHmP6Di4q8jRmLoNTesYPP2rGt; status: open -->
+[A1 LOW, rule change, needs Mase's approval] ACL.json: remove "Run memory curator, part 2" and "Run memory curator, part 3" from "writers" and from "notes", and add to "notes":
+"removed 2026-11-23": "closed threads 'Run memory curator, part 2' and 'Run memory curator, part 3' (Mase approved)"
+Keep "Run memory curator, part 4", and move the sentence "Mase 2026-11-16: may apply factual status, results and data entries without approval; rules and decisions need Mase's approval in chat" into the part 4 note so the rule is not lost.
+Evidence: list_threads 2026-11-23 shows part 2 resolved 2026-11-16 19:15 UTC and part 3 resolved 2026-11-17 16:07 UTC. Same clean-up Mase approved on 2026-11-16 for two earlier closed threads.
