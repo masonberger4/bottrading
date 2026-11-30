@@ -31,3 +31,4 @@
 
 - (2026-11-16) A cloud run started with nohup dies when the thread's turn ends (thread "Test entries on 1-minute bars"). How to apply: start long cloud runs as a tracked background command (limit 2 hours) and make them resumable.
 - (2026-11-17) Force-push to a thread branch is blocked in cloud threads (thread for PR #89, whose branch now carries a merge of master). How to apply: don't merge master into a branch that PRs into mentorship, because it cannot be undone there; read master's files with git show instead.
+- (2026-11-30, thread of PR #110, relayed by the coordinator) In cloud threads a run started with nohup OR setsid dies when the turn ends. How to apply: launch long cloud runs with Bash run_in_background, at most 2 hours per job, and split the work by market so each job fits and can be resumed.
