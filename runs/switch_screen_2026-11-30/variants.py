@@ -86,3 +86,12 @@ if __name__ == "__main__":
                 ok = f"   !! {type(e).__name__}: {e}"
             print(f"{n}\t{b}\t{d}{ok}")
         print(len(V), "variants")
+
+# Round 2 (after the 2019-22 screen): the picks are rerun on 2023-26, plus four combinations of the least-losing pieces (all 8 years)
+PICKS = ["lock_ordered", "bias_draw", "bias_flip", "post_bias_draw", "post_bias_flip", "post_conf_3tf", "post_conf_4tf", "WP", "WT"]
+COMBOS = {
+    "c_ordered_flip": ("lock_ordered", dict(W, draw_lock_pick="ordered", htf_bias="flip")),
+    "c_ordered_draw": ("lock_ordered", dict(W, draw_lock_pick="ordered", htf_bias="draw")),
+    "c_post_flip_conf3": ("post_bias_flip", dict(BASES["WP"], htf_bias="flip", conf_min_n=3)),
+    "c_post_draw_conf3": ("post_bias_draw", dict(BASES["WP"], htf_bias="draw", conf_min_n=3)),
+}
