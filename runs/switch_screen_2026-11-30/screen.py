@@ -7,7 +7,7 @@ import sys, glob, re
 from pathlib import Path
 import numpy as np, pandas as pd
 sys.path.insert(0, str(Path(__file__).parent))
-from variants import V
+from variants import V, COMBOS
 
 def load(out):
     rows = []
@@ -39,7 +39,7 @@ def main():
     out = sys.argv[1]; yrs = sys.argv[sys.argv.index("--years") + 1] if "--years" in sys.argv else "2019-2022"
     y0, y1 = map(int, yrs.split("-")); T = load(out); T = T[(T.year >= y0) & (T.year <= y1)]
     full = {v for v, g in T.groupby("variant")}
-    names = {"wd_off": ("", {})}; names.update(V); bn = {"W": "wd_off"}
+    names = {"wd_off": ("", {})}; names.update(V); names.update(COMBOS); bn = {"W": "wd_off"}
     rows = []
     for v, (b, _) in names.items():
         if v not in full:
