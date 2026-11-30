@@ -1,0 +1,1581 @@
+# Macro risk dates, 2016-2026. Times are US Eastern. Built 2026-10-31 from official pages:
+#   NFP and CPI: BLS schedule and archive pages (bls.gov/schedule/2026/home.htm, bls.gov/bls/news-release/empsit.htm and cpi.htm, bls.gov/schedule/news_release/*.htm)
+#   FOMC: federalreserve.gov/monetarypolicy/fomchistorical20YY.htm and fomccalendars.htm
+# FOMC decision date = second day of the meeting (statement 14:00, press conference 14:30)
+# web_verified = holiday date confirmed by a search (Good Friday 2016-2020, Independence 2021, Juneteenth 2022-2025, mourning closures 2018-12-05 and 2025-01-09). Other 2016-2025 holiday rows are rule_derived; the rule set matches all 2026-2027 NYSE holidays. roll_week = expiry week (ICT in 093 ~0:37: "we are in rollover week ... the September contract is expiring"). roll_week_before = the week before expiry, kept as a switch. two_release_day = two of NFP, CPI or FOMC on one date (10:00 releases are not in the file).
+# holiday_eve = the trading day before a NYSE full-closure holiday (rule_derived for 2016-2025; nyse_2026_2028_checked for 2026-2027). The 2018-12-05 and 2025-01-09 mourning closures are included from memory, not an official page: verify. roll_week = Mon-Fri of the quarterly expiry week (3rd Friday of Mar/Jun/Sep/Dec, Thursday if that Friday is a holiday). Rows for 2028 are not generated.
+# status: official = read from an official page this session; no secondary rows remain. Not published: NFP and CPI for October 2025 (2025 funding lapse). FOMC 2020-03-17/18 omitted: the Fed page lists it as cancelled. Verify before use.
+# Added 2026-10-31 (coverage audit thread): PCE (BEA Personal Income and Outlays), GDP (advance/second/third; gdp_other = shutdown 'initial'/'updated' estimates), Advance Retail Sales (Census), JOLTS (BLS) 2016-2027, and PPI 2016-2018 (calendar.py has PPI from 2019).
+#   official_2src = the agency page and the ALFRED vintage date (alfred.stlouisfed.org, series PCE / GDP / RSAFS / JTSJOL / PPIFIS) agree. official_corrected = the BEA archive listing was wrong; the release text and ALFRED agree (GDP 2018-10-26, PCE 2019-03-01). official_scheduled = future date from the agency schedule only.
+#   ALFRED-only vintages left out on purpose: annual revision dates (retail every April, PPI 2017-02-10, retail 2018-05-25 and 2026-09-28). JOLTS for Nov 2026 onward and all of 2027 are not yet on the BLS schedule (only 2026-12-01). Retail rows in 2019-02..04 and 2025-11..2026-04 are funding-lapse catch-up releases (ref_period blank). PCE times are 08:30 unless BEA lists 10:00.
+date,time_et,event,tag,ref_period,status,note
+2015-12-31,,market day before holiday,holiday_eve,eve of New Year's Day 2016-01-01,rule_derived,
+2016-01-15,,market day before holiday,holiday_eve,eve of Martin Luther King Jr. Day 2016-01-18,rule_derived,
+2016-01-27,14:00,FOMC decision,fomc,2016-01-26/27,official,
+2016-02-05,08:30,Employment Situation,nfp,2016-01,official,
+2016-02-12,,market day before holiday,holiday_eve,eve of Washington's Birthday 2016-02-15,rule_derived,
+2016-02-19,08:30,CPI,cpi,2016-01,official,
+2016-03-04,08:30,Employment Situation,nfp,2016-02,official,
+2016-03-07,,week before expiry (2016-03-18),roll_week_before,expiry 2016-03-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2016-03-08,,week before expiry (2016-03-18),roll_week_before,expiry 2016-03-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2016-03-09,,week before expiry (2016-03-18),roll_week_before,expiry 2016-03-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2016-03-10,,week before expiry (2016-03-18),roll_week_before,expiry 2016-03-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2016-03-11,,week before expiry (2016-03-18),roll_week_before,expiry 2016-03-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2016-03-14,,futures roll week (quarterly expiry 2016-03-18),roll_week,expiry 2016-03-18,rule_derived,Mon-Fri of expiry week
+2016-03-15,,futures roll week (quarterly expiry 2016-03-18),roll_week,expiry 2016-03-18,rule_derived,Mon-Fri of expiry week
+2016-03-16,08:30,CPI,cpi,2016-02,official,
+2016-03-16,14:00,FOMC decision,fomc,2016-03-15/16,official,
+2016-03-16,,futures roll week (quarterly expiry 2016-03-18),roll_week,expiry 2016-03-18,rule_derived,Mon-Fri of expiry week
+2016-03-16,,two high-impact releases (cpi+fomc),two_release_day,,rule_derived,derived from NFP/CPI/FOMC rows; 10:00 releases not in file
+2016-03-17,,futures roll week (quarterly expiry 2016-03-18),roll_week,expiry 2016-03-18,rule_derived,Mon-Fri of expiry week
+2016-03-18,,futures roll week (quarterly expiry 2016-03-18),roll_week,expiry 2016-03-18,rule_derived,Mon-Fri of expiry week
+2016-03-24,,market day before holiday,holiday_eve,eve of Good Friday 2016-03-25,web_verified,
+2016-04-01,08:30,Employment Situation,nfp,2016-03,official,
+2016-04-14,08:30,CPI,cpi,2016-03,official,
+2016-04-27,14:00,FOMC decision,fomc,2016-04-26/27,official,
+2016-05-06,08:30,Employment Situation,nfp,2016-04,official,
+2016-05-17,08:30,CPI,cpi,2016-04,official,
+2016-05-27,,market day before holiday,holiday_eve,eve of Memorial Day 2016-05-30,rule_derived,
+2016-06-03,08:30,Employment Situation,nfp,2016-05,official,
+2016-06-06,,week before expiry (2016-06-17),roll_week_before,expiry 2016-06-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2016-06-07,,week before expiry (2016-06-17),roll_week_before,expiry 2016-06-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2016-06-08,,week before expiry (2016-06-17),roll_week_before,expiry 2016-06-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2016-06-09,,week before expiry (2016-06-17),roll_week_before,expiry 2016-06-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2016-06-10,,week before expiry (2016-06-17),roll_week_before,expiry 2016-06-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2016-06-13,,futures roll week (quarterly expiry 2016-06-17),roll_week,expiry 2016-06-17,rule_derived,Mon-Fri of expiry week
+2016-06-14,,futures roll week (quarterly expiry 2016-06-17),roll_week,expiry 2016-06-17,rule_derived,Mon-Fri of expiry week
+2016-06-15,14:00,FOMC decision,fomc,2016-06-14/15,official,
+2016-06-15,,futures roll week (quarterly expiry 2016-06-17),roll_week,expiry 2016-06-17,rule_derived,Mon-Fri of expiry week
+2016-06-16,08:30,CPI,cpi,2016-05,official,
+2016-06-16,,futures roll week (quarterly expiry 2016-06-17),roll_week,expiry 2016-06-17,rule_derived,Mon-Fri of expiry week
+2016-06-17,,futures roll week (quarterly expiry 2016-06-17),roll_week,expiry 2016-06-17,rule_derived,Mon-Fri of expiry week
+2016-07-01,,market day before holiday,holiday_eve,eve of Independence Day (observed) 2016-07-04,rule_derived,
+2016-07-08,08:30,Employment Situation,nfp,2016-06,official,
+2016-07-15,08:30,CPI,cpi,2016-06,official,
+2016-07-27,14:00,FOMC decision,fomc,2016-07-26/27,official,
+2016-08-05,08:30,Employment Situation,nfp,2016-07,official,
+2016-08-16,08:30,CPI,cpi,2016-07,official,
+2016-09-02,08:30,Employment Situation,nfp,2016-08,official,
+2016-09-02,,market day before holiday,holiday_eve,eve of Labor Day 2016-09-05,rule_derived,
+2016-09-05,,week before expiry (2016-09-16),roll_week_before,expiry 2016-09-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2016-09-06,,week before expiry (2016-09-16),roll_week_before,expiry 2016-09-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2016-09-07,,week before expiry (2016-09-16),roll_week_before,expiry 2016-09-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2016-09-08,,week before expiry (2016-09-16),roll_week_before,expiry 2016-09-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2016-09-09,,week before expiry (2016-09-16),roll_week_before,expiry 2016-09-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2016-09-12,,futures roll week (quarterly expiry 2016-09-16),roll_week,expiry 2016-09-16,rule_derived,Mon-Fri of expiry week
+2016-09-13,,futures roll week (quarterly expiry 2016-09-16),roll_week,expiry 2016-09-16,rule_derived,Mon-Fri of expiry week
+2016-09-14,,futures roll week (quarterly expiry 2016-09-16),roll_week,expiry 2016-09-16,rule_derived,Mon-Fri of expiry week
+2016-09-15,,futures roll week (quarterly expiry 2016-09-16),roll_week,expiry 2016-09-16,rule_derived,Mon-Fri of expiry week
+2016-09-16,08:30,CPI,cpi,2016-08,official,
+2016-09-16,,futures roll week (quarterly expiry 2016-09-16),roll_week,expiry 2016-09-16,rule_derived,Mon-Fri of expiry week
+2016-09-21,14:00,FOMC decision,fomc,2016-09-20/21,official,
+2016-10-07,08:30,Employment Situation,nfp,2016-09,official,
+2016-10-18,08:30,CPI,cpi,2016-09,official,
+2016-11-02,14:00,FOMC decision,fomc,2016-11-01/02,official,
+2016-11-04,08:30,Employment Situation,nfp,2016-10,official,
+2016-11-17,08:30,CPI,cpi,2016-10,official,
+2016-11-23,,market day before holiday,holiday_eve,eve of Thanksgiving Day 2016-11-24,rule_derived,
+2016-12-02,08:30,Employment Situation,nfp,2016-11,official,
+2016-12-05,,week before expiry (2016-12-16),roll_week_before,expiry 2016-12-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2016-12-06,,week before expiry (2016-12-16),roll_week_before,expiry 2016-12-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2016-12-07,,week before expiry (2016-12-16),roll_week_before,expiry 2016-12-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2016-12-08,,week before expiry (2016-12-16),roll_week_before,expiry 2016-12-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2016-12-09,,week before expiry (2016-12-16),roll_week_before,expiry 2016-12-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2016-12-12,,futures roll week (quarterly expiry 2016-12-16),roll_week,expiry 2016-12-16,rule_derived,Mon-Fri of expiry week
+2016-12-13,,futures roll week (quarterly expiry 2016-12-16),roll_week,expiry 2016-12-16,rule_derived,Mon-Fri of expiry week
+2016-12-14,14:00,FOMC decision,fomc,2016-12-13/14,official,
+2016-12-14,,futures roll week (quarterly expiry 2016-12-16),roll_week,expiry 2016-12-16,rule_derived,Mon-Fri of expiry week
+2016-12-15,08:30,CPI,cpi,2016-11,official,
+2016-12-15,,futures roll week (quarterly expiry 2016-12-16),roll_week,expiry 2016-12-16,rule_derived,Mon-Fri of expiry week
+2016-12-16,,futures roll week (quarterly expiry 2016-12-16),roll_week,expiry 2016-12-16,rule_derived,Mon-Fri of expiry week
+2016-12-23,,market day before holiday,holiday_eve,eve of Christmas Day (observed) 2016-12-26,rule_derived,
+2016-12-30,,market day before holiday,holiday_eve,eve of New Year's Day (observed) 2017-01-02,rule_derived,
+2017-01-06,08:30,Employment Situation,nfp,2016-12,official,
+2017-01-13,,market day before holiday,holiday_eve,eve of Martin Luther King Jr. Day 2017-01-16,rule_derived,
+2017-01-18,08:30,CPI,cpi,2016-12,official,
+2017-02-01,14:00,FOMC decision,fomc,2017-01-31/02-01,official,
+2017-02-03,08:30,Employment Situation,nfp,2017-01,official,
+2017-02-15,08:30,CPI,cpi,2017-01,official,
+2017-02-17,,market day before holiday,holiday_eve,eve of Washington's Birthday 2017-02-20,rule_derived,
+2017-03-06,,week before expiry (2017-03-17),roll_week_before,expiry 2017-03-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2017-03-07,,week before expiry (2017-03-17),roll_week_before,expiry 2017-03-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2017-03-08,,week before expiry (2017-03-17),roll_week_before,expiry 2017-03-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2017-03-09,,week before expiry (2017-03-17),roll_week_before,expiry 2017-03-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2017-03-10,08:30,Employment Situation,nfp,2017-02,official,
+2017-03-10,,week before expiry (2017-03-17),roll_week_before,expiry 2017-03-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2017-03-13,,futures roll week (quarterly expiry 2017-03-17),roll_week,expiry 2017-03-17,rule_derived,Mon-Fri of expiry week
+2017-03-14,,futures roll week (quarterly expiry 2017-03-17),roll_week,expiry 2017-03-17,rule_derived,Mon-Fri of expiry week
+2017-03-15,08:30,CPI,cpi,2017-02,official,
+2017-03-15,14:00,FOMC decision,fomc,2017-03-14/15,official,
+2017-03-15,,futures roll week (quarterly expiry 2017-03-17),roll_week,expiry 2017-03-17,rule_derived,Mon-Fri of expiry week
+2017-03-15,,two high-impact releases (cpi+fomc),two_release_day,,rule_derived,derived from NFP/CPI/FOMC rows; 10:00 releases not in file
+2017-03-16,,futures roll week (quarterly expiry 2017-03-17),roll_week,expiry 2017-03-17,rule_derived,Mon-Fri of expiry week
+2017-03-17,,futures roll week (quarterly expiry 2017-03-17),roll_week,expiry 2017-03-17,rule_derived,Mon-Fri of expiry week
+2017-04-07,08:30,Employment Situation,nfp,2017-03,official,
+2017-04-13,,market day before holiday,holiday_eve,eve of Good Friday 2017-04-14,web_verified,
+2017-04-14,08:30,CPI,cpi,2017-03,official,
+2017-05-03,14:00,FOMC decision,fomc,2017-05-02/03,official,
+2017-05-05,08:30,Employment Situation,nfp,2017-04,official,
+2017-05-12,08:30,CPI,cpi,2017-04,official,
+2017-05-26,,market day before holiday,holiday_eve,eve of Memorial Day 2017-05-29,rule_derived,
+2017-06-02,08:30,Employment Situation,nfp,2017-05,official,
+2017-06-05,,week before expiry (2017-06-16),roll_week_before,expiry 2017-06-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2017-06-06,,week before expiry (2017-06-16),roll_week_before,expiry 2017-06-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2017-06-07,,week before expiry (2017-06-16),roll_week_before,expiry 2017-06-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2017-06-08,,week before expiry (2017-06-16),roll_week_before,expiry 2017-06-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2017-06-09,,week before expiry (2017-06-16),roll_week_before,expiry 2017-06-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2017-06-12,,futures roll week (quarterly expiry 2017-06-16),roll_week,expiry 2017-06-16,rule_derived,Mon-Fri of expiry week
+2017-06-13,,futures roll week (quarterly expiry 2017-06-16),roll_week,expiry 2017-06-16,rule_derived,Mon-Fri of expiry week
+2017-06-14,08:30,CPI,cpi,2017-05,official,
+2017-06-14,14:00,FOMC decision,fomc,2017-06-13/14,official,
+2017-06-14,,futures roll week (quarterly expiry 2017-06-16),roll_week,expiry 2017-06-16,rule_derived,Mon-Fri of expiry week
+2017-06-14,,two high-impact releases (cpi+fomc),two_release_day,,rule_derived,derived from NFP/CPI/FOMC rows; 10:00 releases not in file
+2017-06-15,,futures roll week (quarterly expiry 2017-06-16),roll_week,expiry 2017-06-16,rule_derived,Mon-Fri of expiry week
+2017-06-16,,futures roll week (quarterly expiry 2017-06-16),roll_week,expiry 2017-06-16,rule_derived,Mon-Fri of expiry week
+2017-07-03,,market day before holiday,holiday_eve,eve of Independence Day (observed) 2017-07-04,rule_derived,
+2017-07-07,08:30,Employment Situation,nfp,2017-06,official,
+2017-07-14,08:30,CPI,cpi,2017-06,official,
+2017-07-26,14:00,FOMC decision,fomc,2017-07-25/26,official,
+2017-08-04,08:30,Employment Situation,nfp,2017-07,official,
+2017-08-11,08:30,CPI,cpi,2017-07,official,
+2017-09-01,08:30,Employment Situation,nfp,2017-08,official,
+2017-09-01,,market day before holiday,holiday_eve,eve of Labor Day 2017-09-04,rule_derived,
+2017-09-04,,week before expiry (2017-09-15),roll_week_before,expiry 2017-09-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2017-09-05,,week before expiry (2017-09-15),roll_week_before,expiry 2017-09-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2017-09-06,,week before expiry (2017-09-15),roll_week_before,expiry 2017-09-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2017-09-07,,week before expiry (2017-09-15),roll_week_before,expiry 2017-09-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2017-09-08,,week before expiry (2017-09-15),roll_week_before,expiry 2017-09-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2017-09-11,,futures roll week (quarterly expiry 2017-09-15),roll_week,expiry 2017-09-15,rule_derived,Mon-Fri of expiry week
+2017-09-12,,futures roll week (quarterly expiry 2017-09-15),roll_week,expiry 2017-09-15,rule_derived,Mon-Fri of expiry week
+2017-09-13,,futures roll week (quarterly expiry 2017-09-15),roll_week,expiry 2017-09-15,rule_derived,Mon-Fri of expiry week
+2017-09-14,08:30,CPI,cpi,2017-08,official,
+2017-09-14,,futures roll week (quarterly expiry 2017-09-15),roll_week,expiry 2017-09-15,rule_derived,Mon-Fri of expiry week
+2017-09-15,,futures roll week (quarterly expiry 2017-09-15),roll_week,expiry 2017-09-15,rule_derived,Mon-Fri of expiry week
+2017-09-20,14:00,FOMC decision,fomc,2017-09-19/20,official,
+2017-10-06,08:30,Employment Situation,nfp,2017-09,official,
+2017-10-13,08:30,CPI,cpi,2017-09,official,
+2017-11-01,14:00,FOMC decision,fomc,2017-10-31/11-01,official,
+2017-11-03,08:30,Employment Situation,nfp,2017-10,official,
+2017-11-15,08:30,CPI,cpi,2017-10,official,
+2017-11-22,,market day before holiday,holiday_eve,eve of Thanksgiving Day 2017-11-23,rule_derived,
+2017-12-04,,week before expiry (2017-12-15),roll_week_before,expiry 2017-12-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2017-12-05,,week before expiry (2017-12-15),roll_week_before,expiry 2017-12-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2017-12-06,,week before expiry (2017-12-15),roll_week_before,expiry 2017-12-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2017-12-07,,week before expiry (2017-12-15),roll_week_before,expiry 2017-12-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2017-12-08,08:30,Employment Situation,nfp,2017-11,official,
+2017-12-08,,week before expiry (2017-12-15),roll_week_before,expiry 2017-12-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2017-12-11,,futures roll week (quarterly expiry 2017-12-15),roll_week,expiry 2017-12-15,rule_derived,Mon-Fri of expiry week
+2017-12-12,,futures roll week (quarterly expiry 2017-12-15),roll_week,expiry 2017-12-15,rule_derived,Mon-Fri of expiry week
+2017-12-13,08:30,CPI,cpi,2017-11,official,
+2017-12-13,14:00,FOMC decision,fomc,2017-12-12/13,official,
+2017-12-13,,futures roll week (quarterly expiry 2017-12-15),roll_week,expiry 2017-12-15,rule_derived,Mon-Fri of expiry week
+2017-12-13,,two high-impact releases (cpi+fomc),two_release_day,,rule_derived,derived from NFP/CPI/FOMC rows; 10:00 releases not in file
+2017-12-14,,futures roll week (quarterly expiry 2017-12-15),roll_week,expiry 2017-12-15,rule_derived,Mon-Fri of expiry week
+2017-12-15,,futures roll week (quarterly expiry 2017-12-15),roll_week,expiry 2017-12-15,rule_derived,Mon-Fri of expiry week
+2017-12-22,,market day before holiday,holiday_eve,eve of Christmas Day (observed) 2017-12-25,rule_derived,
+2017-12-29,,market day before holiday,holiday_eve,eve of New Year's Day 2018-01-01,rule_derived,
+2018-01-05,08:30,Employment Situation,nfp,2017-12,official,
+2018-01-12,08:30,CPI,cpi,2017-12,official,
+2018-01-12,,market day before holiday,holiday_eve,eve of Martin Luther King Jr. Day 2018-01-15,rule_derived,
+2018-01-31,14:00,FOMC decision,fomc,2018-01-30/31,official,
+2018-02-02,08:30,Employment Situation,nfp,2018-01,official,
+2018-02-14,08:30,CPI,cpi,2018-01,official,
+2018-02-16,,market day before holiday,holiday_eve,eve of Washington's Birthday 2018-02-19,rule_derived,
+2018-03-05,,week before expiry (2018-03-16),roll_week_before,expiry 2018-03-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2018-03-06,,week before expiry (2018-03-16),roll_week_before,expiry 2018-03-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2018-03-07,,week before expiry (2018-03-16),roll_week_before,expiry 2018-03-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2018-03-08,,week before expiry (2018-03-16),roll_week_before,expiry 2018-03-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2018-03-09,08:30,Employment Situation,nfp,2018-02,official,
+2018-03-09,,week before expiry (2018-03-16),roll_week_before,expiry 2018-03-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2018-03-12,,futures roll week (quarterly expiry 2018-03-16),roll_week,expiry 2018-03-16,rule_derived,Mon-Fri of expiry week
+2018-03-13,08:30,CPI,cpi,2018-02,official,
+2018-03-13,,futures roll week (quarterly expiry 2018-03-16),roll_week,expiry 2018-03-16,rule_derived,Mon-Fri of expiry week
+2018-03-14,,futures roll week (quarterly expiry 2018-03-16),roll_week,expiry 2018-03-16,rule_derived,Mon-Fri of expiry week
+2018-03-15,,futures roll week (quarterly expiry 2018-03-16),roll_week,expiry 2018-03-16,rule_derived,Mon-Fri of expiry week
+2018-03-16,,futures roll week (quarterly expiry 2018-03-16),roll_week,expiry 2018-03-16,rule_derived,Mon-Fri of expiry week
+2018-03-21,14:00,FOMC decision,fomc,2018-03-20/21,official,
+2018-03-29,,market day before holiday,holiday_eve,eve of Good Friday 2018-03-30,web_verified,
+2018-04-06,08:30,Employment Situation,nfp,2018-03,official,
+2018-04-11,08:30,CPI,cpi,2018-03,official,
+2018-05-02,14:00,FOMC decision,fomc,2018-05-01/02,official,
+2018-05-04,08:30,Employment Situation,nfp,2018-04,official,
+2018-05-10,08:30,CPI,cpi,2018-04,official,
+2018-05-25,,market day before holiday,holiday_eve,eve of Memorial Day 2018-05-28,rule_derived,
+2018-06-01,08:30,Employment Situation,nfp,2018-05,official,
+2018-06-04,,week before expiry (2018-06-15),roll_week_before,expiry 2018-06-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2018-06-05,,week before expiry (2018-06-15),roll_week_before,expiry 2018-06-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2018-06-06,,week before expiry (2018-06-15),roll_week_before,expiry 2018-06-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2018-06-07,,week before expiry (2018-06-15),roll_week_before,expiry 2018-06-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2018-06-08,,week before expiry (2018-06-15),roll_week_before,expiry 2018-06-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2018-06-11,,futures roll week (quarterly expiry 2018-06-15),roll_week,expiry 2018-06-15,rule_derived,Mon-Fri of expiry week
+2018-06-12,08:30,CPI,cpi,2018-05,official,
+2018-06-12,,futures roll week (quarterly expiry 2018-06-15),roll_week,expiry 2018-06-15,rule_derived,Mon-Fri of expiry week
+2018-06-13,14:00,FOMC decision,fomc,2018-06-12/13,official,
+2018-06-13,,futures roll week (quarterly expiry 2018-06-15),roll_week,expiry 2018-06-15,rule_derived,Mon-Fri of expiry week
+2018-06-14,,futures roll week (quarterly expiry 2018-06-15),roll_week,expiry 2018-06-15,rule_derived,Mon-Fri of expiry week
+2018-06-15,,futures roll week (quarterly expiry 2018-06-15),roll_week,expiry 2018-06-15,rule_derived,Mon-Fri of expiry week
+2018-07-03,,market day before holiday,holiday_eve,eve of Independence Day (observed) 2018-07-04,rule_derived,
+2018-07-06,08:30,Employment Situation,nfp,2018-06,official,
+2018-07-12,08:30,CPI,cpi,2018-06,official,
+2018-08-01,14:00,FOMC decision,fomc,2018-07-31/08-01,official,
+2018-08-03,08:30,Employment Situation,nfp,2018-07,official,
+2018-08-10,08:30,CPI,cpi,2018-07,official,
+2018-08-31,,market day before holiday,holiday_eve,eve of Labor Day 2018-09-03,rule_derived,
+2018-09-07,08:30,Employment Situation,nfp,2018-08,official,
+2018-09-10,,week before expiry (2018-09-21),roll_week_before,expiry 2018-09-21,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2018-09-11,,week before expiry (2018-09-21),roll_week_before,expiry 2018-09-21,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2018-09-12,,week before expiry (2018-09-21),roll_week_before,expiry 2018-09-21,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2018-09-13,08:30,CPI,cpi,2018-08,official,
+2018-09-13,,week before expiry (2018-09-21),roll_week_before,expiry 2018-09-21,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2018-09-14,,week before expiry (2018-09-21),roll_week_before,expiry 2018-09-21,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2018-09-17,,futures roll week (quarterly expiry 2018-09-21),roll_week,expiry 2018-09-21,rule_derived,Mon-Fri of expiry week
+2018-09-18,,futures roll week (quarterly expiry 2018-09-21),roll_week,expiry 2018-09-21,rule_derived,Mon-Fri of expiry week
+2018-09-19,,futures roll week (quarterly expiry 2018-09-21),roll_week,expiry 2018-09-21,rule_derived,Mon-Fri of expiry week
+2018-09-20,,futures roll week (quarterly expiry 2018-09-21),roll_week,expiry 2018-09-21,rule_derived,Mon-Fri of expiry week
+2018-09-21,,futures roll week (quarterly expiry 2018-09-21),roll_week,expiry 2018-09-21,rule_derived,Mon-Fri of expiry week
+2018-09-26,14:00,FOMC decision,fomc,2018-09-25/26,official,
+2018-10-05,08:30,Employment Situation,nfp,2018-09,official,
+2018-10-11,08:30,CPI,cpi,2018-09,official,
+2018-11-02,08:30,Employment Situation,nfp,2018-10,official,
+2018-11-08,14:00,FOMC decision,fomc,2018-11-07/08,official,
+2018-11-14,08:30,CPI,cpi,2018-10,official,
+2018-11-21,,market day before holiday,holiday_eve,eve of Thanksgiving Day 2018-11-22,rule_derived,
+2018-12-04,,market day before holiday,holiday_eve,eve of National day of mourning (G.H.W. Bush) 2018-12-05,web_verified,
+2018-12-07,08:30,Employment Situation,nfp,2018-11,official,
+2018-12-10,,week before expiry (2018-12-21),roll_week_before,expiry 2018-12-21,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2018-12-11,,week before expiry (2018-12-21),roll_week_before,expiry 2018-12-21,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2018-12-12,08:30,CPI,cpi,2018-11,official,
+2018-12-12,,week before expiry (2018-12-21),roll_week_before,expiry 2018-12-21,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2018-12-13,,week before expiry (2018-12-21),roll_week_before,expiry 2018-12-21,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2018-12-14,,week before expiry (2018-12-21),roll_week_before,expiry 2018-12-21,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2018-12-17,,futures roll week (quarterly expiry 2018-12-21),roll_week,expiry 2018-12-21,rule_derived,Mon-Fri of expiry week
+2018-12-18,,futures roll week (quarterly expiry 2018-12-21),roll_week,expiry 2018-12-21,rule_derived,Mon-Fri of expiry week
+2018-12-19,14:00,FOMC decision,fomc,2018-12-18/19,official,
+2018-12-19,,futures roll week (quarterly expiry 2018-12-21),roll_week,expiry 2018-12-21,rule_derived,Mon-Fri of expiry week
+2018-12-20,,futures roll week (quarterly expiry 2018-12-21),roll_week,expiry 2018-12-21,rule_derived,Mon-Fri of expiry week
+2018-12-21,,futures roll week (quarterly expiry 2018-12-21),roll_week,expiry 2018-12-21,rule_derived,Mon-Fri of expiry week
+2018-12-24,,market day before holiday,holiday_eve,eve of Christmas Day (observed) 2018-12-25,rule_derived,
+2018-12-31,,market day before holiday,holiday_eve,eve of New Year's Day 2019-01-01,rule_derived,
+2019-01-04,08:30,Employment Situation,nfp,2018-12,official,
+2019-01-11,08:30,CPI,cpi,2018-12,official,
+2019-01-18,,market day before holiday,holiday_eve,eve of Martin Luther King Jr. Day 2019-01-21,rule_derived,
+2019-01-30,14:00,FOMC decision,fomc,2019-01-29/30,official,
+2019-02-01,08:30,Employment Situation,nfp,2019-01,official,
+2019-02-13,08:30,CPI,cpi,2019-01,official,
+2019-02-15,,market day before holiday,holiday_eve,eve of Washington's Birthday 2019-02-18,rule_derived,
+2019-03-04,,week before expiry (2019-03-15),roll_week_before,expiry 2019-03-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2019-03-05,,week before expiry (2019-03-15),roll_week_before,expiry 2019-03-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2019-03-06,,week before expiry (2019-03-15),roll_week_before,expiry 2019-03-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2019-03-07,,week before expiry (2019-03-15),roll_week_before,expiry 2019-03-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2019-03-08,08:30,Employment Situation,nfp,2019-02,official,
+2019-03-08,,week before expiry (2019-03-15),roll_week_before,expiry 2019-03-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2019-03-11,,futures roll week (quarterly expiry 2019-03-15),roll_week,expiry 2019-03-15,rule_derived,Mon-Fri of expiry week
+2019-03-12,08:30,CPI,cpi,2019-02,official,
+2019-03-12,,futures roll week (quarterly expiry 2019-03-15),roll_week,expiry 2019-03-15,rule_derived,Mon-Fri of expiry week
+2019-03-13,,futures roll week (quarterly expiry 2019-03-15),roll_week,expiry 2019-03-15,rule_derived,Mon-Fri of expiry week
+2019-03-14,,futures roll week (quarterly expiry 2019-03-15),roll_week,expiry 2019-03-15,rule_derived,Mon-Fri of expiry week
+2019-03-15,,futures roll week (quarterly expiry 2019-03-15),roll_week,expiry 2019-03-15,rule_derived,Mon-Fri of expiry week
+2019-03-20,14:00,FOMC decision,fomc,2019-03-19/20,official,
+2019-04-05,08:30,Employment Situation,nfp,2019-03,official,
+2019-04-10,08:30,CPI,cpi,2019-03,official,
+2019-04-18,,market day before holiday,holiday_eve,eve of Good Friday 2019-04-19,web_verified,
+2019-05-01,14:00,FOMC decision,fomc,2019-04-30/05-01,official,
+2019-05-03,08:30,Employment Situation,nfp,2019-04,official,
+2019-05-10,08:30,CPI,cpi,2019-04,official,
+2019-05-24,,market day before holiday,holiday_eve,eve of Memorial Day 2019-05-27,rule_derived,
+2019-06-07,08:30,Employment Situation,nfp,2019-05,official,
+2019-06-10,,week before expiry (2019-06-21),roll_week_before,expiry 2019-06-21,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2019-06-11,,week before expiry (2019-06-21),roll_week_before,expiry 2019-06-21,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2019-06-12,08:30,CPI,cpi,2019-05,official,
+2019-06-12,,week before expiry (2019-06-21),roll_week_before,expiry 2019-06-21,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2019-06-13,,week before expiry (2019-06-21),roll_week_before,expiry 2019-06-21,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2019-06-14,,week before expiry (2019-06-21),roll_week_before,expiry 2019-06-21,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2019-06-17,,futures roll week (quarterly expiry 2019-06-21),roll_week,expiry 2019-06-21,rule_derived,Mon-Fri of expiry week
+2019-06-18,,futures roll week (quarterly expiry 2019-06-21),roll_week,expiry 2019-06-21,rule_derived,Mon-Fri of expiry week
+2019-06-19,14:00,FOMC decision,fomc,2019-06-18/19,official,
+2019-06-19,,futures roll week (quarterly expiry 2019-06-21),roll_week,expiry 2019-06-21,rule_derived,Mon-Fri of expiry week
+2019-06-20,,futures roll week (quarterly expiry 2019-06-21),roll_week,expiry 2019-06-21,rule_derived,Mon-Fri of expiry week
+2019-06-21,,futures roll week (quarterly expiry 2019-06-21),roll_week,expiry 2019-06-21,rule_derived,Mon-Fri of expiry week
+2019-07-03,,market day before holiday,holiday_eve,eve of Independence Day (observed) 2019-07-04,rule_derived,
+2019-07-05,08:30,Employment Situation,nfp,2019-06,official,
+2019-07-11,08:30,CPI,cpi,2019-06,official,
+2019-07-31,14:00,FOMC decision,fomc,2019-07-30/31,official,
+2019-08-02,08:30,Employment Situation,nfp,2019-07,official,
+2019-08-13,08:30,CPI,cpi,2019-07,official,
+2019-08-30,,market day before holiday,holiday_eve,eve of Labor Day 2019-09-02,rule_derived,
+2019-09-06,08:30,Employment Situation,nfp,2019-08,official,
+2019-09-09,,week before expiry (2019-09-20),roll_week_before,expiry 2019-09-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2019-09-10,,week before expiry (2019-09-20),roll_week_before,expiry 2019-09-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2019-09-11,,week before expiry (2019-09-20),roll_week_before,expiry 2019-09-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2019-09-12,08:30,CPI,cpi,2019-08,official,
+2019-09-12,,week before expiry (2019-09-20),roll_week_before,expiry 2019-09-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2019-09-13,,week before expiry (2019-09-20),roll_week_before,expiry 2019-09-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2019-09-16,,futures roll week (quarterly expiry 2019-09-20),roll_week,expiry 2019-09-20,rule_derived,Mon-Fri of expiry week
+2019-09-17,,futures roll week (quarterly expiry 2019-09-20),roll_week,expiry 2019-09-20,rule_derived,Mon-Fri of expiry week
+2019-09-18,14:00,FOMC decision,fomc,2019-09-17/18,official,
+2019-09-18,,futures roll week (quarterly expiry 2019-09-20),roll_week,expiry 2019-09-20,rule_derived,Mon-Fri of expiry week
+2019-09-19,,futures roll week (quarterly expiry 2019-09-20),roll_week,expiry 2019-09-20,rule_derived,Mon-Fri of expiry week
+2019-09-20,,futures roll week (quarterly expiry 2019-09-20),roll_week,expiry 2019-09-20,rule_derived,Mon-Fri of expiry week
+2019-10-04,08:30,Employment Situation,nfp,2019-09,official,
+2019-10-04,unscheduled,FOMC unscheduled,fomc_unscheduled,2019-10-04,official,
+2019-10-10,08:30,CPI,cpi,2019-09,official,
+2019-10-30,14:00,FOMC decision,fomc,2019-10-29/30,official,
+2019-11-01,08:30,Employment Situation,nfp,2019-10,official,
+2019-11-13,08:30,CPI,cpi,2019-10,official,
+2019-11-27,,market day before holiday,holiday_eve,eve of Thanksgiving Day 2019-11-28,rule_derived,
+2019-12-06,08:30,Employment Situation,nfp,2019-11,official,
+2019-12-09,,week before expiry (2019-12-20),roll_week_before,expiry 2019-12-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2019-12-10,,week before expiry (2019-12-20),roll_week_before,expiry 2019-12-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2019-12-11,08:30,CPI,cpi,2019-11,official,
+2019-12-11,14:00,FOMC decision,fomc,2019-12-10/11,official,
+2019-12-11,,two high-impact releases (cpi+fomc),two_release_day,,rule_derived,derived from NFP/CPI/FOMC rows; 10:00 releases not in file
+2019-12-11,,week before expiry (2019-12-20),roll_week_before,expiry 2019-12-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2019-12-12,,week before expiry (2019-12-20),roll_week_before,expiry 2019-12-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2019-12-13,,week before expiry (2019-12-20),roll_week_before,expiry 2019-12-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2019-12-16,,futures roll week (quarterly expiry 2019-12-20),roll_week,expiry 2019-12-20,rule_derived,Mon-Fri of expiry week
+2019-12-17,,futures roll week (quarterly expiry 2019-12-20),roll_week,expiry 2019-12-20,rule_derived,Mon-Fri of expiry week
+2019-12-18,,futures roll week (quarterly expiry 2019-12-20),roll_week,expiry 2019-12-20,rule_derived,Mon-Fri of expiry week
+2019-12-19,,futures roll week (quarterly expiry 2019-12-20),roll_week,expiry 2019-12-20,rule_derived,Mon-Fri of expiry week
+2019-12-20,,futures roll week (quarterly expiry 2019-12-20),roll_week,expiry 2019-12-20,rule_derived,Mon-Fri of expiry week
+2019-12-24,,market day before holiday,holiday_eve,eve of Christmas Day (observed) 2019-12-25,rule_derived,
+2019-12-31,,market day before holiday,holiday_eve,eve of New Year's Day 2020-01-01,rule_derived,
+2020-01-10,08:30,Employment Situation,nfp,2019-12,official,
+2020-01-14,08:30,CPI,cpi,2019-12,official,
+2020-01-17,,market day before holiday,holiday_eve,eve of Martin Luther King Jr. Day 2020-01-20,rule_derived,
+2020-01-29,14:00,FOMC decision,fomc,2020-01-28/29,official,
+2020-02-07,08:30,Employment Situation,nfp,2020-01,official,
+2020-02-13,08:30,CPI,cpi,2020-01,official,
+2020-02-14,,market day before holiday,holiday_eve,eve of Washington's Birthday 2020-02-17,rule_derived,
+2020-03-02,unscheduled,FOMC unscheduled,fomc_unscheduled,2020-03-02,official,
+2020-03-06,08:30,Employment Situation,nfp,2020-02,official,
+2020-03-09,,week before expiry (2020-03-20),roll_week_before,expiry 2020-03-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2020-03-10,,week before expiry (2020-03-20),roll_week_before,expiry 2020-03-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2020-03-11,08:30,CPI,cpi,2020-02,official,
+2020-03-11,,week before expiry (2020-03-20),roll_week_before,expiry 2020-03-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2020-03-12,,week before expiry (2020-03-20),roll_week_before,expiry 2020-03-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2020-03-13,,week before expiry (2020-03-20),roll_week_before,expiry 2020-03-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2020-03-15,unscheduled,FOMC unscheduled,fomc_unscheduled,2020-03-15,official,
+2020-03-16,,futures roll week (quarterly expiry 2020-03-20),roll_week,expiry 2020-03-20,rule_derived,Mon-Fri of expiry week
+2020-03-17,,futures roll week (quarterly expiry 2020-03-20),roll_week,expiry 2020-03-20,rule_derived,Mon-Fri of expiry week
+2020-03-18,,futures roll week (quarterly expiry 2020-03-20),roll_week,expiry 2020-03-20,rule_derived,Mon-Fri of expiry week
+2020-03-19,notation,FOMC notation vote,fomc_unscheduled,2020-03-19,official,
+2020-03-19,,futures roll week (quarterly expiry 2020-03-20),roll_week,expiry 2020-03-20,rule_derived,Mon-Fri of expiry week
+2020-03-20,,futures roll week (quarterly expiry 2020-03-20),roll_week,expiry 2020-03-20,rule_derived,Mon-Fri of expiry week
+2020-03-23,notation,FOMC notation vote,fomc_unscheduled,2020-03-23,official,
+2020-03-31,notation,FOMC notation vote,fomc_unscheduled,2020-03-31,official,
+2020-04-03,08:30,Employment Situation,nfp,2020-03,official,
+2020-04-09,,market day before holiday,holiday_eve,eve of Good Friday 2020-04-10,web_verified,
+2020-04-10,08:30,CPI,cpi,2020-03,official,
+2020-04-29,14:00,FOMC decision,fomc,2020-04-28/29,official,
+2020-05-08,08:30,Employment Situation,nfp,2020-04,official,
+2020-05-12,08:30,CPI,cpi,2020-04,official,
+2020-05-22,,market day before holiday,holiday_eve,eve of Memorial Day 2020-05-25,rule_derived,
+2020-06-05,08:30,Employment Situation,nfp,2020-05,official,
+2020-06-08,,week before expiry (2020-06-19),roll_week_before,expiry 2020-06-19,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2020-06-09,,week before expiry (2020-06-19),roll_week_before,expiry 2020-06-19,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2020-06-10,08:30,CPI,cpi,2020-05,official,
+2020-06-10,14:00,FOMC decision,fomc,2020-06-09/10,official,
+2020-06-10,,two high-impact releases (cpi+fomc),two_release_day,,rule_derived,derived from NFP/CPI/FOMC rows; 10:00 releases not in file
+2020-06-10,,week before expiry (2020-06-19),roll_week_before,expiry 2020-06-19,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2020-06-11,,week before expiry (2020-06-19),roll_week_before,expiry 2020-06-19,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2020-06-12,,week before expiry (2020-06-19),roll_week_before,expiry 2020-06-19,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2020-06-15,,futures roll week (quarterly expiry 2020-06-19),roll_week,expiry 2020-06-19,rule_derived,Mon-Fri of expiry week
+2020-06-16,,futures roll week (quarterly expiry 2020-06-19),roll_week,expiry 2020-06-19,rule_derived,Mon-Fri of expiry week
+2020-06-17,,futures roll week (quarterly expiry 2020-06-19),roll_week,expiry 2020-06-19,rule_derived,Mon-Fri of expiry week
+2020-06-18,,futures roll week (quarterly expiry 2020-06-19),roll_week,expiry 2020-06-19,rule_derived,Mon-Fri of expiry week
+2020-06-19,,futures roll week (quarterly expiry 2020-06-19),roll_week,expiry 2020-06-19,rule_derived,Mon-Fri of expiry week
+2020-07-02,08:30,Employment Situation,nfp,2020-06,official,
+2020-07-02,,market day before holiday,holiday_eve,eve of Independence Day (observed) 2020-07-03,rule_derived,
+2020-07-14,08:30,CPI,cpi,2020-06,official,
+2020-07-29,14:00,FOMC decision,fomc,2020-07-28/29,official,
+2020-08-07,08:30,Employment Situation,nfp,2020-07,official,
+2020-08-12,08:30,CPI,cpi,2020-07,official,
+2020-08-27,notation,FOMC notation vote,fomc_unscheduled,2020-08-27,official,
+2020-09-04,08:30,Employment Situation,nfp,2020-08,official,
+2020-09-04,,market day before holiday,holiday_eve,eve of Labor Day 2020-09-07,rule_derived,
+2020-09-07,,week before expiry (2020-09-18),roll_week_before,expiry 2020-09-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2020-09-08,,week before expiry (2020-09-18),roll_week_before,expiry 2020-09-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2020-09-09,,week before expiry (2020-09-18),roll_week_before,expiry 2020-09-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2020-09-10,,week before expiry (2020-09-18),roll_week_before,expiry 2020-09-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2020-09-11,08:30,CPI,cpi,2020-08,official,
+2020-09-11,,week before expiry (2020-09-18),roll_week_before,expiry 2020-09-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2020-09-14,,futures roll week (quarterly expiry 2020-09-18),roll_week,expiry 2020-09-18,rule_derived,Mon-Fri of expiry week
+2020-09-15,,futures roll week (quarterly expiry 2020-09-18),roll_week,expiry 2020-09-18,rule_derived,Mon-Fri of expiry week
+2020-09-16,14:00,FOMC decision,fomc,2020-09-15/16,official,
+2020-09-16,,futures roll week (quarterly expiry 2020-09-18),roll_week,expiry 2020-09-18,rule_derived,Mon-Fri of expiry week
+2020-09-17,,futures roll week (quarterly expiry 2020-09-18),roll_week,expiry 2020-09-18,rule_derived,Mon-Fri of expiry week
+2020-09-18,,futures roll week (quarterly expiry 2020-09-18),roll_week,expiry 2020-09-18,rule_derived,Mon-Fri of expiry week
+2020-10-02,08:30,Employment Situation,nfp,2020-09,official,
+2020-10-13,08:30,CPI,cpi,2020-09,official,
+2020-11-05,14:00,FOMC decision,fomc,2020-11-04/05,official,
+2020-11-06,08:30,Employment Situation,nfp,2020-10,official,
+2020-11-12,08:30,CPI,cpi,2020-10,official,
+2020-11-25,,market day before holiday,holiday_eve,eve of Thanksgiving Day 2020-11-26,rule_derived,
+2020-12-04,08:30,Employment Situation,nfp,2020-11,official,
+2020-12-07,,week before expiry (2020-12-18),roll_week_before,expiry 2020-12-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2020-12-08,,week before expiry (2020-12-18),roll_week_before,expiry 2020-12-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2020-12-09,,week before expiry (2020-12-18),roll_week_before,expiry 2020-12-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2020-12-10,08:30,CPI,cpi,2020-11,official,
+2020-12-10,,week before expiry (2020-12-18),roll_week_before,expiry 2020-12-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2020-12-11,,week before expiry (2020-12-18),roll_week_before,expiry 2020-12-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2020-12-14,,futures roll week (quarterly expiry 2020-12-18),roll_week,expiry 2020-12-18,rule_derived,Mon-Fri of expiry week
+2020-12-15,,futures roll week (quarterly expiry 2020-12-18),roll_week,expiry 2020-12-18,rule_derived,Mon-Fri of expiry week
+2020-12-16,14:00,FOMC decision,fomc,2020-12-15/16,official,
+2020-12-16,,futures roll week (quarterly expiry 2020-12-18),roll_week,expiry 2020-12-18,rule_derived,Mon-Fri of expiry week
+2020-12-17,,futures roll week (quarterly expiry 2020-12-18),roll_week,expiry 2020-12-18,rule_derived,Mon-Fri of expiry week
+2020-12-18,,futures roll week (quarterly expiry 2020-12-18),roll_week,expiry 2020-12-18,rule_derived,Mon-Fri of expiry week
+2020-12-24,,market day before holiday,holiday_eve,eve of Christmas Day (observed) 2020-12-25,rule_derived,
+2020-12-31,,market day before holiday,holiday_eve,eve of New Year's Day 2021-01-01,rule_derived,
+2021-01-08,08:30,Employment Situation,nfp,2020-12,official,
+2021-01-13,08:30,CPI,cpi,2020-12,official,
+2021-01-15,,market day before holiday,holiday_eve,eve of Martin Luther King Jr. Day 2021-01-18,rule_derived,
+2021-01-27,14:00,FOMC decision,fomc,2021-01-26/27,official,
+2021-02-05,08:30,Employment Situation,nfp,2021-01,official,
+2021-02-10,08:30,CPI,cpi,2021-01,official,
+2021-02-12,,market day before holiday,holiday_eve,eve of Washington's Birthday 2021-02-15,rule_derived,
+2021-03-05,08:30,Employment Situation,nfp,2021-02,official,
+2021-03-08,,week before expiry (2021-03-19),roll_week_before,expiry 2021-03-19,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2021-03-09,,week before expiry (2021-03-19),roll_week_before,expiry 2021-03-19,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2021-03-10,08:30,CPI,cpi,2021-02,official,
+2021-03-10,,week before expiry (2021-03-19),roll_week_before,expiry 2021-03-19,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2021-03-11,,week before expiry (2021-03-19),roll_week_before,expiry 2021-03-19,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2021-03-12,,week before expiry (2021-03-19),roll_week_before,expiry 2021-03-19,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2021-03-15,,futures roll week (quarterly expiry 2021-03-19),roll_week,expiry 2021-03-19,rule_derived,Mon-Fri of expiry week
+2021-03-16,,futures roll week (quarterly expiry 2021-03-19),roll_week,expiry 2021-03-19,rule_derived,Mon-Fri of expiry week
+2021-03-17,14:00,FOMC decision,fomc,2021-03-16/17,official,
+2021-03-17,,futures roll week (quarterly expiry 2021-03-19),roll_week,expiry 2021-03-19,rule_derived,Mon-Fri of expiry week
+2021-03-18,,futures roll week (quarterly expiry 2021-03-19),roll_week,expiry 2021-03-19,rule_derived,Mon-Fri of expiry week
+2021-03-19,,futures roll week (quarterly expiry 2021-03-19),roll_week,expiry 2021-03-19,rule_derived,Mon-Fri of expiry week
+2021-04-01,,market day before holiday,holiday_eve,eve of Good Friday 2021-04-02,rule_derived,
+2021-04-02,08:30,Employment Situation,nfp,2021-03,official,
+2021-04-13,08:30,CPI,cpi,2021-03,official,
+2021-04-28,14:00,FOMC decision,fomc,2021-04-27/28,official,
+2021-05-07,08:30,Employment Situation,nfp,2021-04,official,
+2021-05-12,08:30,CPI,cpi,2021-04,official,
+2021-05-28,,market day before holiday,holiday_eve,eve of Memorial Day 2021-05-31,rule_derived,
+2021-06-04,08:30,Employment Situation,nfp,2021-05,official,
+2021-06-07,,week before expiry (2021-06-18),roll_week_before,expiry 2021-06-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2021-06-08,,week before expiry (2021-06-18),roll_week_before,expiry 2021-06-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2021-06-09,,week before expiry (2021-06-18),roll_week_before,expiry 2021-06-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2021-06-10,08:30,CPI,cpi,2021-05,official,
+2021-06-10,,week before expiry (2021-06-18),roll_week_before,expiry 2021-06-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2021-06-11,,week before expiry (2021-06-18),roll_week_before,expiry 2021-06-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2021-06-14,,futures roll week (quarterly expiry 2021-06-18),roll_week,expiry 2021-06-18,rule_derived,Mon-Fri of expiry week
+2021-06-15,,futures roll week (quarterly expiry 2021-06-18),roll_week,expiry 2021-06-18,rule_derived,Mon-Fri of expiry week
+2021-06-16,14:00,FOMC decision,fomc,2021-06-15/16,official,
+2021-06-16,,futures roll week (quarterly expiry 2021-06-18),roll_week,expiry 2021-06-18,rule_derived,Mon-Fri of expiry week
+2021-06-17,,futures roll week (quarterly expiry 2021-06-18),roll_week,expiry 2021-06-18,rule_derived,Mon-Fri of expiry week
+2021-06-18,,futures roll week (quarterly expiry 2021-06-18),roll_week,expiry 2021-06-18,rule_derived,Mon-Fri of expiry week
+2021-07-02,08:30,Employment Situation,nfp,2021-06,official,
+2021-07-02,,market day before holiday,holiday_eve,eve of Independence Day (observed) 2021-07-05,web_verified,
+2021-07-13,08:30,CPI,cpi,2021-06,official,
+2021-07-28,14:00,FOMC decision,fomc,2021-07-27/28,official,
+2021-08-06,08:30,Employment Situation,nfp,2021-07,official,
+2021-08-11,08:30,CPI,cpi,2021-07,official,
+2021-09-03,08:30,Employment Situation,nfp,2021-08,official,
+2021-09-03,,market day before holiday,holiday_eve,eve of Labor Day 2021-09-06,rule_derived,
+2021-09-06,,week before expiry (2021-09-17),roll_week_before,expiry 2021-09-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2021-09-07,,week before expiry (2021-09-17),roll_week_before,expiry 2021-09-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2021-09-08,,week before expiry (2021-09-17),roll_week_before,expiry 2021-09-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2021-09-09,,week before expiry (2021-09-17),roll_week_before,expiry 2021-09-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2021-09-10,,week before expiry (2021-09-17),roll_week_before,expiry 2021-09-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2021-09-13,,futures roll week (quarterly expiry 2021-09-17),roll_week,expiry 2021-09-17,rule_derived,Mon-Fri of expiry week
+2021-09-14,08:30,CPI,cpi,2021-08,official,
+2021-09-14,,futures roll week (quarterly expiry 2021-09-17),roll_week,expiry 2021-09-17,rule_derived,Mon-Fri of expiry week
+2021-09-15,,futures roll week (quarterly expiry 2021-09-17),roll_week,expiry 2021-09-17,rule_derived,Mon-Fri of expiry week
+2021-09-16,,futures roll week (quarterly expiry 2021-09-17),roll_week,expiry 2021-09-17,rule_derived,Mon-Fri of expiry week
+2021-09-17,,futures roll week (quarterly expiry 2021-09-17),roll_week,expiry 2021-09-17,rule_derived,Mon-Fri of expiry week
+2021-09-22,14:00,FOMC decision,fomc,2021-09-21/22,official,
+2021-10-08,08:30,Employment Situation,nfp,2021-09,official,
+2021-10-13,08:30,CPI,cpi,2021-09,official,
+2021-11-03,14:00,FOMC decision,fomc,2021-11-02/03,official,
+2021-11-05,08:30,Employment Situation,nfp,2021-10,official,
+2021-11-10,08:30,CPI,cpi,2021-10,official,
+2021-11-24,,market day before holiday,holiday_eve,eve of Thanksgiving Day 2021-11-25,rule_derived,
+2021-12-03,08:30,Employment Situation,nfp,2021-11,official,
+2021-12-06,,week before expiry (2021-12-17),roll_week_before,expiry 2021-12-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2021-12-07,,week before expiry (2021-12-17),roll_week_before,expiry 2021-12-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2021-12-08,,week before expiry (2021-12-17),roll_week_before,expiry 2021-12-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2021-12-09,,week before expiry (2021-12-17),roll_week_before,expiry 2021-12-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2021-12-10,08:30,CPI,cpi,2021-11,official,
+2021-12-10,,week before expiry (2021-12-17),roll_week_before,expiry 2021-12-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2021-12-13,,futures roll week (quarterly expiry 2021-12-17),roll_week,expiry 2021-12-17,rule_derived,Mon-Fri of expiry week
+2021-12-14,,futures roll week (quarterly expiry 2021-12-17),roll_week,expiry 2021-12-17,rule_derived,Mon-Fri of expiry week
+2021-12-15,14:00,FOMC decision,fomc,2021-12-14/15,official,
+2021-12-15,,futures roll week (quarterly expiry 2021-12-17),roll_week,expiry 2021-12-17,rule_derived,Mon-Fri of expiry week
+2021-12-16,,futures roll week (quarterly expiry 2021-12-17),roll_week,expiry 2021-12-17,rule_derived,Mon-Fri of expiry week
+2021-12-17,,futures roll week (quarterly expiry 2021-12-17),roll_week,expiry 2021-12-17,rule_derived,Mon-Fri of expiry week
+2021-12-23,,market day before holiday,holiday_eve,eve of Christmas Day (observed) 2021-12-24,rule_derived,
+2022-01-07,08:30,Employment Situation,nfp,2021-12,official,
+2022-01-12,08:30,CPI,cpi,2021-12,official,
+2022-01-14,,market day before holiday,holiday_eve,eve of Martin Luther King Jr. Day 2022-01-17,rule_derived,
+2022-01-26,14:00,FOMC decision,fomc,2022-01-25/26,official,
+2022-02-04,08:30,Employment Situation,nfp,2022-01,official,
+2022-02-10,08:30,CPI,cpi,2022-01,official,
+2022-02-18,,market day before holiday,holiday_eve,eve of Washington's Birthday 2022-02-21,rule_derived,
+2022-03-04,08:30,Employment Situation,nfp,2022-02,official,
+2022-03-07,,week before expiry (2022-03-18),roll_week_before,expiry 2022-03-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2022-03-08,,week before expiry (2022-03-18),roll_week_before,expiry 2022-03-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2022-03-09,,week before expiry (2022-03-18),roll_week_before,expiry 2022-03-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2022-03-10,08:30,CPI,cpi,2022-02,official,
+2022-03-10,,week before expiry (2022-03-18),roll_week_before,expiry 2022-03-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2022-03-11,,week before expiry (2022-03-18),roll_week_before,expiry 2022-03-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2022-03-14,,futures roll week (quarterly expiry 2022-03-18),roll_week,expiry 2022-03-18,rule_derived,Mon-Fri of expiry week
+2022-03-15,,futures roll week (quarterly expiry 2022-03-18),roll_week,expiry 2022-03-18,rule_derived,Mon-Fri of expiry week
+2022-03-16,14:00,FOMC decision,fomc,2022-03-15/16,official,
+2022-03-16,,futures roll week (quarterly expiry 2022-03-18),roll_week,expiry 2022-03-18,rule_derived,Mon-Fri of expiry week
+2022-03-17,,futures roll week (quarterly expiry 2022-03-18),roll_week,expiry 2022-03-18,rule_derived,Mon-Fri of expiry week
+2022-03-18,,futures roll week (quarterly expiry 2022-03-18),roll_week,expiry 2022-03-18,rule_derived,Mon-Fri of expiry week
+2022-04-01,08:30,Employment Situation,nfp,2022-03,official,
+2022-04-12,08:30,CPI,cpi,2022-03,official,
+2022-04-14,,market day before holiday,holiday_eve,eve of Good Friday 2022-04-15,rule_derived,
+2022-05-04,14:00,FOMC decision,fomc,2022-05-03/04,official,
+2022-05-06,08:30,Employment Situation,nfp,2022-04,official,
+2022-05-11,08:30,CPI,cpi,2022-04,official,
+2022-05-27,,market day before holiday,holiday_eve,eve of Memorial Day 2022-05-30,rule_derived,
+2022-06-03,08:30,Employment Situation,nfp,2022-05,official,
+2022-06-06,,week before expiry (2022-06-17),roll_week_before,expiry 2022-06-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2022-06-07,,week before expiry (2022-06-17),roll_week_before,expiry 2022-06-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2022-06-08,,week before expiry (2022-06-17),roll_week_before,expiry 2022-06-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2022-06-09,,week before expiry (2022-06-17),roll_week_before,expiry 2022-06-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2022-06-10,08:30,CPI,cpi,2022-05,official,
+2022-06-10,,week before expiry (2022-06-17),roll_week_before,expiry 2022-06-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2022-06-13,,futures roll week (quarterly expiry 2022-06-17),roll_week,expiry 2022-06-17,rule_derived,Mon-Fri of expiry week
+2022-06-14,,futures roll week (quarterly expiry 2022-06-17),roll_week,expiry 2022-06-17,rule_derived,Mon-Fri of expiry week
+2022-06-15,14:00,FOMC decision,fomc,2022-06-14/15,official,
+2022-06-15,,futures roll week (quarterly expiry 2022-06-17),roll_week,expiry 2022-06-17,rule_derived,Mon-Fri of expiry week
+2022-06-16,,futures roll week (quarterly expiry 2022-06-17),roll_week,expiry 2022-06-17,rule_derived,Mon-Fri of expiry week
+2022-06-17,,market day before holiday,holiday_eve,eve of Juneteenth (observed) 2022-06-20,web_verified,
+2022-06-17,,futures roll week (quarterly expiry 2022-06-17),roll_week,expiry 2022-06-17,rule_derived,Mon-Fri of expiry week
+2022-07-01,,market day before holiday,holiday_eve,eve of Independence Day (observed) 2022-07-04,rule_derived,
+2022-07-08,08:30,Employment Situation,nfp,2022-06,official,
+2022-07-13,08:30,CPI,cpi,2022-06,official,
+2022-07-27,14:00,FOMC decision,fomc,2022-07-26/27,official,
+2022-08-05,08:30,Employment Situation,nfp,2022-07,official,
+2022-08-10,08:30,CPI,cpi,2022-07,official,
+2022-09-02,08:30,Employment Situation,nfp,2022-08,official,
+2022-09-02,,market day before holiday,holiday_eve,eve of Labor Day 2022-09-05,rule_derived,
+2022-09-05,,week before expiry (2022-09-16),roll_week_before,expiry 2022-09-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2022-09-06,,week before expiry (2022-09-16),roll_week_before,expiry 2022-09-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2022-09-07,,week before expiry (2022-09-16),roll_week_before,expiry 2022-09-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2022-09-08,,week before expiry (2022-09-16),roll_week_before,expiry 2022-09-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2022-09-09,,week before expiry (2022-09-16),roll_week_before,expiry 2022-09-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2022-09-12,,futures roll week (quarterly expiry 2022-09-16),roll_week,expiry 2022-09-16,rule_derived,Mon-Fri of expiry week
+2022-09-13,08:30,CPI,cpi,2022-08,official,
+2022-09-13,,futures roll week (quarterly expiry 2022-09-16),roll_week,expiry 2022-09-16,rule_derived,Mon-Fri of expiry week
+2022-09-14,,futures roll week (quarterly expiry 2022-09-16),roll_week,expiry 2022-09-16,rule_derived,Mon-Fri of expiry week
+2022-09-15,,futures roll week (quarterly expiry 2022-09-16),roll_week,expiry 2022-09-16,rule_derived,Mon-Fri of expiry week
+2022-09-16,,futures roll week (quarterly expiry 2022-09-16),roll_week,expiry 2022-09-16,rule_derived,Mon-Fri of expiry week
+2022-09-21,14:00,FOMC decision,fomc,2022-09-20/21,official,
+2022-10-07,08:30,Employment Situation,nfp,2022-09,official,
+2022-10-13,08:30,CPI,cpi,2022-09,official,
+2022-11-02,14:00,FOMC decision,fomc,2022-11-01/02,official,
+2022-11-04,08:30,Employment Situation,nfp,2022-10,official,
+2022-11-10,08:30,CPI,cpi,2022-10,official,
+2022-11-23,,market day before holiday,holiday_eve,eve of Thanksgiving Day 2022-11-24,rule_derived,
+2022-12-02,08:30,Employment Situation,nfp,2022-11,official,
+2022-12-05,,week before expiry (2022-12-16),roll_week_before,expiry 2022-12-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2022-12-06,,week before expiry (2022-12-16),roll_week_before,expiry 2022-12-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2022-12-07,,week before expiry (2022-12-16),roll_week_before,expiry 2022-12-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2022-12-08,,week before expiry (2022-12-16),roll_week_before,expiry 2022-12-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2022-12-09,,week before expiry (2022-12-16),roll_week_before,expiry 2022-12-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2022-12-12,,futures roll week (quarterly expiry 2022-12-16),roll_week,expiry 2022-12-16,rule_derived,Mon-Fri of expiry week
+2022-12-13,08:30,CPI,cpi,2022-11,official,
+2022-12-13,,futures roll week (quarterly expiry 2022-12-16),roll_week,expiry 2022-12-16,rule_derived,Mon-Fri of expiry week
+2022-12-14,14:00,FOMC decision,fomc,2022-12-13/14,official,
+2022-12-14,,futures roll week (quarterly expiry 2022-12-16),roll_week,expiry 2022-12-16,rule_derived,Mon-Fri of expiry week
+2022-12-15,,futures roll week (quarterly expiry 2022-12-16),roll_week,expiry 2022-12-16,rule_derived,Mon-Fri of expiry week
+2022-12-16,,futures roll week (quarterly expiry 2022-12-16),roll_week,expiry 2022-12-16,rule_derived,Mon-Fri of expiry week
+2022-12-23,,market day before holiday,holiday_eve,eve of Christmas Day (observed) 2022-12-26,rule_derived,
+2022-12-30,,market day before holiday,holiday_eve,eve of New Year's Day (observed) 2023-01-02,rule_derived,
+2023-01-06,08:30,Employment Situation,nfp,2022-12,official,
+2023-01-12,08:30,CPI,cpi,2022-12,official,
+2023-01-13,,market day before holiday,holiday_eve,eve of Martin Luther King Jr. Day 2023-01-16,rule_derived,
+2023-02-01,14:00,FOMC decision,fomc,2023-01-31/02-01,official,
+2023-02-03,08:30,Employment Situation,nfp,2023-01,official,
+2023-02-14,08:30,CPI,cpi,2023-01,official,
+2023-02-17,,market day before holiday,holiday_eve,eve of Washington's Birthday 2023-02-20,rule_derived,
+2023-03-06,,week before expiry (2023-03-17),roll_week_before,expiry 2023-03-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2023-03-07,,week before expiry (2023-03-17),roll_week_before,expiry 2023-03-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2023-03-08,,week before expiry (2023-03-17),roll_week_before,expiry 2023-03-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2023-03-09,,week before expiry (2023-03-17),roll_week_before,expiry 2023-03-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2023-03-10,08:30,Employment Situation,nfp,2023-02,official,
+2023-03-10,,week before expiry (2023-03-17),roll_week_before,expiry 2023-03-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2023-03-13,,futures roll week (quarterly expiry 2023-03-17),roll_week,expiry 2023-03-17,rule_derived,Mon-Fri of expiry week
+2023-03-14,08:30,CPI,cpi,2023-02,official,
+2023-03-14,,futures roll week (quarterly expiry 2023-03-17),roll_week,expiry 2023-03-17,rule_derived,Mon-Fri of expiry week
+2023-03-15,,futures roll week (quarterly expiry 2023-03-17),roll_week,expiry 2023-03-17,rule_derived,Mon-Fri of expiry week
+2023-03-16,,futures roll week (quarterly expiry 2023-03-17),roll_week,expiry 2023-03-17,rule_derived,Mon-Fri of expiry week
+2023-03-17,,futures roll week (quarterly expiry 2023-03-17),roll_week,expiry 2023-03-17,rule_derived,Mon-Fri of expiry week
+2023-03-22,14:00,FOMC decision,fomc,2023-03-21/22,official,
+2023-04-06,,market day before holiday,holiday_eve,eve of Good Friday 2023-04-07,rule_derived,
+2023-04-07,08:30,Employment Situation,nfp,2023-03,official,
+2023-04-12,08:30,CPI,cpi,2023-03,official,
+2023-05-03,14:00,FOMC decision,fomc,2023-05-02/03,official,
+2023-05-05,08:30,Employment Situation,nfp,2023-04,official,
+2023-05-10,08:30,CPI,cpi,2023-04,official,
+2023-05-26,,market day before holiday,holiday_eve,eve of Memorial Day 2023-05-29,rule_derived,
+2023-06-02,08:30,Employment Situation,nfp,2023-05,official,
+2023-06-05,,week before expiry (2023-06-16),roll_week_before,expiry 2023-06-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2023-06-06,,week before expiry (2023-06-16),roll_week_before,expiry 2023-06-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2023-06-07,,week before expiry (2023-06-16),roll_week_before,expiry 2023-06-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2023-06-08,,week before expiry (2023-06-16),roll_week_before,expiry 2023-06-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2023-06-09,,week before expiry (2023-06-16),roll_week_before,expiry 2023-06-16,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2023-06-12,,futures roll week (quarterly expiry 2023-06-16),roll_week,expiry 2023-06-16,rule_derived,Mon-Fri of expiry week
+2023-06-13,08:30,CPI,cpi,2023-05,official,
+2023-06-13,,futures roll week (quarterly expiry 2023-06-16),roll_week,expiry 2023-06-16,rule_derived,Mon-Fri of expiry week
+2023-06-14,14:00,FOMC decision,fomc,2023-06-13/14,official,
+2023-06-14,,futures roll week (quarterly expiry 2023-06-16),roll_week,expiry 2023-06-16,rule_derived,Mon-Fri of expiry week
+2023-06-15,,futures roll week (quarterly expiry 2023-06-16),roll_week,expiry 2023-06-16,rule_derived,Mon-Fri of expiry week
+2023-06-16,,market day before holiday,holiday_eve,eve of Juneteenth (observed) 2023-06-19,web_verified,
+2023-06-16,,futures roll week (quarterly expiry 2023-06-16),roll_week,expiry 2023-06-16,rule_derived,Mon-Fri of expiry week
+2023-07-03,,market day before holiday,holiday_eve,eve of Independence Day (observed) 2023-07-04,rule_derived,
+2023-07-07,08:30,Employment Situation,nfp,2023-06,official,
+2023-07-12,08:30,CPI,cpi,2023-06,official,
+2023-07-26,14:00,FOMC decision,fomc,2023-07-25/26,official,
+2023-08-04,08:30,Employment Situation,nfp,2023-07,official,
+2023-08-10,08:30,CPI,cpi,2023-07,official,
+2023-09-01,08:30,Employment Situation,nfp,2023-08,official,
+2023-09-01,,market day before holiday,holiday_eve,eve of Labor Day 2023-09-04,rule_derived,
+2023-09-04,,week before expiry (2023-09-15),roll_week_before,expiry 2023-09-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2023-09-05,,week before expiry (2023-09-15),roll_week_before,expiry 2023-09-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2023-09-06,,week before expiry (2023-09-15),roll_week_before,expiry 2023-09-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2023-09-07,,week before expiry (2023-09-15),roll_week_before,expiry 2023-09-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2023-09-08,,week before expiry (2023-09-15),roll_week_before,expiry 2023-09-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2023-09-11,,futures roll week (quarterly expiry 2023-09-15),roll_week,expiry 2023-09-15,rule_derived,Mon-Fri of expiry week
+2023-09-12,,futures roll week (quarterly expiry 2023-09-15),roll_week,expiry 2023-09-15,rule_derived,Mon-Fri of expiry week
+2023-09-13,08:30,CPI,cpi,2023-08,official,
+2023-09-13,,futures roll week (quarterly expiry 2023-09-15),roll_week,expiry 2023-09-15,rule_derived,Mon-Fri of expiry week
+2023-09-14,,futures roll week (quarterly expiry 2023-09-15),roll_week,expiry 2023-09-15,rule_derived,Mon-Fri of expiry week
+2023-09-15,,futures roll week (quarterly expiry 2023-09-15),roll_week,expiry 2023-09-15,rule_derived,Mon-Fri of expiry week
+2023-09-20,14:00,FOMC decision,fomc,2023-09-19/20,official,
+2023-10-06,08:30,Employment Situation,nfp,2023-09,official,
+2023-10-12,08:30,CPI,cpi,2023-09,official,
+2023-11-01,14:00,FOMC decision,fomc,2023-10-31/11-01,official,
+2023-11-03,08:30,Employment Situation,nfp,2023-10,official,
+2023-11-14,08:30,CPI,cpi,2023-10,official,
+2023-11-22,,market day before holiday,holiday_eve,eve of Thanksgiving Day 2023-11-23,rule_derived,
+2023-12-04,,week before expiry (2023-12-15),roll_week_before,expiry 2023-12-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2023-12-05,,week before expiry (2023-12-15),roll_week_before,expiry 2023-12-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2023-12-06,,week before expiry (2023-12-15),roll_week_before,expiry 2023-12-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2023-12-07,,week before expiry (2023-12-15),roll_week_before,expiry 2023-12-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2023-12-08,08:30,Employment Situation,nfp,2023-11,official,
+2023-12-08,,week before expiry (2023-12-15),roll_week_before,expiry 2023-12-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2023-12-11,,futures roll week (quarterly expiry 2023-12-15),roll_week,expiry 2023-12-15,rule_derived,Mon-Fri of expiry week
+2023-12-12,08:30,CPI,cpi,2023-11,official,
+2023-12-12,,futures roll week (quarterly expiry 2023-12-15),roll_week,expiry 2023-12-15,rule_derived,Mon-Fri of expiry week
+2023-12-13,14:00,FOMC decision,fomc,2023-12-12/13,official,
+2023-12-13,,futures roll week (quarterly expiry 2023-12-15),roll_week,expiry 2023-12-15,rule_derived,Mon-Fri of expiry week
+2023-12-14,,futures roll week (quarterly expiry 2023-12-15),roll_week,expiry 2023-12-15,rule_derived,Mon-Fri of expiry week
+2023-12-15,,futures roll week (quarterly expiry 2023-12-15),roll_week,expiry 2023-12-15,rule_derived,Mon-Fri of expiry week
+2023-12-22,,market day before holiday,holiday_eve,eve of Christmas Day (observed) 2023-12-25,rule_derived,
+2023-12-29,,market day before holiday,holiday_eve,eve of New Year's Day 2024-01-01,rule_derived,
+2024-01-05,08:30,Employment Situation,nfp,2023-12,official,
+2024-01-11,08:30,CPI,cpi,2023-12,official,
+2024-01-12,,market day before holiday,holiday_eve,eve of Martin Luther King Jr. Day 2024-01-15,rule_derived,
+2024-01-31,14:00,FOMC decision,fomc,2024-01-30/31,official,
+2024-02-02,08:30,Employment Situation,nfp,2024-01,official,
+2024-02-13,08:30,CPI,cpi,2024-01,official,
+2024-02-16,,market day before holiday,holiday_eve,eve of Washington's Birthday 2024-02-19,rule_derived,
+2024-03-04,,week before expiry (2024-03-15),roll_week_before,expiry 2024-03-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2024-03-05,,week before expiry (2024-03-15),roll_week_before,expiry 2024-03-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2024-03-06,,week before expiry (2024-03-15),roll_week_before,expiry 2024-03-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2024-03-07,,week before expiry (2024-03-15),roll_week_before,expiry 2024-03-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2024-03-08,08:30,Employment Situation,nfp,2024-02,official,
+2024-03-08,,week before expiry (2024-03-15),roll_week_before,expiry 2024-03-15,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2024-03-11,,futures roll week (quarterly expiry 2024-03-15),roll_week,expiry 2024-03-15,rule_derived,Mon-Fri of expiry week
+2024-03-12,08:30,CPI,cpi,2024-02,official,
+2024-03-12,,futures roll week (quarterly expiry 2024-03-15),roll_week,expiry 2024-03-15,rule_derived,Mon-Fri of expiry week
+2024-03-13,,futures roll week (quarterly expiry 2024-03-15),roll_week,expiry 2024-03-15,rule_derived,Mon-Fri of expiry week
+2024-03-14,,futures roll week (quarterly expiry 2024-03-15),roll_week,expiry 2024-03-15,rule_derived,Mon-Fri of expiry week
+2024-03-15,,futures roll week (quarterly expiry 2024-03-15),roll_week,expiry 2024-03-15,rule_derived,Mon-Fri of expiry week
+2024-03-20,14:00,FOMC decision,fomc,2024-03-19/20,official,
+2024-03-28,,market day before holiday,holiday_eve,eve of Good Friday 2024-03-29,rule_derived,
+2024-04-05,08:30,Employment Situation,nfp,2024-03,official,
+2024-04-10,08:30,CPI,cpi,2024-03,official,
+2024-05-01,14:00,FOMC decision,fomc,2024-04-30/05-01,official,
+2024-05-03,08:30,Employment Situation,nfp,2024-04,official,
+2024-05-15,08:30,CPI,cpi,2024-04,official,
+2024-05-24,,market day before holiday,holiday_eve,eve of Memorial Day 2024-05-27,rule_derived,
+2024-06-07,08:30,Employment Situation,nfp,2024-05,official,
+2024-06-10,,week before expiry (2024-06-21),roll_week_before,expiry 2024-06-21,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2024-06-11,,week before expiry (2024-06-21),roll_week_before,expiry 2024-06-21,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2024-06-12,08:30,CPI,cpi,2024-05,official,
+2024-06-12,14:00,FOMC decision,fomc,2024-06-11/12,official,
+2024-06-12,,two high-impact releases (cpi+fomc),two_release_day,,rule_derived,derived from NFP/CPI/FOMC rows; 10:00 releases not in file
+2024-06-12,,week before expiry (2024-06-21),roll_week_before,expiry 2024-06-21,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2024-06-13,,week before expiry (2024-06-21),roll_week_before,expiry 2024-06-21,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2024-06-14,,week before expiry (2024-06-21),roll_week_before,expiry 2024-06-21,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2024-06-17,,futures roll week (quarterly expiry 2024-06-21),roll_week,expiry 2024-06-21,rule_derived,Mon-Fri of expiry week
+2024-06-18,,market day before holiday,holiday_eve,eve of Juneteenth (observed) 2024-06-19,web_verified,
+2024-06-18,,futures roll week (quarterly expiry 2024-06-21),roll_week,expiry 2024-06-21,rule_derived,Mon-Fri of expiry week
+2024-06-20,,futures roll week (quarterly expiry 2024-06-21),roll_week,expiry 2024-06-21,rule_derived,Mon-Fri of expiry week
+2024-06-21,,futures roll week (quarterly expiry 2024-06-21),roll_week,expiry 2024-06-21,rule_derived,Mon-Fri of expiry week
+2024-07-03,,market day before holiday,holiday_eve,eve of Independence Day (observed) 2024-07-04,rule_derived,
+2024-07-05,08:30,Employment Situation,nfp,2024-06,official,
+2024-07-11,08:30,CPI,cpi,2024-06,official,
+2024-07-31,14:00,FOMC decision,fomc,2024-07-30/31,official,
+2024-08-02,08:30,Employment Situation,nfp,2024-07,official,
+2024-08-14,08:30,CPI,cpi,2024-07,official,
+2024-08-30,,market day before holiday,holiday_eve,eve of Labor Day 2024-09-02,rule_derived,
+2024-09-06,08:30,Employment Situation,nfp,2024-08,official,
+2024-09-09,,week before expiry (2024-09-20),roll_week_before,expiry 2024-09-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2024-09-10,,week before expiry (2024-09-20),roll_week_before,expiry 2024-09-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2024-09-11,08:30,CPI,cpi,2024-08,official,
+2024-09-11,,week before expiry (2024-09-20),roll_week_before,expiry 2024-09-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2024-09-12,,week before expiry (2024-09-20),roll_week_before,expiry 2024-09-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2024-09-13,,week before expiry (2024-09-20),roll_week_before,expiry 2024-09-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2024-09-16,,futures roll week (quarterly expiry 2024-09-20),roll_week,expiry 2024-09-20,rule_derived,Mon-Fri of expiry week
+2024-09-17,,futures roll week (quarterly expiry 2024-09-20),roll_week,expiry 2024-09-20,rule_derived,Mon-Fri of expiry week
+2024-09-18,14:00,FOMC decision,fomc,2024-09-17/18,official,
+2024-09-18,,futures roll week (quarterly expiry 2024-09-20),roll_week,expiry 2024-09-20,rule_derived,Mon-Fri of expiry week
+2024-09-19,,futures roll week (quarterly expiry 2024-09-20),roll_week,expiry 2024-09-20,rule_derived,Mon-Fri of expiry week
+2024-09-20,,futures roll week (quarterly expiry 2024-09-20),roll_week,expiry 2024-09-20,rule_derived,Mon-Fri of expiry week
+2024-10-04,08:30,Employment Situation,nfp,2024-09,official,
+2024-10-10,08:30,CPI,cpi,2024-09,official,
+2024-11-01,08:30,Employment Situation,nfp,2024-10,official,
+2024-11-07,14:00,FOMC decision,fomc,2024-11-06/07,official,
+2024-11-13,08:30,CPI,cpi,2024-10,official,
+2024-11-27,,market day before holiday,holiday_eve,eve of Thanksgiving Day 2024-11-28,rule_derived,
+2024-12-06,08:30,Employment Situation,nfp,2024-11,official,
+2024-12-09,,week before expiry (2024-12-20),roll_week_before,expiry 2024-12-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2024-12-10,,week before expiry (2024-12-20),roll_week_before,expiry 2024-12-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2024-12-11,08:30,CPI,cpi,2024-11,official,
+2024-12-11,,week before expiry (2024-12-20),roll_week_before,expiry 2024-12-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2024-12-12,,week before expiry (2024-12-20),roll_week_before,expiry 2024-12-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2024-12-13,,week before expiry (2024-12-20),roll_week_before,expiry 2024-12-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2024-12-16,,futures roll week (quarterly expiry 2024-12-20),roll_week,expiry 2024-12-20,rule_derived,Mon-Fri of expiry week
+2024-12-17,,futures roll week (quarterly expiry 2024-12-20),roll_week,expiry 2024-12-20,rule_derived,Mon-Fri of expiry week
+2024-12-18,14:00,FOMC decision,fomc,2024-12-17/18,official,
+2024-12-18,,futures roll week (quarterly expiry 2024-12-20),roll_week,expiry 2024-12-20,rule_derived,Mon-Fri of expiry week
+2024-12-19,,futures roll week (quarterly expiry 2024-12-20),roll_week,expiry 2024-12-20,rule_derived,Mon-Fri of expiry week
+2024-12-20,,futures roll week (quarterly expiry 2024-12-20),roll_week,expiry 2024-12-20,rule_derived,Mon-Fri of expiry week
+2024-12-24,,market day before holiday,holiday_eve,eve of Christmas Day (observed) 2024-12-25,rule_derived,
+2024-12-31,,market day before holiday,holiday_eve,eve of New Year's Day 2025-01-01,rule_derived,
+2025-01-08,,market day before holiday,holiday_eve,eve of National day of mourning (J. Carter) 2025-01-09,web_verified,
+2025-01-10,08:30,Employment Situation,nfp,2024-12,official,
+2025-01-15,08:30,CPI,cpi,2024-12,official,
+2025-01-17,,market day before holiday,holiday_eve,eve of Martin Luther King Jr. Day 2025-01-20,rule_derived,
+2025-01-29,14:00,FOMC decision,fomc,2025-01-28/29,official,
+2025-02-07,08:30,Employment Situation,nfp,2025-01,official,
+2025-02-12,08:30,CPI,cpi,2025-01,official,
+2025-02-14,,market day before holiday,holiday_eve,eve of Washington's Birthday 2025-02-17,rule_derived,
+2025-03-07,08:30,Employment Situation,nfp,2025-02,official,
+2025-03-10,,week before expiry (2025-03-21),roll_week_before,expiry 2025-03-21,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2025-03-11,,week before expiry (2025-03-21),roll_week_before,expiry 2025-03-21,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2025-03-12,08:30,CPI,cpi,2025-02,official,
+2025-03-12,,week before expiry (2025-03-21),roll_week_before,expiry 2025-03-21,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2025-03-13,,week before expiry (2025-03-21),roll_week_before,expiry 2025-03-21,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2025-03-14,,week before expiry (2025-03-21),roll_week_before,expiry 2025-03-21,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2025-03-17,,futures roll week (quarterly expiry 2025-03-21),roll_week,expiry 2025-03-21,rule_derived,Mon-Fri of expiry week
+2025-03-18,,futures roll week (quarterly expiry 2025-03-21),roll_week,expiry 2025-03-21,rule_derived,Mon-Fri of expiry week
+2025-03-19,14:00,FOMC decision,fomc,2025-03-18/19,official,
+2025-03-19,,futures roll week (quarterly expiry 2025-03-21),roll_week,expiry 2025-03-21,rule_derived,Mon-Fri of expiry week
+2025-03-20,,futures roll week (quarterly expiry 2025-03-21),roll_week,expiry 2025-03-21,rule_derived,Mon-Fri of expiry week
+2025-03-21,,futures roll week (quarterly expiry 2025-03-21),roll_week,expiry 2025-03-21,rule_derived,Mon-Fri of expiry week
+2025-04-04,08:30,Employment Situation,nfp,2025-03,official,
+2025-04-10,08:30,CPI,cpi,2025-03,official,
+2025-04-17,,market day before holiday,holiday_eve,eve of Good Friday 2025-04-18,rule_derived,
+2025-05-02,08:30,Employment Situation,nfp,2025-04,official,
+2025-05-07,14:00,FOMC decision,fomc,2025-05-06/07,official,
+2025-05-13,08:30,CPI,cpi,2025-04,official,
+2025-05-23,,market day before holiday,holiday_eve,eve of Memorial Day 2025-05-26,rule_derived,
+2025-06-06,08:30,Employment Situation,nfp,2025-05,official,
+2025-06-09,,week before expiry (2025-06-20),roll_week_before,expiry 2025-06-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2025-06-10,,week before expiry (2025-06-20),roll_week_before,expiry 2025-06-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2025-06-11,08:30,CPI,cpi,2025-05,official,
+2025-06-11,,week before expiry (2025-06-20),roll_week_before,expiry 2025-06-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2025-06-12,,week before expiry (2025-06-20),roll_week_before,expiry 2025-06-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2025-06-13,,week before expiry (2025-06-20),roll_week_before,expiry 2025-06-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2025-06-16,,futures roll week (quarterly expiry 2025-06-20),roll_week,expiry 2025-06-20,rule_derived,Mon-Fri of expiry week
+2025-06-17,,futures roll week (quarterly expiry 2025-06-20),roll_week,expiry 2025-06-20,rule_derived,Mon-Fri of expiry week
+2025-06-18,14:00,FOMC decision,fomc,2025-06-17/18,official,
+2025-06-18,,market day before holiday,holiday_eve,eve of Juneteenth (observed) 2025-06-19,web_verified,
+2025-06-18,,futures roll week (quarterly expiry 2025-06-20),roll_week,expiry 2025-06-20,rule_derived,Mon-Fri of expiry week
+2025-06-20,,futures roll week (quarterly expiry 2025-06-20),roll_week,expiry 2025-06-20,rule_derived,Mon-Fri of expiry week
+2025-07-03,08:30,Employment Situation,nfp,2025-06,official,
+2025-07-03,,market day before holiday,holiday_eve,eve of Independence Day (observed) 2025-07-04,rule_derived,
+2025-07-15,08:30,CPI,cpi,2025-06,official,
+2025-07-30,14:00,FOMC decision,fomc,2025-07-29/30,official,
+2025-08-01,08:30,Employment Situation,nfp,2025-07,official,
+2025-08-12,08:30,CPI,cpi,2025-07,official,
+2025-08-22,notation,FOMC notation vote,fomc_unscheduled,2025-08-22,official,longer-run goals statement
+2025-08-29,,market day before holiday,holiday_eve,eve of Labor Day 2025-09-01,rule_derived,
+2025-09-05,08:30,Employment Situation,nfp,2025-08,official,
+2025-09-08,,week before expiry (2025-09-19),roll_week_before,expiry 2025-09-19,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2025-09-09,,week before expiry (2025-09-19),roll_week_before,expiry 2025-09-19,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2025-09-10,,week before expiry (2025-09-19),roll_week_before,expiry 2025-09-19,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2025-09-11,08:30,CPI,cpi,2025-08,official,
+2025-09-11,,week before expiry (2025-09-19),roll_week_before,expiry 2025-09-19,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2025-09-12,,week before expiry (2025-09-19),roll_week_before,expiry 2025-09-19,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2025-09-15,,futures roll week (quarterly expiry 2025-09-19),roll_week,expiry 2025-09-19,rule_derived,Mon-Fri of expiry week
+2025-09-16,,futures roll week (quarterly expiry 2025-09-19),roll_week,expiry 2025-09-19,rule_derived,Mon-Fri of expiry week
+2025-09-17,14:00,FOMC decision,fomc,2025-09-16/17,official,
+2025-09-17,,futures roll week (quarterly expiry 2025-09-19),roll_week,expiry 2025-09-19,rule_derived,Mon-Fri of expiry week
+2025-09-18,,futures roll week (quarterly expiry 2025-09-19),roll_week,expiry 2025-09-19,rule_derived,Mon-Fri of expiry week
+2025-09-19,,futures roll week (quarterly expiry 2025-09-19),roll_week,expiry 2025-09-19,rule_derived,Mon-Fri of expiry week
+2025-10-24,08:30,CPI,cpi,2025-09,official,
+2025-10-29,14:00,FOMC decision,fomc,2025-10-28/29,official,
+2025-11-20,08:30,Employment Situation,nfp,2025-09,official,moved by 2025 funding lapse
+2025-11-26,,market day before holiday,holiday_eve,eve of Thanksgiving Day 2025-11-27,rule_derived,
+2025-12-08,,week before expiry (2025-12-19),roll_week_before,expiry 2025-12-19,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2025-12-09,,week before expiry (2025-12-19),roll_week_before,expiry 2025-12-19,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2025-12-10,14:00,FOMC decision,fomc,2025-12-09/10,official,
+2025-12-10,,week before expiry (2025-12-19),roll_week_before,expiry 2025-12-19,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2025-12-11,,week before expiry (2025-12-19),roll_week_before,expiry 2025-12-19,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2025-12-12,,week before expiry (2025-12-19),roll_week_before,expiry 2025-12-19,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2025-12-15,,futures roll week (quarterly expiry 2025-12-19),roll_week,expiry 2025-12-19,rule_derived,Mon-Fri of expiry week
+2025-12-16,08:30,Employment Situation,nfp,2025-11,official,
+2025-12-16,,futures roll week (quarterly expiry 2025-12-19),roll_week,expiry 2025-12-19,rule_derived,Mon-Fri of expiry week
+2025-12-17,,futures roll week (quarterly expiry 2025-12-19),roll_week,expiry 2025-12-19,rule_derived,Mon-Fri of expiry week
+2025-12-18,08:30,CPI,cpi,2025-11,official,
+2025-12-18,,futures roll week (quarterly expiry 2025-12-19),roll_week,expiry 2025-12-19,rule_derived,Mon-Fri of expiry week
+2025-12-19,,futures roll week (quarterly expiry 2025-12-19),roll_week,expiry 2025-12-19,rule_derived,Mon-Fri of expiry week
+2025-12-24,,market day before holiday,holiday_eve,eve of Christmas Day (observed) 2025-12-25,rule_derived,
+2025-12-31,,market day before holiday,holiday_eve,eve of New Year's Day 2026-01-01,nyse_2026_2028_checked,
+2026-01-09,08:30,Employment Situation,nfp,2025-12,official,
+2026-01-13,08:30,CPI,cpi,2025-12,official,
+2026-01-16,,market day before holiday,holiday_eve,eve of Martin Luther King Jr. Day 2026-01-19,nyse_2026_2028_checked,
+2026-01-28,14:00,FOMC decision,fomc,2026-01-27/28,official,
+2026-02-11,08:30,Employment Situation,nfp,2026-01,official,
+2026-02-13,08:30,CPI,cpi,2026-01,official,
+2026-02-13,,market day before holiday,holiday_eve,eve of Washington's Birthday 2026-02-16,nyse_2026_2028_checked,
+2026-03-06,08:30,Employment Situation,nfp,2026-02,official,
+2026-03-09,,week before expiry (2026-03-20),roll_week_before,expiry 2026-03-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2026-03-10,,week before expiry (2026-03-20),roll_week_before,expiry 2026-03-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2026-03-11,08:30,CPI,cpi,2026-02,official,
+2026-03-11,,week before expiry (2026-03-20),roll_week_before,expiry 2026-03-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2026-03-12,,week before expiry (2026-03-20),roll_week_before,expiry 2026-03-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2026-03-13,,week before expiry (2026-03-20),roll_week_before,expiry 2026-03-20,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2026-03-16,,futures roll week (quarterly expiry 2026-03-20),roll_week,expiry 2026-03-20,rule_derived,Mon-Fri of expiry week
+2026-03-17,,futures roll week (quarterly expiry 2026-03-20),roll_week,expiry 2026-03-20,rule_derived,Mon-Fri of expiry week
+2026-03-18,14:00,FOMC decision,fomc,2026-03-17/18,official,
+2026-03-18,,futures roll week (quarterly expiry 2026-03-20),roll_week,expiry 2026-03-20,rule_derived,Mon-Fri of expiry week
+2026-03-19,,futures roll week (quarterly expiry 2026-03-20),roll_week,expiry 2026-03-20,rule_derived,Mon-Fri of expiry week
+2026-03-20,,futures roll week (quarterly expiry 2026-03-20),roll_week,expiry 2026-03-20,rule_derived,Mon-Fri of expiry week
+2026-04-02,,market day before holiday,holiday_eve,eve of Good Friday 2026-04-03,nyse_2026_2028_checked,
+2026-04-03,08:30,Employment Situation,nfp,2026-03,official,
+2026-04-10,08:30,CPI,cpi,2026-03,official,
+2026-04-29,14:00,FOMC decision,fomc,2026-04-28/29,official,
+2026-05-08,08:30,Employment Situation,nfp,2026-04,official,
+2026-05-12,08:30,CPI,cpi,2026-04,official,
+2026-05-22,,market day before holiday,holiday_eve,eve of Memorial Day 2026-05-25,nyse_2026_2028_checked,
+2026-06-05,08:30,Employment Situation,nfp,2026-05,official,
+2026-06-08,,week before expiry (2026-06-18),roll_week_before,expiry 2026-06-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2026-06-09,,week before expiry (2026-06-18),roll_week_before,expiry 2026-06-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2026-06-10,08:30,CPI,cpi,2026-05,official,
+2026-06-10,,week before expiry (2026-06-18),roll_week_before,expiry 2026-06-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2026-06-11,,week before expiry (2026-06-18),roll_week_before,expiry 2026-06-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2026-06-12,,week before expiry (2026-06-18),roll_week_before,expiry 2026-06-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2026-06-15,,futures roll week (quarterly expiry 2026-06-18),roll_week,expiry 2026-06-18,rule_derived,Mon-Fri of expiry week
+2026-06-16,,futures roll week (quarterly expiry 2026-06-18),roll_week,expiry 2026-06-18,rule_derived,Mon-Fri of expiry week
+2026-06-17,14:00,FOMC decision,fomc,2026-06-16/17,official,
+2026-06-17,,futures roll week (quarterly expiry 2026-06-18),roll_week,expiry 2026-06-18,rule_derived,Mon-Fri of expiry week
+2026-06-18,,market day before holiday,holiday_eve,eve of Juneteenth (observed) 2026-06-19,nyse_2026_2028_checked,
+2026-06-18,,futures roll week (quarterly expiry 2026-06-18),roll_week,expiry 2026-06-18,rule_derived,Mon-Fri of expiry week
+2026-07-02,08:30,Employment Situation,nfp,2026-06,official,
+2026-07-02,,market day before holiday,holiday_eve,eve of Independence Day (observed) 2026-07-03,nyse_2026_2028_checked,
+2026-07-14,08:30,CPI,cpi,2026-06,official,
+2026-07-29,14:00,FOMC decision,fomc,2026-07-28/29,official,
+2026-08-07,08:30,Employment Situation,nfp,2026-07,official,
+2026-08-12,08:30,CPI,cpi,2026-07,official,
+2026-09-04,08:30,Employment Situation,nfp,2026-08,official,
+2026-09-04,,market day before holiday,holiday_eve,eve of Labor Day 2026-09-07,nyse_2026_2028_checked,
+2026-09-07,,week before expiry (2026-09-18),roll_week_before,expiry 2026-09-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2026-09-08,,week before expiry (2026-09-18),roll_week_before,expiry 2026-09-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2026-09-09,,week before expiry (2026-09-18),roll_week_before,expiry 2026-09-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2026-09-10,,week before expiry (2026-09-18),roll_week_before,expiry 2026-09-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2026-09-11,08:30,CPI,cpi,2026-08,official,
+2026-09-11,,week before expiry (2026-09-18),roll_week_before,expiry 2026-09-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2026-09-14,,futures roll week (quarterly expiry 2026-09-18),roll_week,expiry 2026-09-18,rule_derived,Mon-Fri of expiry week
+2026-09-15,,futures roll week (quarterly expiry 2026-09-18),roll_week,expiry 2026-09-18,rule_derived,Mon-Fri of expiry week
+2026-09-16,14:00,FOMC decision,fomc,2026-09-15/16,official,
+2026-09-16,,futures roll week (quarterly expiry 2026-09-18),roll_week,expiry 2026-09-18,rule_derived,Mon-Fri of expiry week
+2026-09-17,,futures roll week (quarterly expiry 2026-09-18),roll_week,expiry 2026-09-18,rule_derived,Mon-Fri of expiry week
+2026-09-18,,futures roll week (quarterly expiry 2026-09-18),roll_week,expiry 2026-09-18,rule_derived,Mon-Fri of expiry week
+2026-10-02,08:30,Employment Situation,nfp,2026-09,official,
+2026-10-14,08:30,CPI,cpi,2026-09,official,
+2026-10-28,14:00,FOMC decision,fomc,2026-10-27/28,official,
+2026-11-06,08:30,Employment Situation,nfp,2026-10,official,
+2026-11-10,08:30,CPI,cpi,2026-10,official,
+2026-11-25,,market day before holiday,holiday_eve,eve of Thanksgiving Day 2026-11-26,nyse_2026_2028_checked,
+2026-12-04,08:30,Employment Situation,nfp,2026-11,official,
+2026-12-07,,week before expiry (2026-12-18),roll_week_before,expiry 2026-12-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2026-12-08,,week before expiry (2026-12-18),roll_week_before,expiry 2026-12-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2026-12-09,14:00,FOMC decision,fomc,2026-12-08/09,official,
+2026-12-09,,week before expiry (2026-12-18),roll_week_before,expiry 2026-12-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2026-12-10,08:30,CPI,cpi,2026-11,official,
+2026-12-10,,week before expiry (2026-12-18),roll_week_before,expiry 2026-12-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2026-12-11,,week before expiry (2026-12-18),roll_week_before,expiry 2026-12-18,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2026-12-14,,futures roll week (quarterly expiry 2026-12-18),roll_week,expiry 2026-12-18,rule_derived,Mon-Fri of expiry week
+2026-12-15,,futures roll week (quarterly expiry 2026-12-18),roll_week,expiry 2026-12-18,rule_derived,Mon-Fri of expiry week
+2026-12-16,,futures roll week (quarterly expiry 2026-12-18),roll_week,expiry 2026-12-18,rule_derived,Mon-Fri of expiry week
+2026-12-17,,futures roll week (quarterly expiry 2026-12-18),roll_week,expiry 2026-12-18,rule_derived,Mon-Fri of expiry week
+2026-12-18,,futures roll week (quarterly expiry 2026-12-18),roll_week,expiry 2026-12-18,rule_derived,Mon-Fri of expiry week
+2026-12-24,,market day before holiday,holiday_eve,eve of Christmas Day (observed) 2026-12-25,nyse_2026_2028_checked,
+2026-12-31,,market day before holiday,holiday_eve,eve of New Year's Day 2027-01-01,nyse_2026_2028_checked,
+2027-01-08,08:30,Employment Situation,nfp,2026-12,official,
+2027-01-13,08:30,CPI,cpi,2026-12,official,
+2027-01-15,,market day before holiday,holiday_eve,eve of Martin Luther King Jr. Day 2027-01-18,nyse_2026_2028_checked,
+2027-02-05,08:30,Employment Situation,nfp,2027-01,official,
+2027-02-11,08:30,CPI,cpi,2027-01,official,
+2027-02-12,,market day before holiday,holiday_eve,eve of Washington's Birthday 2027-02-15,nyse_2026_2028_checked,
+2027-03-05,08:30,Employment Situation,nfp,2027-02,official,
+2027-03-08,,week before expiry (2027-03-19),roll_week_before,expiry 2027-03-19,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2027-03-09,,week before expiry (2027-03-19),roll_week_before,expiry 2027-03-19,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2027-03-10,08:30,CPI,cpi,2027-02,official,
+2027-03-10,,week before expiry (2027-03-19),roll_week_before,expiry 2027-03-19,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2027-03-11,,week before expiry (2027-03-19),roll_week_before,expiry 2027-03-19,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2027-03-12,,week before expiry (2027-03-19),roll_week_before,expiry 2027-03-19,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2027-03-15,,futures roll week (quarterly expiry 2027-03-19),roll_week,expiry 2027-03-19,rule_derived,Mon-Fri of expiry week
+2027-03-16,,futures roll week (quarterly expiry 2027-03-19),roll_week,expiry 2027-03-19,rule_derived,Mon-Fri of expiry week
+2027-03-17,,futures roll week (quarterly expiry 2027-03-19),roll_week,expiry 2027-03-19,rule_derived,Mon-Fri of expiry week
+2027-03-18,,futures roll week (quarterly expiry 2027-03-19),roll_week,expiry 2027-03-19,rule_derived,Mon-Fri of expiry week
+2027-03-19,,futures roll week (quarterly expiry 2027-03-19),roll_week,expiry 2027-03-19,rule_derived,Mon-Fri of expiry week
+2027-03-25,,market day before holiday,holiday_eve,eve of Good Friday 2027-03-26,nyse_2026_2028_checked,
+2027-04-02,08:30,Employment Situation,nfp,2027-03,official,
+2027-04-13,08:30,CPI,cpi,2027-03,official,
+2027-05-07,08:30,Employment Situation,nfp,2027-04,official,
+2027-05-12,08:30,CPI,cpi,2027-04,official,
+2027-05-28,,market day before holiday,holiday_eve,eve of Memorial Day 2027-05-31,nyse_2026_2028_checked,
+2027-06-04,08:30,Employment Situation,nfp,2027-05,official,
+2027-06-07,,week before expiry (2027-06-17),roll_week_before,expiry 2027-06-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2027-06-08,,week before expiry (2027-06-17),roll_week_before,expiry 2027-06-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2027-06-09,,week before expiry (2027-06-17),roll_week_before,expiry 2027-06-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2027-06-10,08:30,CPI,cpi,2027-05,official,
+2027-06-10,,week before expiry (2027-06-17),roll_week_before,expiry 2027-06-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2027-06-11,,week before expiry (2027-06-17),roll_week_before,expiry 2027-06-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2027-06-14,,futures roll week (quarterly expiry 2027-06-17),roll_week,expiry 2027-06-17,rule_derived,Mon-Fri of expiry week
+2027-06-15,,futures roll week (quarterly expiry 2027-06-17),roll_week,expiry 2027-06-17,rule_derived,Mon-Fri of expiry week
+2027-06-16,,futures roll week (quarterly expiry 2027-06-17),roll_week,expiry 2027-06-17,rule_derived,Mon-Fri of expiry week
+2027-06-17,,market day before holiday,holiday_eve,eve of Juneteenth (observed) 2027-06-18,nyse_2026_2028_checked,
+2027-06-17,,futures roll week (quarterly expiry 2027-06-17),roll_week,expiry 2027-06-17,rule_derived,Mon-Fri of expiry week
+2027-07-02,08:30,Employment Situation,nfp,2027-06,official,
+2027-07-02,,market day before holiday,holiday_eve,eve of Independence Day (observed) 2027-07-05,nyse_2026_2028_checked,
+2027-07-14,08:30,CPI,cpi,2027-06,official,
+2027-08-06,08:30,Employment Situation,nfp,2027-07,official,
+2027-08-11,08:30,CPI,cpi,2027-07,official,
+2027-09-03,08:30,Employment Situation,nfp,2027-08,official,
+2027-09-03,,market day before holiday,holiday_eve,eve of Labor Day 2027-09-06,nyse_2026_2028_checked,
+2027-09-06,,week before expiry (2027-09-17),roll_week_before,expiry 2027-09-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2027-09-07,,week before expiry (2027-09-17),roll_week_before,expiry 2027-09-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2027-09-08,,week before expiry (2027-09-17),roll_week_before,expiry 2027-09-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2027-09-09,,week before expiry (2027-09-17),roll_week_before,expiry 2027-09-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2027-09-10,,week before expiry (2027-09-17),roll_week_before,expiry 2027-09-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2027-09-13,,futures roll week (quarterly expiry 2027-09-17),roll_week,expiry 2027-09-17,rule_derived,Mon-Fri of expiry week
+2027-09-14,08:30,CPI,cpi,2027-08,official,
+2027-09-14,,futures roll week (quarterly expiry 2027-09-17),roll_week,expiry 2027-09-17,rule_derived,Mon-Fri of expiry week
+2027-09-15,,futures roll week (quarterly expiry 2027-09-17),roll_week,expiry 2027-09-17,rule_derived,Mon-Fri of expiry week
+2027-09-16,,futures roll week (quarterly expiry 2027-09-17),roll_week,expiry 2027-09-17,rule_derived,Mon-Fri of expiry week
+2027-09-17,,futures roll week (quarterly expiry 2027-09-17),roll_week,expiry 2027-09-17,rule_derived,Mon-Fri of expiry week
+2027-10-08,08:30,Employment Situation,nfp,2027-09,official,
+2027-10-14,08:30,CPI,cpi,2027-09,official,
+2027-11-05,08:30,Employment Situation,nfp,2027-10,official,
+2027-11-10,08:30,CPI,cpi,2027-10,official,
+2027-11-24,,market day before holiday,holiday_eve,eve of Thanksgiving Day 2027-11-25,nyse_2026_2028_checked,
+2027-12-03,08:30,Employment Situation,nfp,2027-11,official,
+2027-12-06,,week before expiry (2027-12-17),roll_week_before,expiry 2027-12-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2027-12-07,,week before expiry (2027-12-17),roll_week_before,expiry 2027-12-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2027-12-08,,week before expiry (2027-12-17),roll_week_before,expiry 2027-12-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2027-12-09,,week before expiry (2027-12-17),roll_week_before,expiry 2027-12-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2027-12-10,08:30,CPI,cpi,2027-11,official,
+2027-12-10,,week before expiry (2027-12-17),roll_week_before,expiry 2027-12-17,rule_derived,switch; ICT's 093 says rollover week is the expiry week
+2027-12-13,,futures roll week (quarterly expiry 2027-12-17),roll_week,expiry 2027-12-17,rule_derived,Mon-Fri of expiry week
+2027-12-14,,futures roll week (quarterly expiry 2027-12-17),roll_week,expiry 2027-12-17,rule_derived,Mon-Fri of expiry week
+2027-12-15,,futures roll week (quarterly expiry 2027-12-17),roll_week,expiry 2027-12-17,rule_derived,Mon-Fri of expiry week
+2027-12-16,,futures roll week (quarterly expiry 2027-12-17),roll_week,expiry 2027-12-17,rule_derived,Mon-Fri of expiry week
+2027-12-17,,futures roll week (quarterly expiry 2027-12-17),roll_week,expiry 2027-12-17,rule_derived,Mon-Fri of expiry week
+2027-12-23,,market day before holiday,holiday_eve,eve of Christmas Day (observed) 2027-12-24,nyse_2026_2028_checked,
+2016-01-15,08:30,Advance Retail Sales,retail,2015-12,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2016-01-15,08:30,PPI,ppi,2015-12,official_2src,BLS PPI archive (Dec 2015 row) + ALFRED PPIFIS vintage
+2016-01-29,08:30,GDP,gdp_adv,2015Q4,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 4th quarter and annual 2015 (advance estimate)
+2016-02-01,08:30,Personal Income and Outlays (PCE),pce,December 2015,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; December 2015
+2016-02-12,08:30,Advance Retail Sales,retail,2016-01,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2016-02-17,08:30,PPI,ppi,2016-01,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2016-02-26,08:30,GDP,gdp_2nd,2015Q4,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 4th quarter and annual 2015 (second estimate)
+2016-02-26,10:00,Personal Income and Outlays (PCE),pce,January 2016,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; January 2016
+2016-03-15,08:30,Advance Retail Sales,retail,2016-02,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2016-03-15,08:30,PPI,ppi,2016-02,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2016-03-17,10:00,JOLTS,jolts,2016-01,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2016-03-25,08:30,GDP,gdp_3rd,2015Q4,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 4th quarter and annual 2015 (third estimate); Corporate Profits; 4th quarter and annual 2015
+2016-03-28,08:30,Personal Income and Outlays (PCE),pce,February 2016,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; February 2016
+2016-04-05,10:00,JOLTS,jolts,2016-02,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2016-04-13,08:30,Advance Retail Sales,retail,2016-03,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2016-04-13,08:30,PPI,ppi,2016-03,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2016-04-28,08:30,GDP,gdp_adv,2016Q1,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 1st quarter 2016 (advance estimate)
+2016-04-29,08:30,Personal Income and Outlays (PCE),pce,March 2016,official_2src,"BEA archive + ALFRED vintage; time not stated in archive, 08:30 assumed | Personal Income and Outlays; March 2016"
+2016-05-10,10:00,JOLTS,jolts,2016-03,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2016-05-13,08:30,Advance Retail Sales,retail,2016-04,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2016-05-13,08:30,PPI,ppi,2016-04,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2016-05-27,08:30,GDP,gdp_2nd,2016Q1,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 1st quarter 2016 (second estimate); Corporate Profits; 1st quarter 2016 (preliminary estimate)
+2016-05-31,08:30,Personal Income and Outlays (PCE),pce,April 2016,official_2src,"BEA archive + ALFRED vintage; time not stated in archive, 08:30 assumed | Personal Income and Outlays; April 2016"
+2016-06-08,10:00,JOLTS,jolts,2016-04,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2016-06-14,08:30,Advance Retail Sales,retail,2016-05,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2016-06-15,08:30,PPI,ppi,2016-05,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2016-06-28,08:30,GDP,gdp_3rd,2016Q1,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 1st quarter 2016 (third estimate); Corporate Profits; 1st quarter 2016 (revised estimate)
+2016-06-29,08:30,Personal Income and Outlays (PCE),pce,May 2016,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; May 2016
+2016-07-12,10:00,JOLTS,jolts,2016-05,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2016-07-14,08:30,PPI,ppi,2016-06,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2016-07-15,08:30,Advance Retail Sales,retail,2016-06,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2016-07-29,08:30,GDP,gdp_adv,2016Q2,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 2nd quarter 2016 (advance estimate)
+2016-08-02,08:30,Personal Income and Outlays (PCE),pce,June 2016,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; June 2016
+2016-08-10,10:00,JOLTS,jolts,2016-06,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2016-08-12,08:30,Advance Retail Sales,retail,2016-07,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2016-08-12,08:30,PPI,ppi,2016-07,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2016-08-26,08:30,GDP,gdp_2nd,2016Q2,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 2nd quarter 2016 (second estimate); Corporate Profits; 2nd quarter 2016 (preliminary estimate)
+2016-08-29,08:30,Personal Income and Outlays (PCE),pce,July 2016,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; July 2016
+2016-09-07,10:00,JOLTS,jolts,2016-07,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2016-09-15,08:30,Advance Retail Sales,retail,2016-08,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2016-09-15,08:30,PPI,ppi,2016-08,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2016-09-29,08:30,GDP,gdp_3rd,2016Q2,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 2nd quarter 2016 (third estimate); Corporate Profits; 2nd quarter 2016 (revised estimate)
+2016-09-30,08:30,Personal Income and Outlays (PCE),pce,August 2016,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; August 2016
+2016-10-12,10:00,JOLTS,jolts,2016-08,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2016-10-14,08:30,Advance Retail Sales,retail,2016-09,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2016-10-14,08:30,PPI,ppi,2016-09,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2016-10-28,08:30,GDP,gdp_adv,2016Q3,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 3rd quarter 2016 (advance estimate)
+2016-10-31,08:30,Personal Income and Outlays (PCE),pce,September 2016,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; September 2016
+2016-11-08,10:00,JOLTS,jolts,2016-09,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2016-11-15,08:30,Advance Retail Sales,retail,2016-10,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2016-11-16,08:30,PPI,ppi,2016-10,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2016-11-29,08:30,GDP,gdp_2nd,2016Q3,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 3rd quarter 2016 (second estimate); Corporate Profits; 3rd quarter 2016 (preliminary estimate)
+2016-11-30,08:30,Personal Income and Outlays (PCE),pce,October 2016,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; October 2016
+2016-12-07,10:00,JOLTS,jolts,2016-10,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2016-12-14,08:30,Advance Retail Sales,retail,2016-11,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2016-12-14,08:30,PPI,ppi,2016-11,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2016-12-22,08:30,GDP,gdp_3rd,2016Q3,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 3rd quarter 2016 (third estimate); Corporate Profits; 3rd quarter 2016 (revised estimate)
+2016-12-22,10:00,Personal Income and Outlays (PCE),pce,November 2016,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; November 2016
+2017-01-10,10:00,JOLTS,jolts,2016-11,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2017-01-13,08:30,Advance Retail Sales,retail,2016-12,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2017-01-13,08:30,PPI,ppi,2016-12,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2017-01-27,08:30,GDP,gdp_adv,2016Q4,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 4th quarter and annual 2016 (advance estimate)
+2017-01-30,08:30,Personal Income and Outlays (PCE),pce,December 2016,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; December 2016
+2017-02-07,10:00,JOLTS,jolts,2016-12,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2017-02-14,08:30,PPI,ppi,2017-01,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2017-02-15,08:30,Advance Retail Sales,retail,2017-01,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2017-02-28,08:30,GDP,gdp_2nd,2016Q4,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 4th quarter and annual 2016 (second estimate)
+2017-03-01,08:30,Personal Income and Outlays (PCE),pce,January 2017,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; January 2017
+2017-03-14,08:30,PPI,ppi,2017-02,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2017-03-15,08:30,Advance Retail Sales,retail,2017-02,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2017-03-16,10:00,JOLTS,jolts,2017-01,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2017-03-30,08:30,GDP,gdp_3rd,2016Q4,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 4th quarter and annual 2016 (third estimate); Corporate Profits; 4th quarter and annual 2016
+2017-03-31,08:30,Personal Income and Outlays (PCE),pce,February 2017,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; February 2017
+2017-04-11,10:00,JOLTS,jolts,2017-02,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2017-04-13,08:30,PPI,ppi,2017-03,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2017-04-14,08:30,Advance Retail Sales,retail,2017-03,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2017-04-28,08:30,GDP,gdp_adv,2017Q1,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 1st quarter 2017 (advance estimate)
+2017-05-01,08:30,Personal Income and Outlays (PCE),pce,March 2017,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; March 2017
+2017-05-09,10:00,JOLTS,jolts,2017-03,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2017-05-11,08:30,PPI,ppi,2017-04,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2017-05-12,08:30,Advance Retail Sales,retail,2017-04,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2017-05-26,08:30,GDP,gdp_2nd,2017Q1,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 1st quarter 2017 (second estimate); Corporate Profits; 1st quarter 2017 (preliminary estimate)
+2017-05-30,08:30,Personal Income and Outlays (PCE),pce,April 2017,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; April 2017
+2017-06-06,10:00,JOLTS,jolts,2017-04,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2017-06-13,08:30,PPI,ppi,2017-05,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2017-06-14,08:30,Advance Retail Sales,retail,2017-05,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2017-06-29,08:30,GDP,gdp_3rd,2017Q1,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 1st quarter 2017 (third estimate); Corporate Profits; 1st quarter 2017 (revised estimate)
+2017-06-30,08:30,Personal Income and Outlays (PCE),pce,May 2017,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; May 2017
+2017-07-11,10:00,JOLTS,jolts,2017-05,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2017-07-13,08:30,PPI,ppi,2017-06,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2017-07-14,08:30,Advance Retail Sales,retail,2017-06,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2017-07-28,08:30,GDP,gdp_adv,2017Q2,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 2nd quarter 2017 (advance estimate); and annual update
+2017-08-01,08:30,Personal Income and Outlays (PCE),pce,June 2017; Annual Update 2014 through May 2017,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; June 2017; Annual Update 2014 through May 2017
+2017-08-08,10:00,JOLTS,jolts,2017-06,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2017-08-10,08:30,PPI,ppi,2017-07,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2017-08-15,08:30,Advance Retail Sales,retail,2017-07,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2017-08-30,08:30,GDP,gdp_2nd,2017Q2,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 2nd quarter 2017 (second estimate); Corporate Profits; 2nd quarter 2017 (preliminary estimate)
+2017-08-31,08:30,Personal Income and Outlays (PCE),pce,July 2017,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; July 2017
+2017-09-12,10:00,JOLTS,jolts,2017-07,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2017-09-13,08:30,PPI,ppi,2017-08,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2017-09-15,08:30,Advance Retail Sales,retail,2017-08,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2017-09-28,08:30,GDP,gdp_3rd,2017Q2,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 2nd quarter 2017 (third estimate); Corporate Profits; 2nd quarter 2017 (revised estimate)
+2017-09-29,08:30,Personal Income and Outlays (PCE),pce,August 2017,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; August 2017
+2017-10-11,10:00,JOLTS,jolts,2017-08,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2017-10-12,08:30,PPI,ppi,2017-09,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2017-10-13,08:30,Advance Retail Sales,retail,2017-09,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2017-10-27,08:30,GDP,gdp_adv,2017Q3,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 3rd quarter 2017 (advance estimate)
+2017-10-30,08:30,Personal Income and Outlays (PCE),pce,September 2017,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; September 2017
+2017-11-07,10:00,JOLTS,jolts,2017-09,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2017-11-14,08:30,PPI,ppi,2017-10,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2017-11-15,08:30,Advance Retail Sales,retail,2017-10,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2017-11-29,08:30,GDP,gdp_2nd,2017Q3,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 3rd quarter 2017 (second estimate); Corporate Profits; 3rd quarter 2017 (preliminary estimate)
+2017-11-30,08:30,Personal Income and Outlays (PCE),pce,October 2017,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; October 2017
+2017-12-11,10:00,JOLTS,jolts,2017-10,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2017-12-12,08:30,PPI,ppi,2017-11,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2017-12-14,08:30,Advance Retail Sales,retail,2017-11,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2017-12-21,08:30,GDP,gdp_3rd,2017Q3,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 3rd quarter 2017 (third estimate); Corporate Profits; 3rd quarter 2017 (revised estimate)
+2017-12-22,08:30,Personal Income and Outlays (PCE),pce,November 2017,official_2src,BEA archive + ALFRED vintage | Personal Income And Outlays;  November 2017
+2018-01-09,10:00,JOLTS,jolts,2017-11,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2018-01-11,08:30,PPI,ppi,2017-12,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2018-01-12,08:30,Advance Retail Sales,retail,2017-12,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2018-01-26,08:30,GDP,gdp_adv,2017Q4,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 4th quarter and annual 2017 (advance estimate)
+2018-01-29,08:30,Personal Income and Outlays (PCE),pce,December 2017,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; December 2017
+2018-02-06,10:00,JOLTS,jolts,2017-12,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2018-02-14,08:30,Advance Retail Sales,retail,2018-01,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2018-02-15,08:30,PPI,ppi,2018-01,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2018-02-28,08:30,GDP,gdp_2nd,2017Q4,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 4th quarter and annual 2017 (second estimate)
+2018-03-01,08:30,Personal Income and Outlays (PCE),pce,January 2018,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; January 2018
+2018-03-14,08:30,Advance Retail Sales,retail,2018-02,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2018-03-14,08:30,PPI,ppi,2018-02,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2018-03-16,10:00,JOLTS,jolts,2018-01,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2018-03-28,08:30,GDP,gdp_3rd,2017Q4,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 4th quarter and annual 2017 (third estimate); Corporate Profits; 4th quarter and annual 2017
+2018-03-29,08:30,Personal Income and Outlays (PCE),pce,February 2018,official_2src,"BEA archive + ALFRED vintage; time not stated in archive, 08:30 assumed | Personal Income and Outlays; February 2018"
+2018-04-10,08:30,PPI,ppi,2018-03,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2018-04-13,10:00,JOLTS,jolts,2018-02,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2018-04-16,08:30,Advance Retail Sales,retail,2018-03,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2018-04-27,08:30,GDP,gdp_adv,2018Q1,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 1st quarter 2018 (advance estimate)
+2018-04-30,08:30,Personal Income and Outlays (PCE),pce,March 2018,official_2src,"BEA archive + ALFRED vintage; time not stated in archive, 08:30 assumed | Personal Income and Outlays; March 2018"
+2018-05-08,10:00,JOLTS,jolts,2018-03,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2018-05-09,08:30,PPI,ppi,2018-04,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2018-05-15,08:30,Advance Retail Sales,retail,2018-04,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2018-05-30,08:30,GDP,gdp_2nd,2018Q1,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product: First Quarter 2018 (Second Estimate)
+2018-05-31,08:30,Personal Income and Outlays (PCE),pce,April 2018,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; April 2018
+2018-06-05,10:00,JOLTS,jolts,2018-04,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2018-06-13,08:30,PPI,ppi,2018-05,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2018-06-14,08:30,Advance Retail Sales,retail,2018-05,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2018-06-28,08:30,GDP,gdp_3rd,2018Q1,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product: First Quarter 2018 (Third Estimate)
+2018-06-29,08:30,Personal Income and Outlays (PCE),pce,May 2018,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; May 2018
+2018-07-10,10:00,JOLTS,jolts,2018-05,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2018-07-11,08:30,PPI,ppi,2018-06,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2018-07-16,08:30,Advance Retail Sales,retail,2018-06,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2018-07-27,08:30,GDP,gdp_adv,2018Q2,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 2nd quarter 2018 (advance estimate); and comprehensive update
+2018-07-31,08:30,Personal Income and Outlays (PCE),pce,June 2018,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; June 2018
+2018-08-07,10:00,JOLTS,jolts,2018-06,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2018-08-09,08:30,PPI,ppi,2018-07,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2018-08-15,08:30,Advance Retail Sales,retail,2018-07,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2018-08-29,08:30,GDP,gdp_2nd,2018Q2,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product: Second Quarter 2018 (Second Estimate); Corporate Profits: Second Quarter 2018 (Preliminary Estimate)
+2018-08-30,08:30,Personal Income and Outlays (PCE),pce,July 2018,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; July 2018
+2018-09-11,10:00,JOLTS,jolts,2018-07,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2018-09-12,08:30,PPI,ppi,2018-08,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2018-09-14,08:30,Advance Retail Sales,retail,2018-08,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2018-09-27,08:30,GDP,gdp_3rd,2018Q2,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 2nd quarter 2018 (third estimate); Corporate Profits; 2nd quarter 2018 (revised estimate)
+2018-09-28,08:30,Personal Income and Outlays (PCE),pce,August 2018,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; August 2018
+2018-10-10,08:30,PPI,ppi,2018-09,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2018-10-15,08:30,Advance Retail Sales,retail,2018-09,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2018-10-16,10:00,JOLTS,jolts,2018-08,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2018-10-26,08:30,GDP,gdp_adv,2018Q3,official_corrected,BEA archive date wrong; release text and ALFRED vintage give this date | Gross Domestic Product; 3rd quarter 2018 (advance estimate)
+2018-10-29,08:30,Personal Income and Outlays (PCE),pce,September 2018,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; September 2018
+2018-11-06,10:00,JOLTS,jolts,2018-09,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2018-11-09,08:30,PPI,ppi,2018-10,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2018-11-15,08:30,Advance Retail Sales,retail,2018-10,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2018-11-28,08:30,GDP,gdp_2nd,2018Q3,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Third Quarter 2018 (Second Estimate); Corporate Profits; Third Quarter 2018 (Preliminary Estimate)
+2018-11-29,08:30,Personal Income and Outlays (PCE),pce,October 2018,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; October 2018
+2018-12-10,10:00,JOLTS,jolts,2018-10,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2018-12-11,08:30,PPI,ppi,2018-11,official_2src,BLS PPI archive + ALFRED PPIFIS vintage
+2018-12-14,08:30,Advance Retail Sales,retail,2018-11,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2018-12-21,08:30,GDP,gdp_3rd,2018Q3,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 3rd quarter 2018 (third estimate); Corporate Profits; 3rd quarter 2018 (revised estimate)
+2018-12-21,10:00,Personal Income and Outlays (PCE),pce,November 2018,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; November 2018
+2019-01-08,10:00,JOLTS,jolts,2018-11,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2019-02-12,10:00,JOLTS,jolts,2018-12,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2019-02-14,08:30,Advance Retail Sales,retail,,official_2src,"Census MARTS release-date table + ALFRED RSAFS vintage; funding-lapse catch-up release, reference month not in the table"
+2019-02-28,08:30,GDP,gdp_other,2018Q4,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Fourth Quarter and Annual 2018 (Initial Estimate)
+2019-03-01,08:30,Personal Income and Outlays (PCE),pce,"December 2018; Personal Income, January 2019",official_corrected,BEA archive date wrong; release text and ALFRED vintage give this date | Personal Income and Outlays; December 2018; Personal Income; January 2019
+2019-03-11,08:30,Advance Retail Sales,retail,,official_2src,"Census MARTS release-date table + ALFRED RSAFS vintage; funding-lapse catch-up release, reference month not in the table"
+2019-03-15,10:00,JOLTS,jolts,2019-01,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2019-03-28,08:30,GDP,gdp_3rd,2018Q4,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 4th quarter and annual 2018 (third estimate); Corporate Profits; 4th quarter and annual 2018
+2019-03-29,08:30,Personal Income and Outlays (PCE),pce,"February 2019; Personal Outlays, January 2019",official_2src,BEA archive + ALFRED vintage | Personal Income; February 2019; Personal Outlays; January 2019
+2019-04-01,08:30,Advance Retail Sales,retail,,official_2src,"Census MARTS release-date table + ALFRED RSAFS vintage; funding-lapse catch-up release, reference month not in the table"
+2019-04-09,10:00,JOLTS,jolts,2019-02,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2019-04-18,08:30,Advance Retail Sales,retail,,official_2src,"Census MARTS release-date table + ALFRED RSAFS vintage; funding-lapse catch-up release, reference month not in the table"
+2019-04-26,08:30,GDP,gdp_adv,2019Q1,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; First Quarter 2019 (Advance Estimate)
+2019-04-29,08:30,Personal Income and Outlays (PCE),pce,March 2019,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; March 2019
+2019-05-07,10:00,JOLTS,jolts,2019-03,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2019-05-15,08:30,Advance Retail Sales,retail,2019-04,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2019-05-30,08:30,GDP,gdp_2nd,2019Q1,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 1st quarter 2019 (second estimate); Corporate Profits; 1st quarter 2019 (preliminary estimate)
+2019-05-31,08:30,Personal Income and Outlays (PCE),pce,April 2019,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; April 2019
+2019-06-10,10:00,JOLTS,jolts,2019-04,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2019-06-14,08:30,Advance Retail Sales,retail,2019-05,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2019-06-27,08:30,GDP,gdp_3rd,2019Q1,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; First Quarter 2019 (Third Estimate); Corporate Profits; First Quarter 2019 (Revised Estimate)
+2019-06-28,08:30,Personal Income and Outlays (PCE),pce,May 2019,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; May 2019
+2019-07-09,10:00,JOLTS,jolts,2019-05,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2019-07-16,08:30,Advance Retail Sales,retail,2019-06,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2019-07-26,08:30,GDP,gdp_adv,2019Q2,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Second Quarter 2019 (Advance Estimate) and Annual Update
+2019-07-30,08:30,Personal Income and Outlays (PCE),pce,Personal Income and Outlays: June 2019,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays: June 2019
+2019-08-06,10:00,JOLTS,jolts,2019-06,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2019-08-15,08:30,Advance Retail Sales,retail,2019-07,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2019-08-29,08:30,GDP,gdp_2nd,2019Q2,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Second Quarter 2019 (Second Estimate); Corporate Profits; Second Quarter 2019 (Preliminary Estimate)
+2019-08-30,08:30,Personal Income and Outlays (PCE),pce,July 2019,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; July 2019
+2019-09-10,10:00,JOLTS,jolts,2019-07,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2019-09-13,08:30,Advance Retail Sales,retail,2019-08,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2019-09-26,08:30,GDP,gdp_3rd,2019Q2,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Second Quarter 2019 (Third Estimate); Corporate Profits; Second Quarter 2019 (Revised)
+2019-09-27,08:30,Personal Income and Outlays (PCE),pce,August 2019,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; August 2019
+2019-10-09,10:00,JOLTS,jolts,2019-08,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2019-10-16,08:30,Advance Retail Sales,retail,2019-09,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2019-10-30,08:30,GDP,gdp_adv,2019Q3,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Third Quarter 2019 (Advance Estimate)
+2019-10-31,08:30,Personal Income and Outlays (PCE),pce,September 2019,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; September 2019
+2019-11-05,10:00,JOLTS,jolts,2019-09,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2019-11-15,08:30,Advance Retail Sales,retail,2019-10,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2019-11-27,08:30,GDP,gdp_2nd,2019Q3,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Third Quarter 2019 (Second Estimate); Corporate Profits; Third Quarter 2019 (Preliminary Estimate)
+2019-11-27,10:00,Personal Income and Outlays (PCE),pce,October 2019,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; October 2019
+2019-12-13,08:30,Advance Retail Sales,retail,2019-11,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2019-12-17,10:00,JOLTS,jolts,2019-10,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2019-12-20,08:30,GDP,gdp_3rd,2019Q3,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Third quarter 2019 (third estimate); Corporate Profits; Third quarter 2019 (revised estimate)
+2019-12-20,10:00,Personal Income and Outlays (PCE),pce,November 2019,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; November 2019
+2020-01-16,08:30,Advance Retail Sales,retail,2019-12,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2020-01-17,10:00,JOLTS,jolts,2019-11,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2020-01-30,08:30,GDP,gdp_adv,2019Q4,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Fourth Quarter and Year 2019 (Advance Estimate)
+2020-01-31,08:30,Personal Income and Outlays (PCE),pce,December 2019,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; December 2019
+2020-02-11,10:00,JOLTS,jolts,2019-12,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2020-02-14,08:30,Advance Retail Sales,retail,2020-01,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2020-02-27,08:30,GDP,gdp_2nd,2019Q4,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Fourth Quarter and Year 2019 (Second Estimate)
+2020-02-28,08:30,Personal Income and Outlays (PCE),pce,January 2020,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; January 2020
+2020-03-17,08:30,Advance Retail Sales,retail,2020-02,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2020-03-17,10:00,JOLTS,jolts,2020-01,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2020-03-26,08:30,GDP,gdp_3rd,2019Q4,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Fourth Quarter and Year 2019 (Third Estimate); Corporate Profits; Fourth Quarter and Year 2019
+2020-03-27,08:30,Personal Income and Outlays (PCE),pce,Personal Income and Outlays: February 2020,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays: February 2020
+2020-04-07,10:00,JOLTS,jolts,2020-02,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2020-04-15,08:30,Advance Retail Sales,retail,2020-03,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2020-04-29,08:30,GDP,gdp_adv,2020Q1,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 1st Quarter 2020 (Advance Estimate)
+2020-04-30,08:30,Personal Income and Outlays (PCE),pce,Personal Income and Outlays: March 2020,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays: March 2020
+2020-05-15,08:30,Advance Retail Sales,retail,2020-04,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2020-05-15,10:00,JOLTS,jolts,2020-03,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2020-05-28,08:30,GDP,gdp_2nd,2020Q1,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 1st Quarter 2020 (Second Estimate); Corporate Profits; 1st Quarter 2020 (Preliminary Estimate)
+2020-05-29,08:30,Personal Income and Outlays (PCE),pce,Personal Income and Outlays: April 2020,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays: April 2020
+2020-06-09,10:00,JOLTS,jolts,2020-04,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2020-06-16,08:30,Advance Retail Sales,retail,2020-05,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2020-06-25,08:30,GDP,gdp_3rd,2020Q1,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 1st Quarter 2020 (Third Estimate); Corporate Profits; 1st Quarter 2020 (Revised Estimate)
+2020-06-26,08:30,Personal Income and Outlays (PCE),pce,Personal Income and Outlays: May 2020,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays: May 2020
+2020-07-07,10:00,JOLTS,jolts,2020-05,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2020-07-16,08:30,Advance Retail Sales,retail,2020-06,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2020-07-30,08:30,GDP,gdp_adv,2020Q2,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 2nd Quarter 2020 (Advance Estimate) and Annual Update
+2020-07-31,08:30,Personal Income and Outlays (PCE),pce,June 2020 and Annual Update,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; June 2020 and Annual Update
+2020-08-10,10:00,JOLTS,jolts,2020-06,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2020-08-14,08:30,Advance Retail Sales,retail,2020-07,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2020-08-27,08:30,GDP,gdp_2nd,2020Q2,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 2nd Quarter 2020 (Second Estimate); Corporate Profits; 2nd Quarter 2020 (Preliminary Estimate)
+2020-08-28,08:30,Personal Income and Outlays (PCE),pce,July 2020,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; July 2020
+2020-09-09,10:00,JOLTS,jolts,2020-07,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2020-09-16,08:30,Advance Retail Sales,retail,2020-08,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2020-09-30,08:30,GDP,gdp_3rd,2020Q2,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product (Third Estimate); Corporate Profits (Revised); and GDP by Industry; Second Quarter 2020
+2020-10-01,08:30,Personal Income and Outlays (PCE),pce,August 2020,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; August 2020
+2020-10-06,10:00,JOLTS,jolts,2020-08,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2020-10-16,08:30,Advance Retail Sales,retail,2020-09,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2020-10-29,08:30,GDP,gdp_adv,2020Q3,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Third Quarter 2020  (Advance Estimate)
+2020-10-30,08:30,Personal Income and Outlays (PCE),pce,September 2020,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; September 2020
+2020-11-10,10:00,JOLTS,jolts,2020-09,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2020-11-17,08:30,Advance Retail Sales,retail,2020-10,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2020-11-25,08:30,GDP,gdp_2nd,2020Q3,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Third Quarter 2020 (Second Estimate); Corporate Profits; Third Quarter 2020 (Preliminary Estimate)
+2020-11-25,10:00,Personal Income and Outlays (PCE),pce,October 2020,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; October 2020
+2020-12-09,10:00,JOLTS,jolts,2020-10,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2020-12-16,08:30,Advance Retail Sales,retail,2020-11,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2020-12-22,08:30,GDP,gdp_3rd,2020Q3,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product (Third Estimate); Corporate Profits (Revised); and GDP by Industry; Third Quarter 2020
+2020-12-23,08:30,Personal Income and Outlays (PCE),pce,November 2020,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; November 2020
+2021-01-12,10:00,JOLTS,jolts,2020-11,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2021-01-15,08:30,Advance Retail Sales,retail,2020-12,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2021-01-28,08:30,GDP,gdp_adv,2020Q4,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 4th Quarter and Year 2020 (Advance Estimate)
+2021-01-29,08:30,Personal Income and Outlays (PCE),pce,December 2020,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; December 2020
+2021-02-09,10:00,JOLTS,jolts,2020-12,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2021-02-17,08:30,Advance Retail Sales,retail,2021-01,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2021-02-25,08:30,GDP,gdp_2nd,2020Q4,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Fourth Quarter and Year 2020 (Second Estimate)
+2021-02-26,08:30,Personal Income and Outlays (PCE),pce,January 2021,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; January 2021
+2021-03-11,10:00,JOLTS,jolts,2021-01,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2021-03-16,08:30,Advance Retail Sales,retail,2021-02,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2021-03-25,08:30,GDP,gdp_3rd,2020Q4,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; (Third Estimate); GDP by Industry; and Corporate Profits; Fourth Quarter and Year 2020
+2021-03-26,08:30,Personal Income and Outlays (PCE),pce,February 2021,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; February 2021
+2021-04-06,10:00,JOLTS,jolts,2021-02,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2021-04-15,08:30,Advance Retail Sales,retail,2021-03,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2021-04-29,08:30,GDP,gdp_adv,2021Q1,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; First Quarter 2021 (Advance Estimate)
+2021-04-30,08:30,Personal Income and Outlays (PCE),pce,March 2021,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; March 2021
+2021-05-11,10:00,JOLTS,jolts,2021-03,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2021-05-14,08:30,Advance Retail Sales,retail,2021-04,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2021-05-27,08:30,GDP,gdp_2nd,2021Q1,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 1st Quarter 2021 (Second Estimate); Corporate Profits; 1st Quarter 2021 (Preliminary Estimate)
+2021-05-28,08:30,Personal Income and Outlays (PCE),pce,April 2021,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; April 2021
+2021-06-08,10:00,JOLTS,jolts,2021-04,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2021-06-15,08:30,Advance Retail Sales,retail,2021-05,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2021-06-24,08:30,GDP,gdp_3rd,2021Q1,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product (Third Estimate); GDP by Industry; and Corporate Profits (Revised); 1st Quarter 2021
+2021-06-25,08:30,Personal Income and Outlays (PCE),pce,May 2021,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; May 2021
+2021-07-07,10:00,JOLTS,jolts,2021-05,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2021-07-16,08:30,Advance Retail Sales,retail,2021-06,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2021-07-29,08:30,GDP,gdp_adv,2021Q2,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Second Quarter 2021 (Advance Estimate) and Annual Update
+2021-07-30,08:30,Personal Income and Outlays (PCE),pce,June 2021 and Annual Update,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; June 2021 and Annual Update
+2021-08-09,10:00,JOLTS,jolts,2021-06,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2021-08-17,08:30,Advance Retail Sales,retail,2021-07,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2021-08-26,08:30,GDP,gdp_2nd,2021Q2,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 2nd Quarter 2021 (Second Estimate); Corporate Profits; 2nd Quarter 2021 (Preliminary Estimate)
+2021-08-27,08:30,Personal Income and Outlays (PCE),pce,July 2021,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; July 2021
+2021-09-08,10:00,JOLTS,jolts,2021-07,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2021-09-16,08:30,Advance Retail Sales,retail,2021-08,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2021-09-30,08:30,GDP,gdp_3rd,2021Q2,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; (Third Estimate); GDP by Industry; and Corporate Profits (Revised); 2nd Quarter 2021
+2021-10-01,08:30,Personal Income and Outlays (PCE),pce,August 2021,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; August 2021
+2021-10-12,10:00,JOLTS,jolts,2021-08,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2021-10-15,08:30,Advance Retail Sales,retail,2021-09,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2021-10-28,08:30,GDP,gdp_adv,2021Q3,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Third Quarter 2021 (Advance Estimate)
+2021-10-29,08:30,Personal Income and Outlays (PCE),pce,September 2021,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; September 2021
+2021-11-12,10:00,JOLTS,jolts,2021-09,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2021-11-16,08:30,Advance Retail Sales,retail,2021-10,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2021-11-24,08:30,GDP,gdp_2nd,2021Q3,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Third Quarter 2021 (Second Estimate); Corporate Profits; Third Quarter 2021 (Preliminary Estimate)
+2021-11-24,10:00,Personal Income and Outlays (PCE),pce,October 2021,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; October 2021
+2021-12-08,10:00,JOLTS,jolts,2021-10,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2021-12-15,08:30,Advance Retail Sales,retail,2021-11,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2021-12-22,08:30,GDP,gdp_3rd,2021Q3,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product (Third Estimate); Corporate Profits (Revised Estimate); and GDP by Industry; Third Quarter 2021
+2021-12-23,08:30,Personal Income and Outlays (PCE),pce,November 2021,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; November 2021
+2022-01-04,10:00,JOLTS,jolts,2021-11,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2022-01-14,08:30,Advance Retail Sales,retail,2021-12,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2022-01-27,08:30,GDP,gdp_adv,2021Q4,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Fourth Quarter and Year 2021 (Advance Estimate)
+2022-01-28,08:30,Personal Income and Outlays (PCE),pce,December 2021,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; December 2021
+2022-02-01,10:00,JOLTS,jolts,2021-12,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2022-02-16,08:30,Advance Retail Sales,retail,2022-01,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2022-02-24,08:30,GDP,gdp_2nd,2021Q4,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Fourth Quarter and Year 2021 (Second Estimate)
+2022-02-25,08:30,Personal Income and Outlays (PCE),pce,January 2022,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; January 2022
+2022-03-09,10:00,JOLTS,jolts,2022-01,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2022-03-16,08:30,Advance Retail Sales,retail,2022-02,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2022-03-29,10:00,JOLTS,jolts,2022-02,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2022-03-30,08:30,GDP,gdp_3rd,2021Q4,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product (Third Estimate); Corporate Profits; and GDP by Industry; Fourth Quarter and Year 2021
+2022-03-31,08:30,Personal Income and Outlays (PCE),pce,February 2022,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; February 2022
+2022-04-14,08:30,Advance Retail Sales,retail,2022-03,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2022-04-28,08:30,GDP,gdp_adv,2022Q1,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; First Quarter 2022 (Advance Estimate)
+2022-04-29,08:30,Personal Income and Outlays (PCE),pce,March 2022,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; March 2022
+2022-05-03,10:00,JOLTS,jolts,2022-03,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2022-05-17,08:30,Advance Retail Sales,retail,2022-04,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2022-05-26,08:30,GDP,gdp_2nd,2022Q1,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product (Second Estimate) and Corporate Profits (Preliminary); First Quarter 2022
+2022-05-27,08:30,Personal Income and Outlays (PCE),pce,April 2022,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; April 2022
+2022-06-01,10:00,JOLTS,jolts,2022-04,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2022-06-15,08:30,Advance Retail Sales,retail,2022-05,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2022-06-29,08:30,GDP,gdp_3rd,2022Q1,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product (Third Estimate); GDP by Industry; and Corporate Profits (Revised); First Quarter 2022
+2022-06-30,08:30,Personal Income and Outlays (PCE),pce,May 2022,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; May 2022
+2022-07-06,10:00,JOLTS,jolts,2022-05,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2022-07-15,08:30,Advance Retail Sales,retail,2022-06,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2022-07-28,08:30,GDP,gdp_adv,2022Q2,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Second Quarter 2022 (Advance Estimate)
+2022-07-29,08:30,Personal Income and Outlays (PCE),pce,June 2022,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; June 2022
+2022-08-02,10:00,JOLTS,jolts,2022-06,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2022-08-17,08:30,Advance Retail Sales,retail,2022-07,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2022-08-25,08:30,GDP,gdp_2nd,2022Q2,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product (Second Estimate) and Corporate Profits (Preliminary); Second Quarter 2022
+2022-08-26,08:30,Personal Income and Outlays (PCE),pce,July 2022,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; July 2022
+2022-08-30,10:00,JOLTS,jolts,2022-07,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2022-09-15,08:30,Advance Retail Sales,retail,2022-08,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2022-09-29,08:30,GDP,gdp_3rd,2022Q2,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product (Third Estimate); GDP by Industry; and Corporate Profits (Revised); 2nd Quarter 2022 and Annual Update
+2022-09-30,08:30,Personal Income and Outlays (PCE),pce,August 2022 and Annual Update,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; August 2022 and Annual Update
+2022-10-04,10:00,JOLTS,jolts,2022-08,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2022-10-14,08:30,Advance Retail Sales,retail,2022-09,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2022-10-27,08:30,GDP,gdp_adv,2022Q3,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Third Quarter 2022 (Advance Estimate)
+2022-10-28,08:30,Personal Income and Outlays (PCE),pce,September 2022,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; September 2022
+2022-11-01,10:00,JOLTS,jolts,2022-09,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2022-11-16,08:30,Advance Retail Sales,retail,2022-10,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2022-11-30,08:30,GDP,gdp_2nd,2022Q3,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product (Second Estimate) and Corporate Profits (Preliminary); Third Quarter 2022
+2022-11-30,10:00,JOLTS,jolts,2022-10,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2022-12-01,08:30,Personal Income and Outlays (PCE),pce,October 2022,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; October 2022
+2022-12-15,08:30,Advance Retail Sales,retail,2022-11,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2022-12-22,08:30,GDP,gdp_3rd,2022Q3,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product (Third Estimate); GDP by Industry; and Corporate Profits (Revised); Third Quarter 2022
+2022-12-23,08:30,Personal Income and Outlays (PCE),pce,November 2022,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; November 2022
+2023-01-04,10:00,JOLTS,jolts,2022-11,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2023-01-18,08:30,Advance Retail Sales,retail,2022-12,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2023-01-26,08:30,GDP,gdp_adv,2022Q4,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Fourth Quarter and Year 2022 (Advance Estimate)
+2023-01-27,08:30,Personal Income and Outlays (PCE),pce,December 2022,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; December 2022
+2023-02-01,10:00,JOLTS,jolts,2022-12,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2023-02-15,08:30,Advance Retail Sales,retail,2023-01,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2023-02-23,08:30,GDP,gdp_2nd,2022Q4,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Fourth Quarter and Year 2022 (Second Estimate)
+2023-02-24,08:30,Personal Income and Outlays (PCE),pce,January 2023,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; January 2023
+2023-03-08,10:00,JOLTS,jolts,2023-01,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2023-03-15,08:30,Advance Retail Sales,retail,2023-02,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2023-03-30,08:30,GDP,gdp_3rd,2022Q4,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Fourth Quarter and Year 2022 (Third Estimate); GDP by Industry; and Corporate Profits
+2023-03-31,08:30,Personal Income and Outlays (PCE),pce,February 2023,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; February 2023
+2023-04-04,10:00,JOLTS,jolts,2023-02,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2023-04-14,08:30,Advance Retail Sales,retail,2023-03,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2023-04-27,08:30,GDP,gdp_adv,2023Q1,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; First Quarter 2023 (Advance Estimate)
+2023-04-28,08:30,Personal Income and Outlays (PCE),pce,March 2023,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; March 2023
+2023-05-02,10:00,JOLTS,jolts,2023-03,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2023-05-16,08:30,Advance Retail Sales,retail,2023-04,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2023-05-25,08:30,GDP,gdp_2nd,2023Q1,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product (Second Estimate); Corporate Profits (Preliminary Estimate); First Quarter 2023
+2023-05-26,08:30,Personal Income and Outlays (PCE),pce,April 2023,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; April 2023
+2023-05-31,10:00,JOLTS,jolts,2023-04,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2023-06-15,08:30,Advance Retail Sales,retail,2023-05,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2023-06-29,08:30,GDP,gdp_3rd,2023Q1,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product (Third Estimate); Corporate Profits (Revised Estimate);  and GDP by Industry; First Quarter 2023
+2023-06-30,08:30,Personal Income and Outlays (PCE),pce,May 2023,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; May 2023
+2023-07-06,10:00,JOLTS,jolts,2023-05,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2023-07-18,08:30,Advance Retail Sales,retail,2023-06,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2023-07-27,08:30,GDP,gdp_adv,2023Q2,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Second Quarter 2023 (Advance Estimate)
+2023-07-28,08:30,Personal Income and Outlays (PCE),pce,June 2023,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; June 2023
+2023-08-01,10:00,JOLTS,jolts,2023-06,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2023-08-15,08:30,Advance Retail Sales,retail,2023-07,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2023-08-29,10:00,JOLTS,jolts,2023-07,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2023-08-30,08:30,GDP,gdp_2nd,2023Q2,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Second Quarter 2023 (Second Estimate) and Corporate Profits (Preliminary)
+2023-08-31,08:30,Personal Income and Outlays (PCE),pce,July 2023,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; July 2023
+2023-09-14,08:30,Advance Retail Sales,retail,2023-08,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2023-09-28,08:30,GDP,gdp_3rd,2023Q2,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product (Third Estimate); Corporate Profits (Revised Estimate); Second Quarter 2023 and Comprehensive Update
+2023-09-29,08:30,Personal Income and Outlays (PCE),pce,August 2023,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; August 2023
+2023-10-03,10:00,JOLTS,jolts,2023-08,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2023-10-17,08:30,Advance Retail Sales,retail,2023-09,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2023-10-26,08:30,GDP,gdp_adv,2023Q3,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Third Quarter 2023 (Advance Estimate)
+2023-10-27,08:30,Personal Income and Outlays (PCE),pce,September 2023,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; September 2023
+2023-11-01,10:00,JOLTS,jolts,2023-09,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2023-11-15,08:30,Advance Retail Sales,retail,2023-10,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2023-11-29,08:30,GDP,gdp_2nd,2023Q3,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product (Second Estimate) Corporate Profits (Preliminary Estimate) Third Quarter 2023
+2023-11-30,08:30,Personal Income and Outlays (PCE),pce,October 2023,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; October 2023
+2023-12-05,10:00,JOLTS,jolts,2023-10,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2023-12-14,08:30,Advance Retail Sales,retail,2023-11,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2023-12-21,08:30,GDP,gdp_3rd,2023Q3,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product (Third Estimate); Corporate Profits (Revised Estimate); and GDP by Industry; Third Quarter 2023
+2023-12-22,08:30,Personal Income and Outlays (PCE),pce,November 2023,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; November 2023
+2024-01-03,10:00,JOLTS,jolts,2023-11,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2024-01-17,08:30,Advance Retail Sales,retail,2023-12,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2024-01-25,08:30,GDP,gdp_adv,2023Q4,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Fourth Quarter and Year 2023 (Advance Estimate)
+2024-01-26,08:30,Personal Income and Outlays (PCE),pce,December 2023,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; December 2023
+2024-01-30,10:00,JOLTS,jolts,2023-12,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2024-02-15,08:30,Advance Retail Sales,retail,2024-01,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2024-02-28,08:30,GDP,gdp_2nd,2023Q4,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Fourth Quarter and Year 2023 (Second Estimate)
+2024-02-29,08:30,Personal Income and Outlays (PCE),pce,January 2024,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; January 2024
+2024-03-06,10:00,JOLTS,jolts,2024-01,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2024-03-14,08:30,Advance Retail Sales,retail,2024-02,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2024-03-28,08:30,GDP,gdp_3rd,2023Q4,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Fourth Quarter and Year 2023 (Third Estimate); GDP by Industry; and Corporate Profits
+2024-03-29,08:30,Personal Income and Outlays (PCE),pce,February 2024,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; February 2024
+2024-04-02,10:00,JOLTS,jolts,2024-02,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2024-04-15,08:30,Advance Retail Sales,retail,2024-03,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2024-04-25,08:30,GDP,gdp_adv,2024Q1,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; First Quarter 2024 (Advance Estimate)
+2024-04-26,08:30,Personal Income and Outlays (PCE),pce,March 2024,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; March 2024
+2024-05-01,10:00,JOLTS,jolts,2024-03,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2024-05-15,08:30,Advance Retail Sales,retail,2024-04,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2024-05-30,08:30,GDP,gdp_2nd,2024Q1,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; First Quarter 2024 (Second Estimate) and Corporate Profits (Preliminary)
+2024-05-31,08:30,Personal Income and Outlays (PCE),pce,April 2024,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; April 2024
+2024-06-04,10:00,JOLTS,jolts,2024-04,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2024-06-18,08:30,Advance Retail Sales,retail,2024-05,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2024-06-27,08:30,GDP,gdp_3rd,2024Q1,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product (Third Estimate); Corporate Profits (Revised Estimate); and GDP by Industry; First Quarter 2024
+2024-06-28,08:30,Personal Income and Outlays (PCE),pce,May 2024,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; May 2024
+2024-07-02,10:00,JOLTS,jolts,2024-05,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2024-07-16,08:30,Advance Retail Sales,retail,2024-06,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2024-07-25,08:30,GDP,gdp_adv,2024Q2,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Second Quarter 2024 (Advance Estimate)
+2024-07-26,08:30,Personal Income and Outlays (PCE),pce,June 2024,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; June 2024
+2024-07-30,10:00,JOLTS,jolts,2024-06,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2024-08-15,08:30,Advance Retail Sales,retail,2024-07,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2024-08-29,08:30,GDP,gdp_2nd,2024Q2,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product (Second Estimate); Corporate Profits (Preliminary Estimate); Second Quarter 2024
+2024-08-30,08:30,Personal Income and Outlays (PCE),pce,July 2024,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; July 2024
+2024-09-04,10:00,JOLTS,jolts,2024-07,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2024-09-17,08:30,Advance Retail Sales,retail,2024-08,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2024-09-26,08:30,GDP,gdp_3rd,2024Q2,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product (Third Estimate); Corporate Profits (Revised Estimate); and GDP by Industry;  Second Quarter 2024 and Annual Update
+2024-09-27,08:30,Personal Income and Outlays (PCE),pce,August 2024,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; August 2024
+2024-10-01,10:00,JOLTS,jolts,2024-08,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2024-10-17,08:30,Advance Retail Sales,retail,2024-09,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2024-10-29,10:00,JOLTS,jolts,2024-09,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2024-10-30,08:30,GDP,gdp_adv,2024Q3,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Third Quarter 2024 (Advance Estimate)
+2024-10-31,08:30,Personal Income and Outlays (PCE),pce,September 2024,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; September 2024
+2024-11-15,08:30,Advance Retail Sales,retail,2024-10,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2024-11-27,08:30,GDP,gdp_2nd,2024Q3,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; Third Quarter 2024 (Second Estimate) and Corporate Profits (Preliminary)
+2024-11-27,10:00,Personal Income and Outlays (PCE),pce,October 2024,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; October 2024
+2024-12-03,10:00,JOLTS,jolts,2024-10,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2024-12-17,08:30,Advance Retail Sales,retail,2024-11,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2024-12-19,08:30,GDP,gdp_3rd,2024Q3,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product (Third Estimate); Corporate Profits (Revised Estimate); and GDP by Industry; Third Quarter 2024
+2024-12-20,08:30,Personal Income and Outlays (PCE),pce,November 2024,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; November 2024
+2025-01-07,10:00,JOLTS,jolts,2024-11,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2025-01-16,08:30,Advance Retail Sales,retail,2024-12,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2025-01-30,08:30,GDP,gdp_adv,2024Q4,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 4th Quarter and Year 2024 (Advance Estimate)
+2025-01-31,08:30,Personal Income and Outlays (PCE),pce,December 2024,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; December 2024
+2025-02-04,10:00,JOLTS,jolts,2024-12,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2025-02-14,08:30,Advance Retail Sales,retail,2025-01,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2025-02-27,08:30,GDP,gdp_2nd,2024Q4,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 4th Quarter and Year 2024 (Second Estimate)
+2025-02-28,08:30,Personal Income and Outlays (PCE),pce,January 2025,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; January 2025
+2025-03-11,10:00,JOLTS,jolts,2025-01,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2025-03-17,08:30,Advance Retail Sales,retail,2025-02,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2025-03-27,08:30,GDP,gdp_3rd,2024Q4,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 4th Quarter and Year 2024 (Third Estimate); GDP by Industry; and Corporate Profits
+2025-03-28,08:30,Personal Income and Outlays (PCE),pce,February 2025,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; February 2025
+2025-04-01,10:00,JOLTS,jolts,2025-02,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2025-04-16,08:30,Advance Retail Sales,retail,2025-03,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2025-04-29,10:00,JOLTS,jolts,2025-03,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2025-04-30,08:30,GDP,gdp_adv,2025Q1,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 1st Quarter 2025 (Advance Estimate)
+2025-04-30,10:00,Personal Income and Outlays (PCE),pce,March 2025,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; March 2025
+2025-05-15,08:30,Advance Retail Sales,retail,2025-04,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2025-05-29,08:30,GDP,gdp_2nd,2025Q1,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product (Second Estimate); Corporate Profits (Preliminary Estimate);    1st Quarter 2025
+2025-05-30,08:30,Personal Income and Outlays (PCE),pce,April 2025,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; April 2025
+2025-06-03,10:00,JOLTS,jolts,2025-04,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2025-06-17,08:30,Advance Retail Sales,retail,2025-05,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2025-06-26,08:30,GDP,gdp_3rd,2025Q1,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 1st Quarter 2025 (Third Estimate); GDP by Industry; and Corporate Profits (Revised)
+2025-06-27,08:30,Personal Income and Outlays (PCE),pce,May 2025,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; May 2025
+2025-07-01,10:00,JOLTS,jolts,2025-05,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2025-07-17,08:30,Advance Retail Sales,retail,2025-06,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2025-07-29,10:00,JOLTS,jolts,2025-06,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2025-07-30,08:30,GDP,gdp_adv,2025Q2,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 2nd Quarter 2025 (Advance Estimate)
+2025-07-31,08:30,Personal Income and Outlays (PCE),pce,June 2025,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; June 2025
+2025-08-15,08:30,Advance Retail Sales,retail,2025-07,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2025-08-28,08:30,GDP,gdp_2nd,2025Q2,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 2nd Quarter 2025 (Second Estimate) and Corporate Profits (Preliminary)
+2025-08-29,08:30,Personal Income and Outlays (PCE),pce,July 2025,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; July 2025
+2025-09-03,10:00,JOLTS,jolts,2025-07,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2025-09-16,08:30,Advance Retail Sales,retail,2025-08,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2025-09-25,08:30,GDP,gdp_3rd,2025Q2,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 2nd Quarter 2025 (Third Estimate); GDP by Industry; Corporate Profits (Revised); and Annual Update
+2025-09-26,08:30,Personal Income and Outlays (PCE),pce,August 2025,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; August 2025
+2025-09-30,10:00,JOLTS,jolts,2025-08,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2025-11-25,08:30,Advance Retail Sales,retail,,official_2src,"Census MARTS release-date table + ALFRED RSAFS vintage; funding-lapse catch-up release, reference month not in the table"
+2025-12-05,10:00,Personal Income and Outlays (PCE),pce,September 2025,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; September 2025
+2025-12-09,10:00,JOLTS,jolts,2025-10,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2025-12-16,08:30,Advance Retail Sales,retail,,official_2src,"Census MARTS release-date table + ALFRED RSAFS vintage; funding-lapse catch-up release, reference month not in the table"
+2025-12-23,08:30,GDP,gdp_other,2025Q3,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 3rd Quarter 2025 (Initial Estimate) and Corporate Profits (Preliminary)
+2025-12-23,08:30,Personal Income and Outlays (PCE),pce,"Data Update, September 2025",official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; Data Update; September 2025
+2026-01-07,10:00,JOLTS,jolts,2025-11,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2026-01-14,08:30,Advance Retail Sales,retail,,official_2src,"Census MARTS release-date table + ALFRED RSAFS vintage; funding-lapse catch-up release, reference month not in the table"
+2026-01-22,08:30,GDP,gdp_other,2025Q3,official_2src,BEA archive + ALFRED vintage | Gross Domestic Product; 3rd Quarter 2025 (Updated Estimate); GDP by Industry; and Corporate Profits (Revised)
+2026-01-22,10:00,Personal Income and Outlays (PCE),pce,October and November 2025,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; October and November 2025
+2026-02-05,10:00,JOLTS,jolts,2025-12,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2026-02-10,08:30,Advance Retail Sales,retail,,official_2src,"Census MARTS release-date table + ALFRED RSAFS vintage; funding-lapse catch-up release, reference month not in the table"
+2026-02-20,08:30,GDP,gdp_adv,2025Q4,official_2src,BEA archive + ALFRED vintage | GDP (Advance Estimate); 4th Quarter and Year 2025
+2026-02-20,08:30,Personal Income and Outlays (PCE),pce,December 2025,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; December 2025
+2026-03-06,08:30,Advance Retail Sales,retail,,official_2src,"Census MARTS release-date table + ALFRED RSAFS vintage; funding-lapse catch-up release, reference month not in the table"
+2026-03-13,08:30,GDP,gdp_2nd,2025Q4,official_2src,BEA archive + ALFRED vintage | GDP (Second Estimate); 4th Quarter and Year 2025
+2026-03-13,08:30,Personal Income and Outlays (PCE),pce,January 2026,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; January 2026
+2026-03-13,10:00,JOLTS,jolts,2026-01,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2026-03-31,10:00,JOLTS,jolts,2026-02,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2026-04-01,08:30,Advance Retail Sales,retail,,official_2src,"Census MARTS release-date table + ALFRED RSAFS vintage; funding-lapse catch-up release, reference month not in the table"
+2026-04-09,08:30,GDP,gdp_3rd,2025Q4,official_2src,BEA archive + ALFRED vintage | GDP (Third Estimate); Industries; Corporate Profits; State GDP; and State Personal Income; 4th Quarter and Year 2025
+2026-04-09,08:30,Personal Income and Outlays (PCE),pce,February 2026,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; February 2026
+2026-04-21,08:30,Advance Retail Sales,retail,,official_2src,"Census MARTS release-date table + ALFRED RSAFS vintage; funding-lapse catch-up release, reference month not in the table"
+2026-04-30,08:30,GDP,gdp_adv,2026Q1,official_2src,BEA archive + ALFRED vintage | GDP (Advance Estimate); 1st Quarter 2026
+2026-04-30,08:30,Personal Income and Outlays (PCE),pce,March 2026,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; March 2026
+2026-05-05,10:00,JOLTS,jolts,2026-03,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2026-05-14,08:30,Advance Retail Sales,retail,2026-04,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2026-05-28,08:30,GDP,gdp_2nd,2026Q1,official_2src,BEA archive + ALFRED vintage | GDP (Second Estimate) and Corporate Profits; 1st Quarter 2026
+2026-05-28,08:30,Personal Income and Outlays (PCE),pce,April 2026,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; April 2026
+2026-06-02,10:00,JOLTS,jolts,2026-04,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2026-06-17,08:30,Advance Retail Sales,retail,2026-05,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2026-06-25,08:30,GDP,gdp_3rd,2026Q1,official_2src,BEA archive + ALFRED vintage | GDP (Third Estimate); Industries; Corporate Profits; State GDP; and State Personal Income; 1st Quarter 2026
+2026-06-25,08:30,Personal Income and Outlays (PCE),pce,May 2026,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; May 2026
+2026-06-30,10:00,JOLTS,jolts,2026-05,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2026-07-16,08:30,Advance Retail Sales,retail,2026-06,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2026-07-30,08:30,GDP,gdp_adv,2026Q2,official_2src,BEA archive + ALFRED vintage | GDP (Advance Estimate); 2nd Quarter 2026
+2026-07-30,08:30,Personal Income and Outlays (PCE),pce,June 2026,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; June 2026
+2026-08-04,10:00,JOLTS,jolts,2026-06,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2026-08-14,08:30,Advance Retail Sales,retail,2026-07,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2026-08-26,08:30,GDP,gdp_2nd,2026Q2,official_2src,BEA archive + ALFRED vintage | GDP (Second Estimate) and Corporate Profits; 2nd Quarter 2026
+2026-08-26,08:30,Personal Income and Outlays (PCE),pce,July 2026,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; July 2026
+2026-09-01,10:00,JOLTS,jolts,2026-07,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2026-09-16,08:30,Advance Retail Sales,retail,2026-08,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2026-09-29,10:00,JOLTS,jolts,2026-08,official_2src,BLS release archive + ALFRED JTSJOL vintage
+2026-09-30,08:30,GDP,gdp_3rd,2026Q2,official_2src,BEA archive + ALFRED vintage | GDP (Third Estimate); Industries; Corporate Profits; State GDP; and State Personal Income; 2nd Quarter 2026; State PCE; 2025
+2026-09-30,08:30,Personal Income and Outlays (PCE),pce,August 2026,official_2src,BEA archive + ALFRED vintage | Personal Income and Outlays; August 2026
+2026-10-15,08:30,Advance Retail Sales,retail,2026-09,official_2src,Census MARTS release-date table + ALFRED RSAFS vintage
+2026-10-29,08:30,GDP,gdp_adv,2026Q3,official_2src,BEA schedule + ALFRED vintage | GDP (Advance Estimate); 3rd Quarter 2026
+2026-10-29,08:30,Personal Income and Outlays (PCE),pce,September 2026,official_2src,BEA schedule + ALFRED vintage | Personal Income and Outlays; September 2026
+2026-11-17,08:30,Advance Retail Sales,retail,2026-10,official_scheduled,Census release schedule (future; single source)
+2026-11-25,08:30,GDP,gdp_2nd,2026Q3,official_scheduled,BEA schedule (future; single source) | GDP (Second Estimate) and Corporate Profits; 3rd Quarter 2026
+2026-11-25,08:30,Personal Income and Outlays (PCE),pce,October 2026,official_scheduled,BEA schedule (future; single source) | Personal Income and Outlays; October 2026
+2026-12-01,10:00,JOLTS,jolts,2026-10,official_scheduled,BLS schedule page (future; single source)
+2026-12-16,08:30,Advance Retail Sales,retail,2026-11,official_scheduled,Census release schedule (future; single source)
+2026-12-23,08:30,GDP,gdp_3rd,2026Q3,official_scheduled,BEA schedule (future; single source) | GDP (Third Estimate); Industries; Corporate Profits; State GDP; and State Personal Income; 3rd Quarter 2026
+2026-12-23,08:30,Personal Income and Outlays (PCE),pce,November 2026,official_scheduled,BEA schedule (future; single source) | Personal Income and Outlays; November 2026
+2027-01-15,08:30,Advance Retail Sales,retail,2026-12,official_scheduled,Census release schedule (future; single source)
+2027-01-28,08:30,GDP,gdp_adv,2026Q4,official_scheduled,BEA schedule (future; single source) | GDP (Advance Estimate); 4th Quarter and Year 2026
+2027-01-28,08:30,Personal Income and Outlays (PCE),pce,December 2026,official_scheduled,BEA schedule (future; single source) | Personal Income and Outlays; December 2026
+2027-02-17,08:30,Advance Retail Sales,retail,2027-01,official_scheduled,Census release schedule (future; single source)
+2027-02-25,08:30,GDP,gdp_2nd,2026Q4,official_scheduled,BEA schedule (future; single source) | GDP (Second Estimate); 4th Quarter and Year 2026
+2027-02-25,08:30,Personal Income and Outlays (PCE),pce,January 2027,official_scheduled,BEA schedule (future; single source) | Personal Income and Outlays; January 2027
+2027-03-16,08:30,Advance Retail Sales,retail,2027-02,official_scheduled,Census release schedule (future; single source)
+2027-03-31,08:30,GDP,gdp_3rd,2026Q4,official_scheduled,BEA schedule (future; single source) | GDP (Third Estimate); Industries; Corporate Profits; State GDP; and State Personal Income; 4th Quarter and Year 2026
+2027-03-31,08:30,Personal Income and Outlays (PCE),pce,February 2027,official_scheduled,BEA schedule (future; single source) | Personal Income and Outlays; February 2027
+2027-04-16,08:30,Advance Retail Sales,retail,2027-03,official_scheduled,Census release schedule (future; single source)
+2027-04-29,08:30,GDP,gdp_adv,2027Q1,official_scheduled,BEA schedule (future; single source) | GDP (Advance Estimate); 1st Quarter 2027
+2027-04-29,08:30,Personal Income and Outlays (PCE),pce,March 2027,official_scheduled,BEA schedule (future; single source) | Personal Income and Outlays; March 2027
+2027-05-14,08:30,Advance Retail Sales,retail,2027-04,official_scheduled,Census release schedule (future; single source)
+2027-05-27,08:30,GDP,gdp_2nd,2027Q1,official_scheduled,BEA schedule (future; single source) | GDP (Second Estimate) and Corporate Profits; 1st Quarter 2027
+2027-05-27,08:30,Personal Income and Outlays (PCE),pce,April 2027,official_scheduled,BEA schedule (future; single source) | Personal Income and Outlays; April 2027
+2027-06-16,08:30,Advance Retail Sales,retail,2027-05,official_scheduled,Census release schedule (future; single source)
+2027-06-25,08:30,GDP,gdp_3rd,2027Q1,official_scheduled,BEA schedule (future; single source) | GDP (Third Estimate); Industries; Corporate Profits; State GDP; and State Personal Income; 1st Quarter 2027
+2027-06-25,08:30,Personal Income and Outlays (PCE),pce,May 2027,official_scheduled,BEA schedule (future; single source) | Personal Income and Outlays; May 2027
+2027-07-16,08:30,Advance Retail Sales,retail,2027-06,official_scheduled,Census release schedule (future; single source)
+2027-07-29,08:30,GDP,gdp_adv,2027Q2,official_scheduled,BEA schedule (future; single source) | GDP (Advance Estimate); 2nd Quarter 2027
+2027-07-29,08:30,Personal Income and Outlays (PCE),pce,June 2027,official_scheduled,BEA schedule (future; single source) | Personal Income and Outlays; June 2027
+2027-08-16,08:30,Advance Retail Sales,retail,2027-07,official_scheduled,Census release schedule (future; single source)
+2027-08-25,08:30,GDP,gdp_2nd,2027Q2,official_scheduled,BEA schedule (future; single source) | GDP (Second Estimate) and Corporate Profits; 2nd Quarter 2027
+2027-08-25,08:30,Personal Income and Outlays (PCE),pce,July 2027,official_scheduled,BEA schedule (future; single source) | Personal Income and Outlays; July 2027
+2027-09-16,08:30,Advance Retail Sales,retail,2027-08,official_scheduled,Census release schedule (future; single source)
+2027-09-30,08:30,GDP,gdp_3rd,2027Q2,official_scheduled,BEA schedule (future; single source) | GDP (Third Estimate); Industries; Corporate Profits; State GDP; and State Personal Income; 2nd Quarter 2027; State Consumer Spending; 2026
+2027-09-30,08:30,Personal Income and Outlays (PCE),pce,August 2027,official_scheduled,BEA schedule (future; single source) | Personal Income and Outlays; August 2027
+2027-10-15,08:30,Advance Retail Sales,retail,2027-09,official_scheduled,Census release schedule (future; single source)
+2027-10-28,08:30,GDP,gdp_adv,2027Q3,official_scheduled,BEA schedule (future; single source) | GDP (Advance Estimate); 3rd Quarter 2027
+2027-10-28,08:30,Personal Income and Outlays (PCE),pce,September 2027,official_scheduled,BEA schedule (future; single source) | Personal Income and Outlays; September 2027
+2027-11-16,08:30,Advance Retail Sales,retail,2027-10,official_scheduled,Census release schedule (future; single source)
+2027-11-24,08:30,GDP,gdp_2nd,2027Q3,official_scheduled,BEA schedule (future; single source) | GDP (Second Estimate) and Corporate Profits; 3rd Quarter 2027
+2027-11-24,08:30,Personal Income and Outlays (PCE),pce,October 2027,official_scheduled,BEA schedule (future; single source) | Personal Income and Outlays; October 2027
+2027-12-15,08:30,Advance Retail Sales,retail,2027-11,official_scheduled,Census release schedule (future; single source)
+2027-12-22,08:30,GDP,gdp_3rd,2027Q3,official_scheduled,BEA schedule (future; single source) | GDP (Third Estimate); Industries; Corporate Profits; State GDP; and State Personal Income; 3rd Quarter 2027
+2027-12-22,08:30,Personal Income and Outlays (PCE),pce,November 2027,official_scheduled,BEA schedule (future; single source) | Personal Income and Outlays; November 2027
