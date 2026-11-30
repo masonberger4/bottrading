@@ -1,5 +1,6 @@
-<!-- proposal by dreamer at 2026-11-01 21:57:54Z; target: laptop_ops.md; reason: Remove duplicate rule, add thread registry pointer, fix runbook gap; link: Dream 2026-11-01: project chat + 5 threads, memory/dreams/dream_2026-11-01.md; status: closed (stale; Mase 2026-11-08) -->
-# Proposals for laptop_ops.md (dreamer, 2026-11-01)
-[O1 MED] Replace the LONG-WORK RULE bullet with "see decisions.md ACTIVE RULES DIGEST" (duplicate).
-[O2 HIGH] Add the restart one-liner now living only in the laptop thread's message (cmsg_01FAHERC1Lsrg2bYtrKuRHmP9msWSsCnbp9Bc1ByG8AoG7): runs/laptop_shard.py/laptop_screen.py is resume-safe (skips jobs whose CSV exists); restart from a clean checkout of 229c1a5 with MENTORSHIP_SRC=databento, Start-Process detached, leave PIDs 17224 and 516. Evidence: the command exists only in a thread reply; the next coordinator has to dig for it. Also note backtest-results branch layout differs between cloud (own layout) and laptop (laptop/shard_laptop/dec_jobs/).
-[O3 LOW] Add pointer to new threads.md (registry) for "who is the current laptop writer".
+<!-- proposal by dreamer at 2026-11-23 06:07:02Z; target: laptop_ops.md; reason: L1 LAPTOP SESSION DROPS line names the deleted schedule and closed thread (11-23); link: cmsg_01FAHERC1Lsrg2bYtrKuRHmP6Di4q8jRmLoNTesYPP2rGt; status: merged -->
+[L1 MED, factual] laptop_ops.md, the line starting "- LAPTOP SESSION DROPS (Mase 2026-11-09)": replace the sentence
+Routine "Hourly laptop session check" (trig_01B2WgPisUYEgUdPvpfAio5s, hourly ~:05-:11 UTC) runs in thread "Add hourly laptop session check" (cmsg_01FAHERC1Lsrg2bYtrKuRHmPDBXsN7nFpUcusSMHygT1Df; keep it open).
+with the EXACT TEXT:
+Routine "Hourly laptop session check" (trig_01TGHNiPw4Uf1JT6BCfoGoE4, hourly at :12 UTC) runs in thread "Hourly laptop session check" (cmsg_01FAHERC1Lsrg2bYtrKuRHmP6X6oRawibwQPLb2eJy7Uaz; keep it open; it replaced "Add hourly laptop session check" and trig_01B2WgPisUYEgUdPvpfAio5s on 2026-11-16).
+Evidence: list_triggers 2026-11-23 06:06 UTC; the new thread's reply of 2026-11-16 19:13 UTC says the old schedule was deleted.
