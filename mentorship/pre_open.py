@@ -261,6 +261,9 @@ def run_ma_deuce(ctx, hist, p, day, symbol, btag: dict, sides=None) -> list:
                                                      # retest fills the limit - E3: it must print THROUGH it
                                                      # (the first build filled on a touch, `<=`)
                 fill = min(entry, so[i])
+                if p.fill_stop_guard and fill <= stop + 1e-12:
+                    _f("md_x_fill_past_stop")            # stop-side guard (2026-12-01; the main loop has it since PR #98): the bar opened at or
+                    return []                            # beyond the stop, so the limit would fill past its own stop - cancelled, not a trade
                 on_chop = chop is not None and chop.active_before(i)
                 if p.sloppy_mode == "scalp" and on_chop:
                     levels, target = scalp_cap(levels, target)
