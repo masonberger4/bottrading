@@ -353,3 +353,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v347 | 2026-12-02 23:56:02Z | Run memory curator, part 5 | proposals/dreamer__data.md | edit | mark S4 merged | curator pass 2026-12-02 part 5 | c8a360ae5d -> 1bc9348af2 |
 | v348 | 2026-12-02 23:57:59Z | dreamer | proposals/dreamer__results.md | proposal | R12 volume event table and unscored 16-row batch (2026-12-02) | cmsg_01FAHERC1Lsrg2bYtrKuRHmPHk1bb6G4S4FsrBECh5DJzR | 973f58a1b8 -> 69f798be12 |
 | v349 | 2026-12-02 23:58:03Z | dreamer | proposals/dreamer__lessons.md | proposal | L4 two parallel threads wrote the same loop table folder (2026-12-02) | cmsg_01FAHERC1Lsrg2bYtrKuRHmPHk1bb6G4S4FsrBECh5DJzR | 1a72e29242 -> bcf56561f1 |
+| v350 | 2026-12-02 23:58:04Z | dreamer | proposals/dreamer__dream_2026-12-02_add-volume-events.md | proposal | On-resolve dream report | cmsg_01FAHERC1Lsrg2bYtrKuRHmPHk1bb6G4S4FsrBECh5DJzR | ABSENT -> ecdee2a676 |
