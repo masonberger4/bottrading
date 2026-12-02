@@ -1,0 +1,74 @@
+"""Improvement loop gates and ledger (runs/loop/gates.py): the bar, the discovery gate, the count, the controls."""
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "runs" / "loop"))
+import gates as G  # noqa: E402
+
+
+def _events(n_days=900, per_day=6, edge=0.0, seed=1):
+    rng = np.random.default_rng(seed)
+    days = pd.bdate_range("2019-01-02", periods=n_days)
+    n = n_days * per_day * 2
+    ev = pd.DataFrame({"date": np.repeat(days, per_day * 2), "sym": rng.choice(["ES", "NQ", "YM"], n), "ctrl": np.tile([0, 1], n // 2),
+                       "pre": False, "cost_b": 0.02, "cost_a": 0.05, "layer": rng.random(n) < 0.5})
+    win = rng.random(n) < (1 / 3 + np.where((ev["ctrl"] == 0) & ev["layer"], edge, 0.0))
+    ev["r_b"] = np.where(win, 2.0, -1.0)
+    ev["r_a"] = ev["r_b"]
+    return ev
+
+
+def test_bar_rises_with_the_count():
+    assert G.bar(1) == pytest.approx(1.96, abs=0.01)
+    assert G.bar(100) == pytest.approx(3.48, abs=0.01)
+    assert G.bar(1000) == pytest.approx(4.06, abs=0.01)
+    assert G.bar(20) < G.bar(100) < G.bar(500)
+
+
+def test_noise_fails_and_a_real_edge_passes():
+    noise = G.evaluate(_events(), "layer")
+    assert not G.gate1(noise, 101)[0]
+    good = G.evaluate(_events(edge=0.08), "layer")
+    ok, why = G.gate1(good, 101)
+    assert ok, why
+    assert good["r_net"] > 0 and good["r_2x"] > 0 and good["t_vs_ctrl"] >= 2 and good["dd_1k"] <= 0
+
+
+def test_gate_needs_enough_days():
+    res = G.evaluate(_events(n_days=200, edge=0.3), "layer")
+    ok, why = G.gate1(res, 101)
+    assert not ok and "days" in why
+
+
+def test_ledger_counts_every_try_and_blocks_copies(tmp_path):
+    ev = _events(edge=0.08)
+    led = G.Ledger(tmp_path / "ledger.csv")
+    assert led.n == 100
+    row = led.test(ev, dict(name="layer", query="layer"), cycle=1, stage=1)
+    assert row["verdict"] == "pass" and row["n_at_test"] == 101 and led.n == 101
+    with pytest.raises(ValueError):
+        led.test(ev, dict(name="copy", query="layer == True"), cycle=1, stage=1)
+    led.test(ev, dict(name="other", query="not layer"), cycle=1, stage=1)
+    assert G.Ledger(tmp_path / "ledger.csv").n == 102          # the count survives a reload
+
+
+def test_holdout_budget(tmp_path):
+    ev = _events()
+    ev["date"] = ev["date"] + pd.Timedelta(days=365 * 4 + 1)
+    led = G.Ledger(tmp_path / "ledger.csv")
+    for _ in range(G.HOLDOUT_LOOKS):
+        led.test(ev, dict(name="x", query="layer"), cycle=1, stage=4, period="holdout")
+    assert led.n == 100                                           # looks are not new tries
+    with pytest.raises(RuntimeError):
+        led.test(ev, dict(name="x", query="layer"), cycle=1, stage=4, period="holdout")
+
+
+def test_planted_signal_is_found():
+    ev = _events()
+    real = ev[ev["ctrl"] == 0].copy()
+    real["planted"] = G.plant(real, edge=0.05, share=0.5)
+    assert G.evaluate(real, "planted")["t"] > G.evaluate(real, "not planted")["t"] + 2
