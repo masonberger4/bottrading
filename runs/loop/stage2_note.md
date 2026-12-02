@@ -493,7 +493,7 @@ against -0.017 R). SMT adds nothing as a layer (cycles 2 to 6) or as the event.
   and OTE as an engine entry array (switch screen 2026-11-30: worse than the base). NOT covered: the OTE band of a
   higher-timeframe dealing range as its own event, and any trade held past 16:00.
 
-## Cycle 17 (2026-12-02): the OTE retracement entry, day and swing versions (table `ote`, D35)
+## Cycle 17 (2026-12-02): the OTE retracement entry, day and swing versions (table `ote`, D36)
 Mase 23:50 to 23:53 UTC: entry at the OTE (61.8 to 78.6% retracement), exit at the opposite end of the range, and a
 swing version. Batch `c17_ote.json`: 20 written, 17 run, 3 layers skipped (their bases lose). N = 344, bar 3.80.
 Trade: limit at the level, stop one tick beyond the leg's origin, target the leg's end. Control = the mirrored trade.

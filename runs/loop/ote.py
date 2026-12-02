@@ -1,4 +1,4 @@
-"""Improvement loop: the OTE retracement entry (cycle 17, D34; Mase 2026-12-02 23:50 UTC: "entries in the ideal
+"""Improvement loop: the OTE retracement entry (cycle 17, D36; Mase 2026-12-02 23:50 UTC: "entries in the ideal
 retracement areas", "the 61.8% and 78.6% fib retracement is a very important entry model", and a swing-trade version).
 Limit entries at fixed retracements of an impulse leg, on four timeframes. The 15m and 60m legs are day trades (flat
 16:00); the 240m and daily legs are SWING trades held across days. One row per leg and retracement level that fills.
