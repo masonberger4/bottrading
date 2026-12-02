@@ -369,3 +369,33 @@ Batch `c12_liq_neighbours.json`: 9 written, 9 run. N = 301, bar 3.77. All on tab
 - Open with Mase: one look outside 2019-22 for H0188's exact query (would be look 2 of 5).
 - Build the situation as its own event with a control that fits (reviewer asked): previous day's low / high taken,
   entry by a plain rule that needs no array, target the other side.
+
+## Cycle 13 (2026-12-02): H0188's situation as its own event, no array (table `pdrange`, D28)
+Batch `c13_pdrange.json`: 10 written, 10 run. N = 311, bar 3.77. Exit r_l unless said. Control = the mirrored trade.
+
+| id | event | trades | R after costs | t | vs mirrored | mk | yr | 2x costs | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|---|
+| H0203 | every half hour while the situation holds | 27,505 | +0.116 | 2.9 | 3.4 | 3/3 | 3/4 | +0.092 | +$3.19M | $643k |
+| H0204 | first half hour of the day (once a day) | 1,902 | +0.132 | 2.5 | 2.0 | 3/3 | 4/4 | +0.109 | +$251k | $37k |
+| H0205 | halfway pullback after the sweep (once a day) | 1,258 | +0.075 | 1.4 | 2.1 | 2/3 | 2/4 | +0.052 | +$94k | $50k |
+| H0206 | first half hour, longs | 855 | +0.118 | 1.4 | 1.5 | 3/3 | 4/4 | +0.094 | +$101k | $41k |
+| H0207 | first half hour, shorts | 1,047 | +0.144 | 2.0 | 1.8 | 3/3 | 3/4 | +0.120 | +$150k | $35k |
+| H0208 | pullback, longs | 563 | +0.089 | 1.1 | 2.0 | 2/3 | 3/4 | +0.066 | +$50k | $39k |
+| H0209 | pullback, shorts | 695 | +0.064 | 0.8 | 1.4 | 3/3 | 2/4 | +0.040 | +$44k | $30k |
+| H0210 | PLACEBO first half hour, day-before-yesterday's levels | 972 | +0.150 | 2.4 | 1.7 | 3/3 | 4/4 | +0.127 | +$146k | $29k |
+| H0211 | PLACEBO pullback, day-before-yesterday's levels | 643 | +0.084 | 1.2 | 2.5 | 3/3 | 3/4 | +0.060 | +$54k | $33k |
+| H0212 | first half hour, fixed 2R instead | 1,902 | +0.041 | 1.1 | 1.0 | 3/3 | 3/4 | +0.018 | +$78k | $34k |
+
+Against the pass rule written in the batch:
+- once-a-day version positive: yes (+0.132 R, all markets and years). Longs and shorts each positive: yes.
+- beats the mirrored trade at t 2: borderline (1.98 on the once-a-day version, 3.4 on all entries).
+- beats its placebo: NO. The day-before-yesterday's levels do the same (+0.150 R). So the pass rule is not met.
+What that means: the effect did not go away without the array, and it can be traded once a day. But it is not about the
+previous day in particular: an old daily low / high gets taken and the trade back to the other side of that day's range
+pays. The liquidity target is essential (the same entries with 2R: +0.041 R). The pullback entry is no better than the clock.
+Still in-sample, t 2.5 on the once-a-day version against a bar of 3.77, and 31 tries have gone into this family.
+
+## What cycle 14 starts from
+- The H0188 look at 2016-18 is still Mase's to approve (query frozen).
+- Generalise honestly rather than slice: one event "an old daily extreme (1 to 5 days back) taken, target that day's other
+  side", once a day, and test whether the count of days back matters. Controls: mirrored trade.
