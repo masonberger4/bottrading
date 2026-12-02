@@ -53,7 +53,7 @@ def run(batch_path: str, ledger: Path = G.LEDGER) -> list[dict]:
     if len(hyps) > MAX_BATCH:
         sys.exit(f"{len(hyps)} hypotheses: the limit is {MAX_BATCH} a cycle")
     table = batch.get("table", "arrays")                    # "sweeps" = the sweep-as-event table (sweeps.py), design log D14
-    ev = load_events(batch.get("load_tf"), folder=EVENTS.parent / "sweeps" if table == "sweeps" else EVENTS)
+    ev = load_events(batch.get("load_tf"), folder=EVENTS if table == "arrays" else EVENTS.parent / table)
     led = G.Ledger(ledger)
     n_before = len(led.rows)
     share = batch.get("plant_share", 0.10)                  # a small table can only find the planted edge on a larger share (D15)
