@@ -321,3 +321,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v315 | 2026-12-02 23:43:12Z | Run memory curator, part 5 | status.md | edit | loop cycles 9-14, runner part 5, open reviewer card on a 2016-18 look for H0188 | PRs #146 #148 #149 #150 #152 #153; coordinator relay 2026-12-02 23:41 UTC | 4bc751abcd -> d9493ae8b6 |
 | v316 | 2026-12-02 23:43:12Z | Run memory curator, part 5 | proposals/dreamer__results.md | edit | mark merged v312 | curator pass 2026-12-02 part 5 | 51a6008a51 -> 1c9ee4a168 |
 | v317 | 2026-12-02 23:43:16Z | Run memory curator, part 5 | proposals/dreamer__threads.md | edit | mark merged v313 | curator pass 2026-12-02 part 5 | 4bb288472f -> b76c5258cb |
+| v318 | 2026-12-02 23:43:17Z | Run memory curator, part 5 | proposals/dreamer__dream_2026-12-02_loop-runner-part-4.md | edit | mark closed (R9, T4 applied 2026-12-02, v312-v315) | curator pass 2026-12-02 part 5 | 78f44d7ea0 -> 7ee7295ad7 |
