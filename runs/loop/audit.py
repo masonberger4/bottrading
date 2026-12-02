@@ -51,7 +51,7 @@ def check_ledger(rows: list[dict], batches: dict[int, dict], use_git: bool = Tru
             bad.append(f"{r['id']}: count {r['n_at_test']} should be {G.N_START + disc}")
         if abs(float(r["bar"]) - round(G.bar(G.N_START + disc), 2)) > 1e-9:
             bad.append(f"{r['id']}: bar {r['bar']} is not the bar for its count")
-        key = (r.get("table") or "arrays", r["query"])
+        key = (r.get("table") or "arrays", r.get("outcome") or "r_b", r["query"])
         if key in seen:
             bad.append(f"{r['id']}: same query as {seen[key]}")
         seen[key] = r["id"]
