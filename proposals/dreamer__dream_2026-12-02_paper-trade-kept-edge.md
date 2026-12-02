@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-02 23:50:22Z; target: dream_2026-12-02_paper-trade-kept-edge.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmP1dRoTTXSaxGQmkBjMUtWei; status: open -->
+<!-- proposal by dreamer at 2026-12-02 23:50:22Z; target: dream_2026-12-02_paper-trade-kept-edge.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmP1dRoTTXSaxGQmkBjMUtWei; status: closed (R10, T5, D4, S3 applied 2026-12-02, v325-v328) -->
 # Dream report 2026-12-02, thread "Paper trade the loop's kept edge" (whole thread read, 11 messages)
 Thread: built the H0080 forward paper test (PR #125), ran 15 days, stopped 23:48 UTC after Mase's "Stop tests if the idea is retired" (23:47 UTC), resolved.
 Already in memory: the build and first 15 days (results.md H0080 FORWARD PAPER TEST), H0080 retired (results.md, PR #141).
