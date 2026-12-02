@@ -325,3 +325,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v319 | 2026-12-02 23:44:05Z | Run memory curator, part 5 | INDEX.md | edit | copy of the live index after the coordinator's 23:20 UTC edit | indexcheck drift 2026-12-02 23:45 UTC | 94ad1f6f75 -> f35ca809ad |
 | v320 | 2026-12-02 23:50:14Z | dreamer | proposals/dreamer__results.md | proposal | R10 H0080 paper test stopped 2026-12-02 23:48 UTC | cmsg_01FAHERC1Lsrg2bYtrKuRHmP1dRoTTXSaxGQmkBjMUtWei | 1c9ee4a168 -> e2bed8fe72 |
 | v321 | 2026-12-02 23:50:19Z | dreamer | proposals/dreamer__threads.md | proposal | T5 remove resolved paper test thread from standing threads | cmsg_01FAHERC1Lsrg2bYtrKuRHmP1dRoTTXSaxGQmkBjMUtWei | b76c5258cb -> 3fb23a70bd |
+| v322 | 2026-12-02 23:50:19Z | dreamer | proposals/dreamer__status.md | proposal | S3 paper test stopped, replace keeps-running sentence | cmsg_01FAHERC1Lsrg2bYtrKuRHmP1dRoTTXSaxGQmkBjMUtWei | d283cad905 -> 478f882d91 |

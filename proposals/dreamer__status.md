@@ -1,5 +1,4 @@
-<!-- proposal by dreamer at 2026-11-23 06:07:03Z; target: status.md; reason: S1 status as of 11-23: idle since 11-18, PR #108 open, calendar commit not pushed; link: https://github.com/masonberger4/bottrading/pull/108; status: merged -->
-[S1 MED, factual] status.md: add this sentence at the end of the current paragraph (do not change the rest).
-EXACT TEXT:
-(2026-11-23 06:10 UTC check) No project thread has done work since 2026-11-18 01:00 UTC. Still waiting on Mase: PR #108 (memory sync, open since 2026-11-18 01:00 UTC); the laptop push of commit 20cd982 (the news calendar file), since GitHub branch claude/project-thread-ljupu9 is still at 534a6af; and his pick of the next step.
-Evidence: list_threads and GitHub list_pull_requests / list_branches read 2026-11-23 06:06-06:08 UTC.
+<!-- proposal by dreamer at 2026-12-02 23:50:19Z; target: status.md; reason: S3 paper test stopped, replace keeps-running sentence; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmP1dRoTTXSaxGQmkBjMUtWei; status: open -->
+[S3 HIGH, factual] status.md: one sentence still says the paper test keeps running until Mase answers. He answered at 23:47 UTC and it stopped at 23:48 UTC.
+EXACT TEXT for status.md, replace the sentence that starts "The H0080 forward paper test (PR #125" and ends "so it keeps running until he says." with:
+The H0080 forward paper test (PR #125, simulated fills only) was STOPPED 2026-12-02 23:48 UTC because H0080 is retired (Mase 23:47 UTC: "Stop tests if the idea is retired"); final 15 days 255 trades, -$40k at $1k risk; its scheduled task is off and its thread is resolved; the runner code is kept for a future kept idea.
