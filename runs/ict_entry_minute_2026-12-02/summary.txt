@@ -1,0 +1,137 @@
+calls 78  plain R +0.737  total $57.5k  check with this file's own plain(): +0.737
+
+ENTRY TIMING: plain entry on his side at his minute + offset (minutes); R a trade, n
+   -30  his side +0.300 (t +1.3, n 33)   other side -0.413
+   -20  his side +0.782 (t +4.0, n 41)   other side -0.266
+   -15  his side +0.546 (t +2.8, n 47)   other side -0.469
+   -10  his side +0.540 (t +3.0, n 53)   other side -0.564
+    -5  his side +0.667 (t +4.1, n 62)   other side -0.803
+    -3  his side +0.697 (t +4.4, n 69)   other side -0.711
+    -2  his side +0.648 (t +4.2, n 70)   other side -0.725
+    -1  his side +0.762 (t +5.1, n 73)   other side -0.833
+    +0  his side +0.737 (t +5.0, n 78)   other side -0.864
+    +1  his side +0.574 (t +3.9, n 78)   other side -0.695
+    +2  his side +0.661 (t +4.5, n 78)   other side -0.601
+    +3  his side +0.528 (t +3.6, n 78)   other side -0.501
+    +5  his side +0.427 (t +2.9, n 78)   other side -0.541
+   +10  his side +0.326 (t +2.3, n 78)   other side -0.448
+   +15  his side +0.333 (t +2.3, n 78)   other side -0.292
+   +20  his side +0.259 (t +1.8, n 78)   other side -0.254
+   +30  his side +0.170 (t +1.3, n 78)   other side -0.197
+  same day, his side, any other minute (every 5th, 09:30-11:25): +0.162 (t +2.1)
+  his minute and side on the 20 neighbouring days: -0.007 (t -0.2)
+
+FEATURES: share of his 78 minutes with it | same-day control minutes (t) | same-minute other days (t) | n with it, his R with / without
+  ag_mit_5m+       his   0.19 | day   0.05 (t  +3.3) | time   0.08 (t  +2.6) | n 15  R +1.35 / +0.59
+  ag_mit           his   0.19 | day   0.05 (t  +3.3) | time   0.08 (t  +2.6) | n 15  R +1.35 / +0.59
+  ag_n             his   4.05 | day   2.21 (t  +4.3) | time   3.10 (t  +2.6) | n  0  R +nan / +nan
+  ag_15m+          his   0.41 | day   0.20 (t  +3.6) | time   0.28 (t  +2.4) | n 32  R +0.60 / +0.83
+  ag_ob            his   0.54 | day   0.34 (t  +3.3) | time   0.40 (t  +2.4) | n 42  R +0.66 / +0.82
+  ag_gap15         his   0.23 | day   0.07 (t  +3.3) | time   0.12 (t  +2.4) | n 18  R +0.62 / +0.77
+  ag_15m           his   0.36 | day   0.16 (t  +3.6) | time   0.24 (t  +2.3) | n 28  R +0.65 / +0.79
+  ag_fresh         his   0.49 | day   0.29 (t  +3.4) | time   0.36 (t  +2.2) | n 38  R +0.71 / +0.76
+  ag_1m            his   0.72 | day   0.56 (t  +3.0) | time   0.61 (t  +2.1) | n 56  R +0.80 / +0.56
+  reclaim60        his   0.22 | day   0.06 (t  +3.3) | time   0.13 (t  +2.0) | n 17  R +1.11 / +0.63
+  sweep120         his   0.31 | day   0.09 (t  +4.1) | time   0.21 (t  +1.9) | n 24  R +1.12 / +0.56
+  sweep60          his   0.36 | day   0.12 (t  +4.3) | time   0.26 (t  +1.9) | n 28  R +1.13 / +0.52
+  ag_only          his   0.37 | day   0.26 (t  +1.9) | time   0.26 (t  +2.0) | n 29  R +0.58 / +0.83
+  al_ob            his   0.50 | day   0.32 (t  +3.1) | time   0.39 (t  +1.8) | n 39  R +0.90 / +0.58
+  ag_ifvg          his   0.60 | day   0.41 (t  +3.3) | time   0.50 (t  +1.8) | n 47  R +0.79 / +0.66
+  ag_n_5m+         his   2.10 | day   1.03 (t  +3.2) | time   1.56 (t  +1.8) | n  0  R +nan / +nan
+  ag_rb            his   0.29 | day   0.16 (t  +2.4) | time   0.21 (t  +1.7) | n 23  R +0.72 / +0.74
+  ag_rb_5m+        his   0.29 | day   0.16 (t  +2.4) | time   0.21 (t  +1.7) | n 23  R +0.72 / +0.74
+  ag_5m+           his   0.60 | day   0.41 (t  +3.3) | time   0.51 (t  +1.6) | n 47  R +0.75 / +0.72
+  ag_ob_5m+        his   0.22 | day   0.11 (t  +2.2) | time   0.14 (t  +1.6) | n 17  R +0.29 / +0.86
+  on_adv_5         his   0.09 | day   0.01 (t  +2.3) | time   0.05 (t  +1.5) | n  7  R +1.28 / +0.68
+  sweep60_15       his   0.49 | day   0.21 (t  +4.9) | time   0.41 (t  +1.5) | n 38  R +0.71 / +0.76
+  sweep30          his   0.41 | day   0.18 (t  +4.0) | time   0.33 (t  +1.5) | n 32  R +0.96 / +0.58
+  ag_fvg           his   0.58 | day   0.44 (t  +2.4) | time   0.50 (t  +1.5) | n 45  R +0.96 / +0.44
+  al_fvg           his   0.58 | day   0.45 (t  +2.2) | time   0.49 (t  +1.4) | n 45  R +0.67 / +0.83
+  ag_any           his   0.86 | day   0.74 (t  +2.9) | time   0.80 (t  +1.4) | n 67  R +0.77 / +0.54
+  al_1m            his   0.68 | day   0.57 (t  +2.0) | time   0.60 (t  +1.4) | n 53  R +0.80 / +0.59
+  pd_adv_taken     his   0.52 | day   0.52 (t  +1.4) | time   0.43 (t  +1.5) | n 37  R +0.96 / +0.61
+  ag_60m           his   0.15 | day   0.08 (t  +1.9) | time   0.10 (t  +1.3) | n 12  R +0.82 / +0.72
+  al_60m+          his   0.17 | day   0.06 (t  +2.4) | time   0.11 (t  +1.3) | n 13  R +0.66 / +0.75
+  disp_adv         his   0.36 | day   0.13 (t  +4.1) | time   0.29 (t  +1.3) | n 28  R +0.53 / +0.85
+  ag_fvg_5m+       his   0.23 | day   0.13 (t  +2.0) | time   0.17 (t  +1.2) | n 18  R +0.70 / +0.75
+  disc_830         his   0.58 | day   0.39 (t  +4.2) | time   0.51 (t  +1.2) | n 45  R +0.67 / +0.83
+  ag_lvl           his   0.04 | day   0.01 (t  +1.5) | time   0.01 (t  +1.2) | n  3  R +0.16 / +0.76
+  ag_5m            his   0.50 | day   0.34 (t  +2.6) | time   0.44 (t  +1.1) | n 39  R +0.75 / +0.72
+  al_60m           his   0.14 | day   0.06 (t  +2.1) | time   0.10 (t  +1.1) | n 11  R +0.77 / +0.73
+  ag_60m+          his   0.17 | day   0.09 (t  +1.7) | time   0.12 (t  +1.1) | n 13  R +0.81 / +0.72
+  al_D             his   0.03 | day   0.00 (t  +1.2) | time   0.01 (t  +1.1) | n  2  R +0.10 / +0.75
+  al_any           his   0.85 | day   0.74 (t  +2.7) | time   0.80 (t  +1.0) | n 66  R +0.78 / +0.52
+  disc_day         his   0.58 | day   0.44 (t  +3.0) | time   0.52 (t  +1.0) | n 45  R +0.81 / +0.64
+  disc_mid         his   0.59 | day   0.47 (t  +3.6) | time   0.53 (t  +1.0) | n 46  R +0.75 / +0.72
+  ag_vi_5m+        his   0.21 | day   0.12 (t  +1.9) | time   0.16 (t  +0.9) | n 16  R +0.87 / +0.70
+  ag_vi            his   0.21 | day   0.12 (t  +1.9) | time   0.16 (t  +0.9) | n 16  R +0.87 / +0.70
+  al_ifvg          his   0.55 | day   0.43 (t  +2.0) | time   0.50 (t  +0.9) | n 43  R +0.79 / +0.68
+  disp_fav         his   0.35 | day   0.14 (t  +3.7) | time   0.31 (t  +0.7) | n 27  R +0.54 / +0.84
+  al_lvl           his   0.01 | day   0.00 (t  +0.8) | time   0.00 (t  +0.7) | n  1  R +1.20 / +0.73
+  ag_240m          his   0.05 | day   0.03 (t  +0.7) | time   0.04 (t  +0.6) | n  4  R +0.92 / +0.73
+  mss              his   0.13 | day   0.06 (t  +1.8) | time   0.11 (t  +0.6) | n 10  R +0.71 / +0.74
+  sweep_rth        his   0.23 | day   0.10 (t  +2.8) | time   0.21 (t  +0.6) | n 18  R +0.49 / +0.81
+  disc_930         his   0.52 | day   0.32 (t  +3.6) | time   0.49 (t  +0.4) | n 38  R +0.65 / +0.78
+  ag_ifvg_5m+      his   0.23 | day   0.14 (t  +1.9) | time   0.22 (t  +0.3) | n 18  R +0.78 / +0.72
+  al_rb_5m+        his   0.23 | day   0.11 (t  +2.7) | time   0.22 (t  +0.3) | n 18  R +0.87 / +0.70
+  al_rb            his   0.23 | day   0.11 (t  +2.7) | time   0.22 (t  +0.3) | n 18  R +0.87 / +0.70
+  smt              his   0.19 | day   0.13 (t  +1.2) | time   0.18 (t  +0.2) | n 15  R +0.54 / +0.78
+  al_240m          his   0.04 | day   0.02 (t  +1.0) | time   0.03 (t  +0.2) | n  3  R -1.00 / +0.81
+  mom5             his   0.04 | day   0.03 (t  +0.1) | time  -0.02 (t  +1.0) | n  0  R +nan / +nan
+  pos30            his   0.51 | day   0.56 (t  -1.3) | time   0.49 (t  +0.5) | n  0  R +nan / +nan
+  t_min5           his   0.40 | day   0.20 (t  +3.6) | time   0.40 (t  +nan) | n 31  R +0.89 / +0.64
+  t_1050_1110      his   0.03 | day   0.20 (t  -8.3) | time   0.03 (t  +nan) | n  2  R +1.18 / +0.72
+  al_5m            his   0.37 | day   0.35 (t  +0.5) | time   0.46 (t  -1.5) | n 29  R +0.88 / +0.65
+  al_breaker       his   0.04 | day   0.04 (t  +0.1) | time   0.06 (t  -0.8) | n  3  R +1.45 / +0.71
+  on_adv_taken     his   0.32 | day   0.37 (t  -2.0) | time   0.26 (t  +1.0) | n 25  R +0.73 / +0.74
+  pos_rth          his   0.51 | day   0.62 (t  -2.8) | time   0.50 (t  +0.3) | n  0  R +nan / +nan
+  t_first15        his   0.40 | day   0.09 (t  +4.9) | time   0.40 (t  +nan) | n 31  R +0.90 / +0.63
+  t_0950_1010      his   0.29 | day   0.15 (t  +2.5) | time   0.29 (t  +nan) | n 23  R +0.75 / +0.73
+  up5              his   0.50 | day   0.52 (t  -0.4) | time   0.48 (t  +0.3) | n 39  R +0.37 / +1.11
+  up15             his   0.51 | day   0.57 (t  -0.9) | time   0.47 (t  +0.7) | n 40  R +0.79 / +0.68
+  al_ob_5m+        his   0.14 | day   0.09 (t  +1.2) | time   0.16 (t  -0.5) | n 11  R +1.10 / +0.68
+  pd_fav_taken     his   0.45 | day   0.53 (t  -2.8) | time   0.41 (t  +0.6) | n 32  R +0.76 / +0.82
+  ag_breaker       his   0.04 | day   0.03 (t  +0.3) | time   0.06 (t  -0.9) | n  3  R -1.00 / +0.81
+  al_n_5m+         his   1.45 | day   0.99 (t  +1.6) | time   1.69 (t  -0.8) | n  0  R +nan / +nan
+  al_gap15         his   0.13 | day   0.11 (t  +0.4) | time   0.15 (t  -0.5) | n 10  R +1.01 / +0.70
+  al_mit           his   0.08 | day   0.06 (t  +0.7) | time   0.08 (t  -0.1) | n  6  R +1.33 / +0.69
+  al_mit_5m+       his   0.08 | day   0.06 (t  +0.7) | time   0.08 (t  -0.1) | n  6  R +1.33 / +0.69
+  al_n             his   3.05 | day   2.17 (t  +2.6) | time   3.17 (t  -0.3) | n  0  R +nan / +nan
+  both             his   0.23 | day   0.15 (t  +1.8) | time   0.25 (t  -0.3) | n 18  R +1.03 / +0.65
+  ag_breaker_5m+   his   0.04 | day   0.03 (t  +0.3) | time   0.06 (t  -0.9) | n  3  R -1.00 / +0.81
+  al_breaker_5m+   his   0.04 | day   0.04 (t  +0.1) | time   0.06 (t  -0.8) | n  3  R +1.45 / +0.71
+  al_15m           his   0.22 | day   0.17 (t  +0.9) | time   0.26 (t  -0.9) | n 17  R +0.96 / +0.67
+  al_5m+           his   0.47 | day   0.42 (t  +1.0) | time   0.53 (t  -1.0) | n 37  R +0.90 / +0.59
+  al_15m+          his   0.28 | day   0.20 (t  +1.6) | time   0.30 (t  -0.4) | n 22  R +0.86 / +0.69
+  al_fvg_5m+       his   0.18 | day   0.13 (t  +1.0) | time   0.20 (t  -0.4) | n 14  R +0.93 / +0.69
+  al_ifvg_5m+      his   0.19 | day   0.19 (t  +0.1) | time   0.23 (t  -0.8) | n 15  R +0.89 / +0.70
+  al_vi            his   0.12 | day   0.12 (t  -0.0) | time   0.15 (t  -1.0) | n  9  R +0.66 / +0.75
+  al_vi_5m+        his   0.12 | day   0.12 (t  -0.0) | time   0.15 (t  -1.0) | n  9  R +0.66 / +0.75
+  brk30            his   0.29 | day   0.30 (t  -0.0) | time   0.31 (t  -0.3) | n 23  R +0.75 / +0.73
+  mom15            his  -0.02 | day   0.12 (t  -1.7) | time  -0.01 (t  -0.1) | n  0  R +nan / +nan
+  mom30            his  -0.05 | day   0.27 (t  -2.9) | time  -0.01 (t  -0.4) | n  0  R +nan / +nan
+  smt_fav_side     his   0.15 | day   0.18 (t  -0.6) | time   0.19 (t  -0.9) | n 12  R +0.61 / +0.76
+  up30             his   0.45 | day   0.60 (t  -2.5) | time   0.48 (t  -0.6) | n 35  R +0.63 / +0.83
+  al_only          his   0.24 | day   0.27 (t  -0.6) | time   0.28 (t  -0.7) | n 19  R +0.78 / +0.72
+  smt_self_held    his   0.05 | day   0.07 (t  -0.8) | time   0.08 (t  -1.2) | n  4  R -0.16 / +0.79
+  al_fresh         his   0.29 | day   0.35 (t  -1.1) | time   0.38 (t  -1.7) | n 23  R +1.03 / +0.61
+  mom60            his  -0.15 | day   0.55 (t  -5.1) | time  -0.01 (t  -1.1) | n  0  R +nan / +nan
+  pd_pos           his   0.37 | day   0.58 (t  -5.8) | time   0.48 (t  -1.2) | n  0  R +nan / +nan
+  on_fav_taken     his   0.19 | day   0.40 (t  -5.2) | time   0.25 (t  -1.3) | n 15  R +0.06 / +0.90
+  brk60            his   0.18 | day   0.24 (t  -1.4) | time   0.25 (t  -1.4) | n 14  R +1.00 / +0.68
+  pos_day          his   0.43 | day   0.56 (t  -6.1) | time   0.49 (t  -1.8) | n  0  R +nan / +nan
+  ag_D             his   0.00 | day   0.00 (t  -2.6) | time   0.01 (t  -3.9) | n  0  R +nan / +nan
+  b_draw_agree     his   0.55 | day    nan (t  +nan) | time   0.51 (t  +0.8) | n 43  R +0.48 / +1.05
+  b_draw_disagree  his   0.45 | day    nan (t  +nan) | time   0.49 (t  -0.8) | n 35  R +1.05 / +0.48
+  b_combo_agree    his   0.51 | day    nan (t  +nan) | time   0.48 (t  +0.6) | n 40  R +0.87 / +0.59
+  b_combo_disagree his   0.49 | day    nan (t  +nan) | time   0.49 (t  -0.0) | n 38  R +0.59 / +0.87
+  b_bc_D_agree     his   0.59 | day    nan (t  +nan) | time   0.49 (t  +1.7) | n 46  R +0.79 / +0.66
+  b_bc_D_disagree  his   0.41 | day    nan (t  +nan) | time   0.51 (t  -1.6) | n 32  R +0.66 / +0.79
+  b_react_agree    his   0.44 | day    nan (t  +nan) | time   0.42 (t  +0.2) | n 34  R +0.79 / +0.69
+  b_react_disagree his   0.46 | day    nan (t  +nan) | time   0.45 (t  +0.3) | n 36  R +0.60 / +0.86
+  b_pd_agree       his   0.45 | day    nan (t  +nan) | time   0.43 (t  +0.3) | n 35  R +0.96 / +0.55
+  b_pd_disagree    his   0.36 | day    nan (t  +nan) | time   0.38 (t  -0.4) | n 28  R +0.48 / +0.88
+  b_flip_agree     his   0.51 | day    nan (t  +nan) | time   0.48 (t  +1.0) | n 40  R +0.44 / +1.05
+  b_flip_disagree  his   0.49 | day    nan (t  +nan) | time   0.52 (t  -1.0) | n 38  R +1.05 / +0.44
+  b_wk_bias_agree  his   0.51 | day    nan (t  +nan) | time   0.49 (t  +0.4) | n 40  R +0.72 / +0.76
+  b_wk_bias_disagree his   0.49 | day    nan (t  +nan) | time   0.51 (t  -0.4) | n 38  R +0.76 / +0.72
