@@ -220,3 +220,31 @@ than the same arrays without it (t -2.2). On 2019-22 it was +0.039 R (t 2.2, +$6
 Reading: the keep was most likely one of the about 2% false keeps the small-edge track expects (D10). H0080 and its
 inherited children H0094 / H0096 are retired as candidates: no engine run, no 2023-26 look. 2023-26 is still untouched.
 Looks used: 1 of 5 (D18: 2016-18 looks count against the same limit).
+
+---
+
+# Cycle 8 (2026-12-02): the stop beyond the array (trade A) instead of the fixed 0.20% stop
+
+No cycle had scored trade A (`outcome` r_a: limit at the near edge, stop one tick beyond the far edge, 2R, flat 16:00),
+the stop ICT actually teaches. D20 lets the same events be tested with the other trade. Batch `batches/c08_zone_stop.json`:
+11 run, 0 skipped, controls and health passed. N = 263, bar 3.73. **0 pass, 0 kept.**
+
+- **The zone stop loses heavily after costs on every timeframe: 15m -0.243 R, 5m -0.335 R, 1m gaps -0.544 R, 60m gaps
+  -0.153 R, 15m order block + volume imbalance -0.635 R** (all 0 of 3 markets, 0 of 4 years). Most arrays are a few
+  ticks tall, so $5 a side is a large part of the risk (2x costs roughly doubles the loss). The dollar totals at $1k
+  risk (-$17M on 15m) are not tradable sizes: a $1k risk on a 2-tick stop is dozens of contracts.
+- Only tall arrays escape it: 15m promoted arrays 0.074% or taller, zone stop, +0.005 R (t 0.4, 18,824 trades, 3 of 3
+  markets but 1 of 4 years, negative at 2x costs). Flat, like the fixed stop.
+- Layers (previous day's level taken, dollar, nesting, afternoon, no news) all stay near -0.21 to -0.24 R.
+- The arrays still beat their random levels strongly here (t 8 to 28), as with the fixed stop: price reacts at them,
+  but not by enough to pay for the trade.
+
+Design note for the reviewer: the `needs` rule (D16) ran all 6 layers because the base "beats random levels" although
+it loses 0.24 R. For a base that is this far below zero, beating the control cannot rescue a layer. Suggest: skip when
+the base's r_net is below about -0.10 R, whatever the control says. Six tries were spent here.
+
+## What cycle 9 starts from
+- Retired: trade A (zone stop) on arrays below about 0.07% tall, on every timeframe.
+- No live candidate: H0080 failed 2016-18. Looks used 1 of 5.
+- Untried: tall arrays only (0.074% or more) as a base with the zone stop on 5m / 60m and with layers; a zone stop with
+  a minimum stop distance; the array + sweep family (positive, fails the matched control) on 2016-18 is NOT approved.
