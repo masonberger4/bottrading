@@ -18,8 +18,8 @@ same day treated as one cluster.
   t = 0.9 (bar 3.5), and it is negative at 2x costs. Every other array is between +0.01 and -0.25 R.
 - **Price does react at some arrays more than at random levels.** Better than their own control with t above 3:
   5m and 15m inversion gaps (4.2, 4.0), 15m volume imbalance (4.1), 60m inversion gap (3.7), 5m and 15m fair value gaps
-  (3.7, 3.3), 15m order block (3.3), 5m breaker (3.1), 1m gaps (3.1 to 3.7). The size of the advantage is about 0.03 to
-  0.08 R a trade: real, but smaller than costs plus the random-level loss.
+  (3.7, 3.3), 15m order block (3.3), 5m breaker (3.1), 1m gaps (3.1 to 3.7). The size of the advantage is about 0.015 to
+  0.075 R a trade over the control: real, but the arrays still only break even after costs.
 - **No sign of a reaction:** 240m and daily arrays of every kind, rejection blocks and mitigation blocks on every
   timeframe, order blocks at 60m and above, the previous day's and week's high and low, the opening gaps. Rejection
   blocks are clearly negative (5m -0.035 R, t -6.5; 15m -0.052 R, t -6.2).
