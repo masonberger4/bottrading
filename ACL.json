@@ -3,11 +3,13 @@
   "writers": [
     "Mase",
     "coordinator",
-    "Update and tidy the project memory"
+    "Update and tidy the project memory",
+    "Run memory curator, part 5"
   ],
   "notes": {
     "removed 2026-11-16": "closed threads 'Organize project memory into folder' and 'Run memory curator' (Mase approved)",
     "Update and tidy the project memory": "role: curator. Mase 2026-11-16: may apply factual status, results and data entries without approval; rules and decisions need Mase's approval in chat. Added 2026-12-02 via PR #114 (Mase merged)",
-    "removed 2026-12-02": "closed threads 'Run memory curator, part 2', 'part 3' and 'part 4' (Mase approved 2026-12-02 21:39 UTC)"
+    "removed 2026-12-02": "closed threads 'Run memory curator, part 2', 'part 3' and 'part 4' (Mase approved 2026-12-02 21:39 UTC)",
+    "Run memory curator, part 5": "role: curator (successor to 'Update and tidy the project memory', same rules: factual status, results, data and lessons entries without approval; rules and decisions need Mase's approval in chat). Proposed 2026-12-02 in a PR branch only, at the coordinator's request, because the current curator's context is large; takes effect only when the PR is merged with Mase's approval. Handoff /mnt/project-files/mentorship/handoff_curator_2026-12-02.md"
   }
 }
