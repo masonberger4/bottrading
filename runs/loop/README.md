@@ -11,6 +11,7 @@ Historical data only. No engine code or default is changed by anything in this f
 | `enrich.py` | context columns for every event row (opens, premium / discount, liquidity taken, SMT, DXY, news, bias columns, nesting), written beside the event table as `ctx_{SYM}.parquet`. `python3 runs/loop/enrich.py` (about 45 seconds a market) |
 | `cycle.py` | runs one cycle's batch file through the controls and the ledger; `--status` shows the count and the stop rules |
 | `batches/` | one file per cycle with its hypotheses, committed before it is run |
+| `design_log.md` | every change to how the loop works, with its effect on the count |
 | `CYCLE.md` | the steps of one scheduled cycle |
 | `stage2_note.md` | what stage 2's first batch showed (cycle 2) |
 | `ledger.csv` | one row per hypothesis ever tested. The count N starts at 100 |

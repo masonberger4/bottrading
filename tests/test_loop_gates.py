@@ -90,3 +90,10 @@ def test_matched_control_removes_a_time_of_day_effect():
     res = G.evaluate(ev, "")
     assert res["t_vs_ctrl"] > 5 and abs(res["t_vs_ctrl_m"]) < 3 and res["cover_m"] == 1.0
     assert not G.gate1(res, 101)[0]
+
+
+def test_keep_track_takes_a_small_consistent_edge_and_not_an_inconsistent_one():
+    base = dict(days=1000, r_net=0.04, r_2x=0.02, mkts_pos="3/3", yrs_pos="4/4", t_vs_ctrl=2.7, t_vs_ctrl_m=2.1, t=2.2)
+    assert not G.gate1(base, 185)[0] and G.keep_track(base)[0]
+    for change in (dict(yrs_pos="3/4"), dict(mkts_pos="2/3"), dict(r_2x=-0.01), dict(t_vs_ctrl_m=1.4), dict(t_vs_ctrl_m=""), dict(t=1.9)):
+        assert not G.keep_track({**base, **change})[0], change

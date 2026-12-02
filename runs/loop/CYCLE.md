@@ -17,7 +17,7 @@ Start from this file, `ledger.csv` and the newest `stage*_note.md` only. Do not 
 4. `python3 runs/loop/cycle.py runs/loop/batches/cNN_<stage>.json`. It runs the controls first and stops if one fails.
 5. Add the result to the stage note (or start the next stage's note), commit and push the ledger and note, and keep one
    open PR into `mentorship` for the loop. Only Mase merges.
-6. A gate 1 pass: check its neighbours (gate 2: one timeframe up or down, one condition loosened; these count as tries),
+6. A gate 1 pass, or a `keep` (consistent small edge, `gates.keep_track`): check its neighbours (gate 2: one timeframe up or down, one condition loosened; these count as tries),
    then build it as an engine variant, off by default, and run `runs/bt/run.py` on 2019-22 (gate 3, at most one a cycle,
    as a background job under 2 hours).
 7. Never look at 2023-26 or 2016-18 without asking Mase first, each time. `Ledger.test(period="holdout")` allows 5 looks.

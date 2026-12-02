@@ -64,7 +64,8 @@ def run(batch_path: str, ledger: Path = G.LEDGER) -> list[dict]:
     health = dict(controls_ok=ctl["ok"], run=len(rows), skipped=len(hyps) - len(rows), written=n_after == n_before + len(rows),
                   empty_or_nan=bad, ok=bool(ctl["ok"] and n_after == n_before + len(rows) and not bad))
     print("health:", health)
-    print(f"N = {led.n}, bar = {G.bar(led.n):.2f}, passes this cycle: {sum(r['verdict'] == 'pass' for r in rows)}")
+    print(f"N = {led.n}, bar = {G.bar(led.n):.2f}, passes this cycle: {sum(r['verdict'] == 'pass' for r in rows)}, "
+          f"kept as consistent small edges: {[r['id'] for r in rows if r['verdict'] == 'keep']}")
     return rows
 
 
@@ -80,7 +81,8 @@ def status(ledger: Path = G.LEDGER) -> dict:
             break
         dry += 1
     out = dict(n=led.n, bar=round(G.bar(led.n + 1), 2), last_cycle=cycles[-1] if cycles else 0, cycles_without_a_pass=dry,
-               gate1_passes=len(passed and [r for r in disc if r["verdict"] == "pass"]), holdout_looks=led.holdout_looks)
+               gate1_passes=len(passed and [r for r in disc if r["verdict"] == "pass"]), holdout_looks=led.holdout_looks,
+               kept=[r["id"] for r in disc if r["verdict"] == "keep"])
     stops, noted = [], []          # Mase 2026-12-02 21:48 UTC: keep running until a usage limit, so these two are only noted
     if dry >= 6:
         noted.append("6 cycles in a row with no gate 1 pass")
