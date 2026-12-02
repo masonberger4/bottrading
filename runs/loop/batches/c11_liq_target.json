@@ -1,0 +1,114 @@
+{
+ "cycle": 11,
+ "stage": 2,
+ "table": "liq",
+ "written": "2026-12-02, before any result was seen",
+ "hypotheses": [
+  {
+   "name": "15m promoted arrays, target previous day's high / low",
+   "source": "target at the liquidity the trade is aimed at (previous day's high / low) instead of a fixed multiple",
+   "parent": "",
+   "query": "tf == '15m'",
+   "outcome": "r_l"
+  },
+  {
+   "name": "60m gaps and inversions, target previous day's high / low",
+   "source": "target at the liquidity the trade is aimed at (previous day's high / low) instead of a fixed multiple",
+   "parent": "",
+   "query": "tf == '60m'",
+   "outcome": "r_l"
+  },
+  {
+   "name": "previous day's low / high swept, target the other side",
+   "source": "target at the liquidity the trade is aimed at (previous day's high / low) instead of a fixed multiple",
+   "parent": "",
+   "query": "type == 'sw_pd'",
+   "outcome": "r_l"
+  },
+  {
+   "name": "overnight low / high swept, target previous day's high / low",
+   "source": "target at the liquidity the trade is aimed at (previous day's high / low) instead of a fixed multiple",
+   "parent": "",
+   "query": "type == 'sw_on'",
+   "outcome": "r_l"
+  },
+  {
+   "name": "Asia range swept, target previous day's high / low",
+   "source": "target at the liquidity the trade is aimed at (previous day's high / low) instead of a fixed multiple",
+   "parent": "",
+   "query": "type == 'sw_asia'",
+   "outcome": "r_l"
+  },
+  {
+   "name": "previous week's low / high swept, target previous day's high / low",
+   "source": "target at the liquidity the trade is aimed at (previous day's high / low) instead of a fixed multiple",
+   "parent": "",
+   "query": "type == 'sw_pw'",
+   "outcome": "r_l"
+  },
+  {
+   "name": "15m, liquidity target + daily draw bias agrees",
+   "source": "target at the liquidity the trade is aimed at (previous day's high / low) instead of a fixed multiple; the daily draw points at that liquidity",
+   "parent": "H0181",
+   "query": "tf == '15m' and b_draw == 1",
+   "outcome": "r_l",
+   "needs": "15m promoted arrays, target previous day's high / low"
+  },
+  {
+   "name": "15m, liquidity target + liquidity behind the trade taken first",
+   "source": "target at the liquidity the trade is aimed at (previous day's high / low) instead of a fixed multiple; one side taken, aim at the other",
+   "parent": "H0181",
+   "query": "tf == '15m' and swept == 1",
+   "outcome": "r_l",
+   "needs": "15m promoted arrays, target previous day's high / low"
+  },
+  {
+   "name": "15m, liquidity target in the morning session",
+   "source": "target at the liquidity the trade is aimed at (previous day's high / low) instead of a fixed multiple; New York AM session",
+   "parent": "H0181",
+   "query": "tf == '15m' and session == 'am'",
+   "outcome": "r_l",
+   "needs": "15m promoted arrays, target previous day's high / low"
+  },
+  {
+   "name": "15m, liquidity target at least 2R away",
+   "source": "target at the liquidity the trade is aimed at (previous day's high / low) instead of a fixed multiple; a far draw",
+   "parent": "H0181",
+   "query": "tf == '15m' and rr_l >= 2",
+   "outcome": "r_l",
+   "needs": "15m promoted arrays, target previous day's high / low"
+  },
+  {
+   "name": "15m, liquidity target + dollar moving the other way",
+   "source": "target at the liquidity the trade is aimed at (previous day's high / low) instead of a fixed multiple; DXY confirmation",
+   "parent": "H0181",
+   "query": "tf == '15m' and dxy_ok == 1 and dxy_al == 1",
+   "outcome": "r_l",
+   "needs": "15m promoted arrays, target previous day's high / low"
+  },
+  {
+   "name": "60m, liquidity target + daily draw bias agrees",
+   "source": "target at the liquidity the trade is aimed at (previous day's high / low) instead of a fixed multiple; the daily draw points at that liquidity",
+   "parent": "H0182",
+   "query": "tf == '60m' and b_draw == 1",
+   "outcome": "r_l",
+   "needs": "60m gaps and inversions, target previous day's high / low"
+  },
+  {
+   "name": "previous day's sweep, other side, morning session",
+   "source": "target at the liquidity the trade is aimed at (previous day's high / low) instead of a fixed multiple; New York AM session",
+   "parent": "H0183",
+   "query": "type == 'sw_pd' and session == 'am'",
+   "outcome": "r_l",
+   "needs": "previous day's low / high swept, target the other side"
+  },
+  {
+   "name": "overnight sweep, liquidity target + daily draw bias agrees",
+   "source": "target at the liquidity the trade is aimed at (previous day's high / low) instead of a fixed multiple; the daily draw points at that liquidity",
+   "parent": "H0184",
+   "query": "type == 'sw_on' and b_draw == 1",
+   "outcome": "r_l",
+   "needs": "overnight low / high swept, target previous day's high / low"
+  }
+ ]
+}
