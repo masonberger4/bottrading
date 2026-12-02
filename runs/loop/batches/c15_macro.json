@@ -36,7 +36,8 @@
    "parent": "",
    "needs": "macro sw: range swept and reclaimed inside a macro",
    "query": "type == 'sw' and mac == 1",
-   "outcome": "r_a"
+   "outcome": "r_a",
+   "skipped": "base 'macro sw: range swept and reclaimed inside a macro' loses and does not beat random levels, or loses more than a layer can add"
   },
   {
    "name": "macro sw, flat after 60 minutes",
@@ -44,14 +45,16 @@
    "parent": "",
    "needs": "macro sw: range swept and reclaimed inside a macro",
    "query": "type == 'sw' and mac == 1",
-   "outcome": "r_d"
+   "outcome": "r_d",
+   "skipped": "base 'macro sw: range swept and reclaimed inside a macro' loses and does not beat random levels, or loses more than a layer can add"
   },
   {
    "name": "macro sw, morning macros only (09:50, 10:50, 11:50)",
    "source": "2022 Mentorship / ICT macro teaching: 20 to 30 minute windows (09:50-10:10, 10:50-11:10, 11:50-12:10, 13:10-13:40, 14:50-15:10, 15:15-15:45) in which price runs liquidity or reprices; ICT trades the AM session",
    "parent": "H0222",
    "needs": "macro sw: range swept and reclaimed inside a macro",
-   "query": "type == 'sw' and mac == 1 and win <= 710"
+   "query": "type == 'sw' and mac == 1 and win <= 710",
+   "skipped": "base 'macro sw: range swept and reclaimed inside a macro' loses and does not beat random levels, or loses more than a layer can add"
   },
   {
    "name": "macro brk, flat after 60 minutes",
@@ -59,14 +62,16 @@
    "parent": "",
    "needs": "macro brk: first close outside the range inside a macro, with the break",
    "query": "type == 'brk' and mac == 1",
-   "outcome": "r_d"
+   "outcome": "r_d",
+   "skipped": "base 'macro brk: first close outside the range inside a macro, with the break' loses and does not beat random levels, or loses more than a layer can add"
   },
   {
    "name": "macro brk, morning macros only (09:50, 10:50, 11:50)",
    "source": "2022 Mentorship / ICT macro teaching: 20 to 30 minute windows (09:50-10:10, 10:50-11:10, 11:50-12:10, 13:10-13:40, 14:50-15:10, 15:15-15:45) in which price runs liquidity or reprices; ICT trades the AM session",
    "parent": "H0224",
    "needs": "macro brk: first close outside the range inside a macro, with the break",
-   "query": "type == 'brk' and mac == 1 and win <= 710"
+   "query": "type == 'brk' and mac == 1 and win <= 710",
+   "skipped": "base 'macro brk: first close outside the range inside a macro, with the break' loses and does not beat random levels, or loses more than a layer can add"
   }
  ]
 }

@@ -432,3 +432,42 @@ longs are flat (+0.025 R), and the made-up level earns nearly the same (+0.054 R
   (17 a day). Untested and cheap: is it the time since the sweep, or the entries after 09:30 (H0199 to H0201 say no
   clear session effect)? Do not slice further without a reason written first.
 - Other untried directions: ICT macro windows; the entry-minute study's findings once that thread reports.
+
+## Cycle 15 (2026-12-02): ICT macro windows against the windows between them (table `macro`, D30)
+Batch `c15_macro.json`: 9 written, 4 run, 5 layers skipped (their bases lose). N = 324, bar 3.78. Exit r_b, control = coin flip.
+
+| id | event | trades | R after costs | t | vs coin flip | mk | yr | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|
+| H0222 | macro: 20-minute range swept and reclaimed, trade back in | 12,769 | -0.040 | -2.9 | -1.6 | 0/3 | 0/4 | -$513k | $541k |
+| H0223 | PLACEBO: the same between macros | 10,603 | -0.008 | -0.5 | -0.3 | 0/3 | 2/4 | -$89k | $306k |
+| H0224 | macro: first close outside the range, with the break | 13,860 | -0.006 | -0.4 | 1.0 | 1/3 | 2/4 | -$83k | $270k |
+| H0225 | PLACEBO: the same between macros | 11,580 | -0.028 | -1.6 | 0.5 | 0/3 | 1/4 | -$320k | $356k |
+
+Against the pass rule written in the batch: NOT met. Neither rule makes money inside the macro windows, and the macro
+rows are not better than the windows between them (the fade is worse inside a macro, the break slightly better; both
+differences are small). On these two plain rules the macro clock times add nothing. Not tested: a discretionary
+"which liquidity is the draw" read inside the macro.
+
+## H0188 on 2016-18: look 2 of 5 (Mase approved on the review thread's card, 2026-12-02 23:43 UTC)
+Exact query, nothing else run on 2016-18: table `liq`, `tf == '15m' and swept == 1`, exit r_l, all entries (about 19 a
+day on days with a trade; Mase 23:44 UTC: several trades a day are fine). Ledger row H0226.
+
+| period | trades | days | R after costs | t (days clustered) | mk | yr | 2x costs | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|
+| 2019-22 (H0188) | 12,436 | 708 | +0.157 | 3.56 | 3/3 | 4/4 | +0.133 | +$1.95M | $195k |
+| 2016-18 (H0226) | 11,970 | 641 | +0.027 | 0.71 | 2/3 | 1/3 | -0.005 | +$325k | $370k |
+
+- Gate 4 (positive, same sign on 2 of 3 markets, at least half the 2019-22 R = 0.078 R): FAILED on the third count.
+  +0.027 R is a sixth of the 2019-22 figure, not different from zero, negative at twice the costs, and the drawdown
+  ($370k) is larger than the profit ($325k). The ledger's verdict column says "pass" for this row only because it
+  records the sign; the gate 4 rule is the one above.
+- Breakdown (approximate, scored rows): ES +0.024, NQ +0.106, YM -0.062; 2016 +0.100, 2017 -0.011, 2018 -0.024; shorts
+  +0.029, longs +0.019. Day view at $1k risk: 43% of days up, median day -$1.7k, worst 5% of days -$24k or lower.
+- Time-matched random levels did BETTER than the arrays in 2016-18 (+0.096 R, t of the difference -2.6), as cycles 13
+  and 14 suggested: the array adds nothing.
+- H0188 and its family (H0194 to H0221) are retired. No live candidate. Looks used: 2 of 5.
+
+## What cycle 16 starts from
+- Nothing is carried forward. Fifteen cycles, 224 counted tries on seven event tables, two looks spent, both failed.
+- Untried: the entry-minute study's findings beyond cycle 7; events defined on more than one market at once (SMT as the
+  event rather than a layer); weekly-profile days (ICT's day-of-week templates) as the event.
