@@ -332,3 +332,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v326 | 2026-12-02 23:52:35Z | Run memory curator, part 5 | threads.md | edit | T5 paper test thread no longer standing; reviewer card answered | coordinator relay 2026-12-02 23:50 UTC; PRs #155 #156 | ea13e361e3 -> 0f4fadc632 |
 | v327 | 2026-12-02 23:52:36Z | Run memory curator, part 5 | decisions.md | edit | D4 Mase's own words 23:47 UTC: stop tests if the idea is retired | cmsg_01FAHERC1Lsrg2bYtrKuRHmP9yLjearotmriCpZrWhiPwD | f356088e07 -> 3b2fcac9dc |
 | v328 | 2026-12-02 23:52:36Z | Run memory curator, part 5 | status.md | edit | S3 paper test stopped; H0188 failed its 2016-18 look, cycle 15, looks 2 of 5 | coordinator relay 2026-12-02 23:50 UTC; PRs #155 #156 | d9493ae8b6 -> a9a35eadff |
+| v329 | 2026-12-02 23:52:37Z | Run memory curator, part 5 | proposals/dreamer__results.md | edit | mark merged v325 | curator pass 2026-12-02 part 5 | e2bed8fe72 -> 883df000eb |
