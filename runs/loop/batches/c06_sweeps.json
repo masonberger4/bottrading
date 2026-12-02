@@ -104,7 +104,8 @@
    "name": "all sweeps + cheap side of the midnight open",
    "source": "midnight opening price",
    "parent": "H0128",
-   "query": "tf == 'sweep' and mid_disc == 1"
+   "query": "tf == 'sweep' and mid_disc == 1",
+   "skipped": "near-copy of H0128"
   },
   {
    "name": "all sweeps + target-side liquidity not yet taken",

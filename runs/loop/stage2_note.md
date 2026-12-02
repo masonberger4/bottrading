@@ -150,3 +150,33 @@ the time, so about one keep in 50 ideas is luck. 3 keeps in 39 ideas is more tha
   inside, trade back, with a control at a random level swept the same way. Then layer the dollar and the draw bias on it.
 - Retired: all engine bias columns except draw and ordered draw, day of week, array size and age as filters.
 - Kept so far: H0080 (draw bias), with H0094 and H0096 inherited from it. Neighbour check weak; no engine run yet.
+
+---
+
+# Cycle 6 (2026-12-02): the sweep as its own event
+
+New table (`sweeps.py`, ledger `table` = sweeps): the first sweep-and-reclaim each session of the previous day's,
+previous week's, overnight and Asia low / high, entered at the open of the bar after price closes back inside, with a
+random-level control swept the same way. `age_min` here is minutes from the sweep bar to the reclaim. 8,476 real events
+in 2019-22, so the planted control only finds its edge on 75% of the table (design log D15): this table can prove a broad
+effect only.
+
+19 run, 1 refused as a near-copy, controls and health passed. N = 242, bar 3.71. Batch: `batches/c06_sweeps.json`.
+**0 pass, 0 kept, and the answer is a clear no.**
+
+- **Trading back after a sweep-and-reclaim loses: -0.044 R a trade on 8,476 trades (t -2.3), negative on all 3 markets
+  and in 3 of 4 years, and no better than a random level swept the same way (t 0.1).** Each level type is negative on
+  its own (previous day -0.029, overnight -0.054, Asia -0.040, previous week -0.058 R).
+- No layer rescues it: dollar -0.020, draw bias -0.066, SMT -0.072 (t -2.4), first hour -0.043, fast reclaim -0.059,
+  no news -0.054. London sweeps are the only positive (+0.024 R, t 0.6). Deep sweeps are better than shallow ones
+  (-0.001 R, adds t 2.5 over the rest) but still not positive.
+- So the gain seen on arrays "after a sweep" (cycles 2 to 5) is not a reclaim trade. It comes from resting a limit at an
+  array while price is still falling after the sweep, a different entry from waiting for the close back inside.
+
+## What cycle 7 starts from
+- The entry-minute thread's hypotheses E1 to E4 (`runs/ict_entry_minute_2026-12-02/README.md`): they need three new
+  context columns in `enrich.py` (lsw60, ext60_age, brk60_10) on the array table, which has the power the sweep table lacks.
+  E5 (sweep as the event) is answered here with flat at 16:00, not his 12:00.
+- Retired: sweep-and-reclaim as a stand-alone entry on these four levels, and every layer on it.
+- Open from before: H0080 (draw bias) kept, neighbour check weak; array + sweep family positive but fails the
+  time-matched control.
