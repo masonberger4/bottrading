@@ -1,0 +1,20 @@
+years 2019-2022
+                      variant      base  bad_stop  trades  R_tr     t    total    maxdd  med_risk      ES      NQ       YM  mk_up  base_n  base_R_tr     dR   d_t
+                       wd_off                   0    1489 -0.14 -3.95 -177,362 -215,189       979 -25,482 -32,651 -119,229      0     NaN        NaN    NaN   NaN
+                  tf_lookback    wd_off         0    1479 -0.14 -3.86 -175,382 -210,103       979 -22,298 -35,703 -117,380      0   1,489      -0.14   5.29  1.11
+                    pool_rank    wd_off         0    1590 -0.14 -4.10 -197,459 -223,975       979 -27,373 -53,149 -116,937      0   1,489      -0.14 -22.07 -0.69
+            pool_rank_tfpools pool_rank         0    1588 -0.15 -4.26 -206,950 -228,133       980 -25,234 -71,583 -110,133      0   1,590      -0.14  -3.66 -0.25
+pool_rank_tfpools (vs wd_off)    wd_off         0    1588 -0.15 -4.26 -206,950 -228,133       980 -25,234 -71,583 -110,133      0   1,489      -0.14 -25.73 -0.78
+
+by year, total $:
+year                 2019    2020    2021    2022
+variant                                          
+pool_rank         -39,344 -20,110 -82,831 -55,174
+pool_rank_tfpools -45,698 -21,286 -81,037 -58,929
+tf_lookback       -18,562 -27,651 -83,412 -45,758
+wd_off            -20,231 -29,848 -83,412 -43,872
+
+trade overlap with base (same market, date, entry_time if present):
+  tf_lookback vs wd_off: same 1478, only variant 1, only base 11
+  pool_rank vs wd_off: same 1333, only variant 257, only base 156
+  pool_rank_tfpools vs pool_rank: same 1578, only variant 10, only base 12
