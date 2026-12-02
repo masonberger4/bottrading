@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-02 22:51:59Z; target: lessons.md; reason: L2 lessons from the loop runner thread (resolved 2026-12-02); link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPYAipZUrdWmsFSRNzFZ2CWt; status: open -->
+<!-- proposal by dreamer at 2026-12-02 22:51:59Z; target: lessons.md; reason: L2 lessons from the loop runner thread (resolved 2026-12-02); link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPYAipZUrdWmsFSRNzFZ2CWt; status: merged v281 -->
 [L2 MED, factual] lessons.md: three new lines at the end.
 EXACT TEXT for lessons.md, three new lines at the end:
 - (2026-12-02, loop runner thread) After Mase said to keep the loop running, the runner still waited about 25 minutes for its hourly scheduled task between cycles 4 and 5, and Mase asked if it was running. How to apply: for "continuous" work, chain the next round inside the same turn; a scheduled task is only a restart backstop.
