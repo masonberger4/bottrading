@@ -125,3 +125,28 @@ the time, so about one keep in 50 ideas is luck. 3 keeps in 39 ideas is more tha
   previous day's low / high is taken, trade back" on its own, which needs a small addition to the event table.
 - Retired after this cycle: SMT as coded (failed alone, pooled and layered), AM / PM / London session, the weekly,
   combined, flip and order-block bias columns, plain no-news filter.
+
+---
+
+# Cycle 5 (2026-12-02): 20 more single layers
+
+20 run, controls and health check passed, audit ok. N = 223, bar 3.69. Batch: `batches/c05_stage2.json`.
+**0 pass, 0 kept.**
+
+- **The sweep is the one thing that keeps showing up.** After the previous day's low (high) is taken, every array type
+  is positive: 5m arrays +0.040 R on 67,522 trades (t 2.1), 15m volume imbalance +0.050 R (t 2.0, 4 of 4 years),
+  15m order block +0.036 R (4 of 4 years), and the pooled 15m arrays with sweep and dollar together +0.073 R on 12,947
+  trades (t 2.9, $947k at $1k risk, drawdown $138k, 3 of 4 years). None is kept: each fails a year or the time-matched
+  control, which again says the sweep, not the array, carries it.
+- Dollar moving the other way, pooled: +0.028 R, t 2.3, adds t 2.3 over the rest of the pool, but 3 of 4 years and
+  only +0.005 R at 2x costs.
+- No release that day: +0.019 R, t 2.0, negative at 2x costs.
+- The 9 remaining bias columns add nothing (-0.03 to +0.03 R); month-week-day and quarterly shift are negative.
+- Array size and age: fresh (touched within 5 minutes) +0.019 R against old -0.003 R, large +0.018 R against small
+  -0.003 R. Right direction, too small to matter. Tuesday to Thursday: nothing.
+
+## What cycle 6 starts from
+- Build the sweep as its own event: after the previous day's low / high is traded through and price closes back
+  inside, trade back, with a control at a random level swept the same way. Then layer the dollar and the draw bias on it.
+- Retired: all engine bias columns except draw and ordered draw, day of week, array size and age as filters.
+- Kept so far: H0080 (draw bias), with H0094 and H0096 inherited from it. Neighbour check weak; no engine run yet.
