@@ -1,0 +1,153 @@
+{
+ "cycle": 17,
+ "stage": 2,
+ "table": "ote",
+ "plant_share": 0.1,
+ "written": "2026-12-02, before any result was seen",
+ "pass_rule": "Mase's model: entry at the OTE (61.8 / 70.5 / 78.6% of the leg), stop beyond the leg's origin, exit at the leg's end. On a timeframe it passes only if at least two of the three OTE levels are positive after costs with t >= 2, on 3/3 markets and at least 3/4 years, each beats its mirrored trade at t >= 2, AND the OTE levels are better than the 50% placebo on the same timeframe by at least 0.05 R. If 38.2 / 50% do as well as 61.8-78.6%, the fib levels add nothing and what is left is 'buy a pullback in a leg'. Swing rows (240m, daily) overlap in time and have few independent trades: their t-stats are upper bounds and a swing row needs t >= 3 before a look outside 2019-22 is worth asking for. Parent ids assume rows are written in order from H0230.",
+ "hypotheses": [
+  {
+   "name": "15m leg, day trade: limit at 61.8%, exit at the leg's end",
+   "source": "OTE (Core Content cc01_004 / cc01_005, cc12_004; Mase 2026-12-02: entry at the 61.8-78.6% retracement, exit at the opposite end of the range)",
+   "parent": "",
+   "query": "tf == '15m' and type == 'f618'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "15m leg, day trade: limit at 70.5%, exit at the leg's end",
+   "source": "OTE (Core Content cc01_004 / cc01_005, cc12_004; Mase 2026-12-02: entry at the 61.8-78.6% retracement, exit at the opposite end of the range)",
+   "parent": "",
+   "query": "tf == '15m' and type == 'f705'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "15m leg, day trade: limit at 78.6%, exit at the leg's end",
+   "source": "OTE (Core Content cc01_004 / cc01_005, cc12_004; Mase 2026-12-02: entry at the 61.8-78.6% retracement, exit at the opposite end of the range)",
+   "parent": "",
+   "query": "tf == '15m' and type == 'f786'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "PLACEBO 15m leg, day trade: limit at 38.2%, exit at the leg's end",
+   "source": "placebo: ICT says never at 50%, 62% is the minimum; should do WORSE than the OTE levels",
+   "parent": "",
+   "query": "tf == '15m' and type == 'f382'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "PLACEBO 15m leg, day trade: limit at 50.0%, exit at the leg's end",
+   "source": "placebo: ICT says never at 50%, 62% is the minimum; should do WORSE than the OTE levels",
+   "parent": "",
+   "query": "tf == '15m' and type == 'f500'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "60m leg, day trade: limit at 61.8%, exit at the leg's end",
+   "source": "OTE (Core Content cc01_004 / cc01_005, cc12_004; Mase 2026-12-02: entry at the 61.8-78.6% retracement, exit at the opposite end of the range)",
+   "parent": "",
+   "query": "tf == '60m' and type == 'f618'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "60m leg, day trade: limit at 70.5%, exit at the leg's end",
+   "source": "OTE (Core Content cc01_004 / cc01_005, cc12_004; Mase 2026-12-02: entry at the 61.8-78.6% retracement, exit at the opposite end of the range)",
+   "parent": "",
+   "query": "tf == '60m' and type == 'f705'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "60m leg, day trade: limit at 78.6%, exit at the leg's end",
+   "source": "OTE (Core Content cc01_004 / cc01_005, cc12_004; Mase 2026-12-02: entry at the 61.8-78.6% retracement, exit at the opposite end of the range)",
+   "parent": "",
+   "query": "tf == '60m' and type == 'f786'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "PLACEBO 60m leg, day trade: limit at 50.0%, exit at the leg's end",
+   "source": "placebo: ICT says never at 50%, 62% is the minimum; should do WORSE than the OTE levels",
+   "parent": "",
+   "query": "tf == '60m' and type == 'f500'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "240m leg, swing (held up to 10 days): limit at 61.8%, exit at the leg's end",
+   "source": "OTE (Core Content cc01_004 / cc01_005, cc12_004; Mase 2026-12-02: entry at the 61.8-78.6% retracement, exit at the opposite end of the range)",
+   "parent": "",
+   "query": "tf == '240m' and type == 'f618'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "240m leg, swing (held up to 10 days): limit at 70.5%, exit at the leg's end",
+   "source": "OTE (Core Content cc01_004 / cc01_005, cc12_004; Mase 2026-12-02: entry at the 61.8-78.6% retracement, exit at the opposite end of the range)",
+   "parent": "",
+   "query": "tf == '240m' and type == 'f705'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "240m leg, swing (held up to 10 days): limit at 78.6%, exit at the leg's end",
+   "source": "OTE (Core Content cc01_004 / cc01_005, cc12_004; Mase 2026-12-02: entry at the 61.8-78.6% retracement, exit at the opposite end of the range)",
+   "parent": "",
+   "query": "tf == '240m' and type == 'f786'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "PLACEBO 240m leg, swing (held up to 10 days): limit at 50.0%, exit at the leg's end",
+   "source": "placebo: ICT says never at 50%, 62% is the minimum; should do WORSE than the OTE levels",
+   "parent": "",
+   "query": "tf == '240m' and type == 'f500'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "daily leg, swing (held up to 30 days): limit at 61.8%, exit at the leg's end",
+   "source": "OTE (Core Content cc01_004 / cc01_005, cc12_004; Mase 2026-12-02: entry at the 61.8-78.6% retracement, exit at the opposite end of the range)",
+   "parent": "",
+   "query": "tf == 'D' and type == 'f618'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "daily leg, swing (held up to 30 days): limit at 70.5%, exit at the leg's end",
+   "source": "OTE (Core Content cc01_004 / cc01_005, cc12_004; Mase 2026-12-02: entry at the 61.8-78.6% retracement, exit at the opposite end of the range)",
+   "parent": "",
+   "query": "tf == 'D' and type == 'f705'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "daily leg, swing (held up to 30 days): limit at 78.6%, exit at the leg's end",
+   "source": "OTE (Core Content cc01_004 / cc01_005, cc12_004; Mase 2026-12-02: entry at the 61.8-78.6% retracement, exit at the opposite end of the range)",
+   "parent": "",
+   "query": "tf == 'D' and type == 'f786'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "PLACEBO daily leg, swing (held up to 30 days): limit at 50.0%, exit at the leg's end",
+   "source": "placebo: ICT says never at 50%, 62% is the minimum; should do WORSE than the OTE levels",
+   "parent": "",
+   "query": "tf == 'D' and type == 'f500'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "15m leg 70.5% + in discount / premium of the 20-day range",
+   "source": "OTE (Core Content cc01_004 / cc01_005, cc12_004; Mase 2026-12-02: entry at the 61.8-78.6% retracement, exit at the opposite end of the range); longs in discount, shorts in premium of the higher-timeframe range",
+   "parent": "H0231",
+   "needs": "15m leg, day trade: limit at 70.5%, exit at the leg's end",
+   "query": "tf == '15m' and type == 'f705' and pd20_disc == 1",
+   "outcome": "r_a"
+  },
+  {
+   "name": "240m swing leg 70.5% + in discount / premium of the 20-day range",
+   "source": "OTE (Core Content cc01_004 / cc01_005, cc12_004; Mase 2026-12-02: entry at the 61.8-78.6% retracement, exit at the opposite end of the range); swing: longs in discount, shorts in premium of the higher-timeframe range",
+   "parent": "H0240",
+   "needs": "240m leg, swing (held up to 10 days): limit at 70.5%, exit at the leg's end",
+   "query": "tf == '240m' and type == 'f705' and pd20_disc == 1",
+   "outcome": "r_a"
+  },
+  {
+   "name": "daily swing leg 70.5% + cheap side of the weekly open",
+   "source": "OTE (Core Content cc01_004 / cc01_005, cc12_004; Mase 2026-12-02: entry at the 61.8-78.6% retracement, exit at the opposite end of the range); swing: weekly discount for longs, premium for shorts",
+   "parent": "H0244",
+   "needs": "daily leg, swing (held up to 30 days): limit at 70.5%, exit at the leg's end",
+   "query": "tf == 'D' and type == 'f705' and wk_disc == 1",
+   "outcome": "r_a"
+  }
+ ]
+}
