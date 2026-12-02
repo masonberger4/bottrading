@@ -13,6 +13,7 @@ Historical data only. No engine code or default is changed by anything in this f
 | `batches/` | one file per cycle with its hypotheses, committed before it is run |
 | `design_log.md` | every change to how the loop works, with its effect on the count |
 | `CYCLE.md` | the steps of one scheduled cycle |
+| `vol.py` | table `vol`: the `liq` table plus volatility regime columns (20-day range against its last 252 days, VIX at 20 or more), all known before the session starts. Result: `vol_note.md` |
 | `stage2_note.md` | what stage 2's first batch showed (cycle 2) |
 | `ledger.csv` | one row per hypothesis ever tested. The count N starts at 100 |
 | `stage1_note.md` | what stage 1 showed; the next stage starts from this note |
