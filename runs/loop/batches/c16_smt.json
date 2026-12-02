@@ -2,7 +2,7 @@
  "cycle": 16,
  "stage": 2,
  "table": "smt",
- "plant_share": 0.5,
+ "plant_share": 0.75,
  "written": "2026-12-02, before any result was seen",
  "pass_rule": "SMT as an event passes only if 'smt' on r_b is positive after costs with t >= 2, on 3/3 markets and at least 3/4 years, beats the coin-flip control at t >= 2, AND the placebo ('conf', no divergence) is at least 0.05 R worse with a day-clustered difference t >= 2. If smt and conf are alike, the divergence adds nothing, whatever their sign. Only a gate 1 pass or a keep that also meets this rule would justify asking for a look outside 2019-22. Parent id H0227 assumes rows are written in order from H0227.",
  "hypotheses": [
