@@ -51,9 +51,10 @@ def check_ledger(rows: list[dict], batches: dict[int, dict], use_git: bool = Tru
             bad.append(f"{r['id']}: count {r['n_at_test']} should be {G.N_START + disc}")
         if abs(float(r["bar"]) - round(G.bar(G.N_START + disc), 2)) > 1e-9:
             bad.append(f"{r['id']}: bar {r['bar']} is not the bar for its count")
-        if r["query"] in seen:
-            bad.append(f"{r['id']}: same query as {seen[r['query']]}")
-        seen[r["query"]] = r["id"]
+        key = (r.get("table") or "arrays", r["query"])
+        if key in seen:
+            bad.append(f"{r['id']}: same query as {seen[key]}")
+        seen[key] = r["id"]
         res = dict(days=int(r["days"]), r_net=float(r["r_net"]), r_2x=float(r["r_2x"]), mkts_pos=r["mkts_pos"], yrs_pos=r["yrs_pos"],
                    t_vs_ctrl=float(r["t_vs_ctrl"]), t=float(r["t"]))
         if r.get("t_vs_ctrl_m") not in ("", None):
@@ -112,6 +113,12 @@ def recompute(rows: list[dict], k: int) -> list[str]:
     changed table, or a row edited by hand)."""
     import cycle as C
     last = [r for r in rows if r["period"] == "discovery"][-k:]
+    other = sorted({r["table"] for r in last if (r.get("table") or "arrays") != "arrays"})
+    last = [r for r in last if (r.get("table") or "arrays") == "arrays"]      # other tables: re-score with their own loader
+    if other:
+        print(f"not re-scored here (table {', '.join(other)})")
+    if not last:
+        return []
     tfs = sorted({tf for r in last for tf in ("1m", "5m", "15m", "60m", "240m", "D", "W") if f"'{tf}'" in r["query"]})
     ev = C.load_events(tfs or None)
     bad = []
