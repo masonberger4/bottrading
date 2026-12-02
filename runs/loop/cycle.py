@@ -1,0 +1,66 @@
+"""Improvement loop: run one cycle's batch of hypotheses (docs/improvement_loop_design_2026-12-02.md, section 5).
+
+    python3 runs/loop/cycle.py runs/loop/batches/c02_stage2.json
+
+The batch file is written and committed BEFORE it is run: {"cycle": 2, "stage": 2, "load_tf": ["15m"], "hypotheses": [
+{"name", "source", "query", "parent", optional "outcome"}]}. At most 20 hypotheses a cycle. Every one goes through
+Ledger.test, which counts it, sets the bar from the count, refuses near-copies and writes it down pass or fail.
+The controls (gate 0) run first on the loaded rows; a failed control stops the cycle before anything is tested.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gates as G  # noqa: E402
+from stage1 import EVENTS, controls  # noqa: E402
+
+MAX_BATCH = 20
+
+
+def load_events(tfs=None, syms=("ES", "NQ", "YM"), folder: Path = EVENTS) -> pd.DataFrame:
+    """Event rows joined side by side with their context columns (enrich.py), optionally only some timeframes."""
+    parts = []
+    for s in syms:
+        ev = pd.read_parquet(folder / f"events_{s}.parquet")
+        ctx = pd.read_parquet(folder / f"ctx_{s}.parquet")
+        assert len(ev) == len(ctx), f"{s}: context table is out of step with the event table, rerun enrich.py"
+        ev = pd.concat([ev, ctx], axis=1)
+        parts.append(ev[ev["tf"].isin(tfs)] if tfs else ev)
+    ev = pd.concat(parts, ignore_index=True)
+    ev["year"] = ev["date"].dt.year
+    return ev
+
+
+def run(batch_path: str, ledger: Path = G.LEDGER) -> list[dict]:
+    batch = json.loads(Path(batch_path).read_text())
+    hyps = batch["hypotheses"]
+    if len(hyps) > MAX_BATCH:
+        sys.exit(f"{len(hyps)} hypotheses: the limit is {MAX_BATCH} a cycle")
+    ev = load_events(batch.get("load_tf"))
+    led = G.Ledger(ledger)
+    ctl = controls(ev, led.n)
+    print("controls:", {k: (round(v, 3) if isinstance(v, float) else v) for k, v in ctl.items()})
+    if not ctl["ok"]:
+        sys.exit("a control failed: stop and fix before testing anything (stop rule 5)")
+    rows = []
+    for hyp in hyps:
+        try:
+            row = led.test(ev, hyp, cycle=batch["cycle"], stage=batch["stage"])
+        except ValueError as err:                           # a near-copy: not run, not counted
+            print(f"skipped {hyp['name']}: {err}")
+            continue
+        rows.append(row)
+        print(f"{row['id']} {row['name']:<34} ev {row['events']:>6} days {row['days']:>5} R {row['r_net']:+.3f} t {row['t']:+.2f} "
+              f"vs random {row['t_vs_ctrl']:+.2f} vs matched {row.get('t_vs_ctrl_m', float('nan')):+.2f} mk {row['mkts_pos']} "
+              f"yr {row['yrs_pos']} 2x {row['r_2x']:+.3f} ${row['usd_1k']:,.0f} dd ${row['dd_1k']:,.0f} {row['verdict']}")
+    print(f"N = {led.n}, bar = {G.bar(led.n):.2f}, passes this cycle: {sum(r['verdict'] == 'pass' for r in rows)}")
+    return rows
+
+
+if __name__ == "__main__":
+    run(sys.argv[1])

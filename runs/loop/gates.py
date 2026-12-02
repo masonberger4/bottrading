@@ -20,7 +20,9 @@ N_START = 100                      # Mase 2026-12-02: the count starts at 100 fo
 PERIODS = {"discovery": ("2019-01-01", "2022-12-31"), "holdout": ("2023-01-01", "2026-12-31"), "extra": ("2016-01-01", "2018-12-31")}
 MIN_DAYS, CTRL_T, HOLDOUT_LOOKS = 300, 2.0, 5
 FIELDS = ["id", "date", "cycle", "stage", "parent", "name", "source", "query", "outcome", "period", "events", "days", "r_net", "t",
-          "bar", "n_at_test", "r_ctrl", "t_vs_ctrl", "mkts_pos", "yrs_pos", "r_2x", "usd_1k", "dd_1k", "ict_agree", "verdict", "note"]
+          "bar", "n_at_test", "r_ctrl", "t_vs_ctrl", "mkts_pos", "yrs_pos", "r_2x", "usd_1k", "dd_1k", "ict_agree", "verdict", "note",
+          "r_ctrl_m", "t_vs_ctrl_m", "cover_m"]
+AGE_EDGES = [3, 6, 16, 61, 241]    # minutes since the array was known: 0-2, 3-5, 6-15, 16-60, 61-240, over 240
 
 
 def bar(n: int) -> float:
@@ -44,6 +46,32 @@ def _t(m: float, infl: pd.Series) -> float:
     return m / se if se > 0 else 0.0
 
 
+def matched_control(real: pd.DataFrame, ctrl: pd.DataFrame, net: pd.Series, netc: pd.Series) -> dict:
+    """Second control (stage 1 note, limits): the random levels re-weighted so they are touched at the same time of day
+    (30-minute buckets) and the same number of minutes after the array was known (AGE_EDGES) as the real arrays. Real
+    events in a cell with no control row are left out; cover_m is the share kept. The t-stat clusters by day."""
+    if not len(real) or not len(ctrl) or "age_min" not in real or "mod" not in real:
+        return {}
+    cell = lambda d: (d["mod"].to_numpy() // 30) * 10 + np.digitize(d["age_min"].to_numpy(), AGE_EDGES)   # noqa: E731
+    cr, cc = cell(real), cell(ctrl)
+    n_c = pd.Series(cc).value_counts()
+    keep = np.isin(cr, n_c.index.to_numpy())
+    if not keep.any():
+        return {}
+    n_r = pd.Series(cr[keep]).value_counts()
+    n_cov = float(keep.sum())
+    use = np.isin(cc, n_r.index.to_numpy())
+    w = (n_r.reindex(cc[use]).to_numpy() / n_cov) / n_c.reindex(cc[use]).to_numpy()          # weight of each control event
+    xc = netc.to_numpy()[use]
+    m_cell = pd.Series(xc).groupby(cc[use]).transform("mean").to_numpy()
+    m_ctrl = float((w * xc).sum())
+    xr = net.to_numpy()[keep]
+    m_real = float(xr.mean())
+    i_r = pd.Series((xr - m_real) / n_cov).groupby(real["date"].values[keep]).sum()
+    i_c = pd.Series(w * (xc - m_cell)).groupby(ctrl["date"].values[use]).sum()
+    return dict(r_ctrl_m=m_ctrl, t_vs_ctrl_m=_t(m_real - m_ctrl, i_r.sub(i_c, fill_value=0.0)), cover_m=float(keep.mean()))
+
+
 def evaluate(ev: pd.DataFrame, query: str, outcome: str = "r_b", period: str = "discovery") -> dict:
     """Score one hypothesis. r_net is the mean net R per event (every event risks the same $1k); t is that mean over its
     day-clustered standard error; t_vs_ctrl is the same for the difference to the random-level control; $ is the sum over
@@ -61,7 +89,7 @@ def evaluate(ev: pd.DataFrame, query: str, outcome: str = "r_b", period: str = "
     cum = day_usd.cumsum()
     by_m = net.groupby(real["sym"].values).mean() > 0
     by_y = net.groupby(real["date"].dt.year.values).mean() > 0
-    return dict(events=len(real), days=len(s), r_net=m, t=_t(m, i_r), r_ctrl=mc,
+    return dict(**matched_control(real, ctrl, net, netc), events=len(real), days=len(s), r_net=m, t=_t(m, i_r), r_ctrl=mc,
                 t_vs_ctrl=_t(m - mc, i_r.sub(i_c, fill_value=0.0)) if n and nc else 0.0,
                 mkts_pos=f"{int(by_m.sum())}/{len(by_m)}", yrs_pos=f"{int(by_y.sum())}/{len(by_y)}",
                 r_2x=float((net - real[cost]).mean()) if n else 0.0,
@@ -69,7 +97,8 @@ def evaluate(ev: pd.DataFrame, query: str, outcome: str = "r_b", period: str = "
 
 
 def gate1(res: dict, n: int) -> tuple[bool, str]:
-    """Discovery gate on 2019-22: enough days, positive net of costs and at 2x costs, better than its random-level control,
+    """Discovery gate on 2019-22: enough days, positive net of costs and at 2x costs, better than its random-level control
+    (and, when the table has touch time and age, than the control matched on time of day and minutes since the array formed),
     positive on at least 2 of 3 markets and 3 of 4 years, and a t-stat at or above the bar for n tries."""
     m, y = (int(x) for x in res["mkts_pos"].split("/")), (int(x) for x in res["yrs_pos"].split("/"))
     m, y = list(m), list(y)
@@ -82,6 +111,8 @@ def gate1(res: dict, n: int) -> tuple[bool, str]:
         fails.append("not positive at 2x costs")
     if res["t_vs_ctrl"] < CTRL_T:
         fails.append(f"not better than random levels (t {res['t_vs_ctrl']:.1f})")
+    if res.get("t_vs_ctrl_m") is not None and res["t_vs_ctrl_m"] < CTRL_T:
+        fails.append(f"not better than time-matched random levels (t {res['t_vs_ctrl_m']:.1f})")
     if m[0] < min(2, m[1]):
         fails.append(f"markets {res['mkts_pos']}")
     if y[0] < min(3, y[1]):
