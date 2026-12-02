@@ -108,7 +108,8 @@
    "name": "15m promoted arrays + reaction bias agrees (from 09:30)",
    "source": "engine bias column react",
    "parent": "H0065",
-   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_react == 1"
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_react == 1",
+   "skipped": "near-copy of H0081"
   },
   {
    "name": "15m promoted arrays + daily candle draw agrees (from 09:30)",

@@ -90,3 +90,38 @@ are negative: -0.047 R, t -2.1.
   range, the midnight / 08:30 / weekly opens, nesting, London and AM session alone, weekly and combined bias.
 - Still open: news day as a filter (trade only when it is not a big release day), the 12 untested bias columns, the
   sweep as the event with the array as the condition.
+
+---
+
+# Cycle 4 (2026-12-02): neighbours and one more layer for the kept result H0080
+
+19 run, 1 refused as a near-copy (reaction bias, same events as combined bias H0081). Controls and health check passed.
+N = 203, bar 3.67. Batch: `batches/c04_stage3.json`. **0 pass the full bar, 2 kept, and the neighbour check on H0080 is weak.**
+
+Checks on H0080 (promoted 15m arrays when the daily draw bias agrees, +0.039 R):
+- Same arrays when the bias disagrees: -0.018 R (t -1.0). From 09:30 with no bias: +0.011 R. So the bias is worth about
+  +0.03 to +0.06 R a trade, in the right direction, but the agree-against-disagree difference is only t 1.9.
+- Neighbours: 5m arrays with the same bias +0.008 R (t 0.5), 60m +0.010 R (t 0.4). Same sign, almost nothing. Read
+  honestly this is a lone timeframe, so **gate 2 (plateau) is not passed**; H0080 does not go to an engine run yet.
+- 15m fair value gap alone with the bias: +0.036 R, t 1.8, 4 of 4 years (same size as the pool).
+
+Kept this cycle (both are H0080 plus one layer, so they are not independent of it):
+- **H0094, + dollar moving the other way: +0.052 R a trade on 9,340 trades, t 2.13, $490k at $1k risk, drawdown $98k,
+  3 of 3 markets, 4 of 4 years, +0.030 R at 2x costs.**
+- **H0096, + ordered draw agrees too: +0.043 R on 14,102 trades, t 2.12, $609k, drawdown $117k, all markets and years.**
+
+Not kept: + order flow (+0.064 R, t 2.1, but 3 of 4 years and fails the matched control), + sweep (+0.049, t 1.8),
++ AM session (+0.045, t 1.9), + PM, + overnight sweep, + no news day, + SMT (nothing: +0.002). Standing aside on big
+release days helps the pool a little (+0.016 R, t 1.9) but stays negative at 2x costs. Daily candle draw, flip and
+order-block mean threshold as bias: +0.01 to +0.03 R, none beat the matched control.
+
+How much to trust a keep (measured by the small-edge thread): meaningless conditions on this pool are kept about 2% of
+the time, so about one keep in 50 ideas is luck. 3 keeps in 39 ideas is more than that, but they are one family.
+
+## What cycle 5 starts from
+- Family to follow: daily draw bias + dollar on the 15m arrays. Next: its neighbours (dollar over 30 / 120 minutes
+  needs a new column; 5m arrays with both layers), and draw + dollar + ordered draw together.
+- The sweep as the event: random levels after a sweep earn about +0.03 R themselves (H0057 note), so test "after the
+  previous day's low / high is taken, trade back" on its own, which needs a small addition to the event table.
+- Retired after this cycle: SMT as coded (failed alone, pooled and layered), AM / PM / London session, the weekly,
+  combined, flip and order-block bias columns, plain no-news filter.
