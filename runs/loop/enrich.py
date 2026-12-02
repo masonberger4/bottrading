@@ -22,6 +22,10 @@ Definitions (all "our interpretation" where ICT leaves judgment):
 - dxy_al: the dollar index moved against the trade's market over the last 60 minutes (down for a long) = 1, with it = -1.
   dxy_div = 1 when this market made a new session extreme against the trade in the last 60 minutes and the dollar did not
   make the matching opposite extreme. Spot DXY 1m, 2019-2025 only; -1 / 0 outside those years (dxy_ok = 0).
+- lsw60: in the 5 minutes before the touch price made a new 60-minute low (for a long; high for a short), measured against
+  the 60 bars before those 5. ext60_15: the adverse extreme of the last 60 minutes is at most 15 minutes old (the
+  entry-minute study's ext60_age <= 15). brk60_10: in the 10 minutes before the touch price broke the favourable
+  60-minute extreme (a breakout in the trade's direction). on_swept_opp: the overnight extreme on the target side is taken.
 - news_big: NFP, CPI or FOMC day. news_any: any release in data/mentorship/macro_risk_dates.csv.
 - b_<col>: the engine bias column (built at the 09:30 cut) times the direction, touches from 09:30 only, else 0.
 - nest60 / nest240 / nestD: the entry price sits inside a live 60m / 240m / daily array of the same side (gap, inversion gap,
@@ -140,6 +144,14 @@ def bar_features(sym: str, df1: pd.DataFrame, grid, new_lo, new_hi, dxy: pd.Seri
     out["dxy_new_lo"] = (rl.groupby(td).shift(1) < rl.groupby(td).shift(1 + SMT_N)).to_numpy()
     out["dxy_new_hi"] = (rh.groupby(td).shift(1) > rh.groupby(td).shift(1 + SMT_N)).to_numpy()
     out["dxy_ok"] = out["dxy_chg"].notna().to_numpy()
+    # fresh 60-minute extremes just before the touch (entry-minute study, runs/ict_entry_minute_2026-12-02): bars t-5..t-1
+    # against the 60 bars before them; the last 15 bars against the 45 before; and a break the other way in bars t-10..t-1
+    out["lsw_lo"] = (l.rolling(5).min().shift(1) < l.rolling(60).min().shift(6)).to_numpy()
+    out["lsw_hi"] = (h.rolling(5).max().shift(1) > h.rolling(60).max().shift(6)).to_numpy()
+    out["ext15_lo"] = (l.rolling(15).min().shift(1) <= l.rolling(45).min().shift(16)).to_numpy()
+    out["ext15_hi"] = (h.rolling(15).max().shift(1) >= h.rolling(45).max().shift(16)).to_numpy()
+    out["brk_hi"] = (h.rolling(10).max().shift(1) > h.rolling(60).max().shift(11)).to_numpy()
+    out["brk_lo"] = (l.rolling(10).min().shift(1) < l.rolling(60).min().shift(11)).to_numpy()
     out["mod"] = mod
     out["cal"] = cal
     return out
@@ -216,6 +228,10 @@ def enrich(sym: str, folder: Path = E.OUT, frames=None) -> pd.DataFrame:
     ctx["swept_opp"] = taken("run_lo", "pdl", "run_hi", "pdh", ~long)
     ctx["on_swept"] = taken("rth_lo", "onl", "rth_hi", "onh", long)
     ctx["asia_swept"] = taken("day_lo", "asia_l", "day_hi", "asia_h", long)
+    ctx["on_swept_opp"] = taken("rth_lo", "onl", "rth_hi", "onh", ~long)
+    ctx["lsw60"] = np.where(long, f["lsw_lo"].to_numpy(), f["lsw_hi"].to_numpy()).astype(np.int8)
+    ctx["ext60_15"] = np.where(long, f["ext15_lo"].to_numpy(), f["ext15_hi"].to_numpy()).astype(np.int8)
+    ctx["brk60_10"] = np.where(long, f["brk_hi"].to_numpy(), f["brk_lo"].to_numpy()).astype(np.int8)
     bull, bear = f["smt_bull"].to_numpy(), f["smt_bear"].to_numpy()
     ctx["smt_al"] = (np.where(long, bull, bear).astype(np.int8) - np.where(long, bear, bull).astype(np.int8))
     ctx["smt_self"] = np.where(long, bull & ~f["self_lo"].to_numpy(), bear & ~f["self_hi"].to_numpy()).astype(np.int8)
