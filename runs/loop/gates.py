@@ -202,10 +202,11 @@ class Ledger:
               and (r.get("table") or "arrays") == table]
         return " or ".join(f"({q})" for q in qs)
 
-    def near_copy(self, ev: pd.DataFrame, query: str, table: str = "arrays") -> str | None:
-        """Only rows scored on the same event table can be copies: row numbers mean nothing across tables (D14)."""
+    def near_copy(self, ev: pd.DataFrame, query: str, table: str = "arrays", outcome: str = "r_b") -> str | None:
+        """Only rows scored on the same event table can be copies: row numbers mean nothing across tables (D14). The
+        same events with the other plain trade (zone stop r_a against fixed stop r_b) are a different idea (D22)."""
         for r in self.rows:
-            if r["period"] == "discovery" and (r.get("table") or "arrays") == table and (r["query"] == query or overlap(ev, r["query"], query) > 0.9):
+            if r["period"] == "discovery" and (r.get("table") or "arrays") == table and (r.get("outcome") or "r_b") == outcome and (r["query"] == query or overlap(ev, r["query"], query) > 0.9):
                 return r["id"]
         return None
 
@@ -215,7 +216,7 @@ class Ledger:
         if period in ("holdout", "extra") and self.holdout_looks >= HOLDOUT_LOOKS:
             raise RuntimeError("holdout budget spent: ask Mase")
         if period == "discovery" and check_copy:
-            dup = self.near_copy(ev, hyp["query"], table)
+            dup = self.near_copy(ev, hyp["query"], table, hyp.get("outcome", "r_b"))
             if dup:
                 raise ValueError(f"near-copy of {dup}")
         n = self.n + (1 if period == "discovery" else 0)
