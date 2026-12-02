@@ -471,3 +471,24 @@ day on days with a trade; Mase 23:44 UTC: several trades a day are fine). Ledger
 - Nothing is carried forward. Fifteen cycles, 224 counted tries on seven event tables, two looks spent, both failed.
 - Untried: the entry-minute study's findings beyond cycle 7; events defined on more than one market at once (SMT as the
   event rather than a layer); weekly-profile days (ICT's day-of-week templates) as the event.
+
+## Cycle 16 (2026-12-02): SMT divergence as the event (table `smt`, D33)
+Batch `c16_smt.json`: 5 written, 3 run, 2 layers skipped. N = 327, bar 3.79. Exit r_b, control = coin flip. The first
+run stopped at the controls (the planted edge was not found at plant_share 0.5 on about 5,000 events; nothing was
+tested); rerun at 0.75 as on the other small tables (D15, D25, D29).
+
+| id | event (first of the session, per side) | trades | R after costs | t | vs coin flip | mk | yr | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|
+| H0227 | SMT: one index makes a new session extreme, another has not for 60 minutes | 5,061 | -0.018 | -0.7 | 0.4 | 0/3 | 0/4 | -$90k | $141k |
+| H0228 | PLACEBO: a new session extreme all three confirm | 3,738 | -0.017 | -0.5 | 0.3 | 0/3 | 1/4 | -$63k | $221k |
+| H0229 | SMT, only the index that held | 3,041 | -0.003 | -0.1 | 0.5 | 1/3 | 2/4 | -$9k | $70k |
+
+Pass rule NOT met: fading a new session extreme is flat to slightly negative with or without a divergence (-0.018
+against -0.017 R). SMT adds nothing as a layer (cycles 2 to 6) or as the event.
+
+## What cycle 17 starts from (Mase 2026-12-02 23:50 UTC)
+- Mase asked for (1) entries in the ideal retracement area (OTE, 62 to 79% of the dealing range; premium for shorts,
+  discount for longs) and (2) a swing-trade version held across days. Covered so far: premium / discount as a 50% layer
+  (previous day's range, 20-day range, weekly and midnight open: H0046, H0052, H0058, H0072, H0073, H0139, nothing added)
+  and OTE as an engine entry array (switch screen 2026-11-30: worse than the base). NOT covered: the OTE band of a
+  higher-timeframe dealing range as its own event, and any trade held past 16:00.
