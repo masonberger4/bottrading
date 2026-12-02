@@ -108,7 +108,8 @@
    "parent": "H0184",
    "query": "type == 'sw_on' and b_draw == 1",
    "outcome": "r_l",
-   "needs": "overnight low / high swept, target previous day's high / low"
+   "needs": "overnight low / high swept, target previous day's high / low",
+   "skipped": "base 'overnight low / high swept, target previous day's high / low' loses and does not beat random levels, or loses more than a layer can add"
   }
  ]
 }

@@ -304,3 +304,40 @@ Table `clock` (D25): seven events set by the clock, one a day and market, about 
   untested but the base is +0.02 R, so a layer has to supply nearly all of the edge.
 - Untried: targets at liquidity (previous day's high / low) instead of a fixed multiple; ICT's macro windows; the
   entry-minute study's findings once that thread reports.
+
+## Cycle 11 (2026-12-02): a target at liquidity instead of a fixed multiple
+Table `liq` (D26): the 15m / 60m promoted array rows and all sweep rows with exit `r_l` (stop 0.20%, target the previous
+day's high / low when it is 0.5 to 6 R away, flat 16:00; charged cost_b, which is right because the stop is r_b's).
+Batch `c11_liq_target.json`: 14 written, 13 run, 1 skipped. N = 292, bar 3.76. Controls passed; the planted edge was
+also found on r_l itself (t 7.2 at a 10% share), checked before the batch ran.
+
+| id | events, liquidity target | trades | R after costs | t | vs random | vs matched | vs rest of parent | mk | yr | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| H0181 | 15m promoted arrays | 39,667 | +0.041 | 2.4 | 3.1 | 1.6 | | 3/3 | 4/4 | +$1.62M | $294k |
+| H0182 | 60m gaps and inversions | 10,339 | +0.048 | 2.3 | 3.3 | 2.0 | | 2/3 | 3/4 | +$496k | $112k |
+| H0183 | previous day's low / high swept, other side | 855 | +0.054 | 0.8 | 0.6 | 0.3 | | 2/3 | 3/4 | +$46k | $66k |
+| H0184 | overnight sweep | 1,868 | -0.003 | -0.1 | 0.6 | 0.5 | | 2/3 | 2/4 | -$6k | $78k |
+| H0185 | Asia range sweep | 2,322 | -0.008 | -0.2 | 0.7 | -0.4 | | 2/3 | 2/4 | -$19k | $116k |
+| H0186 | previous week's sweep | 187 | +0.170 | 1.2 | 2.3 | 2.2 | | 3/3 | 3/4 | +$32k | $32k |
+| H0187 | 15m + daily draw bias agrees | 9,513 | +0.083 | 2.9 | 2.0 | 0.1 | 0.8 | 3/3 | 4/4 | +$790k | $169k |
+| **H0188** | **15m + previous day's low / high taken first** | 12,436 | **+0.157** | **3.6** | 0.9 | 0.9 | 3.4 | 3/3 | 4/4 | +$1.95M | $195k |
+| H0189 | 15m, morning session | 10,345 | +0.039 | 1.6 | 1.7 | 1.0 | | 3/3 | 3/4 | +$405k | $144k |
+| H0190 | 15m, target at least 2R away | 25,248 | +0.075 | 2.9 | 3.1 | 1.1 | 2.9 | 3/3 | 4/4 | +$1.89M | $330k |
+| H0191 | 15m + dollar the other way | 20,982 | +0.055 | 2.4 | 3.2 | 1.6 | 1.1 | 3/3 | 3/4 | +$1.15M | $181k |
+| H0192 | 60m + daily draw bias agrees | 2,750 | +0.066 | 1.7 | 1.9 | 2.3 | 0.6 | 3/3 | 4/4 | +$181k | $72k |
+| H0193 | previous day's sweep, morning | 325 | -0.024 | -0.2 | -0.6 | -1.3 | | 1/3 | 2/4 | -$8k | $50k |
+
+- The first cycle where the plain numbers lean positive nearly everywhere. The exit is doing it: the same 15m arrays
+  with a fixed 2R were about +0.02 R; with the liquidity target +0.041 R, and all four years positive.
+- H0188 is the strongest row in the ledger (t 3.6 against a bar of 3.76; positive at twice the costs, on every market
+  and year). It FAILS because random levels under the same condition do as well (t vs random 0.9): the array is not
+  what earns it. What earns it is the situation: the previous day's low (high) has been taken this session and the
+  trade aims back at the previous day's high (low). The same condition with a fixed 2R (H0066) was +0.048 R, t 2.3.
+- Caution: 2019-22 mostly rose, and "buy after yesterday's low is taken" may just be buying dips in a rising market.
+  Longs and shorts have to be read separately before this is believed.
+
+## What cycle 12 starts from
+- Neighbour check of H0188 (each a counted try): longs and shorts apart, 60m arrays, the overnight low / high instead of
+  the previous day's, a target at least 2R away, sessions.
+- If it holds on both sides it should become its own event (previous day's level taken, entry on any pullback, target
+  the other side) with a control that fits it, since the array control says nothing about it.
