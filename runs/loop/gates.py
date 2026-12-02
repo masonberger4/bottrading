@@ -258,7 +258,7 @@ class Ledger:
                 raise ValueError(f"near-copy of {dup}")
         n = self.n + (1 if period == "discovery" else 0)
         res = evaluate(ev, hyp["query"], hyp.get("outcome", "r_b"), period)
-        # D33: a batch on a derived table may give the parent's query itself, when the parent id sits on another table
+        # D34: a batch on a derived table may give the parent's query itself, when the parent id sits on another table
         pq = hyp.get("parent_query") or self.parent_query(hyp.get("parent", ""), table)
         if pq and pq != hyp["query"]:
             res.update(added_edge(ev, hyp["query"], pq, hyp.get("outcome", "r_b"), period))

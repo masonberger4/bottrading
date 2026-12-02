@@ -1,4 +1,4 @@
-"""Improvement loop: volatility regime columns (cycle 16 batch `c16_vol.json`, design log D33).
+"""Improvement loop: volatility regime columns (cycle 16 batch `c16_vol.json`, design log D34).
 
 Why: the two rules taken outside 2019-22 (H0080, H0188) made money in 2016 and 2019-22 and lost in 2017-18, the calm
 years. This asks, on 2019-22 only, whether the near-miss rules earn their result on wide-range days.
