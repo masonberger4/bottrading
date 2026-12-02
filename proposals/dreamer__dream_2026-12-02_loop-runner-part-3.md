@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-02 23:11:16Z; target: dream_2026-12-02_loop-runner-part-3.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPMu8VFBkANUrMMXJgzz4Un9; status: open -->
+<!-- proposal by dreamer at 2026-12-02 23:11:16Z; target: dream_2026-12-02_loop-runner-part-3.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPMu8VFBkANUrMMXJgzz4Un9; status: closed (R7, T3, D3 applied 2026-12-02 23:16 UTC, v290-v293) -->
 # Dream report 2026-12-02, thread "Run the strategy-improvement loop, part 3" (whole thread read, 24 messages)
 R7 (results.md: cycles 7-8, H0080 fails 2016-18 and is retired), T3 (threads.md: runner is now part 4), both factual. D3 (decisions.md: record of Mase's 22:57 UTC "Go ahead with your rec"; his decision, scope to be confirmed in the project chat by the curator).
 Open with Mase, raised by the runner, no answer seen: whether to stop the H0080 paper test now that H0080 is retired, and whether more loop cycles of the same kind are worth running.

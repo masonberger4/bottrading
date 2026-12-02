@@ -299,3 +299,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v293 | 2026-12-02 23:14:11Z | dreamer | proposals/dreamer__dream_2026-12-02_ict-x-posts.md | proposal | On-resolve dream report | cmsg_01FAHERC1Lsrg2bYtrKuRHmPTTnEiQF7vch53v8Z6sH8wQ | ABSENT -> 5cb59c49b4 |
 | v294 | 2026-12-02 23:14:18Z | Run memory curator, part 5 | proposals/dreamer__threads.md | edit | mark merged v291 | curator pass 2026-12-02 part 5 | 4e16a164bd -> 47ab01fa97 |
 | v295 | 2026-12-02 23:14:22Z | Run memory curator, part 5 | proposals/dreamer__decisions.md | edit | mark merged v292 | curator pass 2026-12-02 part 5 | 44b2cfc419 -> e1dc4bf407 |
+| v296 | 2026-12-02 23:14:23Z | Run memory curator, part 5 | proposals/dreamer__dream_2026-12-02_loop-runner-part-3.md | edit | mark closed (R7, T3, D3 applied 2026-12-02 23:16 UTC, v290-v293) | curator pass 2026-12-02 part 5 | 07a9698023 -> 08f46b2a08 |
