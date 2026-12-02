@@ -10,6 +10,8 @@ Layout (all in /mnt/project-files/memory/):
 - threads.md — the standing threads; the live thread list is the source for everything else.
 - INDEX.md — the approved copy of the project-memory index, used for the drift check.
 - skill_drafts/ — draft skills for Mase to add in claude.ai settings (threads cannot install skills).
+- ACL.json — who may write top-level files. CHANGELOG.md — one row per saved version. MEMORY_SYSTEM_SPEC.md — the full spec. tools/memsave.py — the only way to change files here.
+- proposals/ — changes suggested by non-writers and the dreamer's reports; the first line of each file carries its status (open, merged vN, closed). scratch/<thread>/ — per-thread pads, not versioned.
 
 Project memory (MEMORY.md) is now a short index: current status, standing rules, pointers here. Old per-topic memory files were moved verbatim into these files, one section each, with their source name and date; nothing was dropped.
 
@@ -43,6 +45,6 @@ Honest limits: identity is self-declared via --agent (not authenticated); the sh
 
 ## GitHub store, index and drift check
 - Approved store: branch `memory` in masonberger4/bottrading (ruleset-locked; only Mase unlocks it). This folder is a working mirror: run `python3 tools/memsave.py sync` to fast-forward it from the branch (prints IN SYNC / AHEAD / DIVERGED).
-- Non-writers never push to `memory`. To change top-level memory: `create_branch` from `memory`, `push_files` your changed file(s) to that branch, `create_pull_request` base=`memory`; Mase (or a writer) reviews. Scratch pads stay local in scratch/.
+- Non-writers never push to `memory`. To change top-level memory (updated 2026-12-02; the old GitHub tools named here no longer exist): clone the `memory` branch, check out your thread's own designated branch from it (a cloud thread can push only there), make the changes with the clone's `tools/memsave.py`, push, and open a pull request with base `memory` through `gh api`; Mase reviews and merges. After he merges, a writer runs `memsave.py sync` here. Scratch pads stay local in scratch/.
 - Index: only Mase and the coordinator write the project-memory index. `INDEX.md` here is the approved copy of that index. Drift check (coordinator, each time it starts or after a thread ends): save `read_memory` text to a file and run `python3 tools/memsave.py indexcheck FILE`; exit 7 = drift, so restore the live index to INDEX.md text and note it in CHANGELOG. Threads do not call update_memory.
 - Seeding/unlocking steps for Mase: see MEMORY_SYSTEM_SPEC.md section 7.
