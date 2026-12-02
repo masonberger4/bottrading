@@ -50,6 +50,16 @@ study (midnight open, 08:30 open, weekly open, previous day's high / low taken, 
 dealing range, which side of liquidity was taken last, session and time window (London, AM, lunch, PM, macros),
 day of week and news day (real calendar).
 
+**B2. Intermarket layers (added 2026-12-02 after Mase asked):**
+- SMT between ES, NQ and YM: at the moment price meets the array, did one index take its high or low while another
+  did not? Built from the 1m bars of all three, so it is available at every timeframe and for 2016-26.
+- DXY: SMT against the dollar (inverse) and the dollar's own bias, from the DXY bars on disk. These are 1 hour and
+  daily only, 2019-26, so DXY layers work at 60m and above and cannot be checked on 2016-18.
+- Bonds (ZN, ZB): daily bars only, 2016-26, so they can be a daily bias layer but not an intraday SMT. Intraday bond
+  SMT would need a data purchase and is left out unless Mase approves one.
+- Earlier result to beat: as engine switches the DXY and bond filters only removed losing trades and SMT is a
+  qualifier only (PR #72). Here they are tested as conditions on an array reaction, which has not been done.
+
 **C. Layering and order:**
 1. array alone (does price react at it at all?),
 2. array + one bias or context layer,
