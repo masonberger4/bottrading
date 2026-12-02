@@ -74,6 +74,8 @@ def check_ledger(rows: list[dict], batches: dict[int, dict], use_git: bool = Tru
         if not led:
             continue                                                  # written, not run yet
         for h in b["hypotheses"]:
+            if h.get("skipped"):
+                continue                                              # a near-copy the ledger refused, noted by cycle.py
             if h["name"] not in led:
                 bad.append(f"cycle {c}: '{h['name']}' is in the batch but not in the ledger (a near-copy skip must be noted)")
             elif led[h["name"]]["query"] != h["query"]:

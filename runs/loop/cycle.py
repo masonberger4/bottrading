@@ -54,6 +54,8 @@ def run(batch_path: str, ledger: Path = G.LEDGER) -> list[dict]:
             row = led.test(ev, hyp, cycle=batch["cycle"], stage=batch["stage"])
         except ValueError as err:                           # a near-copy: not run, not counted
             print(f"skipped {hyp['name']}: {err}")
+            hyp["skipped"] = str(err)                       # noted in the batch file so the audit can see it was not lost
+            Path(batch_path).write_text(json.dumps(batch, indent=1))
             continue
         rows.append(row)
         print(f"{row['id']} {row['name']:<34} ev {row['events']:>6} days {row['days']:>5} R {row['r_net']:+.3f} t {row['t']:+.2f} "
