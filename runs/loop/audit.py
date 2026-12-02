@@ -66,6 +66,10 @@ def check_ledger(rows: list[dict], batches: dict[int, dict], use_git: bool = Tru
             bad.append(f"{r['id']}: verdict {r['verdict']} but its stored numbers give {want}")
     if sum(r["period"] in ("holdout", "extra") for r in rows) > G.HOLDOUT_LOOKS:
         bad.append("more holdout looks than the limit")
+    tested = {r["query"] for r in rows if r["period"] == "discovery"}
+    for r in rows:
+        if r["period"] != "discovery" and r["query"] not in tested:
+            bad.append(f"{r['id']}: a look outside 2019-22 with a query that was never tested on 2019-22")
     cycles = {int(r["cycle"]) for r in rows}
     for c in sorted(cycles - set(batches) - {1}):
         bad.append(f"cycle {c}: ledger rows but no batch file")
@@ -114,7 +118,7 @@ def recompute(rows: list[dict], k: int) -> list[str]:
     import cycle as C
     from stage1 import EVENTS
     bad = []
-    last = [r for r in rows if r["period"] == "discovery"][-k:]
+    last = [r for r in rows if r["period"] == "discovery"][-k:] + [r for r in rows if r["period"] != "discovery"]   # and every look outside 2019-22
     for table in sorted({r.get("table") or "arrays" for r in last}):
         mine = [r for r in last if (r.get("table") or "arrays") == table]
         folder = EVENTS if table == "arrays" else EVENTS.parent / table
@@ -124,7 +128,7 @@ def recompute(rows: list[dict], k: int) -> list[str]:
         tfs = sorted({tf for r in mine for tf in ("1m", "5m", "15m", "60m", "240m", "D", "W") if f"'{tf}'" in r["query"]})
         ev = C.load_events((tfs or None) if table == "arrays" else None, folder=folder)
         for r in mine:
-            res = G.evaluate(ev, r["query"], r["outcome"], "discovery")
+            res = G.evaluate(ev, r["query"], r["outcome"], r["period"])
             for key in ("events", "days", "r_net", "t", "t_vs_ctrl", "r_2x"):
                 if abs(float(res[key]) - float(r[key])) > TOL * max(1.0, abs(float(r[key]))):
                     bad.append(f"{r['id']}: {key} stored {r[key]}, now {res[key]:.4f}")
