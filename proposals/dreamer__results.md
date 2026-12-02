@@ -1,31 +1,6 @@
-<!-- proposal by dreamer at 2026-11-13 06:06:04Z; target: results.md; reason: Q2 results 11-12/13 (replaces unapproved R3); link: cmsg_01FAHERC1Lsrg2bYtrKuRHmP2uMud85T9vhdUjLTfMciK8; status: merged -->
-EXACT TEXT for results.md, new sections at end:
-
-## Low trade count funnel (2026-11-11, PR #66, fixed-roll data, ES 5m, 2019-26)
-- Defaults: 166 trades, -$490. The "done for the week" rule blocks 1,378 of 2,147 sessions (64%). It stops the week once last week's high, last week's low or the middle of the new-week opening gap is reached, and that gap is only about 5 points, so one of the three is hit on Monday in 383 of 406 weeks. ICT's version (videos 038 and 101) is one called weekly target, and which level counts was never defined, so the engine's version is stricter (our interpretation).
-- With the rule off: 899 trades, -$2,106. By setup: PM Silver Bullet -$8.8k, AM -$5.2k, lunch +$5.8k, last hour +$3.1k.
-
-## Weekly-rule variants (2026-11-12, PR #67, ES 5m)
-| version | trades | total | 2019-22 | 2023-26 | max DD |
-|---|---|---|---|---|---|
-| defaults | 166 | -$490 | -$5.9k | +$5.4k | -$9.8k |
-| weekly rule on last week's high/low only, AM and PM SB off | 276 | +$7.4k | +$3.8k | +$3.6k | -$11.0k |
-| weekly rule off, AM and PM SB off | 664 | +$10.2k | +$9.0k | +$1.2k | -$16.5k |
-The setups were switched off in the test script, not in the engine (this also removed the 11 release_ob trades). No defaults changed.
-
-## Three-market baselines (2026-11-13, PR #71, cloud runner, 2019-26)
-| variant | ES | NQ | YM | all three |
-|---|---|---|---|---|
-| defaults | -$0.5k | -$4.3k | -$3.8k | -$8.6k |
-| week rule high/low only | +$4.4k | -$8.4k | -$13.6k | -$17.6k |
-| same, AM and PM SB off | +$7.4k | -$6.1k | -$8.2k | -$6.9k |
-| week rule off | -$2.2k | -$38.4k | -$49.2k | -$89.7k |
-| week rule off, AM and PM SB off | +$10.2k | -$28.7k | -$37.1k | -$55.6k |
-- Lunch: +$5.8k on ES, -$24.8k on NQ, -$34.5k on YM.
-- Of 512 filter combinations on ES, none beats a random day filter, and of the 10 best on 2019-22, 8 lose in 2023-26.
-- SIZING CAVEAT: "$1k risk" is not real. The engine caps a position at $400k, so the median trade risks about $340-490. Per unit of risk, the +$10.2k ES variant is slightly negative.
-
-## Engine vs ICT's own video trades (2026-11-13, PR #69)
-- 42 dated ICT trades (25 ES, 17 NQ, 2023-26). 38 of the 40 with a readable entry price match our data at his price in his stated minutes; 1 miss is a roll difference (2023-12-08).
-- The engine took 0 of 41 under the defaults (the weekly rule had closed the week on 35; holiday-week, holiday-eve, Fed-chair and chop filters stopped the rest) and 4 with the day filters off, with 1 true match (the 2023-05-22 Silver Bullet short).
-- Main gaps: the engine never enters on a fair value gap (about half of ICT's entries are a 1-minute gap after a sweep and shift); half the engine's trades are at lunch (ICT: 4 of 41); the afternoon closes once the morning target is hit; big-gap and news rules block mornings he traded; the defaults trade ES only, while he trades NQ in nearly every video from mid-2023. The report lists 7 switches to test, with the 1-minute gap entry and the weekly rule first.
+<!-- proposal by dreamer at 2026-12-02 22:32:12Z; target: results.md; reason: R1-R3 results from three threads resolved 2026-12-02 (PRs #122, #127, #119 review); link: cmsg_01FAHERC1Lsrg2bYtrKuRHmP6R4fmNj34GJnSGQMfCbqu8 cmsg_01FAHERC1Lsrg2bYtrKuRHmP4YFDoZgkZoDWVaAzrbfYew; status: open -->
+[R1, R2, R3 HIGH, factual] results.md: three new entries. None of PR #122, PR #127 or the keep-track review is in results.md or status.md (grep 2026-12-02 22:35 UTC). R1 figures checked by the dreamer against /mnt/project-files/mentorship/runs/ict_calls_oos_2026-12-02/README.md; R2 and R3 figures are as the threads reported them (cmsg_01FAHERC1Lsrg2bYtrKuRHmP2VZFLha9ggKar4DRHZLgV2, cmsg_01FAHERC1Lsrg2bYtrKuRHmPUGn8wWizmNdz82MPUj22h3), so the curator should check R2 against the PR #127 body.
+EXACT TEXT for results.md, three new lines at the end:
+- ICT MORNING CALLS OUTSIDE THE 63 (2026-12-02, thread "Check ICT's morning calls on new dates", PR #122 into master, merged per the thread; runs/ict_calls_oos_2026-12-02/README.md, cloud copy /mnt/project-files/mentorship/runs/ict_calls_oos_2026-12-02/). The plain entry of PR #97 (his side at 09:30 or at the call time if later, 2R target, flat 12:00, $1k risk, no cap) on the 46 logged morning calls not in the original 63 (8 partly or unclear from sets 1-4, 10 spoken set 5, 28 silent Trade Executions set 6): 46 trades, +0.32R a trade (t 1.7), +$14.8k, DD -$8.6k, 74% right at his horizon (the 63: +0.46R, t 2.7, +$29.0k, DD -$5.0k, 78%). Calls made at or after 09:30 repeat: new 28 trades +0.68R (t 2.8) +$19.1k DD -$2.1k; original 47 trades +0.69R (t 3.6) +$32.4k DD -$2.0k. Calls made before 09:30 lose with this entry in both groups (new 18 trades -0.24R, original 16 trades -0.21R). On the new calls, entering 15 or 30 minutes late removes the edge, so it sits in his exact minute. All 109: +0.40R (t 3.2), +$43.9k, DD -$10.6k. Caveats: not unseen dates (no new video was read; 38 are trades he chose to publish), and the 09:30 split was noticed in this run, not fixed beforehand.
+- ICT 2022 MENTORSHIP CALLS (2026-12-02, same thread, PR #127 into master, merged per the thread; runs/ict_calls_2026-11-17/calls_2022.csv and nocall_2022.csv). The 40 captioned 2022 Mentorship videos and 3 Emini Market Reviews are evening lectures and reviews; only 3 dated morning calls, all live trades at or after 09:30 (2022-02-28 10:34 NQ long, 2022-03-16 09:33 NQ long, 2022-05-11 10:11 ES long). The at-or-after-09:30 rule was fixed before reading. Result: 3 trades, 3 targets, +$6.0k, DD $0; the other side 3 stops; 15 minutes late $0.0k, 30 minutes late -$1.3k. All calls at or after 09:30 now: 78 trades, +0.74R (t 5.0), +$57.5k, DD -$3.1k; before 09:30: 34 trades, -$7.6k; all 112: +$49.8k, DD -$10.6k. Three trades he chose to publish prove little alone. Every playlist held is now logged; the only untapped source is his X posts with timestamps.
+- LOOP KEEP TRACK REVIEW (2026-12-02, thread "Let small consistent edges pass the loop", review of PR #119, no code changed). The small-edge track (gates.keep_track, verdict "keep") keeps an idea below the rising bar if it is positive after costs and at 2x costs in all 4 years and all 3 markets, beats both random-level controls and has t of 2 or more; kept ideas count as tries. Measured false-keep rate on 2019-22: 900 meaningless random conditions on the promoted 15m arrays were kept 15 times, about 2%, so at 20 ideas a cycle expect about one false keep every 2 to 3 cycles. "Kept" means worth the engine run, not proven. H0080 (daily draw bias agrees: +0.039R, $691k, DD $159k) is the one kept idea and is what luck gives about a third of the time. H0057 (15m fair value gap after the previous day's high or low was taken: +0.059R, $618k, DD $105k) is not kept: time-matched random levels after a sweep make +0.030R, so about half the edge is the sweep, not the gap.
