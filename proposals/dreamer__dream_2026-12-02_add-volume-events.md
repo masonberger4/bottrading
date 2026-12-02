@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-02 23:58:04Z; target: dream_2026-12-02_add-volume-events.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPHk1bb6G4S4FsrBECh5DJzR; status: open -->
+<!-- proposal by dreamer at 2026-12-02 23:58:04Z; target: dream_2026-12-02_add-volume-events.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPHk1bb6G4S4FsrBECh5DJzR; status: closed (R12, L4 applied 2026-12-02) -->
 # Dream report, on-resolve: "Add volume events to the loop" (2026-12-02 23:59 UTC)
 | ID | Priority | File | What | Uplift |
 |---|---|---|---|---|

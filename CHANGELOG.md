@@ -360,3 +360,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v354 | 2026-12-02 23:58:56Z | Run memory curator, part 5 | lessons.md | edit | L4 two parallel threads wrote the same loop table folder | cmsg_01FAHERC1Lsrg2bYtrKuRHmPHk1bb6G4S4FsrBECh5DJzR | 9852ad47e3 -> 01253ee364 |
 | v355 | 2026-12-02 23:58:57Z | Run memory curator, part 5 | proposals/dreamer__results.md | edit | mark merged (R12 applied 2026-12-02) | curator pass 2026-12-02 part 5 | 69f798be12 -> 2e24bda608 |
 | v356 | 2026-12-02 23:59:00Z | Run memory curator, part 5 | proposals/dreamer__lessons.md | edit | mark merged (L4 applied 2026-12-02) | curator pass 2026-12-02 part 5 | bcf56561f1 -> a336e94e6b |
+| v357 | 2026-12-02 23:59:01Z | Run memory curator, part 5 | proposals/dreamer__dream_2026-12-02_add-volume-events.md | edit | mark closed (R12, L4 applied 2026-12-02) | curator pass 2026-12-02 part 5 | ecdee2a676 -> 59ca7154b8 |
