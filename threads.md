@@ -1,6 +1,7 @@
 # threads.md - standing threads (the live thread list is the source for everything else)
 The live thread list (list_threads) is the source for which threads exist, their state and their ids. This file no longer keeps a table of all threads (the old rows, last updated 2026-11-04, are in git history). Check remote_control_status before touching the laptop; there is no standing laptop writer.
-Standing threads (keep open), as of 2026-11-23:
-| Run memory curator, part 4 | cmsg_01FAHERC1Lsrg2bYtrKuRHmPBZhgvxetapk7MReVr1iWC1 | curator (ACL writer): applies memory changes, opens PRs into memory, Mase merges. Handoff /mnt/project-files/mentorship/handoff_curator_2026-11-17.md | cloud |
+Standing threads (keep open), as of 2026-12-02:
 | Weekly memory dreaming pass | cmsg_01FAHERC1Lsrg2bYtrKuRHmP6Di4q8jRmLoNTesYPP2rGt | dreamer routine, proposals only; weekly, Mondays 06:05 UTC (Mase 2026-11-16); scheduled task trig_016RNKz2PxBXPizgqt2AGb8S; handoff /mnt/project-files/mentorship/handoff_dreaming_2026-11-16.md | cloud |
 | Hourly laptop session check | cmsg_01FAHERC1Lsrg2bYtrKuRHmP6X6oRawibwQPLb2eJy7Uaz | hourly check (at :12 UTC) that the laptop session is up; asks the coordinator to nudge it; scheduled task trig_01TGHNiPw4Uf1JT6BCfoGoE4 | cloud |
+| Design a continuous strategy-improvement loop | cmsg_01FAHERC1Lsrg2bYtrKuRHmPHbFfjhAWwQsR89Z5wS2Kfz | builds and then runs the improvement loop (Mase approved 2026-12-02), one cycle each weekday; design docs/improvement_loop_design_2026-12-02.md | cloud |
+Curator: "Run memory curator, part 4" (cmsg_01FAHERC1Lsrg2bYtrKuRHmPBZhgvxetapk7MReVr1iWC1) was resolved on 2026-11-30 and is no longer standing. The 2026-12-02 pass was done by "Update and tidy the project memory" (cmsg_01FAHERC1Lsrg2bYtrKuRHmPQBJeidrJJLNd6NqUzuYLfU), which works by PR into memory and becomes an ACL writer when Mase merges it. There is no always-open curator thread; the coordinator starts one when a pass is needed.
