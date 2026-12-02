@@ -1,0 +1,72 @@
+{
+ "cycle": 15,
+ "stage": 2,
+ "table": "macro",
+ "plant_share": 0.5,
+ "written": "2026-12-02, before any result was seen",
+ "pass_rule": "A type (sw or brk) passes only if, inside macro windows on r_b, it is positive after costs with t >= 2, on 3/3 markets and at least 3/4 years, beats the coin-flip control at t >= 2, AND its placebo row (the windows between macros) is at least 0.05 R worse with a day-clustered difference t >= 2 (computed after the run from the two rows). If macro and placebo rows are alike, macro timing adds nothing, whatever their sign. Only a gate 1 pass or a keep that also meets this rule would justify asking Mase for a look outside 2019-22. Parent ids H0222 / H0224 assume the rows are written in order from H0222.",
+ "hypotheses": [
+  {
+   "name": "macro sw: range swept and reclaimed inside a macro",
+   "source": "2022 Mentorship / ICT macro teaching: 20 to 30 minute windows (09:50-10:10, 10:50-11:10, 11:50-12:10, 13:10-13:40, 14:50-15:10, 15:15-15:45) in which price runs liquidity or reprices; the run on stops then reversal",
+   "parent": "",
+   "query": "type == 'sw' and mac == 1"
+  },
+  {
+   "name": "PLACEBO sw: the same rule in the windows between macros",
+   "source": "placebo that should NOT work if macro timing matters",
+   "parent": "",
+   "query": "type == 'sw' and mac == 0"
+  },
+  {
+   "name": "macro brk: first close outside the range inside a macro, with the break",
+   "source": "2022 Mentorship / ICT macro teaching: 20 to 30 minute windows (09:50-10:10, 10:50-11:10, 11:50-12:10, 13:10-13:40, 14:50-15:10, 15:15-15:45) in which price runs liquidity or reprices; the repricing leg",
+   "parent": "",
+   "query": "type == 'brk' and mac == 1"
+  },
+  {
+   "name": "PLACEBO brk: the same rule in the windows between macros",
+   "source": "placebo that should NOT work if macro timing matters",
+   "parent": "",
+   "query": "type == 'brk' and mac == 0"
+  },
+  {
+   "name": "macro sw, stop beyond the sweep (zone stop)",
+   "source": "2022 Mentorship / ICT macro teaching: 20 to 30 minute windows (09:50-10:10, 10:50-11:10, 11:50-12:10, 13:10-13:40, 14:50-15:10, 15:15-15:45) in which price runs liquidity or reprices; stop beyond the swept extreme as ICT teaches",
+   "parent": "",
+   "needs": "macro sw: range swept and reclaimed inside a macro",
+   "query": "type == 'sw' and mac == 1",
+   "outcome": "r_a"
+  },
+  {
+   "name": "macro sw, flat after 60 minutes",
+   "source": "2022 Mentorship / ICT macro teaching: 20 to 30 minute windows (09:50-10:10, 10:50-11:10, 11:50-12:10, 13:10-13:40, 14:50-15:10, 15:15-15:45) in which price runs liquidity or reprices; a macro move is short-lived",
+   "parent": "",
+   "needs": "macro sw: range swept and reclaimed inside a macro",
+   "query": "type == 'sw' and mac == 1",
+   "outcome": "r_d"
+  },
+  {
+   "name": "macro sw, morning macros only (09:50, 10:50, 11:50)",
+   "source": "2022 Mentorship / ICT macro teaching: 20 to 30 minute windows (09:50-10:10, 10:50-11:10, 11:50-12:10, 13:10-13:40, 14:50-15:10, 15:15-15:45) in which price runs liquidity or reprices; ICT trades the AM session",
+   "parent": "H0222",
+   "needs": "macro sw: range swept and reclaimed inside a macro",
+   "query": "type == 'sw' and mac == 1 and win <= 710"
+  },
+  {
+   "name": "macro brk, flat after 60 minutes",
+   "source": "2022 Mentorship / ICT macro teaching: 20 to 30 minute windows (09:50-10:10, 10:50-11:10, 11:50-12:10, 13:10-13:40, 14:50-15:10, 15:15-15:45) in which price runs liquidity or reprices; a macro move is short-lived",
+   "parent": "",
+   "needs": "macro brk: first close outside the range inside a macro, with the break",
+   "query": "type == 'brk' and mac == 1",
+   "outcome": "r_d"
+  },
+  {
+   "name": "macro brk, morning macros only (09:50, 10:50, 11:50)",
+   "source": "2022 Mentorship / ICT macro teaching: 20 to 30 minute windows (09:50-10:10, 10:50-11:10, 11:50-12:10, 13:10-13:40, 14:50-15:10, 15:15-15:45) in which price runs liquidity or reprices; ICT trades the AM session",
+   "parent": "H0224",
+   "needs": "macro brk: first close outside the range inside a macro, with the break",
+   "query": "type == 'brk' and mac == 1 and win <= 710"
+  }
+ ]
+}
