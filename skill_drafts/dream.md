@@ -1,12 +1,16 @@
 ---
 name: dream
-description: Periodic memory-curation batch ("dreaming") for the Stock trading algorithm project. Reads new thread transcripts plus the memory store and outputs proposals only.
+description: Memory-curation pass, run when a thread is resolved and weekly, ("dreaming") for the Stock trading algorithm project. Reads new thread transcripts plus the memory store and outputs proposals only.
 ---
-# Dream routine (scheduled; suggested cadence: every 24 h, plus after any day with 3+ finished threads)
+# Dream routine (two triggers: each time a thread is resolved, and a weekly backstop on Mondays 06:05 UTC)
 Loop (Mase's diagram): daily agent sessions -> transcripts; + current memory state -> DREAM (this batch) -> proposals -> Mase approves -> a writer applies them with memsave -> next sessions read the improved memory.
 
 ## Setup
 Agent name "dreamer". Model: Opus medium. Never call update_memory; never edit top-level files (ACL). Do NOT use workflows or helper agents.
+
+## Which pass
+- ON RESOLVE (Mase 2026-12-02): the coordinator messages the dreaming thread with a resolved thread's title and id. Dream on that one thread only: read its whole transcript (read_thread oldest_first, paging to the end; no full bodies unless a claim needs it), then run steps 2 and 4-7 for it alone, skipping the structure checks in 4(f). Save the report as dream_<YYYY-MM-DD>_<thread-slug>.md and set seen[<thread_id>] in the cursor; do not move last_dream_utc. Step 8 changes: send factual proposals (status, results, data, lessons) to the coordinator for the curator, and post to Mase only when a proposal is a rule or decision that needs his approval. If the thread taught nothing new, or the curator already recorded it, save a one-line report and post nothing. Do not dream on standing threads (curator, dreaming, hourly laptop check). If several resolve messages arrive together, do them in one turn, oldest first.
+- WEEKLY BACKSTOP: all steps as written, for every thread since last_dream_utc. Skip any thread whose seen id already equals its newest message, since an on-resolve pass covered it.
 
 ## Steps
 1. CURSOR: read memory/scratch/dreamer/cursor.json {"last_dream_utc": "...", "seen": {"<thread_id>": "<last_message_id>"}}. Missing = first run (sample everything, summaries first).
