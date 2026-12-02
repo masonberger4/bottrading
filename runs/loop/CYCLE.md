@@ -12,11 +12,11 @@ Start from this file, `ledger.csv` and the newest `stage*_note.md` only. Do not 
    tell Mase and ask the coordinator to pause the scheduled task.
 3. Propose at most 20 hypotheses from the newest stage note's queue. Each needs an ICT source, a parent id and a pandas
    query on the event + context columns (see `enrich.py` for the columns). Follow the ledger rules: extend survivors,
-   retire a layer that failed alone and in two pairings, no near-copies. Write them to `batches/cNN_<stage>.json` and
+   retire a layer that failed alone and in two pairings, no near-copies. Give every hypothesis its `parent` id (or ids joined by `/`) so `t_vs_rest` is filled. Write them to `batches/cNN_<stage>.json` and
    **commit and push that file before running it**.
 4. `python3 runs/loop/cycle.py runs/loop/batches/cNN_<stage>.json`. It runs the controls first and stops if one fails.
 5. Add the result to the stage note (or start the next stage's note), commit and push the ledger and note, and keep one
-   open PR into `mentorship` for the loop. Only Mase merges.
+   open PR into `mentorship` for the loop. Threads may merge once the work is done and checks pass (Mase 2026-12-02).
 6. A gate 1 pass, or a `keep` (consistent small edge, `gates.keep_track`): check its neighbours (gate 2: one timeframe up or down, one condition loosened; these count as tries),
    then build it as an engine variant, off by default, and run `runs/bt/run.py` on 2019-22 (gate 3, at most one a cycle,
    as a background job under 2 hours).
@@ -24,6 +24,8 @@ Start from this file, `ledger.csv` and the newest `stage*_note.md` only. Do not 
 8. **After every cycle (Mase 2026-12-02 21:48 UTC): check it ran as expected and look for a design improvement.**
    Health: `cycle.py` prints a `health:` line (controls passed, every hypothesis written, counts moved by the number run,
    no empty or NaN result, context tables in step). Anything wrong is fixed before the next cycle.
+   The review thread ("Review each loop round and improve the design") also runs `python3 runs/loop/audit.py --recompute 8`
+   after each cycle and sends design changes as PRs into the loop branch: pull before each cycle.
    Design: ask what this cycle showed about the loop itself (wasted tries, a weak control, a missing column, a slow
    step). Apply a sensible change and log it in `design_log.md` with the date, the reason and its effect on the count.
    A design change never resets or lowers N, never re-tests an old idea without counting it, and never touches the
