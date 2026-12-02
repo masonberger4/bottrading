@@ -245,3 +245,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v239 | 2026-12-02 22:32:20Z | dreamer | proposals/dreamer__dream_2026-12-02_download-missing-ict-playlists.md | proposal | On-resolve dream report | cmsg_01FAHERC1Lsrg2bYtrKuRHmPGk26DaN2BKzLewifEuDvWE | ABSENT -> b6a8e910af |
 | v240 | 2026-12-02 22:32:23Z | dreamer | proposals/dreamer__dream_2026-12-02_small-consistent-edges.md | proposal | On-resolve dream report | cmsg_01FAHERC1Lsrg2bYtrKuRHmP4YFDoZgkZoDWVaAzrbfYew | ABSENT -> 876e2a03d8 |
 | v241 | 2026-12-02 22:32:24Z | dreamer | proposals/dreamer__dream_2026-12-02_design-improvement-loop.md | proposal | On-resolve dream report | cmsg_01FAHERC1Lsrg2bYtrKuRHmPHbFfjhAWwQsR89Z5wS2Kfz | ABSENT -> 22b7fbf487 |
+| v242 | 2026-12-02 22:32:24Z | dreamer | proposals/dreamer__dream_2026-12-02_test-non-default-switches.md | proposal | On-resolve dream report | cmsg_01FAHERC1Lsrg2bYtrKuRHmPYVaL6w5U8o7kYFCFnRn7Jd | ABSENT -> ae7bea7118 |
