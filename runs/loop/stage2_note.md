@@ -209,3 +209,14 @@ was read. Use `git add -f <file>` and check the commit landed before starting a 
 - Open: H0080 (draw bias) kept, one look at 2016-18 approved by Mase 22:57 UTC. Array + sweep family positive but fails
   the time-matched control. Untried: afternoon window (13:30-16:00) with the draw bias on other array types, nesting
   with the draw bias, layers on 60m arrays.
+
+## H0080 on 2016-18 (look 1 of 5, Mase approved 2026-12-02 22:57 UTC), ledger row H0153
+
+**H0080 does not hold on years the loop never saw.** 15m breaker + inversion gap + fair value gap when the daily draw
+bias agrees, 2016-18: 12,196 trades on 766 days, **-0.046 R a trade (t -2.3), -$564k at $1k risk, drawdown $668k**,
+negative on all 3 markets (ES -0.016, NQ -0.053, YM -0.071 R) and in 2 of 3 years (2016 -0.074, 2017 -0.083,
+2018 +0.003 R). It beats neither control (random levels t 1.3, time-matched t -0.4), and the draw-bias layer is worse
+than the same arrays without it (t -2.2). On 2019-22 it was +0.039 R (t 2.2, +$691k).
+Reading: the keep was most likely one of the about 2% false keeps the small-edge track expects (D10). H0080 and its
+inherited children H0094 / H0096 are retired as candidates: no engine run, no 2023-26 look. 2023-26 is still untouched.
+Looks used: 1 of 5 (D18: 2016-18 looks count against the same limit).

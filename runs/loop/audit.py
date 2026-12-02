@@ -64,7 +64,7 @@ def check_ledger(rows: list[dict], batches: dict[int, dict], use_git: bool = Tru
         want = "pass" if ok else ("keep" if keep else "fail")
         if want != r["verdict"]:
             bad.append(f"{r['id']}: verdict {r['verdict']} but its stored numbers give {want}")
-    if sum(r["period"] == "holdout" for r in rows) > G.HOLDOUT_LOOKS:
+    if sum(r["period"] in ("holdout", "extra") for r in rows) > G.HOLDOUT_LOOKS:
         bad.append("more holdout looks than the limit")
     cycles = {int(r["cycle"]) for r in rows}
     for c in sorted(cycles - set(batches) - {1}):
@@ -165,7 +165,7 @@ def main(argv: list[str]) -> int:
         by.setdefault(int(r["cycle"]), []).append(r["verdict"])
     print("cycles:", {c: {v: vs.count(v) for v in sorted(set(vs))} for c, vs in sorted(by.items())})
     print(f"N = {G.N_START + len(disc)}, next bar = {G.bar(G.N_START + len(disc) + 1):.2f}, holdout looks = "
-          f"{sum(r['period'] == 'holdout' for r in rows)} of {G.HOLDOUT_LOOKS}, re-scored = {k}")
+          f"{sum(r['period'] in ('holdout', 'extra') for r in rows)} of {G.HOLDOUT_LOOKS}, re-scored = {k}")
     print(power(rows, max(by)))
     print("audit:", "ok" if not bad else f"{len(bad)} problem(s)")
     for b in bad:
