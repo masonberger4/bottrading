@@ -62,5 +62,32 @@ def run(batch_path: str, ledger: Path = G.LEDGER) -> list[dict]:
     return rows
 
 
+def status(ledger: Path = G.LEDGER) -> dict:
+    """Where the loop stands against its stop rules (design section 9), from the ledger alone."""
+    led = G.Ledger(ledger)
+    disc = [r for r in led.rows if r["period"] == "discovery"]
+    cycles = sorted({int(r["cycle"]) for r in disc})
+    passed = {int(r["cycle"]) for r in disc if r["verdict"] == "pass"}
+    dry = 0
+    for c in reversed(cycles):
+        if c in passed:
+            break
+        dry += 1
+    out = dict(n=led.n, bar=round(G.bar(led.n + 1), 2), last_cycle=cycles[-1] if cycles else 0, cycles_without_a_pass=dry,
+               gate1_passes=len(passed and [r for r in disc if r["verdict"] == "pass"]), holdout_looks=led.holdout_looks)
+    stops = []
+    if dry >= 6:
+        stops.append("6 cycles in a row with no gate 1 pass")
+    if led.n >= 600:
+        stops.append("N reached 600")
+    if led.holdout_looks >= G.HOLDOUT_LOOKS:
+        stops.append("holdout budget spent")
+    out["stop"] = "; ".join(stops)
+    return out
+
+
 if __name__ == "__main__":
-    run(sys.argv[1])
+    if sys.argv[1] == "--status":
+        print(json.dumps(status(), indent=1))
+    else:
+        run(sys.argv[1])

@@ -8,11 +8,16 @@ Historical data only. No engine code or default is changed by anything in this f
 | `events.py` | builds the event table: every first return of price to a PD array, with a plain trade as the outcome and a random-level control row. `python3 runs/loop/events.py ES` (about 6 minutes a market, 2016-26) |
 | `gates.py` | the statistics, the discovery gate, the counted bar and the ledger |
 | `stage1.py` | stage 1 (arrays alone): runs the controls, tests every array x timeframe on 2019-22 |
+| `enrich.py` | context columns for every event row (opens, premium / discount, liquidity taken, SMT, DXY, news, bias columns, nesting), written beside the event table as `ctx_{SYM}.parquet`. `python3 runs/loop/enrich.py` (about 45 seconds a market) |
+| `cycle.py` | runs one cycle's batch file through the controls and the ledger; `--status` shows the count and the stop rules |
+| `batches/` | one file per cycle with its hypotheses, committed before it is run |
+| `CYCLE.md` | the steps of one scheduled cycle |
+| `stage2_note.md` | what stage 2's first batch showed (cycle 2) |
 | `ledger.csv` | one row per hypothesis ever tested. The count N starts at 100 |
 | `stage1_note.md` | what stage 1 showed; the next stage starts from this note |
 
-Event tables (not in git, 820 MB): `/mnt/project-files/mentorship/loop/events/events_{ES,NQ,YM}.parquet`, 9.7 million rows.
-Tests: `tests/test_loop_gates.py`, `tests/test_loop_events.py`.
+Event tables (not in git, 960 MB): `/mnt/project-files/mentorship/loop/events/{events,ctx}_{ES,NQ,YM}.parquet`, 9.7 million rows.
+Tests: `tests/test_loop_gates.py`, `tests/test_loop_events.py`, `tests/test_loop_enrich.py`.
 
 ## Rules the loop follows
 - Choose on 2019-22 only. 2023-26 gets at most 5 looks in total (`Ledger.test(..., period="holdout")` enforces it);
