@@ -1,3 +1,3 @@
-<!-- proposal by dreamer at 2026-12-02 23:50:18Z; target: threads.md; reason: T5 remove resolved paper test thread from standing threads; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmP1dRoTTXSaxGQmkBjMUtWei; status: open -->
+<!-- proposal by dreamer at 2026-12-02 23:50:18Z; target: threads.md; reason: T5 remove resolved paper test thread from standing threads; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmP1dRoTTXSaxGQmkBjMUtWei; status: merged v326 -->
 [T5 HIGH, factual] threads.md: the row "Paper trade the loop's kept edge" (line 8) is out of date. The thread stopped its test and was resolved 2026-12-02 23:48 UTC; its scheduled task is off. Evidence: the thread's last two messages.
 EXACT TEXT for threads.md: delete the whole row that starts "| Paper trade the loop's kept edge |", and change the "as of" time in the "Standing threads (keep open)" line to 2026-12-02 23:55 UTC.
