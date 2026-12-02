@@ -272,3 +272,35 @@ rule (their base lost and did not beat random levels), so N moved by 4 to 267. C
 - Retired: the plain continuation entry on a 5m / 15m swing break, on all four exits.
 - Untried event types: clock events (the 09:30 open drive and its reversal, ICT's macro windows), the opening range,
   targets at liquidity (previous day's high / low, session extreme) instead of a fixed multiple.
+
+## Cycle 10 (2026-12-02): time-of-day events
+Table `clock` (D25): seven events set by the clock, one a day and market, about 3,000 events each in 2019-22. Batch
+`c10_clock.json`: 20 written, 12 run, 8 skipped by `needs`. N = 279. Controls passed (planted t 7.0 at a 75% share).
+
+| id | event (fixed 0.20% stop, 2R unless said) | R after costs | t | vs coin-flip direction | markets | years | $ at $1k risk | drawdown |
+|---|---|---|---|---|---|---|---|---|
+| H0169 | 10:00 against the opening half hour | -0.064 | -2.0 | -0.2 | 0/3 | 1/4 | -$196k | $278k |
+| H0170 | 03:00 against the 02:00-03:00 move | -0.000 | 0.0 | -0.2 | 2/3 | 1/4 | -$0.3k | $104k |
+| H0171 | 09:30 long below / short above the midnight open | -0.023 | -0.7 | +0.4 | 1/3 | 1/4 | -$72k | $90k |
+| H0172 | 09:30 against the London move | -0.036 | -1.1 | -0.9 | 1/3 | 0/4 | -$110k | $124k |
+| H0173 | opening range break, with the break | +0.019 | +0.6 | +2.1 | 3/3 | 2/4 | +$55k | $70k |
+| H0174 | 13:30 with the morning move | +0.018 | +0.6 | +1.1 | 1/3 | 2/4 | +$53k | $112k |
+| H0175 | 15:00 with the day's move | -0.008 | -0.3 | -0.2 | 1/3 | 2/4 | -$24k | $138k |
+| H0176 | opening range break, out at noon | +0.007 | +0.3 | +2.0 | 2/3 | 2/4 | +$21k | $55k |
+| H0177 | 13:30 with the morning, stop beyond lunch range | -0.034 | -1.1 | +2.6 | 1/3 | 1/4 | -$102k | $219k |
+| H0178 | opening range break, stop at the other side | +0.021 | +0.8 | (+14.9) | 3/3 | 3/4 | +$61k | $91k |
+| H0179 | 13:30 with the morning, out after 60 minutes | +0.011 | +0.4 | +0.8 | 1/3 | 2/4 | +$32k | $79k |
+| H0180 | opening range break, out after 60 minutes | +0.003 | +0.1 | +1.0 | 2/3 | 2/4 | +$8k | $62k |
+
+- Nothing is distinguishable from zero. The best is the opening range break (+0.02 R, t 0.6 to 0.8, positive on all three
+  markets); the fades at the New York open lose.
+- The coin-flip control is NOT valid for the window stop (r_a): a coin-flip trade against the break sits next to its own
+  stop, so its risk is tiny and its costs in R are huge (hence +14.9). Read r_a rows on R after costs and t only.
+- This table needs about 0.12 R to clear the counted bar and about 0.07 R for a keep; nothing here is above 0.02 R.
+
+## What cycle 11 starts from
+- Four event tables now: arrays (N 207 tries), sweeps (20), shifts (4), clock (12). No pass in 279 tries; the one keep failed 2016-18.
+- Retired: the seven clock events as plain trades. Opening range break layers (bias agrees, displacement, news days) are
+  untested but the base is +0.02 R, so a layer has to supply nearly all of the edge.
+- Untried: targets at liquidity (previous day's high / low) instead of a fixed multiple; ICT's macro windows; the
+  entry-minute study's findings once that thread reports.

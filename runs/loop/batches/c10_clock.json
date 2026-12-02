@@ -1,0 +1,163 @@
+{
+ "cycle": 10,
+ "stage": 2,
+ "table": "clock",
+ "plant_share": 0.75,
+ "written": "2026-12-02, before any result was seen",
+ "hypotheses": [
+  {
+   "name": "judas_ny: 10:00 against the opening half hour",
+   "source": "Judas swing at the New York open: the first move is the false one",
+   "parent": "",
+   "query": "type == 'judas_ny'"
+  },
+  {
+   "name": "judas_ldn: 03:00 against the 02:00-03:00 move",
+   "source": "London open Judas swing",
+   "parent": "",
+   "query": "type == 'judas_ldn'"
+  },
+  {
+   "name": "amd: 09:30 long below / short above the midnight open",
+   "source": "power of three: accumulation, manipulation, distribution around the midnight open",
+   "parent": "",
+   "query": "type == 'amd'"
+  },
+  {
+   "name": "ldn_fade: 09:30 against the London move",
+   "source": "New York reversal of the London session",
+   "parent": "",
+   "query": "type == 'ldn_fade'"
+  },
+  {
+   "name": "orb: opening range break, with the break",
+   "source": "opening range (09:30-10:00) expansion",
+   "parent": "",
+   "query": "type == 'orb'"
+  },
+  {
+   "name": "pm_cont: 13:30 with the morning move",
+   "source": "PM session continuation after the lunch consolidation",
+   "parent": "",
+   "query": "type == 'pm_cont'"
+  },
+  {
+   "name": "last_hour: 15:00 with the day's move",
+   "source": "last-hour continuation into the close",
+   "parent": "",
+   "query": "type == 'last_hour'"
+  },
+  {
+   "name": "judas_ny, out at noon",
+   "source": "Judas swing at the New York open: the first move is the false one; out at noon",
+   "parent": "",
+   "needs": "judas_ny: 10:00 against the opening half hour",
+   "query": "type == 'judas_ny'",
+   "outcome": "r_n",
+   "skipped": "base 'judas_ny: 10:00 against the opening half hour' loses and does not beat random levels, or loses more than a layer can add"
+  },
+  {
+   "name": "amd, out at noon",
+   "source": "power of three: accumulation, manipulation, distribution around the midnight open; out at noon",
+   "parent": "",
+   "needs": "amd: 09:30 long below / short above the midnight open",
+   "query": "type == 'amd'",
+   "outcome": "r_n",
+   "skipped": "base 'amd: 09:30 long below / short above the midnight open' loses and does not beat random levels, or loses more than a layer can add"
+  },
+  {
+   "name": "ldn_fade, out at noon",
+   "source": "New York reversal of the London session; out at noon",
+   "parent": "",
+   "needs": "ldn_fade: 09:30 against the London move",
+   "query": "type == 'ldn_fade'",
+   "outcome": "r_n",
+   "skipped": "base 'ldn_fade: 09:30 against the London move' loses and does not beat random levels, or loses more than a layer can add"
+  },
+  {
+   "name": "orb, out at noon",
+   "source": "opening range (09:30-10:00) expansion; out at noon",
+   "parent": "",
+   "needs": "orb: opening range break, with the break",
+   "query": "type == 'orb'",
+   "outcome": "r_n"
+  },
+  {
+   "name": "judas_ny, stop beyond the window",
+   "source": "Judas swing at the New York open: the first move is the false one; stop beyond the window",
+   "parent": "",
+   "needs": "judas_ny: 10:00 against the opening half hour",
+   "query": "type == 'judas_ny'",
+   "outcome": "r_a",
+   "skipped": "base 'judas_ny: 10:00 against the opening half hour' loses and does not beat random levels, or loses more than a layer can add"
+  },
+  {
+   "name": "judas_ldn, stop beyond the window",
+   "source": "London open Judas swing; stop beyond the window",
+   "parent": "",
+   "needs": "judas_ldn: 03:00 against the 02:00-03:00 move",
+   "query": "type == 'judas_ldn'",
+   "outcome": "r_a",
+   "skipped": "base 'judas_ldn: 03:00 against the 02:00-03:00 move' loses and does not beat random levels, or loses more than a layer can add"
+  },
+  {
+   "name": "pm_cont, stop beyond the window",
+   "source": "PM session continuation after the lunch consolidation; stop beyond the window",
+   "parent": "",
+   "needs": "pm_cont: 13:30 with the morning move",
+   "query": "type == 'pm_cont'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "orb, stop beyond the window",
+   "source": "opening range (09:30-10:00) expansion; stop beyond the window",
+   "parent": "",
+   "needs": "orb: opening range break, with the break",
+   "query": "type == 'orb'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "judas_ny, out after 60 minutes",
+   "source": "Judas swing at the New York open: the first move is the false one; out after 60 minutes",
+   "parent": "",
+   "needs": "judas_ny: 10:00 against the opening half hour",
+   "query": "type == 'judas_ny'",
+   "outcome": "r_d",
+   "skipped": "base 'judas_ny: 10:00 against the opening half hour' loses and does not beat random levels, or loses more than a layer can add"
+  },
+  {
+   "name": "judas_ldn, out after 60 minutes",
+   "source": "London open Judas swing; out after 60 minutes",
+   "parent": "",
+   "needs": "judas_ldn: 03:00 against the 02:00-03:00 move",
+   "query": "type == 'judas_ldn'",
+   "outcome": "r_d",
+   "skipped": "base 'judas_ldn: 03:00 against the 02:00-03:00 move' loses and does not beat random levels, or loses more than a layer can add"
+  },
+  {
+   "name": "pm_cont, out after 60 minutes",
+   "source": "PM session continuation after the lunch consolidation; out after 60 minutes",
+   "parent": "",
+   "needs": "pm_cont: 13:30 with the morning move",
+   "query": "type == 'pm_cont'",
+   "outcome": "r_d"
+  },
+  {
+   "name": "last_hour, out after 60 minutes",
+   "source": "last-hour continuation into the close; out after 60 minutes",
+   "parent": "",
+   "needs": "last_hour: 15:00 with the day's move",
+   "query": "type == 'last_hour'",
+   "outcome": "r_d",
+   "skipped": "base 'last_hour: 15:00 with the day's move' loses and does not beat random levels, or loses more than a layer can add"
+  },
+  {
+   "name": "orb, out after 60 minutes",
+   "source": "opening range (09:30-10:00) expansion; out after 60 minutes",
+   "parent": "",
+   "needs": "orb: opening range break, with the break",
+   "query": "type == 'orb'",
+   "outcome": "r_d"
+  }
+ ]
+}
