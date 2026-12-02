@@ -15,7 +15,7 @@ CALLS = HERE.parent / "ict_calls_2026-11-17"
 DATA = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/mnt/project-files/mentorship/data/fixed_roll_2026-11-10")
 COST = {"ES": 0.10, "NQ": 0.25}
 FRAC = {"NQ": 0.0025, "ES": 0.0021}
-SETS = {"2023": "s1-4", "2024": "s1-4", "2025": "s1-4", "2026": "s1-4", "te": "s5_spoken", "x": "s5_spoken", "te2": "s6_silent"}
+SETS = {"2023": "s1-4", "2024": "s1-4", "2025": "s1-4", "2026": "s1-4", "te": "s5_spoken", "x": "s5_spoken", "te2": "s6_silent", "2022": "s7_2022_live"}
 
 
 def mins(x):
