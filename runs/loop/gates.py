@@ -22,7 +22,7 @@ MIN_DAYS, CTRL_T, HOLDOUT_LOOKS = 300, 2.0, 5
 KEEP_T = 2.0                       # the fixed t-stat of the "consistent small edge" track (does not rise with the count)
 FIELDS = ["id", "date", "cycle", "stage", "parent", "name", "source", "query", "outcome", "period", "events", "days", "r_net", "t",
           "bar", "n_at_test", "r_ctrl", "t_vs_ctrl", "mkts_pos", "yrs_pos", "r_2x", "usd_1k", "dd_1k", "ict_agree", "verdict", "note",
-          "r_ctrl_m", "t_vs_ctrl_m", "cover_m", "r_rest", "t_vs_rest"]
+          "r_ctrl_m", "t_vs_ctrl_m", "cover_m", "r_rest", "t_vs_rest", "table"]
 AGE_EDGES = [3, 6, 16, 61, 241]    # minutes since the array was known: 0-2, 3-5, 6-15, 16-60, 61-240, over 240
 
 
@@ -195,28 +195,31 @@ class Ledger:
     def holdout_looks(self) -> int:
         return sum(r["period"] == "holdout" for r in self.rows)
 
-    def parent_query(self, parent: str) -> str:
-        """The query of a parent id; "H0001/H0006/H0012" (a pooled parent) is any of them."""
-        qs = [r["query"] for r in self.rows if r["period"] == "discovery" and r["id"] in str(parent).split("/")]
+    def parent_query(self, parent: str, table: str = "arrays") -> str:
+        """The query of a parent id; "H0001/H0006/H0012" (a pooled parent) is any of them. Parents on another table are left out."""
+        qs = [r["query"] for r in self.rows if r["period"] == "discovery" and r["id"] in str(parent).split("/")
+              and (r.get("table") or "arrays") == table]
         return " or ".join(f"({q})" for q in qs)
 
-    def near_copy(self, ev: pd.DataFrame, query: str) -> str | None:
+    def near_copy(self, ev: pd.DataFrame, query: str, table: str = "arrays") -> str | None:
+        """Only rows scored on the same event table can be copies: row numbers mean nothing across tables (D14)."""
         for r in self.rows:
-            if r["period"] == "discovery" and (r["query"] == query or overlap(ev, r["query"], query) > 0.9):
+            if r["period"] == "discovery" and (r.get("table") or "arrays") == table and (r["query"] == query or overlap(ev, r["query"], query) > 0.9):
                 return r["id"]
         return None
 
-    def test(self, ev: pd.DataFrame, hyp: dict, cycle: int, stage: int, period: str = "discovery", check_copy: bool = True) -> dict:
+    def test(self, ev: pd.DataFrame, hyp: dict, cycle: int, stage: int, period: str = "discovery", check_copy: bool = True,
+             table: str = "arrays") -> dict:
         """Test one hypothesis and write it down, pass or fail. `hyp`: name, source, query, optional outcome / parent / note."""
         if period == "holdout" and self.holdout_looks >= HOLDOUT_LOOKS:
             raise RuntimeError("holdout budget spent: ask Mase")
         if period == "discovery" and check_copy:
-            dup = self.near_copy(ev, hyp["query"])
+            dup = self.near_copy(ev, hyp["query"], table)
             if dup:
                 raise ValueError(f"near-copy of {dup}")
         n = self.n + (1 if period == "discovery" else 0)
         res = evaluate(ev, hyp["query"], hyp.get("outcome", "r_b"), period)
-        pq = self.parent_query(hyp.get("parent", ""))
+        pq = self.parent_query(hyp.get("parent", ""), table)
         if pq and pq != hyp["query"]:
             res.update(added_edge(ev, hyp["query"], pq, hyp.get("outcome", "r_b"), period))
         ok, why = gate1(res, n) if period == "discovery" else (res["r_net"] > 0, "")
@@ -226,7 +229,7 @@ class Ledger:
         row = dict(id=f"H{len(self.rows) + 1:04d}", date=dt.date.today().isoformat(), cycle=cycle, stage=stage,
                    parent=hyp.get("parent", ""), name=hyp["name"], source=hyp.get("source", ""), query=hyp["query"],
                    outcome=hyp.get("outcome", "r_b"), period=period, bar=round(bar(n), 2), n_at_test=n,
-                   ict_agree=hyp.get("ict_agree", ""), verdict="pass" if ok else ("keep" if keep else "fail"), note=why or hyp.get("note", ""))
+                   ict_agree=hyp.get("ict_agree", ""), table=table, verdict="pass" if ok else ("keep" if keep else "fail"), note=why or hyp.get("note", ""))
         row.update({k: (round(v, 4) if isinstance(v, float) else v) for k, v in res.items()})
         self.rows.append(row)
         self.save()
@@ -252,7 +255,7 @@ class Ledger:
         out = []
         for r in self.rows:
             pq = self.parent_query(r.get("parent", ""))
-            if r["period"] != "discovery" or r.get("t_vs_rest") not in ("", None) or not pq or pq == r["query"]:
+            if (r.get("table") or "arrays") != "arrays" or r["period"] != "discovery" or r.get("t_vs_rest") not in ("", None) or not pq or pq == r["query"]:
                 continue
             res = added_edge(ev, r["query"], pq, r["outcome"])
             if res:

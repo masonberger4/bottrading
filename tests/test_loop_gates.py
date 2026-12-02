@@ -124,3 +124,13 @@ def test_audit_catches_a_lowered_count_a_missing_row_and_a_changed_query(tmp_pat
     assert any("not in the ledger" in b for b in A.check_ledger(rows[:1], batches, use_git=False))
     other = {2: dict(cycle=2, stage=2, hypotheses=[dict(name="a", query="layer"), dict(name="b", query="layer and sym == 'ES'")])}
     assert any("different query" in b for b in A.check_ledger(rows, other, use_git=False))
+
+
+def test_near_copies_are_only_looked_for_on_the_same_table(tmp_path):
+    ev = _events()
+    led = G.Ledger(tmp_path / "ledger.csv")
+    led.test(ev, dict(name="a", query="layer"), cycle=2, stage=2)
+    with pytest.raises(ValueError):
+        led.test(ev, dict(name="b", query="layer"), cycle=2, stage=2)
+    row = led.test(ev, dict(name="c", query="layer"), cycle=2, stage=2, table="sweeps")
+    assert row["table"] == "sweeps" and led.n == G.N_START + 2
