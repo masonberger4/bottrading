@@ -40,3 +40,13 @@ def test_session_extremes_exclude_the_touch_bar():
     grid, lo, hi = R.new_extremes(fr)
     f = R.bar_features("ES", fr["ES"], grid, lo, hi, pd.Series(dtype=float, index=pd.DatetimeIndex([], tz="America/New_York")))
     assert f["run_lo"].iloc[50] == 99.0 and f["run_lo"].iloc[51] == 80.0
+
+
+def test_fresh_60_minute_low_is_seen_only_after_it_happens():
+    idx, fr = _frames()
+    fr["ES"].iloc[200, 2] = 90.0
+    grid, lo, hi = R.new_extremes(fr)
+    f = R.bar_features("ES", fr["ES"], grid, lo, hi, pd.Series(dtype=float, index=pd.DatetimeIndex([], tz="America/New_York")))
+    lsw = f["lsw_lo"].to_numpy()
+    assert not lsw[:201].any() and lsw[201:206].all() and not lsw[206:].any()
+    assert not f["lsw_hi"].to_numpy().any() and not f["brk_lo"].to_numpy()[:201].any()
