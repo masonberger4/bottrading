@@ -1,0 +1,147 @@
+"""Improvement loop: gates and ledger (docs/improvement_loop_design_2026-12-02.md, sections 6 and 7).
+
+A hypothesis is a pandas query on the event table (runs/loop/events.py). `evaluate` scores it on one period; `gate1` applies
+the discovery rule; `Ledger` counts every hypothesis ever tested and sets the bar from that count.
+All statistics are pooled by day over ES, NQ and YM (one bet a day, not three) and are net of costs.
+"""
+from __future__ import annotations
+
+import csv
+import datetime as dt
+from pathlib import Path
+from statistics import NormalDist
+
+import numpy as np
+import pandas as pd
+
+HERE = Path(__file__).resolve().parent
+LEDGER = HERE / "ledger.csv"
+N_START = 100                      # Mase 2026-12-02: the count starts at 100 for the related ideas already tried
+PERIODS = {"discovery": ("2019-01-01", "2022-12-31"), "holdout": ("2023-01-01", "2026-12-31"), "extra": ("2016-01-01", "2018-12-31")}
+MIN_DAYS, CTRL_T, HOLDOUT_LOOKS = 300, 2.0, 5
+FIELDS = ["id", "date", "cycle", "stage", "parent", "name", "source", "query", "outcome", "period", "events", "days", "r_net", "t",
+          "bar", "n_at_test", "r_ctrl", "t_vs_ctrl", "mkts_pos", "yrs_pos", "r_2x", "usd_1k", "dd_1k", "ict_agree", "verdict", "note"]
+
+
+def bar(n: int) -> float:
+    """The t-stat a result needs when n hypotheses have been tried (two-sided 5%, corrected for n tries)."""
+    return NormalDist().inv_cdf(1 - 0.025 / max(1, n))
+
+
+def _daily(ev: pd.DataFrame, col: str, cost: str, mult: float = 1.0) -> pd.Series:
+    return (ev[col] - mult * ev[cost]).groupby(ev["date"].values).mean()
+
+
+def _t(x: pd.Series) -> float:
+    x = x.dropna()
+    return float(x.mean() / (x.std(ddof=1) / np.sqrt(len(x)))) if len(x) > 2 and x.std(ddof=1) > 0 else 0.0
+
+
+def evaluate(ev: pd.DataFrame, query: str, outcome: str = "r_b", period: str = "discovery") -> dict:
+    """Score one hypothesis. R figures are the mean over days of the day's mean net R (a day with 1 event and a day with
+    50 count the same); $ is the plain sum over events at $1k risk, with the drawdown of the daily sums."""
+    a, b = PERIODS[period]
+    cost = "cost_a" if outcome == "r_a" else "cost_b"
+    sel = ev[(ev["date"] >= a) & (ev["date"] <= b) & ~ev["pre"] & ev[outcome].notna()]
+    sel = sel.query(query) if query else sel
+    real, ctrl = sel[sel["ctrl"] == 0], sel[sel["ctrl"] == 1]
+    d, dc = _daily(real, outcome, cost), _daily(ctrl, outcome, cost)
+    diff = (d - dc).dropna()
+    net = real[outcome] - real[cost]
+    day_usd = (net * 1000).groupby(real["date"].values).sum().sort_index()
+    cum = day_usd.cumsum()
+    by_m = (net.groupby(real["sym"].values).mean() > 0)
+    yr_means = d.groupby(pd.DatetimeIndex(d.index).year).mean()
+    return dict(events=len(real), days=len(d), r_net=float(d.mean()) if len(d) else 0.0, t=_t(d),
+                r_ctrl=float(dc.mean()) if len(dc) else 0.0, t_vs_ctrl=_t(diff),
+                mkts_pos=f"{int(by_m.sum())}/{len(by_m)}", yrs_pos=f"{int((yr_means > 0).sum())}/{len(yr_means)}",
+                r_2x=float(_daily(real, outcome, cost, 2.0).mean()) if len(d) else 0.0,
+                usd_1k=float(day_usd.sum()), dd_1k=float((cum - cum.cummax().clip(lower=0)).min()) if len(cum) else 0.0)
+
+
+def gate1(res: dict, n: int) -> tuple[bool, str]:
+    """Discovery gate on 2019-22: enough days, positive net of costs and at 2x costs, better than its random-level control,
+    positive on at least 2 of 3 markets and 3 of 4 years, and a t-stat at or above the bar for n tries."""
+    m, y = (int(x) for x in res["mkts_pos"].split("/")), (int(x) for x in res["yrs_pos"].split("/"))
+    m, y = list(m), list(y)
+    fails = []
+    if res["days"] < MIN_DAYS:
+        fails.append(f"days {res['days']} < {MIN_DAYS}")
+    if res["r_net"] <= 0:
+        fails.append("not positive after costs")
+    if res["r_2x"] <= 0:
+        fails.append("not positive at 2x costs")
+    if res["t_vs_ctrl"] < CTRL_T:
+        fails.append(f"not better than random levels (t {res['t_vs_ctrl']:.1f})")
+    if m[0] < min(2, m[1]):
+        fails.append(f"markets {res['mkts_pos']}")
+    if y[0] < min(3, y[1]):
+        fails.append(f"years {res['yrs_pos']}")
+    if res["t"] < bar(n):
+        fails.append(f"t {res['t']:.2f} < bar {bar(n):.2f}")
+    return (not fails), "; ".join(fails)
+
+
+def overlap(ev: pd.DataFrame, q1: str, q2: str) -> float:
+    """Share of events two hypotheses have in common (Jaccard) on the discovery period: above 0.9 is a near-copy."""
+    a, b = PERIODS["discovery"]
+    base = ev[(ev["date"] >= a) & (ev["date"] <= b) & (ev["ctrl"] == 0) & ~ev["pre"]]
+    s1, s2 = set(base.query(q1).index), set(base.query(q2).index)
+    return len(s1 & s2) / max(1, len(s1 | s2))
+
+
+class Ledger:
+    def __init__(self, path: Path = LEDGER):
+        self.path = Path(path)
+        self.rows = list(csv.DictReader(self.path.open())) if self.path.exists() else []
+
+    @property
+    def n(self) -> int:
+        """Hypotheses tried so far, counting the starting 100. Holdout and extra-check rows are looks, not new tries."""
+        return N_START + sum(r["period"] == "discovery" for r in self.rows)
+
+    @property
+    def holdout_looks(self) -> int:
+        return sum(r["period"] == "holdout" for r in self.rows)
+
+    def near_copy(self, ev: pd.DataFrame, query: str) -> str | None:
+        for r in self.rows:
+            if r["period"] == "discovery" and (r["query"] == query or overlap(ev, r["query"], query) > 0.9):
+                return r["id"]
+        return None
+
+    def test(self, ev: pd.DataFrame, hyp: dict, cycle: int, stage: int, period: str = "discovery", check_copy: bool = True) -> dict:
+        """Test one hypothesis and write it down, pass or fail. `hyp`: name, source, query, optional outcome / parent / note."""
+        if period == "holdout" and self.holdout_looks >= HOLDOUT_LOOKS:
+            raise RuntimeError("holdout budget spent: ask Mase")
+        if period == "discovery" and check_copy:
+            dup = self.near_copy(ev, hyp["query"])
+            if dup:
+                raise ValueError(f"near-copy of {dup}")
+        n = self.n + (1 if period == "discovery" else 0)
+        res = evaluate(ev, hyp["query"], hyp.get("outcome", "r_b"), period)
+        ok, why = gate1(res, n) if period == "discovery" else (res["r_net"] > 0, "")
+        row = dict(id=f"H{len(self.rows) + 1:04d}", date=dt.date.today().isoformat(), cycle=cycle, stage=stage,
+                   parent=hyp.get("parent", ""), name=hyp["name"], source=hyp.get("source", ""), query=hyp["query"],
+                   outcome=hyp.get("outcome", "r_b"), period=period, bar=round(bar(n), 2), n_at_test=n,
+                   ict_agree=hyp.get("ict_agree", ""), verdict="pass" if ok else "fail", note=why or hyp.get("note", ""))
+        row.update({k: (round(v, 4) if isinstance(v, float) else v) for k, v in res.items()})
+        self.rows.append(row)
+        self.save()
+        return row
+
+    def save(self):
+        with self.path.open("w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=FIELDS)
+            w.writeheader()
+            w.writerows(self.rows)
+
+
+def plant(ev: pd.DataFrame, edge: float = 0.05, share: float = 0.10, outcome: str = "r_b", seed: int = 11) -> pd.Series:
+    """Control: a fake layer on `share` of the events that is right `edge` more often than the rest. The gates must find it."""
+    rng = np.random.default_rng(seed)
+    win = (ev[outcome] > 0).to_numpy()
+    p = win.mean()
+    q = min(0.99, p + edge)
+    pw, pl = share * q / max(p, 1e-9), share * (1 - q) / max(1 - p, 1e-9)
+    return pd.Series(rng.random(len(ev)) < np.where(win, pw, pl), index=ev.index)
