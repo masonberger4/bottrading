@@ -1,0 +1,168 @@
+{
+ "cycle": 9,
+ "stage": 2,
+ "table": "shifts",
+ "written": "2026-12-02, before any result was seen",
+ "hypotheses": [
+  {
+   "name": "shift 5m+15m, fixed stop",
+   "source": "market structure shift with displacement (2022 Mentorship model): entry with the break, not on the return",
+   "parent": "",
+   "query": "type == 'mss'"
+  },
+  {
+   "name": "shift 5m+15m, leg stop",
+   "source": "market structure shift with displacement (2022 Mentorship model): entry with the break, not on the return; stop beyond the low / high of the leg",
+   "parent": "",
+   "query": "type == 'mss'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "shift 5m+15m, 1R target",
+   "source": "market structure shift with displacement (2022 Mentorship model): entry with the break, not on the return; first target at 1R",
+   "parent": "",
+   "query": "type == 'mss'",
+   "outcome": "r_c"
+  },
+  {
+   "name": "shift 5m+15m, 60 minute exit",
+   "source": "market structure shift with displacement (2022 Mentorship model): entry with the break, not on the return; time exit, does the break carry for an hour",
+   "parent": "",
+   "query": "type == 'mss'",
+   "outcome": "r_d"
+  },
+  {
+   "name": "shift 15m only, fixed stop",
+   "source": "market structure shift with displacement (2022 Mentorship model): entry with the break, not on the return",
+   "parent": "H0165",
+   "query": "type == 'mss' and tf == '15m'",
+   "needs": "shift 5m+15m, fixed stop",
+   "skipped": "base 'shift 5m+15m, fixed stop' loses and does not beat random levels, or loses more than a layer can add"
+  },
+  {
+   "name": "shift + previous day's low / high taken first",
+   "source": "2022 model: liquidity taken, then the shift",
+   "parent": "H0165",
+   "query": "type == 'mss' and swept == 1",
+   "needs": "shift 5m+15m, fixed stop",
+   "skipped": "base 'shift 5m+15m, fixed stop' loses and does not beat random levels, or loses more than a layer can add"
+  },
+  {
+   "name": "shift + overnight low / high taken first",
+   "source": "overnight liquidity taken at the open, then the shift",
+   "parent": "H0165",
+   "query": "type == 'mss' and on_swept == 1",
+   "needs": "shift 5m+15m, fixed stop",
+   "skipped": "base 'shift 5m+15m, fixed stop' loses and does not beat random levels, or loses more than a layer can add"
+  },
+  {
+   "name": "shift + displacement (candle 2x normal range)",
+   "source": "displacement: the break must be energetic",
+   "parent": "H0165",
+   "query": "type == 'mss' and disp >= 2",
+   "needs": "shift 5m+15m, fixed stop",
+   "skipped": "base 'shift 5m+15m, fixed stop' loses and does not beat random levels, or loses more than a layer can add"
+  },
+  {
+   "name": "shift in the morning session",
+   "source": "New York AM session; ICT's dated calls work from 09:30",
+   "parent": "H0165",
+   "query": "type == 'mss' and session == 'am'",
+   "needs": "shift 5m+15m, fixed stop",
+   "skipped": "base 'shift 5m+15m, fixed stop' loses and does not beat random levels, or loses more than a layer can add"
+  },
+  {
+   "name": "shift + daily draw bias agrees",
+   "source": "daily bias: draw on liquidity",
+   "parent": "H0165",
+   "query": "type == 'mss' and b_draw == 1",
+   "needs": "shift 5m+15m, fixed stop",
+   "skipped": "base 'shift 5m+15m, fixed stop' loses and does not beat random levels, or loses more than a layer can add"
+  },
+  {
+   "name": "shift + SMT divergence agrees",
+   "source": "SMT divergence between the index futures",
+   "parent": "H0165",
+   "query": "type == 'mss' and smt_al == 1",
+   "needs": "shift 5m+15m, fixed stop",
+   "skipped": "base 'shift 5m+15m, fixed stop' loses and does not beat random levels, or loses more than a layer can add"
+  },
+  {
+   "name": "shift + dollar moving the other way",
+   "source": "DXY confirmation",
+   "parent": "H0165",
+   "query": "type == 'mss' and dxy_ok == 1 and dxy_al == 1",
+   "needs": "shift 5m+15m, fixed stop",
+   "skipped": "base 'shift 5m+15m, fixed stop' loses and does not beat random levels, or loses more than a layer can add"
+  },
+  {
+   "name": "shift from discount / premium of the previous day",
+   "source": "premium / discount of the dealing range",
+   "parent": "H0165",
+   "query": "type == 'mss' and pd_disc == 1",
+   "needs": "shift 5m+15m, fixed stop",
+   "skipped": "base 'shift 5m+15m, fixed stop' loses and does not beat random levels, or loses more than a layer can add"
+  },
+  {
+   "name": "shift + liquidity taken + displacement",
+   "source": "full 2022 model: sweep, displacement, shift",
+   "parent": "H0165",
+   "query": "type == 'mss' and swept == 1 and disp >= 2",
+   "needs": "shift 5m+15m, fixed stop",
+   "skipped": "base 'shift 5m+15m, fixed stop' loses and does not beat random levels, or loses more than a layer can add"
+  },
+  {
+   "name": "shift inside a 60m array of the same side",
+   "source": "higher-timeframe PD array, lower-timeframe shift",
+   "parent": "H0165",
+   "query": "type == 'mss' and nest60 == 1",
+   "needs": "shift 5m+15m, fixed stop",
+   "skipped": "base 'shift 5m+15m, fixed stop' loses and does not beat random levels, or loses more than a layer can add"
+  },
+  {
+   "name": "leg stop + previous day's low / high taken first",
+   "source": "2022 model with the stop beyond the leg",
+   "parent": "H0166",
+   "query": "type == 'mss' and swept == 1",
+   "needs": "shift 5m+15m, leg stop",
+   "outcome": "r_a",
+   "skipped": "base 'shift 5m+15m, leg stop' loses and does not beat random levels, or loses more than a layer can add"
+  },
+  {
+   "name": "leg stop + displacement",
+   "source": "displacement with the stop beyond the leg",
+   "parent": "H0166",
+   "query": "type == 'mss' and disp >= 2",
+   "needs": "shift 5m+15m, leg stop",
+   "outcome": "r_a",
+   "skipped": "base 'shift 5m+15m, leg stop' loses and does not beat random levels, or loses more than a layer can add"
+  },
+  {
+   "name": "leg stop in the morning session",
+   "source": "New York AM session",
+   "parent": "H0166",
+   "query": "type == 'mss' and session == 'am'",
+   "needs": "shift 5m+15m, leg stop",
+   "outcome": "r_a",
+   "skipped": "base 'shift 5m+15m, leg stop' loses and does not beat random levels, or loses more than a layer can add"
+  },
+  {
+   "name": "60 minute exit + displacement",
+   "source": "displacement follow-through",
+   "parent": "H0168",
+   "query": "type == 'mss' and disp >= 2",
+   "needs": "shift 5m+15m, 60 minute exit",
+   "outcome": "r_d",
+   "skipped": "base 'shift 5m+15m, 60 minute exit' loses and does not beat random levels, or loses more than a layer can add"
+  },
+  {
+   "name": "60 minute exit + previous day's low / high taken first",
+   "source": "2022 model, time exit",
+   "parent": "H0168",
+   "query": "type == 'mss' and swept == 1",
+   "needs": "shift 5m+15m, 60 minute exit",
+   "outcome": "r_d",
+   "skipped": "base 'shift 5m+15m, 60 minute exit' loses and does not beat random levels, or loses more than a layer can add"
+  }
+ ]
+}

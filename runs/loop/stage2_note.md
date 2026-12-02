@@ -248,3 +248,27 @@ the base's r_net is below about -0.10 R, whatever the control says. Six tries we
 - No live candidate: H0080 failed 2016-18. Looks used 1 of 5.
 - Untried: tall arrays only (0.074% or more) as a base with the zone stop on 5m / 60m and with layers; a zone stop with
   a minimum stop distance; the array + sweep family (positive, fails the matched control) on 2016-18 is NOT approved.
+
+## Cycle 9 (2026-12-02): a new event type, the structure shift, with four exits
+Table `shifts` (D24): every 5m / 15m candle that is the first to close beyond an old swing high / low, entered with the
+break. 138,034 events in 2019-22 on 1,034 days. Batch `c09_shifts.json`: 20 written, 4 run, 16 skipped by the `needs`
+rule (their base lost and did not beat random levels), so N moved by 4 to 267. Controls passed (planted t 7.6).
+
+| id | exit | R after costs | t | vs random levels | vs matched | markets | years | $ at $1k risk | drawdown |
+|---|---|---|---|---|---|---|---|---|---|
+| H0165 | 0.20% stop, 2R | -0.015 | -1.4 | -2.3 | -1.5 | 0/3 | 1/4 | -$2.02M | $2.45M |
+| H0166 | stop beyond the leg, 2R | -0.016 | -1.8 | -2.5 | -1.4 | 0/3 | 2/4 | -$2.27M | $3.37M |
+| H0167 | 0.20% stop, 1R | -0.026 | -4.5 | -3.0 | -2.4 | 0/3 | 0/4 | -$3.57M | $3.64M |
+| H0168 | 0.20% stop, out after 60 minutes | -0.026 | -3.5 | -3.2 | -2.7 | 0/3 | 0/4 | -$3.66M | $3.88M |
+
+- Following a close through a swing loses on every exit, and does a little WORSE than a close through a random price.
+  Costs are about 0.022 R a trade, so before costs the trade is flat to slightly negative: there is nothing to follow,
+  and the opposite trade (fading the break) would earn about +0.004 R before costs, far below its costs.
+- This table is large enough to prove a small edge: the audit puts the edge needed at about 0.03 R (0.07 R on arrays).
+  So the result is a real "no", not a lack of power.
+- Layers (sweep first, displacement, session, bias, SMT, dollar, discount, 60m nesting) were not run: untested, not failed.
+
+## What cycle 10 starts from
+- Retired: the plain continuation entry on a 5m / 15m swing break, on all four exits.
+- Untried event types: clock events (the 09:30 open drive and its reversal, ICT's macro windows), the opening range,
+  targets at liquidity (previous day's high / low, session extreme) instead of a fixed multiple.
