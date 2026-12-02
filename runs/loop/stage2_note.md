@@ -399,3 +399,36 @@ Still in-sample, t 2.5 on the once-a-day version against a bar of 3.77, and 31 t
 - The H0188 look at 2016-18 is still Mase's to approve (query frozen).
 - Generalise honestly rather than slice: one event "an old daily extreme (1 to 5 days back) taken, target that day's other
   side", once a day, and test whether the count of days back matters. Controls: mirrored trade.
+
+## Cycle 14 (2026-12-02): the general event, a daily extreme 1 to 5 days back (table `drange`, D29)
+Batch `c14_drange.json`: 9 written, 9 run. N = 320, bar 3.78. Exit r_l, control = the mirrored trade.
+
+| id | event (once a day) | trades | R after costs | t | vs mirrored | mk | yr | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|
+| H0213 | daily extreme 1 to 5 days back taken | 2,755 | +0.066 | 1.7 | 0.9 | 3/3 | 4/4 | +$182k | $95k |
+| H0214 | longs | 1,285 | +0.025 | 0.4 | 0.0 | 2/3 | 2/4 | +$32k | $82k |
+| H0215 | shorts | 1,470 | +0.102 | 1.7 | 1.4 | 3/3 | 3/4 | +$150k | $53k |
+| H0216 | PLACEBO made-up level | 2,605 | +0.054 | 1.3 | 1.0 | 2/3 | 4/4 | +$141k | $60k |
+| H0217 | extremes 2 to 5 days back only | 2,812 | +0.038 | 0.9 | 0.1 | 1/3 | 4/4 | +$106k | $91k |
+| H0218 | target 0.5 to 1 R away | 32 | -0.028 | -0.2 | 0.2 | 1/3 | 3/4 | -$1k | $6k |
+| H0219 | target 1 to 2 R away | 222 | +0.094 | 1.1 | 0.9 | 1/3 | 3/4 | +$21k | $19k |
+| H0220 | target 2 to 4 R away | 973 | -0.017 | -0.3 | 0.0 | 0/3 | 2/4 | -$17k | $58k |
+| H0221 | target 4 to 6 R away | 1,528 | +0.117 | 1.9 | 0.9 | 3/3 | 4/4 | +$179k | $56k |
+
+Against the pass rule written in the batch: NOT met, on three counts. It does not beat the mirrored trade (t 0.9), the
+longs are flat (+0.025 R), and the made-up level earns nearly the same (+0.054 R against +0.066 R, difference t 0.2).
+- So the daily level is decoration. What is left is a weak tendency (about +0.05 R, t 1.3 to 1.7) for a trade with a
+  0.20% stop and a far target back across the range to pay in 2019-22, mostly on the short side and mostly when the
+  target is 4 R or more away. That is too small to prove on about 2,700 trades and has no ICT content.
+- The ride of H0213 at $1k risk: 31% of trades win, 41% of days with a trade are up, median day -$1,019, worst
+  5% of days -$4,077 or lower, best 5% +$7,845 or more.
+- This lowers confidence in H0188 as well. Its own numbers stand (+0.157 R, t 3.6), but the two explanations for it
+  (the array; the previous day's level) have both failed their controls, and the general effect under it is weak.
+  47 tries have gone into this family. A look outside 2019-22 for H0188 is no longer recommended as the next step.
+
+## What cycle 15 starts from
+- The liquidity-target family is parked: H0188 not disproved, not explained, no look spent.
+- The one thing that separates H0188 / H0203 from the weak once-a-day rows is MANY entries late on a swept day
+  (17 a day). Untested and cheap: is it the time since the sweep, or the entries after 09:30 (H0199 to H0201 say no
+  clear session effect)? Do not slice further without a reason written first.
+- Other untried directions: ICT macro windows; the entry-minute study's findings once that thread reports.
