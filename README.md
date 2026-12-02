@@ -3,6 +3,7 @@
 Layout (all in /mnt/project-files/memory/):
 - decisions.md — owner answers and standing rules, with date and who decided. Check here before asking Mase anything.
 - results.md — every backtest/audit result, baselines, build status, bot histories.
+- results_archive.md, decisions_archive.md — older sections moved out verbatim on 2026-12-02 (results before 2026-11-13; the October per-topic decision files). Still valid history: grep them when the main file has no answer.
 - data.md — data sources, file paths, purchases, credit, DXY/COT notes.
 - laptop_ops.md — laptop and cloud rules: folders, processes to leave alone, how runs are started, monitoring cadence.
 - lessons.md — stalls, drops, what fixed them.
