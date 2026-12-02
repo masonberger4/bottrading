@@ -358,3 +358,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v352 | 2026-12-02 23:58:54Z | Run memory curator, part 5 | threads.md | edit | dreamer part 2 weekly task id | coordinator relay 2026-12-02 23:58 UTC | 0c3f667f7d -> 4ab75d3d74 |
 | v353 | 2026-12-02 23:58:55Z | Run memory curator, part 5 | results.md | edit | R12 loop volume table built, 16-row batch handed to the runner, not yet scored (PR #160) | PR #160; cmsg_01FAHERC1Lsrg2bYtrKuRHmPHk1bb6G4S4FsrBECh5DJzR | 9a3a33b009 -> 774d2373a1 |
 | v354 | 2026-12-02 23:58:56Z | Run memory curator, part 5 | lessons.md | edit | L4 two parallel threads wrote the same loop table folder | cmsg_01FAHERC1Lsrg2bYtrKuRHmPHk1bb6G4S4FsrBECh5DJzR | 9852ad47e3 -> 01253ee364 |
+| v355 | 2026-12-02 23:58:57Z | Run memory curator, part 5 | proposals/dreamer__results.md | edit | mark merged (R12 applied 2026-12-02) | curator pass 2026-12-02 part 5 | 69f798be12 -> 2e24bda608 |
