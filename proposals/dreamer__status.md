@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-02 23:50:19Z; target: status.md; reason: S3 paper test stopped, replace keeps-running sentence; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmP1dRoTTXSaxGQmkBjMUtWei; status: open -->
+<!-- proposal by dreamer at 2026-12-02 23:50:19Z; target: status.md; reason: S3 paper test stopped, replace keeps-running sentence; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmP1dRoTTXSaxGQmkBjMUtWei; status: merged v328 -->
 [S3 HIGH, factual] status.md: one sentence still says the paper test keeps running until Mase answers. He answered at 23:47 UTC and it stopped at 23:48 UTC.
 EXACT TEXT for status.md, replace the sentence that starts "The H0080 forward paper test (PR #125" and ends "so it keeps running until he says." with:
 The H0080 forward paper test (PR #125, simulated fills only) was STOPPED 2026-12-02 23:48 UTC because H0080 is retired (Mase 23:47 UTC: "Stop tests if the idea is retired"); final 15 days 255 trades, -$40k at $1k risk; its scheduled task is off and its thread is resolved; the runner code is kept for a future kept idea.
