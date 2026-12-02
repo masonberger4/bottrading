@@ -70,7 +70,7 @@ def check_ledger(rows: list[dict], batches: dict[int, dict], use_git: bool = Tru
     for c in sorted(cycles - set(batches) - {1}):
         bad.append(f"cycle {c}: ledger rows but no batch file")
     for c, b in sorted(batches.items()):
-        led = {r["name"]: r for r in rows if int(r["cycle"]) == c}
+        led = {r["name"]: r for r in rows if int(r["cycle"]) == c and r["period"] == "discovery"}   # looks outside 2019-22 are not batch items
         names = [h["name"] for h in b["hypotheses"]]
         if not led:
             continue                                                  # written, not run yet
