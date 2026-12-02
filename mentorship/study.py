@@ -2695,6 +2695,15 @@ def _table_code_hash() -> str:
     return _CODE_HASH[0]
 
 
+def _freeze(v):
+    """A hashable copy of a table keyword (dicts / lists / sets become sorted tuples), for cache keys."""
+    if isinstance(v, dict):
+        return tuple(sorted((k, _freeze(x)) for k, x in v.items()))
+    if isinstance(v, (list, tuple, set, frozenset)):
+        return tuple(_freeze(x) for x in (sorted(v, key=repr) if isinstance(v, (set, frozenset)) else v))
+    return v
+
+
 def _bias_cache(tf: int, cut: int = 570, vi: bool = False, flip: tuple = ("ob_mt", "wk_dc"),
                 kw: dict | None = None) -> pd.DataFrame:
     """The htf table (cut at `cut` minutes; 570 = the ordinary bias table), cached per source,
@@ -2708,7 +2717,7 @@ def _bias_cache(tf: int, cut: int = 570, vi: bool = False, flip: tuple = ("ob_mt
         "".join(f"_{k}{v}" if k != "bx" else "_bx" + hashlib.md5(str(v).encode()).hexdigest()[:8]
                 for k, v in sorted(kw.items()))
     if "bx" in kw:        # bias_htf columns hold lists / strings a CSV would flatten: built once per process instead
-        key = (tf, cut, vi, tuple(flip), tuple(sorted(kw.items(), key=lambda kv: kv[0])) if "raw" not in kw else tuple(sorted((k_, v_) for k_, v_ in kw.items() if k_ not in ("raw", "adj"))))
+        key = (tf, cut, vi, tuple(flip), tuple(sorted((k_, _freeze(v_)) for k_, v_ in kw.items() if k_ not in ("raw", "adj"))))    # (_freeze: tf_lookback is a dict and used to make the key unhashable)
         if key not in _BX_TABLES:
             kw_ = dict(kw)
             if ('"hs":"raw"' in str(kw.get("bx", "")) or '"ms":"raw"' in str(kw.get("bx", ""))) and SRC == "databento" and "raw" not in kw_:     # caption-gap OT-htf-array-data-series (bias_htf#7/7)
