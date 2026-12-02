@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-02 23:54:46Z; target: dream_2026-12-02_volatility-regime-filter.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPWVsHYf6UweJBEMZFw87otd; status: open -->
+<!-- proposal by dreamer at 2026-12-02 23:54:46Z; target: dream_2026-12-02_volatility-regime-filter.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPWVsHYf6UweJBEMZFw87otd; status: closed (R11 applied 2026-12-02, v334) -->
 # Dream report, on-resolve: "Test a volatility regime filter" (2026-12-02 23:57 UTC)
 | ID | Priority | File | What | Uplift |
 |---|---|---|---|---|
