@@ -334,3 +334,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v328 | 2026-12-02 23:52:36Z | Run memory curator, part 5 | status.md | edit | S3 paper test stopped; H0188 failed its 2016-18 look, cycle 15, looks 2 of 5 | coordinator relay 2026-12-02 23:50 UTC; PRs #155 #156 | d9493ae8b6 -> a9a35eadff |
 | v329 | 2026-12-02 23:52:37Z | Run memory curator, part 5 | proposals/dreamer__results.md | edit | mark merged v325 | curator pass 2026-12-02 part 5 | e2bed8fe72 -> 883df000eb |
 | v330 | 2026-12-02 23:52:41Z | Run memory curator, part 5 | proposals/dreamer__threads.md | edit | mark merged v326 | curator pass 2026-12-02 part 5 | 3fb23a70bd -> 1559a5d755 |
+| v331 | 2026-12-02 23:52:41Z | Run memory curator, part 5 | proposals/dreamer__decisions.md | edit | mark merged v327 | curator pass 2026-12-02 part 5 | 858b062b4e -> 7123978950 |
