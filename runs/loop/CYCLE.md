@@ -12,7 +12,7 @@ Start from this file, `ledger.csv` and the newest `stage*_note.md` only. Do not 
    tell Mase and ask the coordinator to pause the scheduled task.
 3. Propose at most 20 hypotheses from the newest stage note's queue. Each needs an ICT source, a parent id and a pandas
    query on the event + context columns (see `enrich.py` for the columns). Follow the ledger rules: extend survivors,
-   retire a layer that failed alone and in two pairings, no near-copies. Give every hypothesis its `parent` id (or ids joined by `/`) so `t_vs_rest` is filled. A layer on a base that is new in the same batch gets `"needs": "<base name>"` and is skipped, uncounted, if the base loses and does not beat random levels (D16). Write them to `batches/cNN_<stage>.json` and
+   retire a layer that failed alone and in two pairings, no near-copies. Give every hypothesis its `parent` id (or ids joined by `/`) so `t_vs_rest` is filled. A layer on a base that is new in the same batch gets `"needs": "<base name>"` and is skipped, uncounted, if the base loses and does not beat random levels, or loses more than 0.10 R (D16, D23). Write them to `batches/cNN_<stage>.json` and
    **commit and push that file before running it**.
 4. `python3 runs/loop/cycle.py runs/loop/batches/cNN_<stage>.json`. It runs the controls first and stops if one fails.
 5. Add the result to the stage note (or start the next stage's note), commit and push the ledger and note, and keep one
