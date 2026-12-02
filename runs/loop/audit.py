@@ -112,22 +112,33 @@ def recompute(rows: list[dict], k: int) -> list[str]:
     """Re-score the last k discovery rows from the tables and compare with the stored numbers (catches a rebuilt or
     changed table, or a row edited by hand)."""
     import cycle as C
-    last = [r for r in rows if r["period"] == "discovery"][-k:]
-    other = sorted({r["table"] for r in last if (r.get("table") or "arrays") != "arrays"})
-    last = [r for r in last if (r.get("table") or "arrays") == "arrays"]      # other tables: re-score with their own loader
-    if other:
-        print(f"not re-scored here (table {', '.join(other)})")
-    if not last:
-        return []
-    tfs = sorted({tf for r in last for tf in ("1m", "5m", "15m", "60m", "240m", "D", "W") if f"'{tf}'" in r["query"]})
-    ev = C.load_events(tfs or None)
+    from stage1 import EVENTS
     bad = []
-    for r in last:
-        res = G.evaluate(ev, r["query"], r["outcome"], "discovery")
-        for key in ("events", "days", "r_net", "t", "t_vs_ctrl", "r_2x"):
-            if abs(float(res[key]) - float(r[key])) > TOL * max(1.0, abs(float(r[key]))):
-                bad.append(f"{r['id']}: {key} stored {r[key]}, now {res[key]:.4f}")
+    last = [r for r in rows if r["period"] == "discovery"][-k:]
+    for table in sorted({r.get("table") or "arrays" for r in last}):
+        mine = [r for r in last if (r.get("table") or "arrays") == table]
+        folder = EVENTS if table == "arrays" else EVENTS.parent / table
+        if not folder.exists():
+            bad.append(f"table {table}: folder {folder} is missing, {len(mine)} rows not re-scored")
+            continue
+        tfs = sorted({tf for r in mine for tf in ("1m", "5m", "15m", "60m", "240m", "D", "W") if f"'{tf}'" in r["query"]})
+        ev = C.load_events((tfs or None) if table == "arrays" else None, folder=folder)
+        for r in mine:
+            res = G.evaluate(ev, r["query"], r["outcome"], "discovery")
+            for key in ("events", "days", "r_net", "t", "t_vs_ctrl", "r_2x"):
+                if abs(float(res[key]) - float(r[key])) > TOL * max(1.0, abs(float(r[key]))):
+                    bad.append(f"{r['id']}: {key} stored {r[key]}, now {res[key]:.4f}")
     return bad
+
+
+def power(rows: list[dict], cycle: int) -> str:
+    """How small an edge the last cycle's tests could have proved: the R a trade each needed to reach its bar (bar x its
+    standard error). Tests that needed more than 0.15 R could not have passed on any edge seen so far."""
+    need = sorted(float(r["bar"]) * abs(float(r["r_net"]) / float(r["t"])) for r in rows
+                  if r["period"] == "discovery" and int(r["cycle"]) == cycle and float(r["t"]) != 0)
+    if not need:
+        return ""
+    return f"cycle {cycle}: edge needed to clear the bar, median {need[len(need) // 2]:.2f} R; {sum(x > 0.15 for x in need)} of {len(need)} tests needed more than 0.15 R"
 
 
 def load(ledger: Path = G.LEDGER, batch_dir: Path = HERE / "batches"):
@@ -155,6 +166,7 @@ def main(argv: list[str]) -> int:
     print("cycles:", {c: {v: vs.count(v) for v in sorted(set(vs))} for c, vs in sorted(by.items())})
     print(f"N = {G.N_START + len(disc)}, next bar = {G.bar(G.N_START + len(disc) + 1):.2f}, holdout looks = "
           f"{sum(r['period'] == 'holdout' for r in rows)} of {G.HOLDOUT_LOOKS}, re-scored = {k}")
+    print(power(rows, max(by)))
     print("audit:", "ok" if not bad else f"{len(bad)} problem(s)")
     for b in bad:
         print(" -", b)

@@ -51,8 +51,14 @@ def run(batch_path: str, ledger: Path = G.LEDGER) -> list[dict]:
     print("controls:", {k: (round(v, 3) if isinstance(v, float) else v) for k, v in ctl.items()})
     if not ctl["ok"]:
         sys.exit("a control failed: stop and fix before testing anything (stop rule 5)")
-    rows = []
+    rows, by_name = [], {}
     for hyp in hyps:
+        base = by_name.get(hyp.get("needs"))                # D16: a layer written as depending on a base in the same batch
+        if hyp.get("needs") and (base is None or base["r_net"] <= 0 and base["t_vs_ctrl"] < G.CTRL_T):
+            hyp["skipped"] = f"base '{hyp['needs']}' " + ("was not run" if base is None else "loses and does not beat random levels")
+            print(f"skipped {hyp['name']}: {hyp['skipped']}")
+            Path(batch_path).write_text(json.dumps(batch, indent=1))
+            continue
         try:
             row = led.test(ev, hyp, cycle=batch["cycle"], stage=batch["stage"], table=table)
         except ValueError as err:                           # a near-copy: not run, not counted
@@ -61,6 +67,7 @@ def run(batch_path: str, ledger: Path = G.LEDGER) -> list[dict]:
             Path(batch_path).write_text(json.dumps(batch, indent=1))
             continue
         rows.append(row)
+        by_name[hyp["name"]] = row
         print(f"{row['id']} {row['name']:<34} ev {row['events']:>6} days {row['days']:>5} R {row['r_net']:+.3f} t {row['t']:+.2f} "
               f"vs random {row['t_vs_ctrl']:+.2f} vs matched {row.get('t_vs_ctrl_m', float('nan')):+.2f} vs rest of parent {row.get('t_vs_rest', float('nan')):+.2f} mk {row['mkts_pos']} "
               f"yr {row['yrs_pos']} 2x {row['r_2x']:+.3f} ${row['usd_1k']:,.0f} dd ${row['dd_1k']:,.0f} {row['verdict']}")
