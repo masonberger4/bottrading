@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-02 21:54:16Z; target: skill_drafts/dream.md; reason: D2 dream routine: add the on-resolve pass (Mase 2026-12-02 21:53 UTC); link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPGyeSVP4F54ztW3mPXHbLmE; status: open -->
+<!-- proposal by dreamer at 2026-12-02 21:54:16Z; target: skill_drafts/dream.md; reason: D2 dream routine: add the on-resolve pass (Mase 2026-12-02 21:53 UTC); link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPGyeSVP4F54ztW3mPXHbLmE; status: merged v230 -->
 [D2 HIGH, follows D1, approved by Mase 2026-12-02 21:53 UTC] skill_drafts/dream.md: three edits. The same edits are proposed to Mase's installed dream skill.
 EDIT 1. EXACT TEXT for skill_drafts/dream.md, replaces the line starting "# Dream routine (scheduled;":
 # Dream routine (two triggers: each time a thread is resolved, and a weekly backstop on Mondays 06:05 UTC)
