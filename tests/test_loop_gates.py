@@ -72,3 +72,21 @@ def test_planted_signal_is_found():
     real = ev[ev["ctrl"] == 0].copy()
     real["planted"] = G.plant(real, edge=0.05, share=0.5)
     assert G.evaluate(real, "planted")["t"] > G.evaluate(real, "not planted")["t"] + 2
+
+
+def test_matched_control_removes_a_time_of_day_effect():
+    """Real arrays that only look good because they are touched early (when everything wins more) must not beat the
+    control matched on time of day and age, even though they beat the plain control."""
+    rng = np.random.default_rng(5)
+    n = 40000
+    days = pd.bdate_range("2019-01-02", periods=800)
+    ctrl = np.tile([0, 1], n // 2)
+    early = np.where(ctrl == 0, rng.random(n) < 0.8, rng.random(n) < 0.2)       # real events are mostly early
+    win = rng.random(n) < np.where(early, 0.45, 1 / 3)                          # early touches win more, real or not
+    ev = pd.DataFrame({"date": rng.choice(days, n), "sym": rng.choice(["ES", "NQ", "YM"], n), "ctrl": ctrl, "pre": False,
+                       "cost_b": 0.02, "cost_a": 0.05, "mod": np.where(early, 600, 800), "age_min": np.where(early, 1, 100),
+                       "r_b": np.where(win, 2.0, -1.0)})
+    ev["r_a"] = ev["r_b"]
+    res = G.evaluate(ev, "")
+    assert res["t_vs_ctrl"] > 5 and abs(res["t_vs_ctrl_m"]) < 3 and res["cover_m"] == 1.0
+    assert not G.gate1(res, 101)[0]
