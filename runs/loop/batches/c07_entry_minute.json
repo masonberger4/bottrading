@@ -1,0 +1,96 @@
+{
+ "cycle": 7,
+ "stage": 2,
+ "load_tf": [
+  "1m",
+  "5m",
+  "15m"
+ ],
+ "written": "2026-12-02, before any result was seen",
+ "hypotheses": [
+  {
+   "name": "15m promoted arrays, first hour (09:30-10:30)",
+   "source": "base for E1-E4: ICT's dated calls are 09:30-10:30 entries",
+   "parent": "",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and mod >= 570 and mod < 630"
+  },
+  {
+   "name": "5m promoted arrays, first hour (09:30-10:30)",
+   "source": "base for E1-E4: ICT's dated calls are 09:30-10:30 entries",
+   "parent": "",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '5m' and mod >= 570 and mod < 630"
+  },
+  {
+   "name": "1m promoted arrays, first hour (09:30-10:30)",
+   "source": "base for E1-E4: ICT's dated calls are 09:30-10:30 entries",
+   "parent": "",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '1m' and mod >= 570 and mod < 630"
+  },
+  {
+   "name": "E1 15m: first hour + fresh 60-minute low / high just made",
+   "source": "runs/ict_entry_minute_2026-12-02/README.md, E1",
+   "parent": "H0143",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and mod >= 570 and mod < 630 and lsw60 == 1"
+  },
+  {
+   "name": "E1 5m: first hour + fresh 60-minute low / high just made",
+   "source": "runs/ict_entry_minute_2026-12-02/README.md, E1",
+   "parent": "H0144",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '5m' and mod >= 570 and mod < 630 and lsw60 == 1"
+  },
+  {
+   "name": "E1 1m: first hour + fresh 60-minute low / high just made",
+   "source": "runs/ict_entry_minute_2026-12-02/README.md, E1",
+   "parent": "H0145",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '1m' and mod >= 570 and mod < 630 and lsw60 == 1"
+  },
+  {
+   "name": "E2 15m: first hour + 60-minute extreme at most 15 minutes old",
+   "source": "runs/ict_entry_minute_2026-12-02/README.md, E2",
+   "parent": "H0143",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and mod >= 570 and mod < 630 and ext60_15 == 1"
+  },
+  {
+   "name": "E3 15m: first hour + just broke out in the trade's direction (expected worse)",
+   "source": "runs/ict_entry_minute_2026-12-02/README.md, E3",
+   "parent": "H0143",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and mod >= 570 and mod < 630 and brk60_10 == 1"
+  },
+  {
+   "name": "E2 5m: first hour + 60-minute extreme at most 15 minutes old",
+   "source": "runs/ict_entry_minute_2026-12-02/README.md, E2",
+   "parent": "H0144",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '5m' and mod >= 570 and mod < 630 and ext60_15 == 1"
+  },
+  {
+   "name": "E3 5m: first hour + just broke out in the trade's direction (expected worse)",
+   "source": "runs/ict_entry_minute_2026-12-02/README.md, E3",
+   "parent": "H0144",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '5m' and mod >= 570 and mod < 630 and brk60_10 == 1"
+  },
+  {
+   "name": "E4 15m: E1 in his two busy windows (09:30-09:45, 09:50-10:10)",
+   "source": "runs/ict_entry_minute_2026-12-02/README.md, E4",
+   "parent": "H0146",
+   "needs": "E1 15m: first hour + fresh 60-minute low / high just made",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and lsw60 == 1 and (mod >= 570 and mod < 585 or mod >= 590 and mod <= 610)",
+   "skipped": "base 'E1 15m: first hour + fresh 60-minute low / high just made' loses and does not beat random levels"
+  },
+  {
+   "name": "E6 15m: E1 + overnight extreme on the target side not yet taken",
+   "source": "runs/ict_entry_minute_2026-12-02/README.md, E6",
+   "parent": "H0146",
+   "needs": "E1 15m: first hour + fresh 60-minute low / high just made",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and mod >= 570 and mod < 630 and lsw60 == 1 and on_swept_opp == 0",
+   "skipped": "base 'E1 15m: first hour + fresh 60-minute low / high just made' loses and does not beat random levels"
+  },
+  {
+   "name": "15m E1 + daily draw bias agrees",
+   "source": "the kept layer H0080 on E1",
+   "parent": "H0146",
+   "needs": "E1 15m: first hour + fresh 60-minute low / high just made",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and mod >= 570 and mod < 630 and lsw60 == 1 and b_draw == 1",
+   "skipped": "base 'E1 15m: first hour + fresh 60-minute low / high just made' loses and does not beat random levels"
+  }
+ ]
+}

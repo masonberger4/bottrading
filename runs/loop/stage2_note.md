@@ -180,3 +180,32 @@ effect only.
 - Retired: sweep-and-reclaim as a stand-alone entry on these four levels, and every layer on it.
 - Open from before: H0080 (draw bias) kept, neighbour check weak; array + sweep family positive but fails the
   time-matched control.
+
+---
+
+# Cycle 7 (2026-12-02): ICT's entry minute as a rule on arrays
+
+From the entry-minute study (`runs/ict_entry_minute_2026-12-02/README.md`, E1 to E4 and E6). New context columns in
+`enrich.py`: lsw60, ext60_15, brk60_10, on_swept_opp (counted in 1m bars before the touch). Batch
+`batches/c07_entry_minute.json`: 13 written, 10 run, 3 skipped uncounted by the `needs` rule (D16) because their base
+lost. Controls and health passed. N = 252, bar 3.72. **0 pass, 0 kept.**
+
+- First-hour (09:30-10:30) touches of the promoted arrays are flat on every timeframe: 15m -0.008 R, 5m -0.001 R,
+  1m -0.004 R (10k / 24k / 67k trades).
+- **E1, an array touched right after a fresh 60-minute low (long) / high (short), does not help: 15m -0.051 R (t -1.3),
+  5m -0.018 R, 1m -0.004 R, and it is no better than the other first-hour touches (t -1.1 / -0.4 / 0.0).**
+- E2 (the extreme is at most 15 minutes old): 15m -0.031 R, 5m +0.006 R (t 0.2). E3, the breakout check, was meant to
+  be worse and is not (15m +0.010 R, 5m -0.002 R), so there is no contrast between "after a sweep" and "after a breakout".
+- E4, E6 and E1 + draw bias were skipped: E1 on 15m loses and does not beat random levels.
+- Reading: what ICT's 78 dated calls have in common at the entry minute does not carry over as a mechanical filter on
+  array touches. His edge in those calls is not captured by these three columns.
+
+Process slip, noted for the audit: the batch file's first `git add` was refused (runs/ is ignored) and the run started
+before the commit; the file was committed and pushed unchanged (8895b63) while the run was going and before any result
+was read. Use `git add -f <file>` and check the commit landed before starting a run.
+
+## What cycle 8 starts from
+- Retired: lsw60 / ext60_15 / brk60_10 as first-hour layers; first-hour arrays as a base on 1m / 5m / 15m.
+- Open: H0080 (draw bias) kept, one look at 2016-18 approved by Mase 22:57 UTC. Array + sweep family positive but fails
+  the time-matched control. Untried: afternoon window (13:30-16:00) with the draw bias on other array types, nesting
+  with the draw bias, layers on 60m arrays.
