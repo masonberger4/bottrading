@@ -193,7 +193,8 @@ class Ledger:
 
     @property
     def holdout_looks(self) -> int:
-        return sum(r["period"] == "holdout" for r in self.rows)
+        """Looks at years outside 2019-22. 2016-18 ("extra") counts against the same 5-look limit as 2023-26 (D18)."""
+        return sum(r["period"] in ("holdout", "extra") for r in self.rows)
 
     def parent_query(self, parent: str, table: str = "arrays") -> str:
         """The query of a parent id; "H0001/H0006/H0012" (a pooled parent) is any of them. Parents on another table are left out."""
@@ -211,7 +212,7 @@ class Ledger:
     def test(self, ev: pd.DataFrame, hyp: dict, cycle: int, stage: int, period: str = "discovery", check_copy: bool = True,
              table: str = "arrays") -> dict:
         """Test one hypothesis and write it down, pass or fail. `hyp`: name, source, query, optional outcome / parent / note."""
-        if period == "holdout" and self.holdout_looks >= HOLDOUT_LOOKS:
+        if period in ("holdout", "extra") and self.holdout_looks >= HOLDOUT_LOOKS:
             raise RuntimeError("holdout budget spent: ask Mase")
         if period == "discovery" and check_copy:
             dup = self.near_copy(ev, hyp["query"], table)
