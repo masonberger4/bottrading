@@ -97,3 +97,30 @@ def test_keep_track_takes_a_small_consistent_edge_and_not_an_inconsistent_one():
     assert not G.gate1(base, 185)[0] and G.keep_track(base)[0]
     for change in (dict(yrs_pos="3/4"), dict(mkts_pos="2/3"), dict(r_2x=-0.01), dict(t_vs_ctrl_m=1.4), dict(t_vs_ctrl_m=""), dict(t=1.9)):
         assert not G.keep_track({**base, **change})[0], change
+
+
+def test_added_edge_separates_a_layer_that_adds_from_one_that_rides_its_parent():
+    ev = _events(edge=0.06)
+    ev["mod"] = 600
+    ev["coin"] = np.random.default_rng(5).random(len(ev)) < 0.5
+    assert G.added_edge(ev, "layer", "ctrl == 0")["t_vs_rest"] > 3            # the layer is where the edge is
+    assert abs(G.added_edge(ev, "coin", "layer")["t_vs_rest"]) < 2.5          # a coin flip on top adds nothing
+
+
+def test_audit_catches_a_lowered_count_a_missing_row_and_a_changed_query(tmp_path):
+    import audit as A
+    ev = _events()
+    led = G.Ledger(tmp_path / "ledger.csv")
+    hyps = [dict(name="a", query="layer"), dict(name="b", query="not layer")]
+    for h in hyps:
+        led.test(ev, h, cycle=2, stage=2, check_copy=False)
+    rows = [dict(r) for r in led.rows]
+    rows = [{k: str(v) for k, v in r.items()} for r in rows]
+    batches = {2: dict(cycle=2, stage=2, hypotheses=hyps)}
+    assert A.check_ledger(rows, batches, use_git=False) == []
+    low = [dict(r) for r in rows]
+    low[1]["n_at_test"] = "101"
+    assert any("count" in b for b in A.check_ledger(low, batches, use_git=False))
+    assert any("not in the ledger" in b for b in A.check_ledger(rows[:1], batches, use_git=False))
+    other = {2: dict(cycle=2, stage=2, hypotheses=[dict(name="a", query="layer"), dict(name="b", query="layer and sym == 'ES'")])}
+    assert any("different query" in b for b in A.check_ledger(rows, other, use_git=False))
