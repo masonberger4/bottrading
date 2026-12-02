@@ -43,6 +43,7 @@ def run(batch_path: str, ledger: Path = G.LEDGER) -> list[dict]:
         sys.exit(f"{len(hyps)} hypotheses: the limit is {MAX_BATCH} a cycle")
     ev = load_events(batch.get("load_tf"))
     led = G.Ledger(ledger)
+    n_before = len(led.rows)
     ctl = controls(ev, led.n)
     print("controls:", {k: (round(v, 3) if isinstance(v, float) else v) for k, v in ctl.items()})
     if not ctl["ok"]:
@@ -58,6 +59,11 @@ def run(batch_path: str, ledger: Path = G.LEDGER) -> list[dict]:
         print(f"{row['id']} {row['name']:<34} ev {row['events']:>6} days {row['days']:>5} R {row['r_net']:+.3f} t {row['t']:+.2f} "
               f"vs random {row['t_vs_ctrl']:+.2f} vs matched {row.get('t_vs_ctrl_m', float('nan')):+.2f} mk {row['mkts_pos']} "
               f"yr {row['yrs_pos']} 2x {row['r_2x']:+.3f} ${row['usd_1k']:,.0f} dd ${row['dd_1k']:,.0f} {row['verdict']}")
+    n_after = len(G.Ledger(ledger).rows)
+    bad = [r["id"] for r in rows if not r["events"] or r["r_net"] != r["r_net"] or r["t"] != r["t"]]
+    health = dict(controls_ok=ctl["ok"], run=len(rows), skipped=len(hyps) - len(rows), written=n_after == n_before + len(rows),
+                  empty_or_nan=bad, ok=bool(ctl["ok"] and n_after == n_before + len(rows) and not bad))
+    print("health:", health)
     print(f"N = {led.n}, bar = {G.bar(led.n):.2f}, passes this cycle: {sum(r['verdict'] == 'pass' for r in rows)}")
     return rows
 
@@ -75,11 +81,12 @@ def status(ledger: Path = G.LEDGER) -> dict:
         dry += 1
     out = dict(n=led.n, bar=round(G.bar(led.n + 1), 2), last_cycle=cycles[-1] if cycles else 0, cycles_without_a_pass=dry,
                gate1_passes=len(passed and [r for r in disc if r["verdict"] == "pass"]), holdout_looks=led.holdout_looks)
-    stops = []
+    stops, noted = [], []          # Mase 2026-12-02 21:48 UTC: keep running until a usage limit, so these two are only noted
     if dry >= 6:
-        stops.append("6 cycles in a row with no gate 1 pass")
+        noted.append("6 cycles in a row with no gate 1 pass")
     if led.n >= 600:
-        stops.append("N reached 600")
+        noted.append("N reached 600")
+    out["noted"] = "; ".join(noted)
     if led.holdout_looks >= G.HOLDOUT_LOOKS:
         stops.append("holdout budget spent")
     out["stop"] = "; ".join(stops)
