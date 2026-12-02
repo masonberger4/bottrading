@@ -124,5 +124,7 @@
    "parent": "H0128",
    "query": "tf == 'sweep' and dow in (1, 2, 3)"
   }
- ]
+ ],
+ "plant_share": 0.75,
+ "plant_share_note": "measured before any hypothesis was run: the planted 5-point edge has t 2.2 / 3.3 / 3.6 / 4.2 on 10% / 25% / 50% / 75% of the 8,476 sweep events, so only a hypothesis covering most of the table can reach the counted bar; narrower ones can at best be kept"
 }

@@ -27,11 +27,11 @@ def load_events(syms=("ES", "NQ", "YM"), folder: Path = EVENTS) -> pd.DataFrame:
     return ev
 
 
-def controls(ev: pd.DataFrame, n: int) -> dict:
-    """Gate 0. The planted layer (right 5 points more often on a tenth of the events) must clear the bar; the random
-    levels, scored as if they were arrays, must not."""
+def controls(ev: pd.DataFrame, n: int, share: float = 0.10) -> dict:
+    """Gate 0. The planted layer (right 5 points more often on `share` of the events, a tenth on the array table) must
+    clear the bar; the random levels, scored as if they were arrays, must not."""
     real = ev[ev["ctrl"] == 0].copy()
-    real["planted"] = G.plant(real)
+    real["planted"] = G.plant(real, share=share)
     p = G.evaluate(real, "planted", "r_b")
     c = ev[ev["ctrl"] == 1].copy()
     c["ctrl"] = 0

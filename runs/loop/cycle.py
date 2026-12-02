@@ -45,7 +45,9 @@ def run(batch_path: str, ledger: Path = G.LEDGER) -> list[dict]:
     ev = load_events(batch.get("load_tf"), folder=EVENTS.parent / "sweeps" if table == "sweeps" else EVENTS)
     led = G.Ledger(ledger)
     n_before = len(led.rows)
-    ctl = controls(ev, led.n)
+    share = batch.get("plant_share", 0.10)                  # a small table can only find the planted edge on a larger share (D15)
+    ctl = controls(ev, led.n, share)
+    ctl["plant_share"] = share
     print("controls:", {k: (round(v, 3) if isinstance(v, float) else v) for k, v in ctl.items()})
     if not ctl["ok"]:
         sys.exit("a control failed: stop and fix before testing anything (stop rule 5)")
