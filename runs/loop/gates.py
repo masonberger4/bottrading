@@ -28,34 +28,43 @@ def bar(n: int) -> float:
     return NormalDist().inv_cdf(1 - 0.025 / max(1, n))
 
 
-def _daily(ev: pd.DataFrame, col: str, cost: str, mult: float = 1.0) -> pd.Series:
-    return (ev[col] - mult * ev[cost]).groupby(ev["date"].values).mean()
+def _cl(net: pd.Series, days) -> tuple[float, float, pd.Series, pd.Series]:
+    """Mean net R per event and its day-clustered standard error pieces: (mean, events, daily sums, daily counts)."""
+    g = net.groupby(np.asarray(days))
+    return (float(net.mean()) if len(net) else 0.0), float(len(net)), g.sum(), g.count()
 
 
-def _t(x: pd.Series) -> float:
-    x = x.dropna()
-    return float(x.mean() / (x.std(ddof=1) / np.sqrt(len(x)))) if len(x) > 2 and x.std(ddof=1) > 0 else 0.0
+def _infl(m: float, n: float, s: pd.Series, k: pd.Series) -> pd.Series:
+    """Each day's pull on the mean per event (so events on the same day are one cluster, not independent)."""
+    return (s - m * k) / n if n else s * 0.0
+
+
+def _t(m: float, infl: pd.Series) -> float:
+    se = float(np.sqrt((infl ** 2).sum()))
+    return m / se if se > 0 else 0.0
 
 
 def evaluate(ev: pd.DataFrame, query: str, outcome: str = "r_b", period: str = "discovery") -> dict:
-    """Score one hypothesis. R figures are the mean over days of the day's mean net R (a day with 1 event and a day with
-    50 count the same); $ is the plain sum over events at $1k risk, with the drawdown of the daily sums."""
+    """Score one hypothesis. r_net is the mean net R per event (every event risks the same $1k); t is that mean over its
+    day-clustered standard error; t_vs_ctrl is the same for the difference to the random-level control; $ is the sum over
+    events at $1k risk, with the drawdown of the daily sums."""
     a, b = PERIODS[period]
     cost = "cost_a" if outcome == "r_a" else "cost_b"
     sel = ev[(ev["date"] >= a) & (ev["date"] <= b) & ~ev["pre"] & ev[outcome].notna()]
     sel = sel.query(query) if query else sel
     real, ctrl = sel[sel["ctrl"] == 0], sel[sel["ctrl"] == 1]
-    d, dc = _daily(real, outcome, cost), _daily(ctrl, outcome, cost)
-    diff = (d - dc).dropna()
-    net = real[outcome] - real[cost]
-    day_usd = (net * 1000).groupby(real["date"].values).sum().sort_index()
+    net, netc = real[outcome] - real[cost], ctrl[outcome] - ctrl[cost]
+    m, n, s, k = _cl(net, real["date"].values)
+    mc, nc, sc, kc = _cl(netc, ctrl["date"].values)
+    i_r, i_c = _infl(m, n, s, k), _infl(mc, nc, sc, kc)
+    day_usd = (s * 1000).sort_index()
     cum = day_usd.cumsum()
-    by_m = (net.groupby(real["sym"].values).mean() > 0)
-    yr_means = d.groupby(pd.DatetimeIndex(d.index).year).mean()
-    return dict(events=len(real), days=len(d), r_net=float(d.mean()) if len(d) else 0.0, t=_t(d),
-                r_ctrl=float(dc.mean()) if len(dc) else 0.0, t_vs_ctrl=_t(diff),
-                mkts_pos=f"{int(by_m.sum())}/{len(by_m)}", yrs_pos=f"{int((yr_means > 0).sum())}/{len(yr_means)}",
-                r_2x=float(_daily(real, outcome, cost, 2.0).mean()) if len(d) else 0.0,
+    by_m = net.groupby(real["sym"].values).mean() > 0
+    by_y = net.groupby(real["date"].dt.year.values).mean() > 0
+    return dict(events=len(real), days=len(s), r_net=m, t=_t(m, i_r), r_ctrl=mc,
+                t_vs_ctrl=_t(m - mc, i_r.sub(i_c, fill_value=0.0)) if n and nc else 0.0,
+                mkts_pos=f"{int(by_m.sum())}/{len(by_m)}", yrs_pos=f"{int(by_y.sum())}/{len(by_y)}",
+                r_2x=float((net - real[cost]).mean()) if n else 0.0,
                 usd_1k=float(day_usd.sum()), dd_1k=float((cum - cum.cummax().clip(lower=0)).min()) if len(cum) else 0.0)
 
 
