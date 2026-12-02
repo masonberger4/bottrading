@@ -24,7 +24,7 @@ for r in C.itertuples():
         x = R.plain(g, r.sym, s, max(570, m) + late)
         if x:
             T.append(dict(id=r.id, date=r.date, sym=r.sym, ref=r.ref, before=r.before, scored=m >= 570, variant=nm, **x))
-T = pd.DataFrame(T)
+T = pd.DataFrame(T).sort_values(["date", "ref"], kind="stable")
 T["usd"] = (T.R * 1000).round(0)
 T.to_csv(HERE / "trades.csv", index=False)
 out = []
