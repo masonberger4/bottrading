@@ -492,3 +492,41 @@ against -0.017 R). SMT adds nothing as a layer (cycles 2 to 6) or as the event.
   (previous day's range, 20-day range, weekly and midnight open: H0046, H0052, H0058, H0072, H0073, H0139, nothing added)
   and OTE as an engine entry array (switch screen 2026-11-30: worse than the base). NOT covered: the OTE band of a
   higher-timeframe dealing range as its own event, and any trade held past 16:00.
+
+## Cycle 17 (2026-12-02): the OTE retracement entry, day and swing versions (table `ote`, D35)
+Mase 23:50 to 23:53 UTC: entry at the OTE (61.8 to 78.6% retracement), exit at the opposite end of the range, and a
+swing version. Batch `c17_ote.json`: 20 written, 17 run, 3 layers skipped (their bases lose). N = 344, bar 3.80.
+Trade: limit at the level, stop one tick beyond the leg's origin, target the leg's end. Control = the mirrored trade.
+
+| leg | level | trades | R after costs | t | win % | reward in R | mk | yr | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 15m, day trade | 61.8% | 12,595 | -0.084 | -6.8 | 35 | 1.6 | 0/3 | 0/4 | -$1.06M | $1.12M |
+| | 70.5% | 12,925 | -0.095 | -6.9 | 27 | 2.3 | 0/3 | 0/4 | -$1.23M | $1.30M |
+| | 78.6% | 13,041 | -0.107 | -6.5 | 21 | 3.5 | 0/3 | 0/4 | -$1.40M | $1.46M |
+| | placebo 38.2% | 9,313 | -0.049 | -5.1 | 58 | 0.6 | 0/3 | 0/4 | -$451k | $461k |
+| | placebo 50% | 11,437 | -0.060 | -5.6 | 46 | 1.0 | 0/3 | 0/4 | -$686k | $721k |
+| 60m, day trade | 61.8% | 3,841 | -0.069 | -3.3 | 29 | 1.6 | 0/3 | 0/4 | -$263k | $270k |
+| | 70.5% | 4,146 | -0.040 | -1.6 | 24 | 2.3 | 0/3 | 0/4 | -$164k | $265k |
+| | 78.6% | 4,240 | -0.042 | -1.4 | 18 | 3.5 | 0/3 | 1/4 | -$176k | $308k |
+| | placebo 50% | 3,370 | -0.048 | -2.6 | 39 | 1.0 | 0/3 | 0/4 | -$163k | $168k |
+| 240m, swing up to 10 days | 61.8% | 1,035 | -0.065 | -1.4 | 36 | 1.6 | 0/3 | 0/4 | -$67k | $90k |
+| | 70.5% | 1,092 | -0.065 | -1.3 | 28 | 2.4 | 0/3 | 1/4 | -$70k | $100k |
+| | 78.6% | 1,110 | -0.051 | -0.8 | 21 | 3.6 | 0/3 | 1/4 | -$57k | $87k |
+| | placebo 50% | 898 | -0.095 | -2.4 | 46 | 1.0 | 0/3 | 0/4 | -$85k | $101k |
+| daily, swing up to 30 days | 61.8% | 153 | -0.134 | -1.2 | 33 | 1.6 | 0/3 | 2/4 | -$20k | $27k |
+| | 70.5% | 164 | -0.203 | -1.6 | 24 | 2.4 | 1/3 | 0/4 | -$33k | $45k |
+| | 78.6% | 183 | -0.241 | -1.6 | 16 | 3.6 | 0/3 | 0/4 | -$44k | $65k |
+| | placebo 50% | 116 | -0.087 | -0.8 | 46 | 1.0 | 1/3 | 0/4 | -$10k | $14k |
+
+Pass rule NOT met on any timeframe: no level is positive after costs, on any market.
+- Before costs every level is within about 0.04 R of zero on the day-trade legs (15m: -0.02 to -0.04 R; 60m: -0.04 to
+  +0.01 R). The win rate falls exactly as the reward grows (58% at 0.6 R down to 21% at 3.5 R), which is what a level
+  with no information gives. The deeper levels lose more after costs because the stop is closer and $5 a side is a
+  larger share of the risk (0.04 R at 61.8%, 0.08 R at 78.6% on 15m legs).
+- The OTE levels are not better than 38.2% / 50%: the fib levels add nothing here. The swing versions (240m, daily) are
+  negative too, on few trades (daily: about 150 a level in four years).
+- What this does NOT test: OTE with ICT's discretionary context (a chosen dealing range, a higher-timeframe draw, a
+  raid first). The engine's own OTE entry array, which has that context, was also worse than the base (switch screen
+  2026-11-30). Here every mechanical 3-bar leg that broke the prior swing is traded.
+- Leg definition is ours (3-bar swings; the leg must exceed the previous swing). A different leg (for example the
+  session's or week's dealing range) is a different hypothesis and would be a new counted try.

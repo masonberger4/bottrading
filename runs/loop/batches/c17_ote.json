@@ -131,7 +131,8 @@
    "parent": "H0231",
    "needs": "15m leg, day trade: limit at 70.5%, exit at the leg's end",
    "query": "tf == '15m' and type == 'f705' and pd20_disc == 1",
-   "outcome": "r_a"
+   "outcome": "r_a",
+   "skipped": "base '15m leg, day trade: limit at 70.5%, exit at the leg's end' loses and does not beat random levels, or loses more than a layer can add"
   },
   {
    "name": "240m swing leg 70.5% + in discount / premium of the 20-day range",
@@ -139,7 +140,8 @@
    "parent": "H0240",
    "needs": "240m leg, swing (held up to 10 days): limit at 70.5%, exit at the leg's end",
    "query": "tf == '240m' and type == 'f705' and pd20_disc == 1",
-   "outcome": "r_a"
+   "outcome": "r_a",
+   "skipped": "base '240m leg, swing (held up to 10 days): limit at 70.5%, exit at the leg's end' loses and does not beat random levels, or loses more than a layer can add"
   },
   {
    "name": "daily swing leg 70.5% + cheap side of the weekly open",
@@ -147,7 +149,8 @@
    "parent": "H0244",
    "needs": "daily leg, swing (held up to 30 days): limit at 70.5%, exit at the leg's end",
    "query": "tf == 'D' and type == 'f705' and wk_disc == 1",
-   "outcome": "r_a"
+   "outcome": "r_a",
+   "skipped": "base 'daily leg, swing (held up to 30 days): limit at 70.5%, exit at the leg's end' loses and does not beat random levels, or loses more than a layer can add"
   }
  ]
 }
