@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-11-30 06:06:33Z; target: dream_2026-11-30.md; reason: Dream report 2026-11-30 (quiet week); link: cmsg_01FAHERC1Lsrg2bYtrKuRHmP6Di4q8jRmLoNTesYPP2rGt; status: open -->
+<!-- proposal by dreamer at 2026-11-30 06:06:33Z; target: dream_2026-11-30.md; reason: Dream report 2026-11-30 (quiet week); link: cmsg_01FAHERC1Lsrg2bYtrKuRHmP6Di4q8jRmLoNTesYPP2rGt; status: closed (nothing new; A1 and flags put to Mase 2026-12-02) -->
 # Dream report 2026-11-30 (quiet week)
 Reviewed: list_threads since 2026-11-23 06:06 UTC (3 threads, all standing: this one, the hourly laptop check, the curator; no work threads), CHANGELOG v178-v185, status.md tail, threads.md, open PRs on GitHub. Not reviewed: the project chat (no thread activity to explain).
 Nothing new to propose. No thread did project work between 2026-11-23 and 2026-11-30.
