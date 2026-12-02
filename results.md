@@ -1,6 +1,6 @@
 # results.md — every backtest and audit result
 
-Append new results at the top of "Latest" with date, commit, runner, $ at $1k risk, halves (2019-22 / 2023-26), trade count. Report $ not avg R.
+Append new results at the bottom of the file with date, commit, runner, $ at $1k risk, halves (2019-22 / 2023-26), trade count. Report $ not avg R.
 
 Results before 2026-11-13 (the October baselines, Silver Bullet, swing version, coverage audits, Phase 1 screen, cards screen of 2026-11-09 in full) are in results_archive.md; grep it by name. Their one-line summaries are in the section below.
 
