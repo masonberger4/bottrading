@@ -1,0 +1,124 @@
+{
+ "cycle": 18,
+ "stage": 2,
+ "table": "volume",
+ "plant_share": 0.1,
+ "written": "2026-12-02, before any outcome was split by a volume column (thresholds were set from how often each column fires on 2019-22 events, not from results)",
+ "columns": "runs/loop/volume.py: relative volume against the 20-day median of the same minute, bars before the entry bar only. Rows = the 5m / 15m / 60m array rows and the sweep rows, with their random-level control rows carrying the same volume columns.",
+ "pass_rule": "A volume layer counts only if its row is a gate 1 pass or a keep (positive after costs and at 2x costs, 3/3 markets, 4/4 years, beats random levels under the same volume condition at t >= 2), AND it is better than its base's other trades in the same half hours (t_vs_rest >= 2). For the 15m spike the placebo (yesterday's spike at the same minute) must also be at least 0.03 R worse. Sweep rows are a small table (about 800 to 2,700 events a row, edge needed roughly 0.2 R): they can at best be kept. Only a row meeting this rule would justify asking Mase for a look outside 2019-22. Opposite pairs (spike / quiet, busier / quieter, climax / no volume) are both listed so a one-sided result can be told from a split that just moves the base's loss around.",
+ "note": "cycle number 18 assumes c17_vol (volatility regimes) runs first; the runner may renumber the file before running it. No base rows are counted: parent_query (D34) fills t_vs_rest against the plain timeframe / sweep rows of this table.",
+ "hypotheses": [
+  {
+   "name": "15m arrays, volume spike into the touch (rv5 >= 2)",
+   "source": "volume: displacement and institutional sponsorship show as above-normal volume when price reaches the array (our reading; ICT rarely uses volume)",
+   "parent": "",
+   "parent_query": "tf == '15m'",
+   "query": "tf == '15m' and rv5 >= 2"
+  },
+  {
+   "name": "15m arrays, quiet pullback (vdry <= 0.7)",
+   "source": "low-volume retracement into a PD array: the pullback is not sponsored, the leg before it was",
+   "parent": "",
+   "parent_query": "tf == '15m'",
+   "query": "tf == '15m' and vdry <= 0.7"
+  },
+  {
+   "name": "15m arrays, fresh adverse extreme with a climax bar (vmax5 >= 3)",
+   "source": "stop run into the array on climax volume: the run on liquidity is where the volume is",
+   "parent": "",
+   "parent_query": "tf == '15m'",
+   "query": "tf == '15m' and ext60_15 == 1 and vmax5 >= 3"
+  },
+  {
+   "name": "5m arrays, volume spike into the touch (rv5 >= 2)",
+   "source": "volume: displacement and institutional sponsorship show as above-normal volume when price reaches the array (our reading; ICT rarely uses volume)",
+   "parent": "",
+   "parent_query": "tf == '5m'",
+   "query": "tf == '5m' and rv5 >= 2"
+  },
+  {
+   "name": "5m arrays, quiet pullback (vdry <= 0.7)",
+   "source": "low-volume retracement into a PD array: the pullback is not sponsored, the leg before it was",
+   "parent": "",
+   "parent_query": "tf == '5m'",
+   "query": "tf == '5m' and vdry <= 0.7"
+  },
+  {
+   "name": "5m arrays, fresh adverse extreme with a climax bar (vmax5 >= 3)",
+   "source": "stop run into the array on climax volume: the run on liquidity is where the volume is",
+   "parent": "",
+   "parent_query": "tf == '5m'",
+   "query": "tf == '5m' and ext60_15 == 1 and vmax5 >= 3"
+  },
+  {
+   "name": "60m arrays, volume spike into the touch (rv5 >= 2)",
+   "source": "volume: displacement and institutional sponsorship show as above-normal volume when price reaches the array (our reading; ICT rarely uses volume)",
+   "parent": "",
+   "parent_query": "tf == '60m'",
+   "query": "tf == '60m' and rv5 >= 2"
+  },
+  {
+   "name": "60m arrays, quiet pullback (vdry <= 0.7)",
+   "source": "low-volume retracement into a PD array: the pullback is not sponsored, the leg before it was",
+   "parent": "",
+   "parent_query": "tf == '60m'",
+   "query": "tf == '60m' and vdry <= 0.7"
+  },
+  {
+   "name": "15m arrays, fresh adverse extreme on falling volume (rv15_45 <= 0.8)",
+   "source": "volume divergence: a new low / high made on less volume than the move before it",
+   "parent": "",
+   "parent_query": "tf == '15m'",
+   "query": "tf == '15m' and ext60_15 == 1 and rv15_45 <= 0.8"
+  },
+  {
+   "name": "15m arrays, this market busier than the other two (rv_x >= 1.3)",
+   "source": "ES / NQ / YM divergence, in participation instead of price (SMT idea applied to volume)",
+   "parent": "",
+   "parent_query": "tf == '15m'",
+   "query": "tf == '15m' and rv_x >= 1.3"
+  },
+  {
+   "name": "15m arrays, this market quieter than the other two (rv_x <= 0.75)",
+   "source": "ES / NQ / YM divergence, in participation instead of price (SMT idea applied to volume)",
+   "parent": "",
+   "parent_query": "tf == '15m'",
+   "query": "tf == '15m' and rv_x <= 0.75"
+  },
+  {
+   "name": "15m arrays on a heavy-volume day so far (rv_day >= 1.3)",
+   "source": "large-range, high-participation days are the ones ICT says to trade",
+   "parent": "",
+   "parent_query": "tf == '15m'",
+   "query": "tf == '15m' and rv_day >= 1.3"
+  },
+  {
+   "name": "PLACEBO 15m arrays, yesterday's volume spike at the same minute (rv5_prev >= 2)",
+   "source": "placebo that should NOT work if volume right at the touch matters",
+   "parent": "",
+   "parent_query": "tf == '15m'",
+   "query": "tf == '15m' and rv5_prev >= 2"
+  },
+  {
+   "name": "sweeps with a climax bar (vmax5 >= 4)",
+   "source": "volume climax at the sweep: the stops are the volume",
+   "parent": "",
+   "parent_query": "tf == 'sweep'",
+   "query": "tf == 'sweep' and vmax5 >= 4"
+  },
+  {
+   "name": "sweeps with no volume (vmax5 <= 1.6)",
+   "source": "a sweep nobody traded: no stops were there to take",
+   "parent": "",
+   "parent_query": "tf == 'sweep'",
+   "query": "tf == 'sweep' and vmax5 <= 1.6"
+  },
+  {
+   "name": "sweeps on falling volume (rv15_45 <= 0.9)",
+   "source": "volume divergence at the sweep",
+   "parent": "",
+   "parent_query": "tf == 'sweep'",
+   "query": "tf == 'sweep' and rv15_45 <= 0.9"
+  }
+ ]
+}
