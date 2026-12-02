@@ -134,3 +134,10 @@ def test_near_copies_are_only_looked_for_on_the_same_table(tmp_path):
         led.test(ev, dict(name="b", query="layer"), cycle=2, stage=2)
     row = led.test(ev, dict(name="c", query="layer"), cycle=2, stage=2, table="sweeps")
     assert row["table"] == "sweeps" and led.n == G.N_START + 2
+
+
+def test_a_look_must_keep_half_the_discovery_edge():
+    assert G.gate4(dict(r_net=0.09, mkts_pos="2/3"), 0.157)[0]
+    assert not G.gate4(dict(r_net=0.027, mkts_pos="2/3"), 0.157)[0]          # positive but under half
+    assert not G.gate4(dict(r_net=0.09, mkts_pos="1/3"), 0.157)[0]
+    assert not G.gate4(dict(r_net=0.09, mkts_pos="3/3"), None)[0]            # never tested on 2019-22

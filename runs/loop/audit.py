@@ -66,6 +66,13 @@ def check_ledger(rows: list[dict], batches: dict[int, dict], use_git: bool = Tru
             bad.append(f"{r['id']}: verdict {r['verdict']} but its stored numbers give {want}")
     if sum(r["period"] in ("holdout", "extra") for r in rows) > G.HOLDOUT_LOOKS:
         bad.append("more holdout looks than the limit")
+    for r in rows:
+        if r["period"] != "discovery" and hasattr(G, "gate4"):
+            disc = next((float(q["r_net"]) for q in rows if q["period"] == "discovery" and q["query"] == r["query"] and q["outcome"] == r["outcome"]
+                         and (q.get("table") or "arrays") == (r.get("table") or "arrays")), None)
+            want = "pass" if G.gate4(dict(r_net=float(r["r_net"]), mkts_pos=r["mkts_pos"]), disc)[0] else "fail"
+            if want != r["verdict"]:
+                bad.append(f"{r['id']}: look verdict {r['verdict']} but gate 4 on its stored numbers gives {want}")
     tested = {r["query"] for r in rows if r["period"] == "discovery"}
     for r in rows:
         if r["period"] != "discovery" and r["query"] not in tested:
@@ -160,6 +167,8 @@ def main(argv: list[str]) -> int:
     bad = check_ledger(rows, batches)
     from stage1 import EVENTS
     bad += check_tables(EVENTS)
+    if _git("ls-files", "__pycache__"):
+        bad.append("compiled __pycache__ files are committed: git rm -r --cached runs/loop/__pycache__ (add batch files one by one, not the folder)")
     k = int(argv[argv.index("--recompute") + 1]) if "--recompute" in argv else 0
     if k:
         bad += recompute(rows, k)

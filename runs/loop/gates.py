@@ -146,6 +146,22 @@ def gate1(res: dict, n: int) -> tuple[bool, str]:
     return (not fails), "; ".join(fails)
 
 
+def gate4(res: dict, r_disc: float | None) -> tuple[bool, str]:
+    """A look outside 2019-22 (design section 6, gates 4 and 5; D32): positive R a trade, positive on at least 2 of 3
+    markets, and at least half the R a trade the same query made on 2019-22."""
+    m = [int(x) for x in res["mkts_pos"].split("/")]
+    fails = []
+    if res["r_net"] <= 0:
+        fails.append("not positive after costs")
+    if m[0] < min(2, m[1]):
+        fails.append(f"markets {res['mkts_pos']}")
+    if r_disc is None:
+        fails.append("no 2019-22 row with this query to compare with")
+    elif res["r_net"] < 0.5 * r_disc:
+        fails.append(f"R {res['r_net']:.3f} is under half the 2019-22 R {r_disc:.3f}")
+    return (not fails), "; ".join(fails)
+
+
 def keep_track(res: dict) -> tuple[bool, str]:
     """Consistent small edge (Mase 2026-12-02 21:51 UTC: "A small edge is worth keeping if it is consistent").
     A result below the counted bar is still KEPT, and carried forward as a candidate, when it is positive after costs and
@@ -196,6 +212,27 @@ class Ledger:
         """Looks at years outside 2019-22. 2016-18 ("extra") counts against the same 5-look limit as 2023-26 (D18)."""
         return sum(r["period"] in ("holdout", "extra") for r in self.rows)
 
+    def discovery_r(self, query: str, outcome: str = "r_b", table: str = "arrays") -> float | None:
+        """R a trade the same query, exit and table made on 2019-22, or None if it was never tested there."""
+        for r in self.rows:
+            if r["period"] == "discovery" and r["query"] == query and r["outcome"] == outcome and (r.get("table") or "arrays") == table:
+                return float(r["r_net"])
+        return None
+
+    def relabel_looks(self) -> list[str]:
+        """Apply gate 4 to looks recorded before D32, from their stored numbers (no new look)."""
+        out = []
+        for r in self.rows:
+            if r["period"] == "discovery":
+                continue
+            ok, why = gate4(dict(r_net=float(r["r_net"]), mkts_pos=r["mkts_pos"]), self.discovery_r(r["query"], r["outcome"], r.get("table") or "arrays"))
+            want = "pass" if ok else "fail"
+            if r["verdict"] != want:
+                r["verdict"], r["note"] = want, (why + "; relabelled 2026-12-02 (D32)").strip("; ")
+                out.append(r["id"])
+        self.save()
+        return out
+
     def parent_query(self, parent: str, table: str = "arrays") -> str:
         """The query of a parent id; "H0001/H0006/H0012" (a pooled parent) is any of them. Parents on another table are left out."""
         qs = [r["query"] for r in self.rows if r["period"] == "discovery" and r["id"] in str(parent).split("/")
@@ -224,7 +261,7 @@ class Ledger:
         pq = self.parent_query(hyp.get("parent", ""), table)
         if pq and pq != hyp["query"]:
             res.update(added_edge(ev, hyp["query"], pq, hyp.get("outcome", "r_b"), period))
-        ok, why = gate1(res, n) if period == "discovery" else (res["r_net"] > 0, "")
+        ok, why = gate1(res, n) if period == "discovery" else gate4(res, self.discovery_r(hyp["query"], hyp.get("outcome", "r_b"), table))
         keep = period == "discovery" and not ok and keep_track(res)[0]
         if keep:
             why = "kept as a consistent small edge; " + why
