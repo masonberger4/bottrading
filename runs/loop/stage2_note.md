@@ -226,7 +226,7 @@ Looks used: 1 of 5 (D18: 2016-18 looks count against the same limit).
 # Cycle 8 (2026-12-02): the stop beyond the array (trade A) instead of the fixed 0.20% stop
 
 No cycle had scored trade A (`outcome` r_a: limit at the near edge, stop one tick beyond the far edge, 2R, flat 16:00),
-the stop ICT actually teaches. D20 lets the same events be tested with the other trade. Batch `batches/c08_zone_stop.json`:
+the stop ICT actually teaches. D22 lets the same events be tested with the other trade. Batch `batches/c08_zone_stop.json`:
 11 run, 0 skipped, controls and health passed. N = 263, bar 3.73. **0 pass, 0 kept.**
 
 - **The zone stop loses heavily after costs on every timeframe: 15m -0.243 R, 5m -0.335 R, 1m gaps -0.544 R, 60m gaps

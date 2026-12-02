@@ -36,7 +36,17 @@ def load_events(tfs=None, syms=("ES", "NQ", "YM"), folder: Path = EVENTS) -> pd.
     return ev
 
 
+def committed(path: str) -> bool:
+    """True when the file is in git and has no uncommitted change."""
+    import subprocess
+    p = Path(path).resolve()
+    git = lambda *a: subprocess.run(["git", "-C", str(p.parent), *a], capture_output=True, text=True)   # noqa: E731
+    return git("ls-files", "--error-unmatch", p.name).returncode == 0 and not git("status", "--porcelain", "--", p.name).stdout.strip()
+
+
 def run(batch_path: str, ledger: Path = G.LEDGER) -> list[dict]:
+    if ledger == G.LEDGER and not committed(batch_path):   # D20: the batch is fixed in git before anything is scored
+        sys.exit(f"{batch_path} is not committed as it stands (runs/ is ignored: git add -f it, commit, push), then run again")
     batch = json.loads(Path(batch_path).read_text())
     hyps = batch["hypotheses"]
     if len(hyps) > MAX_BATCH:

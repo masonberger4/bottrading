@@ -204,7 +204,7 @@ class Ledger:
 
     def near_copy(self, ev: pd.DataFrame, query: str, table: str = "arrays", outcome: str = "r_b") -> str | None:
         """Only rows scored on the same event table can be copies: row numbers mean nothing across tables (D14). The
-        same events with the other plain trade (zone stop r_a against fixed stop r_b) are a different idea (D20)."""
+        same events with the other plain trade (zone stop r_a against fixed stop r_b) are a different idea (D22)."""
         for r in self.rows:
             if r["period"] == "discovery" and (r.get("table") or "arrays") == table and (r.get("outcome") or "r_b") == outcome and (r["query"] == query or overlap(ev, r["query"], query) > 0.9):
                 return r["id"]
