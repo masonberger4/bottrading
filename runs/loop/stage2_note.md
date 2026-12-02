@@ -341,3 +341,31 @@ also found on r_l itself (t 7.2 at a 10% share), checked before the batch ran.
   the previous day's, a target at least 2R away, sessions.
 - If it holds on both sides it should become its own event (previous day's level taken, entry on any pullback, target
   the other side) with a control that fits it, since the array control says nothing about it.
+
+## Cycle 12 (2026-12-02): neighbour check of H0188 (liquidity target after the previous day's level was taken)
+Batch `c12_liq_neighbours.json`: 9 written, 9 run. N = 301, bar 3.77. All on table `liq`, exit r_l.
+
+| id | neighbour | trades | R after costs | t | vs random | mk | yr | 2x costs | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|---|
+| H0194 | longs only | 5,316 | +0.176 | 2.9 | 1.1 | 3/3 | 4/4 | +0.152 | +$936k | $264k |
+| H0195 | shorts only | 7,120 | +0.142 | 2.2 | 0.3 | 3/3 | 4/4 | +0.119 | +$1.01M | $161k |
+| H0196 | 60m arrays instead of 15m | 3,244 | +0.154 | 3.0 | 2.2 | 3/3 | 4/4 | +0.131 | +$501k | $86k |
+| H0197 | target at least 2R away | 10,104 | +0.174 | 3.4 | 1.3 | 3/3 | 4/4 | +0.150 | +$1.75M | $174k |
+| H0198 | overnight low / high taken instead | 6,930 | +0.044 | 1.3 | 1.7 | 3/3 | 2/4 | +0.022 | +$307k | $165k |
+| H0199 | morning session | 3,666 | +0.166 | 2.9 | 0.8 | 3/3 | 4/4 | +0.143 | +$608k | $106k |
+| H0200 | after lunch | 3,510 | +0.090 | 2.2 | 0.6 | 3/3 | 4/4 | +0.067 | +$316k | $101k |
+| H0201 | before 09:30 | 5,260 | +0.195 | 2.8 | 0.4 | 3/3 | 4/4 | +0.171 | +$1.02M | $149k |
+| H0202 | previous day's level NOT taken | 27,231 | -0.012 | -0.7 | 2.5 | 0/3 | 1/4 | -0.035 | -$333k | $666k |
+
+- H0188 passes its neighbour check on the plain numbers: longs and shorts both positive (so it is not only dip-buying
+  in a rising market), 60m agrees, every session agrees, every row is positive on all three markets and all four years
+  and at twice the costs. Without the condition the same trades are flat to negative (H0202).
+- It is specific to the PREVIOUS DAY's level: the overnight level (H0198) does not do it.
+- Every row still fails the array controls, as expected: random levels do as well. The effect belongs to the
+  situation and the exit. The verdict column says fail because the gates were built to test levels.
+- Still in-sample only. 21 tries have now been spent on this exit, and the best plain t (3.6) is under the bar (3.77).
+
+## What cycle 13 starts from
+- Open with Mase: one look outside 2019-22 for H0188's exact query (would be look 2 of 5).
+- Build the situation as its own event with a control that fits (reviewer asked): previous day's low / high taken,
+  entry by a plain rule that needs no array, target the other side.
