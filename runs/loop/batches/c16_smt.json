@@ -30,14 +30,16 @@
    "parent": "",
    "needs": "smt: one index makes a new session extreme, another has not for 60 minutes",
    "query": "type == 'smt'",
-   "outcome": "r_d"
+   "outcome": "r_d",
+   "skipped": "base 'smt: one index makes a new session extreme, another has not for 60 minutes' loses and does not beat random levels, or loses more than a layer can add"
   },
   {
    "name": "smt from 09:30 only",
    "source": "SMT divergence between the indices (2022 Mentorship; Core Content): one index takes its low / high and another refuses to, at a session extreme; New York session",
    "parent": "H0227",
    "needs": "smt: one index makes a new session extreme, another has not for 60 minutes",
-   "query": "type == 'smt' and mod >= 570"
+   "query": "type == 'smt' and mod >= 570",
+   "skipped": "base 'smt: one index makes a new session extreme, another has not for 60 minutes' loses and does not beat random levels, or loses more than a layer can add"
   }
  ]
 }
