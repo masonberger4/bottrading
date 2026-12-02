@@ -309,3 +309,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v303 | 2026-12-02 23:16:28Z | Run memory curator, part 5 | lessons.md | edit | L3 duplicate laptop thread lesson; plus the v290-v293 version collision and how it was fixed | PR #145; cmsg_01FAHERC1Lsrg2bYtrKuRHmPTTnEiQF7vch53v8Z6sH8wQ | 812fdc30ba -> 9852ad47e3 |
 | v304 | 2026-12-02 23:16:29Z | Run memory curator, part 5 | status.md | edit | R8 caveat on ICT's calls: his 27 unselected X-post calls lost under the same rule | PR #145; cmsg_01FAHERC1Lsrg2bYtrKuRHmPTTnEiQF7vch53v8Z6sH8wQ | 76eb4a331a -> 4bc751abcd |
 | v305 | 2026-12-02 23:16:29Z | Run memory curator, part 5 | proposals/dreamer__results.md | edit | mark merged v301 | curator pass 2026-12-02 part 5 | 09d4859de2 -> d7cbb403c6 |
+| v306 | 2026-12-02 23:16:33Z | Run memory curator, part 5 | proposals/dreamer__data.md | edit | mark merged v302 | curator pass 2026-12-02 part 5 | b5612cbeef -> c2a12131f8 |
