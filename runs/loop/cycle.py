@@ -41,17 +41,20 @@ def run(batch_path: str, ledger: Path = G.LEDGER) -> list[dict]:
     hyps = batch["hypotheses"]
     if len(hyps) > MAX_BATCH:
         sys.exit(f"{len(hyps)} hypotheses: the limit is {MAX_BATCH} a cycle")
-    ev = load_events(batch.get("load_tf"))
+    table = batch.get("table", "arrays")                    # "sweeps" = the sweep-as-event table (sweeps.py), design log D14
+    ev = load_events(batch.get("load_tf"), folder=EVENTS.parent / "sweeps" if table == "sweeps" else EVENTS)
     led = G.Ledger(ledger)
     n_before = len(led.rows)
-    ctl = controls(ev, led.n)
+    share = batch.get("plant_share", 0.10)                  # a small table can only find the planted edge on a larger share (D15)
+    ctl = controls(ev, led.n, share)
+    ctl["plant_share"] = share
     print("controls:", {k: (round(v, 3) if isinstance(v, float) else v) for k, v in ctl.items()})
     if not ctl["ok"]:
         sys.exit("a control failed: stop and fix before testing anything (stop rule 5)")
     rows = []
     for hyp in hyps:
         try:
-            row = led.test(ev, hyp, cycle=batch["cycle"], stage=batch["stage"])
+            row = led.test(ev, hyp, cycle=batch["cycle"], stage=batch["stage"], table=table)
         except ValueError as err:                           # a near-copy: not run, not counted
             print(f"skipped {hyp['name']}: {err}")
             hyp["skipped"] = str(err)                       # noted in the batch file so the audit can see it was not lost
