@@ -338,3 +338,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v332 | 2026-12-02 23:52:42Z | Run memory curator, part 5 | proposals/dreamer__status.md | edit | mark merged v328 | curator pass 2026-12-02 part 5 | 478f882d91 -> 15c0dda920 |
 | v333 | 2026-12-02 23:52:43Z | Run memory curator, part 5 | proposals/dreamer__dream_2026-12-02_paper-trade-kept-edge.md | edit | mark closed (R10, T5, D4, S3 applied 2026-12-02, v325-v328) | curator pass 2026-12-02 part 5 | a3721433ea -> be161c7c18 |
 | v334 | 2026-12-02 23:54:41Z | dreamer | proposals/dreamer__results.md | proposal | R11 volatility regime screen, no effect (2026-12-02) | cmsg_01FAHERC1Lsrg2bYtrKuRHmPWVsHYf6UweJBEMZFw87otd | 883df000eb -> 37c50f4004 |
+| v335 | 2026-12-02 23:54:46Z | dreamer | proposals/dreamer__data.md | proposal | S4 free VIX daily history saved in cloud (2026-12-02) | cmsg_01FAHERC1Lsrg2bYtrKuRHmPWVsHYf6UweJBEMZFw87otd | c2a12131f8 -> c8a360ae5d |
