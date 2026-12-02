@@ -246,6 +246,21 @@ class Ledger:
         self.save()
         return out
 
+    def backfill_rest(self, ev: pd.DataFrame) -> list[str]:
+        """Fill r_rest / t_vs_rest for discovery rows tested before the columns existed (design log D12). A second number on
+        a row that is already counted: no new test, no new count, verdicts untouched."""
+        out = []
+        for r in self.rows:
+            pq = self.parent_query(r.get("parent", ""))
+            if r["period"] != "discovery" or r.get("t_vs_rest") not in ("", None) or not pq or pq == r["query"]:
+                continue
+            res = added_edge(ev, r["query"], pq, r["outcome"])
+            if res:
+                r.update({k: round(v, 4) for k, v in res.items()})
+                out.append(r["id"])
+        self.save()
+        return out
+
     def save(self):
         with self.path.open("w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=FIELDS)
