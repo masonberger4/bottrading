@@ -1,0 +1,83 @@
+{
+ "cycle": 17,
+ "stage": 2,
+ "table": "vol",
+ "plant_share": 0.1,
+ "written": "2026-12-02, before any outcome was split by a regime column",
+ "measures": "Fixed in runs/loop/vol.py before any result: atr20_hi, atr20_top, vix_hi. All use only data complete before the entry's trading day starts. Three near-miss bases x three measures = 9 rows; nothing else was looked at.",
+ "pass_rule": "A regime filter counts only if its row is positive after costs and at 2x costs, on 3/3 markets and at least 3/4 years, beats the random-level control at t >= 2, AND is better than its base's other trades (t_vs_rest >= 2, the high-volatility trades against the same base's trades on the other days in the same half hours). A row that is positive but no better than the rest of its base shows no regime effect. The idea came from seeing 2016-18 by year, so 2016-18 is not a clean check for these rows (and 2016 has no ATR flag, the history starts there): only a 2023-26 look would be, and only for a gate 1 pass or a keep that also meets this rule, with Mase's approval.",
+ "hypotheses": [
+  {
+   "name": "H0188 when 20-day average daily range above its 252-day median",
+   "source": "loop finding, not an ICT rule: H0080 and H0188 made money in 2016 and 2019-22 and lost in calm 2017-18 (PRs #141, #155)",
+   "parent": "H0188",
+   "parent_query": "tf == '15m' and swept == 1",
+   "query": "(tf == '15m' and swept == 1) and atr20_hi == 1",
+   "outcome": "r_l"
+  },
+  {
+   "name": "H0188 when 20-day average daily range in the top third of its last 252 days",
+   "source": "loop finding, not an ICT rule: H0080 and H0188 made money in 2016 and 2019-22 and lost in calm 2017-18 (PRs #141, #155)",
+   "parent": "H0188",
+   "parent_query": "tf == '15m' and swept == 1",
+   "query": "(tf == '15m' and swept == 1) and atr20_top == 1",
+   "outcome": "r_l"
+  },
+  {
+   "name": "H0188 when VIX closed at 20 or more the day before",
+   "source": "loop finding, not an ICT rule: H0080 and H0188 made money in 2016 and 2019-22 and lost in calm 2017-18 (PRs #141, #155)",
+   "parent": "H0188",
+   "parent_query": "tf == '15m' and swept == 1",
+   "query": "(tf == '15m' and swept == 1) and vix_hi == 1",
+   "outcome": "r_l"
+  },
+  {
+   "name": "H0080 when 20-day average daily range above its 252-day median",
+   "source": "loop finding, not an ICT rule: H0080 and H0188 made money in 2016 and 2019-22 and lost in calm 2017-18 (PRs #141, #155)",
+   "parent": "H0080",
+   "parent_query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_draw == 1",
+   "query": "(type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_draw == 1) and atr20_hi == 1",
+   "outcome": "r_b"
+  },
+  {
+   "name": "H0080 when 20-day average daily range in the top third of its last 252 days",
+   "source": "loop finding, not an ICT rule: H0080 and H0188 made money in 2016 and 2019-22 and lost in calm 2017-18 (PRs #141, #155)",
+   "parent": "H0080",
+   "parent_query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_draw == 1",
+   "query": "(type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_draw == 1) and atr20_top == 1",
+   "outcome": "r_b"
+  },
+  {
+   "name": "H0080 when VIX closed at 20 or more the day before",
+   "source": "loop finding, not an ICT rule: H0080 and H0188 made money in 2016 and 2019-22 and lost in calm 2017-18 (PRs #141, #155)",
+   "parent": "H0080",
+   "parent_query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_draw == 1",
+   "query": "(type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_draw == 1) and vix_hi == 1",
+   "outcome": "r_b"
+  },
+  {
+   "name": "H0057 when 20-day average daily range above its 252-day median",
+   "source": "loop finding, not an ICT rule: H0080 and H0188 made money in 2016 and 2019-22 and lost in calm 2017-18 (PRs #141, #155)",
+   "parent": "H0057",
+   "parent_query": "type == 'fvg' and tf == '15m' and swept == 1",
+   "query": "(type == 'fvg' and tf == '15m' and swept == 1) and atr20_hi == 1",
+   "outcome": "r_b"
+  },
+  {
+   "name": "H0057 when 20-day average daily range in the top third of its last 252 days",
+   "source": "loop finding, not an ICT rule: H0080 and H0188 made money in 2016 and 2019-22 and lost in calm 2017-18 (PRs #141, #155)",
+   "parent": "H0057",
+   "parent_query": "type == 'fvg' and tf == '15m' and swept == 1",
+   "query": "(type == 'fvg' and tf == '15m' and swept == 1) and atr20_top == 1",
+   "outcome": "r_b"
+  },
+  {
+   "name": "H0057 when VIX closed at 20 or more the day before",
+   "source": "loop finding, not an ICT rule: H0080 and H0188 made money in 2016 and 2019-22 and lost in calm 2017-18 (PRs #141, #155)",
+   "parent": "H0057",
+   "parent_query": "type == 'fvg' and tf == '15m' and swept == 1",
+   "query": "(type == 'fvg' and tf == '15m' and swept == 1) and vix_hi == 1",
+   "outcome": "r_b"
+  }
+ ]
+}
