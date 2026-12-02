@@ -1601,6 +1601,10 @@ def _run_window(ctx, sides, p, day, symbol, btag, win, ds, out, made, flat, ff=0
                     if shares < 1:
                         del pend[key]
                         continue
+                if p.fill_stop_guard and fill <= stop + 1e-12:
+                    del pend[key]                        # stop-side guard (2026-12-01; the main loop has it since PR #98): the fill price is at or
+                    _f("sb_x_fill_past_stop")            # beyond the order's stop - cancelled, not a trade
+                    continue
                 n_ = n_done + 1
                 tags = o_["lv_tags"]
                 tr = Trade(day, symbol, session, setup, "long" if sd.sign > 0 else "short",

@@ -2695,6 +2695,15 @@ def _table_code_hash() -> str:
     return _CODE_HASH[0]
 
 
+def _hashable(v):
+    """A dict / list / set switch value as nested sorted tuples, so it can sit in a cache key (tf_lookback is a dict)."""
+    if isinstance(v, dict):
+        return tuple(sorted((str(k), _hashable(x)) for k, x in v.items()))
+    if isinstance(v, (list, tuple, set, frozenset)):
+        return tuple(_hashable(x) for x in (sorted(v, key=str) if isinstance(v, (set, frozenset)) else v))
+    return v
+
+
 def _bias_cache(tf: int, cut: int = 570, vi: bool = False, flip: tuple = ("ob_mt", "wk_dc"),
                 kw: dict | None = None) -> pd.DataFrame:
     """The htf table (cut at `cut` minutes; 570 = the ordinary bias table), cached per source,
@@ -2705,10 +2714,10 @@ def _bias_cache(tf: int, cut: int = 570, vi: bool = False, flip: tuple = ("ob_mt
     import hashlib
     tag = ("" if cut == 570 else f"_cut{cut}") + ("_vi" if vi else "") + \
         ("" if tuple(flip) == ("ob_mt", "wk_dc") else "_" + "-".join(flip)) + \
-        "".join(f"_{k}{v}" if k != "bx" else "_bx" + hashlib.md5(str(v).encode()).hexdigest()[:8]
-                for k, v in sorted(kw.items()))
+        "".join(f"_{k}{v}" if k != "bx" and not isinstance(v, (dict, list, set)) else f"_{k}" + hashlib.md5(str(_hashable(v)).encode()).hexdigest()[:8]
+                for k, v in sorted(kw.items()))           # (2026-12-01 fix: a dict / list value, e.g. tf_lookback, is hashed into the file name like bx)
     if "bx" in kw:        # bias_htf columns hold lists / strings a CSV would flatten: built once per process instead
-        key = (tf, cut, vi, tuple(flip), tuple(sorted(kw.items(), key=lambda kv: kv[0])) if "raw" not in kw else tuple(sorted((k_, v_) for k_, v_ in kw.items() if k_ not in ("raw", "adj"))))
+        key = (tf, cut, vi, tuple(flip), tuple(sorted(((k_, _hashable(v_)) for k_, v_ in kw.items() if "raw" not in kw or k_ not in ("raw", "adj")), key=lambda kv: kv[0])))   # (2026-12-01 fix: dict values such as tf_lookback made this key unhashable)
         if key not in _BX_TABLES:
             kw_ = dict(kw)
             if ('"hs":"raw"' in str(kw.get("bx", "")) or '"ms":"raw"' in str(kw.get("bx", ""))) and SRC == "databento" and "raw" not in kw_:     # caption-gap OT-htf-array-data-series (bias_htf#7/7)
