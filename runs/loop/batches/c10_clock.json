@@ -53,7 +53,8 @@
    "parent": "",
    "needs": "judas_ny: 10:00 against the opening half hour",
    "query": "type == 'judas_ny'",
-   "outcome": "r_n"
+   "outcome": "r_n",
+   "skipped": "base 'judas_ny: 10:00 against the opening half hour' loses and does not beat random levels, or loses more than a layer can add"
   },
   {
    "name": "amd, out at noon",
@@ -61,7 +62,8 @@
    "parent": "",
    "needs": "amd: 09:30 long below / short above the midnight open",
    "query": "type == 'amd'",
-   "outcome": "r_n"
+   "outcome": "r_n",
+   "skipped": "base 'amd: 09:30 long below / short above the midnight open' loses and does not beat random levels, or loses more than a layer can add"
   },
   {
    "name": "ldn_fade, out at noon",
@@ -69,7 +71,8 @@
    "parent": "",
    "needs": "ldn_fade: 09:30 against the London move",
    "query": "type == 'ldn_fade'",
-   "outcome": "r_n"
+   "outcome": "r_n",
+   "skipped": "base 'ldn_fade: 09:30 against the London move' loses and does not beat random levels, or loses more than a layer can add"
   },
   {
    "name": "orb, out at noon",
@@ -85,7 +88,8 @@
    "parent": "",
    "needs": "judas_ny: 10:00 against the opening half hour",
    "query": "type == 'judas_ny'",
-   "outcome": "r_a"
+   "outcome": "r_a",
+   "skipped": "base 'judas_ny: 10:00 against the opening half hour' loses and does not beat random levels, or loses more than a layer can add"
   },
   {
    "name": "judas_ldn, stop beyond the window",
@@ -93,7 +97,8 @@
    "parent": "",
    "needs": "judas_ldn: 03:00 against the 02:00-03:00 move",
    "query": "type == 'judas_ldn'",
-   "outcome": "r_a"
+   "outcome": "r_a",
+   "skipped": "base 'judas_ldn: 03:00 against the 02:00-03:00 move' loses and does not beat random levels, or loses more than a layer can add"
   },
   {
    "name": "pm_cont, stop beyond the window",
@@ -117,7 +122,8 @@
    "parent": "",
    "needs": "judas_ny: 10:00 against the opening half hour",
    "query": "type == 'judas_ny'",
-   "outcome": "r_d"
+   "outcome": "r_d",
+   "skipped": "base 'judas_ny: 10:00 against the opening half hour' loses and does not beat random levels, or loses more than a layer can add"
   },
   {
    "name": "judas_ldn, out after 60 minutes",
@@ -125,7 +131,8 @@
    "parent": "",
    "needs": "judas_ldn: 03:00 against the 02:00-03:00 move",
    "query": "type == 'judas_ldn'",
-   "outcome": "r_d"
+   "outcome": "r_d",
+   "skipped": "base 'judas_ldn: 03:00 against the 02:00-03:00 move' loses and does not beat random levels, or loses more than a layer can add"
   },
   {
    "name": "pm_cont, out after 60 minutes",
@@ -141,7 +148,8 @@
    "parent": "",
    "needs": "last_hour: 15:00 with the day's move",
    "query": "type == 'last_hour'",
-   "outcome": "r_d"
+   "outcome": "r_d",
+   "skipped": "base 'last_hour: 15:00 with the day's move' loses and does not beat random levels, or loses more than a layer can add"
   },
   {
    "name": "orb, out after 60 minutes",
