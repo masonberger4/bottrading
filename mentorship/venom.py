@@ -148,6 +148,9 @@ def run_venom(ctx, p, day, symbol: str, btag: dict) -> list:
         return []
     om = ctx.o[fill_i] * sgn
     fill = min(om, entry_m)                                        # a limit: at the open when the bar opens through it
+    if p.fill_stop_guard and fill <= stop_m + 1e-12:
+        hit("venom_x_fill_past_stop")                              # stop-side guard (2026-12-01; the main loop has it since PR #98): the bar opened at or beyond
+        return []                                                  # the stop, so the limit would fill past its own stop - cancelled, not a trade
     armed = pd.Timestamp(ctx.idx[k_sig])
     tr = S.Trade(day, symbol, "AM", "venom", "long" if sgn > 0 else "short", "venom_range", False, None, armed, pd.Timestamp(ctx.idx[fill_i]),
                  x(fill), x(stop_m), x(tgt_m), None, shares, day_type=S.day_type(day), news=S.news(day), weekday=day.weekday(),
