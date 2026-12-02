@@ -311,3 +311,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v305 | 2026-12-02 23:16:29Z | Run memory curator, part 5 | proposals/dreamer__results.md | edit | mark merged v301 | curator pass 2026-12-02 part 5 | 09d4859de2 -> d7cbb403c6 |
 | v306 | 2026-12-02 23:16:33Z | Run memory curator, part 5 | proposals/dreamer__data.md | edit | mark merged v302 | curator pass 2026-12-02 part 5 | b5612cbeef -> c2a12131f8 |
 | v307 | 2026-12-02 23:16:34Z | Run memory curator, part 5 | proposals/dreamer__lessons.md | edit | mark merged v303 | curator pass 2026-12-02 part 5 | 227946b22c -> 1a72e29242 |
+| v308 | 2026-12-02 23:16:34Z | Run memory curator, part 5 | proposals/dreamer__dream_2026-12-02_ict-x-posts.md | edit | mark closed (R8, S2, L3 applied 2026-12-02, v301-v304) | curator pass 2026-12-02 part 5 | 5cb59c49b4 -> 7e271715b4 |
