@@ -57,7 +57,7 @@ def run(batch_path: str, ledger: Path = G.LEDGER) -> list[dict]:
             continue
         rows.append(row)
         print(f"{row['id']} {row['name']:<34} ev {row['events']:>6} days {row['days']:>5} R {row['r_net']:+.3f} t {row['t']:+.2f} "
-              f"vs random {row['t_vs_ctrl']:+.2f} vs matched {row.get('t_vs_ctrl_m', float('nan')):+.2f} mk {row['mkts_pos']} "
+              f"vs random {row['t_vs_ctrl']:+.2f} vs matched {row.get('t_vs_ctrl_m', float('nan')):+.2f} vs rest of parent {row.get('t_vs_rest', float('nan')):+.2f} mk {row['mkts_pos']} "
               f"yr {row['yrs_pos']} 2x {row['r_2x']:+.3f} ${row['usd_1k']:,.0f} dd ${row['dd_1k']:,.0f} {row['verdict']}")
     n_after = len(G.Ledger(ledger).rows)
     bad = [r["id"] for r in rows if not r["events"] or r["r_net"] != r["r_net"] or r["t"] != r["t"]]

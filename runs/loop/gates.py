@@ -22,7 +22,7 @@ MIN_DAYS, CTRL_T, HOLDOUT_LOOKS = 300, 2.0, 5
 KEEP_T = 2.0                       # the fixed t-stat of the "consistent small edge" track (does not rise with the count)
 FIELDS = ["id", "date", "cycle", "stage", "parent", "name", "source", "query", "outcome", "period", "events", "days", "r_net", "t",
           "bar", "n_at_test", "r_ctrl", "t_vs_ctrl", "mkts_pos", "yrs_pos", "r_2x", "usd_1k", "dd_1k", "ict_agree", "verdict", "note",
-          "r_ctrl_m", "t_vs_ctrl_m", "cover_m"]
+          "r_ctrl_m", "t_vs_ctrl_m", "cover_m", "r_rest", "t_vs_rest"]
 AGE_EDGES = [3, 6, 16, 61, 241]    # minutes since the array was known: 0-2, 3-5, 6-15, 16-60, 61-240, over 240
 
 
@@ -95,6 +95,29 @@ def evaluate(ev: pd.DataFrame, query: str, outcome: str = "r_b", period: str = "
                 mkts_pos=f"{int(by_m.sum())}/{len(by_m)}", yrs_pos=f"{int(by_y.sum())}/{len(by_y)}",
                 r_2x=float((net - real[cost]).mean()) if n else 0.0,
                 usd_1k=float(day_usd.sum()), dd_1k=float((cum - cum.cummax().clip(lower=0)).min()) if len(cum) else 0.0)
+
+
+def added_edge(ev: pd.DataFrame, query: str, parent_query: str, outcome: str = "r_b", period: str = "discovery") -> dict:
+    """What the new layer adds to its parent (design log D6). The parent's events that the layer selects are compared with
+    the parent's other events touched in the same half hours of the day (so a layer that only exists from 09:30 is not
+    compared with the night). r_rest is the mean net R of those other events; t_vs_rest is the day-clustered t-stat of the
+    difference. Reported, not a gate: a layer can clear gate 1 only because its parent array beats random levels."""
+    a, b = PERIODS[period]
+    cost = "cost_a" if outcome == "r_a" else "cost_b"
+    par = ev[(ev["date"] >= a) & (ev["date"] <= b) & ~ev["pre"] & ev[outcome].notna() & (ev["ctrl"] == 0)].query(parent_query)
+    sel = par.index.isin(par.query(query).index)
+    if "mod" in par:
+        half = par["mod"].to_numpy() // 30
+        rest = ~sel & np.isin(half, np.unique(half[sel]))
+    else:
+        rest = ~sel
+    if not sel.any() or not rest.any():
+        return {}
+    net = par[outcome] - par[cost]
+    x, y = net[sel], net[rest]
+    mx, nx, sx, kx = _cl(x, par["date"].values[sel])
+    my, ny, sy, ky = _cl(y, par["date"].values[rest])
+    return dict(r_rest=my, t_vs_rest=_t(mx - my, _infl(mx, nx, sx, kx).sub(_infl(my, ny, sy, ky), fill_value=0.0)))
 
 
 def gate1(res: dict, n: int) -> tuple[bool, str]:
@@ -172,6 +195,11 @@ class Ledger:
     def holdout_looks(self) -> int:
         return sum(r["period"] == "holdout" for r in self.rows)
 
+    def parent_query(self, parent: str) -> str:
+        """The query of a parent id; "H0001/H0006/H0012" (a pooled parent) is any of them."""
+        qs = [r["query"] for r in self.rows if r["period"] == "discovery" and r["id"] in str(parent).split("/")]
+        return " or ".join(f"({q})" for q in qs)
+
     def near_copy(self, ev: pd.DataFrame, query: str) -> str | None:
         for r in self.rows:
             if r["period"] == "discovery" and (r["query"] == query or overlap(ev, r["query"], query) > 0.9):
@@ -188,6 +216,9 @@ class Ledger:
                 raise ValueError(f"near-copy of {dup}")
         n = self.n + (1 if period == "discovery" else 0)
         res = evaluate(ev, hyp["query"], hyp.get("outcome", "r_b"), period)
+        pq = self.parent_query(hyp.get("parent", ""))
+        if pq and pq != hyp["query"]:
+            res.update(added_edge(ev, hyp["query"], pq, hyp.get("outcome", "r_b"), period))
         ok, why = gate1(res, n) if period == "discovery" else (res["r_net"] > 0, "")
         keep = period == "discovery" and not ok and keep_track(res)[0]
         if keep:
