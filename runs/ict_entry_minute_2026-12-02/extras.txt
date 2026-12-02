@@ -1,0 +1,126 @@
+feature: his 78 minutes | same minute on neighbouring days (paired t) | his R with / without
+  min_since_low60    his  20.60 median 11.50 | time  25.50 (t  -2.4)
+  low60_within5      his   0.37 | time   0.27 (t  +1.9) | R +1.16 (n 29) / +0.49
+  low60_within15     his   0.54 | time   0.44 (t  +1.8) | R +0.76 (n 42) / +0.71
+  above_low60_R      his   0.87 median 0.64 | time   1.03 (t  -2.0)
+  drop_into_low_R    his   1.48 median 1.24 | time   1.47 (t  +0.1)
+  am_low_in          his   0.58 | time   0.40 (t  +3.2) | R +1.16 (n 45) / +0.17
+  am_low_within15    his   0.21 | time   0.08 (t  +2.6) | R +1.30 (n 16) / +0.59
+  am_low_within5     his   0.13 | time   0.03 (t  +2.6) | R +1.86 (n 10) / +0.57
+  pre_adv_15         his   0.27 | time   0.20 (t  +1.6) | R +0.91 (n 21) / +0.67
+  pre_adv_any        his   0.63 | time   0.53 (t  +1.7) | R +0.59 (n 49) / +0.98
+  pre_fav_any        his   0.41 | time   0.52 (t  -2.1) | R +0.63 (n 32) / +0.81
+  on_adv_15          his   0.14 | time   0.09 (t  +1.3) | R +0.57 (n 11) / +0.76
+  on_adv_any         his   0.32 | time   0.26 (t  +1.0) | R +0.73 (n 25) / +0.74
+  on_fav_any         his   0.19 | time   0.25 (t  -1.3) | R +0.06 (n 15) / +0.90
+  lon_adv_15         his   0.21 | time   0.16 (t  +1.1) | R +0.56 (n 16) / +0.78
+  lon_adv_any        his   0.53 | time   0.47 (t  +1.0) | R +0.68 (n 41) / +0.80
+  lon_fav_any        his   0.38 | time   0.44 (t  -1.1) | R +0.50 (n 30) / +0.89
+  sweep60@-15        his   0.18 | time   0.21 (t  -0.7) | R +0.60 (n 14) / +0.77
+  brk60@-15          his   0.15 | time   0.21 (t  -1.3) | R +0.86 (n 12) / +0.71
+  sweep60@-10        his   0.18 | time   0.20 (t  -0.5) | R +0.39 (n 14) / +0.81
+  brk60@-10          his   0.12 | time   0.22 (t  -3.0) | R +0.69 (n 9) / +0.74
+  sweep60@-5         his   0.24 | time   0.22 (t  +0.5) | R +0.51 (n 19) / +0.81
+  brk60@-5           his   0.09 | time   0.21 (t  -3.4) | R +0.79 (n 7) / +0.73
+  sweep60@+0         his   0.36 | time   0.26 (t  +1.9) | R +1.13 (n 28) / +0.52
+  brk60@+0           his   0.18 | time   0.25 (t  -1.4) | R +1.00 (n 14) / +0.68
+  sweep60@+5         his   0.18 | time   0.25 (t  -1.7) | R +0.68 (n 14) / +0.75
+  brk60@+5           his   0.41 | time   0.25 (t  +2.8) | R +0.70 (n 32) / +0.76
+  sweep60@+10        his   0.12 | time   0.22 (t  -2.6) | R +0.16 (n 9) / +0.81
+  brk60@+10          his   0.37 | time   0.23 (t  +2.5) | R +1.25 (n 29) / +0.43
+  sweep60@+15        his   0.09 | time   0.20 (t  -3.3) | R -0.30 (n 7) / +0.84
+  brk60@+15          his   0.38 | time   0.19 (t  +3.2) | R +1.19 (n 30) / +0.46
+  pd_adv_15          his   0.15 | time   0.11 (t  +1.3) | R +0.58 (n 11) / +0.83
+  pd_adv_any         his   0.38 | time   0.31 (t  +1.2) | R +0.64 (n 27) / +0.89
+  pd_fav_any         his   0.24 | time   0.28 (t  -0.7) | R +0.99 (n 17) / +0.73
+
+Sub-groups (share with the feature; R with / without), from features.csv
+  sweep60      all                    n 78  share 0.36  R +1.13 / +0.52
+  sweep60      times pinned to fills  n 24  share 0.29  R +0.95 / +0.81
+  sweep60      times estimated        n 54  share 0.39  R +1.19 / +0.37
+  sweep60      09:30-09:44            n 31  share 0.55  R +1.26 / +0.46
+  sweep60      09:45 on               n 47  share 0.23  R +0.92 / +0.54
+  sweep60      NQ                     n 57  share 0.44  R +1.04 / +0.47
+  sweep60      ES                     n 21  share 0.14  R +1.88 / +0.60
+  sweep60      long                   n 39  share 0.33  R +1.08 / +0.52
+  sweep60      short                  n 39  share 0.38  R +1.17 / +0.52
+  reclaim60    all                    n 78  share 0.22  R +1.11 / +0.63
+  reclaim60    times pinned to fills  n 24  share 0.17  R +1.24 / +0.77
+  reclaim60    times estimated        n 54  share 0.24  R +1.06 / +0.57
+  reclaim60    09:30-09:44            n 31  share 0.39  R +1.11 / +0.77
+  reclaim60    09:45 on               n 47  share 0.11  R +1.09 / +0.57
+  reclaim60    NQ                     n 57  share 0.25  R +0.94 / +0.65
+  reclaim60    ES                     n 21  share 0.14  R +1.88 / +0.60
+  reclaim60    long                   n 39  share 0.23  R +1.45 / +0.48
+  reclaim60    short                  n 39  share 0.21  R +0.72 / +0.78
+  ag_15m+      all                    n 78  share 0.41  R +0.60 / +0.83
+  ag_15m+      times pinned to fills  n 24  share 0.29  R +0.15 / +1.14
+  ag_15m+      times estimated        n 54  share 0.46  R +0.73 / +0.65
+  ag_15m+      09:30-09:44            n 31  share 0.52  R +0.87 / +0.94
+  ag_15m+      09:45 on               n 47  share 0.34  R +0.33 / +0.78
+  ag_15m+      NQ                     n 57  share 0.47  R +0.61 / +0.81
+  ag_15m+      ES                     n 21  share 0.24  R +0.55 / +0.86
+  ag_15m+      long                   n 39  share 0.36  R +0.66 / +0.73
+  ag_15m+      short                  n 39  share 0.46  R +0.56 / +0.95
+  ag_mit       all                    n 78  share 0.19  R +1.35 / +0.59
+  ag_mit       times pinned to fills  n 24  share 0.29  R +1.04 / +0.78
+  ag_mit       times estimated        n 54  share 0.15  R +1.62 / +0.52
+  ag_mit       09:30-09:44            n 31  share 0.26  R +1.62 / +0.65
+  ag_mit       09:45 on               n 47  share 0.15  R +1.04 / +0.56
+  ag_mit       NQ                     n 57  share 0.21  R +1.19 / +0.59
+  ag_mit       ES                     n 21  share 0.14  R +1.99 / +0.59
+  ag_mit       long                   n 39  share 0.15  R +1.49 / +0.56
+  ag_mit       short                  n 39  share 0.23  R +1.25 / +0.62
+  al_ob        all                    n 78  share 0.50  R +0.90 / +0.58
+  al_ob        times pinned to fills  n 24  share 0.50  R +1.17 / +0.54
+  al_ob        times estimated        n 54  share 0.50  R +0.77 / +0.60
+  al_ob        09:30-09:44            n 31  share 0.65  R +0.96 / +0.81
+  al_ob        09:45 on               n 47  share 0.40  R +0.83 / +0.49
+  al_ob        NQ                     n 57  share 0.54  R +0.86 / +0.54
+  al_ob        ES                     n 21  share 0.38  R +1.02 / +0.65
+  al_ob        long                   n 39  share 0.49  R +0.68 / +0.73
+  al_ob        short                  n 39  share 0.51  R +1.10 / +0.42
+  on_fav_taken all                    n 78  share 0.19  R +0.06 / +0.90
+  on_fav_taken times pinned to fills  n 24  share 0.25  R +0.52 / +0.96
+  on_fav_taken times estimated        n 54  share 0.17  R -0.25 / +0.87
+  on_fav_taken 09:30-09:44            n 31  share 0.16  R -0.14 / +1.10
+  on_fav_taken 09:45 on               n 47  share 0.21  R +0.16 / +0.75
+  on_fav_taken NQ                     n 57  share 0.19  R +0.31 / +0.82
+  on_fav_taken ES                     n 21  share 0.19  R -0.62 / +1.12
+  on_fav_taken long                   n 39  share 0.31  R +0.08 / +0.98
+  on_fav_taken short                  n 39  share 0.08  R -0.01 / +0.83
+  disp_adv     all                    n 78  share 0.36  R +0.53 / +0.85
+  disp_adv     times pinned to fills  n 24  share 0.33  R +0.05 / +1.25
+  disp_adv     times estimated        n 54  share 0.37  R +0.72 / +0.66
+  disp_adv     09:30-09:44            n 31  share 0.48  R +0.56 / +1.22
+  disp_adv     09:45 on               n 47  share 0.28  R +0.49 / +0.68
+  disp_adv     NQ                     n 57  share 0.42  R +0.41 / +0.94
+  disp_adv     ES                     n 21  share 0.19  R +1.24 / +0.68
+  disp_adv     long                   n 39  share 0.33  R +0.42 / +0.85
+  disp_adv     short                  n 39  share 0.38  R +0.62 / +0.86
+  al_5m+       all                    n 78  share 0.47  R +0.90 / +0.59
+  al_5m+       times pinned to fills  n 24  share 0.46  R +0.84 / +0.86
+  al_5m+       times estimated        n 54  share 0.48  R +0.92 / +0.47
+  al_5m+       09:30-09:44            n 31  share 0.55  R +1.08 / +0.68
+  al_5m+       09:45 on               n 47  share 0.43  R +0.74 / +0.54
+  al_5m+       NQ                     n 57  share 0.51  R +0.74 / +0.69
+  al_5m+       ES                     n 21  share 0.38  R +1.46 / +0.38
+  al_5m+       long                   n 39  share 0.54  R +0.87 / +0.51
+  al_5m+       short                  n 39  share 0.41  R +0.93 / +0.65
+  al_gap15     all                    n 78  share 0.13  R +1.01 / +0.70
+  al_gap15     times pinned to fills  n 24  share 0.08  R +0.49 / +0.88
+  al_gap15     times estimated        n 54  share 0.15  R +1.14 / +0.61
+  al_gap15     09:30-09:44            n 31  share 0.19  R +1.36 / +0.79
+  al_gap15     09:45 on               n 47  share 0.09  R +0.49 / +0.64
+  al_gap15     NQ                     n 57  share 0.12  R +1.02 / +0.68
+  al_gap15     ES                     n 21  share 0.14  R +0.99 / +0.75
+  al_gap15     long                   n 39  share 0.15  R +0.99 / +0.65
+  al_gap15     short                  n 39  share 0.10  R +1.05 / +0.74
+
+His plain R by group
+  times pinned to fills  n 24  R +0.85  winners 67%
+  times estimated        n 54  R +0.69  winners 65%
+  09:30-09:44            n 31  R +0.90  winners 71%
+  09:45-09:59            n 14  R +0.37  winners 50%
+  10:00-10:29            n 25  R +0.68  winners 64%
+  10:30 on               n  8  R +0.91  winners 75%
