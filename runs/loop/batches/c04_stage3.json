@@ -1,0 +1,132 @@
+{
+ "cycle": 4,
+ "stage": 3,
+ "load_tf": [
+  "5m",
+  "15m",
+  "60m"
+ ],
+ "written": "2026-12-02, before any result was seen",
+ "hypotheses": [
+  {
+   "name": "5m promoted array types + daily draw bias agrees",
+   "source": "gate 2 neighbour of H0080: one timeframe down",
+   "parent": "H0080",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '5m' and b_draw == 1"
+  },
+  {
+   "name": "60m promoted array types + daily draw bias agrees",
+   "source": "gate 2 neighbour of H0080: one timeframe up",
+   "parent": "H0080",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '60m' and b_draw == 1"
+  },
+  {
+   "name": "15m fair value gap + daily draw bias agrees",
+   "source": "split of H0080 by array (breaker and inversion gap were H0063, H0064)",
+   "parent": "H0080",
+   "query": "type == 'fvg' and tf == '15m' and b_draw == 1"
+  },
+  {
+   "name": "15m promoted arrays + daily draw bias DISAGREES",
+   "source": "check on H0080: if the bias matters, trades against it should be worse",
+   "parent": "H0080",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_draw == -1"
+  },
+  {
+   "name": "15m promoted arrays, touches from 09:30, no bias",
+   "source": "check on H0080: is it the bias or just the 09:30-15:30 window",
+   "parent": "H0080",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and mod >= 570"
+  },
+  {
+   "name": "kept + stop-side liquidity taken first",
+   "source": "liquidity run, then the array, with the daily bias",
+   "parent": "H0080",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_draw == 1 and swept == 1"
+  },
+  {
+   "name": "kept + PM session",
+   "source": "PM session with the daily bias",
+   "parent": "H0080",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_draw == 1 and session == 'pm'"
+  },
+  {
+   "name": "kept + AM session",
+   "source": "AM session with the daily bias",
+   "parent": "H0080",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_draw == 1 and session == 'am'"
+  },
+  {
+   "name": "kept + SMT in its direction",
+   "source": "SMT confirmation with the daily bias",
+   "parent": "H0080",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_draw == 1 and smt_al == 1"
+  },
+  {
+   "name": "kept + dollar moving the other way",
+   "source": "DXY confirmation with the daily bias",
+   "parent": "H0080",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_draw == 1 and dxy_al == 1"
+  },
+  {
+   "name": "kept + not an NFP / CPI / FOMC day",
+   "source": "stand aside on big release days",
+   "parent": "H0080",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_draw == 1 and news_big == 0"
+  },
+  {
+   "name": "kept + ordered draw agrees too",
+   "source": "two draw readings agree",
+   "parent": "H0080",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_draw == 1 and b_draw_ord == 1"
+  },
+  {
+   "name": "kept + daily order flow agrees too",
+   "source": "draw and order flow agree",
+   "parent": "H0080",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_draw == 1 and b_iof == 1"
+  },
+  {
+   "name": "kept + overnight low/high taken first",
+   "source": "overnight liquidity taken, then the array, with the daily bias",
+   "parent": "H0080",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_draw == 1 and on_swept == 1"
+  },
+  {
+   "name": "kept + target-side liquidity not yet taken",
+   "source": "the previous day's objective is still open",
+   "parent": "H0080",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_draw == 1 and swept_opp == 0"
+  },
+  {
+   "name": "15m promoted arrays + not an NFP / CPI / FOMC day",
+   "source": "stand aside on big release days (cycle 3: release days were negative)",
+   "parent": "H0065",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and news_big == 0"
+  },
+  {
+   "name": "15m promoted arrays + reaction bias agrees (from 09:30)",
+   "source": "engine bias column react",
+   "parent": "H0065",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_react == 1"
+  },
+  {
+   "name": "15m promoted arrays + daily candle draw agrees (from 09:30)",
+   "source": "engine bias column bc_D",
+   "parent": "H0065",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_bc_D == 1"
+  },
+  {
+   "name": "15m promoted arrays + flip agrees (from 09:30)",
+   "source": "engine bias column flip",
+   "parent": "H0065",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_flip == 1"
+  },
+  {
+   "name": "15m promoted arrays + order-block mean threshold agrees (from 09:30)",
+   "source": "engine bias column ob_mt",
+   "parent": "H0065",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_ob_mt == 1"
+  }
+ ]
+}

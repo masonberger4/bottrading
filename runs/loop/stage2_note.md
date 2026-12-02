@@ -58,3 +58,35 @@ Planted signal found (t 10.6). Random 15m levels scored as arrays: -0.044 R, t -
   SMT is not coded. DXY is 60-minute direction of the rebuilt spot index, 2019-25. Bonds (daily only) are not in yet.
 - Bias columns are only used from 09:30 (they are built at the 09:30 cut), which leaves out the touches before 09:30 (about half).
 - The matched control leaves out real touches in time / age cells with no control row (7% of breaker touches, 0% of gaps).
+
+---
+
+# Cycle 3 (2026-12-02): 20 conditions on the three promoted 15m arrays pooled
+
+Design change D3 (pooled-first): each condition is tested once on breaker + inversion gap + fair value gap together.
+Controls passed; health check passed (20 run, 20 written, none empty). N = 184, bar 3.64. Batch: `batches/c03_stage2.json`.
+
+**0 pass the full bar. 1 is kept as a consistent small edge** (new track, design change D5, Mase 2026-12-02 21:51 UTC):
+
+- **H0080, promoted 15m arrays when the daily draw bias agrees (touches from 09:30): +0.039 R a trade on 17,640 trades,
+  t 2.19, $691k at $1k risk, drawdown $159k, 3 of 3 markets, 4 of 4 years, +0.016 R at 2x costs, beats random levels
+  (t 2.7) and time-matched random levels (t 2.1).** Small, and at t 2.2 after 184 tries it can still be luck: kept means
+  carried forward, not proven.
+
+Near misses (fail the time-matched control, so not kept):
+- stop-side liquidity taken first (H0066): +0.048 R, t 2.25, 4 of 4 years, but only t 1.8 over matched random levels.
+  The same holds for the 15m fair value gap alone after a sweep (H0057, +0.059 R, t 2.65, matched t 1.4): random levels
+  touched at the same times after a sweep make most of it. It is "after a sweep", not the gap.
+- PM session (H0068): +0.031 R, t 1.95, 2 of 3 markets. Ordered draw (H0082): +0.029 R, t 1.55, 4 of 4 years.
+
+Clearly nothing or negative: AM session, London, 08:30 open, weekly open, 20-day premium / discount, overnight and Asia
+liquidity taken, target-side liquidity taken, dollar divergence, weekly bias, combined bias. News days (NFP / CPI / FOMC)
+are negative: -0.047 R, t -2.1.
+
+## What cycle 4 starts from
+- Kept: H0080. Next for it: (a) gate 2 neighbours (5m and 60m arrays with the same bias; ordered draw is the loosened
+  neighbour and points the same way), (b) one more layer: sweep, PM session, SMT held, dollar, no news day.
+- Retired for the promoted arrays (failed pooled, and earlier by array where tested): premium / discount of every
+  range, the midnight / 08:30 / weekly opens, nesting, London and AM session alone, weekly and combined bias.
+- Still open: news day as a filter (trade only when it is not a big release day), the 12 untested bias columns, the
+  sweep as the event with the array as the condition.

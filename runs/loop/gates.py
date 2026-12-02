@@ -19,6 +19,7 @@ LEDGER = HERE / "ledger.csv"
 N_START = 100                      # Mase 2026-12-02: the count starts at 100 for the related ideas already tried
 PERIODS = {"discovery": ("2019-01-01", "2022-12-31"), "holdout": ("2023-01-01", "2026-12-31"), "extra": ("2016-01-01", "2018-12-31")}
 MIN_DAYS, CTRL_T, HOLDOUT_LOOKS = 300, 2.0, 5
+KEEP_T = 2.0                       # the fixed t-stat of the "consistent small edge" track (does not rise with the count)
 FIELDS = ["id", "date", "cycle", "stage", "parent", "name", "source", "query", "outcome", "period", "events", "days", "r_net", "t",
           "bar", "n_at_test", "r_ctrl", "t_vs_ctrl", "mkts_pos", "yrs_pos", "r_2x", "usd_1k", "dd_1k", "ict_agree", "verdict", "note",
           "r_ctrl_m", "t_vs_ctrl_m", "cover_m"]
@@ -122,6 +123,33 @@ def gate1(res: dict, n: int) -> tuple[bool, str]:
     return (not fails), "; ".join(fails)
 
 
+def keep_track(res: dict) -> tuple[bool, str]:
+    """Consistent small edge (Mase 2026-12-02 21:51 UTC: "A small edge is worth keeping if it is consistent").
+    A result below the counted bar is still KEPT, and carried forward as a candidate, when it is positive after costs and
+    at 2x costs, on every market and in every year, beats both controls (random levels, and random levels matched on time),
+    has enough days and a plain t-stat of at least KEEP_T. Kept is not proven: it still counts as a try, and only the
+    engine run and a holdout look (5 in total) can confirm it."""
+    m, y = [int(x) for x in res["mkts_pos"].split("/")], [int(x) for x in res["yrs_pos"].split("/")]
+    tm = res.get("t_vs_ctrl_m")
+    tm = None if tm in ("", None) else float(tm)
+    fails = []
+    if res["days"] < MIN_DAYS:
+        fails.append("days")
+    if res["r_net"] <= 0 or res["r_2x"] <= 0:
+        fails.append("costs")
+    if m[0] < m[1] or m[1] < 3:
+        fails.append("not every market")
+    if y[0] < y[1] or y[1] < 4:
+        fails.append("not every year")
+    if res["t_vs_ctrl"] < CTRL_T:
+        fails.append("random levels")
+    if tm is None or tm < CTRL_T:
+        fails.append("time-matched random levels")
+    if res["t"] < KEEP_T:
+        fails.append(f"t below {KEEP_T}")
+    return (not fails), ", ".join(fails)
+
+
 def overlap(ev: pd.DataFrame, q1: str, q2: str) -> float:
     """Share of events two hypotheses have in common (Jaccard) on the discovery period: above 0.9 is a near-copy."""
     a, b = PERIODS["discovery"]
@@ -161,14 +189,31 @@ class Ledger:
         n = self.n + (1 if period == "discovery" else 0)
         res = evaluate(ev, hyp["query"], hyp.get("outcome", "r_b"), period)
         ok, why = gate1(res, n) if period == "discovery" else (res["r_net"] > 0, "")
+        keep = period == "discovery" and not ok and keep_track(res)[0]
+        if keep:
+            why = "kept as a consistent small edge; " + why
         row = dict(id=f"H{len(self.rows) + 1:04d}", date=dt.date.today().isoformat(), cycle=cycle, stage=stage,
                    parent=hyp.get("parent", ""), name=hyp["name"], source=hyp.get("source", ""), query=hyp["query"],
                    outcome=hyp.get("outcome", "r_b"), period=period, bar=round(bar(n), 2), n_at_test=n,
-                   ict_agree=hyp.get("ict_agree", ""), verdict="pass" if ok else "fail", note=why or hyp.get("note", ""))
+                   ict_agree=hyp.get("ict_agree", ""), verdict="pass" if ok else ("keep" if keep else "fail"), note=why or hyp.get("note", ""))
         row.update({k: (round(v, 4) if isinstance(v, float) else v) for k, v in res.items()})
         self.rows.append(row)
         self.save()
         return row
+
+    def relabel(self) -> list[str]:
+        """Apply the keep track to rows tested before it existed, from their stored numbers (no new test, no new count)."""
+        out = []
+        for r in self.rows:
+            if r["period"] != "discovery" or r["verdict"] != "fail":
+                continue
+            res = dict(days=int(r["days"]), r_net=float(r["r_net"]), r_2x=float(r["r_2x"]), mkts_pos=r["mkts_pos"], yrs_pos=r["yrs_pos"],
+                       t_vs_ctrl=float(r["t_vs_ctrl"]), t_vs_ctrl_m=r.get("t_vs_ctrl_m"), t=float(r["t"]))
+            if keep_track(res)[0]:
+                r["verdict"], r["note"] = "keep", "kept as a consistent small edge (relabelled 2026-12-02); " + r["note"]
+                out.append(r["id"])
+        self.save()
+        return out
 
     def save(self):
         with self.path.open("w", newline="") as f:
