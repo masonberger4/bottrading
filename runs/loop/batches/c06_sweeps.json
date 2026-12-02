@@ -1,0 +1,128 @@
+{
+ "cycle": 6,
+ "stage": 2,
+ "table": "sweeps",
+ "written": "2026-12-02, before any result was seen",
+ "hypotheses": [
+  {
+   "name": "previous day's low / high swept and reclaimed",
+   "source": "sweep of the previous day's low / high, then trade back (2022 Mentorship; entry-minute study E5)",
+   "parent": "",
+   "query": "type == 'sw_pd'"
+  },
+  {
+   "name": "overnight low / high swept and reclaimed (from 09:30)",
+   "source": "overnight liquidity taken at the open, then reversal",
+   "parent": "",
+   "query": "type == 'sw_on'"
+  },
+  {
+   "name": "Asia range low / high swept and reclaimed",
+   "source": "Asian range run (Judas swing), then reversal",
+   "parent": "",
+   "query": "type == 'sw_asia'"
+  },
+  {
+   "name": "previous week's low / high swept and reclaimed",
+   "source": "weekly liquidity taken, then reversal",
+   "parent": "",
+   "query": "type == 'sw_pw'"
+  },
+  {
+   "name": "all sweeps pooled",
+   "source": "the four sweep types together",
+   "parent": "",
+   "query": "tf == 'sweep'"
+  },
+  {
+   "name": "all sweeps + dollar moving the other way (60 min)",
+   "source": "DXY confirmation at the sweep",
+   "parent": "H0128",
+   "query": "tf == 'sweep' and dxy_al == 1"
+  },
+  {
+   "name": "all sweeps + daily draw bias agrees (from 09:30)",
+   "source": "the kept layer H0080, on the sweep",
+   "parent": "H0128",
+   "query": "tf == 'sweep' and b_draw == 1"
+  },
+  {
+   "name": "all sweeps + not an NFP / CPI / FOMC day",
+   "source": "stand aside on big release days",
+   "parent": "H0128",
+   "query": "tf == 'sweep' and news_big == 0"
+  },
+  {
+   "name": "all sweeps + reclaimed within 5 minutes",
+   "source": "a fast rejection of the swept level",
+   "parent": "H0128",
+   "query": "tf == 'sweep' and age_min <= 5"
+  },
+  {
+   "name": "all sweeps + reclaimed after more than 15 minutes",
+   "source": "check: a slow reclaim should be weaker",
+   "parent": "H0128",
+   "query": "tf == 'sweep' and age_min > 15"
+  },
+  {
+   "name": "all sweeps + entry 09:30-10:29",
+   "source": "ICT's entries cluster in the first hour (entry-minute study)",
+   "parent": "H0128",
+   "query": "tf == 'sweep' and mod >= 570 and mod < 630"
+  },
+  {
+   "name": "all sweeps + AM session",
+   "source": "New York AM session",
+   "parent": "H0128",
+   "query": "tf == 'sweep' and session == 'am'"
+  },
+  {
+   "name": "all sweeps + London 02:00-05:00",
+   "source": "London kill zone",
+   "parent": "H0128",
+   "query": "tf == 'sweep' and session == 'london'"
+  },
+  {
+   "name": "all sweeps + SMT between ES, NQ and YM in its direction",
+   "source": "SMT divergence at the sweep, ICT's classic confirmation",
+   "parent": "H0128",
+   "query": "tf == 'sweep' and smt_al == 1"
+  },
+  {
+   "name": "all sweeps + this index held while another made the extreme",
+   "source": "SMT: trade the stronger index",
+   "parent": "H0128",
+   "query": "tf == 'sweep' and smt_self == 1"
+  },
+  {
+   "name": "all sweeps + discount of the 20-day range",
+   "source": "IPDA range premium / discount",
+   "parent": "H0128",
+   "query": "tf == 'sweep' and pd20_disc == 1"
+  },
+  {
+   "name": "all sweeps + cheap side of the midnight open",
+   "source": "midnight opening price",
+   "parent": "H0128",
+   "query": "tf == 'sweep' and mid_disc == 1"
+  },
+  {
+   "name": "all sweeps + target-side liquidity not yet taken",
+   "source": "the opposite side is still the draw",
+   "parent": "H0128",
+   "query": "tf == 'sweep' and swept_opp == 0"
+  },
+  {
+   "name": "all sweeps + deep sweep (0.04% or more beyond the level)",
+   "source": "a real stop run, not a tick",
+   "parent": "H0128",
+   "query": "tf == 'sweep' and height_pct >= 0.04"
+  },
+  {
+   "name": "all sweeps + Tuesday to Thursday",
+   "source": "middle of the week",
+   "parent": "H0128",
+   "query": "tf == 'sweep' and dow in (1, 2, 3)"
+  }
+ ]
+}
