@@ -20,6 +20,7 @@ import gates as G  # noqa: E402
 from stage1 import EVENTS, controls  # noqa: E402
 
 MAX_BATCH = 20
+NEEDS_FLOOR = 0.10                 # D23: no layer has added more than about 0.06 R, so a base losing over 0.10 R is not layered
 
 
 def load_events(tfs=None, syms=("ES", "NQ", "YM"), folder: Path = EVENTS) -> pd.DataFrame:
@@ -64,8 +65,8 @@ def run(batch_path: str, ledger: Path = G.LEDGER) -> list[dict]:
     rows, by_name = [], {}
     for hyp in hyps:
         base = by_name.get(hyp.get("needs"))                # D16: a layer written as depending on a base in the same batch
-        if hyp.get("needs") and (base is None or base["r_net"] <= 0 and base["t_vs_ctrl"] < G.CTRL_T):
-            hyp["skipped"] = f"base '{hyp['needs']}' " + ("was not run" if base is None else "loses and does not beat random levels")
+        if hyp.get("needs") and (base is None or base["r_net"] <= 0 and (base["t_vs_ctrl"] < G.CTRL_T or base["r_net"] < -NEEDS_FLOOR)):
+            hyp["skipped"] = f"base '{hyp['needs']}' " + ("was not run" if base is None else "loses and does not beat random levels, or loses more than a layer can add")
             print(f"skipped {hyp['name']}: {hyp['skipped']}")
             Path(batch_path).write_text(json.dumps(batch, indent=1))
             continue
