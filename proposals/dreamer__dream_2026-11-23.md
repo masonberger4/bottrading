@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-11-23 06:07:04Z; target: dream_2026-11-23.md; reason: Dream report 2026-11-23 (first weekly pass); link: cmsg_01FAHERC1Lsrg2bYtrKuRHmP6Di4q8jRmLoNTesYPP2rGt; status: open -->
+<!-- proposal by dreamer at 2026-11-23 06:07:04Z; target: dream_2026-11-23.md; reason: Dream report 2026-11-23 (first weekly pass); link: cmsg_01FAHERC1Lsrg2bYtrKuRHmP6Di4q8jRmLoNTesYPP2rGt; status: closed (T1, L1, S1 applied v183-v185; A1 and flags F1-F4 put to Mase 2026-12-02) -->
 # Dream report 2026-11-23 (first weekly pass)
 Reviewed: list_threads since 2026-11-16 06:06 UTC (31 threads), CHANGELOG v133-v177, status.md, threads.md, ACL.json, the Active Rules Digest, the newest 4-5 messages of the three open threads, GitHub PRs and branches, scheduled tasks. Not reviewed: the bodies of the 26 result threads closed 11-16 to 11-18 (the curator already recorded their results in v139-v177, checked against the PR bodies), and the project chat after 2026-10-18 (the read returned oldest-first and was too large to page).
 Previously merged, still recurring? Q1, Q2, S2 (approved 2026-11-16 17:29 UTC) are marked merged. No re-asks seen this week.
