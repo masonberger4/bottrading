@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-02 23:14:10Z; target: lessons.md; reason: L3 lesson from the X posts thread: duplicate laptop thread (2026-12-02); link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPTTnEiQF7vch53v8Z6sH8wQ; status: open -->
+<!-- proposal by dreamer at 2026-12-02 23:14:10Z; target: lessons.md; reason: L3 lesson from the X posts thread: duplicate laptop thread (2026-12-02); link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPTTnEiQF7vch53v8Z6sH8wQ; status: merged v303 -->
 [L3 MED, factual] lessons.md: one new line at the end.
 EXACT TEXT for lessons.md, new line at the end:
 - (2026-12-02 22:41 UTC, thread "Collect ICT's timestamped X posts") The coordinator told the thread to go ahead with a laptop download and, 19 seconds later, also started its own laptop thread for the same download, so two laptop sessions existed for about a minute until the duplicate was stopped. The thread's message to the laptop download thread had also been refused, because laptop threads take no messages from other threads. How to apply: whoever gives the go-ahead for laptop work does not also start it; check remote_control_status before starting any laptop session.
