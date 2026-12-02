@@ -530,3 +530,23 @@ Pass rule NOT met on any timeframe: no level is positive after costs, on any mar
   2026-11-30). Here every mechanical 3-bar leg that broke the prior swing is traded.
 - Leg definition is ours (3-bar swings; the leg must exceed the previous swing). A different leg (for example the
   session's or week's dealing range) is a different hypothesis and would be a new counted try.
+
+## Cycle 18 (2026-12-02): volatility regime filter on three near-miss bases (table `vol`, D34)
+Batch `c18_vol.json` (written by the thread "Test a volatility regime filter" as c17_vol, renumbered; details in
+`vol_note.md`): 9 run, 0 pass, 0 kept. N = 353, bar 3.81. Numbers match that thread's read-only run.
+
+| id | base + regime | trades | R after costs | t | vs the base's other trades (t) | mk | yr | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|
+| H0247 | H0188, 20-day range above its median | 4,337 | +0.125 | 1.7 | -0.5 | 3/3 | 3/4 | +$540k | $218k |
+| H0248 | H0188, 20-day range in its top third | 2,756 | +0.095 | 1.0 | -0.8 | 3/3 | 2/4 | +$262k | $132k |
+| H0249 | H0188, VIX 20 or more | 4,705 | +0.199 | 2.7 | 0.7 | 3/3 | 4/4 | +$935k | $163k |
+| H0250 | H0080, 20-day range above its median | 9,243 | +0.057 | 2.3 | 1.0 | 3/3 | 3/4 | +$524k | $159k |
+| H0251 | H0080, 20-day range in its top third | 6,701 | +0.049 | 1.7 | 0.4 | 3/3 | 4/4 | +$328k | $157k |
+| H0252 | H0080, VIX 20 or more | 9,904 | +0.054 | 2.4 | 1.0 | 2/3 | 4/4 | +$538k | $159k |
+| H0253 | H0057, 20-day range above its median | 5,400 | +0.038 | 1.3 | -1.0 | 2/3 | 2/4 | +$207k | $164k |
+| H0254 | H0057, 20-day range in its top third | 3,989 | +0.037 | 1.1 | -0.8 | 2/3 | 2/4 | +$149k | $144k |
+| H0255 | H0057, VIX 20 or more | 5,915 | +0.083 | 3.0 | 1.2 | 3/3 | 4/4 | +$492k | $72k |
+
+Pass rule NOT met: no regime row is better than its base's other trades (t -1.0 to +1.2 against the 2 required). The
+bases made money in 2019-22 in calm and volatile stretches alike, so a volatility filter does not explain why they
+failed in 2016-18.
