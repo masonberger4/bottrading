@@ -1152,3 +1152,25 @@ Wait for the fidelity thread's scan for `ote_ny2` (re-register as above). Otherw
 continuation base, 2025 2x2, chain follow-ups, 2026 SMC items, 2023 items, news Part B, 2024 mid-gap table
 (`/mnt/project-files/memory/scratch/loop_part10/queue.md`). D-FIDELITY applies to every ICT model rule: send the count
 of his dated examples taken (/mnt/project-files/mentorship/fidelity/) with the pre-registration, or say none exist.
+
+## Cycles 42 and 43 (D63, 2026-12-03): New York OTE with the leg rule that passes fidelity
+
+Fidelity 8 of 16, fitted (passes by one). Table `ote_ny3`, one variant, pre-registered fe3f494, reviewer go 04:32 UTC.
+
+| Row | Fills | Net R | t | $ at $1k risk | Drawdown |
+|---|---|---|---|---|---|
+| c42 model, ES NQ YM, 61.8% limit 08:30-11:00, scale-out | 10,216 | -0.078 | -3.30 | -$800k | -$904k |
+| the same without 2020-05-07 to 2020-06-04 (not counted) | 9,971 | -0.081 | -3.35 | | |
+| all out at the leg's end | 10,216 | -0.085 | -5.97 | -$866k | -$877k |
+| placebo filled 11:00-13:30 | 11,211 | -0.070 | -2.97 | -$780k | -$917k |
+| placebo 50% | 10,598 | -0.049 | -2.32 | -$515k | -$593k |
+| placebo 38.2% | 10,946 | -0.034 | -1.69 | -$367k | -$480k |
+| c43 primary, FX + WTI (off ledger) | 19,214 | -0.125 | -7.39 | -$2.40M | -$2.44M |
+| c43 placebo 38.2% | 20,767 | -0.076 | -5.64 | -$1.58M | -$1.60M |
+
+Read: 0 passes; N 1,360. The model loses in every market and every year on both sets, is no better than its mirror
+(t -2.09), and is WORSE than each placebo: the deeper the limit, the larger the loss (38.2% < 50% < 61.8%), on futures
+and on FX + WTI alike. c43 "does not hold" (0 of 5 conditions). The loss is more than costs (futures median cost
+0.043 R against -0.078). This is the first OTE rule that passed the fidelity gate, so the mechanical 62% New York OTE,
+as far as his 16 examples pin it, is tested and has no edge; what the rule cannot carry is his discretion over which
+legs to take (about 870 fills in the 7 example weeks against his 20).
