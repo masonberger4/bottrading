@@ -672,3 +672,32 @@ independent trades). Batch parked as `cXX_ote_range_not_run.json`; Mase was aske
 ## What cycle 24 starts from
 - Mase 2026-12-03 00:25 UTC: layer everything at once (PD array, entry, exit, day of week, bias) instead of asking each
   layer for a gain before the next. Design a whole-stack cycle that keeps the multiple-testing count honest.
+
+## Cycle 24 (2026-12-03): OTE on a named dealing range, LOW POWER (table `oter`, D43 / D45)
+Batch `c24_ote_range_low_power.json`: 12 run, 0 pass, 0 kept (none possible). N = 414, bar 3.84. Mase 00:35 UTC: "Run
+it, labelled low power". The planted control fails on this table (t 3.2), so rows are counted and can only read
+"small" or "nothing". Entry = limits at 61.8 / 70.5 / 78.6% of the range, stop beyond its origin, exit at its other end.
+
+| id | range | trades | R after costs | t | vs mirrored | mk | yr | 2x costs | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|---|
+| H0305 | overnight, New York entries | 2,394 | -0.088 | -1.6 | -0.2 | 0/3 | 0/4 | -0.118 | -$210k | $210k |
+| H0306 | PLACEBO overnight 50% | 665 | -0.078 | -1.7 | -1.2 | 0/3 | 1/4 | -0.094 | -$52k | $54k |
+| H0307 | morning, afternoon entries | 543 | +0.034 | 0.4 | 0.1 | 2/3 | 2/4 | +0.008 | +$18k | $68k |
+| H0308 | PLACEBO morning 50% | 79 | -0.078 | -0.9 | -0.7 | 0/3 | 1/4 | -0.091 | -$6k | $9k |
+| H0309 | previous day | 1,006 | +0.042 | 0.5 | -0.4 | 2/3 | 3/4 | +0.027 | +$42k | $50k |
+| H0310 | PLACEBO previous day 50% | 249 | -0.010 | -0.2 | 0.0 | 2/3 | 2/4 | -0.016 | -$2k | $12k |
+| H0311 | previous week, swing | 273 | +0.124 | 0.9 | 0.3 | 2/3 | 2/4 | +0.117 | +$34k | $30k |
+| H0312 | PLACEBO previous week 50% | 71 | +0.126 | 1.0 | 1.0 | 3/3 | 2/4 | +0.122 | +$9k | $9k |
+| H0313 | Asian, London entries | 1,048 | -0.041 | -0.4 | 0.9 | 1/3 | 1/4 | -0.094 | -$43k | $171k |
+| H0314 | PLACEBO Asian 50% | 198 | +0.132 | 1.4 | 1.7 | 3/3 | 3/4 | +0.108 | +$26k | $12k |
+| H0315 | London, New York open entries | 677 | -0.239 | -2.2 | -1.6 | 0/3 | 1/4 | -0.283 | -$162k | $197k |
+| H0316 | PLACEBO London 50% | 75 | -0.116 | -0.8 | -0.6 | 0/3 | 1/4 | -0.134 | -$9k | $16k |
+
+Every range reads "nothing" under the rule written first: no OTE row reaches t 2, none beats the mirrored trade, and
+the three that are positive (morning, previous day, previous week) have t under 1. The overnight and London ranges
+lose. The weekly row's placebo does as well as its OTE levels. With cycle 17 (every leg) this closes the OTE entry as
+a stand-alone model on these markets; it remains one entry choice inside the stack grid.
+
+## What cycle 25 starts from
+- The stack grid (Mase approved 00:35 UTC; docs/plan_stack_grid_2026-12-03.md). Table `stack` (`stack.py`, D46). Slot
+  list, picking statistic, folds, null and pass rule in one commit, audited by the reviewer before any score.
