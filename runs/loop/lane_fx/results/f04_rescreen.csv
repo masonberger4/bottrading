@@ -1,0 +1,14 @@
+rule,kind,markets,trades_2019_22,trades_long_est,stored_net_2019_22,stored_t,stored_gross,cost_late,cost_early_2x,net_2005_15_if_gross_holds,net_2005_15_at_3x,pooled_size,se_long_indep,se_long_common,need50,need80,power,positive_2019_22_alone,beats_its_control_2019_22
+"previous day's range: one side run, trade to the other (c26, H0188 form)",ICT-concept,11,107545,351270,-0.0622,-4.77,0.0242,0.0864,0.1465,-0.1223,-0.1955,-0.1039,0.0085,0.0079,0.0159,0.0225,0.0,NO,t +2.00
+"New York OTE in ICT's order, 61.8% limit (c36)",ICT model,6,3976,13892,-0.1506,-4.43,-0.0364,0.1142,0.1879,-0.2243,-0.3183,-0.2032,0.0184,0.0178,0.0356,0.0505,0.0,NO,t -1.22
+"New York OTE on a displacement leg (c43, the fidelity-gate rule)",ICT model,6,19214,67133,-0.0993,-7.39,-0.0024,0.0969,0.1594,-0.1618,-0.2416,-0.1439,0.009,0.0087,0.0175,0.0248,0.0,NO,t -2.09
+"displacement close through a 240m / daily swing level, with it (c50)",ICT-concept,11,6552,21401,-0.011,-0.39,0.0215,0.0325,0.0551,-0.0336,-0.0611,-0.0267,0.0157,0.0146,0.0293,0.0415,0.0,NO,t -1.42
+"the same, daily candles only (c50 secondary)",ICT-concept,11,1027,3354,0.0471,0.86,0.0799,0.0328,0.0556,0.0243,-0.0035,0.0313,0.0302,0.0282,0.0563,0.08,0.187,yes,t -0.85
+Asian range: fade the first London run (c54),ICT-concept,11,3774,12327,-0.0456,-1.99,-0.0137,0.0319,0.0541,-0.0678,-0.0948,-0.061,0.0127,0.0119,0.0238,0.0338,0.0,NO,t -0.37
+"Asian range: London ran one side, toward the other from 05:00 (c54)",ICT-concept,11,8360,27306,-0.0209,-1.15,0.011,0.0319,0.0541,-0.0431,-0.0701,-0.0363,0.0101,0.0094,0.0188,0.0267,0.0,NO,t -0.66
+Asian range: the same from 08:30 New York (c54),ICT-concept,11,8361,27309,-0.0357,-1.89,-0.0038,0.0319,0.0541,-0.0579,-0.0849,-0.0511,0.0105,0.0098,0.0195,0.0277,0.0,NO,t -1.21
+"weekly draw: one side run by Tuesday's close, toward the other (c55)",ICT-concept,11,1444,4716,0.007,0.17,0.0191,0.0121,0.0205,-0.0014,-0.0117,0.0012,0.0222,0.0207,0.0415,0.0589,0.026,yes,t +0.27
+weekly draw read at Monday's close (c55 secondary),ICT-concept,11,1025,3348,-0.0155,-0.31,-0.0035,0.012,0.0203,-0.0238,-0.034,-0.0213,0.028,0.0262,0.0523,0.0743,0.002,NO,t +0.21
+12-month trend sign as the weekly side (c57),ICT-concept,11,2260,7382,0.0028,0.11,0.0089,0.0061,0.0103,-0.0014,-0.0066,-0.0001,0.0143,0.0133,0.0267,0.0379,0.022,yes,t +0.56
+"dollar reversal around the fixes, four windows (F1)",ICT-concept,7,28937,107410,-0.021,-2.8,0.0145,0.0355,0.0523,-0.0378,-0.0639,-0.0333,0.0039,0.0039,0.0078,0.011,0.0,NO,t +1.67
+"the same, Tokyo fix windows only (F1 secondary)",ICT-concept,7,14530,53933,-0.0132,-1.71,0.0223,0.0355,0.0523,-0.03,-0.0561,-0.0255,0.004,0.004,0.008,0.0113,0.0,NO,t +1.17

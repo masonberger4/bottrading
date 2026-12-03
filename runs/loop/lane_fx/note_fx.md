@@ -198,3 +198,60 @@ Read:
   reads the candidate on 2019-22 and quote that figure beside it.
 
 Standing after both screens: NO candidate qualifies on 2019-22 or on 2005-15 plus 2019-22. Lane registry 4 rows.
+
+## F4 re-screen of the stored rules on the longer choosing period (`fx_power4.py`, `results/f04_rescreen.csv`), part 3
+
+Asked by the coordinator (2026-12-03 07:10 UTC) after the ruling above: ICT first taught forex, so put the ICT-model
+and ICT-concept rules that came closest on these markets in 2019-22 through the power line on 2005-15 plus 2019-22
+before anything is built. A screen, not a score: no rule was built on 2005-15 and no mean or sign of any 2005-15 trade
+was computed. From the bars (through `fx_data_long.load_choose`) only two things were read: usable sessions a market
+and period (a count) and the median 20-session mean daily range (a spread). Everything else is the stored, reviewed
+2019-22 result files.
+
+Every rule ever scored on these markets is in the table (13 rows from c26, c36, c43, c50, c54, c55, c57 and F1). The
+size put against the longer period's standard error is the stored reading itself, as the reviewer's rule asks: 2019-22
+net as stored, and for 2005-15 the stored GROSS less that period's cost (2x, reviewer-accepted; 3x beside it; in R the
+2x is softened or sharpened by the period's daily range, which was 1.2 to 1.5 times today's on most pairs, about the
+same on gold, silver and GBPUSD, and 0.7 times on oil). That is the kindest assumption that uses no new data: nothing
+decayed before costs. Power = chance of t 2 on the pooled periods (normal approximation, one cluster a date, every
+market on a date in one cluster).
+
+| rule | kind | stored 2019-22 net R (t) | stored gross R | 2005-15 net if the gross holds, 2x / 3x costs | pooled size | se, longer period | needed for 50% / 80% | power | positive in 2019-22 alone | against its control 2019-22 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| previous day's range: one side run, trade to the other (c26, H0188 form) | ICT-concept | -0.062 (-4.77) | +0.024 | -0.122 / -0.196 | -0.104 | 0.0079 | 0.016 / 0.022 | 0% | NO | t +2.00 |
+| New York OTE in ICT's order, 61.8% limit (c36) | ICT model | -0.151 (-4.43) | -0.036 | -0.224 / -0.318 | -0.203 | 0.0178 | 0.036 / 0.051 | 0% | NO | t -1.22 |
+| New York OTE on a displacement leg (c43, the fidelity-gate rule) | ICT model | -0.099 (-7.39) | -0.002 | -0.162 / -0.242 | -0.144 | 0.0087 | 0.018 / 0.025 | 0% | NO | t -2.09 |
+| displacement close through a 240m / daily swing level, with it (c50) | ICT-concept | -0.011 (-0.39) | +0.021 | -0.034 / -0.061 | -0.027 | 0.0146 | 0.029 / 0.042 | 0% | NO | t -1.42 |
+| the same, daily candles only (c50 secondary) | ICT-concept | +0.047 (+0.86) | +0.080 | +0.024 / -0.004 | +0.031 | 0.0282 | 0.056 / 0.080 | 19% | yes | t -0.85 |
+| Asian range: fade the first London run (c54) | ICT-concept | -0.046 (-1.99) | -0.014 | -0.068 / -0.095 | -0.061 | 0.0119 | 0.024 / 0.034 | 0% | NO | t -0.37 |
+| Asian range: London ran one side, toward the other from 05:00 (c54) | ICT-concept | -0.021 (-1.15) | +0.011 | -0.043 / -0.070 | -0.036 | 0.0094 | 0.019 / 0.027 | 0% | NO | t -0.66 |
+| Asian range: the same from 08:30 New York (c54) | ICT-concept | -0.036 (-1.89) | -0.004 | -0.058 / -0.085 | -0.051 | 0.0098 | 0.019 / 0.028 | 0% | NO | t -1.21 |
+| weekly draw: one side run by Tuesday's close, toward the other (c55) | ICT-concept | +0.007 (+0.17) | +0.019 | -0.001 / -0.012 | +0.001 | 0.0207 | 0.042 / 0.059 | 3% | yes | t +0.27 |
+| weekly draw read at Monday's close (c55 secondary) | ICT-concept | -0.015 (-0.31) | -0.004 | -0.024 / -0.034 | -0.021 | 0.0262 | 0.052 / 0.074 | 0% | NO | t +0.21 |
+| 12-month trend sign as the weekly side (c57) | ICT-concept | +0.003 (+0.11) | +0.009 | -0.001 / -0.007 | -0.000 | 0.0133 | 0.027 / 0.038 | 2% | yes | t +0.56 |
+| dollar reversal around the fixes, four windows (F1) | ICT-concept | -0.021 (-2.80) | +0.015 | -0.038 / -0.064 | -0.033 | 0.0039 | 0.008 / 0.011 | 0% | NO | t +1.67 |
+| the same, Tokyo fix windows only (F1 secondary) | ICT-concept | -0.013 (-1.71) | +0.022 | -0.030 / -0.056 | -0.025 | 0.0040 | 0.008 / 0.011 | 0% | NO | t +1.17 |
+
+Sessions: FX pairs 2,659 to 2,843 in 2005-15 against 1,037 in 2019-22 (3.7 times the stored sample in all); gold and
+silver about 1,730 (2.7 times); WTI and Brent about 1,320 (2.3 times). So the longer period halves the standard
+errors (0.52 times on FX) and a rule needs a true net size of about its stored 2019-22 standard error to reach 50%.
+
+Read:
+- NOTHING reaches 50%. Ten of 13 stored rows are negative after costs on 2019-22, so they fail D83's requirement 3
+  ("positive in each period on its own") before any new bar is read, exactly as candidate 5 did; at 2x early costs
+  their assumed 2005-15 size is more negative still.
+- The three rows that are positive after costs on 2019-22 are all inside noise there (t 0.11 to 0.86): the 12-month
+  trend sign 2%, the weekly draw 3% (its placebo scored higher), and the daily-candle continuation 19%. That last one
+  is a secondary of c50, sits BELOW its own same-side random-entry control (+0.047 against +0.093, t -0.85) and is
+  negative at 3x costs in 2005-15, so its +0.047 is drift picked up by any entry on that side, not the rule.
+- Rules the coordinator named that have NO stored row on these markets: the 15-minute array family (H0100 type) and
+  London-session PD array entries were only ever run on ES / NQ / YM. The nearest stored size is that family's about
+  0.8 bp a trade before costs (cycle 60, stage2_note.md), against a round trip of 0.8 to 1.5 bp on the FX pairs today
+  and twice that in 2005-15: net below zero in both periods at that size, so no power line clears. Building them on
+  FX would be a new build with no reading and no published size, not a re-screen.
+- The gross column says the same thing as known-edges PR #264: where anything is there before costs on these
+  markets it is 0.01 to 0.02 R (F1's Tokyo windows, t 2.89 before costs), under a cost of 0.03 to 0.04 R a trade today
+  and about 0.05 R in 2005-15. More years shrink the error bars; they do not change which side of the cost the size is.
+
+Standing: NO stored ICT rule qualifies for a build on 2005-15 plus 2019-22. Lane registry stays 4 rows; nothing
+scored; looks 3 of 5; 2016-18 and 2023-26 untouched.
