@@ -1,0 +1,35 @@
+{
+ "cycle": 56,
+ "stage": 2,
+ "table": "closefade",
+ "design": "D77",
+ "plant_share": 0.75,
+ "low_power": true,
+ "label": "ICT-concept rule, not an ICT model, no fidelity count (coordinator D72). HOLDOUT LOOK 3 OF 5: approved ONCE by the coordinator 2026-12-03 06:16 UTC (confirmed to the reviewer directly) as one counted row on 2016-18 only, no 2023-26 look attached.",
+ "selected": "SELECTED AFTER SEEING H1301 (cycle 52, pd_close, 'with yesterday's close location'): t -2.11 on 2019-22, one of eight rows in that batch; about one in three such batches shows a row beyond t 2 on one side or the other by chance alone. This row is its mirror, so its 2019-22 figure is quoted as selected and decides nothing.",
+ "written": "2026-12-03 06:23 UTC, before any mean or sign of any row of this table was seen in either period (seen: row counts, gate 0 on r_b, and `power`: counts and day-clustered standard errors only). POWER: 2016-18 primary 1,232 trades on 559 days, se 0.039 R, so +0.079 R reaches t 2; placebo 1,241 trades, se 0.042. 2019-22: 1,860 trades on 799 days, se 0.047. Known from cycle 52 and quoted as selected: H1301, the opposite side on the same 2019-22 days, was -0.082 R net at t -2.11, t -1.76 against its coin flip (so this row will be near +0.06 R there; it decides nothing).",
+ "what": "closefade.py docstring. Yesterday (the 18:00-17:00 session before the entry's) closed in the top quarter of its own range: SHORT at the 09:30 open; bottom quarter: long. Stop 0.5% of price, no target, flat 15:59 (r_a, side.py's trade and side.py's build loop with the side flipped). Control = the same trade with the side by coin flip. Placebo = the same with the close location of the session before yesterday. The table holds these two types only and no bar from 2023 on, so no other rule's 2016-18 rows and no 2023-26 row can be read, printed or saved by the score. low_power is set because gate 0's planted control (r_b, t 3.07 at share 0.75, random flat at t -0.49) is under the ledger bar on this small table: the two 2019-22 rows are counted and can only end as fail, which is right for a selected description.",
+ "rule": {
+  "t_min": 2.0,
+  "t_ctl_min": 2.0,
+  "yrs_min": 2,
+  "placebo_gap": 0.05
+ },
+ "pass_rule": "TWO counted ledger rows on 2019-22 (N 1,405 -> 1,407; D72 rules tried 20 -> 22), both description only. THE TEST is the primary on 2016-18, read ONCE, written to the ledger as an 'extra' row (looks 2 -> 3 of 5). It HOLDS only if ALL are met on 2016-18: net R above zero with a day-clustered t of at least 2.0; beats the coin-flip side at t 2.0; positive at twice the costs; positive on 3 of 3 markets; positive in at least 2 of 3 years; at least 0.05 R better than its placebo on 2016-18; and the ledger's own look rule (gate 4). If it holds, the runner only reports to the coordinator, who decides on any 2023-26 question; nothing is traded, layered or sliced before that. If it does not hold, pd_close is retired in BOTH directions. No slicing by market, year, weekday or quarter either way.",
+ "hypotheses": [
+  {
+   "name": "yesterday closed in the top / bottom quarter of its range: AGAINST it at 09:30, held to the close (mirror of H1301, selected) [ICT-concept rule, not an ICT model, no fidelity count]",
+   "source": "mirror of H1301; next-day reversal after a close at the extreme of the range",
+   "parent": "",
+   "query": "type == 'pd_close_fade'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "PLACEBO: the same with the close location of the session before yesterday [ICT-concept rule, not an ICT model, no fidelity count]",
+   "source": "placebo: shifted day",
+   "parent": "",
+   "query": "type == 'pd2_close_fade'",
+   "outcome": "r_a"
+  }
+ ]
+}
