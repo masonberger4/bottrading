@@ -4,7 +4,7 @@
  "table": "oter",
  "plant_share": 0.75,
  "low_power": true,
- "written": "2026-12-03 03:2x UTC, before any mean of r_i / r_j was seen (only scaleout.py --power: counts and standard errors)",
+ "written": "2026-12-03 03:07 UTC, before any mean of r_i / r_j was seen (only scaleout.py --power: counts and standard errors)",
  "pass_rule": "LOW POWER (D45): the planted control fails on this table (t 3.17 against a bar of 4.12 at plant_share 0.75; random levels t -0.30), so no row can be a pass or a keep and no look outside 2019-22 follows. EXIT ONLY: the events, fills and first stops are the tables' own (cycles 17 and 24); only the exit changes (scaleout.py, D57, tests/test_loop_scaleout.py). Both stop readings are counted tries. Comparison row (already in the ledger, not re-counted): the same fills with all out at the leg's end (r_a). Called 'small, not provable' if positive after costs with t >= 2, positive at twice the costs, on 3/3 markets and at least 3/4 years and beats the mirrored trade at t >= 2; otherwise 'nothing'. POWER: 773 fills on 431 days in 2019-22, standard error r_a 0.051 R, r_i and r_j 0.069 R: an edge of 0.05 R gives t 0.7; nothing under about 0.28 R can reach the counted bar. 2 counted tries.",
  "hypotheses": [
   {
