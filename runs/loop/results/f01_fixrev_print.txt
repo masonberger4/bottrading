@@ -1,0 +1,25 @@
+primary   dollar reversal around the fixes, all four w n  28937 dates 1041 R -0.021 t -2.80 gross +0.015 (t +1.94) coin -0.036 vs coin t +1.67 mk 1/7 yr 0/4 2x -0.057 $-608,618 dd $-653,027
+          by window, net: {'post_l': -0.0438, 'post_t': -0.0125, 'pre_e': -0.0142, 'pre_t': -0.014} gross: {'post_l': -0.0082, 'post_t': 0.023, 'pre_e': 0.0214, 'pre_t': 0.0216}
+placebo   PLACEBO: long the dollar between the ECB and n   7256 dates 1037 R -0.018 t -0.91 gross +0.017 (t +0.87) coin -0.045 vs coin t +1.07 mk 2/7 yr 1/4 2x -0.054 $-132,120 dd $-219,288
+          by window, net: {'e_l': -0.0182} gross: {'e_l': 0.0174}
+secondary Tokyo fix: long the dollar before, short aft n  14530 dates 1041 R -0.013 t -1.71 gross +0.022 (t +2.89) coin -0.025 vs coin t +1.17 mk 3/7 yr 1/4 2x -0.049 $-192,449 dd $-246,735
+          by window, net: {'post_t': -0.0125, 'pre_t': -0.014} gross: {'post_t': 0.023, 'pre_t': 0.0216}
+secondary Europe fixes: long the dollar before the ECB n  14407 dates 1037 R -0.029 t -2.28 gross +0.007 (t +0.53) coin -0.048 vs coin t +1.24 mk 1/7 yr 0/4 2x -0.065 $-416,169 dd $-457,831
+          by window, net: {'post_l': -0.0438, 'pre_e': -0.0142} gross: {'post_l': -0.0082, 'pre_e': 0.0214}
+VERDICT (primary): nothing
+NOT MET: net R above zero with a date-clustered t of at least 2.0
+NOT MET: beats the coin-flip side at the same entries at t 2.0
+NOT MET: positive at twice the costs
+NOT MET: positive on at least 5 of 7 pairs
+NOT MET: positive in at least 3 of 4 years
+NOT MET: positive after costs in at least 3 of its windows
+NOT MET: at least 0.02 R better than its placebo
+wrote /home/user/bottrading/runs/loop/results/f01_fixrev_result.json
+DISCLOSURE coin flip of the primary, gross R -0.0009 (t -0.15); real gross +0.015
+DISCLOSURE pair-windows by test (before the 20-session range test):
+        built  entry late  exit early  no bars  under half the minutes
+e_l      7256           0           3       28                       0
+post_l   7155           0         104       28                       0
+post_t   7267           2          14        4                       0
+pre_e    7252           6          14       15                       0
+pre_t    7263          16           1        6                       1

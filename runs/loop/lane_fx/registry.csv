@@ -1,1 +1,5 @@
 id,date,cycle,design,table,role,query,period,trades,r_net,t,verdict
+FX0001,2026-12-03,F1,DF1,fx_fixrev,primary,"type in ['pre_t', 'post_t', 'pre_e', 'post_l']",discovery,28937,-0.021,-2.8,nothing
+FX0002,2026-12-03,F1,DF1,fx_fixrev,placebo,type == 'e_l',discovery,7256,-0.0182,-0.91,fail
+FX0003,2026-12-03,F1,DF1,fx_fixrev,secondary,"type in ['pre_t', 'post_t']",discovery,14530,-0.0132,-1.71,fail
+FX0004,2026-12-03,F1,DF1,fx_fixrev,secondary,"type in ['pre_e', 'post_l']",discovery,14407,-0.0289,-2.28,fail
