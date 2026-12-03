@@ -1,0 +1,38 @@
+{
+ "cycle": 21,
+ "stage": 2,
+ "table": "irl",
+ "plant_share": 0.1,
+ "written": "2026-12-03, before any result was seen",
+ "pass_rule": "Written before any result. The claim: the gap tap aimed at the swing beyond (H0272, +0.027 R) is a real but cost-sized edge, so it should be clearly positive where the stop is wide enough that $5 a side is a small share of risk, and on the neighbouring timeframes. A real row passes only if it is positive after costs with t >= 2, positive at twice the costs, on 3/3 markets and at least 3/4 years, and beats the mirrored trade at t >= 2. It is judged on R after costs and on the mirrored control, NOT on t_vs_rest against its thinner-stop parent (costs shrink in R as the stop widens, which is arithmetic, not edge) and not mainly on the placebo (the i2e placebo fills less often and later). The placebo row must not pass the same rule; if it does, the result says wide stops, not gaps. A look outside 2019-22 would be asked for only on a gate 1 pass or a keep that meets this whole rule; the reviewer's estimate is that these counts need about 0.14 R to clear the counted bar, so a row at +0.03 to +0.05 R is recorded as 'small, not provable' and not extended by slicing. No row has 'needs': the thin-stop base losing to costs is the premise, not a reason to skip. Parent ids: H0272 / H0273 / H0276 / H0277 (cycle 20).",
+ "hypotheses": [
+  {
+   "name": "15m gap tap to the swing beyond, stop at least 0.15% of price",
+   "source": "Mase 2026-12-02 23:53 UTC and ICT (2022 Mentorship): price moves from internal range liquidity (fair value gaps) to external range liquidity (swing highs / lows) and back",
+   "parent": "H0272",
+   "query": "tf == '15m' and type == 'i2e' and risk_a_pct >= 0.15",
+   "outcome": "r_a"
+  },
+  {
+   "name": "PLACEBO 15m made-up gap, stop at least 0.15% of price",
+   "source": "placebo: the same trade at a moved gap / made-up level; should NOT do as well if the real level matters",
+   "parent": "H0273",
+   "query": "tf == '15m' and type == 'i2e_pl' and risk_a_pct >= 0.15",
+   "outcome": "r_a"
+  },
+  {
+   "name": "60m gap tap to the swing beyond, stop at least 0.15% of price",
+   "source": "Mase 2026-12-02 23:53 UTC and ICT (2022 Mentorship): price moves from internal range liquidity (fair value gaps) to external range liquidity (swing highs / lows) and back",
+   "parent": "H0276",
+   "query": "tf == '60m' and type == 'i2e' and risk_a_pct >= 0.15",
+   "outcome": "r_a"
+  },
+  {
+   "name": "PLACEBO 60m made-up gap, stop at least 0.15% of price",
+   "source": "placebo: the same trade at a moved gap / made-up level; should NOT do as well if the real level matters",
+   "parent": "H0277",
+   "query": "tf == '60m' and type == 'i2e_pl' and risk_a_pct >= 0.15",
+   "outcome": "r_a"
+  }
+ ]
+}
