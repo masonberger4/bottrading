@@ -7,6 +7,8 @@ the CFD is not a stand-in for array rules and no array rule is scored on 2010-15
     python3 runs/loop/cfd_gate.py selftest         # the light context and liquidity-target code equal the stored tables (futures)
     python3 runs/loop/cfd_gate.py build overlap    # events.build unchanged, on SPXUSD / NSXUSD 2019-22 (as ES / NQ)
     python3 runs/loop/cfd_gate.py gate             # the comparison below; prints PASS / FAIL per line
+    python3 runs/loop/cfd_gate.py build thin       # A5: SPXUSD 2019-22 thinned to the 2012-13 pattern of missing minutes
+    python3 runs/loop/cfd_gate.py gate thin        # the same comparison with the thinned SPXUSD table
     python3 runs/loop/cfd_gate.py build early      # 2010-15 tables: ONLY after the gate passes and the reviewer says go
 
 TOLERANCE, written and pushed before `build overlap` or `gate` is run (constants TOL below). Rows: 2019-01-10 to
@@ -24,6 +26,19 @@ TOLERANCE, written and pushed before `build overlap` or `gate` is run (constants
     B1 count ratio between 0.80 and 1.25, ES + NQ pooled.   B2 r_l before costs: |CFD - futures| <= 0.04 R.
  Gate = A1, A2 and A3 all hold. If the gate fails, neither the H0100-family row nor the H0188 row is scored on 2010-15.
  The H0188 check also needs B1 and B2.
+
+ADDED on the reviewer's ruling (2026-12-03 07:25 UTC), pushed before `gate` was first run; TOL itself is unchanged:
+ A3b the row that will be scored on 2010-15 is the family base (H0065's query, no release-day layer: there is no
+     NFP / CPI calendar before 2016), so the gate also needs Q_BASE r_b before costs, ES + NQ, within 0.015 R.
+     Gate = A1, A2, A3 and A3b.
+ A5  SPXUSD has 356-388 of 390 regular-session bars on a median 2010-15 day; the 2019-22 file is 98.5% complete. So the
+     2019-22 SPXUSD bars are THINNED to the early pattern and the gate must hold again (A1, A2, A3, A3b with the thinned
+     SPXUSD table and the unthinned NSXUSD table, which is as dense in 2010-15 as in 2019-22). Method, fixed here before
+     it runs: for each calendar date of the 2019-22 file, in date order, draw one SPXUSD calendar date of 2012-2013
+     (the two sparsest years) with the same day of the week, numpy default_rng(62), uniform; keep only the bars whose
+     minute of the day has a bar on the drawn date. Donor dates include the days with under 300 bars. If A5 fails,
+     SPXUSD is dropped from every 2010-15 row and the power is redone on NSXUSD alone.
+ No day is dropped from any 2010-15 table for its bar count.
 
 What differs by construction and is NOT tuned away: CFD bid quotes with no volume; a price near the cash index; no
 bars 16:15-18:00; minutes with no quote are missing (SPXUSD 2010-15 has 356-388 of 390 regular-session bars on a
@@ -54,8 +69,36 @@ A, Z = "2019-01-10", "2022-12-30"
 PROMOTED = ("breaker", "ifvg", "fvg")
 
 
+THIN_SEED, THIN_YEARS = 62, (2012, 2013)
+
+
+def thin(df: pd.DataFrame) -> pd.DataFrame:
+    """A5: keep, on each calendar date, only the minutes of the day that have a bar on a drawn 2012-13 SPXUSD date of the
+    same weekday."""
+    donor = FL.load("SPXUSD")
+    donor = donor[donor.index.year.isin(THIN_YEARS)]
+    dd = donor.index.tz_localize(None).normalize()
+    dmod = (donor.index.hour * 60 + donor.index.minute).to_numpy()
+    have = {d: np.isin(np.arange(1440), dmod[(dd == d)]) for d in dd.unique()}
+    pool = {w: sorted(d for d in have if d.dayofweek == w) for w in range(7)}
+    rng = np.random.default_rng(THIN_SEED)
+    td = df.index.tz_localize(None).normalize()
+    tmod = (df.index.hour * 60 + df.index.minute).to_numpy()
+    keep = np.zeros(len(df), bool)
+    for d in td.unique().sort_values():
+        m = np.flatnonzero(td == d)
+        cand = pool[d.dayofweek]
+        if not cand:
+            continue
+        keep[m] = have[cand[int(rng.integers(len(cand)))]][tmod[m]]
+    return df[keep]
+
+
 def cfd_frame(sym: str, which: str) -> pd.DataFrame:
-    df = FL.load_overlap(PAIRS[sym]) if which == "overlap" else FL.load(PAIRS[sym])
+    df = FL.load(PAIRS[sym]) if which == "early" else FL.load_overlap(PAIRS[sym])
+    if which == "thin":
+        assert sym == "ES"
+        df = thin(df)
     y = df.index.year
     assert not (((y >= 2016) & (y <= 2018)) | (y >= 2023)).any(), "sealed years loaded"
     return df[["open", "high", "low", "close"]]
@@ -127,11 +170,11 @@ def matched_stop(df1: pd.DataFrame, ev: pd.DataFrame, ratio: pd.Series) -> np.nd
 
 
 def build(which: str) -> None:
-    assert which in ("overlap", "early")
+    assert which in ("overlap", "thin", "early")
     folder = OUT / which
     folder.mkdir(parents=True, exist_ok=True)
     real_load = E.load
-    for sym in PAIRS:
+    for sym in (["ES"] if which == "thin" else PAIRS):
         df1 = cfd_frame(sym, which)
         E.load = lambda s, _df=df1: _df          # events.build unchanged: only the bars differ
         try:
@@ -140,7 +183,7 @@ def build(which: str) -> None:
             E.load = real_load
         keep = ev["tf"].isin(["15m"]) & ev["type"].isin(PROMOTED)
         ev = ev[keep].reset_index(drop=True)
-        ctx = light_ctx(df1, ev, calendar=(which == "overlap"))
+        ctx = light_ctx(df1, ev, calendar=(which != "early"))
         ev["r_l"], ev["rr_l"] = liq_target(df1, ev)
         ev.to_parquet(folder / f"events_{sym}.parquet")
         ctx.to_parquet(folder / f"ctx_{sym}.parquet")
@@ -167,13 +210,14 @@ def _load(folder: Path, sym: str) -> pd.DataFrame:
     return ev[(ev["date"] >= A) & (ev["date"] <= Z)]
 
 
-def gate() -> None:
+def gate(which: str = "overlap") -> None:
     ok_gate, ok_b = True, True
+    print(f"gate on the {which} tables" + (" (SPXUSD thinned, NSXUSD as built)" if which == "thin" else ""))
     fut, cfd = {}, {}
     for sym in PAIRS:
         fut[sym] = _load(T.OUT, sym)                     # liq table = the same array rows as the arrays table, plus r_l
         fut[sym] = fut[sym][(fut[sym]["tf"] == "15m") & fut[sym]["type"].isin(PROMOTED)]
-        cfd[sym] = _load(OUT / "overlap", sym)
+        cfd[sym] = _load(OUT / (which if sym == "ES" else "overlap"), sym)
         f, c = fut[sym].query(Q_BASE + " and ctrl == 0"), cfd[sym].query(Q_BASE + " and ctrl == 0")
         ratio = len(c) / len(f)
         a1 = TOL["count_lo"] <= ratio <= TOL["count_hi"]
@@ -199,20 +243,27 @@ def gate() -> None:
     print(f"A3 H0100 query, r_b before costs, ES + NQ: futures {rf:+.4f} R ({nf}), CFD {rc:+.4f} R ({nc}), difference {rc - rf:+.4f}: {'PASS' if a3 else 'FAIL'} (tolerance {TOL['rb_abs']})")
     for sym in PAIRS:
         print(f"   {sym}: futures {mean(fut[sym], Q_H0100, 'r_b')[0]:+.4f}, CFD {mean(cfd[sym], Q_H0100, 'r_b')[0]:+.4f}")
+    (rf0, nf0), (rc0, nc0) = mean(F, Q_BASE, "r_b"), mean(C, Q_BASE, "r_b")
+    a3b = abs(rc0 - rf0) <= TOL["rb_abs"]
+    ok_gate &= a3b
+    print(f"A3b base query (H0065), r_b before costs, ES + NQ: futures {rf0:+.4f} R ({nf0}), CFD {rc0:+.4f} R ({nc0}), difference {rc0 - rf0:+.4f}: {'PASS' if a3b else 'FAIL'} (tolerance {TOL['rb_abs']})")
+    for sym in PAIRS:
+        print(f"   {sym}: futures {mean(fut[sym], Q_BASE, 'r_b')[0]:+.4f}, CFD {mean(cfd[sym], Q_BASE, 'r_b')[0]:+.4f}")
     # not gated: the CFD stop at the futures stop's share of the traded price
     ms = []
     for sym in PAIRS:
         fl = E.load(sym)["close"]
         fl = fl[(fl.index.hour * 60 + fl.index.minute) == 959]
-        cl = cfd_frame(sym, "overlap")["close"]
+        cframe = cfd_frame(sym, which if sym == "ES" else "overlap")
+        cl = cframe["close"]
         cl = cl[(cl.index.hour * 60 + cl.index.minute) == 959]
         k = (pd.Series(fl.to_numpy(), index=fl.index.tz_localize(None).normalize()) / pd.Series(cl.to_numpy(), index=cl.index.tz_localize(None).normalize())).dropna().shift(1)
         c = cfd[sym].query(Q_H0100 + " and ctrl == 0")
-        ms.append(matched_stop(cfd_frame(sym, "overlap"), c, k))
+        ms.append(matched_stop(cframe, c, k))
     ms = np.concatenate(ms)
     print(f"   not gated, CFD stop at the futures stop's share of the traded price: {np.nanmean(ms):+.4f} R ({int(np.isfinite(ms).sum())})")
-    (rfc, _), (rcc, _) = mean(F, Q_H0100, "r_b", 1), mean(C, Q_H0100, "r_b", 1)
-    print(f"A4 random-level control, r_b before costs: futures {rfc:+.4f} R, CFD {rcc:+.4f} R (printed, not gated)")
+    (rfc, _), (rcc, _) = mean(F, Q_BASE, "r_b", 1), mean(C, Q_BASE, "r_b", 1)
+    print(f"A4 random-level control of the base query, r_b before costs: futures {rfc:+.4f} R, CFD {rcc:+.4f} R (printed, not gated)")
     (lf, n1), (lc, n2) = mean(F, Q_H0188, "r_l"), mean(C, Q_H0188, "r_l")
     b1 = TOL["count_lo"] <= n2 / n1 <= TOL["count_hi"]
     b2 = abs(lc - lf) <= TOL["rl_abs"]
@@ -221,12 +272,14 @@ def gate() -> None:
     print(f"B2 r_l before costs: futures {lf:+.4f} R, CFD {lc:+.4f} R, difference {lc - lf:+.4f}: {'PASS' if b2 else 'FAIL'} (tolerance {TOL['rl_abs']})")
     (lfc, _), (lcc, _) = mean(F, Q_H0188, "r_l", 1), mean(C, Q_H0188, "r_l", 1)
     print(f"   random-level control r_l: futures {lfc:+.4f} R, CFD {lcc:+.4f} R (printed)")
-    print(f"GATE (A1, A2, A3): {'PASS' if ok_gate else 'FAIL'}.  H0188 extra (B1, B2): {'PASS' if ok_b else 'FAIL'}.")
+    print(f"GATE (A1, A2, A3, A3b): {'PASS' if ok_gate else 'FAIL'}.  H0188 extra (B1, B2): {'PASS' if ok_b else 'FAIL'}.")
 
 
 if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "build":
         build(sys.argv[2])
+    elif cmd == "gate":
+        gate(sys.argv[2] if len(sys.argv) > 2 else "overlap")
     else:
-        {"selftest": selftest, "gate": gate}[cmd]()
+        selftest()
