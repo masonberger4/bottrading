@@ -1,0 +1,108 @@
+rows 46388; plain trade reproduced: max |r - r_l| = 2.48e-13
+2019-22 H0188: 12436 trades, net +0.1567 R, t 3.56, $1,948,834, dd $-195,312, cost 0.023 R, median target 3.42 R
+
+1. how the trades end
+  target       16.9%  n  2106  mean gross +2.59 R  minutes held: median 156, quartiles 59-306
+  stop         50.4%  n  6262  mean gross -1.00 R  minutes held: median 81, quartiles 32-195
+  flat 15:59   32.7%  n  4068  mean gross +0.75 R  minutes held: median 260, quartiles 123-415
+
+2. the stopped trades: how fast, and how far they went the right way first
+  stopped within minutes: {0: '1%', 1: '1%', 5: '4%', 15: '13%', 30: '24%', 60: '41%', 120: '62%'}
+  best price before the stop: {'>=0.25R': '73%', '>=0.5R': '49%', '>=1.0R': '23%', '>=1.5R': '11%'}
+
+3. the winners (target hit): how far they went against the trade first
+  worst price before the target: {'<=-0.25R': '62%', '<=-0.5R': '34%', '<=-0.75R': '13%', '<=-0.9R': '5%'}
+  minutes to target: {10: '23', 25: '59', 50: '156', 75: '306', 90: '449'}
+  winners still under water (close < 0) at minute: {5: '36%', 15: '32%', 30: '28%', 60: '23%', 120: '17%'}
+
+4. value of holding against value of getting out, by where the trade is at minute N (still open; net R)
+   out now = the close then, less costs; hold = what the plain trade went on to make. An exit helps only where hold < out now.
+  minute 5: 97% still open
+    close -inf to -0.75 R: n    56  out now -0.838  hold -0.830  hold - out +0.008 (t +0.1)  later target 2% stop 93%
+    close -0.75 to -0.50 R: n   294  out now -0.623  hold -0.544  hold - out +0.079 (t +0.9)  later target 7% stop 84%
+    close -0.50 to -0.25 R: n   991  out now -0.370  hold -0.212  hold - out +0.158 (t +2.6)  later target 14% stop 68%
+    close -0.25 to +0.00 R: n  4008  out now -0.126  hold +0.050  hold - out +0.176 (t +3.6)  later target 15% stop 51%
+    close +0.00 to +0.25 R: n  4929  out now +0.071  hold +0.231  hold - out +0.160 (t +3.1)  later target 17% stop 45%
+    close +0.25 to +0.50 R: n  1157  out now +0.326  hold +0.429  hold - out +0.103 (t +1.3)  later target 21% stop 45%
+    close +0.50 to +1.00 R: n   546  out now +0.658  hold +1.022  hold - out +0.363 (t +3.3)  later target 30% stop 37%
+    close +1.00 to +inf R: n   134  out now +1.366  hold +1.531  hold - out +0.166 (t +0.8)  later target 44% stop 32%
+  minute 15: 92% still open
+    close -inf to -0.75 R: n    85  out now -0.855  hold -0.778  hold - out +0.077 (t +0.9)  later target 2% stop 86%
+    close -0.75 to -0.50 R: n   475  out now -0.624  hold -0.540  hold - out +0.084 (t +1.2)  later target 8% stop 79%
+    close -0.50 to -0.25 R: n  1274  out now -0.376  hold -0.259  hold - out +0.117 (t +2.2)  later target 11% stop 65%
+    close -0.25 to +0.00 R: n  3162  out now -0.138  hold +0.045  hold - out +0.183 (t +3.3)  later target 15% stop 51%
+    close +0.00 to +0.25 R: n  3608  out now +0.086  hold +0.253  hold - out +0.167 (t +3.0)  later target 17% stop 43%
+    close +0.25 to +0.50 R: n  1517  out now +0.336  hold +0.465  hold - out +0.129 (t +1.9)  later target 21% stop 38%
+    close +0.50 to +1.00 R: n   955  out now +0.669  hold +0.863  hold - out +0.194 (t +2.4)  later target 24% stop 33%
+    close +1.00 to +inf R: n   397  out now +1.468  hold +1.781  hold - out +0.314 (t +2.1)  later target 45% stop 27%
+  minute 30: 85% still open
+    close -inf to -0.75 R: n   157  out now -0.850  hold -0.902  hold - out -0.052 (t -1.0)  later target 3% stop 93%
+    close -0.75 to -0.50 R: n   601  out now -0.631  hold -0.604  hold - out +0.026 (t +0.5)  later target 4% stop 79%
+    close -0.50 to -0.25 R: n  1309  out now -0.377  hold -0.195  hold - out +0.182 (t +3.0)  later target 12% stop 60%
+    close -0.25 to +0.00 R: n  2475  out now -0.144  hold -0.011  hold - out +0.133 (t +2.4)  later target 14% stop 51%
+    close +0.00 to +0.25 R: n  2546  out now +0.090  hold +0.280  hold - out +0.190 (t +3.2)  later target 16% stop 39%
+    close +0.25 to +0.50 R: n  1495  out now +0.337  hold +0.549  hold - out +0.212 (t +3.0)  later target 21% stop 34%
+    close +0.50 to +1.00 R: n  1281  out now +0.678  hold +0.808  hold - out +0.130 (t +1.7)  later target 23% stop 31%
+    close +1.00 to +inf R: n   728  out now +1.519  hold +1.781  hold - out +0.262 (t +2.2)  later target 39% stop 24%
+  minute 60: 71% still open
+    close -inf to -0.75 R: n   146  out now -0.838  hold -0.806  hold - out +0.032 (t +0.5)  later target 3% stop 89%
+    close -0.75 to -0.50 R: n   558  out now -0.626  hold -0.483  hold - out +0.143 (t +2.3)  later target 7% stop 73%
+    close -0.50 to -0.25 R: n  1147  out now -0.385  hold -0.246  hold - out +0.139 (t +2.4)  later target 9% stop 59%
+    close -0.25 to +0.00 R: n  1603  out now -0.150  hold +0.062  hold - out +0.212 (t +3.3)  later target 13% stop 45%
+    close +0.00 to +0.25 R: n  1755  out now +0.091  hold +0.239  hold - out +0.148 (t +2.3)  later target 15% stop 39%
+    close +0.25 to +0.50 R: n  1167  out now +0.342  hold +0.480  hold - out +0.138 (t +1.8)  later target 18% stop 35%
+    close +0.50 to +1.00 R: n  1424  out now +0.688  hold +0.815  hold - out +0.127 (t +1.7)  later target 24% stop 30%
+    close +1.00 to +inf R: n  1054  out now +1.632  hold +1.868  hold - out +0.236 (t +2.1)  later target 37% stop 20%
+  minute 120: 54% still open
+    close -inf to -0.75 R: n   114  out now -0.848  hold -0.708  hold - out +0.140 (t +1.0)  later target 4% stop 85%
+    close -0.75 to -0.50 R: n   413  out now -0.633  hold -0.559  hold - out +0.074 (t +1.2)  later target 5% stop 72%
+    close -0.50 to -0.25 R: n   747  out now -0.386  hold -0.296  hold - out +0.089 (t +1.3)  later target 7% stop 59%
+    close -0.25 to +0.00 R: n   996  out now -0.150  hold +0.040  hold - out +0.190 (t +2.5)  later target 13% stop 45%
+    close +0.00 to +0.25 R: n  1158  out now +0.094  hold +0.290  hold - out +0.196 (t +2.7)  later target 16% stop 35%
+    close +0.25 to +0.50 R: n   911  out now +0.344  hold +0.574  hold - out +0.231 (t +2.6)  later target 20% stop 30%
+    close +0.50 to +1.00 R: n  1073  out now +0.693  hold +0.902  hold - out +0.209 (t +2.7)  later target 22% stop 23%
+    close +1.00 to +inf R: n  1248  out now +1.753  hold +1.916  hold - out +0.164 (t +1.7)  later target 31% stop 16%
+  minute 240: 33% still open
+    close -inf to -0.75 R: n    49  out now -0.860  hold -0.827  hold - out +0.033 (t +0.3)  later target 2% stop 86%
+    close -0.75 to -0.50 R: n   227  out now -0.636  hold -0.546  hold - out +0.090 (t +0.7)  later target 4% stop 67%
+    close -0.50 to -0.25 R: n   393  out now -0.393  hold -0.175  hold - out +0.218 (t +2.1)  later target 8% stop 50%
+    close -0.25 to +0.00 R: n   504  out now -0.155  hold -0.119  hold - out +0.035 (t +0.5)  later target 7% stop 46%
+    close +0.00 to +0.25 R: n   545  out now +0.092  hold +0.346  hold - out +0.254 (t +2.5)  later target 14% stop 30%
+    close +0.25 to +0.50 R: n   552  out now +0.342  hold +0.609  hold - out +0.266 (t +2.5)  later target 17% stop 27%
+    close +0.50 to +1.00 R: n   694  out now +0.703  hold +0.857  hold - out +0.154 (t +1.5)  later target 21% stop 22%
+    close +1.00 to +inf R: n  1161  out now +1.829  hold +2.018  hold - out +0.189 (t +2.0)  later target 31% stop 11%
+
+5. no follow-through: best price so far by minute N (still open)
+  minute 15, best so far -inf to +0.10 R: n  1660  out now -0.191  hold -0.064  later target 12%
+  minute 15, best so far +0.10 to +0.25 R: n  3722  out now -0.120  hold +0.086  later target 15%
+  minute 15, best so far +0.25 to +0.50 R: n  3214  out now +0.032  hold +0.151  later target 16%
+  minute 15, best so far +0.50 to +inf R: n  2877  out now +0.492  hold +0.673  later target 25%
+  minute 30, best so far -inf to +0.10 R: n  1085  out now -0.269  hold -0.153  later target 11%
+  minute 30, best so far +0.10 to +0.25 R: n  2710  out now -0.189  hold -0.002  later target 13%
+  minute 30, best so far +0.25 to +0.50 R: n  2827  out now -0.017  hold +0.155  later target 16%
+  minute 30, best so far +0.50 to +inf R: n  3970  out now +0.553  hold +0.708  later target 23%
+  minute 60, best so far -inf to +0.10 R: n   635  out now -0.332  hold -0.183  later target 9%
+  minute 60, best so far +0.10 to +0.25 R: n  1614  out now -0.255  hold -0.083  later target 11%
+  minute 60, best so far +0.25 to +0.50 R: n  2038  out now -0.060  hold +0.163  later target 16%
+  minute 60, best so far +0.50 to +inf R: n  4567  out now +0.624  hold +0.757  later target 22%
+
+6. a close back through the array (beyond its far edge) before the trade ends
+  far edge behind the entry, in R: median 0.14, share inside the stop (< 1 R): 96%
+  first 1m close through: 78% of trades (n 9738); close then -0.253 R gross; they went on to -0.094 R gross; later target 12%, stop 58%; share of all winners that had one: 55%
+  first 5m close through: 70% of trades (n 8747); close then -0.293 R gross; they went on to -0.129 R gross; later target 11%, stop 59%; share of all winners that had one: 46%
+
+7. break-even: trades that reach +X R and then come back to the entry before they end
+  reach +0.5 R (target further): 69% (n 8562); of those 70% come back to the entry; those end at +0.144 R gross (later target 14%, stop 50%); the rest end +1.845
+  reach +1.0 R (target further): 47% (n 5795); of those 47% come back to the entry; those end at +0.113 R gross (later target 10%, stop 51%); the rest end +2.171
+  reach +1.5 R (target further): 32% (n 4013); of those 31% come back to the entry; those end at +0.081 R gross (later target 9%, stop 56%); the rest end +2.483
+
+8. the same value-of-holding table for the random-level control rows (is any of this special to real arrays?)
+  control: 10507 trades, net +0.1323 R
+    minute 15, close -inf to -0.50: n   600  hold - out -0.023
+    minute 15, close -0.50 to +0.00: n  3505  hold - out +0.187
+    minute 15, close +0.00 to +0.50: n  4109  hold - out +0.169
+    minute 15, close +0.50 to +inf: n  1202  hold - out +0.274
+    minute 60, close -inf to -0.50: n   550  hold - out +0.082
+    minute 60, close -0.50 to +0.00: n  2081  hold - out +0.086
+    minute 60, close +0.00 to +0.50: n  2520  hold - out +0.175
+    minute 60, close +0.50 to +inf: n  2190  hold - out +0.253
