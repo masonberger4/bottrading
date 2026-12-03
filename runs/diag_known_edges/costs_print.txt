@@ -1,0 +1,41 @@
+rows 1271; cost a trade in R: median 0.023, 90th pct 0.024, max 0.419
+net:   mean R +0.002; positive 583; t >= 2: 99; t >= bar: 0
+gross: mean R +0.028; positive 862; t >= 2: 228; t >= bar: 13
+expected by chance with no edge anywhere: t >= 2 in 29 rows
+by table (rows, median cost R, mean net R, mean gross R, median se):
+         rows   cost    net  gross     se
+table                                    
+stack     846  0.023  0.009  0.032  0.031
+arrays    147  0.023 -0.028  0.010  0.019
+regime     27  0.023  0.109  0.133  0.118
+liq        22  0.023  0.085  0.109  0.040
+ote        21  0.027 -0.080 -0.051  0.029
+sweeps     18  0.023 -0.035 -0.013  0.029
+volume     16  0.023 -0.026 -0.003  0.015
+oter       14  0.020 -0.019  0.002  0.091
+irl        13  0.032 -0.025  0.004  0.037
+chain      11  0.057 -0.071 -0.015  0.124
+clock      11  0.023 -0.008  0.018  0.031
+pdrange    10  0.023  0.101  0.125  0.067
+exitsw     10  0.023  0.113  0.136  0.037
+irl2       10  0.022 -0.032 -0.006  0.037
+news       10  0.023 -0.000  0.028  0.064
+vol         9  0.023  0.082  0.105  0.029
+drange      9  0.023  0.050  0.073  0.062
+side        7  0.009 -0.001  0.008  0.039
+htft        7  0.023 -0.004  0.018  0.021
+lrb         7  0.143 -0.204 -0.054  0.029
+swing       7  0.010 -0.051 -0.043  0.050
+ccam        6  0.022 -0.026 -0.003  0.117
+sess        6  0.009  0.003  0.012  0.019
+ote_ny      6  0.043 -0.051 -0.013  0.046
+ote_ny3     5  0.046 -0.063 -0.021  0.021
+   id                                                                   name  table  events  r_net  gross      t  t_gross  bar verdict
+H0100                      15m promoted arrays + not an NFP / CPI / FOMC day    NaN   62165 0.0162 0.0391 1.9341 4.668106 3.66    fail
+H0115                    15m promoted arrays + no scheduled release that day    NaN   49830 0.0187 0.0417 1.9912 4.440270 3.68    fail
+H1269           H0188 exit: stop to the entry once the trade has been +1.0 R exitsw   12436 0.1304 0.1538 3.6278 4.278801 4.13    fail
+H1270           H0188 exit: stop to the entry once the trade has been +1.5 R exitsw   12436 0.1484 0.1718 3.6189 4.189535 4.13    fail
+H1264             H0188 exit: out at minute 30 if the close is under -0.50 R exitsw   12436 0.1561 0.1795 3.6124 4.153913 4.13    fail
+H1265 H0188 exit: out at minute 30 if the best price so far is under +0.10 R exitsw   12436 0.1395 0.1629 3.5496 4.145017 4.13    fail
+H0113             15m promoted arrays + dollar moving the other way (60 min)    NaN   37949 0.0283 0.0511 2.2892 4.133502 3.68    fail
+H1263             H0188 exit: out at minute 30 if the close is under -0.75 R exitsw   12436 0.1574 0.1809 3.5748 4.108522 4.13    fail
