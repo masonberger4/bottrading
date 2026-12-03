@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-03 00:37:18Z; target: dream_2026-12-03_plan-parallel-loops-and-loop-part-6.md; reason: On-resolve dream report (two threads); link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPB3PmfgavvnGbB63QQdnedD; status: open -->
+<!-- proposal by dreamer at 2026-12-03 00:37:18Z; target: dream_2026-12-03_plan-parallel-loops-and-loop-part-6.md; reason: On-resolve dream report (two threads); link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPB3PmfgavvnGbB63QQdnedD; status: closed (D5, R14, T7 applied 2026-12-03) -->
 # Dream report, on-resolve: "Plan parallel loops for each parameter" and "Run the strategy-improvement loop, part 6" (2026-12-03 00:42 UTC)
 | ID | Priority | File | What | Uplift |
 |---|---|---|---|---|
