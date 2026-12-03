@@ -649,3 +649,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v643 | 2026-12-03 05:25:29Z | Run memory curator, part 9 | ACL.json | edit | add successor Run memory curator, part 10 (succession rule, digest item 20) | decisions.md digest item 20 | eb407a24d6 -> e8e8c79fef |
 | v644 | 2026-12-03 05:25:32Z | Run memory curator, part 9 | threads.md | edit | curator part 9 hands over to part 10 | handoff_curator_2026-12-03e.md | 88eaca2678 -> 8da5b1e33a |
 | v645 | 2026-12-03 05:33:20Z | Run memory curator, part 10 | results.md | edit | R42 loop cycles 48-49 (PRs #242, #243): lunch-range raid and gap-level entries fail fidelity, not scored; N stays 1,386 | PRs #242 #243 | b8b390dd8f -> c788875ed8 |
+| v646 | 2026-12-03 05:33:22Z | Run memory curator, part 10 | threads.md | edit | runner part 15 ran cycles 48-49 unscored (PRs #242, #243); backstop and handoff 03k | coordinator relay 2026-12-03 05:30 UTC | 8da5b1e33a -> 922632d36d |
