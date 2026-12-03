@@ -3,9 +3,8 @@
   "writers": [
     "Mase",
     "coordinator",
-    "Update and tidy the project memory",
-    "Run memory curator, part 5",
-    "Run memory curator, part 6"
+    "Run memory curator, part 6",
+    "Run memory curator, part 7"
   ],
   "notes": {
     "removed 2026-11-16": "closed threads 'Organize project memory into folder' and 'Run memory curator' (Mase approved)",
@@ -13,6 +12,8 @@
     "removed 2026-12-02": "closed threads 'Run memory curator, part 2', 'part 3' and 'part 4' (Mase approved 2026-12-02 21:39 UTC)",
     "Run memory curator, part 5": "role: curator (successor to 'Update and tidy the project memory', same rules: factual status, results, data and lessons entries without approval; rules and decisions need Mase's approval in chat). Added 2026-12-02 via PR #137; Mase approved on a decision card at 22:52 UTC. Handoff /mnt/project-files/mentorship/handoff_curator_2026-12-02.md",
     "Run memory curator, part 6": "role: curator, successor to 'Run memory curator, part 5' (same rules: factual status, results, data and lessons entries without approval; rules and decisions need Mase's words in chat). Added 2026-12-03 by part 5 under Mase's succession rule of 2026-12-03 00:24 UTC (cmsg_01FAHERC1Lsrg2bYtrKuRHmPCgoQwgjzwZW9PYG7vVFYzo, decisions.md digest item 20). Handoff /mnt/project-files/mentorship/handoff_curator_2026-12-03.md",
-    "curator succession (Mase 2026-12-03 00:24 UTC)": "each curator successor named in the curator handoff takes over the writer entry without a new approval; the successor removes its predecessor once that thread is resolved (curator's reading). 'Update and tidy the project memory' and 'Run memory curator, part 5' can be removed by part 6 on that basis."
+    "removed 2026-12-03": "closed curator threads 'Update and tidy the project memory' and 'Run memory curator, part 5', removed by part 6 under the succession rule (decisions.md digest item 20)",
+    "Run memory curator, part 7": "role: curator, successor to 'Run memory curator, part 6' (same rules). Added 2026-12-03 by part 6 under Mase's succession rule of 2026-12-03 00:24 UTC (decisions.md digest item 20). Handoff /mnt/project-files/mentorship/handoff_curator_2026-12-03b.md",
+    "curator succession (Mase 2026-12-03 00:24 UTC)": "each curator successor named in the curator handoff takes over the writer entry without a new approval; the successor removes its predecessor once that thread is resolved (curator's reading). 'Run memory curator, part 6' can be removed by part 7 on that basis."
   }
 }
