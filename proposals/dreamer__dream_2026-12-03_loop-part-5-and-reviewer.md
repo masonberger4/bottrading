@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-03 00:14:23Z; target: dream_2026-12-03_loop-part-5-and-reviewer.md; reason: On-resolve dream report (two threads); link: cmsg_01FAHERC1Lsrg2bYtrKuRHmP6c6o2aqkKCMNdrp4Ymnw7y; status: open -->
+<!-- proposal by dreamer at 2026-12-03 00:14:23Z; target: dream_2026-12-03_loop-part-5-and-reviewer.md; reason: On-resolve dream report (two threads); link: cmsg_01FAHERC1Lsrg2bYtrKuRHmP6c6o2aqkKCMNdrp4Ymnw7y; status: closed (R13, T6, L5 applied 2026-12-03) -->
 # Dream report, on-resolve: "Run the strategy-improvement loop, part 5" and "Review each loop round and improve the design" (2026-12-03 00:20 UTC)
 | ID | Priority | File | What | Uplift |
 |---|---|---|---|---|
