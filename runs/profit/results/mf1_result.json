@@ -1,0 +1,1353 @@
+{
+ "prereg": "MF1 (effc0b6)",
+ "label": "SURVIVORS ONLY (funds that exist today)",
+ "window": "2010-13 + 2019-22 (judged); 2000-04 and 2005-09 (early rows)",
+ "rows": [
+  {
+   "name": "Held: the basket of funds, always in (benchmark)",
+   "days": 2014,
+   "years": 7.99,
+   "sharpe": 0.888,
+   "t": 2.51,
+   "t_nw": 1.57,
+   "usd_total": 112710,
+   "usd_year": 14103,
+   "dd": -79824,
+   "ann_ret_pct": 3.82,
+   "ann_vol_pct": 4.3,
+   "t_nw20": 1.38,
+   "sharpe_monthly": 0.522,
+   "sharpe 2010-13": 2.709,
+   "sharpe_monthly 2010-13": 1.465,
+   "mean_bp 2010-13": 2.744,
+   "sharpe 2019-22": 0.133,
+   "sharpe_monthly 2019-22": 0.08,
+   "mean_bp 2019-22": 0.29,
+   "usd_year_honest": 8305,
+   "dd_honest": -46993,
+   "capital_for_1k_honest": 217335,
+   "by_year_pct": {
+    "2010": 9.17,
+    "2011": 4.96,
+    "2012": 13.15,
+    "2013": 0.34,
+    "2019": 8.45,
+    "2020": 4.23,
+    "2021": 3.2,
+    "2022": -12.95
+   }
+  },
+  {
+   "name": "R21, no hold rule (the effect itself; not allowed to a retail account)",
+   "days": 2014,
+   "years": 7.99,
+   "sharpe": 3.038,
+   "t": 8.59,
+   "t_nw": 5.45,
+   "usd_total": 385488,
+   "usd_year": 48234,
+   "dd": -45285,
+   "ann_ret_pct": 5.58,
+   "ann_vol_pct": 1.84,
+   "t_nw20": 4.32,
+   "sharpe_monthly": 1.554,
+   "sharpe 2010-13": 4.879,
+   "sharpe_monthly 2010-13": 2.252,
+   "mean_bp 2010-13": 2.755,
+   "sharpe 2019-22": 1.944,
+   "sharpe_monthly 2019-22": 1.047,
+   "mean_bp 2019-22": 1.672,
+   "usd_year_honest": 24694,
+   "dd_honest": -23178,
+   "capital_for_1k_honest": 442620,
+   "by_year_pct": {
+    "2010": 9.45,
+    "2011": 4.24,
+    "2012": 11.56,
+    "2013": 2.47,
+    "2019": 5.19,
+    "2020": 10.43,
+    "2021": 3.1,
+    "2022": -1.85
+   }
+  },
+  {
+   "name": "R21, hold 30 / re-buy block 30 (JUDGED)",
+   "days": 2014,
+   "years": 7.99,
+   "sharpe": 2.1,
+   "t": 5.94,
+   "t_nw": 3.79,
+   "usd_total": 266375,
+   "usd_year": 33330,
+   "dd": -81634,
+   "ann_ret_pct": 3.86,
+   "ann_vol_pct": 1.84,
+   "t_nw20": 3.03,
+   "sharpe_monthly": 1.046,
+   "sharpe 2010-13": 3.233,
+   "sharpe_monthly 2010-13": 1.546,
+   "mean_bp 2010-13": 1.947,
+   "sharpe 2019-22": 1.334,
+   "sharpe_monthly 2019-22": 0.678,
+   "mean_bp 2019-22": 1.116,
+   "usd_year_honest": 16628,
+   "dd_honest": -40716,
+   "capital_for_1k_honest": 430952,
+   "by_year_pct": {
+    "2010": 7.19,
+    "2011": 1.76,
+    "2012": 9.18,
+    "2013": 1.45,
+    "2019": 4.94,
+    "2020": 10.18,
+    "2021": 1.69,
+    "2022": -5.56
+   }
+  },
+  {
+   "name": "R21, hold 60 / block 30",
+   "days": 2014,
+   "years": 7.99,
+   "sharpe": 2.087,
+   "t": 5.9,
+   "t_nw": 3.76,
+   "usd_total": 264765,
+   "usd_year": 33129,
+   "dd": -68614,
+   "ann_ret_pct": 4.27,
+   "ann_vol_pct": 2.05,
+   "t_nw20": 2.98,
+   "sharpe_monthly": 1.086,
+   "sharpe 2010-13": 2.921,
+   "sharpe_monthly 2010-13": 1.447,
+   "mean_bp 2010-13": 2.056,
+   "sharpe 2019-22": 1.471,
+   "sharpe_monthly 2019-22": 0.786,
+   "mean_bp 2019-22": 1.336,
+   "usd_year_honest": 17257,
+   "dd_honest": -35732,
+   "capital_for_1k_honest": 403776,
+   "by_year_pct": {
+    "2010": 8.58,
+    "2011": 1.6,
+    "2012": 10.45,
+    "2013": 0.05,
+    "2019": 4.95,
+    "2020": 11.64,
+    "2021": 2.41,
+    "2022": -5.54
+   }
+  },
+  {
+   "name": "R21, hold 90 / block 30",
+   "days": 2014,
+   "years": 7.99,
+   "sharpe": 2.375,
+   "t": 6.71,
+   "t_nw": 4.38,
+   "usd_total": 301346,
+   "usd_year": 37706,
+   "dd": -67597,
+   "ann_ret_pct": 5.26,
+   "ann_vol_pct": 2.21,
+   "t_nw20": 3.47,
+   "sharpe_monthly": 1.232,
+   "sharpe 2010-13": 3.484,
+   "sharpe_monthly 2010-13": 1.761,
+   "mean_bp 2010-13": 2.5,
+   "sharpe 2019-22": 1.65,
+   "sharpe_monthly 2019-22": 0.864,
+   "mean_bp 2019-22": 1.671,
+   "usd_year_honest": 19582,
+   "dd_honest": -35097,
+   "capital_for_1k_honest": 372543,
+   "by_year_pct": {
+    "2010": 9.32,
+    "2011": 3.18,
+    "2012": 10.64,
+    "2013": 2.02,
+    "2019": 6.76,
+    "2020": 12.91,
+    "2021": 2.97,
+    "2022": -5.79
+   }
+  },
+  {
+   "name": "R21, hold 30, no re-buy block",
+   "days": 2014,
+   "years": 7.99,
+   "sharpe": 1.913,
+   "t": 5.41,
+   "t_nw": 3.33,
+   "usd_total": 242739,
+   "usd_year": 30372,
+   "dd": -63405,
+   "ann_ret_pct": 4.47,
+   "ann_vol_pct": 2.34,
+   "t_nw20": 2.63,
+   "sharpe_monthly": 0.938,
+   "sharpe 2010-13": 3.934,
+   "sharpe_monthly 2010-13": 1.858,
+   "mean_bp 2010-13": 2.571,
+   "sharpe 2019-22": 0.862,
+   "sharpe_monthly 2019-22": 0.429,
+   "mean_bp 2019-22": 0.978,
+   "usd_year_honest": 14907,
+   "dd_honest": -31112,
+   "capital_for_1k_honest": 333424,
+   "by_year_pct": {
+    "2010": 9.67,
+    "2011": 2.98,
+    "2012": 11.62,
+    "2013": 1.59,
+    "2019": 5.73,
+    "2020": 6.78,
+    "2021": 2.67,
+    "2022": -5.32
+   }
+  },
+  {
+   "name": "R5, hold 30 / block 30",
+   "days": 2014,
+   "years": 7.99,
+   "sharpe": 1.736,
+   "t": 4.91,
+   "t_nw": 3.11,
+   "usd_total": 220198,
+   "usd_year": 27552,
+   "dd": -67818,
+   "ann_ret_pct": 3.9,
+   "ann_vol_pct": 2.25,
+   "t_nw20": 2.77,
+   "sharpe_monthly": 1.031,
+   "sharpe 2010-13": 4.564,
+   "sharpe_monthly 2010-13": 2.947,
+   "mean_bp 2010-13": 2.384,
+   "sharpe 2019-22": 0.622,
+   "sharpe_monthly 2019-22": 0.366,
+   "mean_bp 2019-22": 0.711,
+   "usd_year_honest": 16388,
+   "dd_honest": -40328,
+   "capital_for_1k_honest": 420372,
+   "by_year_pct": {
+    "2010": 7.99,
+    "2011": 4.15,
+    "2012": 8.96,
+    "2013": 2.88,
+    "2019": 6.59,
+    "2020": 3.78,
+    "2021": 1.78,
+    "2022": -4.98
+   }
+  },
+  {
+   "name": "R63, hold 30 / block 30",
+   "days": 2014,
+   "years": 7.99,
+   "sharpe": 2.273,
+   "t": 6.42,
+   "t_nw": 4.09,
+   "usd_total": 288326,
+   "usd_year": 36077,
+   "dd": -52194,
+   "ann_ret_pct": 3.87,
+   "ann_vol_pct": 1.7,
+   "t_nw20": 3.28,
+   "sharpe_monthly": 1.156,
+   "sharpe 2010-13": 3.852,
+   "sharpe_monthly 2010-13": 1.842,
+   "mean_bp 2010-13": 2.478,
+   "sharpe 2019-22": 0.848,
+   "sharpe_monthly 2019-22": 0.47,
+   "mean_bp 2019-22": 0.596,
+   "usd_year_honest": 18378,
+   "dd_honest": -26582,
+   "capital_for_1k_honest": 474666,
+   "by_year_pct": {
+    "2010": 7.17,
+    "2011": 4.13,
+    "2012": 11.87,
+    "2013": 1.77,
+    "2019": 5.05,
+    "2020": 2.51,
+    "2021": 2.46,
+    "2022": -4.01
+   }
+  },
+  {
+   "name": "R21, hold 30 / block 30, 1% fee on sales inside 90 days",
+   "days": 2014,
+   "years": 7.99,
+   "sharpe": 0.644,
+   "t": 1.82,
+   "t_nw": 1.14,
+   "usd_total": 81730,
+   "usd_year": 10226,
+   "dd": -108684,
+   "ann_ret_pct": 1.28,
+   "ann_vol_pct": 1.99,
+   "t_nw20": 0.9,
+   "sharpe_monthly": 0.315,
+   "sharpe 2010-13": 1.479,
+   "sharpe_monthly 2010-13": 0.679,
+   "mean_bp 2010-13": 1.012,
+   "sharpe 2019-22": 0.005,
+   "sharpe_monthly 2019-22": 0.003,
+   "mean_bp 2019-22": 0.004,
+   "usd_year_honest": 5010,
+   "dd_honest": -53228,
+   "capital_for_1k_honest": 391495,
+   "by_year_pct": {
+    "2010": 4.88,
+    "2011": -1.29,
+    "2012": 8.11,
+    "2013": -1.51,
+    "2019": 1.86,
+    "2020": 8.07,
+    "2021": -0.41,
+    "2022": -9.47
+   }
+  },
+  {
+   "name": "E21 (ETF signal, close of t-1), hold 30 / block 30",
+   "days": 2014,
+   "years": 7.99,
+   "sharpe": 1.884,
+   "t": 5.32,
+   "t_nw": 3.48,
+   "usd_total": 238970,
+   "usd_year": 29901,
+   "dd": -100694,
+   "ann_ret_pct": 3.61,
+   "ann_vol_pct": 1.91,
+   "t_nw20": 2.79,
+   "sharpe_monthly": 0.925,
+   "sharpe 2010-13": 3.772,
+   "sharpe_monthly 2010-13": 1.823,
+   "mean_bp 2010-13": 2.121,
+   "sharpe 2019-22": 0.813,
+   "sharpe_monthly 2019-22": 0.403,
+   "mean_bp 2019-22": 0.743,
+   "usd_year_honest": 14705,
+   "dd_honest": -49509,
+   "capital_for_1k_honest": 407589,
+   "by_year_pct": {
+    "2010": 8.37,
+    "2011": 2.4,
+    "2012": 10.0,
+    "2013": 0.57,
+    "2019": 4.99,
+    "2020": 9.31,
+    "2021": -0.13,
+    "2022": -6.67
+   }
+  },
+  {
+   "name": "E21 same-day ETF close (upper bound), hold 30 / block 30",
+   "days": 2014,
+   "years": 7.99,
+   "sharpe": 1.82,
+   "t": 5.15,
+   "t_nw": 3.26,
+   "usd_total": 230951,
+   "usd_year": 28898,
+   "dd": -91704,
+   "ann_ret_pct": 3.76,
+   "ann_vol_pct": 2.06,
+   "t_nw20": 2.64,
+   "sharpe_monthly": 0.904,
+   "sharpe 2010-13": 3.969,
+   "sharpe_monthly 2010-13": 1.897,
+   "mean_bp 2010-13": 2.166,
+   "sharpe 2019-22": 0.802,
+   "sharpe_monthly 2019-22": 0.403,
+   "mean_bp 2019-22": 0.818,
+   "usd_year_honest": 14364,
+   "dd_honest": -45571,
+   "capital_for_1k_honest": 382138,
+   "by_year_pct": {
+    "2010": 9.31,
+    "2011": 1.39,
+    "2012": 10.29,
+    "2013": 0.79,
+    "2019": 6.03,
+    "2020": 7.63,
+    "2021": 0.88,
+    "2022": -6.29
+   }
+  },
+  {
+   "name": "The E21 rule on the four ETFs at traded prices, after costs",
+   "days": 2014,
+   "years": 7.99,
+   "sharpe": 0.309,
+   "t": 0.87,
+   "t_nw": 0.82,
+   "usd_total": 39210,
+   "usd_year": 4906,
+   "dd": -68380,
+   "ann_ret_pct": 1.06,
+   "ann_vol_pct": 3.44,
+   "t_nw20": 0.75,
+   "sharpe_monthly": 0.247,
+   "sharpe 2010-13": 0.932,
+   "sharpe_monthly 2010-13": 0.737,
+   "mean_bp 2010-13": 1.067,
+   "sharpe 2019-22": -0.143,
+   "sharpe_monthly 2019-22": -0.115,
+   "mean_bp 2019-22": -0.222,
+   "usd_year_honest": 3925,
+   "dd_honest": -54693,
+   "capital_for_1k_honest": 369005,
+   "by_year_pct": {
+    "2010": 3.54,
+    "2011": 1.84,
+    "2012": 7.06,
+    "2013": -1.7,
+    "2019": 3.63,
+    "2020": 5.43,
+    "2021": -2.54,
+    "2022": -8.75
+   }
+  },
+  {
+   "name": "R21, hold 30 / block 30, the 27 no-load funds only",
+   "days": 2014,
+   "years": 7.99,
+   "sharpe": 1.805,
+   "t": 5.1,
+   "t_nw": 3.31,
+   "usd_total": 229002,
+   "usd_year": 28654,
+   "dd": -84303,
+   "ann_ret_pct": 3.32,
+   "ann_vol_pct": 1.84,
+   "t_nw20": 2.64,
+   "sharpe_monthly": 0.91,
+   "sharpe 2010-13": 2.659,
+   "sharpe_monthly 2010-13": 1.357,
+   "mean_bp 2010-13": 1.569,
+   "sharpe 2019-22": 1.261,
+   "sharpe_monthly 2019-22": 0.629,
+   "mean_bp 2019-22": 1.069,
+   "usd_year_honest": 14469,
+   "dd_honest": -42560,
+   "capital_for_1k_honest": 435331,
+   "by_year_pct": {
+    "2010": 5.75,
+    "2011": 1.5,
+    "2012": 7.45,
+    "2013": 1.09,
+    "2019": 4.76,
+    "2020": 10.0,
+    "2021": 1.34,
+    "2022": -5.32
+   }
+  },
+  {
+   "name": "R21 H30/B30: high-yield corporate funds alone",
+   "days": 2014,
+   "years": 7.99,
+   "sharpe": 1.121,
+   "t": 3.17,
+   "t_nw": 2.25,
+   "usd_total": 142170,
+   "usd_year": 17789,
+   "dd": -68861,
+   "ann_ret_pct": 3.2,
+   "ann_vol_pct": 2.86,
+   "t_nw20": 1.96,
+   "sharpe_monthly": 0.665,
+   "sharpe 2010-13": 1.919,
+   "sharpe_monthly 2010-13": 0.996,
+   "mean_bp 2010-13": 1.975,
+   "sharpe 2019-22": 0.463,
+   "sharpe_monthly 2019-22": 0.31,
+   "mean_bp 2019-22": 0.569,
+   "usd_year_honest": 10566,
+   "dd_honest": -40890,
+   "capital_for_1k_honest": 329674,
+   "by_year_pct": {
+    "2010": 7.23,
+    "2011": -2.53,
+    "2012": 8.64,
+    "2013": 6.53,
+    "2019": 5.77,
+    "2020": 6.6,
+    "2021": 2.16,
+    "2022": -8.8
+   }
+  },
+  {
+   "name": "R21 H30/B30: bank-loan funds alone",
+   "days": 2014,
+   "years": 7.99,
+   "sharpe": 3.243,
+   "t": 9.17,
+   "t_nw": 5.56,
+   "usd_total": 411405,
+   "usd_year": 51477,
+   "dd": -55426,
+   "ann_ret_pct": 4.16,
+   "ann_vol_pct": 1.28,
+   "t_nw20": 4.54,
+   "sharpe_monthly": 1.605,
+   "sharpe 2010-13": 3.679,
+   "sharpe_monthly 2010-13": 1.66,
+   "mean_bp 2010-13": 2.01,
+   "sharpe 2019-22": 2.761,
+   "sharpe_monthly 2019-22": 1.6,
+   "mean_bp 2019-22": 1.293,
+   "usd_year_honest": 25506,
+   "dd_honest": -27455,
+   "capital_for_1k_honest": 612782,
+   "by_year_pct": {
+    "2010": 7.97,
+    "2011": 0.33,
+    "2012": 7.58,
+    "2013": 4.35,
+    "2019": 1.28,
+    "2020": 6.61,
+    "2021": 3.94,
+    "2022": 1.2
+   }
+  },
+  {
+   "name": "R21 H30/B30: municipal funds alone",
+   "days": 2014,
+   "years": 7.99,
+   "sharpe": 2.144,
+   "t": 6.06,
+   "t_nw": 3.66,
+   "usd_total": 271972,
+   "usd_year": 34030,
+   "dd": -59650,
+   "ann_ret_pct": 4.43,
+   "ann_vol_pct": 2.07,
+   "t_nw20": 3.21,
+   "sharpe_monthly": 1.052,
+   "sharpe 2010-13": 4.406,
+   "sharpe_monthly 2010-13": 2.047,
+   "mean_bp 2010-13": 2.488,
+   "sharpe 2019-22": 1.02,
+   "sharpe_monthly 2019-22": 0.511,
+   "mean_bp 2019-22": 1.033,
+   "usd_year_honest": 16718,
+   "dd_honest": -29296,
+   "capital_for_1k_honest": 376852,
+   "by_year_pct": {
+    "2010": 6.57,
+    "2011": 7.68,
+    "2012": 10.65,
+    "2013": 0.13,
+    "2019": 4.95,
+    "2020": 5.8,
+    "2021": 4.99,
+    "2022": -5.32
+   }
+  },
+  {
+   "name": "R21 H30/B30: emerging-market debt funds alone",
+   "days": 2014,
+   "years": 7.99,
+   "sharpe": 1.022,
+   "t": 2.89,
+   "t_nw": 1.96,
+   "usd_total": 129672,
+   "usd_year": 16225,
+   "dd": -95622,
+   "ann_ret_pct": 3.63,
+   "ann_vol_pct": 3.55,
+   "t_nw20": 1.54,
+   "sharpe_monthly": 0.526,
+   "sharpe 2010-13": 1.175,
+   "sharpe_monthly 2010-13": 0.63,
+   "mean_bp 2010-13": 1.312,
+   "sharpe 2019-22": 0.95,
+   "sharpe_monthly 2019-22": 0.477,
+   "mean_bp 2019-22": 1.568,
+   "usd_year_honest": 8363,
+   "dd_honest": -49273,
+   "capital_for_1k_honest": 230344,
+   "by_year_pct": {
+    "2010": 6.98,
+    "2011": 1.58,
+    "2012": 9.85,
+    "2013": -5.22,
+    "2019": 7.74,
+    "2020": 21.72,
+    "2021": -4.34,
+    "2022": -9.31
+   }
+  },
+  {
+   "name": "EARLY 2000-04: held",
+   "days": 1256,
+   "years": 4.98,
+   "sharpe": 1.998,
+   "t": 4.46,
+   "t_nw": 2.98,
+   "usd_total": 158120,
+   "usd_year": 31725,
+   "dd": -36439,
+   "ann_ret_pct": 5.29,
+   "ann_vol_pct": 2.64,
+   "t_nw20": 2.4,
+   "sharpe_monthly": 1.094,
+   "sharpe 2010-13": "",
+   "sharpe_monthly 2010-13": "",
+   "mean_bp 2010-13": "",
+   "sharpe 2019-22": "",
+   "sharpe_monthly 2019-22": "",
+   "mean_bp 2019-22": "",
+   "usd_year_honest": 17430,
+   "dd_honest": -20004,
+   "capital_for_1k_honest": 329510,
+   "by_year_pct": {
+    "2000": -0.66,
+    "2001": 2.26,
+    "2002": 2.64,
+    "2003": 14.87,
+    "2004": 7.24
+   }
+  },
+  {
+   "name": "EARLY 2000-04: R21, no hold rule",
+   "days": 1256,
+   "years": 4.98,
+   "sharpe": 4.244,
+   "t": 9.47,
+   "t_nw": 6.55,
+   "usd_total": 335771,
+   "usd_year": 67368,
+   "dd": -14743,
+   "ann_ret_pct": 7.12,
+   "ann_vol_pct": 1.68,
+   "t_nw20": 5.34,
+   "sharpe_monthly": 2.469,
+   "sharpe 2010-13": "",
+   "sharpe_monthly 2010-13": "",
+   "mean_bp 2010-13": "",
+   "sharpe 2019-22": "",
+   "sharpe_monthly 2019-22": "",
+   "mean_bp 2019-22": "",
+   "usd_year_honest": 39352,
+   "dd_honest": -8605,
+   "capital_for_1k_honest": 552115,
+   "by_year_pct": {
+    "2000": 2.82,
+    "2001": 4.12,
+    "2002": 5.51,
+    "2003": 14.23,
+    "2004": 8.82
+   }
+  },
+  {
+   "name": "EARLY 2000-04: R21, hold 30 / block 30",
+   "days": 1256,
+   "years": 4.98,
+   "sharpe": 3.665,
+   "t": 8.18,
+   "t_nw": 5.8,
+   "usd_total": 290016,
+   "usd_year": 58188,
+   "dd": -16205,
+   "ann_ret_pct": 6.2,
+   "ann_vol_pct": 1.69,
+   "t_nw20": 4.75,
+   "sharpe_monthly": 2.159,
+   "sharpe 2010-13": "",
+   "sharpe_monthly 2010-13": "",
+   "mean_bp 2010-13": "",
+   "sharpe 2019-22": "",
+   "sharpe_monthly 2019-22": "",
+   "mean_bp 2019-22": "",
+   "usd_year_honest": 34412,
+   "dd_honest": -9576,
+   "capital_for_1k_honest": 554823,
+   "by_year_pct": {
+    "2000": 0.97,
+    "2001": 4.34,
+    "2002": 4.63,
+    "2003": 12.72,
+    "2004": 8.22
+   }
+  },
+  {
+   "name": "EARLY 2005-09: held",
+   "days": 1259,
+   "years": 5.0,
+   "sharpe": 0.57,
+   "t": 1.27,
+   "t_nw": 0.69,
+   "usd_total": 45190,
+   "usd_year": 9045,
+   "dd": -144968,
+   "ann_ret_pct": 2.18,
+   "ann_vol_pct": 3.82,
+   "t_nw20": 0.48,
+   "sharpe_monthly": 0.223,
+   "sharpe 2010-13": "",
+   "sharpe_monthly 2010-13": "",
+   "mean_bp 2010-13": "",
+   "sharpe 2019-22": "",
+   "sharpe_monthly 2019-22": "",
+   "mean_bp 2019-22": "",
+   "usd_year_honest": 3547,
+   "dd_honest": -56899,
+   "capital_for_1k_honest": 163194,
+   "by_year_pct": {
+    "2005": 3.33,
+    "2006": 3.99,
+    "2007": -2.02,
+    "2008": -27.27,
+    "2009": 32.83
+   }
+  },
+  {
+   "name": "EARLY 2005-09: R21, no hold rule",
+   "days": 1259,
+   "years": 5.0,
+   "sharpe": 4.67,
+   "t": 10.44,
+   "t_nw": 5.79,
+   "usd_total": 370357,
+   "usd_year": 74130,
+   "dd": -21603,
+   "ann_ret_pct": 8.31,
+   "ann_vol_pct": 1.78,
+   "t_nw20": 3.93,
+   "sharpe_monthly": 1.753,
+   "sharpe 2010-13": "",
+   "sharpe_monthly 2010-13": "",
+   "mean_bp 2010-13": "",
+   "sharpe 2019-22": "",
+   "sharpe_monthly 2019-22": "",
+   "mean_bp 2019-22": "",
+   "usd_year_honest": 27823,
+   "dd_honest": -8115,
+   "capital_for_1k_honest": 334943,
+   "by_year_pct": {
+    "2005": 3.82,
+    "2006": 4.13,
+    "2007": 2.16,
+    "2008": 2.26,
+    "2009": 29.17
+   }
+  },
+  {
+   "name": "EARLY 2005-09: R21, hold 30 / block 30",
+   "days": 1259,
+   "years": 5.0,
+   "sharpe": 3.567,
+   "t": 7.97,
+   "t_nw": 4.42,
+   "usd_total": 282888,
+   "usd_year": 56623,
+   "dd": -50579,
+   "ann_ret_pct": 6.31,
+   "ann_vol_pct": 1.77,
+   "t_nw20": 3.0,
+   "sharpe_monthly": 1.351,
+   "sharpe 2010-13": "",
+   "sharpe_monthly 2010-13": "",
+   "mean_bp 2010-13": "",
+   "sharpe 2019-22": "",
+   "sharpe_monthly 2019-22": "",
+   "mean_bp 2019-22": "",
+   "usd_year_honest": 21441,
+   "dd_honest": -19168,
+   "capital_for_1k_honest": 339802,
+   "by_year_pct": {
+    "2005": 3.71,
+    "2006": 3.45,
+    "2007": 1.14,
+    "2008": -3.08,
+    "2009": 26.33
+   }
+  },
+  {
+   "name": "S2 + R21 H30/B30 at equal risk (holds a seen sleeve)",
+   "days": 1894,
+   "years": 7.52,
+   "sharpe": 1.566,
+   "t": 4.29,
+   "t_nw": 3.16,
+   "usd_total": 186838,
+   "usd_year": 24859,
+   "dd": -52715,
+   "ann_ret_pct": 2118.35,
+   "ann_vol_pct": 1352.74,
+   "t_nw20": 2.81,
+   "sharpe_monthly": 0.973,
+   "sharpe 2010-13": 2.298,
+   "sharpe_monthly 2010-13": 1.401,
+   "mean_bp 2010-13": 1269.56,
+   "sharpe 2019-22": 0.794,
+   "sharpe_monthly 2019-22": 0.509,
+   "mean_bp 2019-22": 412.575,
+   "usd_year_honest": 15750,
+   "dd_honest": -33417,
+   "capital_for_1k_honest": 744,
+   "by_year_pct": {
+    "2010": 3114.64,
+    "2011": 1659.73,
+    "2012": 4996.98,
+    "2013": 2238.68,
+    "2019": 2540.82,
+    "2020": 3392.38,
+    "2021": 838.61,
+    "2022": -2860.6
+   }
+  }
+ ],
+ "verdict": {
+  "checks": {
+   "a_nw_t_at_least_2": true,
+   "b_each_period_positive": true,
+   "c_alpha_vs_holding_t_at_least_2": true,
+   "d_alpha_vs_s2_t_at_least_2_and_basket_beats_s2": true,
+   "e_h60_h90_positive_with_positive_alpha": true,
+   "f_no_load_positive": true
+  },
+  "effect_is_there": true,
+  "judged": "PASS (ask for the lane's own 2014-18 look, the broker question and a paper test)",
+  "counted_bar": "NW t 3.03 against 4.14"
+ },
+ "describe": {
+  "funds_live_by_year": {
+   "2000": 65,
+   "2001": 68,
+   "2002": 72,
+   "2003": 75,
+   "2004": 79,
+   "2005": 82,
+   "2006": 86,
+   "2007": 92,
+   "2008": 97,
+   "2009": 97,
+   "2010": 97,
+   "2011": 97,
+   "2012": 97,
+   "2013": 97,
+   "2019": 97,
+   "2020": 97,
+   "2021": 97,
+   "2022": 97
+  },
+  "kinds": {
+   "accrual": 77,
+   "drop": 20
+  },
+  "specials": 635,
+  "bad_prints": 9,
+  "trading": {
+   "held": {
+    "judged": {
+     "round_trips_a_fund_year": 0.0,
+     "share_of_days_invested": 0.999,
+     "median_days_held": null,
+     "sales_inside_90_days_pct": null
+    },
+    "2000-04": {
+     "round_trips_a_fund_year": 0.0,
+     "share_of_days_invested": 0.999,
+     "median_days_held": null,
+     "sales_inside_90_days_pct": null
+    },
+    "2005-09": {
+     "round_trips_a_fund_year": 0.0,
+     "share_of_days_invested": 0.999,
+     "median_days_held": null,
+     "sales_inside_90_days_pct": null
+    }
+   },
+   "R21_norule": {
+    "judged": {
+     "round_trips_a_fund_year": 5.66,
+     "share_of_days_invested": 0.681,
+     "median_days_held": 29,
+     "sales_inside_90_days_pct": 85.1
+    },
+    "2000-04": {
+     "round_trips_a_fund_year": 5.17,
+     "share_of_days_invested": 0.65,
+     "median_days_held": 29,
+     "sales_inside_90_days_pct": 85.9
+    },
+    "2005-09": {
+     "round_trips_a_fund_year": 5.64,
+     "share_of_days_invested": 0.61,
+     "median_days_held": 15,
+     "sales_inside_90_days_pct": 89.1
+    }
+   },
+   "R21_H30": {
+    "judged": {
+     "round_trips_a_fund_year": 3.46,
+     "share_of_days_invested": 0.639,
+     "median_days_held": 49,
+     "sales_inside_90_days_pct": 78.8
+    },
+    "2000-04": {
+     "round_trips_a_fund_year": 3.24,
+     "share_of_days_invested": 0.62,
+     "median_days_held": 49,
+     "sales_inside_90_days_pct": 77.3
+    },
+    "2005-09": {
+     "round_trips_a_fund_year": 3.24,
+     "share_of_days_invested": 0.603,
+     "median_days_held": 49,
+     "sales_inside_90_days_pct": 80.9
+    }
+   },
+   "R21_H60": {
+    "judged": {
+     "round_trips_a_fund_year": 2.72,
+     "share_of_days_invested": 0.721,
+     "median_days_held": 73,
+     "sales_inside_90_days_pct": 62.4
+    },
+    "2000-04": {
+     "round_trips_a_fund_year": 2.73,
+     "share_of_days_invested": 0.69,
+     "median_days_held": 70,
+     "sales_inside_90_days_pct": 66.8
+    },
+    "2005-09": {
+     "round_trips_a_fund_year": 2.75,
+     "share_of_days_invested": 0.67,
+     "median_days_held": 67,
+     "sales_inside_90_days_pct": 71.6
+    }
+   },
+   "R21_H90": {
+    "judged": {
+     "round_trips_a_fund_year": 2.21,
+     "share_of_days_invested": 0.762,
+     "median_days_held": 121,
+     "sales_inside_90_days_pct": 0.0
+    },
+    "2000-04": {
+     "round_trips_a_fund_year": 2.2,
+     "share_of_days_invested": 0.756,
+     "median_days_held": 107,
+     "sales_inside_90_days_pct": 0.0
+    },
+    "2005-09": {
+     "round_trips_a_fund_year": 2.34,
+     "share_of_days_invested": 0.761,
+     "median_days_held": 92,
+     "sales_inside_90_days_pct": 0.0
+    }
+   },
+   "R21_H30_noblock": {
+    "judged": {
+     "round_trips_a_fund_year": 4.03,
+     "share_of_days_invested": 0.747,
+     "median_days_held": 46,
+     "sales_inside_90_days_pct": 77.2
+    },
+    "2000-04": {
+     "round_trips_a_fund_year": 3.84,
+     "share_of_days_invested": 0.718,
+     "median_days_held": 47,
+     "sales_inside_90_days_pct": 79.3
+    },
+    "2005-09": {
+     "round_trips_a_fund_year": 3.85,
+     "share_of_days_invested": 0.694,
+     "median_days_held": 44,
+     "sales_inside_90_days_pct": 82.5
+    }
+   },
+   "R5_H30": {
+    "judged": {
+     "round_trips_a_fund_year": 4.86,
+     "share_of_days_invested": 0.555,
+     "median_days_held": 35,
+     "sales_inside_90_days_pct": 97.7
+    },
+    "2000-04": {
+     "round_trips_a_fund_year": 4.72,
+     "share_of_days_invested": 0.541,
+     "median_days_held": 35,
+     "sales_inside_90_days_pct": 97.8
+    },
+    "2005-09": {
+     "round_trips_a_fund_year": 4.78,
+     "share_of_days_invested": 0.549,
+     "median_days_held": 35,
+     "sales_inside_90_days_pct": 97.5
+    }
+   },
+   "R63_H30": {
+    "judged": {
+     "round_trips_a_fund_year": 1.63,
+     "share_of_days_invested": 0.718,
+     "median_days_held": 133,
+     "sales_inside_90_days_pct": 38.4
+    },
+    "2000-04": {
+     "round_trips_a_fund_year": 1.8,
+     "share_of_days_invested": 0.64,
+     "median_days_held": 83,
+     "sales_inside_90_days_pct": 54.8
+    },
+    "2005-09": {
+     "round_trips_a_fund_year": 1.58,
+     "share_of_days_invested": 0.611,
+     "median_days_held": 83,
+     "sales_inside_90_days_pct": 55.1
+    }
+   },
+   "R21_H30_fee": {
+    "judged": {
+     "round_trips_a_fund_year": 3.46,
+     "share_of_days_invested": 0.639,
+     "median_days_held": 49,
+     "sales_inside_90_days_pct": 78.8
+    },
+    "2000-04": {
+     "round_trips_a_fund_year": 3.24,
+     "share_of_days_invested": 0.62,
+     "median_days_held": 49,
+     "sales_inside_90_days_pct": 77.3
+    },
+    "2005-09": {
+     "round_trips_a_fund_year": 3.24,
+     "share_of_days_invested": 0.603,
+     "median_days_held": 49,
+     "sales_inside_90_days_pct": 80.9
+    }
+   },
+   "R21_H30_noload": {
+    "judged": {
+     "round_trips_a_fund_year": 3.46,
+     "share_of_days_invested": 0.639,
+     "median_days_held": 49,
+     "sales_inside_90_days_pct": 78.8
+    },
+    "2000-04": {
+     "round_trips_a_fund_year": 3.24,
+     "share_of_days_invested": 0.62,
+     "median_days_held": 49,
+     "sales_inside_90_days_pct": 77.3
+    },
+    "2005-09": {
+     "round_trips_a_fund_year": 3.24,
+     "share_of_days_invested": 0.603,
+     "median_days_held": 49,
+     "sales_inside_90_days_pct": 80.9
+    }
+   },
+   "E21_H30": {
+    "judged": {
+     "round_trips_a_fund_year": 4.1,
+     "share_of_days_invested": 0.592,
+     "median_days_held": 41,
+     "sales_inside_90_days_pct": 90.3
+    },
+    "2000-04": {
+     "round_trips_a_fund_year": 0.0,
+     "share_of_days_invested": 0.0,
+     "median_days_held": null,
+     "sales_inside_90_days_pct": null
+    },
+    "2005-09": {
+     "round_trips_a_fund_year": 2.17,
+     "share_of_days_invested": 0.269,
+     "median_days_held": 34,
+     "sales_inside_90_days_pct": 89.1
+    }
+   },
+   "E21same_H30": {
+    "judged": {
+     "round_trips_a_fund_year": 4.13,
+     "share_of_days_invested": 0.593,
+     "median_days_held": 41,
+     "sales_inside_90_days_pct": 91.1
+    },
+    "2000-04": {
+     "round_trips_a_fund_year": 0.0,
+     "share_of_days_invested": 0.0,
+     "median_days_held": null,
+     "sales_inside_90_days_pct": null
+    },
+    "2005-09": {
+     "round_trips_a_fund_year": 2.17,
+     "share_of_days_invested": 0.27,
+     "median_days_held": 34,
+     "sales_inside_90_days_pct": 89.1
+    }
+   },
+   "ETF_traded": {
+    "judged": {
+     "round_trips_a_fund_year": 4.09,
+     "share_of_days_invested": 0.582,
+     "median_days_held": 38,
+     "sales_inside_90_days_pct": 89.3
+    }
+   }
+  },
+  "staleness": {
+   "2000-04": {
+    "HY": {
+     "funds": 42,
+     "autocorr_lag1_median": 0.332,
+     "unchanged_nav_days_median": 0.311,
+     "slope_on_etf_day_before_median": null
+    },
+    "LOAN": {
+     "funds": 6,
+     "autocorr_lag1_median": 0.023,
+     "unchanged_nav_days_median": 0.792,
+     "slope_on_etf_day_before_median": null
+    },
+    "MUNI": {
+     "funds": 20,
+     "autocorr_lag1_median": 0.289,
+     "unchanged_nav_days_median": 0.373,
+     "slope_on_etf_day_before_median": null
+    },
+    "EM": {
+     "funds": 10,
+     "autocorr_lag1_median": 0.203,
+     "unchanged_nav_days_median": 0.107,
+     "slope_on_etf_day_before_median": null
+    }
+   },
+   "2005-09": {
+    "HY": {
+     "funds": 45,
+     "autocorr_lag1_median": 0.458,
+     "unchanged_nav_days_median": 0.318,
+     "slope_on_etf_day_before_median": 0.152
+    },
+    "LOAN": {
+     "funds": 15,
+     "autocorr_lag1_median": 0.622,
+     "unchanged_nav_days_median": 0.505,
+     "slope_on_etf_day_before_median": null
+    },
+    "MUNI": {
+     "funds": 24,
+     "autocorr_lag1_median": 0.463,
+     "unchanged_nav_days_median": 0.303,
+     "slope_on_etf_day_before_median": 0.23
+    },
+    "EM": {
+     "funds": 13,
+     "autocorr_lag1_median": 0.406,
+     "unchanged_nav_days_median": 0.137,
+     "slope_on_etf_day_before_median": 0.136
+    }
+   },
+   "2010-13": {
+    "HY": {
+     "funds": 45,
+     "autocorr_lag1_median": 0.371,
+     "unchanged_nav_days_median": 0.304,
+     "slope_on_etf_day_before_median": 0.184
+    },
+    "LOAN": {
+     "funds": 15,
+     "autocorr_lag1_median": 0.346,
+     "unchanged_nav_days_median": 0.564,
+     "slope_on_etf_day_before_median": 0.152
+    },
+    "MUNI": {
+     "funds": 24,
+     "autocorr_lag1_median": 0.502,
+     "unchanged_nav_days_median": 0.404,
+     "slope_on_etf_day_before_median": 0.227
+    },
+    "EM": {
+     "funds": 13,
+     "autocorr_lag1_median": 0.363,
+     "unchanged_nav_days_median": 0.14,
+     "slope_on_etf_day_before_median": 0.292
+    }
+   },
+   "2019-22": {
+    "HY": {
+     "funds": 45,
+     "autocorr_lag1_median": 0.329,
+     "unchanged_nav_days_median": 0.283,
+     "slope_on_etf_day_before_median": 0.216
+    },
+    "LOAN": {
+     "funds": 15,
+     "autocorr_lag1_median": 0.404,
+     "unchanged_nav_days_median": 0.497,
+     "slope_on_etf_day_before_median": 0.213
+    },
+    "MUNI": {
+     "funds": 24,
+     "autocorr_lag1_median": 0.569,
+     "unchanged_nav_days_median": 0.372,
+     "slope_on_etf_day_before_median": 0.486
+    },
+    "EM": {
+     "funds": 13,
+     "autocorr_lag1_median": 0.272,
+     "unchanged_nav_days_median": 0.144,
+     "slope_on_etf_day_before_median": 0.268
+    }
+   }
+  },
+  "alpha_vs_holding": {
+   "R21_norule": {
+    "alpha_yr_pct": 4.65,
+    "alpha_t_nw": 4.69,
+    "beta_same_day": 0.243,
+    "days": 2014
+   },
+   "R21_H30": {
+    "alpha_yr_pct": 2.82,
+    "alpha_t_nw": 2.81,
+    "beta_same_day": 0.27,
+    "days": 2014
+   },
+   "R21_H60": {
+    "alpha_yr_pct": 3.11,
+    "alpha_t_nw": 2.7,
+    "beta_same_day": 0.306,
+    "days": 2014
+   },
+   "R21_H90": {
+    "alpha_yr_pct": 3.91,
+    "alpha_t_nw": 3.17,
+    "beta_same_day": 0.351,
+    "days": 2014
+   },
+   "R21_H30_noblock": {
+    "alpha_yr_pct": 2.81,
+    "alpha_t_nw": 3.36,
+    "beta_same_day": 0.436,
+    "days": 2014
+   },
+   "R5_H30": {
+    "alpha_yr_pct": 2.14,
+    "alpha_t_nw": 3.52,
+    "beta_same_day": 0.461,
+    "days": 2014
+   },
+   "R63_H30": {
+    "alpha_yr_pct": 3.03,
+    "alpha_t_nw": 3.4,
+    "beta_same_day": 0.22,
+    "days": 2014
+   },
+   "R21_H30_fee": {
+    "alpha_yr_pct": 0.19,
+    "alpha_t_nw": 0.17,
+    "beta_same_day": 0.284,
+    "days": 2014
+   },
+   "E21_H30": {
+    "alpha_yr_pct": 2.64,
+    "alpha_t_nw": 2.37,
+    "beta_same_day": 0.254,
+    "days": 2014
+   },
+   "E21same_H30": {
+    "alpha_yr_pct": 2.39,
+    "alpha_t_nw": 2.65,
+    "beta_same_day": 0.359,
+    "days": 2014
+   }
+  },
+  "alpha_vs_holding_early": {
+   "R21_norule 2000-04": {
+    "alpha_yr_pct": 4.68,
+    "alpha_t_nw": 6.24,
+    "beta_same_day": 0.461,
+    "days": 1256
+   },
+   "R21_norule 2005-09": {
+    "alpha_yr_pct": 7.7,
+    "alpha_t_nw": 4.63,
+    "beta_same_day": 0.281,
+    "days": 1259
+   },
+   "R21_H30 2000-04": {
+    "alpha_yr_pct": 3.61,
+    "alpha_t_nw": 4.96,
+    "beta_same_day": 0.49,
+    "days": 1256
+   },
+   "R21_H30 2005-09": {
+    "alpha_yr_pct": 5.62,
+    "alpha_t_nw": 3.81,
+    "beta_same_day": 0.318,
+    "days": 1259
+   }
+  },
+  "alpha_vs_s2_same_day_and_5_lags": {
+   "alpha_yr_pct": 3.6,
+   "alpha_t_nw": 2.71,
+   "beta_same_day": 0.004,
+   "days": 2009
+  },
+  "held_alpha_vs_s2": {
+   "alpha_yr_pct": 3.31,
+   "alpha_t_nw": 1.09,
+   "beta_same_day": 0.011,
+   "days": 2009
+  },
+  "rule_minus_etf_traded": {
+   "mean_diff_yr_pct": 2.79,
+   "t_nw": 4.14,
+   "days": 2014
+  },
+  "s2_same_days": {
+   "name": "S2 on the same days",
+   "days": 1894,
+   "years": 7.52,
+   "sharpe": 0.668,
+   "t": 1.83,
+   "t_nw": 1.83,
+   "usd_total": 79678,
+   "usd_year": 10601,
+   "dd": -22039,
+   "ann_ret_pct": 11.83,
+   "ann_vol_pct": 17.71,
+   "t_nw20": 1.9,
+   "sharpe_monthly": 0.661,
+   "sharpe 2010-13": 0.593,
+   "sharpe_monthly 2010-13": 0.569,
+   "mean_bp 2010-13": 4.004,
+   "sharpe 2019-22": 0.738,
+   "sharpe_monthly 2019-22": 0.744,
+   "mean_bp 2019-22": 5.38,
+   "usd_year_honest": 10696,
+   "dd_honest": -22249,
+   "capital_for_1k_honest": 90497,
+   "by_year_pct": {
+    "2010": 9.63,
+    "2011": 1.32,
+    "2012": 10.39,
+    "2013": 16.55,
+    "2019": 14.74,
+    "2020": 6.52,
+    "2021": 7.49,
+    "2022": 22.26
+   }
+  },
+  "corr_with_s2_daily": 0.042,
+  "corr_with_s2_monthly": -0.059,
+  "corr_with_P_daily": -0.028,
+  "days_with_P": 1678
+ },
+ "money": {
+  "capital_for_1k_a_day_lane_rule": 864031,
+  "capital_for_1k_a_day_honest": 430952,
+  "pct_a_year_over_bills_on_capital": 3.86,
+  "vol_pct_daily": 1.84,
+  "vol_pct_monthly": 3.68,
+  "usd_a_year_on_25k_over_bills": 965
+ }
+}
