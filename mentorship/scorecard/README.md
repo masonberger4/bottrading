@@ -13,6 +13,7 @@ engine.** Read `SCORECARD.md`; `summary.csv` is the same table for a spreadsheet
 | `conflicts.csv` | `id, topic, question, in_force, digest_refs`. One row per merged conflict. `in_force` = the 2023 rule or owner directive that stays in force meanwhile. |
 | `positions.csv` | `conflict, pos, position`. The distinct answers (A, B, C...). |
 | `evidence.csv` | `conflict, pos, lecture, quote, ts`. One row = one video supporting one position. `lecture` is a key from `lectures.csv`. |
+| `evidence_excluded.csv` | Same columns plus `reason`. Rows taken out of the count after being re-read against the captions (out of the card's scope, or ambiguous). Not read by `scorecard.py`. See `docs/close_call_recheck_2026-12-03.md`. |
 | `lectures.csv` | Built by `build_lectures.py` from the note headers: key, playlist, video id, date, note path. Hand fixes go in `lecture_overrides.csv` (same columns; non-empty cells win). |
 | `digest_map.csv` | Where every numbered conflict in the draft digests went (card id, or "not scored" with the reason). |
 | `scorecard.py` | Validates the CSVs and writes `SCORECARD.md` and `summary.csv`. |

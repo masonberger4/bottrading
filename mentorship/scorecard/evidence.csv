@@ -1,12 +1,10 @@
 conflict,pos,lecture,quote,ts
-MONDAY,A,M2023:018,Mon Jan 30 2023 (no-news day) ES long 09:21-09:28 (his own fill),
 MONDAY,A,M2023:069,Monday opened below Friday's RTH close ... he shorted the 10:00-11:00 window,
 MONDAY,A,TE:te43,NQ Premarket Short Live Execution (Monday 2024-05-13),
 MONDAY,A,TE:te47,"June 24, 2024 NQ Turtle Soup Short (Monday, AM session)",
 MONDAY,A,L2025:L01,"live NQ, Mon 2025-11-24: maps the 09:30 run up through four stated targets",
-MONDAY,A,L2025:L82,"series intro + first worked trade, Mon 2025-01-06",
 MONDAY,A,SMC2026:050,"Monday short from a daily volume imbalance, partials on daily octants",
-MONDAY,B,M2023:065,New students don't trade Mondays; study them (filters.md),~4:12
+MONDAY,B,M2023:065,New students don't trade Mondays; study them (filters.md),~4:12:36
 MONDAY,B,M2023:101,"Outside NFP and FOMC weeks he skips Monday (an accumulation day) unless the setup is obvious, or trades only the Monday PM (filters.md)",~30:53
 MONDAY,B,CC:cc12_003,"He usually ""lets Monday go"" (filters.md)",~15:40
 MONDAY,B,M2024:L06,"Mondays in general: ICT usually not interested, EXCEPT Mondays of NFP week (trades every one of those)",~24:00
@@ -85,7 +83,7 @@ PYRAMID-WHERE,A,M2023:025,no pyramiding past halfway of the discount half (execu
 PYRAMID-WHERE,A,M2023:092,no adds below EQ of the implied dealing range (execution D5),~1:15:24
 PYRAMID-WHERE,A,M2023:045,no adds above EQ of the anticipated range near target (execution D5),~1:51:09
 PYRAMID-WHERE,A,M2023:058,adds only while not yet in premium (execution D5),~43:12
-PYRAMID-WHERE,A,M2023:060,shorts only above EQ of the leg (execution D5),~1:23:00
+PYRAMID-WHERE,A,M2023:060,shorts only above EQ of the leg (execution D5),~1:24:00
 PYRAMID-WHERE,A,M2023:006,No adds after partials have been taken (execution D4),~53:53
 PYRAMID-WHERE,A,SMC2026:023,"""if I'm long it needs to be at consequent encroachment or equilibrium of the range that you're trading in or lower ... once it goes beyond equilibrium, I'm not permitted to add more.""",
 PYRAMID-WHERE,B,SMC2026:043,pyramid in drawdown (to wick/VI low) (B1 digest #3),
@@ -115,14 +113,13 @@ REENTRY,C,M2023:021,FOMC: don't re-enter if stopped (execution K2),~43:56
 MIN-ROOM,A,M2023:024,the setup needs ~10 handles of room to the draw while aiming to take 5 (execution G1),~25:26
 MIN-ROOM,A,M2023:046,10-handle filter (execution G1),~32:40
 MIN-ROOM,A,M2023:058,~10 handles room / 5 taken (execution G1),~54:23
-MIN-ROOM,A,M2023:059,~10 handles room / 5 taken (execution G1),~10:36
+MIN-ROOM,A,M2023:059,~10 handles room / 5 taken (execution G1),~21:06
 MIN-ROOM,A,M2023:060,~10 handles room / 5 taken (execution G1),~50:00
-MIN-ROOM,A,M2023:065,trade only with ~10 handles of room (aim for 5) after a release,~04:07:00
+MIN-ROOM,A,M2023:065,trade only with ~10 handles of room (aim for 5) after a release,~5:46:22
+MIN-ROOM,A,M2023:054,"Silver Bullet: ""the minimum trade framework should be 10 points or 40 ticks for index futures""; the framework is the best-case delivery, not the entry-to-exit range (re-filed from FIXED-RR A, recheck 2026-12-03)",~0:36
 MIN-ROOM,B,M2024:L10,"MINIMUM MOVE: NQ 10 handles (ICT prefers 15, so the setup needs ~20 handles of room); ES 5 handles","~1:14:01, ~2:26:15"
 MIN-ROOM,B,M2024:L07,Minimum range: needs ~20 handles of obvious draw so you can take 10-15; otherwise no trade,~3:10:00
 MIN-ROOM,C,L2025:L27,"""if there is a setup that I can be getting short in I afford myself at least 15 handles in the NASDAQ. If I can't get comfortably 15 handles out of it with spread considered on both sides, then I'm not going to take the trade""",
-MIN-ROOM,C,SMC2026:103,"drill: ""10 minimum, no more than 15"" handles, one micro, 1:1",
-FIXED-RR,A,M2023:054,"""framework"" = best-case delivery, not entry-to-exit (execution G1)",~0:36
 FIXED-RR,B,SMC2026:101,"""someone that's more skilled ... a one to one will allow them to be profitable ... But you have to prevent yourself from overtrading.""",
 FIXED-RR,B,SMC2026:103,enter each FVG with a stop and a 1:1 target of 10-15 MNQ handles (drill),
 STOP-MGMT,A,M2023:064,a day trade keeps its initial stop (below the 08:30 open / 08:30 wick CE) untrailed and pays itself with partials (execution F5),~1:38:44
@@ -350,7 +347,6 @@ BREAKER-ZONE,B,M2024:L02,Breaker stop at the highest high (2024 digest C13),
 UNICORN,A,M2023:007,Unicorn = FVG forming inside the range of a bullish breaker's up-close candle,~22:39-23:24
 UNICORN,A,M2023:101,FVG inside breaker = unicorn (pd_arrays 1.9),~84:31
 UNICORN,A,SMC2026:065,"""it has a fair value gap at the same location that the breaker forms ... Super strong.""",
-UNICORN,A,SMC2026:067,Confluence stack: MMSM + macro + breaker + daily bearish OB + unicorn,
 UNICORN,B,M2023:104,Unicorn = 2nd-stage redistribution (pd_arrays C11),~41:02
 FVG-VALID,B,SMC2026:073,"""The fair value gaps are either first presentation, and if they're not first presented, then they are always anchored to a octant or a quadrant. Period.""",
 FVG-VALID,B,SMC2026:084,"""I'm going to look at a candlestick that just so happens to lay over top of one of these gradient levels""",
@@ -411,7 +407,7 @@ TGIF-DEPTH,B,SMC2026:105,"""Generally you'll get a retracement up to 20% to 30%.
 TGIF-TIMING,A,M2023:066,"TGIF: Friday only, PM-leaning (times.md Conflict 13)",~0:01:38
 TGIF-TIMING,A,M2023:074,"Context: Friday only, after a trending, one-sided week (models.md 1.11)",~24:04
 TGIF-TIMING,B,M2023:084,"in a down week, Thursday into Friday ... timing often London close 10:00-12:00, otherwise the PM session",~15:45-16:33
-TGIF-TIMING,B,M2024:L10,TGIF can form from 13:00 Thursday (after the noon-13:00 lunch hour) through Friday's close,~2:00:00
+TGIF-TIMING,B,M2024:L10,TGIF can form from 13:00 Thursday (after the noon-13:00 lunch hour) through Friday's close,~2:00:53
 TGIF-TIMING,B,SMC2026:098,measure from Thursday 13:00 and keep re-reading,
 TGIF-TIMING,B,SMC2026:105,"from Thursday 13:00, track the weekly high and the low so far",
 TGIF-TIMING,C,M2024:L06,"TGIF DEFERRED: if Friday did NOT retrace 20-30% of a one-sided week's range, expect that retracement on Monday",~1:06:30-1:09:00
@@ -586,7 +582,7 @@ FPFVG-DEF,A,M2024:L28,"""it can't be on your 9:30 candle it can only appear at 9
 FPFVG-DEF,A,M2024:L32,"first FVG at 09:34 ""meets the minimum criteria of at least the 9:31 candle""; extend it ~3 days","~12:00, ~16:00"
 FPFVG-DEF,A,M2024:L36,"1m FPFVG at 09:35 ""valid because ... it's not on 9:30 candle""",~39:00
 FPFVG-DEF,E,M2024:L35,aggressive sub-1m traders can use the first 15s gap outside the 09:30 1m candle,~6:00
-AFTER-BIG-DAY,A,M2024:L27,"""the protocol is you don't trade in the morning session if you're brand new""; PM from 13:30 is easiest","~21:00, ~1:31"
+AFTER-BIG-DAY,B,M2024:L27,"""the protocol is you don't trade in the morning session if you're brand new"" after a large range day (~21:14); PM from 13:30 is easiest [moved from A to B at the 2026-12-03 recheck: it says skip the morning session]",~21:14
 AFTER-BIG-DAY,A,M2024:L32,small ORG + Friday + large range yesterday = AM session harder; stick to time,~13:00-15:00
 FOMC-DAY,D,M2024:L29,"FOMC day ""I would have my completely avoid trading inexperienced""; day before trade the morning","~4:00, ~11:00"
 PREMARKET-ENTRY,B,M2024:L37,"Fed chair testimony in the 09:00-10:00 hour: ""you want to be trading before 8:00 in the morning""",~6:00
@@ -657,7 +653,6 @@ NFP-THU-FRI,A,M2024:L40,"""sit on the sidelines Wednesday Thursday and Friday of
 NFP-THU-FRI,A,M2024:L41,"""trade on Monday ... trade on Tuesday don't trade on Wednesday don't trade on Thursday don't trade on Friday"" (new students)",~2:00
 NFP-THU-FRI,B,M2024:L42,"""then you can go into nonfarm payroll after the release at 8:30 wait 15 minutes minimum and then the rest of the day you can trade it normally"" (experienced)",~10:00-11:00
 NFP-THU-FRI,A,M2024:L49,"""I want to be done trading by Wednesday morning am session"" in NFP week",~11:00
-MONDAY,B,M2024:L40,"""we always try to go in and try to trade on the Monday of that week"" (NFP week)",~6:00-7:00
 MONDAY,C,M2024:L49,"no-news Monday: ""I want to be trading on the pre-market session ... but I don't want to be in at 9:30 or afterwards""",~12:00
 NEWS-WAIT,B,M2024:L40,"""let some time minimum 15 minutes ... if you don't see [CE respected] on the one minute chart ... don't touch it yet""",~42:00-44:00
 NEWS-WAIT,B,M2024:L42,"""15 minutes minimum after non farm payroll hits so that means 8:45""",~6:00
@@ -698,8 +693,6 @@ PREMARKET-ENTRY,B,M2024:L44,"""6:00 a.m ... to 9:30 ... there's so much opportun
 PREMARKET-ENTRY,B,M2024:L46,"""normally I would like to have something on in a position ahead of the 9:30 opening bell on a high impact or medium impact news driver day""",~27:00
 PREMARKET-ENTRY,B,M2024:L49,no-news Monday: trade 07:00 to the 09:30 bell,~12:00
 ASIA,B,M2024:L42,"trade Asia only when the next NY session has no high/medium news 08:30-10:00; 19:00-21:00, macros 18:50 and 19:50, 20-40 handles",~1:20-1:24
-MIN-ROOM,B,M2024:L47,"""five handles a day on S&P and 10 handles a day on NASDAQ as your first rung objective"" [a daily profit objective, not room per setup: audit 2026-12-03]",~15:00
-MIN-ROOM,B,M2024:L49,"""10 handles in the NASDAQ or 15 ... or 20 ... or five handles in the S&P or 10"" every day [a daily profit objective, not room per setup: audit 2026-12-03]",~59:00
 MACRO-GRID,B,M2024:L44,"""every macro every 10 minute to the top of the hour to 10 minutes after the top of the hour"" (05:50-06:10, 06:50-07:10, 07:50-08:10)","~23:00, ~52:00"
 MACRO-GRID,B,M2024:L48,"""first 10 minutes to the top of the hour and the first 10 minutes after the top of the hour that's every hour macro""; 08:30 the only 30-minute one",~1:12
 RESISTANCE-DAY,A,M2024:L43,"""I'm teaching my son to look for low resistance liquidity run"" - stood aside on a high resistance morning",~52:00-53:00
@@ -784,6 +777,7 @@ OVERNIGHT-HOLD,A,L2025:L02,'Not that I'm holding overnight when I take trades an
 OVERNIGHT-HOLD,A,L2025:L07,'overnight gap risk should be your number one priority ... Don't hold overnight' (quote),
 EXIT-DEPTH,B,L2025:L02,Low-hanging fruit objective 70.5 / three-quarters of the move; 'does not have to go all the way back' (paraphrase),
 FIXED-RR,A,L2025:L02,"Targets are the draw: 70.5 of the dealing range, the three-days-back high (purge and revert), first swing high; not fixed multiples (paraphrase)",
+FIXED-RR,A,M2023:022,"""Not that I'm a big fan of risk to reward because I think it's a fallacy""; he teaches price ""reaching from one level to the next"", not a set 3:1 / 5:1 (added at the 2026-12-03 recheck)",~17:36
 TF-CHOP,A,L2025:L02,Spotty daily META: 'you're going to have to come up ... weekly chart ... look how much cleaner price action gets' (quote),
 LIQ-LOCATION,A,L2025:L02,Sell stops rest below the old low; relative equal lows validated by a slightly higher later low (paraphrase),
 LIQ-LOCATION,C,L2025:L02,ES/Dow wick graded on relative equal lows; want a close below the wick CE to speed the run; shorts toward its lower quadrant (paraphrase),
@@ -958,7 +952,6 @@ STOP-PLACE,D,L2025:L40,paraphrase: stop 'immediately right below this by one tic
 STOP-MGMT,E,L2025:L45,"quote: 'I guarantee myself 300 bucks, 400 bucks, and then let's see how far we can milk this thing'",
 PYRAMID-WHERE,B,L2025:L17,quote: 'smart money would accumulate new shorts in there adding ... pyramiding adding' at each bearish OB/FVG on the way down,
 PYRAMID-WHERE,B,L2025:L36,paraphrase: added at the CE of the bullish gap and again just below the CE of the Asian FPFVG; stop raised after the rally,
-PYRAMID-WHERE,B,L2025:L45,"quote: entered above the CE, 'a little bit of heat on that, but ... the money collected funds the open position drawdown'",
 EXIT-STYLE,A,L2025:L49,"quote: 'I wanted something very easy low hanging for a target, relative equal highs ... I did not get any of that extra run and it's okay'",
 EXIT-STYLE,A,L2025:L20,paraphrase: counter-trend short: take the target a tick or two beyond the pre-market sell side; overzealous target forced two contracts off at worse price,
 TF-CHOP,A,L2025:L39,quote: 'whenever you see price going sideways ... you're going to have to toggle up. Go up a time frame or two ... 15 ... 30 minute ... hourly ... 4 hour then daily',
@@ -972,7 +965,6 @@ NEWS-WAIT,H,L2025:L42,"a 10:00 release (ISM) is treated like 08:30: quote 'you h
 NFP-THU-FRI,A,L2025:L43,"quote: new students 'trade frequency falls off precipitously ... be content with Monday and Tuesday and maybe London or Asia Tuesday night into Wednesday ... paper trade or tape read on Wednesdays, Thursdays, and certainly non-farm payroll Friday'",
 NFP-THU-FRI,B,L2025:L43,"quote: 'Friday of non-farm payroll, absolutely, absolutely, I love doing that' (experienced); no last-hour trading Wed/Thu of NFP week",
 NFP-THU-FRI,B,L2025:L42,"quote: 'if you're not a seasoned veteran ... you probably shouldn't be trading on Thursday and Friday, non-farm payroll at all'",
-MONDAY,A,L2025:L44,"paraphrase: Monday execution (36 handles) in the AM and PM runs with NWOG, macros and FVGs; no Monday exclusion",
 MONDAY,A,L2025:L41,"paraphrase: Monday AM long taken at the FPFVG/VI; Monday 10:00 news noted, not skipped",
 LUNCH-TARGET,C,L2025:L18,quote: no lunch retracement on a parabolic day: 'No retracement back to here's 10 a.m. Find a low ... and noon ... neither one was even traded to',
 MACRO-GRID,A,L2025:L44,"quote: 'stop listening to these people that tell you there's a 20-minute after the hour macro, a 40 minutes after ... they're making up stuff'",

@@ -53,9 +53,9 @@ Where ICT labels a beginner vs experienced version, the experienced one is defau
 
 | Card | Default | Videos | Switches | Flag |
 |---|---|---|---|---|
-| MONDAY | **A**: Trade Mondays like any other day (he shows many Monday trades) | 9 | B(9) C(1) | tie: Mase picked |
+| MONDAY | **A**: Trade Mondays like any other day (he shows many Monday trades) | 6 | B(8) C(1) | experienced version (overrides count) |
 | CPI-WEEK | **A**: Day before CPI: quiet, small risk, bread-and-butter only, then stop | 4 | B(2) C(1) |  |
-| AFTER-BIG-DAY | **B**: After a very large down day avoid the whole morning session (no trades 09:30-10:30) | 4 | A(3) C(1) | margin 1 |
+| AFTER-BIG-DAY | **B**: After a very large down day avoid the whole morning session (no trades 09:30-10:30) | 5 | A(2) C(1) |  |
 | TWO-SIDED | **A**: Stand aside (low probability); in rollover week trade very light and expect to be wrong | 6 | B(2) |  |
 | RANGE-REGIME | **A**: Fade: a run beyond the prior day's high/low is turtle soup back into the range; target the FVG just inside the old extreme | 5 | B(0) |  |
 | SEASON-ACTIVITY | **A**: Yes: measure risk Jan-Feb, start dabbling in Feb, clean late Mar-May, choppy summer, best late Aug/Sep to mid Dec | 5 | C(3) B(0) |  |
@@ -79,7 +79,7 @@ Where ICT labels a beginner vs experienced version, the experienced one is defau
 | OB-CLOSE | **A**: No close needed: trading through the OB open is the change in state | 11 | B(4) |  |
 | IFVG-CONFIRM | **A**: One candle close beyond the gap, then a new candle returns to it | 13 | B(9) D(3) C(2) |  |
 | BREAKER-ZONE | **A**: Body of the breaker candle | 11 | B(5) |  |
-| UNICORN | **A**: An FVG inside a breaker (same location) | 4 | B(3) C(1) | margin 1 |
+| UNICORN | **A**: An FVG inside a breaker (same location) | 3 | B(3) C(1) | tie: recheck 2026-12-03 kept A (coordinator decides) |
 | FVG-VALID | **B**: Only first-presented FVGs, or FVGs anchored to (touching) an octant/quadrant grade level | 15 | D(5) C(1) A(0) |  |
 | WICK-PRIORITY | **B**: The wick takes precedence: grade it (CE, quadrants) and set the stop beyond the wick | 9 | A(0) |  |
 | TF-CHOP | **A**: Go up (5m, 15m, then 1h/4h) to find the array the chop is working toward | 4 | B(3) | margin 1 |
@@ -109,10 +109,10 @@ Where ICT labels a beginner vs experienced version, the experienced one is defau
 
 | Card | Default | Videos | Switches | Flag |
 |---|---|---|---|---|
-| PYRAMID-WHERE | **A**: Only on the favourable side of equilibrium of the leg/range; no adds past EQ or after partials | 8 | B(8) C(2) D(1) | tie: Mase picked |
+| PYRAMID-WHERE | **A**: Only on the favourable side of equilibrium of the leg/range; no adds past EQ or after partials | 8 | B(7) C(2) D(1) | margin 1 |
 | PYRAMID-SIZES | **A**: Decreasing: largest first (6,3,1 / 6,3,2,1 / 5,4,3,2,1) | 5 | B(4) | margin 1 |
 | REENTRY | **A**: Yes, same narrative and same (full) size | 9 | B(5) C(5) |  |
-| MIN-ROOM | **B**: NQ 10 / ES 5 minimum move; setup needs ~20 NQ handles of room | 7 | A(6) C(3) D(3) | margin 1 |
+| MIN-ROOM | **B**: NQ 10 / ES 5 minimum move; setup needs ~20 NQ handles of room | 5 | A(7) D(3) C(2) | experienced version (overrides count) |
 | FIXED-RR | **A**: Targets at liquidity / PD arrays (the draw), not a fixed multiple | 2 | B(2) | tie: Mase picked; thin (<=2 videos) |
 | STOP-MGMT | **A**: Keep the initial stop (day trade) and pay yourself with partials; trail only to structure, not early | 10 | E(8) B(3) H(3) C(2) D(2) I(1) K(1) J(1) G(1) F(1) |  |
 | EXIT-DEPTH | **B**: Lower exit threshold: close or trail tight from 75% of the projection; don't demand the exact target | 4 | A(0) |  |

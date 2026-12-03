@@ -77,14 +77,14 @@ NFP-THU-FRI,News,B,Yes: experienced traders trade NFP Thursday and Friday (after
 FED-SPEECH,News,A,No AM trades on a 10:00 Fed chair speech/testimony day (observe only); trade the PM 13:30-16:00,3,3,2023 3,2023-03-07,2023-06-21
 FED-SPEECH,News,B,Trade before the speech (before 08:00 if it is in the 09:00 hour) and be flat/funded by it; no trading while he talks and 15 min after,3,0,"2024 1, 2025 1, 2026 1",2024-09-30,2026-08
 FED-SPEECH,News,C,"Trade the speech itself: wait for 10:00, then enter while he talks",2,0,"Charter 1, 2026 1",2020-12,2026
-MONDAY,Day filters,A,Trade Mondays like any other day (he shows many Monday trades),9,2,"2023 2, TE 2, 2025 4, 2026 1",2023-01-30,2026
-MONDAY,Day filters,B,"Skip Mondays (accumulation/manipulation), except NFP-week Mondays or an obvious setup",9,2,"2023 2, CC 1, 2024 3, 2025 1, 2026 2",2017-08,2026-09-28
+MONDAY,Day filters,A,Trade Mondays like any other day (he shows many Monday trades),6,1,"2023 1, TE 2, 2025 2, 2026 1",2023-06-26,2026
+MONDAY,Day filters,B,"Skip Mondays (accumulation/manipulation), except NFP-week Mondays or an obvious setup",8,2,"2023 2, CC 1, 2024 2, 2025 1, 2026 2",2017-08,2026-09-28
 MONDAY,Day filters,C,"Trade Mondays with rules: NFP-week Monday always; a no-news Monday only in pre-market (07:00-09:30), not after the open",1,0,2024 1,2024-10-28,2024-10-28
 CPI-WEEK,Day filters,A,"Day before CPI: quiet, small risk, bread-and-butter only, then stop",4,2,"2023 2, 2024 1, 2026 1",2023-02-12,2026
 CPI-WEEK,Day filters,B,"Mon-Wed are difficult/range-bound in RTH (ETH trends); after Wednesday's PM it gets easy, expansion Thu/Fri",2,0,"TE 1, 2026 1",2026,2026
 CPI-WEEK,Day filters,C,Trade Monday and Tuesday before a midweek CPI/PPI; a no-news day must show clean price,1,0,2024 1,2024-09-09,2024-09-09
-AFTER-BIG-DAY,Day filters,A,"Large ORG / large prior range: chop for 30-45 min, run near 11:00, prefer the PM",3,1,"2023 1, 2024 2",2023-02-16,2024-09-20
-AFTER-BIG-DAY,Day filters,B,After a very large down day avoid the whole morning session (no trades 09:30-10:30),4,0,"2024 2, 2025 2",2024-09-04,2025-04
+AFTER-BIG-DAY,Day filters,A,"Large ORG / large prior range: chop for 30-45 min, run near 11:00, prefer the PM",2,1,"2023 1, 2024 1",2023-02-16,2024-09-20
+AFTER-BIG-DAY,Day filters,B,After a very large down day avoid the whole morning session (no trades 09:30-10:30),5,0,"2024 3, 2025 2",2024-09-04,2025-04
 AFTER-BIG-DAY,Day filters,C,"After a large range day (e.g. a big Thursday), keep expectations low for the next day",1,0,2025 1,2025-09-25,2025-09-25
 TWO-SIDED,Day filters,A,Stand aside (low probability); in rollover week trade very light and expect to be wrong,6,0,"2025 4, 2026 2",2025-06-11,2026-03-21
 TWO-SIDED,Day filters,B,"Pick a side (gun to head), small size, scratch fast if wrong",2,0,"2025 1, 2026 1",2025-05-12,2026-03-10
@@ -122,7 +122,7 @@ IFVG-CONFIRM,PD arrays,C,Price must pass through the gap twice,2,1,"2023 1, 2025
 IFVG-CONFIRM,PD arrays,D,"Anticipate from structure (lower low with an imbalance in the leg, or bearish FPFVG after a buy-side raid), then validate on the close",3,0,2025 3,2025-10-02,2025-11-14
 BREAKER-ZONE,PD arrays,A,Body of the breaker candle,11,7,"2023 7, CC 1, 2024 1, 2026 2",2017-05-30,2026
 BREAKER-ZONE,PD arrays,B,Full candle range incl. wicks,5,3,"2023 3, CC 1, 2024 1",2016-12,2024-08-06
-UNICORN,PD arrays,A,An FVG inside a breaker (same location),4,2,"2023 2, 2026 2",2023-01-09,2026
+UNICORN,PD arrays,A,An FVG inside a breaker (same location),3,2,"2023 2, 2026 1",2023-01-09,2026
 UNICORN,PD arrays,B,Second-stage redistribution of a market maker model,3,1,"2023 1, 2025 2",2023,2025-11-14
 UNICORN,PD arrays,C,An FVG lying on a premium/discount wick quadrant during a macro time,1,0,2025 1,2025-09-24,2025-09-24
 FVG-VALID,PD arrays,A,Any FVG in the draw's direction (with quality filters),0,0,,,
@@ -168,7 +168,7 @@ ATH-RULE,Bias and SMT,A,"Near all-time highs, don't pick the top: daily bias sta
 ATH-RULE,Bias and SMT,B,No special rule: follow the draw both ways,0,0,,,
 ATH-RULE,Bias and SMT,C,At all-time highs take only buy signals until the market has completely collapsed; no shorts at all,2,0,2025 2,2025-09-16,2025-09-22
 PYRAMID-WHERE,Management,A,Only on the favourable side of equilibrium of the leg/range; no adds past EQ or after partials,8,7,"2023 7, 2026 1",2023-01-06,2026-08-28
-PYRAMID-WHERE,Management,B,Add in drawdown (toward the wick/VI low) or keep adding into an IFVG,8,0,"2025 5, 2026 3",2025-02-13,2026-08-01
+PYRAMID-WHERE,Management,B,Add in drawdown (toward the wick/VI low) or keep adding into an IFVG,7,0,"2025 4, 2026 3",2025-02-13,2026-08-01
 PYRAMID-WHERE,Management,C,Don't add above your average; re-add partials only after a retrace far (~20-30 handles) from the exit,2,0,2026 2,2026-04-17,2026-04-20
 PYRAMID-WHERE,Management,D,"In a confirmed strong trend (FVGs left open), add on every short-term retracement",1,0,2025 1,2025-10-14,2025-10-14
 PYRAMID-SIZES,Management,A,"Decreasing: largest first (6,3,1 / 6,3,2,1 / 5,4,3,2,1)",5,5,2023 5,2023-01-06,2023-08-18
@@ -176,11 +176,11 @@ PYRAMID-SIZES,Management,B,"6 then 4 (= 10), or 6/4/5 by levels",4,1,"2023 1, 20
 REENTRY,Management,A,"Yes, same narrative and same (full) size",9,3,"2023 3, 2024 1, 2025 1, 2026 4",2023,2026-08-28
 REENTRY,Management,B,"Yes, but at half size (halve after a loss)",5,2,"2023 2, CC 1, 2024 1, 2025 1",2016-10,2025-10-14
 REENTRY,Management,C,"No re-entry on the same leg (""There has to be rules""); one chance, then stop",5,1,"2023 1, 2024 2, 2025 1, 2026 1",2023-02-01,2026-07-02
-MIN-ROOM,Management,A,~10 handles of room to take 5 (ES); experienced may take 5-handle moves,6,6,2023 6,2023-02-07,2023-06-15
-MIN-ROOM,Management,B,NQ 10 / ES 5 minimum move; setup needs ~20 NQ handles of room,7,0,2024 7,2024-08-13,2024-10-28
-MIN-ROOM,Management,C,"At least 15 NQ handles net of spread, or no trade",3,0,"2025 1, 2026 2",2025,2026-04-15
+MIN-ROOM,Management,A,~10 handles of room to take 5 (ES); experienced may take 5-handle moves,7,7,2023 7,2023-02-07,2023-06-15
+MIN-ROOM,Management,B,NQ 10 / ES 5 minimum move; setup needs ~20 NQ handles of room,5,0,2024 5,2024-08-13,2024-09-19
+MIN-ROOM,Management,C,"At least 15 NQ handles net of spread, or no trade",2,0,"2025 1, 2026 1",2025,2026-02-27
 MIN-ROOM,Management,D,Fixed cookie-cutter 15-30 handle target; no liquidity pool needed,3,0,"2025 1, 2026 2",2025-05-01,2026-02-23
-FIXED-RR,Management,A,"Targets at liquidity / PD arrays (the draw), not a fixed multiple",2,1,"2023 1, 2025 1",2023-05-10,2025-11-14
+FIXED-RR,Management,A,"Targets at liquidity / PD arrays (the draw), not a fixed multiple",2,1,"2023 1, 2025 1",2023-02-07,2025-11-14
 FIXED-RR,Management,B,A fixed 1:1 can be profitable for a skilled trader (and is the beginner drill),2,0,2026 2,2026-04-15,2026-04-16
 STOP-MGMT,Management,A,"Keep the initial stop (day trade) and pay yourself with partials; trail only to structure, not early",10,3,"2023 3, 2025 3, 2026 4",2023-02-13,2026-09-04
 STOP-MGMT,Management,B,Protect/exit at the CE of the last opposing wick before the stop is challenged,3,0,"TE 2, 2026 1",2024-05-13,2026-04-08
