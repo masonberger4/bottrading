@@ -1255,3 +1255,32 @@ the side from the higher-timeframe draw. The fidelity thread has now tried 60 si
 on his 105 calls. Until one does, a new entry table will keep failing the same way, so the loop moves to items that
 are already cleared to score.
 
+
+## Cycle 50 (D70, part 16): the multi-day continuation base on other markets. DOES NOT HOLD
+
+Not offered as an ICT model (no fidelity count); selected after seeing cycle 28's mirrored rows. Table `cont`
+(`cont.py`), batch `c50_cont_xmkt.json`, pre-registration d3b21d3 (stamps corrected in cae0554, scored once at
+cae0554). Reviewer part 6 cleared the builder first (truncation test on EURUSD, XAUUSD, ES: 0 rows changed).
+Event: a 240m / daily candle closes through a live 3-candle swing level with displacement; market entry at the next
+candle's first 1m open 02:00-15:30; stop 0.382 of the 20-session mean daily range (0.5% on the futures), 2R, held up
+to 10 / 30 sessions. Control = the same side at 5 random minutes of the same market and month. Month clusters.
+HistData 2019-22, $ at $1k risk a trade.
+
+| row | trades | net R | t (month) | random same-side control | vs control t | longs / shorts vs control | 2019-20 / 2021-22 | markets | 2x costs | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| PRIMARY: 11 FX, metal, energy markets | 6,552 | -0.011 | -0.4 | +0.025 | -1.4 | -0.027 / -0.046 | +0.024 / -0.044 | 4/11 | -0.044 | -$72k | $180k |
+| 240m candles only | 5,525 | -0.022 | -0.7 | +0.013 | -1.3 | -0.016 / -0.053 | +0.011 / -0.053 | 5/11 | -0.054 | -$121k | $179k |
+| daily candles only | 1,027 | +0.047 | 0.9 | +0.093 | -0.9 | -0.090 / -0.004 | +0.092 / +0.005 | 6/11 | +0.014 | +$48k | $42k |
+| plain close, no displacement candle | 2,979 | -0.083 | -2.7 | +0.052 | -4.0 | -0.125 / -0.148 | -0.056 / -0.111 | 2/11 | -0.115 | -$248k | $248k |
+| seven foreign stock indices | 2,595 | -0.020 | -0.6 | +0.036 | -1.7 | -0.077 / -0.037 | -0.039 / +0.002 | 4/7 | -0.047 | -$51k | $106k |
+| DESCRIPTION ONLY: ES NQ YM | 1,495 | +0.010 | 0.2 | +0.028 | -0.4 | -0.035 / -0.000 | -0.060 / +0.073 | 1/3 | -0.002 | +$16k | $105k |
+
+Against the six-part rule written first: 0 of 6 met, verdict "does not hold". N = 1,386 on the ledger plus 4
+off-ledger cross-market primaries. No look follows; nothing is sliced.
+- Entering with a displacement close through a swing level is slightly WORSE than entering the same side at a random
+  minute of the same month, on every row and for longs and shorts alike. The break itself adds nothing; whatever
+  drift there is belongs to the month, not to the entry.
+- The random same-side control is positive (+0.013 to +0.093 R) because the side of a month's breaks leans with the
+  month's drift, which the control shares. That is what cycle 28's mirrored rows had picked up: fades lost, so their
+  mirrors gained, but a rule that waits for the break to enter does not capture it.
+- The futures row (+0.010 R, t 0.2, under its control) agrees. The continuation observation is closed.
