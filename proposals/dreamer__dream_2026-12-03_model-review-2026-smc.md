@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-03 02:17:03Z; target: dream_2026-12-03_model-review-2026-smc.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPENoQT2dvnU4n3tXQzAnTHy; status: open -->
+<!-- proposal by dreamer at 2026-12-03 02:17:03Z; target: dream_2026-12-03_model-review-2026-smc.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPENoQT2dvnU4n3tXQzAnTHy; status: closed (R24 applied 2026-12-03; R23 revision already covered) -->
 # Dream report, on-resolve: "Review 2026 SMC lecture model design", plus the Charter/TE timestamp fix (2026-12-03 02:35 UTC)
 | ID | Priority | File | What | Uplift |
 |---|---|---|---|---|
