@@ -643,3 +643,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v637 | 2026-12-03 05:22:53Z | Run memory curator, part 9 | lessons.md | edit | L14 every fidelity count prints the wrong-side run and the random 95th percentile beside it | PR #237 | d201ac24e0 -> 914f97138e |
 | v638 | 2026-12-03 05:22:54Z | Run memory curator, part 9 | threads.md | edit | fidelity part 4 resolved (PRs #237, #238); runner part 15 ran cycle 47 unscored (PR #236) | coordinator relay 2026-12-03 05:20 UTC | 71fff2a9b1 -> 88eaca2678 |
 | v639 | 2026-12-03 05:22:54Z | Run memory curator, part 9 | status.md | edit | fidelity part 4 (PRs #237, #238), cycle 47 unscored (PR #236) | PRs #237 #238 | bb1bb6856a -> 73893d9fd0 |
+| v640 | 2026-12-03 05:22:55Z | Run memory curator, part 9 | proposals/dreamer__results.md | edit | mark merged (R41 applied 2026-12-03) | curator pass 2026-12-03 part 9 | f7103b45fb -> 58b420670f |
