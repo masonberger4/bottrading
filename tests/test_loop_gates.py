@@ -141,3 +141,11 @@ def test_a_look_must_keep_half_the_discovery_edge():
     assert not G.gate4(dict(r_net=0.027, mkts_pos="2/3"), 0.157)[0]          # positive but under half
     assert not G.gate4(dict(r_net=0.09, mkts_pos="1/3"), 0.157)[0]
     assert not G.gate4(dict(r_net=0.09, mkts_pos="3/3"), None)[0]            # never tested on 2019-22
+
+
+def test_low_power_row_is_counted_but_never_passes(tmp_path):
+    ev = _events(edge=0.08)
+    led = G.Ledger(tmp_path / "ledger.csv")
+    row = led.test(ev, dict(name="layer", query="layer"), cycle=1, stage=1, low_power=True)
+    assert row["verdict"] == "fail" and row["note"].startswith("low power") and "would be pass" in row["note"]
+    assert led.n == 101
