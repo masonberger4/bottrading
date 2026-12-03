@@ -340,10 +340,14 @@ def test_look_ahead_es_confluence_switches():
     p = Params(**ES_BASE, ob_entry="both", nest_tfs=("15m",), pm_ep01=True, pm_4h_ce=True, last_hour_own_slot=True,
                pm_ep01_adds=True, vi_arrays=True, daily_vi_targets=True, mm_context="tag", ts_need_flow=True,
                turtle_soup="2023", smt_need_array=True, profile_tags=True, pm_judas_array=True, ifvg_entries=True,
-               ifvg_after_htf=True)
+               ifvg_after_htf=True, run_cancel_fresh=False)
     full = _no_look_ahead(df, 5, "ES", p, ES_COLS, every=2, meta=meta, partner=pa, exits=True)
     assert full.lv_tags.str.contains("profile_").all()
     assert {"pm_ep01", "turtle_soup", "ifvg"} <= _kinds(full) and _has_tag(full, "mm_ctx")
+    # run_cancel_fresh=False above: on this window the pm_ep01 entry only happens when an earlier order is dropped by the old
+    # run_cancel test (2026-12-03 fix). The same switches with the fix on: no look-ahead, the other kinds still fire.
+    full2 = _no_look_ahead(df, 5, "ES", replace(p, run_cancel_fresh=True), ES_COLS, every=2, meta=meta, partner=pa, exits=True)
+    assert {"turtle_soup", "ifvg"} <= _kinds(full2)
 
 
 @pytest.mark.skipif(not ES, reason="no ES / NQ data")
