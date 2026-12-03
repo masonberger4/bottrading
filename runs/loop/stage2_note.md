@@ -1234,3 +1234,24 @@ later, at prices a simple "return to the level" rule does not find (E17 1.5 poin
 points inside at 14:10). So the 13:00 run of the first lunch hour may be a SIDE tell for the PM (3 of 6 here, far
 too few to judge), not an entry rule. It is untested as a side rule and would count as direction rule 61.
 
+## Cycle 49 (D69): entries at the opening-gap levels. NOT SCORED, failed fidelity
+
+No table built. `runs/fidelity/gaplevel_gate.py`, print in `results/c49_gaplevel_fidelity.txt`. His 6 checkable trades
+entered at a new-week or new-day opening gap.
+
+| Rule | Entries a session | Takes (k) | Opposite | Mirrored | Random p95 |
+|---|---|---|---|---|---|
+| first touch of a live gap in the session, side by where price comes from | 2.9 | 0 of 6 | 0 | 0 | 1 |
+| fitted: first touch in each of six session windows | 7.8 | 1 of 6 (E17) | 1 | 1 | 1 |
+
+Read: nothing scored, N stays 1,386. The gap levels are right more often than the trades match (E10 4146.00,
+E15 / E17 4087.00, N12 18558.00 are his levels), so the miss is the side and the timing, not the level: he sells a
+gap high from above on E10 and buys an NDOG 55 minutes after its first touch on N12.
+
+## What cycles 46 to 49 say together
+Four entry models in a row (pre-market range, last hour, lunch raid, gap levels) stopped at the fidelity gate, and
+the reason repeats: our rule fires on his days, often at his level, on the wrong side or at the wrong touch. He takes
+the side from the higher-timeframe draw. The fidelity thread has now tried 60 side rules and none beats a coin flip
+on his 105 calls. Until one does, a new entry table will keep failing the same way, so the loop moves to items that
+are already cleared to score.
+
