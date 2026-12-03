@@ -404,3 +404,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v398 | 2026-12-03 01:05:45Z | Run memory curator, part 6 | decisions.md | edit | holdout looks delegated to the coordinator (coordinator's decision under item 22) | coordinator relay 2026-12-03 01:04 UTC | bc90bf3063 -> 69cdcee883 |
 | v399 | 2026-12-03 01:05:45Z | Run memory curator, part 6 | status.md | edit | cycles 24 and 25, next direction, looks delegated | PR #173 | 43015e2fd9 -> 2e85a2cd3e |
 | v400 | 2026-12-03 01:05:46Z | Run memory curator, part 6 | proposals/dreamer__results.md | edit | mark merged (R15 applied 2026-12-03) | curator pass 2026-12-03 part 6 | 1b95e3432b -> 6b3484f8c2 |
+| v401 | 2026-12-03 01:05:47Z | Run memory curator, part 6 | proposals/dreamer__dream_2026-12-03_loop-part-7.md | edit | mark closed (R15 applied 2026-12-03; looks line added under digest item 22) | curator pass 2026-12-03 part 6 | 73b617d787 -> e40d9be5e3 |
