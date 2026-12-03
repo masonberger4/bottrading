@@ -91,8 +91,8 @@ total return - bill rate). Cost 5 bp a side on changes; a short pays 0.5% a year
   coordinator about the last look. The counted bar (t 4.14 at ledger N 1,422) is printed beside it.
 - Printed beside it (description, not the judged number): the plain mix over all days of the window, each sleeve divided
   by its whole-window standard deviation. P1's note showed the 126-day rule can move t by 0.6 by luck.
-- Also counted, reported: Q on its own longer window (every CHOOSE day from 2006-08-01, when all six currency ETFs have
-  a month of history: 2006-08..2013 and 2019-22); and B = S1L + S2 + S4 + S5 + S6 at equal risk on the D88 window (what a
+- Also counted, reported: Q on its own longer window (every CHOOSE day on which all three sleeves have a return:
+  2007-03..2013 and 2019-22; see the correction at the end); and B = S1L + S2 + S4 + S5 + S6 at equal risk on the D88 window (what a
   trader would hold; it contains P1's seen sleeves, so it is not evidence).
 - Dollars: each row scaled so one day's standard deviation is $1,000; total, per year, drawdown. Q against SPY (beta,
   alpha t) and the correlations of the sleeves with each other and with S1 and S2 are printed.
@@ -104,7 +104,7 @@ total return - bill rate). Cost 5 bp a side on changes; a short pays 0.5% a year
 - S6: about 0.5. Expected t 1.35, power 26%. Half: 9%.
 - Q, if the three are independent: (0.67 + 0.5 + 0.5) / sqrt(3) = 0.96. Expected t 2.6, POWER 73% at the published
   sizes, 24% at half of them. BELOW D80's 80% line: a "nothing" here would not show the effects are absent. On Q's own
-  longer window (11.4 years) the same sizes give t 3.3, power 90%; that row is reported, not judged, because 2006-08 sits
+  longer window (10.8 years) the same sizes give t 3.2, power 88%; that row is reported, not judged, because 2007-08 sits
   inside the papers' own samples.
 - Stated before the run. Scored only on the coordinator's go.
 
@@ -112,3 +112,8 @@ total return - bill rate). Cost 5 bp a side on changes; a short pays 0.5% a year
 Nine scored rows (S1L, S1L all-taker, S4, S4 control, S5, S6, Q, Q own window, B) in `runs/profit/registry.csv`, ids
 PR0009-PR0017. Q is the only confirmatory row (4 of 5); S1L is judged on the execution track. Shared count before:
 1,456. After: 1,465. Ledger N stays 1,422 (bar 4.14).
+
+## Correction before scoring (2026-12-03, after the coordinator's go at 19:14 UTC, still before any return was read)
+The first version (67e30c5) said the own-window row starts 2006-08-01. The row count of FXY shows its first bar is
+2007-02-13, so the six-currency sleeves have their first weights at the end of February 2007 and the own window is
+2007-03..2013 plus 2019-22 (10.8 years, not 11.4). Nothing else is changed; the judged row and its window are as pushed.
