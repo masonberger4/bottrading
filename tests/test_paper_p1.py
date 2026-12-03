@@ -119,3 +119,47 @@ def test_no_broker_code():
     text = (ROOT / "runs" / "paper_p1" / "paper_p1.py").read_text().lower()
     for word in ("schwab", "place_order", "submit("):
         assert word not in text.replace("no broker code", "")
+
+
+def test_a_halt_day_is_traded_and_micro_costs_are_higher():
+    df = _minute_bars(DAYS, seed=3)
+    df["adj"] = 0.0
+    halt = DAYS[30]
+    cut = (df.index.normalize().tz_localize(None) == halt) & (df.index.hour == 13) & (df.index.minute < 15)
+    df = df[~cut]                                               # a 15-minute halt: 375 regular bars
+    reg, _, _ = R.s1_market(df, "ES", min_bars=380)
+    pap, log, _ = R.s1_market(df, "ES")
+    assert halt not in reg.index and halt in pap.index and pap.at[halt, "bars"] == 375
+    assert (pap["bars"].drop(halt) == 390).all()
+    before = pap.index < halt                                   # days before the halt are the registered rule exactly
+    pd.testing.assert_series_equal(pap.loc[before, "net"], reg.loc[reg.index < halt, "net"])
+    traded = pap["fills"] > 0
+    assert (pap.loc[traded, "net_micro"] < pap.loc[traded, "net"]).all()
+    assert np.allclose(pap["gross"] - pap["net_micro"], (pap["gross"] - pap["net"]) * R.MICRO_SIDE_USD / 5.0)
+
+
+def test_nyse_days_and_the_running_month():
+    d = R.nyse_days(pd.Timestamp("2026-12-21"), pd.Timestamp("2027-01-05"))
+    assert pd.Timestamp("2026-12-25") not in d and pd.Timestamp("2027-01-01") not in d and pd.Timestamp("2026-12-24") in d
+    assert pd.Timestamp("2027-06-18") not in R.nyse_days(pd.Timestamp("2027-06-14"), pd.Timestamp("2027-06-21"))   # Juneteenth, a Saturday
+    assert pd.Timestamp("2027-03-26") not in R.nyse_days(pd.Timestamp("2027-03-22"), pd.Timestamp("2027-03-29"))   # Good Friday
+    idx = R.nyse_days(pd.Timestamp("2026-06-01"), pd.Timestamp("2026-12-31"))
+    close = pd.Series(100 * np.cumprod(1 + np.random.default_rng(1).normal(0, 0.003, len(idx))), index=idx)
+    cash = pd.Series(0.0001, index=idx)
+    full = R.S46.month_end(close, cash)
+    for stop in ("2026-12-04", "2026-12-28", "2026-12-29", "2026-12-31"):       # the month still running
+        part = R.s4_all(close[:stop], cash)
+        pd.testing.assert_frame_equal(part, full.loc[:stop], check_freq=False)
+    assert list(full.index[full["w"] == 1][-3:]) == list(pd.to_datetime(["2026-12-29", "2026-12-30", "2026-12-31"]))
+    naive = R.S46.month_end(close[:"2026-12-04"], cash)         # without the calendar the early days look like month-end
+    assert naive["w"].iloc[-1] == 1 and R.s4_all(close[:"2026-12-04"], cash)["w"].iloc[-1] == 0
+
+
+def test_month_end_ledger_only_grows(tmp_path, start):
+    store = _store(tmp_path, DAYS[:-1])
+    a = R.add_s4(store, pd.Timestamp("2026-11-19 17:30", tz=NY))
+    assert a["date"].min() == T0 and a["date"].max() == pd.Timestamp("2026-11-19") and a["held"].sum() == 0
+    b = R.add_s4(_store(tmp_path, DAYS), pd.Timestamp("2026-11-20 17:30", tz=NY))
+    assert len(b) == len(a) + 1
+    pd.testing.assert_frame_equal(b.iloc[:-1], a)
+    assert "Month-end Treasuries" in R.report_s4(b)
