@@ -584,3 +584,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v578 | 2026-12-03 04:28:07Z | Run memory curator, part 8 | ACL.json | edit | add successor Run memory curator, part 9; remove part 7 (succession rule, digest item 20) | handoff_curator_2026-12-03d.md | 9e5a31959c -> 696d12d16b |
 | v579 | 2026-12-03 04:28:09Z | Run memory curator, part 8 | threads.md | edit | curator part 8 hands over to part 9 | handoff_curator_2026-12-03d.md | b4e92b57c8 -> 088786db4d |
 | v580 | 2026-12-03 04:38:33Z | dreamer | proposals/dreamer__results.md | proposal | R35 loop cycles 42-43 (PR #226): fidelity-passing OTE loses | cmsg_01FAHERC1Lsrg2bYtrKuRHmPKtQKPpZnhR5a7ZHxFddhgM | f99e5fef7d -> 23d26bbd24 |
+| v581 | 2026-12-03 04:38:39Z | dreamer | proposals/dreamer__threads.md | proposal | T15 loop part 13 resolved; part 14, fidelity part 3, exit thread, curator part 9 | cmsg_01FAHERC1Lsrg2bYtrKuRHmPKtQKPpZnhR5a7ZHxFddhgM | ef1399b446 -> 065c0779f4 |
