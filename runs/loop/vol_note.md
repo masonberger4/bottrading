@@ -1,4 +1,4 @@
-# Volatility regime filter (batch `c17_vol.json`, 2026-12-02)
+# Volatility regime filter (batch `c18_vol.json`, 2026-12-02)
 
 Question (Mase 23:48 UTC): the two rules looked at outside 2019-22 made money in 2016 and 2019-22 and lost in calm
 2017-18. Do the loop's near-miss rules earn their result on high-volatility days, so a regime filter would help?
@@ -13,7 +13,7 @@ Three measures, all known before the entry's trading day starts (`vol.py`):
 - `vix_hi`: the VIX closed at 20 or more the day before (free Cboe history).
 
 Three bases: H0188 (15m arrays, liquidity target, liquidity behind the trade taken first), H0080 (15m arrays + daily
-draw bias), H0057 (15m fair value gap after a sweep). 3 x 3 = 9 rows, committed in `batches/c17_vol.json` (c747594)
+draw bias), H0057 (15m fair value gap after a sweep). 3 x 3 = 9 rows, committed in `batches/c18_vol.json` (c747594)
 before the run. No other split was looked at.
 
 ## Result, 2019-22, $ at $1k risk a trade (no sizing cap)

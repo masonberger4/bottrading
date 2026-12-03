@@ -492,3 +492,123 @@ against -0.017 R). SMT adds nothing as a layer (cycles 2 to 6) or as the event.
   (previous day's range, 20-day range, weekly and midnight open: H0046, H0052, H0058, H0072, H0073, H0139, nothing added)
   and OTE as an engine entry array (switch screen 2026-11-30: worse than the base). NOT covered: the OTE band of a
   higher-timeframe dealing range as its own event, and any trade held past 16:00.
+
+## Cycle 17 (2026-12-02): the OTE retracement entry, day and swing versions (table `ote`, D36)
+Mase 23:50 to 23:53 UTC: entry at the OTE (61.8 to 78.6% retracement), exit at the opposite end of the range, and a
+swing version. Batch `c17_ote.json`: 20 written, 17 run, 3 layers skipped (their bases lose). N = 344, bar 3.80.
+Trade: limit at the level, stop one tick beyond the leg's origin, target the leg's end. Control = the mirrored trade.
+
+| leg | level | trades | R after costs | t | win % | reward in R | mk | yr | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 15m, day trade | 61.8% | 12,595 | -0.084 | -6.8 | 35 | 1.6 | 0/3 | 0/4 | -$1.06M | $1.12M |
+| | 70.5% | 12,925 | -0.095 | -6.9 | 27 | 2.3 | 0/3 | 0/4 | -$1.23M | $1.30M |
+| | 78.6% | 13,041 | -0.107 | -6.5 | 21 | 3.5 | 0/3 | 0/4 | -$1.40M | $1.46M |
+| | placebo 38.2% | 9,313 | -0.049 | -5.1 | 58 | 0.6 | 0/3 | 0/4 | -$451k | $461k |
+| | placebo 50% | 11,437 | -0.060 | -5.6 | 46 | 1.0 | 0/3 | 0/4 | -$686k | $721k |
+| 60m, day trade | 61.8% | 3,841 | -0.069 | -3.3 | 29 | 1.6 | 0/3 | 0/4 | -$263k | $270k |
+| | 70.5% | 4,146 | -0.040 | -1.6 | 24 | 2.3 | 0/3 | 0/4 | -$164k | $265k |
+| | 78.6% | 4,240 | -0.042 | -1.4 | 18 | 3.5 | 0/3 | 1/4 | -$176k | $308k |
+| | placebo 50% | 3,370 | -0.048 | -2.6 | 39 | 1.0 | 0/3 | 0/4 | -$163k | $168k |
+| 240m, swing up to 10 days | 61.8% | 1,035 | -0.065 | -1.4 | 36 | 1.6 | 0/3 | 0/4 | -$67k | $90k |
+| | 70.5% | 1,092 | -0.065 | -1.3 | 28 | 2.4 | 0/3 | 1/4 | -$70k | $100k |
+| | 78.6% | 1,110 | -0.051 | -0.8 | 21 | 3.6 | 0/3 | 1/4 | -$57k | $87k |
+| | placebo 50% | 898 | -0.095 | -2.4 | 46 | 1.0 | 0/3 | 0/4 | -$85k | $101k |
+| daily, swing up to 30 days | 61.8% | 153 | -0.134 | -1.2 | 33 | 1.6 | 0/3 | 2/4 | -$20k | $27k |
+| | 70.5% | 164 | -0.203 | -1.6 | 24 | 2.4 | 1/3 | 0/4 | -$33k | $45k |
+| | 78.6% | 183 | -0.241 | -1.6 | 16 | 3.6 | 0/3 | 0/4 | -$44k | $65k |
+| | placebo 50% | 116 | -0.087 | -0.8 | 46 | 1.0 | 1/3 | 0/4 | -$10k | $14k |
+
+Pass rule NOT met on any timeframe: no level is positive after costs, on any market.
+- Before costs every level is within about 0.04 R of zero on the day-trade legs (15m: -0.02 to -0.04 R; 60m: -0.04 to
+  +0.01 R). The win rate falls exactly as the reward grows (58% at 0.6 R down to 21% at 3.5 R), which is what a level
+  with no information gives. The deeper levels lose more after costs because the stop is closer and $5 a side is a
+  larger share of the risk (0.04 R at 61.8%, 0.08 R at 78.6% on 15m legs).
+- The OTE levels are not better than 38.2% / 50%: the fib levels add nothing here. The swing versions (240m, daily) are
+  negative too, on few trades (daily: about 150 a level in four years).
+- What this does NOT test: OTE with ICT's discretionary context (a chosen dealing range, a higher-timeframe draw, a
+  raid first). The engine's own OTE entry array, which has that context, was also worse than the base (switch screen
+  2026-11-30). Here every mechanical 3-bar leg that broke the prior swing is traded.
+- Leg definition is ours (3-bar swings; the leg must exceed the previous swing). A different leg (for example the
+  session's or week's dealing range) is a different hypothesis and would be a new counted try.
+
+## Cycle 18 (2026-12-02): volatility regime filter on three near-miss bases (table `vol`, D34)
+Batch `c18_vol.json` (written by the thread "Test a volatility regime filter" as c17_vol, renumbered; details in
+`vol_note.md`): 9 run, 0 pass, 0 kept. N = 353, bar 3.81. Numbers match that thread's read-only run.
+
+| id | base + regime | trades | R after costs | t | vs the base's other trades (t) | mk | yr | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|
+| H0247 | H0188, 20-day range above its median | 4,337 | +0.125 | 1.7 | -0.5 | 3/3 | 3/4 | +$540k | $218k |
+| H0248 | H0188, 20-day range in its top third | 2,756 | +0.095 | 1.0 | -0.8 | 3/3 | 2/4 | +$262k | $132k |
+| H0249 | H0188, VIX 20 or more | 4,705 | +0.199 | 2.7 | 0.7 | 3/3 | 4/4 | +$935k | $163k |
+| H0250 | H0080, 20-day range above its median | 9,243 | +0.057 | 2.3 | 1.0 | 3/3 | 3/4 | +$524k | $159k |
+| H0251 | H0080, 20-day range in its top third | 6,701 | +0.049 | 1.7 | 0.4 | 3/3 | 4/4 | +$328k | $157k |
+| H0252 | H0080, VIX 20 or more | 9,904 | +0.054 | 2.4 | 1.0 | 2/3 | 4/4 | +$538k | $159k |
+| H0253 | H0057, 20-day range above its median | 5,400 | +0.038 | 1.3 | -1.0 | 2/3 | 2/4 | +$207k | $164k |
+| H0254 | H0057, 20-day range in its top third | 3,989 | +0.037 | 1.1 | -0.8 | 2/3 | 2/4 | +$149k | $144k |
+| H0255 | H0057, VIX 20 or more | 5,915 | +0.083 | 3.0 | 1.2 | 3/3 | 4/4 | +$492k | $72k |
+
+Pass rule NOT met: no regime row is better than its base's other trades (t -1.0 to +1.2 against the 2 required). The
+bases made money in 2019-22 in calm and volatile stretches alike, so a volatility filter does not explain why they
+failed in 2016-18.
+
+## Cycle 19 (2026-12-02): relative volume as a layer on arrays and sweeps (table `volume`, D35)
+Batch `c19_volume.json` (written by the thread "Add volume events to the loop" as c18_volume, renumbered, unscored
+until this run): 16 run, 0 pass, 0 kept. N = 369, bar 3.82.
+
+| id | layer | trades | R after costs | t | vs the base's other trades (t) | mk | yr | $ at $1k |
+|---|---|---|---|---|---|---|---|---|
+| H0256 | 15m arrays, volume spike into the touch | 25,755 | -0.034 | -2.6 | -1.8 | 0/3 | 0/4 | -$880k |
+| H0257 | 15m arrays, quiet pullback | 30,208 | +0.005 | 0.4 | 1.7 | 2/3 | 2/4 | +$138k |
+| H0258 | 15m arrays, fresh adverse extreme with a climax bar | 16,885 | -0.040 | -2.0 | -1.4 | 0/3 | 1/4 | -$671k |
+| H0259 | 5m arrays, volume spike | 63,338 | -0.018 | -1.9 | -0.5 | 0/3 | 0/4 | -$1.12M |
+| H0260 | 5m arrays, quiet pullback | 90,337 | -0.022 | -2.9 | -1.5 | 0/3 | 0/4 | -$1.97M |
+| H0261 | 5m arrays, climax bar | 29,029 | -0.034 | -2.0 | -1.2 | 0/3 | 0/4 | -$996k |
+| H0262 | 60m arrays, volume spike | 9,332 | -0.047 | -2.3 | -1.2 | 1/3 | 1/4 | -$435k |
+| H0263 | 60m arrays, quiet pullback | 6,239 | -0.027 | -1.3 | -0.1 | 0/3 | 1/4 | -$166k |
+| H0264 | 15m arrays, fresh adverse extreme on falling volume | 10,745 | -0.029 | -1.4 | -0.8 | 0/3 | 1/4 | -$307k |
+| H0265 | 15m arrays, this market busier than the other two | 20,115 | -0.043 | -3.7 | -3.0 | 0/3 | 0/4 | -$871k |
+| H0266 | 15m arrays, this market quieter than the other two | 19,445 | -0.006 | -0.5 | 0.6 | 2/3 | 2/4 | -$118k |
+| H0267 | 15m arrays on a heavy-volume day | 68,106 | -0.026 | -3.3 | -2.2 | 0/3 | 0/4 | -$1.74M |
+| H0268 | PLACEBO yesterday's spike at the same minute | 22,020 | -0.011 | -0.9 | 0.1 | 2/3 | 0/4 | -$241k |
+| H0269 | sweeps with a climax bar | 2,158 | -0.049 | -1.5 | -0.2 | 1/3 | 1/4 | -$106k |
+| H0270 | sweeps with no volume | 2,195 | -0.025 | -0.7 | 0.6 | 0/3 | 1/4 | -$56k |
+| H0271 | sweeps on falling volume | 1,876 | -0.006 | -0.2 | 1.2 | 2/3 | 2/4 | -$11k |
+
+Pass rule NOT met by any row: nothing is positive after costs except the quiet 15m pullback at +0.005 R, and no volume
+condition beats its base's other trades at t 2. The one consistent pattern is negative: fading into an array is WORSE
+when volume is high (spike, busier market, heavy day: t against the rest -1.8 to -3.0). Avoiding high volume does not
+make the base profitable; it only loses less.
+
+## Cycle 20 (2026-12-03): internal to external liquidity and back (table `irl`, D37)
+Mase 2026-12-02 23:53 UTC. Batch `c20_irl.json`: 12 written, 11 run, 1 layer skipped. N = 380, bar 3.82. Every row
+needs a stop of at least 0.08% of price. Trade A, flat 16:00. Control = the mirrored trade.
+
+| id | event | trades | R after costs | t | vs mirrored | mk | yr | 2x costs | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|---|
+| H0272 | 15m gap tapped, target the swing high / low beyond | 6,767 | +0.027 | 1.3 | 5.6 | 2/3 | 4/4 | -0.007 | +$180k | $78k |
+| H0273 | PLACEBO the same at a made-up gap | 3,272 | -0.067 | -1.8 | -0.1 | 0/3 | 0/4 | -0.102 | -$221k | $248k |
+| H0274 | 15m swing swept and reclaimed, target the nearest untapped gap | 6,317 | +0.018 | 0.6 | 2.0 | 3/3 | 2/4 | -0.016 | +$117k | $148k |
+| H0275 | PLACEBO the same after a made-up level | 6,927 | -0.028 | -0.8 | 0.4 | 0/3 | 1/4 | -0.061 | -$191k | $369k |
+| H0276 | 60m gap tapped, target the swing beyond | 3,165 | +0.020 | 0.7 | 2.9 | 3/3 | 3/4 | -0.007 | +$65k | $90k |
+| H0277 | PLACEBO the same at a made-up gap | 1,642 | -0.024 | -0.5 | 0.0 | 1/3 | 1/4 | -0.051 | -$39k | $117k |
+| H0278 | 60m swing swept and reclaimed, target the nearest gap | 1,294 | -0.038 | -0.6 | -0.4 | 1/3 | 1/4 | -0.070 | -$49k | $104k |
+| H0279 | PLACEBO the same after a made-up level | 1,182 | -0.048 | -0.6 | 0.2 | 1/3 | 2/4 | -0.079 | -$56k | $114k |
+| H0280 | H0272 + discount / premium of the 20-day range | 3,194 | +0.002 | 0.1 | 4.9 | 2/3 | 3/4 | -0.032 | +$6k | $116k |
+| H0281 | H0274 + discount / premium of the 20-day range | 3,407 | -0.039 | -1.0 | 1.3 | 0/3 | 1/4 | -0.073 | -$133k | $207k |
+| H0282 | H0276 + discount / premium of the 20-day range | 1,401 | -0.000 | 0.0 | 2.1 | 1/3 | 3/4 | -0.028 | -$0k | $90k |
+
+Pass rule NOT met: no row reaches t 2 after costs, and every row is negative at twice the costs.
+- The direction of the idea is right more often than not: three of the four real events are slightly positive, each
+  beats its placebo (15m gap tap: +0.027 against -0.067 R) and the gap tap beats the mirrored trade clearly (t 5.6 on
+  15m, 2.9 on 60m). But the size is +0.02 to +0.03 R a trade, which is the costs again: not provable on 2019-22 (about
+  0.08 R would be needed on these counts) and gone if costs double.
+- Discount / premium of the 20-day range makes every base worse (t against the rest -0.5 to -2.1), as in cycle 2.
+- The i2e placebo fills less often and later than the real gap, so that comparison is rough.
+
+## What cycle 21 starts from
+- Cycles 15 to 20 (60 tries): macro windows, SMT as the event, OTE retracements (day and swing), volatility regime,
+  volume, internal / external liquidity. 0 pass, 0 kept. H0188 failed its 2016-18 look (looks 2 of 5).
+- The only thing left standing is small: the 15m gap tap aimed at the swing beyond (H0272, +0.027 R, 4/4 years). One
+  reasoned follow-up, not a slice hunt: the same event where the stop is wide enough that costs are a small share
+  (risk_a_pct >= 0.15), and the 5m / 240m neighbours, each with its placebo. Write the pass rule first.
+- Mase's models not yet run as events: OTE on a chosen dealing range (session or week) rather than every leg.
