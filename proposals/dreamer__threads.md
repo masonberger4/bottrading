@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-03 04:01:28Z; target: threads.md; reason: T11 fidelity thread resolved, successor part 2; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPFQJB8s2Gw7jbo3aWsZsYgB; status: merged (T11 applied 2026-12-03) -->
-[T11 LOW, factual] threads.md: new resolved thread with a successor. I do not have the successor's id.
-EXACT TEXT for threads.md, new row:
-- "Match our model to ICT's own trade examples" (cmsg_01FAHERC1Lsrg2bYtrKuRHmPFQJB8s2Gw7jbo3aWsZsYgB): opened by Mase 2026-12-03 03:49 UTC, RESOLVED 04:00 UTC, PR #218. Handoff /mnt/project-files/mentorship/handoff_fidelity_2026-12-03.md. Successor: "Match our model to ICT's trades, part 2" (id from the coordinator); next job = check the engine's locked draw against the target ICT names on each logged call.
+<!-- proposal by dreamer at 2026-12-03 04:18:35Z; target: threads.md; reason: T12 loop part 12 resolved, part 13 takes over; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPJJiLQjgfuZRYhY57Xeuxda; status: open -->
+[T12 MED, factual] threads.md: runner part 12 resolved. I do not have part 13's id.
+EXACT TEXT for threads.md, in the loop runner entries:
+- "Run the strategy-improvement loop, part 12" (cmsg_01FAHERC1Lsrg2bYtrKuRHmPJJiLQjgfuZRYhY57Xeuxda): RESOLVED 2026-12-03 04:17 UTC. Cycles 37-41, PRs #217, #219, #222, N = 1,355. Handoff /mnt/project-files/mentorship/handoff_loop_2026-12-03h.md. Its backstop trig_01A9hq9PAngZ6GGETsrZY5xA is to be disabled once part 13 has its own. Successor: "Run the strategy-improvement loop, part 13" (id from the coordinator). Reviewer: "Review each loop round, part 4". Fidelity partner: "Match our model to ICT's trades, part 2" (cmsg_01FAHERC1Lsrg2bYtrKuRHmPUZJdBWqCcEomwKQ3sASJhR), which owes the loop an OTE scan that passes the gate.
