@@ -419,3 +419,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v413 | 2026-12-03 01:28:25Z | Run memory curator, part 6 | proposals/dreamer__dream_2026-12-03_loop-part-8.md | edit | mark closed (R16, S5, L6 applied 2026-12-03; looks delegation is in decisions.md digest item 22, v398) | curator pass 2026-12-03 part 6 | 1845b00e84 -> 3fcc836ba5 |
 | v414 | 2026-12-03 01:30:34Z | Run memory curator, part 6 | INDEX.md | edit | re-save INDEX.md from the live index mirror (as of 01:08 UTC) | coordinator mirror | 831ced5df7 -> 7f99fcd63d |
 | v415 | 2026-12-03 01:35:52Z | Run memory curator, part 6 | decisions.md | edit | Mase rule 2026-12-03 01:35 UTC: candle data only (digest 24) | cmsg_01FAHERC1Lsrg2bYtrKuRHmPVyQArwqVzjdsrAxgNtfHhE | 69cdcee883 -> 0401266283 |
+| v416 | 2026-12-03 01:35:56Z | Run memory curator, part 6 | status.md | edit | candle data only | digest item 24 | a472036e57 -> 08e1a0b6b9 |
