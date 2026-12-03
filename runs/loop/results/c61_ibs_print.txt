@@ -1,0 +1,9 @@
+controls: {'planted_t': 1.735, 'planted_r': 0.074, 'planted_found': False, 'random_t': 1.171, 'random_r': 0.028, 'random_flat': True, 'ok': False, 'plant_share': 0.75}
+low power batch: the planted control fails, rows are counted but can only end as fail (small or nothing)
+H1318 session closes in the low fifth of its range (mean IBS of ES/NQ/YM under 0.20 at 15:49): long from 15:50 to the next full session's 15:49 close; family H1301 / H1308 / H1310 [confirmatory track rule 1 of 5; published rule, not an ICT model, no fidelity count] ev    474 days   158 R +0.010 t +0.15 vs random -0.21 vs matched -0.27 vs rest of parent +nan mk 1/3 yr 1/4 2x +0.005 $4,552 dd $-30,291 fail
+H1319 PLACEBO: session closes mid-range (mean IBS 0.40 to 0.60): the same long trade [confirmatory track rule 1 of 5; published rule, not an ICT model, no fidelity count] ev    513 days   171 R +0.005 t +0.10 vs random -0.33 vs matched -0.37 vs rest of parent +nan mk 2/3 yr 2/4 2x +0.000 $2,764 dd $-20,279 fail
+health: {'controls_ok': True, 'run': 2, 'skipped': 0, 'written': True, 'empty_or_nan': [], 'ok': True}
+N = 1416, bar = 4.14, passes this cycle: 0, kept as consistent small edges: []
+ibs_lo: n 474 dates 158 net +0.0096 R (+1.2 bp) t +0.16 | other dates long +0.0239 R, difference t -0.21 | 2x costs +0.0052 | markets 1/3 years 1/4 | $ 4,552 dd -30,291 | overnight half before costs -0.0225 R (net of the full cost -0.0269, t -0.61), rest of the hold +0.0365 R
+   batch rule: {'t_zero': False, 't_control': False, 'twice_costs': True, 'overnight_positive': False} -> NOT confirmed
+ibs_mid: n 513 dates 171 net +0.0054 R (+0.6 bp) t +0.10 | other dates long +0.0250 R, difference t -0.33 | 2x costs +0.0000 | markets 2/3 years 2/4 | $ 2,764 dd -20,279 | overnight half before costs +0.0191 R (net of the full cost +0.0137, t +0.38), rest of the hold -0.0083 R
