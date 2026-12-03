@@ -1,0 +1,34 @@
+{
+ "cycle": 61,
+ "stage": 2,
+ "table": "ibs",
+ "design": "D84",
+ "track": "confirmatory",
+ "plant_share": 0.75,
+ "low_power": true,
+ "label": "Confirmatory track (coordinator D80), rule 1 of 5 over both lanes: one pre-registered strong-prior rule, t >= 2 on 2019-22 and then a 2016-18 repeat (look 4 of 5, coordinator approves). Reviewer part 7 ruled 07:04 UTC that this rule is NOT retired by the pd_close family and may take slot 1; the coordinator (07:04 UTC) allowed it only if materially different and the reviewer agrees.",
+ "family": "Close-location rules. Already in the ledger, all traded 09:30 to 15:59 of the NEXT session only, 0.5% stop: H1301 with yesterday's close location, 2019-22: -0.082 R, t -2.11. H1308 the fade, 2019-22: +0.062 R, t 1.32, 3/3 markets (about 3 bp of price a trade, against the 18 bp the screen said t 2 needs). H1310 the same fade on 2016-18 (look 3): -0.037 R, t -0.94; pd_close retired both ways. So the INTRADAY half of this rule has been read in both periods, favourably on 2019-22 and not on 2016-18. Never read: the night between the close and 09:30, which this rule adds, and the long-only low-close side on its own.",
+ "written": "2026-12-03 07:07 UTC, before any mean or sign of any real row of this table was seen. Seen: fut_power.py's screen (counts and spreads, commit d227474), ibs.py build's counts (993 full dates, 158 low-close dates = 474 trades, 171 placebo dates, 33 dates held past an early close or holiday, none dropped; median risk 0.95% / 1.21% / 0.93% of price; median cost 0.005 / 0.003 / 0.006 R), `ibs.py power` (counts, standard errors, stopped share 26% / 21%), and gate 0 on r_b (random flat; planted at share 0.75 t 1.74, under the bar 4.14, so low_power is set and the ledger rows can only end as fail; the rule below decides). SIZE AND POWER: published +0.35% to the next close after IBS under 0.20 and -0.13% after IBS over 0.80 (Pagonidis 2013, equity ETFs from the early 1990s to 2013), read ONLY through a secondary summary (jonathankinlay.com); two web searches did not find the paper's own table, so the size is NOT VERIFIED and is 9 or more years older than the test period. Here: day-clustered se 0.062 R = 7.8 bp, so t 2 needs +0.124 R = 15.6 bp net; at the published 35 bp power is about 99%, at half the size (17.5 bp) about 59%, at a quarter about 13%. (The screen's 97% / 47% used a close-to-close spread without the stop.) Unconditional drift on these dates is about 3 bp a day, which is why the control is 'long on the other dates'.",
+ "what": "ibs.py docstring. One bet a full date: mean over ES / NQ / YM of (15:49 close - session low) / (session high - low), 09:30 to 15:49. ibs_lo: under 0.20 -> long all three at the 15:50 open, flat at the 15:49 close of the next FULL date (an early close or holiday in between just lengthens the hold); stop 1.0 x the mean 09:30-15:59 range of the 20 full dates before; no target; $5 a side. Control rows = the same long trade on every other full date. Placebo ibs_mid: mean IBS 0.40 to 0.60. r_c = the overnight half (marked at the next trading day's 09:30 open), r_d = the rest; printed by `ibs.py decide`.",
+ "rule": {
+  "t_min": 2.0,
+  "t_ctl_min": 2.0
+ },
+ "pass_rule": "TWO counted ledger rows (N 1,414 -> 1,416; shared 1,433 -> 1,435). ONE primary: row 1, ibs_lo; row 2 is its placebo and can pass nothing. Decided by `ibs.py decide` (the gates' own day-clustered scorer on r_a). CONFIRMED ON 2019-22 only if ALL hold for row 1: net R above zero with t at least 2.0 against zero; t at least 2.0 against the control (long on all other full dates, t_vs_ctrl); positive at twice the costs; and the overnight half alone (r_c before costs) positive. Both halves are printed either way. If confirmed, the runner only reports to the coordinator, who decides on the 2016-18 repeat (look 4 of 5; that batch must say H1310 already read the intraday half there); nothing is traded, layered or sliced before that. Otherwise NOT CONFIRMED: the rule is closed, the confirmatory budget is 1 of 5 used, and no other IBS threshold, side or hold is tried. A placebo that itself meets the first three conditions is reported as 'not specific to the low close'. No slicing by market, year, weekday or the size of the range.",
+ "hypotheses": [
+  {
+   "name": "session closes in the low fifth of its range (mean IBS of ES/NQ/YM under 0.20 at 15:49): long from 15:50 to the next full session's 15:49 close; family H1301 / H1308 / H1310 [confirmatory track rule 1 of 5; published rule, not an ICT model, no fidelity count]",
+   "source": "Pagonidis 2013, the IBS effect (via a secondary summary; size not verified)",
+   "parent": "",
+   "query": "type == 'ibs_lo'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "PLACEBO: session closes mid-range (mean IBS 0.40 to 0.60): the same long trade [confirmatory track rule 1 of 5; published rule, not an ICT model, no fidelity count]",
+   "source": "placebo: should NOT do better than the other dates if the low close is special",
+   "parent": "",
+   "query": "type == 'ibs_mid'",
+   "outcome": "r_a"
+  }
+ ]
+}
