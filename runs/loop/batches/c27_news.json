@@ -1,0 +1,85 @@
+{
+ "cycle": 27,
+ "stage": 2,
+ "table": "news",
+ "plant_share": 0.5,
+ "design": "D49",
+ "written": "2026-12-03, before any result was seen; the build prints counts only",
+ "pass_rule": "A type (sw, brk or fvg) is worth following only if its release row on r_b is positive after costs with t >= 2 on 3/3 markets and at least 3/4 years, beats the coin-flip control at t >= 2, AND is at least 0.05 R better than its placebo row with a day-clustered difference t >= 2 (computed after the run from the two rows). If release and placebo rows are alike, the release adds nothing, whatever their sign. A strongly NEGATIVE release row (t <= -2 and worse than its placebo at t 2) is read as the mirror trade and reported the same way, never traded from this batch. The ledger's own gate 1 (bar 4.11, 300 days) still decides pass / keep. No look outside 2019-22 follows from this batch; a row that meets the rule would get one more pre-registered batch with more release types first.",
+ "power": "Controls on the whole table pass at plant_share 0.5 (planted t 6.0 against 4.11; random flat). The release rows are small: about 300 release days in 2019-22 (124 with CPI, employment or FOMC), 930 brk trades, 790 fvg, 570 sw over three markets that move together, so roughly 300 independent bets. A release row can reach t 2 only with about +0.15 R and the 4.11 bar only with about +0.30 R; the CPI / employment / FOMC rows (124 days) are under the 300-day floor and cannot pass or be kept. This batch can find a large effect or show there is none of that size; it cannot prove a small one.",
+ "hypotheses": [
+  {
+   "name": "release sw: pre-release hour's range swept and reclaimed, against the sweep",
+   "source": "ICT: a scheduled release is the liquidity injection; the first run takes stops, then the real move shows as displacement and a fair value gap (2022 Mentorship; news embargo lifts 08:30, FOMC 14:00)",
+   "parent": "",
+   "query": "type == 'sw' and rel == 1"
+  },
+  {
+   "name": "PLACEBO sw: the same clock times on days with no release",
+   "source": "placebo that should NOT differ from the release row if the release does not matter",
+   "parent": "",
+   "query": "type == 'sw' and rel == 0"
+  },
+  {
+   "name": "release brk: with the first five minutes of the reaction",
+   "source": "ICT: a scheduled release is the liquidity injection; the first run takes stops, then the real move shows as displacement and a fair value gap (2022 Mentorship; news embargo lifts 08:30, FOMC 14:00)",
+   "parent": "",
+   "query": "type == 'brk' and rel == 1"
+  },
+  {
+   "name": "PLACEBO brk: the same clock times on days with no release",
+   "source": "placebo that should NOT differ from the release row if the release does not matter",
+   "parent": "",
+   "query": "type == 'brk' and rel == 0"
+  },
+  {
+   "name": "release fvg: first 1m gap of the reaction, entry on the return, with the gap",
+   "source": "ICT: a scheduled release is the liquidity injection; the first run takes stops, then the real move shows as displacement and a fair value gap (2022 Mentorship; news embargo lifts 08:30, FOMC 14:00)",
+   "parent": "",
+   "query": "type == 'fvg' and rel == 1"
+  },
+  {
+   "name": "PLACEBO fvg: the same clock times on days with no release",
+   "source": "placebo that should NOT differ from the release row if the release does not matter",
+   "parent": "",
+   "query": "type == 'fvg' and rel == 0"
+  },
+  {
+   "name": "release brk, held 60 minutes with no target",
+   "source": "ICT: a scheduled release is the liquidity injection; the first run takes stops, then the real move shows as displacement and a fair value gap (2022 Mentorship; news embargo lifts 08:30, FOMC 14:00)",
+   "parent": "",
+   "query": "type == 'brk' and rel == 1",
+   "outcome": "r_d"
+  },
+  {
+   "name": "release sw, CPI / employment / FOMC only",
+   "source": "ICT: a scheduled release is the liquidity injection; the first run takes stops, then the real move shows as displacement and a fair value gap (2022 Mentorship; news embargo lifts 08:30, FOMC 14:00)",
+   "parent": "",
+   "query": "type == 'sw' and big == 1",
+   "needs": "release sw: pre-release hour's range swept and reclaimed, against the sweep",
+   "skipped": "base 'release sw: pre-release hour's range swept and reclaimed, against the sweep' loses and does not beat random levels, or loses more than a layer can add"
+  },
+  {
+   "name": "release brk, CPI / employment / FOMC only",
+   "source": "ICT: a scheduled release is the liquidity injection; the first run takes stops, then the real move shows as displacement and a fair value gap (2022 Mentorship; news embargo lifts 08:30, FOMC 14:00)",
+   "parent": "",
+   "query": "type == 'brk' and big == 1",
+   "needs": "release brk: with the first five minutes of the reaction"
+  },
+  {
+   "name": "release fvg, CPI / employment / FOMC only",
+   "source": "ICT: a scheduled release is the liquidity injection; the first run takes stops, then the real move shows as displacement and a fair value gap (2022 Mentorship; news embargo lifts 08:30, FOMC 14:00)",
+   "parent": "",
+   "query": "type == 'fvg' and big == 1",
+   "needs": "release fvg: first 1m gap of the reaction, entry on the return, with the gap"
+  },
+  {
+   "name": "release fvg, stop beyond the gap's three bars (zone stop)",
+   "source": "ICT: a scheduled release is the liquidity injection; the first run takes stops, then the real move shows as displacement and a fair value gap (2022 Mentorship; news embargo lifts 08:30, FOMC 14:00)",
+   "parent": "",
+   "query": "type == 'fvg' and rel == 1",
+   "outcome": "r_a",
+   "needs": "release fvg: first 1m gap of the reaction, entry on the return, with the gap"
+  }
+ ]
+}

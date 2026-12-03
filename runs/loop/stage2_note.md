@@ -783,3 +783,38 @@ net R is negative with t -4.8, negative in both halves, on 10 of 11 markets, in 
   the same trade, so no look is recommended on it.
 - Price and time on ES / NQ / YM is exhausted (1,178 tries). The next cycle needs a new kind of input; proposals are
   with the coordinator (nothing starts before its answer).
+
+## Cycle 27 (2026-12-03): the reaction to a scheduled release as the event (table `news`, D49)
+A new kind of input (the release calendar), chosen by the coordinator after cycle 26. Batch `c27_news.json`: 11 written,
+10 run, 1 layer skipped (its base loses). N = 1,288, bar 4.11. Exit r_b unless said. Control = coin-flip direction.
+Pre-registration commit 71cbfff. Power as written in the batch: about 300 release days, so only an effect of +0.15 R or
+more could show at t 2.
+
+| id | event | trades | days | R after costs | t | vs coin flip | mk | yr | 2x costs | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| H1181 | release: pre-release hour's range swept and reclaimed, against the sweep | 574 | 237 | -0.024 | -0.3 | -0.6 | 1/3 | 1/4 | -0.047 | -$14k | $37k |
+| H1182 | PLACEBO: the same on days with no release | 4,963 | 1,014 | -0.051 | -2.3 | -1.5 | 0/3 | 0/4 | -0.074 | -$255k | $268k |
+| H1183 | release: with the first five minutes | 934 | 300 | +0.007 | 0.1 | -0.5 | 1/3 | 2/4 | -0.016 | +$7k | $46k |
+| H1184 | PLACEBO: the same on days with no release | 7,988 | 1,032 | -0.046 | -2.3 | -0.8 | 0/3 | 1/4 | -0.069 | -$369k | $420k |
+| H1185 | release: first 1m gap of the reaction, entry on its return | 793 | 282 | +0.070 | 1.1 | 1.2 | 3/3 | 3/4 | +0.047 | +$55k | $44k |
+| H1186 | PLACEBO: the same on days with no release | 6,960 | 1,031 | +0.006 | 0.3 | 0.7 | 2/3 | 2/4 | -0.017 | +$46k | $168k |
+| H1187 | release: with the first five minutes, held 60 minutes | 934 | 300 | +0.040 | 0.5 | 0.0 | 2/3 | 2/4 | +0.017 | +$37k | $49k |
+| H1188 | with the first five minutes, CPI / employment / FOMC only | 376 | 124 | -0.024 | -0.3 | -0.2 | 2/3 | 2/4 | -0.047 | -$9k | $33k |
+| H1189 | first gap, CPI / employment / FOMC only | 321 | 116 | +0.085 | 0.9 | 1.4 | 3/3 | 2/4 | +0.062 | +$27k | $20k |
+| H1190 | first gap, stop beyond the gap's three bars | 793 | 282 | -0.067 | -1.1 | 0.1 | 1/3 | 1/4 | -0.142 | -$53k | $74k |
+
+Against the pass rule written in the batch: NOT met by any type. Release minus placebo: sweep +0.028 R (t 0.4), first
+five minutes +0.053 R (t 0.8), first gap +0.063 R (t 0.9). No release row reaches t 2 or beats the coin flip at t 2.
+- The gap entry after a release is the only row that leans positive (+0.070 R, all three markets, positive at twice the
+  costs), but at t 1.1 on 282 days it is not distinguishable from nothing, and its ICT stop (beyond the gap) loses.
+- This batch could only have found a large effect (+0.15 R or more). It shows there is none of that size in the first
+  30 minutes after these releases. It cannot rule out a few hundredths of an R.
+
+## What cycle 28 starts from
+- The release calendar is closed as a source of a large edge. More release types (ISM, claims) would add days but the
+  three events are flat to weakly positive; not recommended.
+- Reviewer's proposal after cycle 26 (2026-12-03 01:22 UTC): across cycles 20 to 26 the real events show about +0.02 to
+  +0.05 R before costs against costs of 0.04 to 0.08 R at the 0.20% stop. More layers cannot fix that; a smaller cost
+  per R can. Test Mase's models (OTE on a range, internal to external liquidity) as 240m / daily swing trades with stops
+  of 0.5% or more, held across days, gaps and rolls stated, as new parent-less bases, power line first.
+- Order-flow pilot: the Databento cost quote needs the API key, which is only on the laptop (not in the cloud).
