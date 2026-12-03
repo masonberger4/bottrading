@@ -918,3 +918,9 @@ identical), 5m bars, ES / NQ / YM, 2019-22, $1k risk, no size cap. Trade files:
   random levels; the verdict text "not better than random levels" on H1207 / H1208 reads that way.
 - Reviewer's note: `stop_mode="fvg_candle"` with `ob_entry="post_mss"` already exists as study rows
   (M2_stop_fvg_candle, E6b, M2.5); only the four-switch combination is new. Their 2019-22 results were not looked up.
+
+## Cycle 32 (2026-12-03, part 10; scored before cycle 31, which waits for the reviewer): the M2022-son engine preset. Nothing, 9 trades
+Batch `c32_m2022son_engine.json` (pre-registered 975be2e, low power). H1209: the M2022 preset with `t1_fixed_pts=5`,
+`t1_fixed_all`, `no_trade_after_win`, AM trades: 9 trades on 9 days, -0.77 R a trade, t -2.8, -$6.9k, 0 of 3 markets.
+Same limit as cycle 30: the engine makes almost no morning trade under these switches, so this says nothing about the
+5-point exit. The loop form is chain row A6 (cycle 31). N = 1,307.
