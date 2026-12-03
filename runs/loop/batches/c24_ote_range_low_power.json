@@ -3,7 +3,7 @@
  "stage": 2,
  "table": "oter",
  "plant_share": 0.75,
- "written": "2026-12-03, before any result was seen; 'as' and 'lo' rows and the low-power label added 00:45 UTC, still before any result",
+ "written": "2026-12-03, before any result was seen; 'as' and 'lo' rows and the low-power label added 00:37 UTC, still before any result",
  "pass_rule": "LOW POWER, Mase 2026-12-03 00:35 UTC ('Run it, labelled low power'): the planted control fails on this table (t 3.2 against a bar of 3.83 at plant_share 0.75), so no row can be a pass or a keep and no look outside 2019-22 follows; each row ends as 'small' or 'nothing'. 12 counted tries. A range is called 'small, not provable' if its OTE row is positive after costs with t >= 2, positive at twice the costs, on 3/3 markets and at least 3/4 years, beats the mirrored trade at t >= 2, AND is at least 0.05 R better than its 50% placebo; otherwise 'nothing'. The range is always fixed from bars before the entry. POWER: pooled OTE trades in 2019-22: overnight 2,394, Asian 1,048, previous day 1,006, London 677, morning 543, previous week 273; the three levels of one range are one idea filled three times, so the independent count is the number of ranges (about a third). An edge of 0.05 R gives t near 1 on the overnight row and under 1 on the rest; no row can reach the counted bar below about 0.20 R. The 'pw' row is a swing: stops gapped through fill at the open, one trade per level per week, no financing or roll cost. No row has a parent or 'needs'.",
  "hypotheses": [
   {

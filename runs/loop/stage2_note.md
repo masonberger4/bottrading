@@ -701,3 +701,43 @@ a stand-alone model on these markets; it remains one entry choice inside the sta
 ## What cycle 25 starts from
 - The stack grid (Mase approved 00:35 UTC; docs/plan_stack_grid_2026-12-03.md). Table `stack` (`stack.py`, D46). Slot
   list, picking statistic, folds, null and pass rule in one commit, audited by the reviewer before any score.
+
+## Cycle 25 (2026-12-03): the stack grid (table `stack`, D46 / D47)
+Batch `c25_stack_grid.json`, result `results/c25_stack_grid_result.json`. 864 full stacks scored in one pass (H0317-H1180),
+N = 1,278, bar 4.11. Single stacks are counted rows that cannot be pass or keep. Controls: +0.15 R planted on one
+narrow stack found (p 0.035); a sign-flipped world did not pass (p 0.18); +0.05 and +0.08 R planted on a broad stack
+would both have been found.
+
+**The grid met the rule written first.** Leave-one-year-out, top 5 by training t, equal weight:
+
+| held-out year | R (5 stacks, equal weight) | trades |
+|---|---|---|
+| 2019 | +177 | 21,684 |
+| 2020 | +308 | 8,149 |
+| 2021 | +41 | 5,531 |
+| 2022 | +351 | 10,626 |
+| stitched | +877 (+$877k at $1k risk, drawdown $202k; +652 at twice the costs), day t 1.9 | |
+
+p_net 0.018 (sign flip by calendar date; the null's 95th percentile is +384 R), p_side 0.008. Stable: `brk 15m | tap |
+pd | any | swept` is picked in 3 of 4 folds.
+
+**What it picked is the retired H0188.** Every fold's picks are "previous day's low (high) swept first, target the
+previous day's high (low)" on 15m or 5m arrays. The candidate (top 5 on all of 2019-22): brk 15m tap, any 15m tap,
+brk 5m tap, brk 15m ce, any 15m ce, all with exit `pd` and bias `swept`, +0.13 to +0.14 R a trade, t 2.9 to 3.1.
+Four of the five hold 98.6% of H0188's arrays (H0188 = 15m + swept + previous-day target, +0.157 R on 2019-22) and
+H0188 made +0.027 R, t 0.7 on 2016-18 (H0226, look 2): fail. Union overlap by trade count is 36% only because the 5m
+neighbour adds 18,924 trades, so the 90% rule is not triggered by the letter, but the idea is the same one.
+
+Read across the 864 rows (description only): the exit `pd` (+0.047 R mean across its stacks) and the bias `swept`
+(+0.052) carry everything; the entry choice (tap +0.013, ce +0.009, ote +0.004), the array type and the time window
+add nothing measurable. 402 of 864 stacks are positive after costs, 51 have t >= 2, the largest t is 3.1.
+Stacking did not uncover a hidden edge: the best full stacks are two layers the loop had already found one at a time.
+
+Decision (runner's recommendation, Mase 00:37 UTC "any decision uses your recommendation"): NO look is asked for.
+The 2016-18 answer for 4 of the 5 legs is already known (H0226) and Mase's rule is 2023-26 only if 2016-18 holds.
+Looks stay at 2 of 5. No second grid (plan). The stacking idea is recorded as tested: it re-finds H0188 and nothing else.
+
+## What cycle 26 starts from
+- The one thing that keeps showing up on 2019-22 is "previous day's extreme swept, then trade to the other extreme".
+  It failed 2016-18 as H0188. An honest next step is not another slice of it but asking why 2016-18 differs (calm
+  years: cycle 18 found no volatility effect on the liq table) or a different data source (order flow, other markets).

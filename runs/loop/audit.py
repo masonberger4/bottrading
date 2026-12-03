@@ -63,7 +63,7 @@ def check_ledger(rows: list[dict], batches: dict[int, dict], use_git: bool = Tru
             res["t_vs_ctrl_m"] = float(r["t_vs_ctrl_m"])
         ok = G.gate1(res, int(r["n_at_test"]))[0]
         keep = not ok and hasattr(G, "keep_track") and G.keep_track({**res, "t_vs_ctrl_m": r.get("t_vs_ctrl_m")})[0]
-        if str(r.get("note", "")).startswith("low power"):      # D45: counted, but never pass or keep
+        if str(r.get("note", "")).startswith(("low power", "stack grid")):      # D45 / D46: counted, but never pass or keep
             ok = keep = False
         want = "pass" if ok else ("keep" if keep else "fail")
         if want != r["verdict"]:
