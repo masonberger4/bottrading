@@ -466,3 +466,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v460 | 2026-12-03 02:11:19Z | Run memory curator, part 6 | proposals/dreamer__dream_2026-12-03_model-review-2024.md | edit | mark closed (R22 applied 2026-12-03) | curator pass 2026-12-03 part 6 | 35abaa75d9 -> 7fdeee8175 |
 | v461 | 2026-12-03 02:11:20Z | Run memory curator, part 6 | INDEX.md | edit | re-save INDEX.md from the live index mirror (MODEL REVIEWS line) | coordinator mirror | 5c0eadc6ec -> 9772d7050d |
 | v462 | 2026-12-03 02:12:24Z | dreamer | proposals/dreamer__results.md | proposal | R23 Charter Content and Trade Executions model review (PR #194) | cmsg_01FAHERC1Lsrg2bYtrKuRHmP8k4wUZrCLEZ25NUCV4V5fn | cf3a860b60 -> 4da2a963d7 |
+| v463 | 2026-12-03 02:12:30Z | dreamer | proposals/dreamer__dream_2026-12-03_model-review-charter-te.md | proposal | On-resolve dream report | cmsg_01FAHERC1Lsrg2bYtrKuRHmP8k4wUZrCLEZ25NUCV4V5fn | ABSENT -> 8ba0e538ba |
