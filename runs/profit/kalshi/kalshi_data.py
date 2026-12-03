@@ -27,7 +27,7 @@ SEAL_FROM = "2026-01-01T00:00:00Z"          # close_time >= this is sealed (PRER
 KEEP = ("ticker", "event_ticker", "market_type", "open_time", "close_time", "settlement_ts",
         "expected_expiration_time", "latest_expiration_time", "can_close_early", "volume_fp",
         "open_interest_fp", "result", "settlement_value_dollars", "last_price_dollars", "strike_type",
-        "price_level_structure", "status", "title", "yes_sub_title")
+        "price_level_structure", "status", "title", "yes_sub_title", "floor_strike", "cap_strike")
 
 _s = requests.Session()
 _s.headers["User-Agent"] = "research-client"
@@ -156,6 +156,39 @@ def download_trades(first: str, last: str, look: bool = False) -> None:
 META = RAW / "markets_by_ticker.jsonl.gz"
 
 
+def read_jsonl_gz(path: Path) -> list:
+    """Lines of an appended gzip jsonl file. A run that was killed leaves a cut last member: whatever it still
+    yields is kept and a cut last line is dropped."""
+    import zlib
+    raw = path.read_bytes()
+    out, pos = bytearray(), 0
+    while pos < len(raw):
+        d = zlib.decompressobj(31)
+        try:
+            out += d.decompress(raw[pos:])
+        except zlib.error:
+            break
+        if not d.eof:
+            break
+        pos = len(raw) - len(d.unused_data)
+    rows = []
+    for line in out.split(b"\n"):
+        if line:
+            try:
+                rows.append(json.loads(line))
+            except ValueError:
+                pass
+    return rows
+
+
+def _rewrite_meta(rows: list) -> None:
+    tmp = META.with_suffix(".tmp")
+    with gzip.open(tmp, "wt") as f:
+        for m in rows:
+            f.write(json.dumps(m, separators=(",", ":")) + "\n")
+    tmp.replace(META)
+
+
 def tape_days() -> list:
     return sorted(TRADES.glob("*/*.parquet"))
 
@@ -166,9 +199,9 @@ def download_market_meta(batch: int = 150) -> None:
     import pandas as pd
     have = set()
     if META.exists():
-        with gzip.open(META, "rt") as f:
-            for line in f:
-                have.add(json.loads(line)["ticker"])
+        rows = read_jsonl_gz(META)
+        _rewrite_meta(rows)                         # heals a file cut by a killed run
+        have = {m["ticker"] for m in rows}
     want = set()
     for fp in tape_days():
         t = pd.read_parquet(fp, columns=["ticker"])["ticker"]
@@ -221,11 +254,7 @@ def load_markets():
     """Market records as a DataFrame. Results of markets that closed on or after SEAL_FROM are blanked here,
     so nothing downstream can read a sealed outcome."""
     import pandas as pd
-    rows = {}
-    with gzip.open(META, "rt") as f:
-        for line in f:
-            m = json.loads(line)
-            rows[m["ticker"]] = m
+    rows = {m["ticker"]: m for m in read_jsonl_gz(META)}
     df = pd.DataFrame(list(rows.values()))
     for c in ("open_time", "close_time", "settlement_ts", "expected_expiration_time", "latest_expiration_time"):
         df[c] = pd.to_datetime(df[c], utc=True, format="ISO8601", errors="coerce")
