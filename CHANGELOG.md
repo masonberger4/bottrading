@@ -514,3 +514,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v508 | 2026-12-03 03:04:02Z | dreamer | proposals/dreamer__results.md | proposal | R30 loop cycles 30-32 (PR #208) | cmsg_01FAHERC1Lsrg2bYtrKuRHmP8CgA5geRzGaAJFdmwj5dPm | fe2827adf9 -> 6886b60427 |
 | v509 | 2026-12-03 03:04:08Z | dreamer | proposals/dreamer__lessons.md | proposal | L9 chain builder look-ahead caught by reviewer; power gate moved after fix; shared engine output folder | cmsg_01FAHERC1Lsrg2bYtrKuRHmP8CgA5geRzGaAJFdmwj5dPm | 8c18a3c483 -> 8b07fcd6fb |
 | v510 | 2026-12-03 03:04:09Z | dreamer | proposals/dreamer__threads.md | proposal | T9 loop part 10 closed, part 11 takes over | cmsg_01FAHERC1Lsrg2bYtrKuRHmP8CgA5geRzGaAJFdmwj5dPm | eef5739d73 -> 22b077db87 |
+| v511 | 2026-12-03 03:04:10Z | dreamer | proposals/dreamer__dream_2026-12-03_loop-part-10.md | proposal | On-resolve dream report | cmsg_01FAHERC1Lsrg2bYtrKuRHmP8CgA5geRzGaAJFdmwj5dPm | ABSENT -> f1f85d15c5 |
