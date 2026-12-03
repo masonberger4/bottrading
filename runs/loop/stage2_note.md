@@ -1375,3 +1375,25 @@ London runs first carries no usable direction for the rest of the morning or the
 Reviewer's line: the builder skips sessions with under half the market's usual bar count (20 of 1,121 on EURUSD);
 that is known only after the session, but it does not depend on price.
 Left out on purpose: yesterday's-range side rules (cycle 26, D48, already failed them on these markets).
+
+## Cycle 55 (D76, under D72): the weekly draw on 11 HistData FX / metal / energy markets: nothing
+
+ICT-concept rules, not ICT models, no fidelity count. Pre-registration and score at cdde580, scored once. Print
+`results/c55_wkdraw_print.txt`, json `results/c55_wkdraw_result.json`. Off the ledger: off-ledger rows 8 to 11, D72
+rules tried 20, ledger N stays 1,405, bar 4.13, 0 passes, looks 2 of 5.
+
+| row | trades | net R | t (by week) | coin flip | t vs coin | markets + | years + | $ at $1k risk | drawdown |
+|---|---|---|---|---|---|---|---|---|---|
+| PRIMARY one side of last week's range run by Tuesday's close: other side from Wed 02:00 to Friday | 1,444 | +0.007 | +0.17 | -0.004 | +0.27 | 6/11 | 2/4 | +$10k | $64k |
+| placebo, the week before last's levels | 1,692 | +0.014 | +0.35 | +0.001 | +0.30 | 7/11 | 2/4 | +$24k | $83k |
+| the same read at Monday's close, from Tue 02:00 | 1,025 | -0.015 | -0.31 | -0.028 | +0.21 | 6/11 | 1/4 | -$16k | $51k |
+
+Read: flat. None of the six conditions is met, the placebo is as good as the rule, and no row is near t 2 either
+way, so neither "the untaken side is the draw" nor its opposite shows over 206 weeks. The test could see +0.08 R.
+Financing was not modelled and would only lower these. Reviewer's line: whether the entry session is "usable"
+(at least half the usual bars) is known only after that session; it does not depend on price.
+
+What cycles 52 to 55 say together: 20 ICT-concept direction rules (yesterday's range, the Asian range, the opening
+range gap, daily order flow, premium / discount, session windows, the weekly range), on the futures and on 11 other
+markets, intraday and multi-day, are all inside noise against a coin flip at the same entries. Which side of an ICT
+range was run first does not by itself say where price goes next in 2019-22.
