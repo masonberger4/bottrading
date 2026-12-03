@@ -1,4 +1,4 @@
-# Model review: 2022 ICT Mentorship (41 videos) — first pass, 2026-12-03
+# Model review: 2022 ICT Mentorship (41 videos) and Emini Market Reviews (3): first pass and second pass (part 1), 2026-12-03
 
 Series: playlist PLVgHx4Z63paYiFGQ56PjTF1PGePL3r69s, captions in `data/ict_captions/PLVgHx4Z63paYiFGQ56PjTF1PGePL3r69s/`.
 Before this review the series had no notes and no rules; it had only been read for dated calls (PR #127).
@@ -75,5 +75,114 @@ set of events than "any first return to a 5m gap".
 4. **Stop steps**: at 50% of entry-to-target cut risk 25%; at 75% go to break-even (new exit switch; compare with `depth_trail`).
 5. **Weekly expansion filter**: trade only the side the weekly candle has already expanded to by Tuesday's close (a testable stand-in for step 1; "our interpretation").
 
+## Second pass, part 1 (2026-12-03)
+
+Read IN FULL this pass: Ep 12, 13, 16; forex Ep 8, 17, 18; daily reviews Ep 29-37 (Ep 28 has no speech); Emini Market Reviews 1-3.
+Per-episode notes (written first): `docs/model_reviews/2022_mentorship_notes.md`. Quotes and minutes below come from those notes.
+Method limits: captions only. Where a rule depends on which candle he pointed at, it is marked (chart). The extraction audit thread
+("Check our video extraction is accurate") had published no method changes when this was written; nothing here uses a summary of a summary:
+every quote was taken from the caption text at the minute shown.
+
+### A. Changes to the main model table above
+
+| Step | Change | Where |
+|---|---|---|
+| 2 Daily draw | The intraday TARGET is not the daily draw. "Is that your trade target? No, not for intraday trading." Mark the previous day's high and low (and the last 3 days'); a bearish day targets the previous day's low. | Ep 18 ~17-20 |
+| 2 Daily bias, extra rule | After a daily swing low each day is expected up "until we take out this high", then one or two days back into the gap left, then up again. | Ep 37 ~01 |
+| 3 Opening price | Two opens: midnight and 08:30 ("the open of whatever candle begins at 8:30"). Short: price should trade ABOVE the open first. When both exist and you are bearish "use the lower one ... to set the minimum threshold for a Judas swing" (said for forex New York trades). | Ep 16 ~05-06; Ep 17 ~18-19 |
+| 4 Window | Index: 08:30-11:00, a new entry "all the way up to 10:40, 10:45". Forex: 07:00-10:00 New York and 02:00-05:00 London; a 10:00 high-impact release extends New York to 11:00-11:30. The window is when the ORDER IS PLACED, not when it must fill: "you don't need to have your entry filled inside that kill zone". Unfilled by 11:30: "pull the order". No resting entry limits into 12:00-13:00 ("it can fill you prematurely", Emini 1 ~09). PM is watched from 13:30. | Ep 17 ~10, ~24-26; Ep 18 ~48-49; Ep 33 ~06 |
+| 6 Sweep first | ICT's own tick list, in order: "do we take out a swing low? yes. Does it take out a swing high? yes. So now we have a valid condition ... is there a fair value gap?" (long). Order of the day also matters: he skipped London because "London didn't give me the initial rally" into the daily level; that came at 09:30. | Ep 8 ~07; Ep 18 ~45-46 |
+| 7 Shift | Which swing: not always the nearest. On a volatile day he waited for a named 15m low; nearer lows are "ultra aggressive". | Ep 33 ~10-11 |
+| 8 Gap | CONFIRMED as a hard rule: for a short the gap must sit "above 50% of the high and the low [of] the displacement leg", else "nothing here fits the model". Exception: when price is "in a hurry" to a nearby weekly objective it will not reach the premium. Premium/discount is measured on the impulse leg in the trade's direction only. The higher timeframe gap is the parent: the 5m entry is valid only after the 15m gap's near edge is reached. | Ep 29 ~05; Ep 33 ~13; Ep 34 ~15-17; Ep 18 ~34-37 |
+| 9 Entry | Low-threshold entry = nearest edge of the gap ("or plus one pip"); deeper = better price, fewer fills. Close-proximity entry (in or right next to the gap, up to 8 one-minute candles) is acceptable. Alternative trigger: after the gap is touched, enter on the close of the candle that completes a three-candle swing high. | Ep 18 ~33-37; Ep 29 ~07-08; Ep 31 ~07 |
+| 10 Stop | The high above the gap is an intermediate-term high "because it has the imbalance; it should not trade higher than [that] high. That's the reason why I'm telling you you can put your stop loss there." Do not move a stop to avoid a quarter-point miss. | Ep 18 ~47; Ep 16 ~24 |
+| 11 Target | Two more rules. (a) Projected dealing range: from the entry gap to the draw, take 50%; the target is the first old low BELOW 50% (short). "Don't insist that your ... draw on liquidity is the be-all end-all." (b) Projection: measure the retrace leg body to body (highest open/close to lowest open/close) and project -1, -1.5, -2 ...; valid only once the fulcrum low breaks; choose the level that sits at a pool or round number. Forex: exit 3-5 pips early (10 if new). | Emini 3 ~03-07; Ep 16 ~08-13; Ep 17 ~04-06, ~20-22 |
+| 12 Management | Two units: one off at the first short-term low, then stop to break-even, the other for the day's objective. Trail only under completed down-close candles (longs): stop stays below the entry candle's low until price trades above the next down-close candle. Adds on each new gap, sized 3-2-1 (or 5-3-2), "one trade". | Ep 16 ~22-26, ~49; Ep 13 ~22-26, ~32-33 |
+| 13 Frequency | "Two to three setups" in a morning; cap "two trades in the morning, two trades in the afternoon". One good trade a week can be the whole week. | Ep 16 ~17-19; Ep 13 ~35-39 |
+
+### B. Sub-models taught in these episodes, each in ICT's order
+
+**B1. Market-structure hold and exit rules (Ep 12; reused Ep 13, 17, 18, Emini 1). Any market; daily logic, 1h frame, 15m entry.**
+1. Daily: name the draw (stops or a gap to rebalance). The 1h high made into the daily array is the long-term high. Ep 12 ~10-12.
+2. "Every rebalance of an old imbalance, that swing that's created at that moment, I immediately label ... an intermediate term high." Ep 12 ~13-14. (Second definition: higher than the short-term high on each side, ~41.)
+3. Weakness tell: that intermediate-term high is NOT above its neighbours: "the market is very weak and the algorithm is tipping its hand". Ep 12 ~37-38.
+4. Entry inside the 1h order block (the whole run of up-close candles): a 15m gap on a breakdown, sell the return. "Notice I don't need a swing low broken", allowed only with steps 1-3. Stop above the high. Ep 12 ~37-42. The classic version waits for the break and the return. ~42-43.
+5. A "significant break" = an intermediate-term low taken (not just a short-term low). Then project targets from the intermediate-term high. Ep 12 ~29-32.
+6. Hold while up-close candles are not traded above (bearish) / down-close candles are not traded below (bullish), except to reach a short-term low/high sitting just beyond. Ep 12 ~48-53.
+7. REQUIRED invalidation: "the next short-term high should be lower than that intermediate term high. If it trades higher ... don't force that trade again." Ep 12 ~41-42.
+8. No trade when the daily objective is met and both sides can be argued ("neutral"). Ep 12 ~59-61.
+
+**B2. Order block entry as the series defines it (Ep 13, 17, 18, 35). Optional refinement.**
+Required parts, his words: "it must have the imbalance coupled with the down closed candle and the underlying narrative that it's likely to go higher to reach for buy side liquidity ... that's it" (Ep 13 ~17-18); "without the imbalance there is no order block" (Ep 18 ~42). The block is the whole consecutive run of same-direction candles; reference the body (open), not the wick (Ep 17 ~15; Emini 1 ~03); sensitive prices are the low, the open and the 50% (Ep 35 ~00). Price need not reach the last candle of the run when the parent gap ends earlier (Ep 18 ~42). Order on the day (Ep 13 ~19): discount of the range, inside the block, after the 09:30 open, after the wrong-way move.
+
+**B3. Repeat entries in the session (Ep 16).** After the first trade, every new break of a short-term low that leaves a gap is a new short on the return, target the next low; second "confirmation" entry = the second gap after the first rejection. Same bias only. Some days have one entry at the open and nothing else.
+
+**B4. PM models (Ep 16, 30, 32, 33; Emini 1).**
+- Continuation: "if you're bullish and it consolidates in lunch, find the lunch lows, wait for it to run that out, and then they'll resume" (Ep 30 ~11-12). Entry is the normal shift-and-gap after that run.
+- Reversal: morning hit the daily objective (strongest late in the week / Friday): PM draw = stops beyond the morning's most energetic swing, or above 50% of the day's range (Ep 16 ~28-34; Ep 33 ~06-07; Emini 1 ~06).
+- Consolidation day, 15:00-16:00: price leaves the day's range (runs one side's stops), then returns to the midpoint of the day's range; entry by shift-and-gap; partial at the midpoint (Ep 32 ~06-17). Day-type hint: after a down-close outside day, a move that stops short of an old low "tends to be a choppy day" (Ep 32 ~01).
+- Market on close: "3:30-3:45" (Emini 1 ~14); spool from 15:00 toward the remaining pool (Ep 30 ~05).
+
+**B5. Forex version (Ep 8, 17, 18).** Same chain. Differences: windows 07:00-10:00 and 02:00-05:00; midnight open drawn to 11:00; previous day's high/low as the trade target; round numbers (00/20/50/80) as target confluence; limit placed in the window and pulled at 11:30; exits padded for spread; cross pairs by relative strength of the two currencies. Gold: not recommended for short-term trading.
+
+**B6. No-trade and calendar rules (Ep 29, 35, 36, 37; Emini 1-3).** NFP Friday: no. NFP and FOMC weeks: "stop trading by the New York session on Wednesday". Day before the Fed chair speaks: small range, experts only; the speech day: no. Friday before a long weekend: morning only or nothing; the holiday Monday: no. Day after a holiday: no bias before the open, wait for displacement after 09:30. A 09:30 move with "no model entry" is itself information ("that's telling"): expect the real move the other way.
+
+**B7. Helpers.** SMT between ES and NQ at 08:30 / 09:30 / news, only as support for a bias already held (Ep 29 ~03-04; Ep 35 ~07-08). A strong run before 07:00 means a deep retrace and SMT near 09:30 (Ep 35 ~13-15). Sunday opening gap extended across the week as support/resistance in consolidation weeks (Ep 34 ~09-10). A broken old low counts as resistance only if a gap formed there (Ep 33 ~08-09).
+
+### C. Required versus optional (second pass)
+Required: one-sided bias held all day (Ep 18 ~11-12); the gap in the premium/discount half of its own displacement leg (Ep 29); order placed inside the window; hard stop; the intermediate-term high/low holding (Ep 12).
+Optional: order blocks, SMT, projections, Sunday gap, pyramiding, lower-timeframe refinement.
+Invalidates: price through the intermediate-term high/low; objective already met; calendar days in B6; a limit still unfilled at 11:30.
+
+### D. Contradictions
+- Inside the series: "if you get a setup ... you're done" (Ep 2) versus two to three setups and up to four trades a day (Ep 16). The second is said about his own live trading; Ep 13 ~35-39 repeats "one time a week" for students.
+- Inside the series: the Ep 3 shift needs a swing broken; Ep 12 allows an entry with no swing broken, but only under B1 steps 1-3.
+- Against the 2023 Mentorship as built into the engine: NFP is traded from 09:30 by "experienced" traders (`nfp_day` default True, strategy.py:198, videos 101/105/071); the 2022 series says do not trade it, and stop on Wednesday of that week.
+- Against the common "last candle" order block (also the engine's default pick): the 2022 series says the whole run of candles and only with a gap (`ob_need_fvg` exists, off, strategy.py:2545).
+- Emini 3 targets the first low below 50% of the projected range and leaves the draw; the engine's default holds rungs to the session's locked draw.
+
+### E. Gaps against what we built (second-pass items only)
+
+| Item | Engine (`mentorship/strategy.py`) | Loop (`runs/loop/`) | Verdict |
+|---|---|---|---|
+| Gap must be in the premium half of its displacement leg | `leg_pd=0.5` (182), checked at fill | none; `events.py` takes any first return | SAME in engine, MISSING in loop |
+| "In a hurry" exception near a weekly objective | not found | none | MISSING |
+| Opening price: lower of midnight / 08:30 for shorts | `bias_open` = midnight / 0830 / 0930 / all (513); no "lower of the two" | open filters as context columns | SIMPLIFIED |
+| Order placed in the window, may fill later, pulled at 11:30 | orders arm and fill inside the session window; no pull time found | next-bar market entry | ORDER DIFFERS (place-then-wait versus fill-in-window) |
+| No resting limit into lunch | lunch is closed to entries | n/a | SAME |
+| 10:00 release extends the window | `NEWS_1000` moves the AM start to 10:00 (6934); no extension of the end | `news.py` release windows | SIMPLIFIED |
+| Intermediate-term high (swing made by a rebalance) as stop and invalidation | not found as a rule; stops are array-based (`STOP_MODES`, 69) | none | MISSING |
+| Hold while opposite-colour candles are not traded through | `iof` exists only as a 10-day bias score (1478); no in-trade exit | none | MISSING |
+| Trail under completed down-close candles | `ep07_trail`, `ladder_trail="fvg"` (146, 156) trail under swings / gaps | none | SIMPLIFIED |
+| Order block = run of candles, needs a gap | last-candle pick; `ob_need_fvg` off (2545) | `events.py` order blocks, last candle | SIMPLIFIED |
+| Target: previous day's low/high | PDH/PDL are pools and rungs (471-475) | `targets.py` previous-day level exit | SAME |
+| Target: first pool below 50% of entry-to-draw | `draw_below_eq` (1062) tests the draw, not the exit choice | none | MISSING |
+| Body-to-body projection, valid after the fulcrum breaks | `sd_targets`, `sd_anchor` incl. "fulcrum" (141, 1029); body anchoring not confirmed | none | SIMPLIFIED |
+| Repeat entries, cap 2 AM + 2 PM | re-entries exist; caps are per week / month (206, 3253), no per-session cap of 2 found | one event per zone | SIMPLIFIED |
+| Adds 3-2-1 on new gaps | `adds=(0.5,0.33,0.17)` (136) | none | SAME |
+| PM: lunch lows run first, then continuation | `pm_lunch_raid` (2144), off | none | SAME as a switch |
+| PM reversal after the daily objective is met | PM uses the AM high/low and 13:30 open; no "objective met, so reverse" state | none | MISSING |
+| Consolidation day: 15:00-16:00 run outside the range, back to the midpoint | `last_hour`, `pm_last_hour_model` (120, 642); no day-midpoint target found; `consol_day_rules` (1369) are predictors | none | SIMPLIFIED |
+| Outside day down-close + falls short of old low = chop | `outside_day_rule` (1297) is a direction rule, not a chop tag | none | MISSING |
+| NFP / FOMC week: stop by Wednesday | `nfp_week_block` off, `nfp_day` on (198-199) | `news.py` day tags | SAME as a switch, default opposite |
+| Day before Fed chair, day after a holiday | `fed_chair_skip_am` (1239), `skip_holiday_eve` (1334); no day-AFTER-holiday rule | none | SIMPLIFIED |
+| SMT only with a bias, at 08:30 / 09:30 / news | `smt_with_bias`, `smt_windows` (1952, 712), off | `smt.py` scored alone | SAME as switches; loop tested it without the bias |
+| Sunday opening gap as weekly support/resistance | NWOG levels (218) | none | SAME |
+| Close-proximity entry | `close_proximity` only 10:50-11:10 (2604) | market entry | SIMPLIFIED |
+| Entry on the swing-high candle close after the gap touch (Ep 31) | not found | none | MISSING |
+
+**Second-pass finding.** The first pass said the engine has the chain and the loop does not. This pass adds three things neither has:
+the intermediate-term high/low rule (ICT's own stop and "I am wrong" test), the place-in-window-then-wait order handling with an
+11:30 pull, and exits chosen against 50% of the entry-to-draw range. All three change WHICH trades exist or how they end, so they
+are testable, not cosmetic.
+
+### F. Proposals from the second pass (switches; not run here)
+
+1. **`ith_stop`**: mark the swing formed when a gap is rebalanced; stop one tick beyond it; no re-entry that session once it trades through (B1.7). Compare with the gap-candle stop on the `M2022-series` preset.
+2. **`order_life="window_place"`**: the limit is armed only if the setup completes inside 08:30-11:00, may fill until 11:30, then is cancelled; nothing rests into 12:00-13:00.
+3. **`exit_eq_pool`**: target = first old low/high beyond 50% of (entry gap edge to locked draw); the rest of the position optional to the draw. Compare with the day's-range 50% rule (first-pass step 11) and the ladder.
+4. **`calendar_2022`**: one preset: no NFP Friday, no trades after Wednesday's New York session in NFP and FOMC weeks, no Fed-chair day, morning-only before a long weekend, no AM on the day after a holiday.
+5. **PM pair**: (a) bullish day, lunch lows run after 13:00, then shift-and-gap long (turn on `pm_lunch_raid`); (b) consolidation day, 15:00-16:00 run beyond the day's range, shift-and-gap back, exit at the day's midpoint. Loop form: two event types, same controls.
+
 ## Second pass still owed
-Daily-review episodes 19-26 and 28-39 (live examples; likely more on partial levels, SMT and order-block refinements), Ep 12-13 in full (structure grading), Ep 16 in full, and forex Ep 8, 17, 18. Emini Market Reviews (3 videos, Sep 2022) not yet read.
+Daily-review Ep 19-26 (Ep 19 is 2 hours), Ep 38 and Ep 39 in full (Ep 38 was keyword-read in the first pass). Handoff: `/mnt/project-files/mentorship/handoff_model_review_2022_2026-12-03.md`.
