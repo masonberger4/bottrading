@@ -19,7 +19,11 @@ import re
 import sys
 from pathlib import Path
 
+import warnings
+
 import pandas as pd
+
+warnings.simplefilter("ignore", pd.errors.PerformanceWarning)
 
 OUT = Path("/mnt/project-files/mentorship/loop/engine")
 KEEP = ["date", "sym", "variant", "session", "setup", "side", "entry_time", "exit_time", "exit_reason", "risk_usd", "n_adds", "r_b", "cost_b", "ctrl", "pre"]

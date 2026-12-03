@@ -896,3 +896,25 @@ none beats its comparison by 0.05 R at t 2, and no OFF row is worse than its com
   cross-market run with its rule written first; control = same-side random entry in the same month (same stop, target,
   hold), longs and shorts reported separately; month clusters; the entry defined from ICT's own material (displacement
   through a level / continuation after a market structure shift), not as the opposite of an old row.
+
+## Cycle 30 (2026-12-03, part 10): the 2022 Mentorship's own engine preset. Nothing: it makes 8 morning trades
+Batch `c30_m2022_engine.json` (D54, table `engine` from `engine_tbl.py`, low power by D45), pre-registered at ea09dfd,
+reviewer accepted before the run. Engine at ea09dfd (`ENGINE.txt` later rewritten by the cycle 32 run; `mentorship/` is
+identical), 5m bars, ES / NQ / YM, 2019-22, $1k risk, no size cap. Trade files:
+`/mnt/project-files/mentorship/runs/bt_m2022_2026-12-03`.
+- H1207 M2022 (`am_from_0830`, `pool_tf=15`, `fvg_pick="2022"`, `ob_entry="post_mss"`), AM trades: 8 trades on 8 days,
+  -0.60 R a trade, t -1.4, -$4.8k. H1208 M2022X (plus gap-candle stop, no NFP Friday, NFP-week block): 8 trades,
+  -0.47 R, t -0.9, -$3.8k. Neither is "worth more work"; the 1m run is not made. N = 1,306.
+- The finding is the count. The four switches together leave 8 morning trades in 12 market-years (the defaults make 34,
+  which lose 0.73 R a trade, t -4.0), none filled before 09:30 although the window opens at 08:30, and no PM trade at
+  all (defaults 42). So the engine cannot currently trade the 2022 model: something else in the chain (the review names
+  the open filter, section L.4) blocks the entries the preset is meant to allow. That is an engine question for the
+  laptop, not a result about the model. The loop's own chain table (cycle 31) does not depend on it.
+- Whole book, description only: defaults 277 trades -0.05 R (t -0.5); m2022 210 trades +0.02 R (t 0.1); m2022x 209
+  trades +0.03 R (t 0.2). Almost all of it is the lunch setup (about 200 trades, +0.04 R, t 0.3 in all three), which
+  the preset does not touch. Trades with adds: 52 or 53 a book, none among the presets' AM trades (rows are the same
+  with and without them); 0 rows dropped for a non-positive risk.
+- "vs random" in the ledger for this table means "against the defaults' trades of the same session" (34 AM trades), not
+  random levels; the verdict text "not better than random levels" on H1207 / H1208 reads that way.
+- Reviewer's note: `stop_mode="fvg_candle"` with `ob_entry="post_mss"` already exists as study rows
+  (M2_stop_fvg_candle, E6b, M2.5); only the four-switch combination is new. Their 2019-22 results were not looked up.
