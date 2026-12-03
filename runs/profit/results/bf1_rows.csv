@@ -1,0 +1,9 @@
+name,days,sharpe,t,t_nw,usd_total,usd_year,dd,ann_ret_pct,ann_vol_pct,sharpe_2010_13,sharpe_2019_22,t_2x,sharpe_2x,usd_total_2x
+"BF1 T trend, 47 futures, after costs",2032,0.762,2.16,1.93,97515,12093,-21940,9.14,11.99,0.89,0.655,1.96,0.69,88295
+"BF1 C commodity carry (carry1-12), 22 commodities, rank weights, after costs",2032,0.359,1.02,0.97,45896,5692,-39222,5.95,16.58,0.823,0.091,0.87,0.305,39070
+"BF1 BM commodity basis-momentum, 22 commodities, rank weights, after costs",2032,0.178,0.51,0.51,22841,2833,-36667,2.45,13.71,0.015,0.312,0.25,0.087,11167
+"BF1 M commodity cross-sectional momentum, 22 commodities, rank weights, after costs",2032,-0.032,-0.09,-0.08,-4049,-502,-35960,-0.57,17.94,0.268,-0.255,-0.28,-0.099,-12691
+"BF1 CA carry timing, all markets with carry, after costs",2032,0.13,0.37,0.35,16607,2060,-85202,1.09,8.37,1.094,-0.756,0.13,0.046,5930
+"BF1 TS = C + BM at equal risk, after costs",2032,0.412,1.17,1.12,52741,6541,-34914,519.49,1260.83,0.595,0.267,0.88,0.312,39888
+"BF1 BF = T + C + BM at equal risk, after costs [LEAD ROW]",2032,0.769,2.18,2.03,98422,12206,-22387,818.56,1064.59,1.008,0.571,1.84,0.648,82956
+"BF1 BFs small-account basket (24 markets, 12 commodities), three times the costs",2032,0.637,1.81,1.85,81580,10117,-24946,681.29,1068.99,0.696,0.596,1.21,0.428,54733
