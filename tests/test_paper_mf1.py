@@ -34,32 +34,40 @@ def _data(income: bool, seed=0):
     return pd.DataFrame(nav, index=CAL), pd.DataFrame(div, index=CAL)
 
 
-def _evenings(store, nav, div, days, skip=()):
+def _evenings(store, nav, div, days, skip=(), H=30):
     for d in days:
         if d in skip:
             continue
-        MF.evening(store, nav[:d], div[:d], RF, FUNDS, d.tz_localize(NY) + pd.Timedelta(hours=18, minutes=40))
+        MF.evening(store, nav[:d], div[:d], RF, FUNDS, d.tz_localize(NY) + pd.Timedelta(hours=18, minutes=40), H)
 
 
-def test_evening_orders_equal_the_registered_rule(tmp_path):
+@pytest.fixture
+def no_payouts(monkeypatch):
+    """The synthetic funds without income pay nothing, which the data check would refuse."""
+    monkeypatch.setattr(MF, "YIELD_MIN", -1.0)
+
+
+@pytest.mark.parametrize("H", [30, 90])
+def test_evening_orders_equal_the_registered_rule(tmp_path, no_payouts, H):
     nav, div = _data(income=False)
     days = CAL[(CAL >= FIRST) & (CAL <= "2026-06-26")]
-    _evenings(tmp_path, nav, div, days)
+    _evenings(tmp_path, nav, div, days, H=H)
     orders, runs = MF.read_orders(tmp_path), MF.read_runs(tmp_path)
-    assert len(runs) == len(days) and (orders["action"] == "SELL").sum() >= 3
+    assert len(runs) == len(days) and (orders["action"] == "SELL").sum() >= (3 if H == 30 else 1)
     assert (orders["fill_date"] > orders["decided_on"]).all()   # decided on NAVs to the day before the fill
     assert runs["fill_date"].iloc[0] == CAL[CAL > FIRST][0]
     ret, _ = MF.MT.returns_frame(nav, div)
     first = runs["fill_date"].min()
     want = MF.MT.wants(ret, RF, MF.L)
-    pos, _ = MF.MT.positions(want, MF.MT.live(ret), ((str(first.date()), "2100-01-01"),), 30, 30)
+    pos, _ = MF.MT.positions(want, MF.MT.live(ret), ((str(first.date()), "2100-01-01"),), H, 30)
     mine = MF.positions_from(orders, ret.index, ret.columns)
     span = (ret.index >= first) & (ret.index <= days[-1])
     assert (pos[span] == mine[span]).all().all()
-    c = MF.check_broker_rules(orders)
-    assert c["sales"] >= 3 and c["median_days_held"] > 30
+    c = MF.check_broker_rules(orders, H)
+    assert c["sales"] >= (3 if H == 30 else 1) and c["median_days_held"] > H
+    assert H == 30 or c["inside_90"] == 0                       # the hold-90 book never sells inside 90 days
     fr = MF.frames(nav[:days[-1]], div[:days[-1]], days[-1])
-    assert MF.tracking(tmp_path, fr, RF)["differ"] == 0
+    assert MF.tracking(tmp_path, fr, RF, H)["differ"] == 0
 
 
 def test_broker_rules_are_enforced():
@@ -72,9 +80,34 @@ def test_broker_rules_are_enforced():
         MF.check_broker_rules(log([("BUY", "2026-01-05"), ("SELL", "2026-02-10"), ("BUY", "2026-03-12")]))
     with pytest.raises(RuntimeError):
         MF.check_broker_rules(log([("BUY", "2026-01-05"), ("BUY", "2026-03-12")]))
+    ok60 = log([("BUY", "2026-01-05"), ("SELL", "2026-03-06")])                 # 60 days: fine at hold 30, not at hold 90
+    MF.check_broker_rules(ok60)
+    with pytest.raises(RuntimeError, match="holding rule"):
+        MF.check_broker_rules(ok60, 90)
 
 
-def test_one_run_a_fill_date_and_no_run_no_orders(tmp_path):
+def test_the_two_books_and_the_payout_check(tmp_path):
+    funds = MF.fund_list()
+    h30 = funds[~funds.index.isin(MF.VARIANTS["h30"]["drop"])]
+    h90 = funds[~funds.index.isin(MF.VARIANTS["h90"]["drop"])]
+    assert len(funds) == 27 and len(h30) == 23 and len(h90) == 26 and set(h30.index) < set(h90.index)
+    for s in ("NHFIX", "PAXHX", "USHYX", "PRHYX", "LBHYX"):                     # fee, unconfirmed, closed, bad data
+        assert s not in h30.index
+    assert "PRHYX" not in h90.index and "LBHYX" not in h90.index and "NHFIX" in h90.index
+    assert (MF.VARIANTS["h30"]["H"], MF.VARIANTS["h90"]["H"]) == (30, 90)
+    nav, div = _data(income=True)
+    t = pd.Timestamp("2026-03-20")
+    assert not MF.frames(nav[:t], div[:t], t)["refused"]                        # 4.8% a year: fine
+    big = div.copy()
+    big["B"] *= 5                                                               # payouts five times too large (the LBHYX case)
+    none = div.copy()
+    none["E"] = 0.0
+    assert MF.frames(nav[:t], big[:t], t)["refused"] == ["B"] and MF.frames(nav[:t], none[:t], t)["refused"] == ["E"]
+    text = MF.evening(tmp_path, nav[:t], big[:t], RF, FUNDS, t.tz_localize(NY) + pd.Timedelta(hours=18, minutes=40))
+    assert "Refused by the data check tonight" in text and "B" not in set(MF.read_orders(tmp_path)["sym"])
+
+
+def test_one_run_a_fill_date_and_no_run_no_orders(tmp_path, no_payouts):
     nav, div = _data(income=False)
     days = CAL[(CAL >= FIRST) & (CAL <= "2026-03-31")]
     skipped = days[10]

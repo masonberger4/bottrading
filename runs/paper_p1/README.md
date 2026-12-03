@@ -18,6 +18,9 @@ Backtests: choosing years Sharpe 1.24; sealed 2014-18 Sharpe 0.69, about $11k a 
   sleeve MF1 (`runs/profit/PREREG_MF1.md`, row 13), the 27 no-load funds bought and sold at NAV on a 21-day trend, held
   more than 30 days, no re-purchase for 30. Registered: 3.32% a year over bills on unlevered money, monthly Sharpe 0.91
   (1.20 on 2014-18). Its paper rules are `PREREG_PAPER_MF1.md`, written before its first order; code `paper_mf1.py`.
+  After the independent review (PR #390) it runs as two books: hold 30 on the 23 funds with no redemption fee found
+  and open to a new buyer, and hold 90 on 26 funds (the review's tradable form). Each evening a fund whose posted
+  payouts of the last year are outside 1% to 12% of its NAV gets no order.
 
 **How it runs.** In the cloud, once each weekday evening (after 18:00 New York, when the funds' NAVs are out). No laptop, no paid data, and nothing of the Silver
 Bullet paper bot is touched (that bot reads SPY bars from Schwab, which has no futures history, so its feed could not be
@@ -35,9 +38,10 @@ reused; the futures bars are free Yahoo 1-minute bars through `runs/paper_h0080/
 | `s1_days.csv` | one row a market a day: net, gross, cost, fills, leverage, net at micro costs, minutes of bars |
 | `s2_book.csv` | the ETF weights held each month |
 | `raw/`, `daily/` | the stored 1-minute futures bars per contract and the paper's own copy of the daily ETF files |
-| `mf1/orders.csv`, `mf1/runs.csv` | bond funds: every order with the time it was written, and one row an evening run (only grow) |
-| `mf1/mf1_daily.csv` | bond funds: one row a FINAL day (group and basket return over bills, funds held, $); runs up to a month behind |
-| `mf1/raw/` | the paper's own copy of the 27 funds' NAV files |
+| `mf1/h30/`, `mf1/h90/` | bond funds, one folder a book (hold 30, hold 90), each with: |
+| `.../orders.csv`, `.../runs.csv` | every order with the time it was written, and one row an evening run (only grow) |
+| `.../mf1_daily.csv` | one row a FINAL day (group and basket return over bills, funds held, $); runs up to a month behind |
+| `mf1/report_mf1.md`, `mf1/raw/` | the bond-fund part of the report; the paper's own copy of the 27 funds' NAV files |
 
 **Checks done (2026-12-03).**
 - The rules are imported from `runs/profit`, not copied. The decision log is rebuilt by `trace`, and every day the run
@@ -52,6 +56,10 @@ reused; the futures bars are free Yahoo 1-minute bars through `runs/paper_h0080/
   0.1 bp on average, the side of VWAP the price is on agrees on 99.8% of bars or more. No regular-session minute of the
   stored November bars has zero volume.
 - 19 tradable days of 1-minute bars are stored before the first counted day (the rule needs 14).
+- Bond funds, on the real 2022 files (an open year), evening by evening on the 27 funds at hold 30: 250 evenings, 234
+  orders, 4 of 6,723 fund-days differ from the rule run with hindsight, every sale more than 30 days after its
+  purchase (115 sales, 103 of them inside 60 days, all inside 90), and the 216 final ledger days equal the registered
+  return on the order log's positions. On 2026-12-03 all 27 funds pass the payout check (3.1% to 7.4%).
 
 **Added here, fixed before the first counted day.** The forward series has no 60 days of its own for the equal-risk
 divisor. S2's window is seeded with its own 126 days before the start (computed in memory from the closes as a sizing

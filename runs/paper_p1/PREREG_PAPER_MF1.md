@@ -5,8 +5,38 @@ Asked by the coordinator 2026-12-03 22:47 UTC after the lane's look at 2014-18 p
 and from month-end Treasuries. Nothing here changes the registered rule; this file fixes what the rule does not say
 about running it day by day.
 
+## Amended 2026-12-03 23:20 UTC, still before the first order (coordinator's ruling after the independent review)
+The review (`/mnt/project-files/mentorship/model_reviews/mf1_review_2026-12-03.md`, PR #390) asked for three things;
+the section "The two books and their funds" below holds them. Where it differs from the text written earlier today,
+the new section wins. No order had been written and no forward number existed when this was added.
+
+## The two books and their funds
+Two books run side by side from the same evening run, each with its own order log, clocks and ledger. Neither is P.
+- **Hold 30** (`mf1/h30/`): the registered rule (R21, hold more than 30 days, no re-purchase for 30), only on funds
+  with no current redemption fee found and open to a new buyer: 23 of the 27 (HY 11, LOAN 1, MUNI 8, EM 3).
+  Measured against the registered no-load row (27 funds): 3.32% a year over bills, monthly Sharpe 0.91 (1.20 on 2014-18).
+- **Hold 90** (`mf1/h90/`): the same signal, sold only after more than 90 days, no re-purchase for 30
+  (`mf_trend.positions(..., 90, 30)`). 26 funds: a 2%-inside-30-days fee cannot bite a 90-day hold, so only the closed
+  fund is out. Measured against the registered hold-90 row, which was scored on all 97 funds, not on the no-load ones:
+  5.26% a year on the judged years, 2.83% on 2014-18. A sale is never inside Schwab's 90 or Fidelity's 60 days.
+- Out of hold 30: NHFIX (2% on shares held under 30 days, 2021 summary prospectus and fund-data sites), PAXHX (2%
+  maximum redemption fee on fund-data sites, window not read), USHYX (its own class not confirmed; a 2023 report
+  mentions redemption fees). Out of both: PRHYX (closed to new investors on T. Rowe Price's own page).
+  LBHYX (Yahoo's payouts about five times too large, per the review) is a load fund and was never among the 27; it is
+  named in the code so it cannot come back.
+- How the fees were checked, 2026-12-03, by web search: 18 funds have a source naming the fund with no redemption fee
+  (fund-data sites: AAII, YCharts, Zacks; filings for the Fidelity and Buffalo removals); 5 rest on the family only
+  (VWLTX, VWITX: Vanguard's municipal prospectus table "None"; PRTAX, PRFHX: T. Rowe Price removed its redemption fees
+  2019-04-01; FHIGX: Fidelity removed its fees in 2017). The table is `FEE_EVIDENCE` in `paper_mf1.py`. SEC EDGAR could
+  not be read from the cloud, so no prospectus fee table was read first hand: check the prospectus before real money.
+- Data check each evening, per fund: posted payouts of the last 365 days between 1% and 12% of the NAV, else the fund
+  gets no order that evening and is named in the report (the review's check for a bad payout series).
+- Each group's return is the mean over the funds of that book (so a group in hold 30 has fewer funds than registered).
+  The loan group is one fund (FFRHX) in both books and carries a quarter of the basket.
+- Dollars for both books use the registered $435,331 of capital for $1,000 of honest daily risk.
+
 ## What is traded
-- The 27 no-load funds of `mf_data.funds()` (HY 15, LOAN 1, MUNI 8, EM 3). Long or flat, no leverage.
+- The 27 no-load funds of `mf_data.funds()` (HY 15, LOAN 1, MUNI 8, EM 3), less the ones named above. Long or flat, no leverage.
 - Book as registered: a group's return is the equal-weight mean over its funds of position x excess return; the basket is
   the equal-weight mean of the four groups. Cash earns bills. Trades are at NAV, no spread, no commission.
 - Signal R21: the fund's own log excess total return over the last 21 trading days is above zero
@@ -50,7 +80,7 @@ It enters as one distribution on the latest date, so the registered `mf_trend.fu
 - Each sale is logged with its days held, and sales inside 60 and inside 90 days are counted: a Fidelity brokerage
   account charges $49.95 on another family's no-fee fund sold inside 60 days, Schwab inside 90.
 - NOT modelled: a fund's minimum purchase; a fund refusing a buyer it judges a frequent trader; a broker's order
-  cut-off earlier than 16:00; redemption fees (not checked fund by fund); holding 27 funds at their own families.
+  cut-off earlier than 16:00; holding the funds at their own families. Redemption fees: see the amendment above.
 
 ## What is reported
 - Percent on unlevered capital and dollars at the lane's honest size (monthly standard deviation / sqrt 21 = $1,000 a

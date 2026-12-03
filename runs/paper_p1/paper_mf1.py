@@ -8,10 +8,10 @@ PAPER ONLY: no order is ever sent, there is no broker code here. Logged apart fr
 The rule's parts are imported from `runs/profit/mf_trend.py` (fund_return, momentum, book, positions), not copied. What
 is written here is what running it day by day needs:
   orders      the next trading day's buys and sells from the NAVs known tonight; positions and clocks come from the
-              paper's own order log (STORE/orders.csv, only grows); one run a fill date, the first one wins
+              paper's own order log (STORE/<book>/orders.csv, only grows); one run a fill date, the first one wins
   estimate    income not yet paid: accrual funds get the recent daily rate for the days after their last posted
               distribution (signal and provisional figures only)
-  ledger      STORE/mf1_daily.csv, only grows, NO estimate in it: a day is added once every fund's income for it is
+  ledger      STORE/<book>/mf1_daily.csv, only grows, NO estimate in it: a day is added once every fund's income for it is
               posted (or 45 days have passed), from the registered return and the order log's positions
   tracking    `mf_trend.positions` replayed on the final data against the order log
 """
@@ -35,11 +35,30 @@ import paper_p1 as PP  # noqa: E402
 
 STORE = PP.STORE / "mf1"
 NY = PP.NY
-L, H, B = 21, 30, 30
+L, B = 21, 30
+# Two books, each with its own order log and ledger (PREREG_PAPER_MF1.md, "The two books and their funds").
+# hold 30: the registered form, only on funds with no current redemption fee found and open to new investors.
+# hold 90: the form the review asked to log alongside (the one with a tradable history); only the closed fund is out.
+# Redemption fees as found by web search on 2026-12-03 (fund-data sites and a few filings; SEC EDGAR itself could not be
+# read from the cloud). "fund": a source names this fund with no fee. "family": only the family's fee removal was found.
+FEE_EVIDENCE = {
+    "fund": ("VWEHX", "SPHIX", "FAGIX", "FHIFX", "NTHEX", "JAHYX", "MWHYX", "NHINX", "BUFHX", "PYHRX", "OSTIX", "FFRHX",
+             "VWAHX", "ABHYX", "FTABX", "PREMX", "FNMIX", "PYEMX", "PRHYX"),
+    "family": ("VWLTX", "VWITX", "PRTAX", "PRFHX", "FHIGX"),   # Vanguard muni table "None"; T. Rowe removed all 2019-04-01; Fidelity 2017
+    "fee": ("NHFIX", "PAXHX"),                                 # 2% inside 30 days (2021 summary prospectus); 2% maximum (window not read)
+    "unknown": ("USHYX",),                                     # its own class not shown anywhere read
+}
+NO_BUY = ("PRHYX",)                                  # closed to new investors (T. Rowe Price's own page, 2026-12-03)
+FEE_OR_UNCONFIRMED = ("NHFIX", "PAXHX", "USHYX")     # 2% inside 30 days; 2% (window not read); own class not confirmed
+BAD_DATA = ("LBHYX",)                                # Yahoo's payouts about five times too large (review); a load fund, never in the 27
+VARIANTS = {"h30": dict(H=30, drop=NO_BUY + FEE_OR_UNCONFIRMED + BAD_DATA, expect_yr=0.0332,
+                        expect="the registered no-load row (27 funds): 3.32% a year over bills, monthly Sharpe 0.91 on the judged years, 1.20 on 2014-18"),
+            "h90": dict(H=90, drop=NO_BUY + BAD_DATA, expect_yr=0.0526,
+                        expect="the registered hold-90 row (all 97 funds; the no-load subset was not scored): 5.26% a year on the judged years, 2.83% on 2014-18")}
+YIELD_MIN, YIELD_MAX = 0.01, 0.12                    # data check: a fund's posted payouts of the last 12 months / NAV
 EST_MAX_DAYS, FINAL_AFTER_DAYS, LATE_MAX_DAYS = 23, 45, 7
 WAIT_UNTIL_HOUR = 8               # with over half the NAVs late, no orders are written until 08:00 on the fill day
-CAPITAL_1K = 435331.0             # capital at which one day's honest risk is $1,000 (registered row 13)
-EXPECT_YR = 0.0332                # registered row 13: a year over bills, judged years (monthly Sharpe 0.91; 1.20 on 2014-18)
+CAPITAL_1K = 435331.0             # capital at which one day's honest risk is $1,000 (registered row 13); used for both books
 GROUPS = ("HY", "LOAN", "MUNI", "EM")
 ORDER_COLS = ["written_at", "decided_on", "fill_date", "sym", "action", "days_since_last_trade", "late_nav"]
 RUN_COLS = ["written_at", "decided_on", "fill_date", "buys", "sells", "held_after", "late_navs", "funds_missing"]
@@ -114,13 +133,21 @@ def frames(nav: pd.DataFrame, div: pd.DataFrame, t: pd.Timestamp) -> dict:
     last = {s: nav[s].last_valid_index() for s in nav.columns}
     late = [s for s in nav.columns if last[s] is not None and last[s] < t and (t - last[s]).days <= LATE_MAX_DAYS]
     missing = [s for s in nav.columns if last[s] is None or (t - last[s]).days > LATE_MAX_DAYS]
+    refused = []
+    for s in nav.columns:                                             # the review's data check on the payouts
+        if s not in missing:
+            y = float(div[s][div.index > t - pd.Timedelta(days=365)].sum()) / float(nav.at[last[s], s])
+            if not YIELD_MIN <= y <= YIELD_MAX:
+                refused.append(s)
+    missing += refused
     final, info = MT.returns_frame(nav, div)
     nav_live = nav.copy()
     for s in late:
         nav_live.loc[t, s] = nav.at[last[s], s]
     live = pd.concat({s: MT.fund_return(nav_live[s], estimate(nav_live[s], div[s], cal), cal)[0] for s in nav.columns}, axis=1)
     posted_to = {s: (div[s][div[s] > 0].index[-1] if (div[s] > 0).any() else None) for s in nav.columns}
-    return dict(cal=cal, final=final, live=live, kind=info["kind"], late=late, missing=missing, last=last, posted_to=posted_to)
+    return dict(cal=cal, final=final, live=live, kind=info["kind"], late=late, missing=missing, refused=refused, last=last,
+                posted_to=posted_to)
 
 
 def final_days(fr: dict, t: pd.Timestamp) -> pd.DatetimeIndex:
@@ -164,9 +191,9 @@ def state(orders: pd.DataFrame, syms) -> dict:
     return st
 
 
-def check_broker_rules(orders: pd.DataFrame) -> dict:
-    """Raises if a sale is 30 days or less after its purchase (a Fidelity round trip) or a purchase is 30 days or less
-    after a sale (Vanguard's and T. Rowe Price's block), or a fund is bought twice / sold while flat. Returns counts."""
+def check_broker_rules(orders: pd.DataFrame, H: int = 30) -> dict:
+    """Raises if a sale is H days or less after its purchase (H 30: a Fidelity round trip) or a purchase is 30 days or
+    less after a sale (Vanguard's and T. Rowe Price's block), or a fund is bought twice / sold while flat. Returns counts."""
     held, n_sales, in60, in90 = [], 0, 0, 0
     for s, g in orders.sort_values("fill_date", kind="stable").groupby("sym"):
         long, buy, sale = False, None, None
@@ -202,7 +229,7 @@ def next_fill_date(now: pd.Timestamp) -> pd.Timestamp:
     raise RuntimeError("no trading day found")
 
 
-def decide(fr: dict, rf: pd.Series, st: dict, fill: pd.Timestamp) -> list:
+def decide(fr: dict, rf: pd.Series, st: dict, fill: pd.Timestamp, H: int = 30) -> list:
     """The orders for `fill` from the live returns up to the last calendar day (PREREG_MF1.md: signal of t-1, hold
     more than H days, no re-purchase for B days). A fund with no recent NAV gets no order."""
     cal = fr["cal"]
@@ -221,7 +248,7 @@ def decide(fr: dict, rf: pd.Series, st: dict, fill: pd.Timestamp) -> list:
     return out
 
 
-def write_orders(store: Path, fr: dict, rf: pd.Series, now: pd.Timestamp) -> dict | None:
+def write_orders(store: Path, fr: dict, rf: pd.Series, now: pd.Timestamp, H: int = 30) -> dict | None:
     """Tomorrow's orders, once per fill date (the first run wins). Returns the run row, None if already written, or
     {"waiting": True} when over half the day's NAVs are still missing the evening before."""
     fill = next_fill_date(now)
@@ -234,13 +261,13 @@ def write_orders(store: Path, fr: dict, rf: pd.Series, now: pd.Timestamp) -> dic
     if 2 * len(fr["late"]) > fr["live"].shape[1] and now < fill.tz_localize(NY) + pd.Timedelta(hours=WAIT_UNTIL_HOUR):
         return dict(waiting=True, late_navs=len(fr["late"]))          # tonight's NAVs are not out yet: run again later
     orders = read_orders(store)
-    new = decide(fr, rf, state(orders, fr["live"].columns), fill)
+    new = decide(fr, rf, state(orders, fr["live"].columns), fill, H)
     stamp = now.strftime("%Y-%m-%d %H:%M")
     rows = pd.DataFrame([dict(written_at=stamp, decided_on=t.date(), fill_date=fill.date(), late_nav=o["sym"] in fr["late"], **o)
                          for o in new], columns=ORDER_COLS)
     if len(rows):
         both = pd.concat([orders, rows.assign(decided_on=pd.to_datetime(rows["decided_on"]), fill_date=pd.to_datetime(rows["fill_date"]))])
-        check_broker_rules(both)
+        check_broker_rules(both, H)
         PP._append(store / "orders.csv", rows)
     held = sum(z["long"] for z in state(read_orders(store), fr["live"].columns).values())
     run = dict(written_at=stamp, decided_on=t.date(), fill_date=fill.date(), buys=int((rows["action"] == "BUY").sum()),
@@ -294,7 +321,7 @@ def add_days(store: Path, fr: dict, rf: pd.Series, funds: pd.DataFrame, now: pd.
     return led, prov
 
 
-def tracking(store: Path, fr: dict, rf: pd.Series) -> dict:
+def tracking(store: Path, fr: dict, rf: pd.Series, H: int = 30) -> dict:
     """`mf_trend.positions` replayed from the first fill day on the final data, against the order log, on the fill
     days whose signal inputs are final."""
     orders, runs = read_orders(store), read_runs(store)
@@ -313,11 +340,13 @@ def tracking(store: Path, fr: dict, rf: pd.Series) -> dict:
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-def report(store: Path, led: pd.DataFrame, prov: pd.DataFrame, run: dict | None, track: dict, funds: pd.DataFrame) -> str:
-    out = ["", "## Bond-fund trend (27 no-load funds bought and sold at NAV), logged apart from P", ""]
+def report(store: Path, led: pd.DataFrame, prov: pd.DataFrame, run: dict | None, track: dict, funds: pd.DataFrame,
+           fr: dict | None = None, H: int = 30, expect_yr: float = 0.0332, expect: str = "") -> str:
+    n_f = len(funds)
+    out = ["", f"### Hold {H} days ({n_f} funds)", ""]
     orders, runs = read_orders(store), read_runs(store)
     if run and run.get("waiting"):
-        out.append(f"TONIGHT'S NAVS ARE NOT OUT YET ({run['late_navs']} of {len(funds)} late): no orders written. Run again later "
+        out.append(f"TONIGHT'S NAVS ARE NOT OUT YET ({run['late_navs']} of {n_f} late): no orders written. Run again later "
                    f"this evening; after 08:00 on the fill day the run decides on what is known.\n")
     if not len(runs):
         return "\n".join(out + ["No orders written yet."]) + "\n"
@@ -326,45 +355,48 @@ def report(store: Path, led: pd.DataFrame, prov: pd.DataFrame, run: dict | None,
     by = {g: sum(st[s]["long"] for s in funds.index if funds.loc[s, "group"] == g) for g in GROUPS}
     out.append(f"Last orders: written {last['written_at']} New York from NAVs to {pd.Timestamp(last['decided_on']).date()}, "
                f"filled at the NAV of {pd.Timestamp(last['fill_date']).date()}: {int(last['buys'])} buy(s), {int(last['sells'])} sale(s). "
-               f"Held after them: {sum(by.values())} of 27 ({', '.join(f'{g} {n}' for g, n in by.items())}). "
+               f"Held after them: {sum(by.values())} of {n_f} ({', '.join(f'{g} {n}' for g, n in by.items())}). "
                f"Late NAVs at that run: {int(last['late_navs'])}." + ("" if run and not run.get("waiting") else " (This run wrote no new orders.)"))
     n = len(led)
     if n:
         tot = led["ALL"].sum()
-        exp = EXPECT_YR / 252 * n
         out.append(f"Final ledger: {n} day(s) to {led['date'].iloc[-1].date()}, {tot * 100:+.2f}% over bills on unlevered capital "
-                   f"(${led['usd'].sum():,.0f} at the honest $1k-a-day size, $435k of capital); the registered row expects "
-                   f"{exp * 100:+.2f}% over the same days ({EXPECT_YR * 100:.2f}% a year, monthly Sharpe 0.91).")
+                   f"(${led['usd'].sum():,.0f} at the honest $1k-a-day size, $435k of capital). Expected over the same days at "
+                   f"{expect_yr * 100:.2f}% a year: {expect_yr / 252 * n * 100:+.2f}%.")
     else:
         out.append("Final ledger: no day yet. A day is added once every fund's dividend for it is posted (up to about a month later).")
     if len(prov):
         out.append(f"Provisional since then (income estimated, will be replaced): {len(prov)} day(s) to {prov.index[-1].date()}, "
                    f"{prov['ALL'].sum() * 100:+.2f}% over bills.")
-    c = check_broker_rules(orders)
+    c = check_broker_rules(orders, H)
     out.append(f"Orders so far: {int((orders['action'] == 'BUY').sum())} buys, {c['sales']} sales ({c['inside_60']} inside 60 days, "
-               f"{c['inside_90']} inside 90 days of the purchase); every sale more than 30 days after its purchase and every "
+               f"{c['inside_90']} inside 90 days of the purchase); every sale more than {H} days after its purchase and every "
                f"re-purchase more than 30 days after a sale (checked each run). Evening runs: {len(runs)}.")
     if track["fund_days"]:
         out.append(f"Tracking: the registered rule replayed on the final data differs from the order log on {track['differ']} "
                    f"of {track['fund_days']} fund-days.")
-    out.append("Daily figures of this sleeve are smoothed by stale NAVs; judge it by months. Survivors-only fund list; "
-               "fund minimums, fund-level redemption fees and a fund refusing a frequent trader are not modelled.")
+    if fr and fr["refused"]:
+        out.append(f"Refused by the data check tonight (payouts of the last 12 months outside 1% to 12% of NAV): {', '.join(fr['refused'])}.")
+    if expect:
+        out.append(f"Measured against {expect}.")
     return "\n".join(out) + "\n"
 
 
-def evening(store: Path, nav: pd.DataFrame, div: pd.DataFrame, rf: pd.Series, funds: pd.DataFrame, now: pd.Timestamp) -> str:
-    """One evening's work from the NAVs and distributions known at `now`: orders, final days, report text."""
+def evening(store: Path, nav: pd.DataFrame, div: pd.DataFrame, rf: pd.Series, funds: pd.DataFrame, now: pd.Timestamp,
+            H: int = 30, expect_yr: float = 0.0332, expect: str = "") -> str:
+    """One evening's work for one book from the NAVs and distributions known at `now`: orders, final days, report."""
+    store.mkdir(parents=True, exist_ok=True)
     today = now.tz_localize(None).normalize()
-    nav, div = nav[nav.index <= today], div[div.index <= today]
+    nav, div = nav.loc[nav.index <= today, list(funds.index)], div.loc[div.index <= today, list(funds.index)]
     closed = [d for d in PP.nyse_days(today - pd.Timedelta(days=10), today) if now >= d.tz_localize(NY) + pd.Timedelta(hours=16)]
     t = max(nav.index[-1], closed[-1])                               # the day whose NAV should be out tonight
     if t not in nav.index:                                           # no fund has it yet: every fund is late
         nav = nav.reindex(nav.index.append(pd.DatetimeIndex([t])))
         div = div.reindex(nav.index).fillna(0.0)
     fr = frames(nav, div, t)
-    run = write_orders(store, fr, rf, now)
+    run = write_orders(store, fr, rf, now, H)
     led, prov = add_days(store, fr, rf, funds, now)
-    return report(store, led, prov, run, tracking(store, fr, rf), funds)
+    return report(store, led, prov, run, tracking(store, fr, rf, H), funds, fr, H, expect_yr, expect)
 
 
 def run_all(store: Path, now: pd.Timestamp, fetch: bool = True) -> str:
@@ -373,7 +405,13 @@ def run_all(store: Path, now: pd.Timestamp, fetch: bool = True) -> str:
     store.mkdir(parents=True, exist_ok=True)
     failed = download(store, syms) if fetch else []
     nav, div = load(store, syms)
-    text = evening(store, nav, div, bills(), funds, now)
+    rf = bills()
+    text = "\n## Bond-fund trend (no-load funds bought and sold at NAV), two books logged apart from P\n"
+    for name, v in VARIANTS.items():
+        text += evening(store / name, nav, div, rf, funds[~funds.index.isin(v["drop"])], now, v["H"], v["expect_yr"], v["expect"])
+    text += ("\nDaily figures of this sleeve are smoothed by stale NAVs; judge it by months. Survivors-only fund list; the "
+             "redemption fees were read from fund-data sites and a few filings, not from each prospectus; fund minimums and "
+             "a fund refusing a frequent trader are not modelled. The loan group is one fund (FFRHX).\n")
     if failed:
         text += f"Download failed tonight for: {', '.join(failed)} (their stored NAVs were used).\n"
     (store / "report_mf1.md").write_text(text)
