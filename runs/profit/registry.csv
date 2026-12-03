@@ -16,3 +16,12 @@ PL0006,2026-12-03,"P1 (dc5a992), look module 32be430",S3 capped at 2,2014-18 (lo
 PL0007,2026-12-03,"P1 (dc5a992), look module 32be430",P = S1 + S2 equal risk  [JUDGED],2014-18 (look 4 of 5),1247,0.694,1.54,1.62,0.57,,,11020,54532,-32068,yes,"LOOK PASSED (t >= 1, S2 positive alone)"
 PL0008,2026-12-03,"P1 (dc5a992), look module 32be430",P3 = S1 + S2 + S3,2014-18 (look 4 of 5),1247,0.61,1.36,1.43,,,,9679,47898,-20529,no,"look, reported"
 PL0009,2026-12-03,"P1 (dc5a992), look module 32be430",secondary: plain half-and-half mix of S1 and S2,2014-18 (look 4 of 5),1247,0.658,1.46,1.53,,,,10439,51659,-32416,no,"look, reported"
+PR0009,2026-12-03,P2 (67e30c5 + correction),"S1L intraday momentum through a limit order, sized",2010-09..2013 + 2019-22,1798,0.183,0.49,0.5,-0.41,-0.396,0.695,2903,20710,-36676,execution track,execution track: not confirmed
+PR0010,2026-12-03,P2 (67e30c5 + correction),S1L with every fill at $5 (fill-price effect only),2010-09..2013 + 2019-22,1798,0.047,0.12,0.13,,-0.614,0.633,738,5268,-47412,no,reported
+PR0011,2026-12-03,P2 (67e30c5 + correction),"S4 month-end Treasuries (IEF, last 3 days)",2010-09..2013 + 2019-22,1798,0.915,2.44,2.58,1.93,0.96,0.878,14521,103607,-19593,no,reported
+PR0012,2026-12-03,P2 (67e30c5 + correction),S4 control: IEF on all other days,2010-09..2013 + 2019-22,1798,-0.49,-1.31,-1.35,,-0.055,-0.844,-7773,-55459,-82211,no,reported
+PR0013,2026-12-03,P2 (67e30c5 + correction),S5 six-currency carry (ETFs),2010-09..2013 + 2019-22,1798,0.268,0.72,0.71,0.54,0.216,0.333,4260,30397,-29792,no,reported
+PR0014,2026-12-03,P2 (67e30c5 + correction),S6 dollar carry (ETFs),2010-09..2013 + 2019-22,1798,0.134,0.36,0.36,0.25,0.021,0.234,2133,15219,-47679,no,reported
+PR0015,2026-12-03,P2 (67e30c5 + correction),Q = S4 + S5 + S6 equal risk  [JUDGED],2010-09..2013 + 2019-22,1678,0.704,1.82,1.88,1.3,0.509,0.861,11174,74403,-26346,yes,not confirmed
+PR0016,2026-12-03,P2 (67e30c5 + correction),Q on its own window (2007-03..2013 + 2019-22),2007-03..2013 + 2019-22,2610,0.48,1.54,1.56,0.98,0.298,0.818,7616,78876,-38874,no,reported
+PR0017,2026-12-03,P2 (67e30c5 + correction),B = S1L + S2 + S4 + S5 + S6 equal risk,2010-09..2013 + 2019-22,1678,1.165,3.01,2.93,2.15,0.762,1.51,18494,123149,-23824,no,reported
