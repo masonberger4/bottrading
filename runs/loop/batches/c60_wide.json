@@ -1,0 +1,42 @@
+{
+ "cycle": 60,
+ "stage": 2,
+ "table": "wide",
+ "design": "D82",
+ "track": "execution",
+ "label": "Execution track (coordinator D80, 2026-12-03 06:45 UTC; cycle 60 as ordered in the coordinator's note to loop part 19): the SAME entries as the H0100-type 15m promoted-array rules, reworked to make more basis points a trade. No new entry model, so no fidelity count; judged on the counted bar.",
+ "reworks": "Parents on the array table (r_b: 0.20% stop, 2R target, flat 15:59): H0100 (news_big == 0: +0.016 R net, t 1.93, 62,165 trades), H0113 (dxy_al == 1: +0.028 R, t 2.29, 37,949 trades), and the tall-array cut of H0163 (height_pct >= 0.074, cycle 8, there with the zone stop). H0115 (news_any == 0) is not run: it is nearly H0100. THREE variants = three counted tries. Not run, for power: 'first touch of the market-day only' (column `first` is built; 2,715 trades, se 0.033 R, the bar would need +0.137 R = 6.8 bp net a trade).",
+ "already_counted": "Read first (runs/loop/exit_note.md, ledger): r_a zone stop on 15m (H0154-H0164: -0.23 R, tall +0.005 R); r_l liquidity target (H0188, failed 2016-18) and its ten early exits r_e01-r_e10; r_c 1R, r_d 60-minute exit and r_n noon exit (only on shifts / clock / news / ccam events, never on the 15m arrays); scale-outs r_i / r_j on 15m legs; side.py's 0.5% stop / no target / flat 15:59 on 09:30 direction rules. A 0.50% stop with NO target held to 15:59 on the 15m array touch is in none of them. The exit study's finding 'holding made more than getting out, the same on the random-level rows' is for H0188's rows; here the random-level control at the same hold is part of gate 1.",
+ "written": "2026-12-03 06:56 UTC, before any mean or sign of any REAL row of the wide outcome was seen. Seen: wide.py build's counts (r_b reproduced on all 148,204 rows; real rows stopped 35% ES / 41% NQ / 35% YM; median hold about 300 minutes; median cost 0.009 / 0.007 / 0.011 R); gate 0 on r_b (planted found t 8.44, random levels flat t -5.65: ok, NOT low power); `wide.py power` (counts and standard errors only); and ONE number of the control rows on the new outcome, printed by my own check: random levels scored as if arrays on r_a have t -3.34 (so the control rows lose at this hold; no real row was read). ARITHMETIC: a round trip is about 0.46 bp of price on ES, which is 0.023 R at the 0.20% stop and 0.009 R at the 0.50% stop; the parent H0100 made about 0.8 bp a trade before costs. POWER 2019-22 (day clusters): row 1 n 62,165 on 905 days, se 0.0124 R = 0.62 bp, so the bar 4.14 needs +0.051 R = 2.6 bp NET a trade (about 3.0 bp before costs, close to four times the parent's 0.8 bp) and t 2 needs +0.025 R = 1.2 bp; row 2 n 37,949 on 1,032 days, se 0.0146 R, bar needs +0.060 R = 3.0 bp; row 3 n 16,252 on 886 days, se 0.0207 R, bar needs +0.086 R = 4.3 bp. So this only passes if the array's edge GROWS with the hold; if it stays near 0.8 bp, row 1 lands near t 0.5.",
+ "what": "wide.py docstring. Table `wide` = the array table's 15m fvg / ifvg / breaker rows of 2019-22, real and random-level control, with r_a replaced by: the row's own touch bar and entry (limit at the near edge at the first touch 02:00-15:30), stop 0.50% of price, NO target, flat at the 15:59 close; cost_a = $5 a side as R of the 0.50% risk. Everything else is the array table's.",
+ "rule": {
+  "t_min": 2.0,
+  "t_ctl_min": 2.0,
+  "yrs_min": 3
+ },
+ "pass_rule": "THREE counted ledger rows (N 1,411 -> 1,414; shared count 1,430 -> 1,433). ONE primary: row 1. PASS only by the ledger's gate 1 at the bar 4.14 (cycle.py decides; then gate 2 neighbours and the coordinator). 'SMALL: execution improved' only if ALL hold on 2019-22 for the row: net R above zero with day-clustered t at least 2.0; beats the random levels at t 2.0 (t_vs_ctrl) and the time-matched ones at t 2.0 (t_vs_ctrl_m); positive at twice the costs; positive on 3 of 3 markets; positive in at least 3 of 4 years. A 'small' is only reported to the coordinator, who decides on a 2016-18 look (it would be look 4 of 5); nothing is traded, layered or sliced before that. Otherwise 'nothing'. If row 1 is 'nothing', holding the 15m array touch to the close is closed and rows 2 and 3 cannot be more than a description; other holds (overnight, multi-day) would need their own pre-registration and are not implied. Beside the verdict, as description only: basis points a trade before and after costs against the parent's r_b on the same rows, and cost per R. No slicing by market, year, session, array type or side unless row 1 is 'small', and then each slice is a counted try.",
+ "hypotheses": [
+  {
+   "name": "15m promoted arrays, not an NFP / CPI / FOMC day: 0.50% stop, no target, held to 15:59 (H0100 reworked) [execution track: the H0100-family entry with a longer hold; not a new ICT model]",
+   "source": "coordinator D80 execution track: raise the basis points a trade (longer hold, no fixed target)",
+   "parent": "H0100",
+   "query": "news_big == 0",
+   "outcome": "r_a"
+  },
+  {
+   "name": "15m promoted arrays, dollar moving the other way (60 min): 0.50% stop, no target, held to 15:59 (H0113 reworked) [execution track: the H0100-family entry with a longer hold; not a new ICT model]",
+   "source": "coordinator D80 execution track; H0113's DXY layer",
+   "parent": "H0113",
+   "query": "dxy_al == 1",
+   "outcome": "r_a"
+  },
+  {
+   "name": "15m promoted arrays, not a big release day, tall array (0.074% or more): 0.50% stop, no target, held to 15:59 (fewer trades; H0163's cut) [execution track: the H0100-family entry with a longer hold; not a new ICT model]",
+   "source": "coordinator D80 execution track: fewer, larger trades; height cut from cycle 8, not chosen here",
+   "parent": "H0100/H0163",
+   "parent_query": "news_big == 0",
+   "query": "news_big == 0 and height_pct >= 0.074",
+   "outcome": "r_a"
+  }
+ ]
+}
