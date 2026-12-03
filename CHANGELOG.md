@@ -398,3 +398,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v392 | 2026-12-03 00:39:29Z | Run memory curator, part 6 | status.md | edit | deletion rule | digest item 23 | 6dca501ebc -> 43015e2fd9 |
 | v393 | 2026-12-03 00:39:30Z | Run memory curator, part 6 | INDEX.md | edit | re-save INDEX.md from the live index (both AUTONOMY lines) | coordinator relay 2026-12-03 00:38 UTC | bbab93e0b1 -> bbab93e0b1 |
 | v394 | 2026-12-03 00:42:28Z | Run memory curator, part 6 | INDEX.md | edit | re-save INDEX.md from the refreshed live index mirror (AUTONOMY and DELETIONS lines) | coordinator relay 2026-12-03 00:42 UTC | bbab93e0b1 -> 831ced5df7 |
+| v395 | 2026-12-03 01:03:53Z | dreamer | proposals/dreamer__results.md | proposal | R15 loop cycles 24-25: OTE on named ranges nothing; stack grid re-finds retired H0188; N = 1,278 | cmsg_01FAHERC1Lsrg2bYtrKuRHmP4vvkjnuBougNC9uaqzvpHY | 8bf73cdb56 -> 1b95e3432b |
