@@ -578,3 +578,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v572 | 2026-12-03 04:24:52Z | Run memory curator, part 8 | decisions.md | edit | digest item 25 D-FIDELITY addendum (coordinator): entries-only matching on holdout dates allowed, example days reported separately, cycle 37 failed fidelity | coordinator relay 2026-12-03 04:22 UTC | 8809d58130 -> c18e1603f3 |
 | v573 | 2026-12-03 04:24:52Z | Run memory curator, part 8 | status.md | edit | fidelity part 2 (PR #223), reviewer part 5, fidelity part 3, holdout-matching ruling | PR #223 | 8d07668d7e -> 8cb82b5135 |
 | v574 | 2026-12-03 04:24:53Z | Run memory curator, part 8 | INDEX.md | edit | re-save INDEX.md from the live index mirror | coordinator mirror | eee7007f03 -> 0b2031978c |
+| v575 | 2026-12-03 04:24:54Z | Run memory curator, part 8 | proposals/dreamer__results.md | edit | mark merged (R34 applied 2026-12-03) | curator pass 2026-12-03 part 8 | 879cebc636 -> f99e5fef7d |
