@@ -450,3 +450,5 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v444 | 2026-12-03 02:06:52Z | Run memory curator, part 6 | proposals/dreamer__dream_2026-12-03_loop-part-9.md | edit | mark closed (R19, L7 applied; D6 duplicates digest item 24) | curator pass 2026-12-03 part 6 | 5144f5fbe2 -> 0ffb3dd3ee |
 | v445 | 2026-12-03 02:06:52Z | Run memory curator, part 6 | proposals/dreamer__dream_2026-12-03_model-reviews-2023-and-core-content.md | edit | mark closed (R20 applied 2026-12-03) | curator pass 2026-12-03 part 6 | 3fee4cde42 -> 81edbaf50d |
 | v446 | 2026-12-03 02:06:56Z | Run memory curator, part 6 | INDEX.md | edit | re-save INDEX.md from the live index mirror (02:03 UTC) | coordinator mirror | 5c0eadc6ec -> 5c0eadc6ec |
+| v447 | 2026-12-03 02:09:12Z | Run memory curator, part 6 | ACL.json | edit | curator hands over to part 7; closed curators removed (digest item 20) | handoff_curator_2026-12-03b.md | 0420c97221 -> aa998c350a |
+| v448 | 2026-12-03 02:09:15Z | Run memory curator, part 6 | threads.md | edit | curator hands over to part 7 | handoff_curator_2026-12-03b.md | 10ace5e8b9 -> edff4d3698 |
