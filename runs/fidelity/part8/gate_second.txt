@@ -1,0 +1,10 @@
+second: takes 14 of 45 (4 ES / 16 NQ points, +/-10 min, same leg); 1-point 6; opposite side in the same run 1
+  taken: E02 E04 E05 E08 E14 E20 E23 N01 N03 N06 N14 N15 N16 L02
+  missed: E01 E03 E06 E07 E09 E10 E11 E12 E13 E15 E16 E17 E18 E19 E21 E22 E24 E25 N02 N04 N05 N07 N08 N09 N10 N11 N12 N13 N17 L01 L03
+  HOLD: held (not taken) 0  ->  taken or held 14 of 45; other side in the same run: held 0, taken or held 1
+  held: 
+  price placebo (200 draws, trades with a spoken price): median 2, 95th percentile 4; real takes with a price 13  ->  above the 95th percentile
+  chance (mirrored run second_m: engine told the other side): 9 of 45  ->  beats chance, lead 5
+  mirrored takes: E05 E10 E13 E16 E17 E20 E21 E22 N16
+  HOLD chance (mirrored run): held 2  ->  taken or held 11 of 45; lead 3
+  mirrored held: E06 E19
