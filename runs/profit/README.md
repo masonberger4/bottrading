@@ -25,5 +25,10 @@ P4 (2026-12-03): `PREREG_P4.md`; `vx_data.py` (Cboe's free VIX futures files and
 P5 (2026-12-03): `PREREG_P5.md`; `s9_tom.py` (S9, the turn of the month in stocks, SPY), `portfolio_p5.py` (scores
 once; do not run again to choose), `results/p5_*`. S9 is not a lead and is closed. The search is paused (NOTE.md).
 
-Counts: registry 39 scored rows (PR0001-PR0039) plus 9 look rows (PL0001-PL0009, 2014-18). Shared count 1,487. Loop ledger N unchanged at 1,422 (bar 4.14).
+P6 (2026-12-03): `PREREG_P6.md`; `curve_data.py` (free daily government yield curves: Fed 1961 on, Bank of England
+1979 on, Bundesbank 1997 on, Japan 1974 on; raw files under /mnt/project-files/mentorship/data/ in the folder that
+module names), `s4_long.py` (S4's rule on a 7-year note built from a curve), `portfolio_p6.py` (scores once; do not run
+again to choose), `results/p6_*`. S4 is not shown before 1990 in the US and not shown abroad; both closed (NOTE.md).
+
+Counts: registry 52 scored rows (PR0001-PR0052; P6 added 13). Before P6: registry 39 scored rows (PR0001-PR0039) plus 9 look rows (PL0001-PL0009, 2014-18). Shared count 1,487 before P6 and the options thread, 1,511 after both. Loop ledger N unchanged at 1,422 (bar 4.14).
 Confirmatory rules used: 4 of 5 (P passed; Q of P2 not confirmed). Looks: 4 of 5 used (look 4 = P1 on 2014-18, passed). 2023-26 untouched.
