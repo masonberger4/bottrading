@@ -54,32 +54,38 @@ CAT_ORDER = ["Sports", "Crypto", "Financials+Commodities", "Economics", "Weather
 
 # ---------------------------------------------------------------- tape -> shards
 def build_shards() -> None:
-    """One pass over the daily files; rows go to shard crc32(ticker) % NSH, a file per month and shard."""
+    """One pass over the daily files; rows go to shard crc32(ticker) % NSH, a file per day and shard.
+    Resumable: a day is marked done after its shard files are written."""
     days = K.tape_days()
-    months = sorted({p.name[:7] for p in days})
     if _DEV:
-        months = [m for m in months if m <= os.environ.get("KALSHI_DEV_TO", "2023-06")]
-    for mo in months:
-        done = SHARDS / f"{mo}.done"
-        if done.exists():
+        days = [p for p in days if p.name[:7] <= os.environ.get("KALSHI_DEV_TO", "2023-06")]
+    (SHARDS / "done").mkdir(parents=True, exist_ok=True)
+    n = 0
+    for p in days:
+        mark = SHARDS / "done" / (p.stem + ".ok")
+        if mark.exists():
             continue
-        parts = [pd.read_parquet(p) for p in days if p.name.startswith(mo)]
-        parts = [p for p in parts if len(p)]
-        if parts:
-            df = pd.concat([p.assign(ticker=p["ticker"].astype(str)) for p in parts], ignore_index=True)
-            df = df[~df["block"] & ~df["ticker"].str.startswith("KXMVE")]
-            df = df[df["ts"] <= TAPE_END]
-            cat = df["ticker"].astype("category")
-            sh = np.array([zlib.crc32(c.encode()) % NSH for c in cat.cat.categories])[cat.cat.codes]
-            for k in range(NSH):
-                sub = df.loc[sh == k, ["ticker", "ts", "yes_price", "count", "taker_yes"]]
-                if len(sub):
-                    d = SHARDS / f"{k:02d}"
-                    d.mkdir(parents=True, exist_ok=True)
-                    sub.to_parquet(d / f"{mo}.parquet", index=False)
-        SHARDS.mkdir(parents=True, exist_ok=True)
-        done.write_text("ok")
-        print(mo, sum(len(p) for p in parts), flush=True)
+        df = pd.read_parquet(p)
+        if len(df):
+            df = df[~df["block"] & (df["ts"] <= TAPE_END)]
+            cats = np.asarray(df["ticker"].cat.categories if hasattr(df["ticker"], "cat") else [])
+            if len(cats):
+                keep = ~np.char.startswith(cats.astype(str), "KXMVE")
+                sh_of_cat = np.array([zlib.crc32(c.encode()) % NSH for c in cats])
+                codes = df["ticker"].cat.codes.to_numpy()
+                df = df.assign(ticker=df["ticker"].astype(str))
+                ok = keep[codes]
+                sh = sh_of_cat[codes]
+                for k in range(NSH):
+                    sub = df.loc[ok & (sh == k), ["ticker", "ts", "yes_price", "count", "taker_yes"]]
+                    if len(sub):
+                        d = SHARDS / f"{k:02d}"
+                        d.mkdir(parents=True, exist_ok=True)
+                        sub.to_parquet(d / f"{p.stem}.parquet", index=False)
+                n += int(ok.sum())
+        mark.write_text("ok")
+        if p.stem.endswith("-01"):
+            print(p.stem, "trades kept so far this run:", n, flush=True)
 
 
 # ---------------------------------------------------------------- shards -> positions
@@ -428,6 +434,26 @@ def run(dry: bool) -> None:
     print(json.dumps(desc, indent=1, default=float)[:6000])
 
 
+def write_registry(prereg_commit: str = "5ccdbc5") -> None:
+    """Appends the scored rows to runs/profit/registry.csv with ids KF0001 onward (once; refuses a second time).
+    For KF rows: t = t of the mean position return clustered by close day; t_nw = t of the daily dollar series."""
+    import csv
+    reg = HERE.parent / "registry.csv"
+    old = list(csv.reader(reg.open()))
+    if any(r and r[0].startswith("KF") for r in old):
+        raise SystemExit("KF rows are already in the registry")
+    rs = json.loads((OUT / "k1_result.json").read_text())["rows"]
+    with reg.open("a", newline="") as f:
+        w = csv.writer(f)
+        for i, r in enumerate(rs, 1):
+            g = lambda k, nd=3: "" if r.get(k) is None or r.get(k) != r.get(k) else round(float(r[k]), nd)
+            w.writerow([f"KF{i:04d}", "2026-12-03", f"K1 ({prereg_commit})", "Kalshi: " + r["name"]
+                        + f" (n {r.get('n', 0)}, mean {g('mean_ret_pct')}% a position)",
+                        r.get("window", "2021-07..2025-12-31"), r.get("days", ""), g("sharpe"), g("t", 2), g("t_daily", 2),
+                        "", "", "", g("usd_year", 0), g("usd_total", 0), g("dd", 0), "no", "reported"])
+    print("registry rows added:", len(rs))
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "shards":
@@ -440,5 +466,7 @@ if __name__ == "__main__":
         run(True)
     elif cmd == "score":
         run(False)
+    elif cmd == "registry":
+        write_registry()
     else:
         print(__doc__)
