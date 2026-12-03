@@ -1,0 +1,36 @@
+
+lunch range 12:00-13:29, raid from 13:30
+  E17     2023-05-04 ES his short 13:55-14:00 @4085.25 | lunch high 4097.00 | pool on his side not taken
+  E21     2023-06-21 ES his long 13:32-13:46 @4413.6 | lunch low 4408.50 | pool on his side not taken
+  N05     2023-07-07 NQ his short 14:10 @15326.0 | lunch high 15359.50 | taken 13:30, close back inside 13:30 @15358.00; a later entry inside his minutes and price is possible
+  CTS-32  2024-08-26 NQ his long 14:17 @19545.25 | lunch low 19541.75 | taken 13:46, close back inside 13:50 @19543.50; a later entry inside his minutes and price is possible
+  CTS-35  2024-09-03 NQ his short 13:40 @19161.5 | lunch high 19205.00 | pool on his side not taken
+  CTS-17  2024-01-23 NQ his long 14:51 @17485.5 | lunch low 17441.75 | pool on his side not taken
+  upper bound on takes: raid on his side 2 of 6; raid and close back 2 of 6; and price / minutes reachable 2 of 6 (needs 3 of 6 and above chance)
+
+lunch range 12:00-12:59, raid from 13:00
+  E17     2023-05-04 ES his short 13:55-14:00 @4085.25 | lunch high 4083.75 | taken 13:00, close back inside 13:00 @4082.75; a later entry inside his minutes and price is possible
+  E21     2023-06-21 ES his long 13:32-13:46 @4413.6 | lunch low 4410.75 | taken 13:01, close back inside 13:01 @4411.25; a later entry inside his minutes and price is possible
+  N05     2023-07-07 NQ his short 14:10 @15326.0 | lunch high 15338.00 | taken 13:00, close back inside 13:00 @15336.50; a later entry inside his minutes and price is possible
+  CTS-32  2024-08-26 NQ his long 14:17 @19545.25 | lunch low 19541.75 | taken 13:46, close back inside 13:50 @19543.50; a later entry inside his minutes and price is possible
+  CTS-35  2024-09-03 NQ his short 13:40 @19161.5 | lunch high 19205.00 | pool on his side not taken
+  CTS-17  2024-01-23 NQ his long 14:51 @17485.5 | lunch low 17441.75 | pool on his side not taken
+  upper bound on takes: raid on his side 4 of 6; raid and close back 4 of 6; and price / minutes reachable 4 of 6 (needs 3 of 6 and above chance)
+
+type r1: 1.11 entries a market-day
+  E17     2023-05-04 ES his short 13:55-14:00 @4085.25 | ours: short 13:01 @4082.75 | take False, opposite False
+  E21     2023-06-21 ES his long 13:32-13:46 @4413.6 | ours: long 13:02 @4411.50; short 14:17 @4421.75 | take False, opposite False
+  N05     2023-07-07 NQ his short 14:10 @15326.0 | ours: short 13:01 @15336.25 | take False, opposite False
+  CTS-32  2024-08-26 NQ his long 14:17 @19545.25 | ours: long 13:51 @19543.50 | take False, opposite False
+  CTS-35  2024-09-03 NQ his short 13:40 @19161.5 | ours: long 13:15 @19131.75 | take False, opposite False
+  CTS-17  2024-01-23 NQ his long 14:51 @17485.5 | ours: short 14:49 @17490.00 | take False, opposite True
+  takes 0 of 6; opposite-side rows in his minutes 1; mirrored rule 1; random rules: mean 0.47, 95th percentile 2; gate FAIL (needs 3 of 6 and above both chance counts)
+
+type r2: 0.97 entries a market-day
+  E17     2023-05-04 ES his short 13:55-14:00 @4085.25 | ours: short 13:30 @4083.75 | take False, opposite False
+  E21     2023-06-21 ES his long 13:32-13:46 @4413.6 | ours: long 13:30 @4410.75; short 14:17 @4422.75 | take True, opposite False
+  N05     2023-07-07 NQ his short 14:10 @15326.0 | ours: short 13:30 @15338.00 | take False, opposite False
+  CTS-32  2024-08-26 NQ his long 14:17 @19545.25 | ours: long 13:51 @19541.75 | take False, opposite False
+  CTS-35  2024-09-03 NQ his short 13:40 @19161.5 | ours: long 13:33 @19132.25 | take False, opposite True
+  CTS-17  2024-01-23 NQ his long 14:51 @17485.5 | ours: short 14:55 @17494.00 | take False, opposite True
+  takes 1 of 6; opposite-side rows in his minutes 2; mirrored rule 1; random rules: mean 0.36, 95th percentile 1; gate FAIL (needs 3 of 6 and above both chance counts)

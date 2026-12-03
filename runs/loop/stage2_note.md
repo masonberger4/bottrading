@@ -1217,3 +1217,20 @@ his last-hour legs do not come back.
 Reviewer part 6 caught a look-ahead in the first scanner before any score (the gap at the shift bar read the next
 bar); fixed by resting every order from the second bar after the shift.
 
+## Cycle 48 (D68): the lunch-range raid into the PM. NOT SCORED, failed fidelity
+
+No table built. `runs/fidelity/lunchraid_gate.py` (bound) and `lunchraid_scan.py` (fitted variant); print in
+`results/c48_lunchraid_fidelity.txt`. His 6 dated trades filled 13:30-15:00 away from Fed releases.
+
+| Rule | Raid and close back on his side before his fill | Takes (k) | Mirrored | Random p95 |
+|---|---|---|---|---|
+| review: range 12:00-13:29, raid from 13:30 | 2 of 6 (N05, CTS-32) | at most 2 | | |
+| fitted: range 12:00-12:59, raid from 13:00, enter after the close back | 4 of 6 | 0 | 1 | 2 |
+| fitted: the same, enter on the first return to the level from 13:30 | 4 of 6 | 1 (E21) | 1 | 1 |
+
+Read: nothing scored, N stays 1,386. One real observation for the fidelity thread: on E17, E21 and N05 the high / low
+of 12:00-12:59 on his side is run in the first minute or two after 13:00, and he trades that side 30 to 70 minutes
+later, at prices a simple "return to the level" rule does not find (E17 1.5 points beyond it at 13:55, N05 12 NQ
+points inside at 14:10). So the 13:00 run of the first lunch hour may be a SIDE tell for the PM (3 of 6 here, far
+too few to judge), not an entry rule. It is untested as a side rule and would count as direction rule 61.
+
