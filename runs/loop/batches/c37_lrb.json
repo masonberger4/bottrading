@@ -1,0 +1,60 @@
+{
+ "cycle": 37,
+ "stage": 2,
+ "table": "lrb",
+ "plant_share": 0.25,
+ "design": "D59",
+ "written": "2026-12-03 03:42 UTC (the first text said 04:05 by mistake; corrected on the reviewer's note before scoring), before any mean of any outcome on this table was seen. Seen: lrb.py --power (counts, level counts, costs, standard errors), the planted / random control on r_b (planted t 6.53 at share 0.25 against a bar of 4.12; mirrored rows r_b -0.010 R, t -0.67), and, by mistake, the outcome columns of the first and last of six printed rows of an ES 2020-21 test build (two single trades; no mean).",
+ "pass_rule": "Standard gate 1 (the planted control passes at plant_share 0.25, so this is not a low-power table). Row 1 is the model. It counts as support for ICT's order only if it passes gate 1 AND is at least 0.05 R better after costs than each placebo (rows 6 and 7: the same run and close with no level behind it, and at a level shifted by the average daily range). Rows 2-5 are the review's switches on the same events (no abort; the 0.20% stop; two closes; limit at the CE). POWER (real rows 2019-22, ES + NQ + YM, entries with a target): model row 5,146 entries on 954 dates, median cost 0.111 R (mean 0.143), standard error r_a 0.029 R, r_i 0.031, r_b 0.023: an edge of 0.12 R reaches the counted bar. Two closes 5,105 (se 0.027, median cost 0.089). Limit at the CE 4,953 (se 0.035, median cost 0.267: the wick is half as tall as the market entry's risk). No level 6,464 (se 0.029). Shifted level 586 on 256 dates (se 0.097: this placebo is weak). Honest prior: low; costs per R are the worst of any table so far. 7 counted tries. Rows with no target have r_a / r_i NaN and are dropped from the r_a and r_i rows by gates.evaluate (ev[outcome].notna()), never counted as 0.",
+ "hypotheses": [
+  {
+   "name": "Level, run, body close: entry at the next open, half at each of the next two swing highs, abort on a close under the CE (r_a)",
+   "source": "ICT Charter / Trade Executions (docs/model_reviews/charter_trade_executions.md Part B2 steps a-i and proposal 1, PR #194): a daily or 4h level, a run into it that takes the nearest low, a 1m BODY close back above the CE of the raid wick (te10, te65), entry at once, stop under the wick, first exit at the nearest pool",
+   "parent": "",
+   "query": "type == 'mkt' and has_lvl == 1",
+   "outcome": "r_a"
+  },
+  {
+   "name": "Level, run, body close, same entries, no abort on a close under the CE (r_i)",
+   "source": "ICT Charter / Trade Executions (docs/model_reviews/charter_trade_executions.md Part B2 steps a-i and proposal 1, PR #194): a daily or 4h level, a run into it that takes the nearest low, a 1m BODY close back above the CE of the raid wick (te10, te65), entry at once, stop under the wick, first exit at the nearest pool",
+   "parent": "",
+   "query": "type == 'mkt' and has_lvl == 1",
+   "outcome": "r_i"
+  },
+  {
+   "name": "Level, run, body close, same entries, stop 0.20% away and 2R (r_b)",
+   "source": "ICT Charter / Trade Executions (docs/model_reviews/charter_trade_executions.md Part B2 steps a-i and proposal 1, PR #194): a daily or 4h level, a run into it that takes the nearest low, a 1m BODY close back above the CE of the raid wick (te10, te65), entry at once, stop under the wick, first exit at the nearest pool",
+   "parent": "",
+   "query": "type == 'mkt' and has_lvl == 1",
+   "outcome": "r_b"
+  },
+  {
+   "name": "Level, run, TWO body closes above the CE (te59), ICT exit (r_a)",
+   "source": "ICT Charter / Trade Executions (docs/model_reviews/charter_trade_executions.md Part B2 steps a-i and proposal 1, PR #194): a daily or 4h level, a run into it that takes the nearest low, a 1m BODY close back above the CE of the raid wick (te10, te65), entry at once, stop under the wick, first exit at the nearest pool",
+   "parent": "",
+   "query": "type == 'two' and has_lvl == 1",
+   "outcome": "r_a"
+  },
+  {
+   "name": "Level, run, body close, limit back at the wick CE (step f), ICT exit (r_a)",
+   "source": "ICT Charter / Trade Executions (docs/model_reviews/charter_trade_executions.md Part B2 steps a-i and proposal 1, PR #194): a daily or 4h level, a run into it that takes the nearest low, a 1m BODY close back above the CE of the raid wick (te10, te65), entry at once, stop under the wick, first exit at the nearest pool",
+   "parent": "",
+   "query": "type == 'lim' and has_lvl == 1",
+   "outcome": "r_a"
+  },
+  {
+   "name": "PLACEBO run and body close with NO level behind it (r_a)",
+   "source": "placebo: ICT says the higher-timeframe level decides the side; should NOT do as well if the level matters",
+   "parent": "",
+   "query": "type == 'mkt' and has_lvl == 0",
+   "outcome": "r_a"
+  },
+  {
+   "name": "PLACEBO run and body close at a level shifted by the average daily range (r_a)",
+   "source": "placebo: a real level moved away by the 20-session mean daily range; should NOT do as well if the level's place matters",
+   "parent": "",
+   "query": "type == 'mkt' and sh == 1",
+   "outcome": "r_a"
+  }
+ ]
+}
