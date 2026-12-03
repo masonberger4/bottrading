@@ -82,11 +82,26 @@ def test_market_matched_control_equals_the_stock_one_on_one_market_and_never_bor
     assert x["gap_mm"] == pytest.approx(both["gap_mm"]) and x["events"] == len(real2) and "r_ctrl_m" in x
 
 
+def test_market_only_cells_remove_the_market_mix_of_costs_and_control_ratios():
+    """Two markets, different costs and control-to-real ratios, the SAME outcomes for real and control inside each: gap 0."""
+    parts = []
+    for sym, cost, level, n_real, rep in (("GRXEUR", 0.04, 0.10, 600, 1), ("JPXJPY", 0.125, -0.20, 300, 3)):
+        r = np.random.default_rng(len(sym) + n_real).normal(level, 1.0, n_real)
+        for ctrl, k in ((0, 1), (1, rep)):
+            parts.append(pd.DataFrame({"sym": sym, "ctrl": ctrl, "type": "fvg", "tf": "15m", "dir": 1,
+                                       "date": np.tile(pd.to_datetime("2019-03-04") + pd.to_timedelta(np.arange(n_real) % 50, unit="D"), k),
+                                       "mod": 300, "age_min": 10, "pre": False, "r_b": np.tile(r, k), "cost_b": cost}))
+    x = AX.evalx(pd.concat(parts, ignore_index=True))
+    assert abs(x["gap"]) > 0.02                                   # the stock pooled gap is not zero: pure market mix
+    assert x["gap_mk"] == pytest.approx(0.0, abs=1e-12) and x["gap_mm"] == pytest.approx(0.0, abs=1e-12)
+    assert x["t_vs_ctrl_mk"] == pytest.approx(0.0, abs=1e-9) and x["cover_mk"] == 1.0 and x["se_mk"] >= 0
+
+
 def _out(gap=0.05, t=3.0, tm=3.0, mk=(1, 1, 1, 1, -1), halves=(1, 1), net=-0.02, tn=-1.0, r2=-0.08):
     sub = {f"M{i}": dict(gap_mm=0.01 * s, r_net=net) for i, s in enumerate(mk)}
     sub.update({h: dict(gap_mm=0.01 * s, r_net=net) for h, s in zip(AX.HALVES, halves)})
     sub.update({k: dict(gap_mm=0.01, r_net=net) for k in AX.SIDES})
-    return dict(primary=dict(gap=gap, gap_mm=gap, t_vs_ctrl=t, t_vs_ctrl_mm=tm, r_net=net, t=tn, r_2x=r2), sub=sub)
+    return dict(primary=dict(gap=9.9, t_vs_ctrl=9.9, gap_mk=gap, gap_mm=gap, t_vs_ctrl_mk=t, t_vs_ctrl_mm=tm, r_net=net, t=tn, r_2x=r2), sub=sub)
 
 
 def test_the_verdict_follows_the_batch_rule():

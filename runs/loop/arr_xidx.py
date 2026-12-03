@@ -23,13 +23,16 @@ Fixed before any build:
 - Query Q_BASE (H0065): type in ('breaker', 'ifvg', 'fvg') and tf == '15m'; outcome r_b; rows with pre == True left
   out (gates.evaluate does that).
 - Costs: xmkt.COST_PCT (round trip, % of price, fixed in D48 before any score) as R of the 0.20% stop, in `cost_b`.
-  They are the same for a real row and its control, so the gap does not depend on them.
+  They are the same for a real row and its control INSIDE a market, so a market-matched gap does not depend on them.
 - E.TICK / E.PT_USD entries for these markets exist only so events.build runs: the tick moves trade A's stop only
   (not scored; `r_a`, `cost_a` are set to NaN) and PT_USD only feeds the cost columns, which are replaced.
-- Statistic: gates.evaluate unchanged on the six markets pooled, one cluster a trading date: t_vs_ctrl (all control
-  rows), and beside it `matched_mkt`: the control re-weighted to the real rows' MARKET, time of day and age (reviewer
-  part 8: gates.matched_control pools its cells over markets, which would match a DAX row with Hang Seng control rows).
-  The stock pooled-cell figure is printed, not used. Per-market, per-half and per-side gaps use `matched_mkt` too.
+- Statistic (`matched_mkt`, one cluster a trading date, the kept markets pooled), both after costs:
+  gap_mk / t_vs_ctrl_mk = real minus the control re-weighted to the real rows' MARKET shares, and
+  gap_mm / t_vs_ctrl_mm = real minus the control re-weighted to the real rows' MARKET, time of day and age.
+  Reviewer part 8: gates.py pools its control rows and its time cells over markets with no weighting; here costs run
+  from 0.04 to 0.125 R by market and a control row exists only when its random level is touched, so the stock pooled
+  gap would carry a market-mix term that has nothing to do with arrays. The stock gates.evaluate figures (t_vs_ctrl,
+  t_vs_ctrl_m) are printed, not used. Per-market, per-half and per-side gaps use gap_mm.
 - This is a SIGNAL CHECK, not an edge (the coordinator's 07:25 UTC terms for cycle 62's check, moved to other
   instruments): other instruments, the SAME years as the discovery sample, so not out of sample in time. HOLDS cannot
   make a candidate or justify a look by itself.
@@ -179,20 +182,21 @@ def counts() -> None:
     ev = ev[~ev["pre"] & ev["r_b"].notna()]
     c = ev.groupby(["sym", "ctrl", ev["date"].dt.year]).size().unstack(-1)
     print(c.to_string())
+    n = ev.groupby(["sym", "ctrl"]).size().unstack()
+    print("control rows per real row:", {k: round(float(v), 3) for k, v in (n[1] / n[0]).items()}, "| pooled", round(float(n[1].sum() / n[0].sum()), 3))
     print("dates with a real row:", ev.loc[ev["ctrl"] == 0, "date"].nunique(), "| cost (R):",
           {s: round(X.COST_PCT[s] / 100.0 / E.FIX_PCT, 3) for s in sorted(ev["sym"].unique())})
 
 
 def _se(ev: pd.DataFrame) -> dict:
-    """Standard errors only, by the same day-clustering as gates.evaluate. No mean and no sign is returned."""
+    """Standard errors only, by the same day-clustering as the score. No mean and no sign is returned."""
     sel = ev[~ev["pre"] & ev["r_b"].notna()].query(Q_BASE)
     real, ctrl = sel[sel["ctrl"] == 0], sel[sel["ctrl"] == 1]
     net, netc = real["r_b"] - real["cost_b"], ctrl["r_b"] - ctrl["cost_b"]
     m, n, s, k = G._cl(net, real["date"].values)
-    mc, nc, sc, kc = G._cl(netc, ctrl["date"].values)
-    i_r, i_c = G._infl(m, n, s, k), G._infl(mc, nc, sc, kc)
-    return dict(real=int(n), control=int(nc), dates=int(len(s)), se_net=float(np.sqrt((i_r ** 2).sum())),
-                se_gap=float(np.sqrt((i_r.sub(i_c, fill_value=0.0) ** 2).sum())))
+    mk, mm = matched_mkt(real, ctrl, net, netc, time=False), matched_mkt(real, ctrl, net, netc)
+    return dict(real=int(n), control=int(len(ctrl)), dates=int(len(s)), se_net=float(np.sqrt((G._infl(m, n, s, k) ** 2).sum())),
+                se_gap=mk["se_mk"], se_gap_mm=mm["se_mm"], cover_mm=mm["cover_mm"])
 
 
 def power() -> None:
@@ -202,25 +206,29 @@ def power() -> None:
     nd = NormalDist()
     pw = lambda eff, se: 1 - nd.cdf(2.0 - eff / se)   # noqa: E731
     print(f"pooled {ev['sym'].nunique()} markets: real {p['real']}, control {p['control']}, dates {p['dates']}, se of net R {p['se_net']:.4f}, "
-          f"se of real minus control {p['se_gap']:.4f} R = {p['se_gap'] * 20:.2f} bp of the traded price (1 R = 20 bp)")
-    print(f"t 2.0 needs a gap of {2 * p['se_gap']:.4f} R = {40 * p['se_gap']:.2f} bp")
+          f"se of real minus market-matched control (gap_mk) {p['se_gap']:.4f} R = {p['se_gap'] * 20:.2f} bp of the traded price (1 R = 20 bp); "
+          f"se of the market-and-time-matched gap (gap_mm) {p['se_gap_mm']:.4f} R = {p['se_gap_mm'] * 20:.2f} bp, cover {p['cover_mm']:.3f}")
+    print(f"t 2.0 needs a gap_mk of {2 * p['se_gap']:.4f} R = {40 * p['se_gap']:.2f} bp, a gap_mm of {2 * p['se_gap_mm']:.4f} R = {40 * p['se_gap_mm']:.2f} bp")
     for name, eff in (("the futures gap +0.047 R", 0.047), ("half of it", 0.0235), ("a quarter", 0.01175)):
-        print(f"power of the t_vs_ctrl line alone at {name}: {pw(eff, p['se_gap']):.0%}")
+        print(f"power at {name}: t_vs_ctrl_mk line alone {pw(eff, p['se_gap']):.0%}, t_vs_ctrl_mm line alone {pw(eff, p['se_gap_mm']):.0%}")
     for s in sorted(ev["sym"].unique()):
         q = _se(ev[ev["sym"] == s])
         print(f"  {s}: real {q['real']}, control {q['control']}, dates {q['dates']}, se of the gap {q['se_gap']:.4f} R")
 
 
-def matched_mkt(real: pd.DataFrame, ctrl: pd.DataFrame, net: pd.Series, netc: pd.Series) -> dict:
+def matched_mkt(real: pd.DataFrame, ctrl: pd.DataFrame, net: pd.Series, netc: pd.Series, time: bool = True) -> dict:
     """gates.matched_control with the MARKET in the cell (reviewer part 8, 2026-12-03 07:45 UTC): a control row stands only
     for real rows of the same market, the same 30-minute bucket of the day and the same age band. gates.py pools the cells
     over markets, which is fine for ES / NQ / YM (same hours) and wrong here (a DAX row at 03:00 New York would be matched
-    with Hang Seng control rows). On one market it equals gates.matched_control (tests/test_loop_arr_xidx.py)."""
+    with Hang Seng control rows). On one market it equals gates.matched_control (tests/test_loop_arr_xidx.py).
+    time=False: the cell is the market ONLY (keys end _mk): the control is re-weighted to the real rows' market shares, so
+    a different control-to-real ratio or cost by market cannot enter the pooled gap (reviewer part 8, 07:48 UTC)."""
     if not len(real) or not len(ctrl):
         return {}
+    k = "mm" if time else "mk"
     code = {s: i for i, s in enumerate(sorted(set(real["sym"]) | set(ctrl["sym"])))}
-    cell = lambda d: (d["sym"].map(code).to_numpy() * 100000 + (d["mod"].to_numpy() // 30) * 10   # noqa: E731
-                      + np.digitize(d["age_min"].to_numpy(), G.AGE_EDGES))
+    cell = lambda d: (d["sym"].map(code).to_numpy() * 100000 + ((d["mod"].to_numpy() // 30) * 10   # noqa: E731
+                      + np.digitize(d["age_min"].to_numpy(), G.AGE_EDGES) if time else 0))
     cr, cc = cell(real), cell(ctrl)
     n_c = pd.Series(cc).value_counts()
     keep = np.isin(cr, n_c.index.to_numpy())
@@ -237,8 +245,9 @@ def matched_mkt(real: pd.DataFrame, ctrl: pd.DataFrame, net: pd.Series, netc: pd
     m_real = float(xr.mean())
     i_r = pd.Series((xr - m_real) / n_cov).groupby(real["date"].values[keep]).sum()
     i_c = pd.Series(w * (xc - m_cell)).groupby(ctrl["date"].values[use]).sum()
-    return dict(r_real_mm=m_real, r_ctrl_mm=m_ctrl, gap_mm=m_real - m_ctrl,
-                t_vs_ctrl_mm=G._t(m_real - m_ctrl, i_r.sub(i_c, fill_value=0.0)), cover_mm=float(keep.mean()))
+    infl = i_r.sub(i_c, fill_value=0.0)
+    return {f"r_real_{k}": m_real, f"r_ctrl_{k}": m_ctrl, f"gap_{k}": m_real - m_ctrl, f"t_vs_ctrl_{k}": G._t(m_real - m_ctrl, infl),
+            f"cover_{k}": float(keep.mean()), f"se_{k}": float(np.sqrt((infl ** 2).sum()))}
 
 
 def evalx(ev: pd.DataFrame) -> dict:
@@ -247,7 +256,9 @@ def evalx(ev: pd.DataFrame) -> dict:
     a, b = G.PERIODS["discovery"]
     sel = ev[(ev["date"] >= a) & (ev["date"] <= b) & ~ev["pre"] & ev["r_b"].notna()].query(Q_BASE)
     real, ctrl = sel[sel["ctrl"] == 0], sel[sel["ctrl"] == 1]
-    res.update(matched_mkt(real, ctrl, real["r_b"] - real["cost_b"], ctrl["r_b"] - ctrl["cost_b"]))
+    net, netc = real["r_b"] - real["cost_b"], ctrl["r_b"] - ctrl["cost_b"]
+    res.update(matched_mkt(real, ctrl, net, netc))
+    res.update(matched_mkt(real, ctrl, net, netc, time=False))
     res["gap"] = res["r_net"] - res["r_ctrl"]
     res["gap_m"] = res["r_net"] - res["r_ctrl_m"] if "r_ctrl_m" in res else float("nan")      # the stock pooled cells, printed only
     return res
@@ -268,12 +279,12 @@ def verdict(out: dict, rule: dict) -> dict:
     mk = [s for s in sub if s not in HALVES and s not in SIDES]
     mk_pos = sum(sub[s]["gap_mm"] > 0 for s in mk)
     halves_pos = all(sub[h]["gap_mm"] > 0 for h in HALVES)
-    c = {"t_vs_ctrl": p["t_vs_ctrl"] >= rule["t_ctl_min"], "t_vs_ctrl_mm": p["t_vs_ctrl_mm"] >= rule["t_ctl_min"],
-         "size": p["gap"] >= rule["gap_min"] and p["gap_mm"] >= rule["gap_min"],
+    c = {"t_vs_ctrl_mk": p["t_vs_ctrl_mk"] >= rule["t_ctl_min"], "t_vs_ctrl_mm": p["t_vs_ctrl_mm"] >= rule["t_ctl_min"],
+         "size": p["gap_mk"] >= rule["gap_min"] and p["gap_mm"] >= rule["gap_min"],
          "markets": mk_pos >= rule["mkts_min"], "halves": bool(halves_pos)}
     if all(c.values()):
         concept = "HOLDS"
-    elif p["gap"] <= 0 or p["t_vs_ctrl"] < rule["t_fail_below"]:
+    elif p["gap_mk"] <= 0 or p["t_vs_ctrl_mk"] < rule["t_fail_below"]:
         concept = "DOES NOT HOLD"
     else:
         concept = "INCONCLUSIVE (treated as not holding)"
@@ -307,14 +318,15 @@ def score() -> None:
     v = verdict(out, batch["rule"])
     lines = []
     nan = float("nan")
-    f = lambda d: (f"n {d['events']}, dates {d['days']}, net {d['r_net']:+.4f} R, t {d['t']:+.2f}, control {d['r_ctrl']:+.4f}, "   # noqa: E731
-                   f"gap {d['gap']:+.4f} (t {d['t_vs_ctrl']:+.2f}), market-and-time-matched control {d.get('r_ctrl_mm', nan):+.4f}, "
-                   f"gap {d.get('gap_mm', nan):+.4f} (t {d.get('t_vs_ctrl_mm', nan):+.2f}, cover {d.get('cover_mm', nan):.2f}), "
+    f = lambda d: (f"n {d['events']}, dates {d['days']}, net {d['r_net']:+.4f} R, t {d['t']:+.2f}, market-matched control {d.get('r_ctrl_mk', nan):+.4f}, "   # noqa: E731
+                   f"gap_mk {d.get('gap_mk', nan):+.4f} (t {d.get('t_vs_ctrl_mk', nan):+.2f}), market-and-time-matched control {d.get('r_ctrl_mm', nan):+.4f}, "
+                   f"gap_mm {d.get('gap_mm', nan):+.4f} (t {d.get('t_vs_ctrl_mm', nan):+.2f}, cover {d.get('cover_mm', nan):.2f}), "
+                   f"stock unweighted control {d['r_ctrl']:+.4f}, gap {d['gap']:+.4f} (t {d['t_vs_ctrl']:+.2f}), "
                    f"stock pooled-cell gap {d['gap_m']:+.4f} (t {d.get('t_vs_ctrl_m', nan):+.2f}), 2x {d['r_2x']:+.4f}, "
                    f"mk {d['mkts_pos']}, yr {d['yrs_pos']}, ${d['usd_1k']:,.0f}, dd ${d['dd_1k']:,.0f}")
     P = out["primary"]
     lines.append(f"PRIMARY {len([k for k in out['sub'] if k not in HALVES and k not in SIDES])} markets pooled: " + f(P))
-    lines.append(f"   in bp of the traded price (1 R = 20 bp): gap {P['gap'] * 20:+.2f}, market-and-time-matched gap {P['gap_mm'] * 20:+.2f}; "
+    lines.append(f"   in bp of the traded price (1 R = 20 bp): gap_mk {P['gap_mk'] * 20:+.2f}, gap_mm {P['gap_mm'] * 20:+.2f}; "
                  f"mean of the per-market matched gaps {v['mean_market_gap_mm']:+.4f} R")
     for s, d in out["sub"].items():
         lines.append(f"   {s}: " + f(d))
