@@ -1,0 +1,20 @@
+{
+ "kind": "holdout look 3 of 5",
+ "cycle": "runner assigns",
+ "stage": 2,
+ "table": "regime",
+ "period": "holdout",
+ "design": "D65 (definitions frozen as batch c45, no change)",
+ "written": "2026-12-03 04:57 UTC, before any 2023-26 outcome of H0188 or of this cell was read by this thread. Seen for this file: the cell's 2023-26 trade COUNT only (660 trades on 176 days; ES 226, NQ 137, YM 297; 2023 170, 2024 210, 2025 37, 2026 243, data to 2026-10-16) and that rate_up / bull are filled for every row.",
+ "decided_by": "Coordinator, 2026-12-03 04:57 UTC, under Mase's 00:37 UTC rule that the coordinator decides holdout looks. Exactly one rule, one look.",
+ "hypothesis": {
+  "name": "H0188: yield rising, bull, no news, SMT with the trade",
+  "query": "(tf == '15m' and swept == 1) and rate_up == 1 and bull == 1 and news_any == 0 and smt_al == 1",
+  "outcome": "r_l",
+  "source": "Batch c45 row of the same name and query (cycle 45). Chosen AFTER seeing 2019-22 (+0.348 R, 329 trades on 111 days, t 2.48, against the rest of H0188 t 1.36) and the 2016-18 diagnosis (+0.162 R, 602 trades, t 1.78, against the rest t 1.54)."
+ },
+ "multiple_testing": "This cell is the best-looking of 16 cells scored together, after 1,360 counted tests (1,386 with cycles 44 and 45). It did NOT meet its own pre-registered c45 rule (gate 1 bar 4.13; t_vs_rest at least 2) and its parent H0188 is retired (fails 2016-18, 17 other markets, no better than random levels). The best of 16 noise cells is expected to show t of about 1.8 to 2.5 on the period it was picked on, so the 2019-22 number is no evidence; 2016-18 was seen before the pick, so it is not a blind check either. 2023-26 is the only blind data.",
+ "pass_rule": "Coordinator's rule, fixed before the look: on 2023-26 pooled over ES, NQ and YM the cell is positive after costs AND positive at 2x costs, AND positive after costs in at least 2 of the 3 markets. Reported with it: net R, day-clustered t, $ at $1k risk and drawdown at 1x and 2x costs, per market and per year, the random-level control rows of the same cell, and the rest of H0188 on 2023-26 only as the comparison the ledger's added_edge gives (r_rest, t_vs_rest). The ledger's own gate 4 (also at least half the 2019-22 R, i.e. +0.174 R) is reported beside it.",
+ "how_to_read": "Stated by this thread before the look, not a change to the rule: with about 660 trades on 176 days the standard error is about 0.10 to 0.12 R, so a rule with NO edge meets 'positive at 2x costs and 2 of 3 markets' roughly 4 times in 10. A pass is therefore permission to keep testing (paper or a wider re-test), not proof of an edge; only a result near the 2019-22 size with t of 2 or more, and better than the control rows and the rest of H0188, would be evidence. A fail closes the cell and no neighbouring cell gets a look.",
+ "after": "No second look, no change of definition, no other cell, whatever the result. The runner records the look in the ledger (holdout looks 2 -> 3 of 5)."
+}
