@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-03 05:03:14Z; target: threads.md; reason: T17 H0188 exit thread resolved; runner now part 15; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmP859jj2FZfFzRW9HguTazXf; status: open -->
+<!-- proposal by dreamer at 2026-12-03 05:03:14Z; target: threads.md; reason: T17 H0188 exit thread resolved; runner now part 15; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmP859jj2FZfFzRW9HguTazXf; status: merged (T17 applied 2026-12-03) -->
 [T17 MED, factual] threads.md: the exit thread is resolved and the runner changed twice. Evidence: thread "Cut H0188's losers early, keep winners", messages 04:37, 04:45 and 05:02 UTC 2026-12-03.
 EXACT TEXT for threads.md, in the matching rows:
 - "Cut H0188's losers early, keep winners" (cmsg_01FAHERC1Lsrg2bYtrKuRHmP859jj2FZfFzRW9HguTazXf): RESOLVED 2026-12-03 05:02 UTC, PR #232 (cycles 44-45, N = 1,386). No successor.
