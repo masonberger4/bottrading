@@ -1,0 +1,10 @@
+controls: {'planted_t': 2.86, 'planted_r': 0.211, 'planted_found': False, 'random_t': 1.493, 'random_r': 0.034, 'random_flat': True, 'ok': False, 'plant_share': 0.75}
+low power batch: the planted control fails, rows are counted but can only end as fail (small or nothing)
+H1320 pre-FOMC drift: long from 14:00 the session before a scheduled decision to 12:25 on the day, ES/NQ/YM one bet a date [confirmatory track rule 2 of 5; published rule, not an ICT model, no fidelity count] ev     93 days    31 R +0.141 t +1.46 vs random +1.13 vs matched +1.09 vs rest of parent +nan mk 3/3 yr 3/4 2x +0.136 $13,105 dd $-5,530 fail
+H1321 PLACEBO: the same 14:00 to 12:25 hold ending five sessions before each scheduled decision [confirmatory track rule 2 of 5; published rule, not an ICT model, no fidelity count] ev     93 days    31 R +0.171 t +1.73 vs random +1.41 vs matched +1.38 vs rest of parent +nan mk 3/3 yr 4/4 2x +0.166 $15,899 dd $-4,988 fail
+health: {'controls_ok': True, 'run': 2, 'skipped': 0, 'written': True, 'empty_or_nan': [], 'ok': True}
+N = 1418, bar = 4.14, passes this cycle: 0, kept as consistent small edges: []
+2019-22 pre: n 93 dates 31 net +0.1409 R (+15.1 bp of the adjusted price) t +1.46 | other dates +0.0293 R, difference t +1.13 | 2x costs +0.1356 | markets 3/3 years 3/4 | $ 13,105 dd -5,530 | with no stop +0.1737 R before costs
+2019-22 pre_m5: n 93 dates 31 net +0.1710 R (+18.9 bp of the adjusted price) t +1.73 | other dates +0.0284 R, difference t +1.41 | 2x costs +0.1658 | markets 3/3 years 4/4 | $ 15,899 dd -4,988 | with no stop +0.2751 R before costs
+2010-15 leg: not built (the window gate failed; batch c62_prefomc.json), so the batch rule has three conditions
+batch rule: {'t_zero': False, 't_control': False, 'twice_costs': True} -> NOT confirmed

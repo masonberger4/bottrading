@@ -1625,3 +1625,40 @@ Reviewer part 8 (07:27 UTC): the pre-FOMC drift is not retired (cycles 27 and 29
 may be confirmatory rule 2 of 5, but NOT pooled: 2010-15 lies inside the published samples (a replication), and the
 published size for all scheduled dates there is nearer 20 bp than 40. Primary = 2019-22 alone on the futures. The
 pre-holiday 30 bp comes from pre-1990 samples and is not preferred.
+
+### Cycle 62 result (confirmatory rule 2 of 5): the pre-FOMC drift, NOT confirmed
+
+Batch `c62_prefomc.json` pre-registered at de663e3 (text corrected at c84a952 on the reviewer's ruling: true time, power
+in bp of the traded price), reviewer part 8's go 07:36 UTC, scored once (cycle.py, then `prefomc.py decide`, one command
+line). Print `results/c62_prefomc_print.txt`. $ at $1k risk after costs; 1 R is about 107 bp of the adjusted futures
+price = about 134 bp of the traded price.
+
+The 2010-15 leg was dropped before anything was built: the window gate (`prefomc.py wgate`, tolerance at f8db370:
+correlation at least 0.98, mean CFD minus futures within 0.0075 R and 1.0 bp, all pairs pooled) gave correlation 0.9815
+and -1.14 bp on the 2019-22 CFD bars, and 0.9574 and -1.38 bp with SPXUSD thinned: FAIL
+(`results/c62_prefomc_wgate_print.txt`). So the rule had three conditions, on 2019-22 futures alone.
+
+| row | trades | dates | net R | bp (adjusted price) | t | same hold on the other dates | difference t | 2x costs | markets | years | $ | drawdown | with no stop, before costs |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| H1320 long 14:00 the session before a scheduled decision to 12:25 on the day | 93 | 31 | +0.141 | +15.1 | 1.46 | +0.029 | 1.13 | +0.136 | 3/3 | 3/4 | 13,105 | 5,530 | +0.174 |
+| H1321 PLACEBO the same hold ending five sessions earlier | 93 | 31 | +0.171 | +18.9 | 1.73 | +0.028 | 1.41 | +0.166 | 3/3 | 4/4 | 15,899 | 4,988 | +0.275 |
+
+Rule: t at least 2 against zero NO (1.46); t at least 2 against the same hold on the other dates NO (1.13); positive at
+twice the costs yes. NOT CONFIRMED. The placebo five sessions earlier did at least as well (+0.171 R, t 1.73), so the
++0.141 R is not specific to decision days: both are the size of a good draw from 31 dates in a rising market (the hold
+on all other dates made +0.029 R). The rule is closed: no other window, exit time, side or date subset is tried, and no
+2016-18 look is asked for. About 19 bp of the traded price against the 26 bp that t 2 needed, with about 86% power at
+the published upper bound of 40 bp.
+
+Disclosure: 8 of 1,006 pairs of consecutive sessions were dropped for a missing 14:00-15:59 entry bar or 09:30-12:25
+exit bar on any of the three markets (early closes the day before); none of them is a decision date.
+
+Count: N 1,418 (ends H1321), shared 1,437, bar 4.14, looks 3 of 5, confirmatory budget 2 of 5 used. audit ok.
+
+What cycle 63 starts from: the free HistData index CFDs are NOT a stand-in for the futures at the tolerances set (array
+rules: about half the futures gross on the same years; 22-hour windows: 1.1 bp lower a hold), so the 2010-15 extension
+adds power only to screens and counts on this lane, not to any scored row. On four years of futures nothing left on
+the screen reaches 80% (pre-holiday 82% on paper but its 30 bp is pre-1990; turn of the month 43%; FOMC weeks 28%).
+The coordinator (07:20 UTC) gave this lane the seven HistData index CFDs of 2016-22 (DAX, FTSE, Nikkei, CAC, Hang Seng,
+ASX, Euro Stoxx to 2019): they could add markets for an ICT-concept index rule on 2019-22, each with its own control,
+but they are bid-quote CFDs with the same caveat. Paid data (Databento futures before 2016) would need Mase.
