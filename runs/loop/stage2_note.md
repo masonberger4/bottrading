@@ -1457,3 +1457,27 @@ fade. The placebo meets none of the lead conditions. As the batch said, the last
 family (H0175, H1311) is CLOSED: no third form. The published effect (about +0.10 R here) is not in ES / NQ / YM
 2019-22; the sign is the other way in all four years.
 No slicing. No 2016-18 look. Counts: N 1,409 (ends H1312), bar 4.14, off-ledger rows 15, D72 rules tried 26, looks 3 of 5.
+
+## Cycle 59 (D81, track D72): SMT at five-session liquidity as a three-day swing, ES / NQ / YM: nothing; SMT closed
+
+ICT-concept rule, not an ICT model, no fidelity count. Pre-registered at 9076bc0, reviewer part 7 said go, scored once
+(`cycle.py`, then `hsmt.py decide`). At the 15:59 close one or two of the three indices have taken their five-session
+low (high) and none the other side: long (short) all three from 16:00 for three trading days, stop one 20-session
+mean range, no target. Cost 0.004 R. Week clusters decide; the month-clustered t is beside it.
+
+| row | trades | dates | net R | week t | month t | vs coin (t) | long n / R | short n / R | markets + | years + | $ at $1k | DD |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| H1313 PRIMARY smt_d | 959 | 320 | -0.128 | -2.32 | -2.82 | -0.061 (-0.81) | 326 / -0.011 | 633 / -0.189 | 0/3 | 0/4 | -$123k | $128k |
+| H1314 placebo conf_d (no divergence) | 983 | 328 | -0.006 | -0.10 | -0.10 | -0.039 (-0.55) | 386 / -0.012 | 597 / -0.001 | 1/3 | 1/4 | -$6k | $52k |
+
+The six conditions (primary): all NOT MET. NOTHING. "The opposite side leads" does not apply: the t is under -2
+(-2.32 on the lower of the two clusterings) but it does not lose to its own coin flip at t -2 (-0.81), and both are
+needed. Description only: the loss is on the short side (a divergence at a five-session high, shorted for three days,
+in four years in which the indices mostly rose); the long side is flat. SMT as an entry or side rule is CLOSED on
+these markets (layer, intraday event, multi-day swing).
+Disclosure: 19 of 667 signal dates are not traded because the exit date three sessions later has no 15:59 bar or lies
+past the data, which is known only later: 18 are early closes / holidays on the calendar (the sessions three days
+before Martin Luther King Day, Presidents' Day, 3 July, Labor Day, Thanksgiving week, Christmas Eve) and 1 is the end
+of the data (2022-12-28). Thursday and Friday entries run into the next week, so week clusters overlap a little.
+No slicing. No 2016-18 look. Counts: N 1,411 (ends H1314), bar 4.14, off-ledger rows 15 + 4 FX-lane registry rows,
+D72 rules tried 27 (+ 4 on the FX lane), looks 3 of 5.
