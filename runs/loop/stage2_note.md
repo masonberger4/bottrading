@@ -1085,8 +1085,31 @@ day mirror tests clean). Not a low-power table (planted t 6.53 at share 0.25). 2
   trigger, the three-array defence, cover-costs stop step, adds and re-entries, 15m level sources.
 - Count: N 1,338 on the ledger plus 2 off-ledger cross-market primaries (c26, c36).
 
-## What cycle 38 starts from
-Charter items 2-5 (Model 12 table, the 25/50/75 stop schedule slot, weekly swing bases with the Tuesday count first,
-pre-market range on release days), then the Core Content index morning model (docs/model_reviews/core_content.md M6,
-proposal 1: daily + 4h bias, three-index divergence 05:00-09:30, first trade into a pre-09:30 array 09:30-10:30, exit
-by time at 10:30 / 11:00; `smt.py` and `chain.py` are the parts to reuse).
+## Cycle 38: ICT's Core Content index morning model (table `ccam`, D60, H1241-H1246)
+FIDELITY UNCHECKED: no dated ICT example exists for this model in our corpus; this is our reading of M6 (limit at the
+array edge, not his buy stop or turtle soup) and the result is not a verdict on ICT's model.
+Pre-registered ee7ff78; the reviewer held it (touch fills), re-registered e219b75 with fills a tick through, label
+d281db4, then scored. 2019-22, ES + NQ + YM, $ at $1k risk, stop 0.20% unless said.
+
+| Row | Entries | Dates | Net R | t | $ | Drawdown |
+|---|---|---|---|---|---|---|
+| H1241 full model (bias + divergence + first pre-open array), flat 11:00 | 81 | 39 | -0.070 | -0.4 | -$5.7k | $11.5k |
+| H1242 full model, flat 10:30 | 79 | 39 | +0.169 | +0.7 | +$13.4k | $9.2k |
+| H1243 full model, stop under the session low, flat 11:00 | 51 | 30 | -0.155 | -0.8 | -$7.9k | $11.5k |
+| H1244 divergence, any bias, flat 11:00 | 715 | 282 | -0.054 | -1.0 | -$38.6k | $56.2k |
+| H1245 PLACEBO no divergence, flat 11:00 | 3,069 | 914 | -0.028 | -0.9 | -$85.1k | $107.9k |
+| H1246 bias, any divergence, flat 11:00 | 458 | 228 | -0.021 | -0.3 | -$9.8k | $26.4k |
+
+- Nothing. The full chain happens on 39 dates in four years, too few to say anything (count and sign only; the one
+  positive row, flat 10:30, is t 0.7). The divergence row is no better than its placebo (-0.054 against -0.028).
+- No row beats its mirrored trade. The -0.087 R mirrored r_b seen before the fix shrank to -0.067 with tick-through
+  fills, as the reviewer expected from touch fills.
+- N = 1,344 on the ledger plus 2 off-ledger cross-market primaries (c26, c36). Bar 4.12, audit ok.
+- From cycle 39 on (coordinator rule D-FIDELITY, 04:01 UTC): every pre-registration of an ICT model rule carries its
+  count of ICT's dated examples taken (at least half), from /mnt/project-files/mentorship/fidelity/, or says none exist.
+
+## What cycle 39 starts from
+Coordinator's order (04:00 UTC): the four `ote_ny` fidelity items (PR #218: 2-hour leg end with live limits, no form
+test, no cap, stop at origin plus half), then Mase's ask: H0188 with rate direction, bull / bear, news days and SMT
+layered on (one-time D40 exception, diagnosis of 2016-18 first), then Charter items 2-5 and the rest of
+`/mnt/project-files/memory/scratch/loop_part10/queue.md`.
