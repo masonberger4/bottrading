@@ -37,3 +37,8 @@ P7 (2026-12-03, the options screen; filed as P6 at 1303e79 and renamed): `PREREG
 loader; raw files at /mnt/project-files/mentorship/data/cboe_idx/raw/), `s10_optidx.py` (S10: an option index held
 against a beta-sized short SPY; the put overlay; the VIX term-structure timing), `portfolio_p7.py` (scores once; do
 not run again to choose), `results/p7_*`, rows PO0001-PO0011. Not a lead; closed on these data.
+
+CEF (2026-12-03): `PREREG_CEF.md`; `cef_data.py` (free daily prices and NAVs of 302 listed closed-end funds from Yahoo,
+NAV symbol X<ticker>X; raw files at /mnt/project-files/mentorship/data/cef/; survivors only), `cef_discount.py` (the
+discount rules, the drifting monthly book, the ETF hedge), `portfolio_cef.py` (scores once; `--dry` checks the plumbing
+on random returns; do not run again to choose), `results/cef_*`, rows PC0001-PC0012. Not confirmed; closed.
