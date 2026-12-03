@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-03 05:17:10Z; target: dream_2026-12-03_2022-switches-barely-trade.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPEB6z2geMwrk3PqHpmoSedd; status: open -->
+<!-- proposal by dreamer at 2026-12-03 05:17:10Z; target: dream_2026-12-03_2022-switches-barely-trade.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPEB6z2geMwrk3PqHpmoSedd; status: closed (R40, L13 applied 2026-12-03; F1 to F4 are the coordinator's) -->
 # Dream report, on-resolve: "Find why the 2022 switches barely trade" (2026-12-03 05:20 UTC)
 | ID | Priority | File | What | Uplift |
 |---|---|---|---|---|
