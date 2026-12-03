@@ -31,6 +31,10 @@ def load_events(tfs=None, syms=("ES", "NQ", "YM"), folder: Path = EVENTS) -> pd.
         ctx = pd.read_parquet(folder / f"ctx_{s}.parquet")
         assert len(ev) == len(ctx), f"{s}: context table is out of step with the event table, rerun enrich.py"
         ev = pd.concat([ev, ctx], axis=1)
+        if (folder / f"exits_{s}.parquet").exists():        # D57: extra exit outcomes written next to a table (scaleout.py)
+            ex = pd.read_parquet(folder / f"exits_{s}.parquet")
+            assert len(ex) == len(ev), f"{s}: exits table is out of step with the event table, rerun scaleout.py"
+            ev = pd.concat([ev, ex], axis=1)
         parts.append(ev[ev["tf"].isin(tfs)] if tfs else ev)
     ev = pd.concat(parts, ignore_index=True)
     ev["year"] = ev["date"].dt.year

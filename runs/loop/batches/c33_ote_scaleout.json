@@ -1,0 +1,42 @@
+{
+ "cycle": 33,
+ "stage": 2,
+ "table": "ote",
+ "load_tf": [
+  "15m",
+  "60m"
+ ],
+ "plant_share": 0.1,
+ "written": "2026-12-03 03:2x UTC, before any mean of r_i / r_j was seen (only scaleout.py --power: counts and standard errors)",
+ "pass_rule": "EXIT ONLY: the events, fills and first stops are the tables' own (cycles 17 and 24); only the exit changes (scaleout.py, D57, tests/test_loop_scaleout.py). Both stop readings are counted tries. Comparison row (already in the ledger, not re-counted): the same fills with all out at the leg's end (r_a). A row is worth building P1 (ote_ny) on if it is positive after costs with t >= 2, positive at twice the costs, on 3/3 markets and at least 3/4 years, and beats its mirrored trade at t >= 2; a gate 1 pass needs the counted bar as always. If both readings on both timeframes are negative after costs, the exit alone does not rescue 'any 3-bar leg' and P1 rests on its level and time rules only. POWER (2019-22, real rows): 15m 12,595 events on 1,034 days, standard error r_a 0.012 R, r_i 0.020, r_j 0.021 (an edge of 0.05 R gives t 2.5 / 2.4); 60m 3,841 events on 971 days, r_a 0.021, r_i 0.030, r_j 0.031 (0.05 R gives t 1.6). Controls on the loaded rows: planted t 5.64 against the bar, random levels t -1.58. 4 counted tries.",
+ "hypotheses": [
+  {
+   "name": "15m leg, day trade: limit at 61.8%, ICT scale-out at the -0.5 to -2 projections, stop to mid-leg after the first partial (r_i)",
+   "source": "ICT OTE Pattern Recognition series (docs/model_reviews/ote_pattern_recognition.md 3h / 3i, proposal P2; V1 38:32-43:49, V10 01:38, V11 01:13, V17 02:34): partials at the -0.5 / -1 / -1.5 / -2 projections of the leg, all out at -2, stop moved after the partials. Mase 2026-12-02 23:50 UTC: the 61.8% retracement is a very important entry model.",
+   "parent": "",
+   "query": "tf == '15m' and type == 'f618'",
+   "outcome": "r_i"
+  },
+  {
+   "name": "15m leg, day trade: limit at 61.8%, ICT scale-out at the -0.5 to -2 projections, stop to half risk after the first partial, entry after the second (r_j)",
+   "source": "ICT OTE Pattern Recognition series (docs/model_reviews/ote_pattern_recognition.md 3h / 3i, proposal P2; V1 38:32-43:49, V10 01:38, V11 01:13, V17 02:34): partials at the -0.5 / -1 / -1.5 / -2 projections of the leg, all out at -2, stop moved after the partials. Mase 2026-12-02 23:50 UTC: the 61.8% retracement is a very important entry model.",
+   "parent": "",
+   "query": "tf == '15m' and type == 'f618'",
+   "outcome": "r_j"
+  },
+  {
+   "name": "60m leg, day trade: limit at 61.8%, ICT scale-out at the -0.5 to -2 projections, stop to mid-leg after the first partial (r_i)",
+   "source": "ICT OTE Pattern Recognition series (docs/model_reviews/ote_pattern_recognition.md 3h / 3i, proposal P2; V1 38:32-43:49, V10 01:38, V11 01:13, V17 02:34): partials at the -0.5 / -1 / -1.5 / -2 projections of the leg, all out at -2, stop moved after the partials. Mase 2026-12-02 23:50 UTC: the 61.8% retracement is a very important entry model.",
+   "parent": "",
+   "query": "tf == '60m' and type == 'f618'",
+   "outcome": "r_i"
+  },
+  {
+   "name": "60m leg, day trade: limit at 61.8%, ICT scale-out at the -0.5 to -2 projections, stop to half risk after the first partial, entry after the second (r_j)",
+   "source": "ICT OTE Pattern Recognition series (docs/model_reviews/ote_pattern_recognition.md 3h / 3i, proposal P2; V1 38:32-43:49, V10 01:38, V11 01:13, V17 02:34): partials at the -0.5 / -1 / -1.5 / -2 projections of the leg, all out at -2, stop moved after the partials. Mase 2026-12-02 23:50 UTC: the 61.8% retracement is a very important entry model.",
+   "parent": "",
+   "query": "tf == '60m' and type == 'f618'",
+   "outcome": "r_j"
+  }
+ ]
+}
