@@ -1353,3 +1353,25 @@ Against the rule written first: 'nothing' for the primary and no lead. No window
 same length (all within t 1), so the index drift of 2019-22 is not concentrated in any of his sessions.
 Two notes from the reviewer: the control window can overlap the real one, which makes the comparison slightly
 conservative; with a 0.5% stop and about 0.01 R of costs, R here is close to the window's raw return over 0.5%.
+
+## Cycle 54 (D75, under D72): the Asian-range raid on 11 HistData FX / metal / energy markets: nothing
+
+ICT-concept rules, not ICT models, no fidelity count. Pre-registration 06d5859 (stamp corrected in 644b44b), scored once
+at 644b44b. Print `results/c54_fxside_print.txt`, json `results/c54_fxside_result.json`. Off the ledger: off-ledger rows
+4 to 8, D72 rules tried 18, ledger N stays 1,405, bar 4.13, 0 passes, looks 2 of 5.
+
+| row | trades | net R | t (by date) | coin flip | t vs coin | markets + | years + | $ at $1k risk | drawdown |
+|---|---|---|---|---|---|---|---|---|---|
+| PRIMARY fade the first London run of the Asian high / low, flat 11:59 | 3,774 | -0.046 | -1.99 | -0.036 | -0.37 | 1/11 | 1/4 | -$172k | $234k |
+| placebo, same-width range centred on the midnight open | 5,532 | +0.013 | +0.62 | -0.009 | +0.90 | 4/11 | 2/4 | +$72k | $134k |
+| London ran one side only: other side at 05:00, flat 11:59 | 8,360 | -0.021 | -1.15 | -0.008 | -0.66 | 3/11 | 1/4 | -$175k | $310k |
+| the same at 08:30, flat 15:59 | 8,361 | -0.036 | -1.89 | -0.012 | -1.21 | 0/11 | 0/4 | -$299k | $354k |
+
+Read: none of the six conditions is met. The fade is no better than a coin flip at the same entries (difference
+-0.010 R, t -0.37); most of its loss is the 0.031 R cost, and its placebo did better than it. No row reaches t -2,
+so there is no "opposite side leads" report either, and the difference to the coin flip says the break of Asia does
+not continue reliably. No lead, no slicing. In the markets the concept comes from, which side of the Asian range
+London runs first carries no usable direction for the rest of the morning or the New York session in 2019-22.
+Reviewer's line: the builder skips sessions with under half the market's usual bar count (20 of 1,121 on EURUSD);
+that is known only after the session, but it does not depend on price.
+Left out on purpose: yesterday's-range side rules (cycle 26, D48, already failed them on these markets).
