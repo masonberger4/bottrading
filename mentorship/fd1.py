@@ -83,6 +83,8 @@ def _gap_order(ctx, sd, i, p, session, risk_mult, g, n, kind):
         a = max(0, getattr(ctx, "start", 0) or 0, i - 120)
         ext_i = a + int(np.argmin(l[a:i + 1]))
         ext, broke, name, level, smt, smt2 = float(l[ext_i]), int(g.i), "reentry", float(l[ext_i]), None, None
+    if p.fd1_stop == "ext":                                      # part 5: under the leg's extreme, never tighter than the gap stop
+        stop = min(stop, float(ext) - p.pad)
     sw = dict(session=session, name=name, level=level, key="fd1_" + kind, ext=ext, ext_i=ext_i, broke=broke, sweep_i=ext_i, smt=smt, smt2=smt2)
     tags = dict(unicorn=False, fvg_bottom=float(g.bottom), fvg_ce=float((g.top + g.bottom) / 2), fvg_i=int(g.i), entry_kind=kind, mitigation=False,
                 propulsion=False, lv_tags=["fd1_" + kind])

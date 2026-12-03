@@ -213,6 +213,9 @@ class Params:
                                        # direction arms a limit at its near edge with no new sweep, until the session's draw is met or the shift's low is traded through. Fills still follow the session slot (session_trades)
     reentry_after_exit: int = 0        # fidelity part 3 section 1e #3 (fd1.py; E20, E24, the 2023-05-04 shorts): N = after a stop or target the slot re-opens up to N times and the same side arms on the next FVG
                                        # completed after the exit bar, with no new sweep. 0 = off (the built behaviour)
+    fd1_stop: str = "gap"              # fidelity part 5 (fd1.py): the stop of a continuation / re-entry gap order. "gap" = one pad under the gap's three candles (part 4, our
+                                       # interpretation); "ext" = one pad under the leg's extreme (the swept low the shift came from; for a re-entry with no shift the
+                                       # session low so far), as ob_stop="ext" does for the order-block entry. Fitted on E06, E07, E19 (the gap stop is hit before his entry)
     release_entry: bool = False        # fidelity part 3 section 1e #4 (fd1.py; E25, N07, N04, N05; FIDELITY THIN): the release bar of a jobs / CPI / FOMC day that runs a 60-minute low and closes back above
                                        # it arms an entry at its close, stop under its low. Needs a session window open at the release (am_from_0830 for 08:30)
     release_entry_times: tuple = (510, 840)   # the release bars of release_entry: 08:30 and 14:00
@@ -3674,6 +3677,8 @@ class Params:
             raise ValueError(f"unicorn_sides {self.unicorn_sides!r}")
         if int(self.session_trades) < 1:
             raise ValueError("session_trades >= 1")
+        if self.fd1_stop not in ("gap", "ext"):
+            raise ValueError("fd1_stop in ('gap', 'ext')")
         if int(self.reentry_after_exit) < 0:
             raise ValueError("reentry_after_exit >= 0")
         if self.breaker_zone not in L.BREAKER_MODES:
