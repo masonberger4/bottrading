@@ -1056,3 +1056,37 @@ Cycle 36, AUDUSD EURUSD GBPUSD USDCAD USDJPY WTIUSD 2019-22, one primary row at 
 Queue in the coordinator's order: `/mnt/project-files/memory/scratch/loop_part10/queue.md` (the OTE items are done; next the Charter "level, run, body close" table). The `chain.py` machinery (pools fixed before the window, `run_chain`,
 `sim_steps`, `--power`, `--pnet`, the reviewer's mirror tests in `/mnt/project-files/mentorship/loop/review/`) is the
 base for the Core Content morning model, the 2025 opening-range preset and the Charter table.
+
+## Cycle 37: ICT's Charter "level, run, body close" entry as one ordered event (table `lrb`, D59, H1234-H1240)
+Pre-registered 806c1bc (batch fix 342294f), reviewer part 4 cleared it before scoring (code read, rebuild equal, 886
+day mirror tests clean). Not a low-power table (planted t 6.53 at share 0.25). 2019-22, ES + NQ + YM, $ at $1k risk.
+
+| Row | Entries | Net R | t | Gross R | Mean cost | $ | Drawdown |
+|---|---|---|---|---|---|---|---|
+| H1234 model: level, run, 1m close above the wick CE, next open, ICT exit (r_a) | 5,146 | -0.198 | -6.9 | -0.055 | 0.143 | -$1.02M | $1.02M |
+| H1235 same, no abort on a close under the CE (r_i) | 5,146 | -0.183 | -5.9 | -0.041 | 0.143 | -$0.94M | $0.96M |
+| H1236 same entries, 0.20% stop, 2R (r_b) | 5,330 | -0.077 | -3.4 | | | -$0.41M | $0.45M |
+| H1237 two closes above the CE (r_a) | 5,105 | -0.169 | -6.3 | -0.051 | 0.118 | -$0.86M | $0.87M |
+| H1238 limit back at the CE (r_a) | 4,953 | -0.619 | -17.7 | -0.296 | 0.323 | -$3.07M | $3.08M |
+| H1239 PLACEBO no level behind the run (r_a) | 6,464 | -0.097 | -3.3 | +0.056 | 0.154 | -$0.63M | $0.64M |
+| H1240 PLACEBO level shifted by the mean daily range (r_a) | 586 | -0.085 | -0.9 | | | -$0.05M | $0.08M |
+
+- Every row fails, 0/3 markets and 0/4 years on all but the weak shifted placebo. N = 1,338, bar 4.12, audit ok.
+- The level makes it WORSE: the model is 0.10 R below the same run and close with no level behind it (before costs
+  -0.055 against +0.056). A run that ends inside a daily / 4h zone or an opening gap keeps going more often than one
+  that ends nowhere. Opening-range-gap entries are the worst part (-0.236 net against -0.165 for the other levels).
+- The body-close abort costs about 0.015 R on the market entry (r_a against r_i); it does not protect.
+- 44% of entries stop out, 75% never reach the first swing high. Costs are 0.14 R a trade because the wick stop is
+  tight (median risk 0.04% of price); on the 680 entries with a risk of 0.10% or more the model is still -0.042 R.
+- The limit at the CE is the worst form: the fill bar is by definition trading back under the CE, 58% stop out, and
+  the risk is half the market entry's, so costs are 0.32 R (reviewer's note: the abort tests the fill bar's own close).
+- Reviewer's note: targets fill on a touch while entries need a tick through (slightly kind to the model; it loses anyway).
+- Not modelled and NOT run after this result (D23, a base losing more than 0.10 R is not layered): the inversion-gap
+  trigger, the three-array defence, cover-costs stop step, adds and re-entries, 15m level sources.
+- Count: N 1,338 on the ledger plus 2 off-ledger cross-market primaries (c26, c36).
+
+## What cycle 38 starts from
+Charter items 2-5 (Model 12 table, the 25/50/75 stop schedule slot, weekly swing bases with the Tuesday count first,
+pre-market range on release days), then the Core Content index morning model (docs/model_reviews/core_content.md M6,
+proposal 1: daily + 4h bias, three-index divergence 05:00-09:30, first trade into a pre-09:30 array 09:30-10:30, exit
+by time at 10:30 / 11:00; `smt.py` and `chain.py` are the parts to reuse).
