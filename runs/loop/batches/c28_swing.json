@@ -1,0 +1,67 @@
+{
+ "cycle": 28,
+ "stage": 2,
+ "table": "swing",
+ "plant_share": 0.5,
+ "written": "2026-12-03, before any result was seen; amended 01:40 UTC from the reviewer's check of b8c17d9, still before any score: limits fill only on a trade a tick through the level (D46), and the deciding t-stat has one cluster per entry calendar month",
+ "pass_rule": "LOW POWER (D45, D51): gate 0 on this table, run before any score: the random (mirrored) control is flat, the planted control is NOT found (t 2.4 at plant_share 0.5, 2.8 at 0.75, against a bar of 4.12), so no row can be a pass or a keep and no look outside 2019-22 follows; each row is counted and ends as 'small' or 'nothing'. 8 counted tries, no parent, no 'needs'. POWER, from counts and MONTH-clustered standard errors only (swing.py --power, no mean seen; week-clustered in brackets): OTE legs 3,628 trades / 48 entry months, se 0.044 (0.039) R: finds 0.09 R at t 2 and 0.18 R at the bar; its placebo se 0.034. OTE week / month range 338 trades / 44 months, se 0.155: finds only 0.31 R at t 2 (cannot decide anything smaller). Internal to external 2,582 trades, se 0.031 (0.037): 0.06 R at t 2, 0.13 R at the bar; its placebo se 0.042. External to internal 2,468 trades, se 0.046 (0.049): 0.09 R at t 2, 0.19 R at the bar; its placebo se 0.063. Costs are about 0.01 R a trade (median), against 0.04 to 0.08 R on the 0.20% stop. FLOOR: the share of trades whose stop is ours (widened to 0.5%) and not ICT's: OTE legs 57%, OTE week / month range 9%, internal to external 79%, external to internal 95%. RULE: a real row is called 'small, not provable' when it is positive after costs with a MONTH-clustered t of 2 or more (one cluster per entry calendar month over the three markets; swing.cluster_stats; the week-clustered t is printed beside it as an upper bound), positive at twice the costs, positive on 3/3 markets and at least 3/4 years, beats the mirrored trade at t 2 or more (the ledger's t_vs_ctrl) AND is at least 0.05 R better than its placebo row; otherwise 'nothing'. A 'small' row is not extended by slicing 2019-22: it gets ONE confirmation written before its score on the free HistData markets (as cycle 26), which is not a look at 2016-18 or 2023-26 on the futures. The 240m / daily split of a row is looked at only for a 'small' row and is then a counted try. TRADE: swing.py docstring. Limits fill only when a 1m bar trades a tick through the level. Stop never under 0.5% of the traded price (ICT's stop, widened to 0.5% where nearer), target 0.5 to 6 R away, held up to 10 (240m) / 30 (daily, week, month) trading days; a stop gapped through fills at the open; each roll crossed costs one more round trip; overlapping trades, so the ledger's day-clustered t is an upper bound.",
+ "hypotheses": [
+  {
+   "name": "OTE swing, 240m and daily legs: limits at 61.8 / 70.5 / 78.6%, exit at the leg's end, held across days",
+   "source": "Mase 2026-12-02 23:50-23:53 UTC (the 61.8% / 78.6% retracement is a very important entry model; exit at the opposite end of the range; a swing version) and ICT OTE (models digest 1.8); reviewer 2026-12-03 01:22 UTC and the coordinator 01:26 UTC: as swing trades with stops of 0.5% or more, held across days",
+   "parent": "",
+   "query": "fam == 'ote' and tf in ['240m', 'D'] and type in ['f618', 'f705', 'f786']",
+   "outcome": "r_a"
+  },
+  {
+   "name": "PLACEBO OTE swing, 240m and daily legs: limits at 38.2 / 50%",
+   "source": "placebo: ICT says never at 50%, 62% is the minimum; should NOT do as well if the OTE zone matters",
+   "parent": "",
+   "query": "fam == 'ote' and tf in ['240m', 'D'] and type in ['f382', 'f500']",
+   "outcome": "r_a"
+  },
+  {
+   "name": "OTE swing, previous week's and month's range: limits at 61.8 / 70.5 / 78.6%, exit at the range's end",
+   "source": "Mase 2026-12-02 23:50-23:53 UTC (the 61.8% / 78.6% retracement is a very important entry model; exit at the opposite end of the range; a swing version) and ICT OTE (models digest 1.8); reviewer 2026-12-03 01:22 UTC and the coordinator 01:26 UTC: as swing trades with stops of 0.5% or more, held across days; the range is a named dealing range (previous week, previous month), complete before the entry window opens",
+   "parent": "",
+   "query": "fam == 'ote' and tf in ['pw', 'pm'] and type in ['f618', 'f705', 'f786']",
+   "outcome": "r_a"
+  },
+  {
+   "name": "PLACEBO OTE swing, previous week's and month's range: limits at 38.2 / 50%",
+   "source": "placebo: the same ranges entered above the OTE zone",
+   "parent": "",
+   "query": "fam == 'ote' and tf in ['pw', 'pm'] and type in ['f382', 'f500']",
+   "outcome": "r_a"
+  },
+  {
+   "name": "internal to external swing: first tap of a 240m / daily fair value gap, target the swing extreme, held across days",
+   "source": "Mase 2026-12-02 23:53 UTC (price moves from internal liquidity to external liquidity or external to internal); reviewer 2026-12-03 01:22 UTC and the coordinator 01:26 UTC: as swing trades with stops of 0.5% or more, held across days",
+   "parent": "",
+   "query": "fam == 'irl' and type == 'i2e'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "PLACEBO internal to external swing: the same trade at a made-up gap",
+   "source": "placebo: the gap moved 1.5 to 4 heights away, same target",
+   "parent": "",
+   "query": "fam == 'irl' and type == 'i2e_pl'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "external to internal swing: 240m / daily swing high or low swept and reclaimed, target the nearest untapped gap, held across days",
+   "source": "Mase 2026-12-02 23:53 UTC (price moves from internal liquidity to external liquidity or external to internal); reviewer 2026-12-03 01:22 UTC and the coordinator 01:26 UTC: as swing trades with stops of 0.5% or more, held across days",
+   "parent": "",
+   "query": "fam == 'irl' and type == 'e2i'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "PLACEBO external to internal swing: the same trade at a made-up level",
+   "source": "placebo: the swept level moved 0.5 to 2 mean candle ranges away",
+   "parent": "",
+   "query": "fam == 'irl' and type == 'e2i_pl'",
+   "outcome": "r_a"
+  }
+ ],
+ "low_power": true
+}

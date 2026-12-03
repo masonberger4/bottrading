@@ -818,3 +818,40 @@ five minutes +0.053 R (t 0.8), first gap +0.063 R (t 0.9). No release row reache
   per R can. Test Mase's models (OTE on a range, internal to external liquidity) as 240m / daily swing trades with stops
   of 0.5% or more, held across days, gaps and rolls stated, as new parent-less bases, power line first.
 - Order-flow pilot: the Databento cost quote needs the API key, which is only on the laptop (not in the cloud).
+
+## Cycle 28 (2026-12-03): Mase's two models as swing trades, LOW POWER (table `swing`, D51)
+Batch `c28_swing.json`: 8 run, 0 pass, 0 kept. N = 1,296, bar 4.12. Pre-registration ec55b1c (first version b8c17d9,
+amended before any score from the reviewer's check: limits fill only on a trade a tick through the level, and the
+deciding t has one cluster per entry month). New multi-day simulator: stop never under 0.5% of the traded price, held up
+to 10 / 30 trading days, a stop gapped through fills at the open, each roll crossed costs one more round trip.
+Costs are about 0.01 R a trade here (0.04 to 0.08 R on the 0.20% stop).
+
+| id | event | trades | R after costs | before costs | t (month) | vs mirrored | mk | yr | win % | stop is ours | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| H1191 | OTE 61.8 / 70.5 / 78.6% on 240m and daily legs | 3,628 | -0.109 | -0.100 | -2.5 | -3.0 | 0/3 | 0/4 | 34 | 57% | -$397k | $434k |
+| H1192 | PLACEBO 38.2 / 50% | 1,685 | -0.110 | -0.103 | -3.2 | -2.9 | 0/3 | 0/4 | 50 | 15% | -$185k | $200k |
+| H1193 | OTE on the previous week's / month's range | 338 | +0.034 | +0.040 | 0.2 | -0.1 | 2/3 | 1/4 | 31 | 9% | +$11k | $59k |
+| H1194 | PLACEBO 38.2 / 50% | 155 | +0.096 | +0.099 | 0.8 | 0.9 | 3/3 | 2/4 | 60 | 0% | +$15k | $17k |
+| H1195 | internal to external: 240m / daily gap tap, target the swing extreme | 2,582 | -0.032 | -0.021 | -1.0 | -0.6 | 1/3 | 1/4 | 39 | 79% | -$83k | $130k |
+| H1196 | PLACEBO made-up gap | 2,229 | -0.000 | +0.011 | 0.0 | -0.3 | 1/3 | 1/4 | 31 | 88% | -$0k | $88k |
+| H1197 | external to internal: swing swept and reclaimed, target the nearest gap | 2,468 | -0.125 | -0.113 | -2.7 | -2.6 | 1/3 | 1/4 | 28 | 95% | -$308k | $339k |
+| H1198 | PLACEBO made-up level | 2,553 | -0.113 | -0.101 | -1.8 | -2.6 | 0/3 | 1/4 | 28 | 96% | -$288k | $406k |
+
+Against the rule written in the batch: every real row is 'nothing'. No row is positive with a month-clustered t of 2,
+none beats its mirrored trade, none beats its placebo by 0.05 R.
+- Costs were not what held these models back. With costs down to 0.01 R the OTE leg entry loses 0.10 R BEFORE costs
+  and the sweep-and-reclaim loses 0.11 R before costs; the wide stop removed the cost excuse and showed a loss.
+- The OTE zone is no better than 38.2 / 50% (-0.109 against -0.110 R), as in cycles 17 and 24.
+- The previous week's / month's range row has 338 trades (se 0.155 R): it decides nothing either way.
+- "Stop is ours": on the 240m rows most ICT stops are nearer than 0.5%, so the trade tested is mostly our widened stop.
+  ICT's own stop on these rows is the day-trade version already tested in cycles 17, 20 to 22.
+- OBSERVATION, not a result (seen after the score, so it is selected): the OTE leg entry and the sweep-and-reclaim are
+  both FADES of the latest multi-hour move, and both lose to their mirrored trade at t 2.6 to 3.0; the mirrored trades
+  of the whole table, scored on r_b, average +0.078 R (day-clustered t 2.5, an upper bound). That is the pattern of
+  multi-day continuation (trend) beating reversal in 2019-22. A continuation base would be a NEW counted try with its
+  own rule written first and a confirmation on the HistData markets; nothing is claimed here.
+
+## What cycle 29 starts from
+- Mase 2026-12-03 01:33 / 01:35 UTC: candle data only (no order flow, dropped for good); test news days the way ICT
+  uses them. Batch `proposed_ict_news_days.json` (thread "Test news days the way ICT uses them", PR #180) is next.
+- Then, if the reviewer agrees: the continuation observation above as one pre-written base with a cross-market check.
