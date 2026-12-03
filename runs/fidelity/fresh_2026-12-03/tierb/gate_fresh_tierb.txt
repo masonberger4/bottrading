@@ -1,0 +1,23 @@
+fresh_tierb: takes 32 of 81 (4 ES / 16 NQ points, +/-10 min, same leg); 1-point 21; opposite side in the same run 0
+  taken: C24-12 C24-13 C25-09 C26-03 C26-07 C26-11 C26-14 C26-19 C26-20 C26-21 C26-23 C26-24 C26-28 C26-32 C26-33 C26-34 C26-36 C26-41 CTE-06 CTE-08 CTS-02 CTS-09 CTS-12 CTS-14 CTS-17 CTS-18 CTS-21 CTS-24 CTS-28 CTS-29 CTS-37 CTS-38
+  missed: C23-14 C24-05 C24-15 C25-08 C26-01 C26-13 C26-16 C26-17 C26-18 C26-22 C26-25 C26-26 C26-30 C26-35 C26-37 C26-39 C26-40 C26-42 CTE-01 CTE-02 CTE-03 CTE-04 CTE-05 CTE-07 CTE-09 CTS-01 CTS-03 CTS-04 CTS-07 CTS-08 CTS-10 CTS-11 CTS-13 CTS-15 CTS-16 CTS-19 CTS-20 CTS-22 CTS-23 CTS-25 CTS-26 CTS-27 CTS-30 CTS-32 CTS-33 CTS-34 CTS-35 CX-01 CX-05
+  price placebo (200 draws, trades with a spoken price): median 1, 95th percentile 2; real takes with a price 13  ->  above the 95th percentile
+  chance (mirrored run fresh_tierb_m: engine told the other side): 30 of 81  ->  beats chance, lead 2
+  mirrored takes: C24-13 C24-15 C26-03 C26-07 C26-13 C26-14 C26-19 C26-20 C26-26 C26-28 C26-30 C26-34 C26-41 CTE-03 CTE-05 CTE-06 CTE-08 CTS-04 CTS-11 CTS-15 CTS-17 CTS-24 CTS-26 CTS-27 CTS-28 CTS-29 CTS-33 CTS-35 CTS-38 CX-01
+DAY-CLUSTERED: 81 trades on 76 days; takes 32 (40%), mirrored 30, lead 2; half = 41
+  take share, day bootstrap 5th / 50th / 95th percentile: 31% / 40% / 49%; draws at or above half: 3%
+  lead per trade, 5th / 50th / 95th percentile: -0.09 / +0.02 / +0.14; draws with lead above 0: 61%
+  by year: 2023 3/14 (mirrored 3); 2024 13/35 (mirrored 16); 2025 1/3 (mirrored 0); 2026 15/29 (mirrored 11)
+  by sym: ES 5/12 (mirrored 5); NQ 27/69 (mirrored 25)
+  by side: long 12/35 (mirrored 18); short 20/46 (mirrored 12)
+  by source: C2 18/36 (mirrored 13); CT 14/43 (mirrored 16); CX 0/2 (mirrored 1)
+  by exact: minute 32/81 (mirrored 30)
+  by priced: no price 19/44 (mirrored 18); price 13/37 (mirrored 12)
+  tolerance row, +/-5 min: fresh_tierb: takes 25 of 81 (4 ES / 16 NQ points, +/-5 min, same leg); 1-point 17; opposite side in the same run 0
+  tolerance row, +/-5 min:   price placebo (200 draws, trades with a spoken price): median 0, 95th percentile 1; real takes with a price 10  ->  above the 95th percentile
+  tolerance row, +/-5 min:   chance (mirrored run fresh_tierb_m: engine told the other side): 19 of 81  ->  beats chance, lead 6
+  tolerance row, +/-5 min:   mirrored takes: C24-13 C24-15 C26-03 C26-07 C26-13 C26-28 C26-34 C26-41 CTE-05 CTE-08 CTS-15 CTS-24 CTS-26 CTS-27 CTS-28 CTS-29 CTS-33 CTS-35 CTS-38
+  tolerance row, +/-15 min: fresh_tierb: takes 36 of 81 (4 ES / 16 NQ points, +/-15 min, same leg); 1-point 22; opposite side in the same run 0
+  tolerance row, +/-15 min:   price placebo (200 draws, trades with a spoken price): median 1, 95th percentile 2; real takes with a price 16  ->  above the 95th percentile
+  tolerance row, +/-15 min:   chance (mirrored run fresh_tierb_m: engine told the other side): 36 of 81  ->  does NOT beat chance, lead 0
+  tolerance row, +/-15 min:   mirrored takes: C24-13 C24-15 C26-01 C26-03 C26-07 C26-13 C26-14 C26-19 C26-20 C26-26 C26-28 C26-30 C26-34 C26-37 C26-41 CTE-03 CTE-05 CTE-06 CTE-07 CTE-08 CTS-04 CTS-09 CTS-11 CTS-14 CTS-15 CTS-16 CTS-17 CTS-24 CTS-26 CTS-27 CTS-28 CTS-29 CTS-33 CTS-35 CTS-38 CX-01

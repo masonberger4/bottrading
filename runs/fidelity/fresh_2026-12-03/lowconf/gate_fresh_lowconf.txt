@@ -1,0 +1,23 @@
+fresh_lowconf: takes 2 of 15 (4 ES / 16 NQ points, +/-10 min, same leg); 1-point 0; opposite side in the same run 0
+  taken: XV-27 XV-17
+  missed: XV-19 XW-08 XV-22 XW-15 XT-02 XV-33 XV-34 XV-35 XW-22 XV-11 XV-43 XW-27 XW-28
+  price placebo (200 draws, trades with a spoken price): median 0, 95th percentile 2; real takes with a price 2  ->  NOT above the 95th percentile
+  chance (mirrored run fresh_lowconf_m: engine told the other side): 6 of 15  ->  does NOT beat chance, lead -4
+  mirrored takes: XV-27 XW-15 XW-22 XV-11 XV-43 XW-28
+DAY-CLUSTERED: 15 trades on 12 days; takes 2 (13%), mirrored 6, lead -4; half = 8
+  take share, day bootstrap 5th / 50th / 95th percentile: 0% / 13% / 31%; draws at or above half: 0%
+  lead per trade, 5th / 50th / 95th percentile: -0.54 / -0.27 / +0.00; draws with lead above 0: 2%
+  by year: 2022 0/3 (mirrored 0); 2023 1/9 (mirrored 5); 2024 1/3 (mirrored 1)
+  by sym: ES 0/9 (mirrored 2); NQ 2/6 (mirrored 4)
+  by side: long 0/5 (mirrored 0); short 2/10 (mirrored 6)
+  by source: XT 0/1 (mirrored 0); XV 2/9 (mirrored 3); XW 0/5 (mirrored 3)
+  by exact: minute 0/2 (mirrored 0); window 2/13 (mirrored 6)
+  by priced: no price 0/1 (mirrored 0); price 2/14 (mirrored 6)
+  tolerance row, +/-5 min: fresh_lowconf: takes 2 of 15 (4 ES / 16 NQ points, +/-5 min, same leg); 1-point 0; opposite side in the same run 0
+  tolerance row, +/-5 min:   price placebo (200 draws, trades with a spoken price): median 0, 95th percentile 1; real takes with a price 2  ->  above the 95th percentile
+  tolerance row, +/-5 min:   chance (mirrored run fresh_lowconf_m: engine told the other side): 5 of 15  ->  does NOT beat chance, lead -3
+  tolerance row, +/-5 min:   mirrored takes: XV-27 XW-15 XW-22 XV-11 XW-28
+  tolerance row, +/-15 min: fresh_lowconf: takes 2 of 15 (4 ES / 16 NQ points, +/-15 min, same leg); 1-point 0; opposite side in the same run 0
+  tolerance row, +/-15 min:   price placebo (200 draws, trades with a spoken price): median 0, 95th percentile 2; real takes with a price 2  ->  NOT above the 95th percentile
+  tolerance row, +/-15 min:   chance (mirrored run fresh_lowconf_m: engine told the other side): 6 of 15  ->  does NOT beat chance, lead -4
+  tolerance row, +/-15 min:   mirrored takes: XV-27 XW-15 XW-22 XV-11 XV-43 XW-28
