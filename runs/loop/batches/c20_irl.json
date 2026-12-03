@@ -1,0 +1,98 @@
+{
+ "cycle": 20,
+ "stage": 2,
+ "table": "irl",
+ "plant_share": 0.1,
+ "written": "2026-12-02, before any result was seen",
+ "pass_rule": "Each of the two moves (internal to external, external to internal) passes on a timeframe only if its row is positive after costs with t >= 2, on 3/3 markets and at least 3/4 years, beats the mirrored trade at t >= 2, AND is at least 0.05 R better than its placebo row. Every row requires the stop to be at least 0.08% of price (cycle 8: thinner stops cannot carry $5 a side). The i2e placebo sits further from price, so it fills less often and later and its target is further in R: read that comparison with care. Only a gate 1 pass or a keep that also meets this rule would justify asking for a look outside 2019-22. Parent ids assume rows are written in order from H0272.",
+ "hypotheses": [
+  {
+   "name": "15m internal to external: tap of a fair value gap, target the swing high / low beyond",
+   "source": "Mase 2026-12-02 23:53 UTC and ICT (2022 Mentorship): price moves from internal range liquidity (fair value gaps) to external range liquidity (swing highs / lows) and back",
+   "parent": "",
+   "query": "tf == '15m' and type == 'i2e' and risk_a_pct >= 0.08",
+   "outcome": "r_a"
+  },
+  {
+   "name": "PLACEBO 15m internal to external at a made-up gap",
+   "source": "placebo: the same trade at a moved gap; should NOT do as well if the gap matters",
+   "parent": "",
+   "query": "tf == '15m' and type == 'i2e_pl' and risk_a_pct >= 0.08",
+   "outcome": "r_a"
+  },
+  {
+   "name": "15m external to internal: swing high / low swept and reclaimed, target the nearest untapped gap",
+   "source": "Mase 2026-12-02 23:53 UTC and ICT (2022 Mentorship): price moves from internal range liquidity (fair value gaps) to external range liquidity (swing highs / lows) and back",
+   "parent": "",
+   "query": "tf == '15m' and type == 'e2i' and risk_a_pct >= 0.08",
+   "outcome": "r_a"
+  },
+  {
+   "name": "PLACEBO 15m external to internal after a made-up level",
+   "source": "placebo: the same trade after a made-up level is swept; should NOT do as well if the swing matters",
+   "parent": "",
+   "query": "tf == '15m' and type == 'e2i_pl' and risk_a_pct >= 0.08",
+   "outcome": "r_a"
+  },
+  {
+   "name": "60m internal to external: tap of a fair value gap, target the swing high / low beyond",
+   "source": "Mase 2026-12-02 23:53 UTC and ICT (2022 Mentorship): price moves from internal range liquidity (fair value gaps) to external range liquidity (swing highs / lows) and back",
+   "parent": "",
+   "query": "tf == '60m' and type == 'i2e' and risk_a_pct >= 0.08",
+   "outcome": "r_a"
+  },
+  {
+   "name": "PLACEBO 60m internal to external at a made-up gap",
+   "source": "placebo: the same trade at a moved gap; should NOT do as well if the gap matters",
+   "parent": "",
+   "query": "tf == '60m' and type == 'i2e_pl' and risk_a_pct >= 0.08",
+   "outcome": "r_a"
+  },
+  {
+   "name": "60m external to internal: swing high / low swept and reclaimed, target the nearest untapped gap",
+   "source": "Mase 2026-12-02 23:53 UTC and ICT (2022 Mentorship): price moves from internal range liquidity (fair value gaps) to external range liquidity (swing highs / lows) and back",
+   "parent": "",
+   "query": "tf == '60m' and type == 'e2i' and risk_a_pct >= 0.08",
+   "outcome": "r_a"
+  },
+  {
+   "name": "PLACEBO 60m external to internal after a made-up level",
+   "source": "placebo: the same trade after a made-up level is swept; should NOT do as well if the swing matters",
+   "parent": "",
+   "query": "tf == '60m' and type == 'e2i_pl' and risk_a_pct >= 0.08",
+   "outcome": "r_a"
+  },
+  {
+   "name": "15m internal to external + in discount / premium of the 20-day range",
+   "source": "Mase 2026-12-02 23:53 UTC and ICT (2022 Mentorship): price moves from internal range liquidity (fair value gaps) to external range liquidity (swing highs / lows) and back; longs in discount, shorts in premium",
+   "parent": "H0272",
+   "needs": "15m internal to external: tap of a fair value gap, target the swing high / low beyond",
+   "query": "tf == '15m' and type == 'i2e' and risk_a_pct >= 0.08 and pd20_disc == 1",
+   "outcome": "r_a"
+  },
+  {
+   "name": "15m external to internal + in discount / premium of the 20-day range",
+   "source": "Mase 2026-12-02 23:53 UTC and ICT (2022 Mentorship): price moves from internal range liquidity (fair value gaps) to external range liquidity (swing highs / lows) and back; longs in discount, shorts in premium",
+   "parent": "H0274",
+   "needs": "15m external to internal: swing high / low swept and reclaimed, target the nearest untapped gap",
+   "query": "tf == '15m' and type == 'e2i' and risk_a_pct >= 0.08 and pd20_disc == 1",
+   "outcome": "r_a"
+  },
+  {
+   "name": "60m internal to external + in discount / premium of the 20-day range",
+   "source": "Mase 2026-12-02 23:53 UTC and ICT (2022 Mentorship): price moves from internal range liquidity (fair value gaps) to external range liquidity (swing highs / lows) and back; longs in discount, shorts in premium",
+   "parent": "H0276",
+   "needs": "60m internal to external: tap of a fair value gap, target the swing high / low beyond",
+   "query": "tf == '60m' and type == 'i2e' and risk_a_pct >= 0.08 and pd20_disc == 1",
+   "outcome": "r_a"
+  },
+  {
+   "name": "60m external to internal + in discount / premium of the 20-day range",
+   "source": "Mase 2026-12-02 23:53 UTC and ICT (2022 Mentorship): price moves from internal range liquidity (fair value gaps) to external range liquidity (swing highs / lows) and back; longs in discount, shorts in premium",
+   "parent": "H0278",
+   "needs": "60m external to internal: swing high / low swept and reclaimed, target the nearest untapped gap",
+   "query": "tf == '60m' and type == 'e2i' and risk_a_pct >= 0.08 and pd20_disc == 1",
+   "outcome": "r_a"
+  }
+ ]
+}
