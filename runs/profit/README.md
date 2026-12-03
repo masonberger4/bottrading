@@ -70,3 +70,5 @@ beside it as a replication); `flow_data.py` (daily shares outstanding and NAV fr
 and ProShares, 837 funds listed today, and their Yahoo bars; raw files under /mnt/project-files/mentorship/data/ in
 the folder that module names), `flow_rules.py` (the builder), `portfolio_f1.py` (`--count` coverage, `--dry` random
 returns, then scores once; do not run again to choose), `results/f1_*`, `tests/test_profit_f1.py`.
+Result: NOT CONFIRMED and closed. Judged row (tight funds after costs) Sharpe 0.35, t 1.11, negative in 2019-22; the
+effect is only in geared funds and in 2008-09; ungeared funds show nothing before costs. F1 added 9 rows.

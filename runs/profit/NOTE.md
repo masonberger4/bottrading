@@ -725,3 +725,55 @@ Reading it:
 
 Counts: 6 look rows BL0001-BL0006 (shared count +6). 2014-18 is now SPENT for these 47 futures; 2023 on untouched
 (the free files end 2024-03-28). Nothing bought.
+
+## F1, ETF flow reversal on tight-spread ETFs (2026-12-03; PREREG_F1.md at 593e560, pushed before any return was read; scored once; ids FL0001-FL0009)
+Brown, Davies, Ringgenberg (2021): hold the ETFs with the largest redemptions, short those with the largest
+creations, one month. Daily shares outstanding from the public files of iShares, SPDR and ProShares (837 funds
+LISTED TODAY; closed funds are missing), prices from Yahoo. Coverage counted first: 63 to 87 funds a month pass the
+tight-spread rule (price $20+, $25 million a day) in 2007-13 and 130 to 182 in 2019-22, 9 to 22 of them geared.
+Window 2007-07..2013 + 2019-22, 125 months, 2,625 days. Dry run on random returns first, then the one run.
+
+RESULT: NOT CONFIRMED (judged row t 1.11 against the written t >= 2; negative in 2019-22; the ungeared row loses).
+
+| row | Sharpe | t | t at 2x costs | $ a year | drawdown | before 2010 / 2010-13 / 2019-22 |
+|---|---|---|---|---|---|---|
+| 1 paper's sample, tenths, BEFORE costs (replication) | 0.50 | 1.60 | | 7,873 | 33,218 | 0.74 / 0.69 / 0.23 |
+| 2 paper's sample, ungeared only, before costs | 0.02 | 0.06 | | 279 | 46,460 | 0.24 / -0.29 / 0.11 |
+| 3 tight funds, fifths, before costs | 0.41 | 1.33 | | 6,528 | 33,338 | 0.61 / 0.65 / 0.05 |
+| **4 tight funds, after costs and borrow (JUDGED)** | **0.35** | **1.11** | 0.90 | 5,479 | 33,759 | 0.57 / 0.53 / -0.07 |
+| 5 tight ungeared only, after costs | -0.29 | -0.95 | -1.43 | -4,668 | 91,181 | -0.10 / -0.78 / -0.05 |
+| 6 tight geared only (thirds), after costs | 0.46 | 1.50 | 1.32 | 7,367 | 34,219 | 0.95 / 0.86 / -0.18 |
+| 7 tight ungeared, redeemed fifth minus all (long-only tilt) | -0.32 | -1.03 | -1.31 | -5,080 | 81,615 | -0.26 / -0.58 / -0.15 |
+| 8 tight ungeared, all minus created fifth (short side) | -0.18 | -0.56 | -1.07 | -2,778 | 71,122 | 0.08 / -0.77 / 0.05 |
+| 9 tight ungeared, WEEKLY, after costs | -0.18 | -0.57 | -2.06 | -2,790 | 49,542 | 0.16 / -0.25 / -0.48 |
+
+Dollars are with one day's standard deviation = $1,000. Row 4 by year, $k: 2007 0, 2008 +22, 2009 +18, 2010 +7,
+2011 +8, 2012 +5, 2013 -1, 2019 +3, 2020 +5, 2021 -1, 2022 -9. $1,000 a day needs about $51,000 on each side
+(10.8% a year on that at 31% volatility). Costs and borrow take 2.1% a year. Correlation with P 0.01.
+
+The five written checks on row 4: (a) t >= 2 NO (1.11); (b) every sub-period positive NO (2019-22 -0.07);
+(c) positive at twice the costs yes; (d) intercept on SPY, EFA, IEF, GLD with Newey-West t >= 2 NO (14.7% a year,
+t 1.72; the book ran short stocks and bonds on average, betas -0.35 and -0.44); (e) ungeared row positive NO.
+
+Reading it:
+- The paper's effect is in this data only where the paper says most of it is: geared funds. With geared funds in,
+  the paper's own sort made 13.8% a year before costs (the published low end is about 10%), though at t 1.60, not
+  the published 3 to 4. Without them there is nothing at all, before any cost: 0.15% a year in the paper's sample
+  (published: 2.3%), and a loss in the tight funds. So for plain ETFs the flow carries no signal here.
+- The geared part is two crash years. 2008 and 2009 are 70% of row 4's dollars. It is a bet against whichever
+  leveraged funds people piled into, on about 5 to 7 funds a side, at 69% volatility, and it needs shorting geared
+  funds, which a small account can rarely borrow.
+- After the paper's sample ends it is gone: every tight row is flat to negative in 2019-22, and the paper's own
+  sort drops to 0.23. This is the first reading after 2016 that we know of, and it says the effect has faded.
+- Weekly is worse than monthly (the costs triple). The long-only tilt and the short side each lose alone.
+- Limits: funds listed today only; three issuers (no Vanguard, Invesco, Direxion); the power line was 12% to 31%,
+  so the miss on row 4 alone would be weak evidence. What makes the close firm is rows 2 and 5 together with
+  2019-22: the size is not there before costs in the funds a small account can trade.
+- The Alpaca spread check (quoted half-spread at 15:50 of the 223 funds eligible in 2019-22, measured by the
+  opening-breakout lane, which holds the key): added below when its file arrives. It cannot change this verdict:
+  row 3 fails before any cost is charged.
+
+By the written rule the miss closes monthly and weekly flow reversal on tight funds from these three issuers.
+Nothing is re-tuned. No look at 2014-18 is asked for. Not built: newly launched theme ETFs (small and wide for
+their first years; a different universe and cost).
+Counts: 9 rows FL0001-FL0009 (shared count +9). Nothing bought. 2014-18 and 2023 on untouched for these funds.

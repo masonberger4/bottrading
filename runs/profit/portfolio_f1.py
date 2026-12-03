@@ -27,7 +27,7 @@ import portfolio as PF  # noqa: E402
 from portfolio_cef import SUBS, crow, intercept_nw, sub  # noqa: E402
 
 OUT = HERE / "results"
-PREREG = "F1 (see git log of PREREG_F1.md)"
+PREREG = "F1 (593e560)"
 FACTORS = ("SPY", "EFA", "IEF", "GLD")
 JUDGED = 3                                                                 # index of the judged row
 
