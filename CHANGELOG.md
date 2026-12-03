@@ -588,3 +588,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v582 | 2026-12-03 04:38:40Z | dreamer | proposals/dreamer__dream_2026-12-03_loop-part-13.md | proposal | On-resolve dream report | cmsg_01FAHERC1Lsrg2bYtrKuRHmPKtQKPpZnhR5a7ZHxFddhgM | ABSENT -> 5f1a2880d8 |
 | v583 | 2026-12-03 04:39:23Z | dreamer | proposals/dreamer__results.md | proposal | R35 loop cycles 42-43 (if still open) plus R36 fidelity part 3 (PR #228) | cmsg_01FAHERC1Lsrg2bYtrKuRHmPNimMjn6USnHnhVTnj8BXC2 | 23d26bbd24 -> 98f442886c |
 | v584 | 2026-12-03 04:39:28Z | dreamer | proposals/dreamer__threads.md | proposal | T15 (if still open) plus T16 fidelity part 3 resolved | cmsg_01FAHERC1Lsrg2bYtrKuRHmPNimMjn6USnHnhVTnj8BXC2 | 065c0779f4 -> 72e6692ee0 |
+| v585 | 2026-12-03 04:39:30Z | dreamer | proposals/dreamer__dream_2026-12-03_fidelity-part-3.md | proposal | On-resolve dream report | cmsg_01FAHERC1Lsrg2bYtrKuRHmPNimMjn6USnHnhVTnj8BXC2 | ABSENT -> 6987036014 |
