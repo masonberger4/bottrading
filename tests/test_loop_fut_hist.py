@@ -100,3 +100,25 @@ def test_cost_is_of_the_traded_price():
     assert FH.cost_bp("ES", [1250.0])[0] == pytest.approx(1.6)          # $10 / ($50 x 1,250)
     assert FH.cost_bp("NQ", [2000.0])[0] == pytest.approx(2.5)
     assert FH.cost_bp("YM", [12500.0])[0] == pytest.approx(1.6)
+
+
+def test_adjust_last_common_uses_the_last_minute_both_contracts_traded():
+    """Old contract (id 1) at 1000, new (id 2) 5 above. The new contract has no bar in the old one's last two minutes and
+    opens 3 higher after the break: the offset is the 5-point spread of the last common minute, not 8."""
+    old_t = pd.date_range("2011-03-10 17:10", periods=5, freq="1min", tz=NY)
+    new_t = pd.date_range("2011-03-10 18:00", periods=3, freq="1min", tz=NY)
+    mk = lambda idx, px, iid: pd.DataFrame({"open": px, "high": px, "low": px, "close": px, "volume": 1, "instrument_id": iid}, index=idx)  # noqa: E731
+    held = pd.concat([mk(old_t, 1000.0, 1), mk(new_t, 1008.0, 2)])
+    pool = pd.concat([held, mk(old_t[:3], 1005.0, 2)]).sort_index()
+    out = FH.adjust_last_common(held, pool)
+    assert out["roll"].sum() == 1 and out.index[out["roll"]][0] == new_t[0]
+    assert out["adj"].tolist() == [5.0] * 5 + [0.0] * 3
+    assert out["close"].tolist() == [1005.0] * 5 + [1008.0] * 3            # the break's 3-point move stays in the series
+    assert out.loc[new_t[0], "adj_lag"] == 2
+    # the new contract traded in the old one's last minute: the same-minute spread (adjust_same_bar's case)
+    pool2 = pd.concat([held, mk(old_t, 1004.0, 2)]).sort_index()
+    out2 = FH.adjust_last_common(held, pool2)
+    assert out2["adj"].iloc[0] == 4.0 and out2.loc[new_t[0], "adj_lag"] == 0
+    # no common minute at all: falls back to open minus close and says so
+    out3 = FH.adjust_last_common(held, held)
+    assert out3["adj"].iloc[0] == 8.0 and out3.loc[new_t[0], "adj_lag"] == -1

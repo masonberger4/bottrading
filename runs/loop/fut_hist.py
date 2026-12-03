@@ -15,8 +15,9 @@ raise `Sealed` for anything else. There is NO function here that returns, writes
 
 Build = runs/roll_fix_2026-11-10/build.py's rule on the new files: every roll is at 18:00 New York on the CME roll date,
 the Thursday 8 days before the third-Friday expiry (the session dated expiry-7 onward trades the next contract; a calendar
-rule, no lookahead). Difference back-adjusted with databento_extra.adjust_same_bar (the two contracts' closes of the same
-last minute before the roll), then joined to the engine's file, which starts 2016-01-03 on the March 2016 contract: the
+rule, no lookahead). Difference back-adjusted with `adjust_last_common` (the two contracts' closes of the last minute
+before the roll in which both traded: databento_extra.adjust_same_bar without its open-minus-close fallback across the
+break), then joined to the engine's file, which starts 2016-01-03 on the March 2016 contract: the
 engine's adjustment at its first bar (one number per market, read from the meta file's first row, not a price bar) is
 added to every bar, so the December 2015 segment (the same contract) continues into the engine's January 2016 bars.
 
@@ -170,6 +171,40 @@ def roll_times() -> list[pd.Timestamp]:
 # ---------------------------------------------------------------------------------------------------------------------
 # the chain: the only code that touches 2014-15 bars
 
+def adjust_last_common(df: pd.DataFrame, pool: pd.DataFrame, look: int = 60) -> pd.DataFrame:
+    """Difference back-adjust at each roll by (new contract's close - old contract's close) in the LAST minute before
+    the roll in which BOTH contracts have a bar, looking back at most `look` bars of the old contract. Where that minute is
+    the old contract's last bar this is databento_extra.adjust_same_bar (the engine's 2016-26 build). It differs only
+    where that function falls back to the new contract's first open minus the old contract's last close, which puts the
+    price move of the break between them (45 minutes, or days where the vendor has a hole, as at the June 2014 roll of
+    ES and NQ) into the offset. Falls back to that only when no minute of the last `look` has both. Adds `roll`, `adj`,
+    `adj_lag` (bars back from the old contract's last bar; -1 = fallback) on the roll bars."""
+    df = df.copy()
+    roll = df.instrument_id.ne(df.instrument_id.shift()) & df.instrument_id.shift().notna()
+    adj = pd.Series(0.0, index=df.index)
+    lag = pd.Series(np.nan, index=df.index)
+    by = pool.set_index([pool.index, pool.instrument_id.values]).close
+    by = by[~by.index.duplicated(keep="last")]
+    for t in df.index[roll.values]:
+        k = df.index.get_loc(t)
+        new, jump, used = df.instrument_id.iloc[k], None, -1
+        for back in range(1, look + 1):
+            if k - back < 0 or df.instrument_id.iloc[k - back] != df.instrument_id.iloc[k - 1]:
+                break
+            v = by.get((df.index[k - back], new))
+            if v is not None and not pd.isna(v):
+                jump, used = float(v) - float(df.close.iloc[k - back]), back - 1
+                break
+        if jump is None:
+            jump = float(df.open.iloc[k] - df.close.iloc[k - 1])
+        adj.iloc[:k] += jump
+        lag.loc[t] = used
+    for c in ("open", "high", "low", "close"):
+        df[c] = df[c] + adj
+    df["roll"], df["adj"], df["adj_lag"] = roll, adj, lag
+    return df
+
+
 COLS = ["open", "high", "low", "close", "volume", "instrument_id", "exp"]
 DEGRADED = ("2014-06-11", "2014-06-12", "2014-06-13")           # Databento's warning (its list was cut short)
 
@@ -197,8 +232,6 @@ def _chain(sym: str) -> tuple[pd.DataFrame, dict]:
 
     `quality` for 2014-15: bar and session counts, roll dates, yes / no flags. No price, return or spread of those years
     leaves this function."""
-    from mentorship.databento_extra import adjust_same_bar
-
     v0 = _read_dbn(SRC / "fut_2010-15" / f"{sym}_ohlcv1m_2010-09_2015.dbn.zst")
     run = v0.instrument_id.ne(v0.instrument_id.shift()).cumsum()
     last = pd.Series(np.asarray(session_date(v0.index)), index=v0.index).groupby(run.values).max()
@@ -220,7 +253,7 @@ def _chain(sym: str) -> tuple[pd.DataFrame, dict]:
     want = sd.map(dict(zip(us, target(us))))
     out = pool[pool.exp.values == np.asarray(want)]
     assert out.index.is_unique and out.index.is_monotonic_increasing
-    df = adjust_same_bar(out[["open", "high", "low", "close", "volume", "instrument_id"]], pool)
+    df = adjust_last_common(out[["open", "high", "low", "close", "volume", "instrument_id"]], pool)
 
     # join to the engine's January 2016 start: its first bar is on the March 2016 contract, the same one this series ends on
     import pyarrow.parquet as pq
@@ -236,6 +269,9 @@ def _chain(sym: str) -> tuple[pd.DataFrame, dict]:
     rolls = df.index[df.roll.values]
     q["rolls"] = [str(t) for t in rolls]
     q["rolls_expected"] = [str(t) for t in roll_times()]
+    # a roll is on the calendar when its first bar belongs to the session dated expiry-7 (the first bar can be 18:01 or 18:02)
+    q["roll_sessions"] = [str(d) for d in session_date(rolls)]
+    q["roll_sessions_expected"] = [str((t + pd.Timedelta(hours=6)).date()) for t in roll_times()]
     q["contracts"] = int(df.instrument_id.nunique())
     q["bars_by_year"] = df.groupby(df.index.year).size().to_dict()
     q["v0_bars"], q["next_bars"], q["series_bars"] = len(v0), len(nxt), len(df)
@@ -264,10 +300,18 @@ def _chain(sym: str) -> tuple[pd.DataFrame, dict]:
         d_roll = (t + pd.Timedelta(hours=6)).normalize().tz_localize(None)
         before, after = full[full.index < d_roll], full[full.index >= d_roll]
         norm = before["rth_vol"].iloc[-21:-1].median() if len(before) > 21 else np.nan
-        rec = {"roll": str(t), "weekday": t.day_name(), "at_1800": (t.hour, t.minute) == (18, 0), "same_bar_spread": bool(same_bar),
+        rec = {"roll": str(t), "weekday": t.day_name(), "same_bar_spread": bool(same_bar), "offset_from_bars_back": int(df.adj_lag.iloc[k]),
                "minutes_with_both_in_last_hour": len(sp), "offset_within_2_ticks_of_hour_median": bool(off <= 2) if sp else False,
                "last_session_before_rth_vol_ratio": round(float(before["rth_vol"].iloc[-1] / norm), 2) if len(before) > 21 else None,
                "first_session_after_rth_vol_ratio": round(float(after["rth_vol"].iloc[0] / norm), 2) if len(before) > 21 and len(after) else None}
+        # share of the two contracts' regular-session volume that the held (expiring) contract had in the last session before the roll
+        d0 = session_date(df.index[k - 1:k])[0]
+        w = pool[(pool.index > t - pd.Timedelta(hours=30)) & (pool.index < t)]
+        w = w[np.asarray(session_date(w.index)) == d0]
+        wm = np.asarray(w.index.hour * 60 + w.index.minute)
+        w = w[(wm >= 570) & (wm < 975)]
+        vo, vn = float(w.volume[w.instrument_id.values == old].sum()), float(w.volume[w.instrument_id.values == new].sum())
+        rec["held_share_of_volume_last_session_before"] = round(vo / (vo + vn), 2) if vo + vn else None
         if t < _ts("2014-01-01"):
             rec["offset_minus_hour_median_ticks"] = round(float(off), 2) if sp else None    # CHOOSE years only
         rq.append(rec)
@@ -276,6 +320,12 @@ def _chain(sym: str) -> tuple[pd.DataFrame, dict]:
     near = sc[(sc.index >= "2014-06-02") & (sc.index <= "2014-06-24")]
     q["degraded_2014_06"] = {str(d.date()): {"bars": int(r.bars), "rth_bars": int(r.rth_bars), "warned": str(d.date()) in DEGRADED}
                              for d, r in near.iterrows()}
+    # bars a session by source and contract in the pool around the June 2014 roll (counts only): where a session is missing
+    src = pd.concat([v0[["exp"]].assign(src="v0"), nxt[["exp"]].assign(src="next")])
+    src["sd"] = np.asarray(session_date(src.index))
+    w = src[(src.sd >= dt.date(2014, 6, 9)) & (src.sd <= dt.date(2014, 6, 18))]
+    q["pool_bars_2014_06"] = {f"{a} {b} exp {c}": int(n) for (a, b, c), n in w.groupby(["sd", "src", "exp"]).size().items()}
+    q["session_dates"] = [str(d.date()) for d in sc.index]
     q["median_2014"] = {"bars": float(sc[sc.index.year == 2014]["bars"].median()), "rth_bars": float(sc[sc.index.year == 2014]["rth_bars"].median())}
     q["bad_ohlc_bars_by_year"] = ((df.high < df[["open", "close"]].max(axis=1)) | (df.low > df[["open", "close"]].min(axis=1))
                                   | (df[["open", "high", "low", "close"]].sub(df.adj, axis=0) <= 0).any(axis=1)).groupby(df.index.year).sum().to_dict()
@@ -295,15 +345,20 @@ def build() -> None:
         allq[sym] = q
         print(f"{sym}: wrote {len(keep)} bars {keep.index[0]} -> {keep.index[-1]}; series bars by year {q['bars_by_year']}", flush=True)
         print(f"   v.0 bars {q['v0_bars']}, next-contract bars {q['next_bars']}; rolls {len(q['rolls'])} (expected {len(q['rolls_expected'])}), "
-              f"all on the calendar: {q['rolls'] == q['rolls_expected']}; contracts {q['contracts']}; same contract at the 2016 join: {q['same_contract_at_join']}")
+              f"not in the session dated expiry-7: {[a for a, b in zip(q['roll_sessions'], q['roll_sessions_expected']) if a != b]}; contracts {q['contracts']}; same contract at the 2016 join: {q['same_contract_at_join']}")
         for r in q["roll_quality"]:
             print("   ", r)
         print(f"   sessions by year {q['sessions_by_year']}; median bars a session {q['median_bars_per_session_by_year']}; "
               f"median regular-session bars {q['median_rth_bars_by_year']}; sessions under 300 regular bars {q['sessions_under_300_rth_bars_by_year']}")
+        print(f"   pool bars a session around the June 2014 roll (session source contract: bars): {q['pool_bars_2014_06']}")
         print(f"   bars with an impossible OHLC or a price <= 0, by year: {q['bad_ohlc_bars_by_year']}")
         print(f"   June 2014 (Databento warned 11 / 12 / 13), bars a session; the year's median {q['median_2014']}:")
         for d, r in q["degraded_2014_06"].items():
             print(f"      {d} bars {r['bars']} regular {r['rth_bars']}{'  <- warned' if r['warned'] else ''}")
+    every = sorted(set().union(*[set(allq[s]["session_dates"]) for s in SYMS]))
+    for sym in SYMS:
+        miss = [d for d in every if d not in set(allq[sym]["session_dates"])]
+        print(f"{sym}: weekday sessions another market has and this one lacks ({len(miss)}): {miss}")
     (OUT / "build_quality.json").write_text(json.dumps(allq, indent=1, default=str))
 
 
