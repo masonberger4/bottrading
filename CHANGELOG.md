@@ -518,3 +518,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v512 | 2026-12-03 03:07:00Z | Run memory curator, part 7 | results.md | edit | R30 loop cycles 30-32 (PR #208): 2022 model as engine presets and as a chained event, nothing, N 1,319 | PR #208 | a74a685a12 -> d00340c829 |
 | v513 | 2026-12-03 03:07:04Z | Run memory curator, part 7 | lessons.md | edit | L9 chain builder look-ahead caught before scoring; power re-check after a fix; one folder per engine run | PR #208 | 1702337bc8 -> 854db002e8 |
 | v514 | 2026-12-03 03:07:05Z | Run memory curator, part 7 | threads.md | edit | T9 loop runner part 10 resolved, part 11 takes over | coordinator relay 2026-12-03 03:04 UTC | fdcbfed032 -> 945ea59a86 |
+| v515 | 2026-12-03 03:07:06Z | Run memory curator, part 7 | status.md | edit | loop cycles 30-32, runner part 11 | PR #208 | 98ebb94d3b -> 305c063dc4 |
