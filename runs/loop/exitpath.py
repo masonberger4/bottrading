@@ -18,6 +18,8 @@ Switches (all exits are one round trip, so the cost in R is the plain trade's `c
 - t_min, t_below: at the close of minute t_min, flat if the close is under t_below R ("no follow-through by X minutes").
 - m_min, m_below: at the close of minute m_min, flat if the best price so far is under m_below R.
 - arr, arr_tf: flat at the first 1m (arr_tf 1) or 5m (arr_tf 5, clock-aligned) close beyond the array's far edge.
+- The "best price so far" of m_below and be_at counts from bar 1: the entry minute's high / low includes prices from
+  before the fill (reviewer part 5). Sections 5 and 7 of --study still count bar 0.
 - be_at, be_to: once the best price reaches be_at R, the stop moves to be_to R from the NEXT bar (a gap fills at the open).
 - stop: the first stop, in R of the plain stop (0.5 = stop 0.10% away, same position size, so it loses 0.5 R).
 - cut_min, cut_at: stop tightened to cut_at R from minute cut_min on (a time-based tighter stop).
@@ -114,7 +116,8 @@ def simulate(meta: pd.DataFrame, P: dict[str, np.ndarray], t_min=None, t_below=N
             out(hit & moved, fill, -2)
         if i > 0:
             out(alive & (P["thit"][:, i] == 1), rr, 1)
-        mfe = np.where(alive, np.fmax(mfe, fav), mfe)
+        if i > 0:                                              # bar 0's best price includes prices from before the fill
+            mfe = np.where(alive, np.fmax(mfe, fav), mfe)
         last = alive & (i == nb - 1)
         out(last, cl, 0)
         if t_min is not None and i == t_min:

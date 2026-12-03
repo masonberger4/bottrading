@@ -4,7 +4,7 @@
  "table": "regime",
  "plant_share": 0.1,
  "design": "D65",
- "written": "2026-12-03 04:40 UTC, before any outcome of H0188 was split by two or more of these conditions together in any period. Seen before: cycle 41's eleven single-condition rows on 2019-22 (H1247 to H1257, all fail) and their 2016-18 diagnosis; cycle 25's stack grid (other layers). Seen for this batch: the cell counts below only (no outcome).",
+ "written": "First pushed 2026-12-03 04:37 UTC (8cdb335); time corrected 2026-12-03 04:45 UTC on reviewer part 5's note; before any outcome of H0188 was split by two or more of these conditions together in any period. Seen before: cycle 41's eleven single-condition rows on 2019-22 (H1247 to H1257, all fail) and their 2016-18 diagnosis; cycle 25's stack grid (other layers). Seen for this batch: the cell counts below only (no outcome).",
  "measures": "The cycle 41 columns of runs/loop/regime.py, unchanged: rate_up, bull, news_any, smt_al. SMT is made two-state for the 16 cells, fixed before any result: 'with the trade' = smt_al == 1, 'not' = smt_al in (0, -1). parent is left empty (D40 skip, as in c41); parent_query carries H0188 so t_vs_rest compares each cell with H0188's other trades in the same half hours.",
  "cell_counts_2019_22": {
   "H0188: yield rising, bull, news day, SMT with the trade": "214 trades on 54 days (too small to judge)",
