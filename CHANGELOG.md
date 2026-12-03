@@ -476,3 +476,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v470 | 2026-12-03 02:16:46Z | Run memory curator, part 7 | lessons.md | edit | L8 the extraction method arrived after five model reviews had merged | cmsg_01FAHERC1Lsrg2bYtrKuRHmPVBLXLcNb56NwgKVFGpvi8q | 7f4eeb8941 -> f46d9e0aca |
 | v471 | 2026-12-03 02:16:47Z | Run memory curator, part 7 | results.md | edit | R23 Charter and Trade Executions model review (PRs #194, #198); Trade Executions count corrected to 71 in the inventory line | PR #194; PR #198 | 0427a73c41 -> 7c6be3538a |
 | v472 | 2026-12-03 02:16:47Z | Run memory curator, part 7 | threads.md | edit | curator is part 7 | coordinator relay 2026-12-03 02:12 UTC | 9e2a2afb64 -> fdcbfed032 |
+| v473 | 2026-12-03 02:16:48Z | Run memory curator, part 7 | status.md | edit | extraction audit, Charter/TE review, OTE series, curator part 7 | PRs #193, #194, #196, #198 | 2d14765558 -> 08a40fb40f |
