@@ -49,5 +49,6 @@
    "query": "bias == 1",
    "outcome": "r_c"
   }
- ]
+ ],
+ "fidelity": "FIDELITY UNCHECKED: no dated ICT example exists for this model in our corpus (the Core Content review, M6, cc10_010-014, pins no date, time or price); this is our reading of M6 (limit at the array edge, not his buy stop or turtle soup) and a result here is not a verdict on ICT's model. (Coordinator rule D-FIDELITY, 2026-12-03 04:01 UTC; label added on reviewer part 4's clearance, before scoring.)"
 }
