@@ -690,3 +690,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v684 | 2026-12-03 06:47:04Z | Run memory curator, part 11 | status.md | edit | positive-control result and D80 | thread Run memory curator, part 11 (cmsg_01FAHERC1Lsrg2bYtrKuRHmPLKQSZyzQ4LLhw7Qh4DR3pJ); coordinator relay 2026-12-03 06:45 UTC | 50ed15c984 -> 4778682a6f |
 | v685 | 2026-12-03 06:49:10Z | Run memory curator, part 11 | decisions.md | edit | item 33 completed with the coordinator's D80 answers | coordinator relay 2026-12-03 06:46 UTC | 3e2f1ad61a -> 6b9f5a1d8c |
 | v686 | 2026-12-03 06:49:12Z | Run memory curator, part 11 | threads.md | edit | Start all three message id; one ledger writer for both lanes | coordinator relay 2026-12-03 06:46 UTC | 446bab5ca3 -> f1c7cf7e3e |
+| v687 | 2026-12-03 06:49:12Z | Run memory curator, part 11 | status.md | edit | D80 answers | coordinator relay 2026-12-03 06:46 UTC | 4778682a6f -> 24116b1c27 |
