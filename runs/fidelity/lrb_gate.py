@@ -11,10 +11,18 @@ from pathlib import Path
 import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "runs" / "loop"))
+import os
 import lrb as L  # noqa: E402
 import events as E  # noqa: E402
 L.YEARS = ("2023-06-01", "2024-12-31")
-TOL = {"ES": 6.0, "NQ": 25.0, "YM": 50.0}
+import os  # noqa: E402
+# Switch run for tracing misses: LRB_SET="CAP=99,T_RUN=120" overrides lrb.py constants, LRB_TMIN the minutes tolerance,
+# LRB_TAG the output suffix, LRB_STRICT=1 the D-FIDELITY price test (1 ES / NQ point, 10 YM).  Entries only.
+for kv in filter(None, os.environ.get("LRB_SET", "").split(",")):
+    setattr(L, kv.split("=")[0], float(kv.split("=")[1]) if "." in kv else int(kv.split("=")[1]))
+TMIN = int(os.environ.get("LRB_TMIN", 10))
+TAG = os.environ.get("LRB_TAG", "")
+TOL = {"ES": 1.0, "NQ": 1.0, "YM": 10.0} if os.environ.get("LRB_STRICT") else {"ES": 6.0, "NQ": 25.0, "YM": 50.0}
 KEEP = ["sym", "type", "dir", "ts", "mod", "entry", "lvl", "has_lvl", "sh"]
 ev = []
 for s in ("ES", "NQ", "YM"):
@@ -33,16 +41,19 @@ for c in calls.itertuples():
     px = float(m.group(1).replace(",", "")) if m else None
     sg = 1 if c.dir == "up" else -1
     d = ev[(ev.day == c.date) & (ev.sym == c.sym)]
-    near = d[(d.dir == sg) & ((d["mod"] - ref).abs() <= 10)]
+    near = d[(d.dir == sg) & ((d["mod"] - ref).abs() <= TMIN)]
     hit = near if px is None else near[(near.px - px).abs() <= TOL[c.sym]]
-    opp = d[(d.dir == -sg) & ((d["mod"] - ref).abs() <= 10)]
+    opp = d[(d.dir == -sg) & ((d["mod"] - ref).abs() <= TMIN)]
     best = hit.iloc[0] if len(hit) else None
+    same = d[d.dir == sg]
+    nb = same.iloc[(same["mod"] - ref).abs().argsort()[:1]] if len(same) else same
+    nearest = "" if not len(nb) else f"{int(nb['mod'].iloc[0]) // 60:02d}:{int(nb['mod'].iloc[0]) % 60:02d} {nb.type.iloc[0]} @{nb.px.iloc[0]:.2f}"
     rows.append(dict(id=c.id, date=c.date, sym=c.sym, ref=c.ref, side=c.dir, his_px=px, in_scope=420 <= ref < 660,
                      takes=bool(len(hit)), takes_with_level=bool(len(hit[hit.has_lvl == 1])), types=",".join(sorted(set(hit.type))),
                      our=("" if best is None else f"{int(best['mod']) // 60:02d}:{int(best['mod']) % 60:02d} {best.type} @{best.px:.2f} lvl={best.lvl or '-'}"),
-                     same_side_rows_that_morning=int((d.dir == sg).sum()), opposite_row_in_his_minutes=bool(len(opp)), his=c.trade[:90]))
+                     same_side_rows_that_morning=int((d.dir == sg).sum()), nearest_same_side=nearest, opposite_row_in_his_minutes=bool(len(opp)), his=c.trade[:90]))
 o = pd.DataFrame(rows)
-o.to_csv(Path(__file__).with_name("lrb_gate.csv"), index=False)
+o.to_csv(Path(__file__).with_name(f"lrb_gate{TAG}.csv"), index=False)
 s = o[o.in_scope]
 print(f"Trade Executions dated trades: {len(o)}; fill between 07:00 and 11:00: {len(s)}")
 print(f"table takes his entry: {int(s.takes.sum())} of {len(s)} in scope ({int(o.takes.sum())} of {len(o)} of all); with a level (the model, has_lvl 1): {int(s.takes_with_level.sum())}")
@@ -50,4 +61,5 @@ for t in ("mkt", "two", "lim"):
     print(f"  type {t}: {int(s.types.str.contains(t).sum())}")
 print(f"an opposite-side row inside his minutes: {int(s.opposite_row_in_his_minutes.sum())} of {len(s)}; no same-side row at all that morning: {int((s.same_side_rows_that_morning == 0).sum())}")
 print(f"rows per market-morning in the rebuilt table: {len(ev) / ev.groupby(['sym', 'day']).ngroups:.1f} on {ev.groupby(['sym', 'day']).ngroups} market-mornings")
-print(s[["id", "date", "sym", "ref", "side", "his_px", "takes", "our", "same_side_rows_that_morning"]].to_string(index=False))
+if not TAG:
+    print(s[["id", "date", "sym", "ref", "side", "his_px", "takes", "our", "nearest_same_side"]].to_string(index=False))
