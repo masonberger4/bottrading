@@ -23,7 +23,7 @@ from pathlib import Path
 
 DATA = "https://data.alpaca.markets/v2/stocks"
 KEYFILE = Path(os.environ.get("ALPACA_ENV_FILE", "/home/user/.secrets/alpaca.env"))
-PER_MIN = 185                                             # under the plan's 200 a minute
+PER_MIN = int(os.environ.get("ALPACA_PER_MIN", "185"))    # under the plan's 200 a minute; share it between processes
 
 
 def _keys():
