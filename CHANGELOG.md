@@ -612,3 +612,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v606 | 2026-12-03 05:02:48Z | Run memory curator, part 9 | status.md | edit | DXY caption search (PR #233) | PR #233 | fc1c61706b -> 2406e02e97 |
 | v607 | 2026-12-03 05:02:49Z | Run memory curator, part 9 | proposals/dreamer__results.md | edit | mark merged (R37 applied 2026-12-03) | curator pass 2026-12-03 part 9 | d3737ff022 -> dc2268b931 |
 | v608 | 2026-12-03 05:02:54Z | Run memory curator, part 9 | proposals/dreamer__dream_2026-12-03_dxy-with-stocks.md | edit | mark closed (R37 applied 2026-12-03; F1 done by PR #233; F2, F3 are the coordinator's) | curator pass 2026-12-03 part 9 | ceae2f5a67 -> 541cde7705 |
+| v609 | 2026-12-03 05:03:07Z | dreamer | proposals/dreamer__results.md | proposal | R37 DXY caption search (if still open) plus R38 loop cycles 44-45 H0188 exits and states (PR #232) | cmsg_01FAHERC1Lsrg2bYtrKuRHmP859jj2FZfFzRW9HguTazXf | dc2268b931 -> 53380c7891 |
