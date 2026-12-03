@@ -1554,3 +1554,74 @@ read; that is the regular-session calendar. Of 1,033 ES trading days with a 09:3
 (40 removed: early closes, short or broken sessions on any of the three markets, and the last date, which has no exit).
 
 Count: N 1,416 (ends H1319), shared 1,435, bar 4.14, looks 3 of 5, confirmatory budget 1 of 5 used. audit ok.
+
+## Cycle 62 (D86, 2026-12-03): free index history for 2010-15, the CFD equivalence gate (FAILED), the longer power screen
+
+Coordinator's ruling D85 (07:10 UTC): D83 extends to this lane. It may choose on 2010-15 (free HistData index CFDs) plus
+2019-22; 2016-18 and 2023-26 stay sealed; looks unchanged. Reviewer part 8's conditions: clock and bar counts first, an
+equivalence gate with its tolerance pushed before the comparison, 2010-15 scored alone, costs 2x the futures model in bp
+with 3x printed, loaders refuse the sealed years.
+
+**Data** (`fut_data_long.py`; `/mnt/project-files/mentorship/data/histdata_index_2010_15/`, `overlap/` = 2019-22 for
+comparison only). SPXUSD (S&P 500), NSXUSD (Nasdaq 100), UDXUSD (the dollar index: HistData has NO Dow series, so two
+index markets), 2010-11-14 to 2015-12-31. Bid quotes, no volume.
+- Clock = New York local time: the daily break ends at 18:00 in winter and in summer of every year; the largest 1m
+  ranges sit at 09:30 and 10:00 in both halves; 1m returns correlate 0.79 / 0.85 with ES / NQ at lag 0 and 0.00-0.02 a
+  minute either side.
+- Bars a year 2011-15: SPXUSD 278k, 252k, 230k, 233k, 281k; NSXUSD 315k-335k. SPXUSD is sparse: median regular-session
+  bars 381, 358, 356, 370, 388 of 390 and 15, 25, 28, 24, 8 weekdays under 300 bars. NSXUSD: 390, and 7-10 such days.
+- Against the futures on 2019-22: 98.5% / 99.0% of regular-session minutes shared; close-to-close return correlation
+  0.9993 / 0.9981; the close sits on the same side of the low fifth of the day's range on 98.7% / 99.2% of days; 15m
+  candle colour equal on 94.4% / 95.9% of bars.
+- Found on the way: our fixed-roll futures file is BACK-ADJUSTED. ES on 2019-01-02 reads 3,286 against about 2,510
+  traded (CFD / future 0.76 to 0.84 over 2019-22). Ranges in points match (ratio 1.22 x 0.81 = 0.99), but every
+  "0.20% stop" in the ledger was 0.20% of the adjusted price, about 0.25% of the traded price in 2019-22.
+- No NFP / CPI calendar before 2016: bls.gov refuses this container (403) and ALFRED's connection fails; not worked
+  around. Scheduled FOMC decision dates 2010-15 (48) are in `data/mentorship/fomc_dates_2010_2015.csv`, parsed from the
+  Fed's fomchistorical pages.
+
+**Cost arithmetic, written before the gate** (stored 2019-22 rows only). H0100 before costs: ES +0.0435 R (0.87 bp of
+the adjusted price), NQ +0.0337 R; cost 0.0228 / 0.0173 R. At 2x costs the net is -0.002 / -0.001 R if the gross
+repeats exactly, at 3x -0.025 / -0.018; t 2 would need 1.4 to 1.5 times the 2019-22 gross (power about 2%). So no net
+edge test of the H0100 family was possible on 2010-15 whatever the gate said. The coordinator allowed a "signal check"
+(before costs, base query H0065, not an edge) and one frozen H0188 check, both behind the gate.
+
+**Equivalence gate** (`cfd_gate.py`; tolerance at 2d1072d, A3b / A5 at 5cd9759, pre rows left out at c921ee3, all pushed
+before the first run; run once on each table at 1cf5f5f; prints `results/c62_cfd_gate_print.txt`,
+`c62_cfd_gate_thin_print.txt`). `events.build` unchanged with only the bars swapped, 2019-01-10 to 2022-12-30, ES
+against SPXUSD and NQ against NSXUSD, before costs.
+
+| line | tolerance | futures | CFD | result |
+|---|---|---|---|---|
+| A1 base rows, CFD / futures | 0.80 to 1.25 | 22,510 / 24,663 | 1.120 / 1.068 | pass |
+| A2 same touch within 5 min, both ways | at least 50% | | ES 79.9% / 72.7%, NQ 83.7% / 79.3% | pass |
+| A3 H0100 query r_b, ES + NQ | within 0.015 R | +0.0406 | +0.0244 (ES +0.0187, NQ +0.0298) | FAIL (-0.0162) |
+| A3b base query r_b, ES + NQ | within 0.015 R | +0.0316 | +0.0163 (ES +0.0136, NQ +0.0189) | FAIL (-0.0153) |
+| A4 random-level control (printed) | | -0.0185 | -0.0321 | |
+| B1 H0188 rows with a target | 0.80 to 1.25 | 7,846 | 0.900 | pass |
+| B2 H0188 r_l | within 0.04 R | +0.1507 | +0.1025 | FAIL (-0.048) |
+| A5 the same with SPXUSD thinned to its 2012-13 pattern | all of the above | | A1 ES 1.286, A3 -0.0162, A3b -0.0152, B2 -0.049 | FAIL |
+
+The gate FAILED, narrowly, and the tolerance was fixed first: no array rule is scored on 2010-15 CFD bars. The H0065
+signal check and the frozen H0188 check were NOT run and no 2010-15 array table was built. No second gate is asked for.
+What the gate shows on its own: on the same four years the bid-quote CFD gives the 15m arrays about half the futures
+gross (ES a third), while real minus random level is unchanged (+0.050 R futures, +0.048 R CFD): real and control both
+sit about 0.014 R (0.3 bp) lower. Part of the futures "gross" of a touch is how a limit fills on trade prints against
+bid quotes, not the array. That is a second reason the H0100 family's 0.8 bp is not an edge after costs.
+
+**Power screen on the longer period** (`fut_power2.py`, e86c9fe; `results/c62_fut_power2.csv`): counts, window rms, cost
+and the published size only. One bet a date (SPXUSD + NSXUSD mean in 2010-15, ES / NQ / YM in 2019-22); cost 0.46 bp
+for 2019-22, 0.92 bp for 2010-15.
+
+| candidate | dates 2010-15 + 2019-22 | se (bp) | published (bp, unverified) | power | at half the size | 2019-22 alone |
+|---|---|---|---|---|---|---|
+| 1 pre-FOMC drift, 13:59 to 13:59 | 41 + 31 | 8.1 | 40 | 100% | 65% | 84% |
+| 2 FOMC-cycle even weeks | 124 + 95 | 14.1 | 30 | 53% | 16% | 28% |
+| 3 turn of the month (last session + first three) | 61 + 47 | 18.7 | 50 | 74% | 24% | 43% |
+| 4 pre-holiday session | 45 + 36 | 7.9 | 30 | 96% | 42% | 82% |
+| 5 every day long (scale only) | 1,291 + 1,005 | 2.2 | 3 | 16% | 5% | 10% |
+
+Reviewer part 8 (07:27 UTC): the pre-FOMC drift is not retired (cycles 27 and 29 and news_big are other families) and
+may be confirmatory rule 2 of 5, but NOT pooled: 2010-15 lies inside the published samples (a replication), and the
+published size for all scheduled dates there is nearer 20 bp than 40. Primary = 2019-22 alone on the futures. The
+pre-holiday 30 bp comes from pre-1990 samples and is not preferred.
