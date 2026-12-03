@@ -18,6 +18,8 @@ HERE = Path(__file__).resolve().parent
 LEDGER = HERE / "ledger.csv"
 N_START = 100                      # Mase 2026-12-02: the count starts at 100 for the related ideas already tried
 PERIODS = {"discovery": ("2019-01-01", "2022-12-31"), "holdout": ("2023-01-01", "2026-12-31"), "extra": ("2016-01-01", "2018-12-31")}
+CHOOSE_D88 = ("2010-09-01", "2022-12-31")   # D91: a batch marked "choose": "D88" is scored on 2010-09..2013 plus 2019-22 pooled; its table is
+#                                            built through fut_hist, which holds no bar of 2014-18 (cycle.py asserts it), so this span selects the choose years only
 MIN_DAYS, CTRL_T, HOLDOUT_LOOKS = 300, 2.0, 5
 KEEP_T = 2.0                       # the fixed t-stat of the "consistent small edge" track (does not rise with the count)
 FIELDS = ["id", "date", "cycle", "stage", "parent", "name", "source", "query", "outcome", "period", "events", "days", "r_net", "t",

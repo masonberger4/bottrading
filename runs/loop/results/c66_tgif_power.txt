@@ -1,0 +1,6 @@
+tgif choose: n 531 on 177 dates, day-clustered se 0.0583 R = 2.92 bp of the traded price; t 2 needs 0.1166 R = 5.8 bp net; stopped 17%; mean cost 0.0208 R = 1.04 bp
+tgif early: n 231 on 77 dates, day-clustered se 0.0511 R = 2.55 bp of the traded price; t 2 needs 0.1022 R = 5.1 bp net; stopped 9%; mean cost 0.0328 R = 1.64 bp
+tgif late: n 300 on 100 dates, day-clustered se 0.0952 R = 4.76 bp of the traded price; t 2 needs 0.1904 R = 9.5 bp net; stopped 24%; mean cost 0.0116 R = 0.58 bp
+tgif_thu choose: n 483 on 161 dates, day-clustered se 0.0604 R = 3.02 bp of the traded price; t 2 needs 0.1208 R = 6.0 bp net; stopped 21%; mean cost 0.0222 R = 1.11 bp
+tgif_thu early: n 246 on 82 dates, day-clustered se 0.0761 R = 3.81 bp of the traded price; t 2 needs 0.1522 R = 7.6 bp net; stopped 18%; mean cost 0.0326 R = 1.63 bp
+tgif_thu late: n 237 on 79 dates, day-clustered se 0.0944 R = 4.72 bp of the traded price; t 2 needs 0.1889 R = 9.4 bp net; stopped 24%; mean cost 0.0114 R = 0.57 bp

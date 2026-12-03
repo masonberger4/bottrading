@@ -1,0 +1,25 @@
+controls: {'planted_t': -1.201, 'planted_r': -0.052, 'planted_found': False, 'random_t': -0.787, 'random_r': -0.031, 'random_flat': True, 'ok': False, 'plant_share': 0.75}
+low power batch: the planted control fails, rows are counted but can only end as fail (small or nothing)
+H1322 TGIF: Friday 13:30 to 15:59 against a week sitting in the top / bottom fifth of its range, ES/NQ/YM one side a date, 0.50% stop, pooled 2010-09..2013 + 2019-22 [ICT-concept rule: TGIF without the higher-timeframe array and the shift entry; not the ICT model] ev    531 days   177 R -0.102 t -1.75 vs random -1.38 vs matched -1.38 vs rest of parent +nan mk 0/3 yr 2/8 2x -0.123 $-54,206 dd $-65,763 fail
+H1323 PLACEBO: the same fade on Thursday 13:30 to 15:59 (range from Sunday 18:00 to Thursday 13:29), pooled 2010-09..2013 + 2019-22 [ICT-concept rule: TGIF without the higher-timeframe array and the shift entry; not the ICT model] ev    483 days   161 R -0.086 t -1.43 vs random +0.14 vs matched +0.14 vs rest of parent +nan mk 0/3 yr 3/8 2x -0.109 $-41,744 dd $-52,173 fail
+health: {'controls_ok': True, 'run': 2, 'skipped': 0, 'written': True, 'empty_or_nan': [], 'ok': True}
+N = 1420, bar = 4.14, passes this cycle: 0, kept as consistent small edges: []
+tgif choose: n 531 dates 177 net -0.1021 R = -5.10 bp of the traded price, t -1.75 | coin-flip side +0.0037 R, difference t -1.38 | 2x costs -0.1229 | markets 0/3 years 2/8 | $ -54,206 dd -65,763 | no stop, before costs -0.0623 R | stopped 17%
+tgif early: n 231 dates 77 net -0.1577 R = -7.88 bp of the traded price, t -3.09 | coin-flip side +0.0371 R, difference t -2.57 | 2x costs -0.1905 | markets 0/3 years 0/4 | $ -36,420 dd -37,865 | no stop, before costs -0.1230 R | stopped 9%
+tgif late: n 300 dates 100 net -0.0593 R = -2.96 bp of the traded price, t -0.62 | coin-flip side -0.0221 R, difference t -0.31 | 2x costs -0.0709 | markets 0/3 years 2/4 | $ -17,787 dd -36,437 | no stop, before costs -0.0156 R | stopped 24%
+tgif_thu choose: n 483 dates 161 net -0.0864 R = -4.32 bp of the traded price, t -1.43 | coin-flip side -0.0974 R, difference t +0.14 | 2x costs -0.1086 | markets 0/3 years 3/8 | $ -41,744 dd -52,173 | no stop, before costs -0.0757 R | stopped 21%
+tgif_thu early: n 246 dates 82 net -0.0934 R = -4.67 bp of the traded price, t -1.23 | coin-flip side -0.1356 R, difference t +0.43 | 2x costs -0.1259 | markets 0/3 years 2/4 | $ -22,970 dd -33,263 | no stop, before costs -0.0635 R | stopped 18%
+tgif_thu late: n 237 dates 79 net -0.0792 R = -3.96 bp of the traded price, t -0.84 | coin-flip side -0.0579 R, difference t -0.16 | 2x costs -0.0906 | markets 0/3 years 1/4 | $ -18,774 dd -29,588 | no stop, before costs -0.0883 R | stopped 24%
+tgif minus tgif_thu (pooled, net): -0.0157 R = -0.78 bp, t -0.19
+batch rule: {'t_at_least_2': False, 'early_positive': False, 'late_positive': False, 'twice_costs': False, 'two_of_three_markets': False, 'above_placebo': False} -> NOTHING (closed: no other fifth, hour, day, stop or hold)
+sub-rows (printed after the score; they decide nothing):
+   tgif long: n 165 dates 55 net +0.0749 R, t +0.47
+   tgif short: n 366 dates 122 net -0.1819 R, t -4.36
+   tgif ES: n 177 net -0.1158 R, t -2.02
+   tgif NQ: n 177 net -0.0875 R, t -1.25
+   tgif YM: n 177 net -0.1029 R, t -1.95
+   tgif_thu long: n 123 dates 41 net -0.1262 R, t -0.79
+   tgif_thu short: n 360 dates 120 net -0.0728 R, t -1.22
+   tgif_thu ES: n 161 net -0.0801 R, t -1.29
+   tgif_thu NQ: n 161 net -0.1137 R, t -1.71
+   tgif_thu YM: n 161 net -0.0655 R, t -1.13

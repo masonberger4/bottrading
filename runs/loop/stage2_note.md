@@ -1863,3 +1863,67 @@ subset on 2010-13, and `/mnt/project-files/mentorship/loop/arr_hist/` is read no
 
 Counts: ledger N 1,418 (ends H1321) unchanged; off-ledger rows 16 -> 17; shared count 1,439; D72 rules tried +1; bar
 4.14; looks 3 of 5; confirmatory 2 of 5.
+
+## Cycle 66 (D91, track D72, 2026-12-03): TGIF as a session hold, pooled 2010-09..2013 plus 2019-22: NOTHING; closed
+
+Label (reviewer part 9): "ICT-concept rule: TGIF without the higher-timeframe array and the shift entry; not the ICT
+model". No fidelity count. The first pooled ledger rows of the D88 choosing period.
+
+Order kept:
+1. Coordinator's ruling (09:09 UTC): up to three ICT session-hold rules not in the ledger, each with a power line; the
+   highest-power one with a clear ICT source goes ahead after the reviewer confirms it.
+2. Power lines first (`fut_power4.py`, b8f0da3, `results/c66_fut_power4.txt`): counts, unsigned hold sizes, costs and
+   entry-time distances only.
+
+   | rule | ICT source | dates | rms of the hold, bp | net bp for 50% / 80% |
+   |---|---|---|---|---|
+   | T: TGIF, Friday 13:30-15:59 against a week in its top / bottom fifth | 2023 Mentorship M12 (066) | 77 + 100 | 24 / 53 | 6.5 / 9.2 |
+   | N: Monday 09:30-15:59 toward a new week opening gap untouched since 20:00 Sunday | 2026 SMC S12 (032) | 34 + 50 | 62 / 117 | 21.5 / 30.5 |
+   | W: Thursday 09:30-15:59 against Wednesday's failed run of the Monday-Tuesday extreme | Charter Model 8 (ch24) | 40 + 37 | 85 / 88 | 19.7 / 28.0 |
+
+   Only T has a size from ICT (the week "settles somewhere around the 20 to 30% of the weekly range" off its extreme):
+   the 13:30 entry is 58 bp from the 25% line on average, more than the hold's whole rms.
+3. Reviewer's family ruling (09:20 UTC): T confirmed, D72, a new family, TWO counted ledger rows (primary and a Thursday
+   placebo); N and W are not buildable as they stand (N has 49% power at a quarter of its distance, W has no size) and
+   are not to come back unchanged. Power accepted on a quarter of ICT's stated move.
+4. Builder before the build (75ebccb, `tgif.py`, `tests/test_loop_tgif.py`); build, counts only
+   (`results/c66_tgif_build.txt`); batch `c66_tgif.json` (0bffe24, sha256 2642ac6b...); the reviewer's own rebuild from
+   the rule text matched all 338 real rows a market; go 09:31 UTC; ONE score (`results/c66_tgif_print.txt`,
+   `c66_tgif_result.json`).
+
+The rule: a Friday that is not a holiday or an early close by the calendar; the week's range = every bar (18:00-16:14,
+no holiday session) from Sunday 18:00 to the bar before the entry; if the last close before 13:30 is in the top (bottom)
+fifth of it, mean position of ES / NQ / YM: short (long) all three at the 13:30 open, stop 0.50% of the traded entry
+(1 R = 50 bp), no target, flat at the 15:59 close. Placebo: the same on Thursday. Control: the same dates, coin-flip side.
+Data fact: 2020-02-27 / 28 are out because YM has no bar 13:30-13:35 there (a vendor hole: 21 of 90 bars 13:00-14:29 on
+the 27th, none on the 28th; ES and NQ are complete); the test is known at the entry.
+
+Result, $ at $1k risk a trade (three trades a date):
+
+| id | row | trades | dates | net R (bp) | t | vs coin-flip side (t) | 2x costs | mk | yr | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| H1322 | PRIMARY: TGIF Friday fade, pooled | 531 | 177 | -0.102 (-5.1) | -1.75 | -1.38 | -0.123 | 0/3 | 2/8 | -$54k | $66k |
+| | 2010-09..2013 alone | 231 | 77 | -0.158 (-7.9) | -3.09 | -2.57 | -0.191 | 0/3 | 0/4 | -$36k | $38k |
+| | 2019-22 alone | 300 | 100 | -0.059 (-3.0) | -0.62 | -0.31 | -0.071 | 0/3 | 2/4 | -$18k | $36k |
+| H1323 | PLACEBO: the same on Thursday, pooled | 483 | 161 | -0.086 (-4.3) | -1.43 | +0.14 | -0.109 | 0/3 | 3/8 | -$42k | $52k |
+
+Friday minus Thursday: -0.016 R (-0.8 bp), t -0.19. Batch rule: none of the six conditions holds -> NOTHING.
+Sub-rows, printed after the score, deciding nothing: Friday longs +0.075 R (t 0.47, 55 dates), Friday shorts -0.182 R
+(t -4.36, 122 dates); ES -0.116, NQ -0.088, YM -0.103; Thursday longs -0.126, shorts -0.073.
+
+What it means: on these 177 Fridays price did not come back toward ICT's 20 to 30% band after 13:30; if anything it kept
+going (the hold with no stop lost 3.1 bp before costs). The test had over 99% power to see a quarter of his stated move
+and 36% to see a tenth, so "a quarter of ICT's size or more" is ruled out and a small fade is not. The loss sits in the
+shorts and in 2010-13: a week sitting near its high on Friday afternoon tended to finish higher. That is a sub-row seen
+after the score in a rule with three times as many shorts as longs in two rising periods; it is the ordinary upward drift
+of the index plus one selected sign, and it is NOT a lead: the mirror would need its own pre-registration, a family
+ruling and the coordinator's decision, and by the batch's rule nothing follows here.
+As the batch said: the rule is CLOSED, with no other fifth, hour, day, stop or hold, and
+`/mnt/project-files/mentorship/loop/tgif/` is read no further. N and W are not buildable as they stand.
+
+New in the process (D91): a batch marked `"choose": "D88"` is scored on 2010-09-01..2022-12-31 as one span
+(`gates.CHOOSE_D88`); `cycle.py` asserts that every row of its table is in the choose years and `audit.py --recompute`
+re-scores such a table on the same span. The ledger period stays "discovery" (a counted try).
+
+Counts: ledger N 1,418 -> 1,420 (ends H1323); off-ledger 17; FX 4; shared 1,439 -> 1,441; D72 rules tried +1; bar 4.14;
+0 passes; looks 3 of 5; confirmatory 2 of 5. Next cycle 67, next design id D92.

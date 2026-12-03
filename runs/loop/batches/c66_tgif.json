@@ -1,0 +1,34 @@
+{
+ "cycle": 66,
+ "stage": 2,
+ "table": "tgif",
+ "design": "D91",
+ "track": "D72",
+ "choose": "D88",
+ "plant_share": 0.75,
+ "low_power": true,
+ "label": "ICT-concept rule: TGIF without the higher-timeframe array and the shift entry; not the ICT model (reviewer part 9's family ruling, 2026-12-03 09:20 UTC). Track D72, no fidelity count. A new family: the Friday afternoon fade of the week's extreme. Coordinator's ruling for cycle 66 (09:09 UTC): up to three ICT session-hold rules not in the ledger, each with a power line, the highest-power one with a clear ICT source after the reviewer confirms it. The two others (Monday run to the new week opening gap; Thursday after Wednesday's failed run of the Monday-Tuesday extreme) were ruled not buildable as they stand and are not in this batch.",
+ "family": "Not in the ledger: no table has a Friday rule or the week's own range. Nearest rows, all other families: H1301 / H1308 / H1310 fade or follow YESTERDAY's close location in its daily range, entered 09:30 every day (closed, look 3); H1311 last-half-hour momentum (side from the day's own move, 15:30); cycle 55's weekly draw (LAST week's high / low, Wednesday to Friday, 11 other markets); H1302-H1307 session windows (long only, every day). Source: ICT 2023 Mentorship M12 (video 066 whole, 074, 075, 084, 089), 2024 L05 / L06 / L10 / L36, 2026 SMC 034 / 098 (model_reviews/2023_mentorship.md M12; that review lists TGIF as MISSING from the loop).",
+ "written": "2026-12-03 09:27 UTC, before any mean or sign of any real row of this table was seen. Seen: fut_power4.py's lines (b8f0da3: counts, unsigned rms of the hold, costs, entry-time distances; no mean, no sign); tgif.py build's counts (results/c66_tgif_build.txt: Fridays 77 + 100 dates, long 18 + 37, short 59 + 63; placebo Thursdays 82 + 79, long 24 + 17, short 58 + 62; early closes by the calendar: the eight Fridays after Thanksgiving and Thursday 2020-12-24; three weeks with too few sessions; 2020-02-28 and 2020-02-27 without a bar 13:30-13:35 on a market); tgif.py power (results/c66_tgif_power.txt: day-clustered se of the net r_a 0.0583 R = 2.92 bp of the traded price pooled, 2.55 bp early, 4.76 bp late; stopped 17%; mean cost 1.04 bp pooled, 1.64 early, 0.58 late; placebo se 3.02 bp); gate 0 on r_b as two yes / no answers only (planted found: no; random flat: yes; so low_power is set and the ledger rows can only end as fail, the rule below decides). Table hashes: results/c66_tgif_sha256.txt. POWER: t 2 needs +0.117 R = 5.8 bp net (6.9 bp before costs). The size comes from ICT: the week 'settles somewhere around the 20 to 30% of the weekly range' off its extreme; the distance from the 13:30 entry to the 25% line is 58 bp on average (51 early, 64 late), more than the hold's whole rms (24 / 53 bp), so the full claim is not expected. Accepted line (reviewer): a QUARTER of ICT's stated move, 14.6 bp before costs: 98% on the screen's se (3.24 bp, no stop), over 99% on the table's own se. At a TENTH (5.8 bp) it is 30% on the screen and 36% on the table's se. So a null rules out a quarter of his size or more, NOT a small effect. Shorts are 122 of the 177 dates: the weeks of both periods sit near their highs on Friday afternoon more often than near their lows, so most of this row is short an index on Friday afternoon.",
+ "what": "tgif.py docstring. Friday that is not a NYSE holiday or an early close by the calendar, at least 150 bars 09:30-13:29 and a bar 13:30-13:35 on every market, at least 3 sessions Monday to Thursday. Week's range each market = highest high and lowest low of every bar (18:00-16:14, no holiday session) from Sunday 18:00 to the last bar before the entry bar. Mean position of ES / NQ / YM of the last close before the entry: at or above 0.80 short all three, at or under 0.20 long all three, at the open of the first bar from 13:30; stop 0.50% of the TRADED entry price (1 R = 50 bp), no target, flat at the close of the last bar at or before 15:59; cost 2 x $5 / (point value x traded entry). Placebo tgif_thu: the same rule with Thursday as the entry day (at least 2 sessions Monday to Wednesday; range to the last bar before Thursday's entry bar). ICT's 2024 form says TGIF 'can start at 13:00 Thursday', so the placebo is a placebo of the 2023 Friday-only form. Control rows: the same dates and trade, side by one coin flip a date. Pooled 2010-09-01..2013-12-31 plus 2019-22 (D88), both built fresh through fut_hist under D89; cycle.py scores the batch on that span (choose D88).",
+ "rule": {
+  "t_min": 2.0
+ },
+ "pass_rule": "TWO counted ledger rows, H1322 (primary, tgif) and H1323 (placebo, tgif_thu): N 1,418 -> 1,420, shared 1,439 -> 1,441, D72 rules tried +1. Decided by `tgif.py decide` (the gates' own day-clustered scorer on r_a), run in the same command line as cycle.py; ONE score. H1322 is SMALL only if ALL hold: pooled net t at least 2.0 by date; net positive in 2010-09..2013 alone and in 2019-22 alone, each at its own costs; positive at twice the costs; net positive on at least 2 of 3 markets; net mean above the placebo's (the difference and its t are printed). A gate 1 pass only at the ledger's bar (the table is low power, so the ledger verdict can only be fail). The placebo can pass nothing; a placebo with net t at least 2 changes the label to 'a fade on both days, not TGIF'. Long and short sub-rows and the three markets are printed after the score and decide nothing. SMALL leads only to a report: the coordinator decides on the ONE shared 2014-15 plus 2016-18 check (look 4 of 5). Otherwise NOTHING: the rule is closed, with no other fifth, hour, day, stop or hold.",
+ "hypotheses": [
+  {
+   "name": "TGIF: Friday 13:30 to 15:59 against a week sitting in the top / bottom fifth of its range, ES/NQ/YM one side a date, 0.50% stop, pooled 2010-09..2013 + 2019-22 [ICT-concept rule: TGIF without the higher-timeframe array and the shift entry; not the ICT model]",
+   "source": "ICT 2023 Mentorship M12 TGIF (video 066; 2024 L05 / L06 / L10; 2026 034): the week settles 20 to 30% of its range off the extreme",
+   "parent": "",
+   "query": "type == 'tgif'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "PLACEBO: the same fade on Thursday 13:30 to 15:59 (range from Sunday 18:00 to Thursday 13:29), pooled 2010-09..2013 + 2019-22 [ICT-concept rule: TGIF without the higher-timeframe array and the shift entry; not the ICT model]",
+   "source": "placebo: should NOT do as well as Friday if the end of the week is what matters (ICT's 2023 form is Friday only)",
+   "parent": "",
+   "query": "type == 'tgif_thu'",
+   "outcome": "r_a"
+  }
+ ]
+}

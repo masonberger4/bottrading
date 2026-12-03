@@ -1,0 +1,12 @@
+sessions: 2010-09..2013 839, 2019-22 1006. No mean and no sign of a rule's return is computed.
+T  TGIF: Friday 13:30 to 15:59 against a week closing in its top / bottom fifth
+   dates 77 + 100 (2010:7 2011:23 2012:23 2013:24 2019:29 2020:21 2021:22 2022:28); rms 24.0 / 53.4 bp; se 3.24 bp; net bp needed: 50% 6.5, 80% 9.2; cost 1.64 / 0.58 bp; gross needed for 50%: 7.5 bp = 17% of the hold's rms
+   yardstick (gross effect = a tenth of the hold's rms, 4.3 bp): power 16%, and positive in each period 15%
+   size at the entry (distance to ICT's level): 58.3 bp (50.7 / 64.1); power if price covers all of it 100%, half 100%, a quarter 98% (and positive in each period 98%), a tenth 30% (30%)
+N  Monday 09:30 to 15:59 toward a new week opening gap not traded to since 20:00 Sunday
+   dates 34 + 50 (2010:3 2011:9 2012:11 2013:11 2019:13 2020:16 2021:10 2022:11); rms 62.1 / 117.0 bp; se 10.75 bp; net bp needed: 50% 21.5, 80% 30.5; cost 1.63 / 0.59 bp; gross needed for 50%: 22.5 bp = 23% of the hold's rms
+   yardstick (gross effect = a tenth of the hold's rms, 9.9 bp): power 12%, and positive in each period 11%
+   size at the entry (distance to ICT's level): 88.7 bp (58.3 / 109.3); power if price covers all of it 100%, half 98%, a quarter 49% (and positive in each period 48%), a tenth 10% (10%)
+W  Thursday 09:30 to 15:59 against Wednesday's failed run of the Monday-Tuesday extreme
+   dates 40 + 37 (2010:3 2011:10 2012:11 2013:16 2019:9 2020:9 2021:10 2022:9); rms 84.7 / 88.1 bp; se 9.84 bp; net bp needed: 50% 19.7, 80% 28.0; cost 1.61 / 0.58 bp; gross needed for 50%: 20.8 bp = 24% of the hold's rms
+   yardstick (gross effect = a tenth of the hold's rms, 8.6 bp): power 11%, and positive in each period 11%

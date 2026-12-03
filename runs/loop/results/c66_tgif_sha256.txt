@@ -1,0 +1,6 @@
+6b7dad06e95b1f986b0710c1c05ea613db6a46bbc18b6e5e5c9a4f90dcafc77f  /mnt/project-files/mentorship/loop/tgif/ctx_ES.parquet
+6b7dad06e95b1f986b0710c1c05ea613db6a46bbc18b6e5e5c9a4f90dcafc77f  /mnt/project-files/mentorship/loop/tgif/ctx_NQ.parquet
+6b7dad06e95b1f986b0710c1c05ea613db6a46bbc18b6e5e5c9a4f90dcafc77f  /mnt/project-files/mentorship/loop/tgif/ctx_YM.parquet
+92c1e3904fd3f0398d5a525b32471947b489094bfac289c9b3c925179160c172  /mnt/project-files/mentorship/loop/tgif/events_ES.parquet
+76ca23af148513236dc5555d7d824f9b425242ca333db22e17609461d22456ac  /mnt/project-files/mentorship/loop/tgif/events_NQ.parquet
+66dcdfd65cb1b8b47f8f695c6687c252c5e76dacc0e3d21ede98a75a9f5db125  /mnt/project-files/mentorship/loop/tgif/events_YM.parquet

@@ -63,6 +63,10 @@ def run(batch_path: str, ledger: Path = G.LEDGER) -> list[dict]:
         sys.exit(f"{len(hyps)} hypotheses: the limit is {MAX_BATCH} a cycle")
     table = batch.get("table", "arrays")                    # "sweeps" = the sweep-as-event table (sweeps.py), design log D14
     ev = load_events(batch.get("load_tf"), folder=EVENTS if table == "arrays" else EVENTS.parent / table)
+    if batch.get("choose") == "D88":                        # D91: a pooled row of the D88 choosing period (2010-09..2013 plus 2019-22)
+        import fut_hist as FH
+        assert FH.in_choose(ev["date"]).all(), "a D88 batch needs a table with rows of the choose years only"
+        G.PERIODS["discovery"] = G.CHOOSE_D88
     led = G.Ledger(ledger)
     n_before = len(led.rows)
     share = batch.get("plant_share", 0.10)                  # a small table can only find the planted edge on a larger share (D15)
