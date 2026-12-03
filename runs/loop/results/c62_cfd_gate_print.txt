@@ -1,0 +1,17 @@
+gate on the overlap tables
+ES: A1 base rows futures 22510, CFD 25205, ratio 1.120: PASS
+ES: A2 futures rows with a CFD touch within 5 min 79.9%, CFD rows with a futures touch 72.7%: PASS
+NQ: A1 base rows futures 24663, CFD 26328, ratio 1.068: PASS
+NQ: A2 futures rows with a CFD touch within 5 min 83.7%, CFD rows with a futures touch 79.3%: PASS
+A3 H0100 query, r_b before costs, ES + NQ: futures +0.0406 R (40936), CFD +0.0244 R (44775), difference -0.0162: FAIL (tolerance 0.015)
+   ES: futures +0.0473, CFD +0.0187
+   NQ: futures +0.0345, CFD +0.0298
+A3b base query (H0065), r_b before costs, ES + NQ: futures +0.0316 R (47173), CFD +0.0163 R (51533), difference -0.0153: FAIL (tolerance 0.015)
+   ES: futures +0.0381, CFD +0.0136
+   NQ: futures +0.0256, CFD +0.0189
+   not gated, CFD stop at the futures stop's share of the traded price: +0.0258 R (41021)
+A4 random-level control of the base query, r_b before costs: futures -0.0185 R, CFD -0.0321 R (printed, not gated)
+B1 H0188 query rows with a liquidity target: futures 7846, CFD 7058, ratio 0.900: PASS
+B2 r_l before costs: futures +0.1507 R, CFD +0.1025 R, difference -0.0482: FAIL (tolerance 0.04)
+   random-level control r_l: futures +0.1403 R, CFD +0.0793 R (printed)
+GATE (A1, A2, A3, A3b): FAIL.  H0188 extra (B1, B2): FAIL.

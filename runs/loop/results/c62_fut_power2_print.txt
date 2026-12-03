@@ -1,0 +1,11 @@
+days: 2010-15 1292, 2019-22 1006; cost 2019-22 0.46 bp, 2010-15 0.92 bp (3x 1.38)
+1 pre-FOMC drift: 13:59 the day before to 13:59 on a scheduled decision day, long
+   dates 41 + 31, rms 68.8 bp, se 8.1 bp; 50% needs 16.2 bp net, 80% needs 23.0; published 40 bp gross, cost 0.72: power 100% (half the size 65%; early cost 3x 100%); 2019-22 alone 84%
+2 FOMC cycle even weeks (0, 2, 4, 6): long the 5-session block
+   dates 124 + 95, rms 209.3 bp, se 14.14 bp; 50% needs 28.3 bp net, 80% needs 40.2; published 30 bp gross, cost 0.72: power 53% (half the size 16%; early cost 3x 52%); 2019-22 alone 28%
+3 turn of the month: last session and the first three, long
+   dates 61 + 47, rms 194.6 bp, se 18.72 bp; 50% needs 37.4 bp net, 80% needs 53.2; published 50 bp gross, cost 0.72: power 74% (half the size 24%; early cost 3x 73%); 2019-22 alone 43%
+4 pre-holiday session, long
+   dates 45 + 36, rms 71.1 bp, se 7.9 bp; 50% needs 15.8 bp net, 80% needs 22.4; published 30 bp gross, cost 0.72: power 96% (half the size 42%; early cost 3x 95%); 2019-22 alone 82%
+5 every day long, close to next close (the equity premium, for scale)
+   dates 1291 + 1005, rms 107.3 bp, se 2.24 bp; 50% needs 4.5 bp net, 80% needs 6.4; published 3 bp gross, cost 0.72: power 16% (half the size 5%; early cost 3x 14%); 2019-22 alone 10%

@@ -1,0 +1,35 @@
+{
+ "cycle": 62,
+ "stage": 2,
+ "table": "prefomc",
+ "design": "D86",
+ "track": "confirmatory",
+ "plant_share": 0.75,
+ "low_power": true,
+ "label": "Confirmatory track (coordinator D80), rule 2 of 5: one pre-registered strong-prior rule, t >= 2 on 2019-22 and then a 2016-18 repeat only if the coordinator decides it is worth look 4 of 5. Reviewer part 8 ruled 07:27 UTC that the pre-FOMC drift is NOT retired (cycle 27 release reactions, cycle 29 news-day array rules and the news_big layer are other families; no stored table reads the pre-statement window) and set the conditions below. Cycle 62 also holds, with no rows: the 2010-15 index CFD data check, the array equivalence gate (FAILED: the H0065 signal check and the frozen H0188 check were not run) and the longer power screen (stage2_note.md).",
+ "family": "FOMC rules in the ledger: release-day reactions (cycle 27), news-day array rules (cycle 29), the news_big == 0 layer (H0100). None holds a position from the day before into the hours before the statement. The published drift: Lucca and Moench 2015, 49 bp, 2 pm to 2 pm, Sep 1994 to Mar 2011 (checked by the reviewer); their 2018 update: about 40 bp on press-conference days after 2011 and none on the others; Kurov, Wolfe and Gilbert 2021 (to Dec 2019): gone without a press conference, weaker with one since Jan 2016. Since 2019 every meeting has a press conference.",
+ "written": "2026-12-03 07:33 UTC (first pushed at de663e3, 07:33:52 UTC; this text corrected on the reviewer's ruling before the score), before any mean or sign of any real row of this table was seen. Seen: fut_power2.py's screen (counts and window rms, e86c9fe); `prefomc.py build` counts (1,046 sessions, 998 pairs with a trade, 8 pairs dropped for a missing entry or exit bar on any market, 31 scheduled decision dates all traded, 31 placebo dates; median risk 0.96% / 1.22% / 0.93% of price; median cost 0.0047 / 0.0026 / 0.0059 R); `prefomc.py power` (day-clustered se 0.0964 R = 10.3 bp on the 31 dates, stopped 9%; placebo se 0.0987 R); gate 0 on r_b (random flat; planted at share 0.75 t 2.86, under the bar 4.14, so low_power is set and the ledger rows can only end as fail; the rule below decides); the window gate's print (a correlation and a difference between CFD and futures tables over all pairs, no level). POWER on the primary (corrected before the score, reviewer part 8): the 10.3 bp above is bp of the BACK-ADJUSTED futures price, which is 19-24% above the traded price in 2019-22. 1 R (mean risk 1.07% of the adjusted price) is about 134 bp of the traded price, so the se is about 12.9 bp of the traded price and t 2 needs +0.193 R = about 26 bp net. Against the published sizes, which are returns on the real index: about 86% at 40 bp, 33% at 20 bp, 11% at 10 bp. The window here ends at 12:25, shorter than the published 2 pm to 2 pm, so 40 bp is an UPPER BOUND and the rule meets the 80% line only just; the unconditional drift of a 22-hour hold is about 3 bp, which is why the control is the same hold on the other dates.",
+ "what": "prefomc.py docstring. One bet a scheduled decision date: long ES, NQ and YM at the open of the 14:00 bar of the session before, flat at the close of the 12:25 bar on the decision day (before every statement time), stop 1.0 x the mean 09:30-15:59 range of the 20 sessions before the entry day, no target, $5 a side. Control rows = the same trade on every other pair of consecutive sessions. Placebo pre_m5 = the same trade ending five sessions before each decision date. Scheduled decisions only (macro_risk_dates.csv tag fomc; fomc_unscheduled and the cancelled March 2020 meeting are out). The 31 dates: 2019-01-30 2019-03-20 2019-05-01 2019-06-19 2019-07-31 2019-09-18 2019-10-30 2019-12-11 2020-01-29 2020-04-29 2020-06-10 2020-07-29 2020-09-16 2020-11-05 2020-12-16 2021-01-27 2021-03-17 2021-04-28 2021-06-16 2021-07-28 2021-09-22 2021-11-03 2021-12-15 2022-01-26 2022-03-16 2022-05-04 2022-06-15 2022-07-27 2022-09-21 2022-11-02 2022-12-14.",
+ "early_leg": "DROPPED before anything was built. Reviewer part 8 (07:31 UTC) allowed a 2010-15 leg on the HistData CFD bars only behind a window gate with its tolerance pushed first (f8db370: correlation at least 0.98, mean CFD - futures within 0.0075 R and 1.0 bp, also with SPXUSD thinned). Run once each (results/c62_prefomc_wgate_print.txt): overlap correlation 0.9815, difference -0.0086 R = -1.14 bp: FAIL; thinned correlation 0.9574, -0.0100 R = -1.38 bp: FAIL. By the rule written first the leg is dropped, the condition '2010-15 alone positive at 2x costs' falls away and nothing else changes. No 2010-15 pre-FOMC table exists. (39 of the 41 dates had both bars.)",
+ "rule": {
+  "t_min": 2.0,
+  "t_ctl_min": 2.0
+ },
+ "pass_rule": "TWO counted ledger rows (N 1,416 -> 1,418; shared 1,435 -> 1,437). ONE primary: row 1, type pre, 2019-22 alone on the futures; row 2 is its placebo and can pass nothing. Decided by `prefomc.py decide` (the gates' own day-clustered scorer on r_a), run in the same command line as cycle.py. CONFIRMED ON 2019-22 only if ALL hold for row 1: net R above zero with t at least 2.0 against zero; t at least 2.0 against the control (the same 14:00 to 12:25 hold on all other dates, t_vs_ctrl); positive at twice the costs. If confirmed, the runner only reports to the coordinator: a 2016-18 repeat would be look 4 of 5 on 24 dates (12 with a press conference), its pre-registration must print its power first, and the coordinator may decide it is not worth a look; nothing is traded, layered or sliced before that. Otherwise NOT CONFIRMED: the rule is closed, the confirmatory budget is 2 of 5 used, and no other window, exit time, side or date subset is tried. A placebo that itself meets the three conditions is reported as 'not specific to decision days'. No slicing by market, year or meeting type.",
+ "hypotheses": [
+  {
+   "name": "pre-FOMC drift: long from 14:00 the session before a scheduled decision to 12:25 on the day, ES/NQ/YM one bet a date [confirmatory track rule 2 of 5; published rule, not an ICT model, no fidelity count]",
+   "source": "Lucca and Moench 2015, the pre-FOMC announcement drift (49 bp 1994-2011; later reports weaker)",
+   "parent": "",
+   "query": "type == 'pre'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "PLACEBO: the same 14:00 to 12:25 hold ending five sessions before each scheduled decision [confirmatory track rule 2 of 5; published rule, not an ICT model, no fidelity count]",
+   "source": "placebo: should NOT do better than the other dates if decision days are special",
+   "parent": "",
+   "query": "type == 'pre_m5'",
+   "outcome": "r_a"
+  }
+ ]
+}

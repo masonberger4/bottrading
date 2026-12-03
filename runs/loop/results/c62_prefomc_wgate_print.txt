@@ -1,0 +1,3 @@
+window gate (overlap): futures dates 998, CFD dates 979, shared 976; correlation 0.9815 (at least 0.98); mean CFD - futures -0.0086 R (within 0.0075), -1.14 bp (within 1.0): FAIL
+window gate (thin): futures dates 998, CFD dates 935, shared 933; correlation 0.9574 (at least 0.98); mean CFD - futures -0.0100 R (within 0.0075), -1.38 bp (within 1.0): FAIL
+2010-15: scheduled decision dates 48, on or after the first CFD session 41, with a trade 39, dropped 2
