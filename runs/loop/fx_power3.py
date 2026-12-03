@@ -1,6 +1,8 @@
 """FX lane, cycle F3: POWER SCREEN for four candidate rules on the 11 HistData markets, before any builder.
 
     python3 runs/loop/fx_power3.py            # prints the screen; writes lane_fx/results/f03_power.csv
+    python3 runs/loop/fx_power3.py --long     # D83: 2005-15 plus 2019-22 (sealed years refused on load), period costs;
+                                              # writes lane_fx/results/f03_power_long.csv
 
 NO mean and NO sign of any rule is computed here. Each line uses only: the number of trades the rule would take in
 2019-22, the root-mean-square size of the window's return (a spread, the same whichever side is taken), our round-trip
@@ -25,10 +27,21 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import xmkt as X  # noqa: E402
 import xmkt_data as XD  # noqa: E402
+import fx_data_long as FL  # noqa: E402
 
 SYMS = XD.GROUPS["fx"] + XD.GROUPS["metal"] + XD.GROUPS["energy"]
 FIRST, LAST = np.datetime64("2019-01-01"), np.datetime64("2022-12-31")
 OUT = Path(__file__).resolve().parent / "lane_fx" / "results" / "f03_power.csv"
+LONG = False                                   # --long: D83 choosing period 2005-15 plus 2019-22, period costs
+
+
+def keep(index) -> np.ndarray:
+    d = pd.DatetimeIndex(index)
+    return np.asarray(FL.in_choose(d)) if LONG else np.asarray((d >= FIRST) & (d <= LAST))
+
+
+def mean_cost(sym: str, dates) -> float:
+    return float(np.mean(FL.cost_bp(sym, dates))) if LONG else X.COST_PCT[sym] * 100
 
 
 def usd(sym: str) -> int:
@@ -45,7 +58,7 @@ def window_ret(df: pd.DataFrame, a: str, b: str) -> pd.Series:
     g = w.groupby(w.index.tz_localize(None).normalize())
     r = (g["close"].last() / g["open"].first() - 1) * 1e4
     r = r[(g.size() >= 15)]
-    return r[(r.index >= FIRST) & (r.index <= LAST) & (r.index.dayofweek < 5)]
+    return r[keep(r.index) & (r.index.dayofweek < 5)]
 
 
 def clustered(rets: dict[str, pd.Series], seed: int = 303) -> tuple[int, float, float, float]:
@@ -68,12 +81,18 @@ def daily(df: pd.DataFrame) -> pd.DataFrame:
     d["ret"] = (d.c / d.c.shift(1) - 1) * 1e4
     d["rng20"] = ((d.h - d.l) / d.c * 1e4).rolling(20).mean().shift(1)
     d["next"] = (d.c.shift(-1) / d.o.shift(-1) - 1) * 1e4          # next session, open to close
+    gap = pd.Series(pd.DatetimeIndex(d.index), index=d.index).diff().dt.days
+    d.loc[gap > 5, ["ret", "rng20"]] = np.nan                       # no return across the sealed 2016-18 gap
+    d.loc[gap.shift(-1) > 5, "next"] = np.nan
     return d
 
 
 def main() -> None:
-    bars = {s: X.load(s) for s in SYMS}
-    cost = {s: X.COST_PCT[s] * 100 for s in SYMS}                    # bp, round trip
+    global LONG, OUT
+    LONG = "--long" in sys.argv
+    if LONG:
+        OUT = OUT.with_name("f03_power_long.csv")
+    bars = {s: (FL.load_choose(s) if LONG else X.load(s)) for s in SYMS}
     rows = []
 
     def line(cand, n, rms, se_i, se_c, c, pub_gross, note):
@@ -92,7 +111,7 @@ def main() -> None:
                              ("1 intraday momentum, all 11", SYMS, None)):
         sub = {s: lh[s] for s in group}
         n, rms, si, sc = clustered(sub)
-        c = float(np.average([cost[s] for s in group], weights=[sub[s].notna().sum() for s in group]))
+        c = float(np.average([mean_cost(s, sub[s].dropna().index) for s in group], weights=[sub[s].notna().sum() for s in group]))
         if pub is None:                                             # trade-weighted mix of the two published sizes
             w = {s: sub[s].notna().sum() for s in group}
             pub = round(sum(w[s] * (0.36 if s in XD.GROUPS["fx"] else 1.72) for s in group) / sum(w.values()), 2)
@@ -105,10 +124,10 @@ def main() -> None:
         for s in SYMS:
             d = dl[s]
             ev = d[(d.ret.abs() > k * d.rng20) & d.next.notna()]
-            ev = ev[(ev.index >= FIRST) & (ev.index <= LAST)]
+            ev = ev[keep(ev.index)]
             sub[s] = ev.next
         n, rms, si, sc = clustered(sub)
-        c = float(np.average([cost[s] for s in SYMS], weights=[len(sub[s]) for s in SYMS]))
+        c = float(np.average([mean_cost(s, sub[s].index) for s in SYMS], weights=[len(sub[s]) for s in SYMS]))
         line(f"2 after a daily move over {k} mean daily ranges, next day, all 11", n, rms, si, sc, c, float("nan"),
              "no published net size found for a sign")
 
@@ -119,16 +138,26 @@ def main() -> None:
             r = window_ret(bars[s], a, b)
             sub[s] = r[r.index.dayofweek == 2]
         n, rms, si, sc = clustered(sub)
-        line(name, n, rms, si, sc, float(np.mean([cost[s] for s in XD.GROUPS["energy"]])), float("nan"), "no candle-only sign rule with a published size")
+        line(name, n, rms, si, sc, float(np.mean([mean_cost(s, sub[s].index) for s in XD.GROUPS["energy"]])), float("nan"), "no candle-only sign rule with a published size")
+
+    # 5. local trading hours (Breedon and Ranaldo 2013, table 2), only on the longer period. NOT TO BE BUILT: reviewer
+    #    part 7 ruled it already read on 2019-22 by cycle F1's windows (see lane_fx/note_fx.md).
+    if LONG:
+        for a, b, pub in (("02:00", "08:00", {"EURUSD": 8.4, "GBPUSD": 7.1, "USDCHF": 9.5}), ("08:00", "16:00", {"EURUSD": 10.0, "GBPUSD": 9.2, "USDCHF": 8.8})):
+            sub = {s: window_ret(bars[s], a, b) for s in pub}
+            n, rms, si, sc = clustered(sub)
+            c = float(np.mean([mean_cost(s, sub[s].index) for s in pub]))
+            line(f"5 local trading hours, EURUSD GBPUSD USDCHF, {a}-{b}", n, rms, si, sc, c, round(float(np.mean(list(pub.values()))) / 250 * 100, 2),
+                 "Breedon and Ranaldo 2013 table 2, mid quotes 1997-2007; RULED OUT: already read on 2019-22 by F1 (about 0.6 bp before costs)")
 
     # 4. gold / silver ratio, one position a day (long one, short the other: two round trips when it turns)
     g, s = dl["XAUUSD"], dl["XAGUSD"]
     j = g.join(s, lsuffix="_g", rsuffix="_s", how="inner")
     r = (j.ret_g - j.ret_s).dropna()
-    r = r[(r.index >= FIRST) & (r.index <= LAST)]
+    r = r[keep(r.index)]
     n, rms = len(r), float(np.sqrt((r ** 2).mean()))
     se = rms / sqrt(n)
-    rows.append(dict(candidate="4 gold / silver ratio, daily position", trades=n, rms_bp=round(rms, 2), cost_bp=round(cost["XAUUSD"] + cost["XAGUSD"], 2),
+    rows.append(dict(candidate="4 gold / silver ratio, daily position", trades=n, rms_bp=round(rms, 2), cost_bp=round(mean_cost("XAUUSD", r.index) + mean_cost("XAGUSD", r.index), 2),
                      se_indep_bp=round(se, 3), se_common_bp=round(se, 3), need50_net_bp=round(2 * se, 2), need80_net_bp=round(2.84 * se, 2),
                      published_gross_bp=float("nan"), published_net_bp="", power_indep="", power_common="",
                      note=f"needs a net Sharpe of {2 * se / rms * sqrt(252):.2f} a year for 50% power, {2.84 * se / rms * sqrt(252):.2f} for 80%"))
@@ -141,7 +170,7 @@ def main() -> None:
     print("\nper market, last half hour 15:30-15:59: days, rms bp, cost bp, se bp (alone)")
     for sname in SYMS:
         x = lh[sname]
-        print(f"  {sname}: {len(x)}  {np.sqrt((x ** 2).mean()):.2f}  {cost[sname]:.1f}  {np.sqrt((x ** 2).mean() / len(x)):.3f}")
+        print(f"  {sname}: {len(x)}  {np.sqrt((x ** 2).mean()):.2f}  {mean_cost(sname, x.index):.2f}  {np.sqrt((x ** 2).mean() / len(x)):.3f}")
 
 
 if __name__ == "__main__":
