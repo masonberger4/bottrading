@@ -862,6 +862,9 @@ class Params:
                                          # "last" = only at the last rung, "off" = never (loosened)
     run_cancel_fresh: bool = True        # 2026-12-03 fix: with run_cancel "t1" only a rung the leg had NOT yet traded when the order was armed counts as
                                          # "ran to target without us" (_run_target); False = the old test (any print at t1, even one made before the order)
+    run_cancel_spent: str = "last"       # fidelity part 7 (traced on 2022-02-28, the 10:22 order): with run_cancel "t1" + run_cancel_fresh, an order whose EVERY rung the leg had already traded
+                                         # when it was armed. "last" (as built) = it falls back to the last rung, a level already behind the leg's high, so the next bar that prints there drops the
+                                         # order - the very case run_cancel_fresh was written to stop. "high" = only a print above the leg's high at arming (new ground made without us) drops it
     entry_order: str = "limit"           # E1: "stop_cc" = a buy stop at the array top [CC] (never chases)
     add_order: str = "limit"             # E1: "market" = an add fills at the open after the retest bar
     fill_through: float = 0.0            # E3: ticks a limit entry must print THROUGH (0 = any print below)
@@ -3684,6 +3687,8 @@ class Params:
             raise ValueError("session_trades >= 1")
         if self.fd1_stop not in ("gap", "ext"):
             raise ValueError("fd1_stop in ('gap', 'ext')")
+        if self.run_cancel_spent not in ("last", "high"):
+            raise ValueError("run_cancel_spent in ('last', 'high')")
         if self.fd1_draw not in ("order", "off"):
             raise ValueError("fd1_draw in ('order', 'off')")
         if int(self.reentry_after_exit) < 0:
@@ -6790,6 +6795,8 @@ def _run_target(sd, o, p) -> float:
     for v in sorted({float(o["t1"]), *(float(x) for x in (o.get("levels") or ()))}):
         if v > hi0:
             return v
+    if p.run_cancel_spent == "high":
+        return hi0 + p.tick               # every rung was already traded at arming: only new ground above the leg's high is a run made without us
     return last
 
 

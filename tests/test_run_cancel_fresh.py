@@ -16,7 +16,7 @@ H = np.array([100.0, 99.0, 101.0, 104.0, 103.0, 102.0])       # sweep extreme at
 
 
 def _p(**kw):
-    return SimpleNamespace(**{"run_cancel": "t1", "run_cancel_fresh": True, **kw})
+    return SimpleNamespace(**{"run_cancel": "t1", "run_cancel_fresh": True, "run_cancel_spent": "last", "tick": 0.25, **kw})
 
 
 def _o(t1, levels):
@@ -29,6 +29,8 @@ def test_run_target_skips_rungs_the_leg_already_traded():
     assert S._run_target(sd, _o(104.0, [104.0, 106.0, 108.25]), _p()) == 106.0    # AT the high counts as traded
     assert S._run_target(sd, _o(105.0, [105.0, 108.25]), _p()) == 105.0           # a rung above the leg: unchanged
     assert S._run_target(sd, _o(102.0, [102.0, 103.0]), _p()) == 103.0            # every rung traded: the last rung, as before
+    assert S._run_target(sd, _o(102.0, [102.0, 103.0]), _p(run_cancel_spent="high")) == 104.25      # fidelity part 7 switch: only a print above the leg's high (104.0) drops it
+    assert S._run_target(sd, _o(103.25, [103.25, 108.25]), _p(run_cancel_spent="high")) == 108.25   # a fresh rung exists: unchanged
     assert S._run_target(sd, _o(103.25, [103.25, 108.25]), _p(run_cancel_fresh=False)) == 103.25      # the old test
     assert S._run_target(sd, _o(103.25, [103.25, 108.25]), _p(run_cancel="last")) == 108.25
     assert S._run_target(sd, _o(103.25, [103.25, 104.5, 108.25]), _p(run_cancel="last")) == 108.25
@@ -44,6 +46,9 @@ def test_run_target_reads_only_bars_up_to_the_arming_bar():
 
 def test_default_and_old_switch():
     assert S.Params().run_cancel_fresh is True and S.Params(run_cancel_fresh=False).run_cancel == "t1"
+    assert S.Params().run_cancel_spent == "last"
+    with pytest.raises(ValueError):
+        S.Params(run_cancel_spent="off")
 
 
 # Scenario B up to the MSS (close 101.5 at 10:05), then the 10:10 bar displaces to 104.0 and leaves the FVG 100.0-101.3:
