@@ -430,3 +430,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v424 | 2026-12-03 02:02:15Z | dreamer | proposals/dreamer__results.md | proposal | R18 ICT model-series inventory and 2022 Mentorship first-pass review (PR #183) | cmsg_01FAHERC1Lsrg2bYtrKuRHmP4X6VibJFkwfo4MEvx6Mfrx | ec37701027 -> e81d8ffe9b |
 | v425 | 2026-12-03 02:02:20Z | dreamer | proposals/dreamer__dream_2026-12-03_review-ict-model-series.md | proposal | On-resolve dream report | cmsg_01FAHERC1Lsrg2bYtrKuRHmP4X6VibJFkwfo4MEvx6Mfrx | ABSENT -> 7ff7a56bdc |
 | v426 | 2026-12-03 02:03:00Z | Run memory curator, part 6 | results.md | edit | R18 ICT model-series inventory and 2022 Mentorship first-pass review | PR #183 | 87b391882b -> 3d4f567f70 |
+| v427 | 2026-12-03 02:03:05Z | Run memory curator, part 6 | data.md | edit | ICT corpus: 2026 SMC playlist now 144 (coordinator relay) | PR #184 | 1573f5afa0 -> 999fe72865 |
