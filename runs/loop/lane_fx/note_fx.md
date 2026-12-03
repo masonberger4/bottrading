@@ -114,3 +114,14 @@ these 11 markets is near that after our costs. Two levers remain, both the coord
 (b) D80's execution track: fewer, longer trades on an effect already measured before costs (F1's Tokyo-fix windows were
     +0.022 R at t 2.89 before costs), entered with resting limit orders so the spread is earned, not paid. HistData is
     bid-only 1-minute bars, so a fill model would be the whole test and the reviewer has to accept it first.
+
+Added after the screen (2026-12-03 06:57 UTC):
+- Power in the table is quoted at the upper ("common") standard error for every pooled line, never the kinder one
+  (reviewer part 7). Gold alone is one market, so both bounds are the same there.
+- Cycle 58 on the futures (loop part 19's ledger, H1311: the same published rule on ES / NQ / YM, 15:30-15:59): 2,905
+  trades, net -0.054 R (t -1.86), before costs -0.031 R, about -0.6 bp before costs; 0/3 markets, 0/4 years. The rule
+  failed before costs in the asset class where it is published strongest, which lowers the prior for candidate 1 again.
+- D83 (coordinator, 06:56 UTC, under AUTONOMY): for the FX lane only, choose on 2005-15 plus 2019-22; 2016-18 and
+  2023-26 stay sealed, looks unchanged. `fx_data_long.py` downloads HistData 2005-15 for the 11 markets into a separate
+  folder (histdata_xmkt_2005_15); the 2016-22 tables are not rewritten. The screen is re-run on the longer period and
+  goes to the reviewer before any builder.

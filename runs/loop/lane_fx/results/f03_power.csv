@@ -1,0 +1,10 @@
+candidate,trades,rms_bp,cost_bp,se_indep_bp,se_common_bp,need50_net_bp,need80_net_bp,published_gross_bp,published_net_bp,power_indep,power_common,note
+"1 intraday momentum, 7 FX",7257,5.99,0.99,0.066,0.138,0.28,0.39,0.36,-0.63,0.0,0.0,"Baltussen et al. 2021 table 6: currencies 0.9% a year, commodities 4.3% a year, before costs"
+"1 intraday momentum, gold silver oil",3965,24.71,2.5,0.422,0.548,1.1,1.56,1.72,-0.78,0.0,0.0,"Baltussen et al. 2021 table 6: currencies 0.9% a year, commodities 4.3% a year, before costs"
+"1 intraday momentum, gold only",1001,12.52,1.0,0.396,0.396,0.79,1.12,1.72,0.72,0.428,0.428,"Baltussen et al. 2021 table 6: currencies 0.9% a year, commodities 4.3% a year, before costs"
+"1 intraday momentum, all 11",11222,15.46,1.52,0.139,0.235,0.47,0.67,0.84,-0.68,0.0,0.0,"Baltussen et al. 2021 table 6: currencies 0.9% a year, commodities 4.3% a year, before costs"
+"2 after a daily move over 0.75 mean daily ranges, next day, all 11",2562,187.35,1.52,3.86,5.283,10.57,15.0,,,,,no published net size found for a sign
+"2 after a daily move over 1.0 mean daily ranges, next day, all 11",1361,202.91,1.51,5.856,6.945,13.89,19.72,,,,,no published net size found for a sign
+"3 oil, inventory half hour 10:30-10:59 Wed",414,97.94,2.75,5.189,6.199,12.4,17.61,,,,,no candle-only sign rule with a published size
+"3 oil, inventory day 10:30-14:29 Wed",414,160.63,2.75,8.891,11.0,22.0,31.24,,,,,no candle-only sign rule with a published size
+"4 gold / silver ratio, daily position",1030,133.62,4.5,4.163,4.163,8.33,11.82,,,,,"needs a net Sharpe of 0.99 a year for 50% power, 1.40 for 80%"
