@@ -1,0 +1,265 @@
+{
+ "batch": "f01_fixrev.json",
+ "rows": [
+  {
+   "name": "dollar reversal around the fixes, all four windows [ICT-concept rule, not an ICT model, no fidelity count]",
+   "role": "primary",
+   "query": "type in ['pre_t', 'post_t', 'pre_e', 'post_l']",
+   "trades": 28937,
+   "days": 1041,
+   "r_net": -0.021,
+   "se": 0.0075,
+   "t": -2.8,
+   "r_gross": 0.0145,
+   "r_2x": -0.0566,
+   "r_ctl": -0.0365,
+   "diff": 0.0154,
+   "t_vs_ctl": 1.67,
+   "long": {
+    "trades": 14464,
+    "r_net": -0.0117,
+    "t": -1.43
+   },
+   "short": {
+    "trades": 14473,
+    "r_net": -0.0304,
+    "t": -3.56
+   },
+   "mkts_pos": "1/7",
+   "yrs_pos": "0/4",
+   "usd_1k": -608618,
+   "dd_1k_daily": -653027,
+   "win_share": 0.475,
+   "stop_pct_median": 0.276,
+   "cost_median": 0.0356,
+   "exits": {
+    "0": 25189,
+    "-1": 3748
+   },
+   "by_market": {
+    "AUDUSD": -0.0241,
+    "EURUSD": -0.0309,
+    "GBPUSD": -0.024,
+    "NZDUSD": -0.04,
+    "USDCAD": 0.0063,
+    "USDCHF": -0.027,
+    "USDJPY": -0.0076
+   },
+   "by_year": {
+    "2019": -0.0281,
+    "2020": -0.026,
+    "2021": -0.0139,
+    "2022": -0.0162
+   },
+   "gross_t": 1.94,
+   "by_leg": {
+    "post_l": -0.0438,
+    "post_t": -0.0125,
+    "pre_e": -0.0142,
+    "pre_t": -0.014
+   },
+   "by_leg_gross": {
+    "post_l": -0.0082,
+    "post_t": 0.023,
+    "pre_e": 0.0214,
+    "pre_t": 0.0216
+   },
+   "stopped_share": 0.13,
+   "worst_day_1k": -19719
+  },
+  {
+   "name": "PLACEBO: long the dollar between the ECB and London fixes [ICT-concept rule, not an ICT model, no fidelity count]",
+   "role": "placebo",
+   "query": "type == 'e_l'",
+   "trades": 7256,
+   "days": 1037,
+   "r_net": -0.0182,
+   "se": 0.02,
+   "t": -0.91,
+   "r_gross": 0.0174,
+   "r_2x": -0.0538,
+   "r_ctl": -0.0448,
+   "diff": 0.0266,
+   "t_vs_ctl": 1.07,
+   "long": {
+    "trades": 3110,
+    "r_net": -0.0256,
+    "t": -1.25
+   },
+   "short": {
+    "trades": 4146,
+    "r_net": -0.0127,
+    "t": -0.58
+   },
+   "mkts_pos": "2/7",
+   "yrs_pos": "1/4",
+   "usd_1k": -132120,
+   "dd_1k_daily": -219288,
+   "win_share": 0.477,
+   "stop_pct_median": 0.276,
+   "cost_median": 0.0356,
+   "exits": {
+    "0": 5613,
+    "-1": 1643
+   },
+   "by_market": {
+    "AUDUSD": -0.0096,
+    "EURUSD": -0.0188,
+    "GBPUSD": 0.0018,
+    "NZDUSD": -0.0241,
+    "USDCAD": -0.0232,
+    "USDCHF": -0.0695,
+    "USDJPY": 0.016
+   },
+   "by_year": {
+    "2019": -0.0282,
+    "2020": -0.0329,
+    "2021": -0.0391,
+    "2022": 0.0273
+   },
+   "gross_t": 0.87,
+   "by_leg": {
+    "e_l": -0.0182
+   },
+   "by_leg_gross": {
+    "e_l": 0.0174
+   },
+   "stopped_share": 0.226,
+   "worst_day_1k": -7358
+  },
+  {
+   "name": "Tokyo fix: long the dollar before, short after [ICT-concept rule, not an ICT model, no fidelity count]",
+   "role": "secondary",
+   "query": "type in ['pre_t', 'post_t']",
+   "trades": 14530,
+   "days": 1041,
+   "r_net": -0.0132,
+   "se": 0.0077,
+   "t": -1.71,
+   "r_gross": 0.0223,
+   "r_2x": -0.0488,
+   "r_ctl": -0.0253,
+   "diff": 0.012,
+   "t_vs_ctl": 1.17,
+   "long": {
+    "trades": 7265,
+    "r_net": 0.0129,
+    "t": 1.37
+   },
+   "short": {
+    "trades": 7265,
+    "r_net": -0.0394,
+    "t": -4.85
+   },
+   "mkts_pos": "3/7",
+   "yrs_pos": "1/4",
+   "usd_1k": -192449,
+   "dd_1k_daily": -246735,
+   "win_share": 0.487,
+   "stop_pct_median": 0.276,
+   "cost_median": 0.0356,
+   "exits": {
+    "0": 13654,
+    "-1": 876
+   },
+   "by_market": {
+    "AUDUSD": -0.0164,
+    "EURUSD": -0.0351,
+    "GBPUSD": -0.0333,
+    "NZDUSD": -0.0369,
+    "USDCAD": 0.0079,
+    "USDCHF": 0.0038,
+    "USDJPY": 0.0173
+   },
+   "by_year": {
+    "2019": -0.0289,
+    "2020": -0.0165,
+    "2021": -0.0107,
+    "2022": 0.0031
+   },
+   "gross_t": 2.89,
+   "by_leg": {
+    "post_t": -0.0125,
+    "pre_t": -0.014
+   },
+   "by_leg_gross": {
+    "post_t": 0.023,
+    "pre_t": 0.0216
+   },
+   "stopped_share": 0.06,
+   "worst_day_1k": -14530
+  },
+  {
+   "name": "Europe fixes: long the dollar before the ECB fix, short after the London fix [ICT-concept rule, not an ICT model, no fidelity count]",
+   "role": "secondary",
+   "query": "type in ['pre_e', 'post_l']",
+   "trades": 14407,
+   "days": 1037,
+   "r_net": -0.0289,
+   "se": 0.0127,
+   "t": -2.28,
+   "r_gross": 0.0067,
+   "r_2x": -0.0645,
+   "r_ctl": -0.0477,
+   "diff": 0.0189,
+   "t_vs_ctl": 1.24,
+   "long": {
+    "trades": 7199,
+    "r_net": -0.0364,
+    "t": -2.75
+   },
+   "short": {
+    "trades": 7208,
+    "r_net": -0.0214,
+    "t": -1.45
+   },
+   "mkts_pos": "1/7",
+   "yrs_pos": "0/4",
+   "usd_1k": -416169,
+   "dd_1k_daily": -457831,
+   "win_share": 0.464,
+   "stop_pct_median": 0.276,
+   "cost_median": 0.0356,
+   "exits": {
+    "0": 11535,
+    "-1": 2872
+   },
+   "by_market": {
+    "AUDUSD": -0.0318,
+    "EURUSD": -0.0268,
+    "GBPUSD": -0.0147,
+    "NZDUSD": -0.0432,
+    "USDCAD": 0.0048,
+    "USDCHF": -0.058,
+    "USDJPY": -0.0327
+   },
+   "by_year": {
+    "2019": -0.0273,
+    "2020": -0.0355,
+    "2021": -0.017,
+    "2022": -0.0357
+   },
+   "gross_t": 0.53,
+   "by_leg": {
+    "post_l": -0.0438,
+    "pre_e": -0.0142
+   },
+   "by_leg_gross": {
+    "post_l": -0.0082,
+    "pre_e": 0.0214
+   },
+   "stopped_share": 0.199,
+   "worst_day_1k": -13012
+  }
+ ],
+ "verdict": "nothing",
+ "checks": [
+  "NOT MET: net R above zero with a date-clustered t of at least 2.0",
+  "NOT MET: beats the coin-flip side at the same entries at t 2.0",
+  "NOT MET: positive at twice the costs",
+  "NOT MET: positive on at least 5 of 7 pairs",
+  "NOT MET: positive in at least 3 of 4 years",
+  "NOT MET: positive after costs in at least 3 of its windows",
+  "NOT MET: at least 0.02 R better than its placebo"
+ ]
+}

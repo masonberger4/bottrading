@@ -1,0 +1,58 @@
+{
+ "cycle": "F1",
+ "lane": "fx",
+ "stage": 2,
+ "table": "fx_fixrev",
+ "design": "DF1",
+ "hypotheses": [],
+ "markets": [
+  "EURUSD",
+  "GBPUSD",
+  "USDJPY",
+  "AUDUSD",
+  "USDCAD",
+  "USDCHF",
+  "NZDUSD"
+ ],
+ "period": [
+  "2019-01-01",
+  "2022-12-31"
+ ],
+ "plant_r": 0.03,
+ "label": "ICT-concept rule, not an ICT model, no fidelity count (coordinator D72: ICT's session times plus a pre-registered mechanical direction rule). The direction rule is a published effect, chosen because the coordinator asked (06:17 UTC) for rules with a stronger prior.",
+ "shared_count": "Agreed with loop part 18 at 06:39 UTC: part 18 is the only writer of ledger.csv; this lane's rows are off the ledger and recorded in runs/loop/lane_fx/registry.csv. At this pre-registration: ledger N 1,407, off-ledger rows 15, this lane 0, so 1,422 tried, bar 4.13; D72 rules tried 25; looks 3 of 5. This batch adds FOUR counted rows (FX0001-FX0004).",
+ "written": "2026-12-03 06:44 UTC, before any mean or sign of any real row on this table was seen. Seen: build's row counts and `power` (counts, standard errors, stop shares, and gate 0 on the coin-flip rows only: flat at t -0.15, planted +0.03 R found at t 5.08). Nothing was changed after `power`. POWER 2019-22: primary 28,937 trades on 1,041 session dates, 7 pairs, date-clustered se 0.0075 R, so +0.015 R after costs reaches t 2; se of the difference to the coin flip 0.0092. Placebo 7,256 trades, se 0.020. Tokyo pair of windows 14,530, se 0.0077. Europe pair 14,407, se 0.0127. Median cost 0.036 R a trade, median stop 0.276% of price; 13% of primary trades stop out. SIZE EXPECTED: the paper's 1999-2019 average is about 4 to 5% a year per window, near 2 basis points a window-day = about 0.07 R here before costs, and it reports the effect roughly halving in its last years (2014-19) and full quoted spreads removing the profit. At the full published size the net figure would be near +0.03 R (t 4); at half size it is about zero. So this run can tell the effect apart from nothing before costs, and the honest prior is that it does NOT survive our costs.",
+ "what": "Krohn, Mueller and Whelan, 'Foreign Exchange Fixings and Returns Around the Clock' (Journal of Finance 2024, data 1999-2019; windows from the paper's note 1, read from the Bank of Canada working paper 2021-48): the dollar rises before the Tokyo fix (09:55 Tokyo) and before the ECB fix (14:15 Frankfurt, from the European open 08:00 Frankfurt), and falls after the Tokyo fix and after the London fix (16:00 London). Four trades a pair-session, one per window, every pair on the paper's uniform dollar side (USDJPY too, although the paper notes the yen goes the other way after London). Stop 0.382 of the 20-session mean daily range (cont.K_SW), no target, flat at the window's end. Two departures from the paper, both because the bars are bid quotes and the spread is wide at the 17:00 rollover: the pre-Tokyo window starts 18:00 not 17:00, and the post-London window ends 16:30 not 17:00. Fix times are local and converted per date. Control = the same entries with the dollar side by coin flip. Placebo = long the dollar between the ECB and London fixes, where the paper finds no pattern. Not tried before on any market: cycle 53's session windows were long-only index futures with other window edges; cycle 54 used the Asian range as a level.",
+ "costs": "xmkt.COST_PCT round trip in % of price (0.008 to 0.015 on these pairs), fixed for cycle 26 before any score. Bid bars; market entries and exits. All trades are flat inside the session, so no financing.",
+ "rule": {
+  "t_min": 2.0,
+  "t_ctl_min": 2.0,
+  "mkts_min": 5,
+  "yrs_min": 3,
+  "legs_min": 3,
+  "placebo_gap": 0.02
+ },
+ "pass_rule": "FOUR counted rows, off the ledger. ONE primary: all four windows pooled. It is 'small, a usable side rule' only if ALL hold: net R above zero with a t of at least 2.0 clustered by session date over all pairs and windows; it beats the coin-flip side at the same entries at t 2.0 (paired difference, same clustering); positive at twice the costs; positive on at least 5 of 7 pairs; positive in at least 3 of 4 years; positive after costs in at least 3 of its 4 windows; at least 0.02 R better than the placebo. If that fails but the primary BEFORE costs has t of at least 2.0 and beats the coin flip at t 2.0, the verdict is 'the published effect is there before costs, not tradeable at these costs': no candidate; it is reported to the coordinator as a known edge the engine can see, and ONE follow-up may be pre-registered (resting limit orders at the window edges, with the loop's trade-through fill rule) as new counted rows. Otherwise 'nothing'. It cannot be a gate 1 pass or a candidate from this run: if 'small', the lane reports to the coordinator, who decides on a look at 2016-18 (bars on file, cut off by the builder, never read for this table). The placebo and the two secondaries can pass nothing; a secondary that meets the primary's conditions (without the windows and placebo clauses) is a LEAD for one pre-registered follow-up. A row with t at or below -2 after costs is reported as it is; its mirror is selected after the fact and could only be a new counted row tested on 2016-18 with the coordinator's approval. The per-window and per-pair means are printed as description and decide nothing beyond the clauses above; no slicing by pair, window, year, weekday or volatility unless the verdict is 'small' or a lead, and then each slice is a counted try.",
+ "rows": [
+  {
+   "role": "primary",
+   "name": "dollar reversal around the fixes, all four windows [ICT-concept rule, not an ICT model, no fidelity count]",
+   "query": "type in ['pre_t', 'post_t', 'pre_e', 'post_l']"
+  },
+  {
+   "role": "placebo",
+   "name": "PLACEBO: long the dollar between the ECB and London fixes [ICT-concept rule, not an ICT model, no fidelity count]",
+   "query": "type == 'e_l'"
+  },
+  {
+   "role": "secondary",
+   "name": "Tokyo fix: long the dollar before, short after [ICT-concept rule, not an ICT model, no fidelity count]",
+   "query": "type in ['pre_t', 'post_t']"
+  },
+  {
+   "role": "secondary",
+   "name": "Europe fixes: long the dollar before the ECB fix, short after the London fix [ICT-concept rule, not an ICT model, no fidelity count]",
+   "query": "type in ['pre_e', 'post_l']"
+  }
+ ]
+}
