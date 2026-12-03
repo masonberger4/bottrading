@@ -664,3 +664,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v658 | 2026-12-03 06:06:24Z | Run memory curator, part 10 | results.md | edit | R45 loop cycles 52-53 (D73, D74; PRs #250, #251): first ICT-concept rules, nothing; N = 1,405; R44 corrected, PR #247 merged 05:51 UTC | PRs #250 #251 #247 | f2b51ac33a -> 3b37946c4f |
 | v659 | 2026-12-03 06:06:28Z | Run memory curator, part 10 | threads.md | edit | runner part 16: cycles 52-53 (PRs #250, #251); part 17 being started | coordinator relay 2026-12-03 06:05 UTC | 12bf857d69 -> 290ff8e8ad |
 | v660 | 2026-12-03 06:06:29Z | Run memory curator, part 10 | status.md | edit | cycles 52-53 nothing (PRs #250, #251) | PRs #250 #251 | 02e78427e8 -> bc357bb5dd |
+| v661 | 2026-12-03 06:10:58Z | Run memory curator, part 10 | threads.md | edit | runner part 17 id, took over 06:10 UTC; part 16 resolved; cycle 54 pre-registered | coordinator relay 2026-12-03 06:10 UTC | 290ff8e8ad -> 7760a63660 |
