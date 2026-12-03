@@ -46,3 +46,5 @@ P7 (2026-12-03, the options screen; filed as P6 at 1303e79 and renamed): `PREREG
 loader; raw files at /mnt/project-files/mentorship/data/cboe_idx/raw/), `s10_optidx.py` (S10: an option index held
 against a beta-sized short SPY; the put overlay; the VIX term-structure timing), `portfolio_p7.py` (scores once; do
 not run again to choose), `results/p7_*`, rows PO0001-PO0011. Not a lead; closed on these data.
+
+Crypto lane (2026-12-03): `crypto/` (its own README, PREREG_C1.md and NOTE.md). Registry ids CR0001-CR0011.
