@@ -239,10 +239,53 @@ def panel() -> dict:
            "dvol": pd.concat({t: px[t]["close"] * px[t]["volume"] for t in ts}, axis=1),
            "div": pd.concat({t: px[t]["div"] for t in ts}, axis=1),
            "split": pd.concat({t: px[t]["split"] for t in ts}, axis=1),
+           "nav_split": pd.concat({t: nav[t]["split"] for t in ts}, axis=1),
            "nav": pd.concat({t: nav[t]["close"] for t in ts}, axis=1),
            "nav_adj": pd.concat({t: nav[t]["adjclose"] for t in ts}, axis=1)}
     days = dd._raw("SPY").index                                            # the exchange calendar
     return {k: v.reindex(days[days >= "1990-01-01"]) for k, v in out.items()}
+
+
+def future_split_factor(split: pd.DataFrame) -> pd.DataFrame:
+    """Product of the split ratios dated AFTER each day. Yahoo's close = as-traded close / that product."""
+    sp = split.where(split > 0, 1.0).fillna(1.0)
+    return sp.iloc[::-1].cumprod().iloc[::-1].shift(-1).fillna(1.0)
+
+
+def bad_print(x: pd.DataFrame, jump: float = 0.4) -> pd.DataFrame:
+    """A close that differs from the close before AND the close after by more than 40%, in the same direction."""
+    a, b = x.ffill().shift(1), x.bfill().shift(-1)
+    up = (x > a * (1 + jump)) & (x > b * (1 + jump))
+    dn = (x < a / (1 + jump)) & (x < b / (1 + jump))
+    return up | dn
+
+
+def inputs(p: dict | None = None) -> dict:
+    """Cleaned frames of every date: SIGNAL INPUT ONLY. px, nav = as-traded closes (Yahoo's split adjustment taken
+    back out, each file by its own splits; bad prints removed); d = px / nav - 1; dvol = dollar volume;
+    nav_tr = daily total return of the NAV (NAV change plus the price file's distribution on its ex-day);
+    high, low, close = the price bar as Yahoo gives it (for the spread estimate)."""
+    p = p or panel()
+    px = p["px"] * future_split_factor(p["split"])
+    nav = p["nav"] * future_split_factor(p["nav_split"])
+    bpx, bnav = bad_print(px), bad_print(nav)
+    px, nav = px.mask(bpx), nav.mask(bnav)
+    navc = p["nav"].mask(bnav)
+    prev = navc.ffill().shift(1)
+    nav_tr = ((navc + p["div"].fillna(0.0)) / prev - 1).where(navc.notna())
+    return {"px": px, "nav": nav, "d": px / nav - 1, "dvol": p["dvol"].mask(bpx), "nav_tr": nav_tr,
+            "high": p["high"].mask(bpx), "low": p["low"].mask(bpx), "close": p["px"].mask(bpx),
+            "n_bad_px": int(bpx.sum().sum()), "n_bad_nav": int(bnav.sum().sum())}
+
+
+def returns(p: dict | None = None) -> pd.DataFrame:
+    """Daily total returns of the funds, CHOOSE dates only (a day with no price earns nothing; the next price
+    carries both days)."""
+    p = p or panel()
+    bpx = bad_print(p["px"] * future_split_factor(p["split"]))
+    adj = p["px_adj"].mask(bpx)
+    r = adj.ffill().pct_change(fill_method=None).where(adj.ffill().notna())
+    return dd.guard(r[dd.in_choose(r.index)])
 
 
 def check() -> None:
