@@ -217,7 +217,7 @@ def main(argv: list[str]) -> None:
     path = argv[-1]
     import cycle as C  # noqa: E402
     if not C.committed(path):
-        sys.exit(f"{path} is not committed as it stands")
+        sys.exit(f"{path} is not committed and pushed as it stands")
     batch = json.loads(Path(path).read_text())
     hyps = batch["hypotheses"]
     assert [h["query"] for h in hyps] == [h["query"] for h in stacks()], "the batch file is not this code's slot list"

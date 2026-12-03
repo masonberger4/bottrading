@@ -149,3 +149,21 @@ def test_low_power_row_is_counted_but_never_passes(tmp_path):
     row = led.test(ev, dict(name="layer", query="layer"), cycle=1, stage=1, low_power=True)
     assert row["verdict"] == "fail" and row["note"].startswith("low power") and "would be pass" in row["note"]
     assert led.n == 101
+
+
+def test_batch_must_be_pushed_before_scoring(tmp_path):
+    import subprocess
+    import cycle as C
+    run = lambda *a, cwd: subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", *a], cwd=cwd, check=True, capture_output=True)  # noqa: E731
+    remote, work = tmp_path / "remote.git", tmp_path / "work"
+    run("init", "--bare", str(remote), cwd=tmp_path)
+    run("clone", str(remote), str(work), cwd=tmp_path)
+    f = work / "batch.json"
+    f.write_text("{}")
+    run("add", "batch.json", cwd=work)
+    run("commit", "-m", "batch", cwd=work)
+    assert not C.committed(str(f))                              # committed but not pushed
+    run("push", "origin", "HEAD", cwd=work)
+    assert C.committed(str(f))
+    f.write_text("{ }")
+    assert not C.committed(str(f))                              # changed after the push
