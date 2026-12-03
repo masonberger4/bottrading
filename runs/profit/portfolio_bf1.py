@@ -99,9 +99,11 @@ def main() -> None:
     if res_file.exists() and "--again" not in sys.argv:
         sys.exit("bf1_result.json exists: the rows were scored once. Use --again only to reproduce them.")
     p = BD.panel()
-    s1, s2 = BR.sleeves(p, 1.0), BR.sleeves(p, 2.0)
+    d1 = BR.sleeves(p, 1.0, detail=True)
+    s1, s2 = {k: v[0] for k, v in d1.items()}, BR.sleeves(p, 2.0)
     b1, b2 = baskets(s1), baskets(s2)
-    sm = {m: BR.sleeves(p, m, BD.SMALL, BD.SMALL_COMMOD, 6) for m in (3.0, 6.0)}
+    dm = BR.sleeves(p, 3.0, BD.SMALL, BD.SMALL_COMMOD, 6, detail=True)
+    sm = {3.0: {k: v[0] for k, v in dm.items()}, 6.0: BR.sleeves(p, 6.0, BD.SMALL, BD.SMALL_COMMOD, 6)}
     bs = {m: BR.combine([v["T"]["net"], v["C"]["net"], v["BM"]["net"]]) for m, v in sm.items()}
 
     names = [("T", "BF1 T trend, 47 futures, after costs"),
@@ -135,7 +137,7 @@ def main() -> None:
                                    gross_pct_year=round(float(c["gross"].mean() * 252 * 100), 2),
                                    vol_pct_year=round(float(c["net"].std() * np.sqrt(252) * 100), 2),
                                    sharpe_gross=sharpe(c["gross"]))
-    g = s1["T"].attrs["gross_by_market"]
+    g = d1["T"][1]
     g = g[BD.in_choose(g.index)]
     k1000 = 1000.0 / daily["T"].std(ddof=1)
     by_sector = (g * k1000).sum().groupby(pd.Series(BD.SECTOR)).sum()
@@ -169,7 +171,7 @@ def main() -> None:
     expo = pd.Series(0.0, index=list(BD.SMALL))
     for name in ("T", "C", "BM"):
         fr = sm[3.0][name]
-        w = fr.attrs["weights"].loc[last].fillna(0.0)
+        w = dm[name][2].loc[last].fillna(0.0)
         if name == "T":
             w = w / fr.loc[last, "n"]
         sdv = fr["net"].rolling(BR.WIN, min_periods=BR.WIN_MIN).std().shift(1).loc[last]

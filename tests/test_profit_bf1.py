@@ -66,8 +66,7 @@ def test_timing_costs_and_seal():
     # trading day of the next month
     t2 = target.copy()
     t2.loc[t2.index >= "2009-06-30", "M0"] = -1.0
-    o2 = BR.run(t2, p, cbp, mean=False)
-    w = o2.attrs["weights"]["M0"]
+    w = BR.run_detail(t2, p, cbp, mean=False)[2]["M0"]
     july = w["2009-07"]
     assert july.iloc[0] == 1.0 and july.iloc[1] == -1.0 and (july.iloc[1:] == -1.0).all()
 

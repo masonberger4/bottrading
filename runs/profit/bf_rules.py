@@ -60,9 +60,15 @@ def live(w: pd.DataFrame) -> pd.DataFrame:
 
 def run(target: pd.DataFrame, p: dict, cbp: pd.DataFrame, mean: bool, cost_mult: float = 1.0,
         ret: pd.DataFrame | None = None) -> pd.DataFrame:
+    return run_detail(target, p, cbp, mean, cost_mult, ret)[0]
+
+
+def run_detail(target: pd.DataFrame, p: dict, cbp: pd.DataFrame, mean: bool, cost_mult: float = 1.0,
+               ret: pd.DataFrame | None = None) -> tuple:
     """Hold the month-end targets (S2 timing) and return the sleeve's daily net, gross and cost on live days.
     mean=True: the sleeve is the mean over the markets that have a weight (the time-series rules);
-    mean=False: the sleeve is the sum (the $1-long, $1-short rank portfolios)."""
+    mean=False: the sleeve is the sum (the $1-long, $1-short rank portfolios).
+    Returns (frame, gross return by market as it enters the sleeve, the weights held)."""
     cols = list(target.columns)
     r = (p["ret"] if ret is None else ret)[cols]
     w = live(_held(target))
@@ -78,10 +84,7 @@ def run(target: pd.DataFrame, p: dict, cbp: pd.DataFrame, mean: bool, cost_mult:
     gross = gross_m.sum(axis=1) / div
     out = pd.DataFrame({"net": gross - cost, "gross": gross, "cost": cost, "n": n,
                         "turn": w0.diff().abs().sum(axis=1) / div, "lev": w0.abs().sum(axis=1) / div})
-    out = out[n > 0]
-    out.attrs["gross_by_market"] = gross_m.div(div, axis=0)[n > 0] if mean else gross_m[n > 0]
-    out.attrs["weights"] = w[n > 0]
-    return out
+    return out[n > 0], (gross_m.div(div, axis=0) if mean else gross_m)[n > 0], w[n > 0]
 
 
 def scaled(x: pd.Series) -> pd.Series:
@@ -94,8 +97,8 @@ def combine(sleeves: list[pd.Series]) -> pd.Series:
 
 
 def sleeves(p: dict, cost_mult: float = 1.0, markets=BD.UNIVERSE, commod=BD.COMMOD, min_n: int = 8,
-            ret: pd.DataFrame | None = None) -> dict:
-    """The five sleeves of PREREG_BF1.md on the given markets (frames of `run`)."""
+            ret: pd.DataFrame | None = None, detail: bool = False) -> dict:
+    """The five sleeves of PREREG_BF1.md on the given markets (frames of `run`, or the tuples of `run_detail`)."""
     markets, commod = list(markets), list(commod)
     r = p["ret"] if ret is None else ret
     cbp = BD.cost_bp(p["price"])
@@ -104,10 +107,11 @@ def sleeves(p: dict, cost_mult: float = 1.0, markets=BD.UNIVERSE, commod=BD.COMM
     car = sig_carry(p["carry"])
     bm = sig_basis_momentum(p["lnn"], p["lnf"])
     kw = dict(p=p, cbp=cbp, cost_mult=cost_mult, ret=ret)
+    f = run_detail if detail else run
     return {
-        "T": run(sized(np.sign(mom[markets]), v[markets]), mean=True, **kw),
-        "C": run(rank_weights(car[commod], min_n), mean=False, **kw),
-        "BM": run(rank_weights(bm[commod], min_n), mean=False, **kw),
-        "M": run(rank_weights(mom[commod], min_n), mean=False, **kw),
-        "CA": run(sized(np.sign(car[markets]), v[markets]), mean=True, **kw),
+        "T": f(sized(np.sign(mom[markets]), v[markets]), mean=True, **kw),
+        "C": f(rank_weights(car[commod], min_n), mean=False, **kw),
+        "BM": f(rank_weights(bm[commod], min_n), mean=False, **kw),
+        "M": f(rank_weights(mom[commod], min_n), mean=False, **kw),
+        "CA": f(sized(np.sign(car[markets]), v[markets]), mean=True, **kw),
     }
