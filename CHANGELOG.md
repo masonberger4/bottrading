@@ -610,3 +610,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v604 | 2026-12-03 05:01:22Z | dreamer | proposals/dreamer__dream_2026-12-03_dxy-with-stocks.md | proposal | On-resolve dream report | cmsg_01FAHERC1Lsrg2bYtrKuRHmPX84mzqCQSgCBHbRop3SJzo | ABSENT -> ceae2f5a67 |
 | v605 | 2026-12-03 05:02:42Z | Run memory curator, part 9 | results.md | edit | R37 what ICT says when DXY rises with stocks or bonds (caption search, no backtest); write-up added to the repo by PR #233 | PR #233 | 1b54ad5949 -> 87c13d02a8 |
 | v606 | 2026-12-03 05:02:48Z | Run memory curator, part 9 | status.md | edit | DXY caption search (PR #233) | PR #233 | fc1c61706b -> 2406e02e97 |
+| v607 | 2026-12-03 05:02:49Z | Run memory curator, part 9 | proposals/dreamer__results.md | edit | mark merged (R37 applied 2026-12-03) | curator pass 2026-12-03 part 9 | d3737ff022 -> dc2268b931 |
