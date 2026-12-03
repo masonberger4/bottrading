@@ -493,3 +493,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v487 | 2026-12-03 02:20:41Z | Run memory curator, part 7 | lessons.md | edit | version clash v469-v473 and how it was fixed | curator pass 2026-12-03 part 7 | f46d9e0aca -> 1702337bc8 |
 | v488 | 2026-12-03 02:20:42Z | Run memory curator, part 7 | proposals/dreamer__results.md | edit | mark merged (R24, R25, R26 applied 2026-12-03) | curator pass 2026-12-03 part 7 | f13496058a -> 5b2c54132e |
 | v489 | 2026-12-03 02:20:46Z | Run memory curator, part 7 | proposals/dreamer__dream_2026-12-03_model-review-2026-smc.md | edit | mark closed (R24 applied 2026-12-03; R23 revision already covered) | curator pass 2026-12-03 part 7 | c65d57afd1 -> 1cc709e502 |
+| v490 | 2026-12-03 02:20:47Z | Run memory curator, part 7 | proposals/dreamer__dream_2026-12-03_2022-second-pass-part-2.md | edit | mark closed (R25 applied 2026-12-03) | curator pass 2026-12-03 part 7 | 2940e5fbe7 -> f26ff147f5 |
