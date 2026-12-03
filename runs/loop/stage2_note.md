@@ -741,3 +741,45 @@ Looks stay at 2 of 5. No second grid (plan). The stacking idea is recorded as te
 - The one thing that keeps showing up on 2019-22 is "previous day's extreme swept, then trade to the other extreme".
   It failed 2016-18 as H0188. An honest next step is not another slice of it but asking why 2016-18 differs (calm
   years: cycle 18 found no volatility effect on the liq table) or a different data source (order flow, other markets).
+
+## Cycle 26 (2026-12-03): H0188's situation on other markets (table `xmkt`, D48)
+Asked by the coordinator under Mase's 00:37 UTC rule: test the one effect the search keeps re-finding (previous day's
+low / high taken first, trade back to the other side of the previous day's range) on markets it was never chosen on,
+instead of spending a holdout look. Free HistData 1-minute bars, 2016-22, 17 markets. Pass rule committed before any
+score (`c26_xmkt.json`, commits 5af996c and 0a7c1a1). No ledger rows: N stays 1,278, bar 4.11, looks 2 of 5.
+
+Code check first: `xmkt.py` on the futures files gives H0203's 27,505 trades and +0.116 R exactly.
+Power: the primary row has 188,204 trades on 1,783 dates; an edge of +0.023 R (a fifth of H0203's) would reach t 2.
+
+| row | trades | R after costs | t (by date) | before costs | vs mirrored | 2016-18 | 2019-22 | markets up | years up | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **PRIMARY: 7 FX, gold, silver, WTI, Brent; stop scaled to the market's daily range** | 188,204 | **-0.056** | **-4.8** | +0.024 | 2.0 | -0.047 | -0.062 | 1/11 | 0/7 | -$10.4M | $11.1M |
+| the same, literal 0.20% stop | 234,286 | -0.038 | -3.7 | +0.018 | 1.3 | -0.025 | -0.047 | 0/11 | 0/7 | -$8.8M | $9.6M |
+| once a day | 13,608 | -0.068 | -3.8 | | 0.1 | -0.055 | -0.077 | 3/11 | 0/7 | -$919k | $979k |
+| PLACEBO: the day before the previous day's levels | 89,926 | -0.049 | -3.2 | | 1.8 | -0.042 | -0.053 | 2/11 | 0/7 | -$4.4M | $4.6M |
+| 6 foreign stock indices | 83,374 | -0.038 | -2.3 | +0.034 | 1.6 | -0.064 | -0.021 | 1/6 | 1/7 | -$3.1M | $3.7M |
+| longs | 88,414 | -0.047 | -3.0 | | 2.1 | -0.030 | -0.060 | 3/11 | 1/7 | -$4.2M | $4.7M |
+| shorts | 99,790 | -0.063 | -4.1 | | 1.0 | -0.061 | -0.064 | 0/11 | 0/7 | -$6.2M | $6.6M |
+| FX only | 122,731 | -0.057 | -4.1 | | 1.9 | -0.048 | -0.064 | 1/7 | 1/7 | -$7.0M | $8.2M |
+| metals only | 34,650 | -0.088 | -3.9 | | 0.0 | -0.071 | -0.102 | 0/2 | 0/7 | -$3.1M | $3.1M |
+| energy only | 30,823 | -0.013 | -0.5 | | 1.4 | -0.012 | -0.015 | 0/2 | 3/7 | -$411k | $849k |
+
+**Verdict against the written rule: DOES NOT HOLD.** One of five conditions met (it beats its mirrored trade, t 2.0);
+net R is negative with t -4.8, negative in both halves, on 10 of 11 markets, in every year, and at twice the costs.
+- Before costs the trade is worth about +0.02 R on these markets (+0.03 R on the foreign indices), against +0.145 R
+  before costs on ES / NQ / YM in 2019-22. That is the size the futures showed in 2016-18 (+0.027 R after costs).
+  So three independent readings agree (2016-18 futures, 11 non-equity markets, 6 foreign indices): the true size is a
+  few hundredths of an R, and 2019-22 on the US index futures was the lucky sample. It does not cover costs anywhere.
+- The placebo levels do the same as the previous day's, as on the futures (H0210): the daily level is not the cause.
+- Ride of the primary row at $1k risk: 36% of trades win; the account falls in every one of the seven years.
+- Limits: HistData is one broker's bid quotes with no volume; costs are a fixed % of price per market (FX 0.008 to
+  0.015%, about 0.08 R of the scaled stop). Euro Stoxx was dropped before scoring (files end 2019). No bond market
+  (no free 1-minute data). One code fix after the first five rows had printed: the long / short rows paired each trade
+  with the wrong mirrors and crashed; the pairing now goes by trade id. The first five rows printed the same numbers
+  before and after.
+
+## What cycle 27 starts from
+- H0188's family is closed for good: failed 2016-18, failed on 17 other markets. The stack grid's top-5 candidate is
+  the same trade, so no look is recommended on it.
+- Price and time on ES / NQ / YM is exhausted (1,178 tries). The next cycle needs a new kind of input; proposals are
+  with the coordinator (nothing starts before its answer).

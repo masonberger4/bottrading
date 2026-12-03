@@ -52,10 +52,12 @@ def stat(x: pd.Series, dates) -> tuple[float, float, int]:
 
 def score(ev: pd.DataFrame, query: str, rng) -> dict:
     sel = ev.query(query)
-    real, ctrl = sel[sel["ctrl"] == 0], sel[sel["ctrl"] == 1]
+    real = sel[sel["ctrl"] == 0]
+    mirror = ev[ev["ctrl"] == 1].set_index(["sym", "zid"])["net"]            # the mirror of each real trade, by its id (a query on
+    key = pd.MultiIndex.from_frame(real[["sym", "zid"]])                    # `dir` must not pick the mirrors of the other side)
+    ctrl = pd.DataFrame({"net": mirror.reindex(key).to_numpy()})
     m, se, nd = stat(real["net"], real["cdate"].values)
-    diff = (real.set_index(["sym", "zid"])["net"] - ctrl.set_index(["sym", "zid"])["net"])
-    dm, dse, _ = stat(diff.reset_index(drop=True), real["cdate"].values)
+    dm, dse, _ = stat(pd.Series(real["net"].to_numpy() - ctrl["net"].to_numpy()), real["cdate"].values)
     day = real.groupby("cdate")["net"].sum().sort_index()
     cum = day.cumsum()
     flips = rng.choice([-1.0, 1.0], size=(N_PERM, len(day)))
