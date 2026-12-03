@@ -1,0 +1,411 @@
+{
+ "batch": "c36_ote_ny_xmkt.json",
+ "period": [
+  "2019-01-01",
+  "2022-12-31"
+ ],
+ "split_year": 2020,
+ "markets": [
+  "AUDUSD",
+  "EURUSD",
+  "GBPUSD",
+  "USDCAD",
+  "USDJPY",
+  "WTIUSD"
+ ],
+ "rows": [
+  {
+   "name": "New York OTE in ICT's order, 61.8% limit 08:30-11:00, scale-out (r_i)",
+   "role": "primary",
+   "query": "type == 'f618' and tf == 'ny'",
+   "outcome": "r_i",
+   "trades": 3976,
+   "dates": 988,
+   "r_net": -0.1523,
+   "t": -4.43,
+   "se": 0.0344,
+   "r_gross": -0.0364,
+   "r_2x": -0.2683,
+   "r_mirror": -0.085,
+   "t_vs_mirror": -1.22,
+   "p_flip": 1.0,
+   "r_2016_18": -0.1543,
+   "r_2019_22": -0.1506,
+   "mkts_pos": "0/6",
+   "r_mkt_equal": -0.1433,
+   "groups_pos": "0/2",
+   "yrs_pos": "0/4",
+   "usd_1k": -605693,
+   "dd_1k": -623814,
+   "win_share": 0.271,
+   "by_market": {
+    "AUDUSD": -0.2285,
+    "EURUSD": -0.0183,
+    "GBPUSD": -0.0347,
+    "USDCAD": -0.189,
+    "USDJPY": -0.1026,
+    "WTIUSD": -0.2866
+   },
+   "by_group": {
+    "energy": -0.2866,
+    "fx": -0.1169
+   },
+   "by_year": {
+    "2019": -0.1297,
+    "2020": -0.1756,
+    "2021": -0.1349,
+    "2022": -0.1649
+   }
+  },
+  {
+   "name": "same fills, all out at the leg's end (r_a)",
+   "role": "secondary",
+   "query": "type == 'f618' and tf == 'ny'",
+   "outcome": "r_a",
+   "trades": 3976,
+   "dates": 988,
+   "r_net": -0.1662,
+   "t": -7.94,
+   "se": 0.0209,
+   "r_gross": -0.0502,
+   "r_2x": -0.2822,
+   "r_mirror": -0.0921,
+   "t_vs_mirror": -1.92,
+   "p_flip": 1.0,
+   "r_2016_18": -0.1698,
+   "r_2019_22": -0.1632,
+   "mkts_pos": "0/6",
+   "r_mkt_equal": -0.1662,
+   "groups_pos": "0/2",
+   "yrs_pos": "0/4",
+   "usd_1k": -660804,
+   "dd_1k": -679906,
+   "win_share": 0.371,
+   "by_market": {
+    "AUDUSD": -0.2052,
+    "EURUSD": -0.123,
+    "GBPUSD": -0.1454,
+    "USDCAD": -0.1873,
+    "USDJPY": -0.1736,
+    "WTIUSD": -0.1628
+   },
+   "by_group": {
+    "energy": -0.1628,
+    "fx": -0.1671
+   },
+   "by_year": {
+    "2019": -0.1277,
+    "2020": -0.2062,
+    "2021": -0.1908,
+    "2022": -0.1381
+   }
+  },
+  {
+   "name": "same fills, stop to half risk then entry (r_j)",
+   "role": "secondary",
+   "query": "type == 'f618' and tf == 'ny'",
+   "outcome": "r_j",
+   "trades": 3976,
+   "dates": 988,
+   "r_net": -0.1493,
+   "t": -4.26,
+   "se": 0.035,
+   "r_gross": -0.0333,
+   "r_2x": -0.2652,
+   "r_mirror": -0.0768,
+   "t_vs_mirror": -1.28,
+   "p_flip": 1.0,
+   "r_2016_18": -0.1536,
+   "r_2019_22": -0.1456,
+   "mkts_pos": "0/6",
+   "r_mkt_equal": -0.1396,
+   "groups_pos": "0/2",
+   "yrs_pos": "0/4",
+   "usd_1k": -593433,
+   "dd_1k": -619670,
+   "win_share": 0.271,
+   "by_market": {
+    "AUDUSD": -0.2275,
+    "EURUSD": -0.0156,
+    "GBPUSD": -0.0262,
+    "USDCAD": -0.1728,
+    "USDJPY": -0.0971,
+    "WTIUSD": -0.2984
+   },
+   "by_group": {
+    "energy": -0.2984,
+    "fx": -0.1098
+   },
+   "by_year": {
+    "2019": -0.1261,
+    "2020": -0.1774,
+    "2021": -0.1375,
+    "2022": -0.1529
+   }
+  },
+  {
+   "name": "filled 11:00-13:30 (r_i)",
+   "role": "placebo",
+   "query": "type == 'f618' and tf == 'late'",
+   "outcome": "r_i",
+   "trades": 2102,
+   "dates": 852,
+   "r_net": -0.1582,
+   "t": -4.0,
+   "se": 0.0395,
+   "r_gross": -0.0394,
+   "r_2x": -0.2769,
+   "r_mirror": -0.1014,
+   "t_vs_mirror": -0.83,
+   "p_flip": 1.0,
+   "r_2016_18": -0.18,
+   "r_2019_22": -0.1392,
+   "mkts_pos": "0/6",
+   "r_mkt_equal": -0.1465,
+   "groups_pos": "0/2",
+   "yrs_pos": "0/4",
+   "usd_1k": -332439,
+   "dd_1k": -337517,
+   "win_share": 0.305,
+   "by_market": {
+    "AUDUSD": -0.2802,
+    "EURUSD": -0.1004,
+    "GBPUSD": -0.095,
+    "USDCAD": -0.1275,
+    "USDJPY": -0.0741,
+    "WTIUSD": -0.2016
+   },
+   "by_group": {
+    "energy": -0.2016,
+    "fx": -0.1423
+   },
+   "by_year": {
+    "2019": -0.2419,
+    "2020": -0.1269,
+    "2021": -0.1207,
+    "2022": -0.1527
+   }
+  },
+  {
+   "name": "limit at 50% (r_i)",
+   "role": "placebo",
+   "query": "type == 'f500' and tf == 'ny'",
+   "outcome": "r_i",
+   "trades": 4341,
+   "dates": 997,
+   "r_net": -0.1143,
+   "t": -3.69,
+   "se": 0.031,
+   "r_gross": -0.0266,
+   "r_2x": -0.2019,
+   "r_mirror": -0.021,
+   "t_vs_mirror": -1.82,
+   "p_flip": 1.0,
+   "r_2016_18": -0.1175,
+   "r_2019_22": -0.1116,
+   "mkts_pos": "0/6",
+   "r_mkt_equal": -0.1049,
+   "groups_pos": "0/2",
+   "yrs_pos": "0/4",
+   "usd_1k": -496030,
+   "dd_1k": -496030,
+   "win_share": 0.339,
+   "by_market": {
+    "AUDUSD": -0.1444,
+    "EURUSD": -0.0401,
+    "GBPUSD": -0.0175,
+    "USDCAD": -0.2195,
+    "USDJPY": -0.0021,
+    "WTIUSD": -0.2059
+   },
+   "by_group": {
+    "energy": -0.2059,
+    "fx": -0.0906
+   },
+   "by_year": {
+    "2019": -0.1021,
+    "2020": -0.1306,
+    "2021": -0.0879,
+    "2022": -0.1338
+   }
+  },
+  {
+   "name": "limit at 38.2% (r_i)",
+   "role": "placebo",
+   "query": "type == 'f382' and tf == 'ny'",
+   "outcome": "r_i",
+   "trades": 4653,
+   "dates": 994,
+   "r_net": -0.0813,
+   "t": -2.99,
+   "se": 0.0272,
+   "r_gross": -0.0125,
+   "r_2x": -0.1502,
+   "r_mirror": -0.0559,
+   "t_vs_mirror": -0.54,
+   "p_flip": 0.9988,
+   "r_2016_18": -0.0738,
+   "r_2019_22": -0.0876,
+   "mkts_pos": "0/6",
+   "r_mkt_equal": -0.0774,
+   "groups_pos": "0/2",
+   "yrs_pos": "0/4",
+   "usd_1k": -378388,
+   "dd_1k": -385594,
+   "win_share": 0.4,
+   "by_market": {
+    "AUDUSD": -0.1339,
+    "EURUSD": -0.0306,
+    "GBPUSD": -0.0538,
+    "USDCAD": -0.1314,
+    "USDJPY": -0.004,
+    "WTIUSD": -0.1106
+   },
+   "by_group": {
+    "energy": -0.1106,
+    "fx": -0.074
+   },
+   "by_year": {
+    "2019": -0.0423,
+    "2020": -0.1024,
+    "2021": -0.045,
+    "2022": -0.1294
+   }
+  },
+  {
+   "name": "FX pairs only (r_i)",
+   "role": "secondary",
+   "query": "type == 'f618' and tf == 'ny' and group == 'fx'",
+   "outcome": "r_i",
+   "trades": 3145,
+   "dates": 927,
+   "r_net": -0.1169,
+   "t": -2.93,
+   "se": 0.0399,
+   "r_gross": 0.008,
+   "r_2x": -0.2418,
+   "r_mirror": -0.1175,
+   "t_vs_mirror": 0.01,
+   "p_flip": 0.9976,
+   "r_2016_18": -0.1191,
+   "r_2019_22": -0.115,
+   "mkts_pos": "0/5",
+   "r_mkt_equal": -0.1146,
+   "groups_pos": "0/1",
+   "yrs_pos": "0/4",
+   "usd_1k": -367567,
+   "dd_1k": -402601,
+   "win_share": 0.279,
+   "by_market": {
+    "AUDUSD": -0.2285,
+    "EURUSD": -0.0183,
+    "GBPUSD": -0.0347,
+    "USDCAD": -0.189,
+    "USDJPY": -0.1026
+   },
+   "by_group": {
+    "fx": -0.1169
+   },
+   "by_year": {
+    "2019": -0.0694,
+    "2020": -0.158,
+    "2021": -0.1198,
+    "2022": -0.1107
+   }
+  },
+  {
+   "name": "form A only: the level was run first (r_i)",
+   "role": "secondary",
+   "query": "type == 'f618' and tf == 'ny' and form == 'A'",
+   "outcome": "r_i",
+   "trades": 2536,
+   "dates": 880,
+   "r_net": -0.1729,
+   "t": -3.86,
+   "se": 0.0448,
+   "r_gross": -0.0558,
+   "r_2x": -0.29,
+   "r_mirror": -0.0418,
+   "t_vs_mirror": -1.82,
+   "p_flip": 0.9998,
+   "r_2016_18": -0.163,
+   "r_2019_22": -0.1813,
+   "mkts_pos": "0/6",
+   "r_mkt_equal": -0.1616,
+   "groups_pos": "0/2",
+   "yrs_pos": "0/4",
+   "usd_1k": -438395,
+   "dd_1k": -454191,
+   "win_share": 0.262,
+   "by_market": {
+    "AUDUSD": -0.2461,
+    "EURUSD": -0.0976,
+    "GBPUSD": -0.0336,
+    "USDCAD": -0.1679,
+    "USDJPY": -0.0976,
+    "WTIUSD": -0.3269
+   },
+   "by_group": {
+    "energy": -0.3269,
+    "fx": -0.1313
+   },
+   "by_year": {
+    "2019": -0.1912,
+    "2020": -0.1391,
+    "2021": -0.1531,
+    "2022": -0.2061
+   }
+  },
+  {
+   "name": "form B only: the level is still the draw (r_i)",
+   "role": "secondary",
+   "query": "type == 'f618' and tf == 'ny' and form == 'B'",
+   "outcome": "r_i",
+   "trades": 1440,
+   "dates": 692,
+   "r_net": -0.1162,
+   "t": -2.3,
+   "se": 0.0505,
+   "r_gross": -0.0022,
+   "r_2x": -0.2302,
+   "r_mirror": -0.161,
+   "t_vs_mirror": 0.54,
+   "p_flip": 0.9892,
+   "r_2016_18": -0.1388,
+   "r_2019_22": -0.0972,
+   "mkts_pos": "1/6",
+   "r_mkt_equal": -0.1094,
+   "groups_pos": "0/2",
+   "yrs_pos": "0/4",
+   "usd_1k": -167299,
+   "dd_1k": -194420,
+   "win_share": 0.287,
+   "by_market": {
+    "AUDUSD": -0.1931,
+    "EURUSD": 0.1175,
+    "GBPUSD": -0.0367,
+    "USDCAD": -0.2218,
+    "USDJPY": -0.1103,
+    "WTIUSD": -0.2122
+   },
+   "by_group": {
+    "energy": -0.2122,
+    "fx": -0.0918
+   },
+   "by_year": {
+    "2019": -0.0239,
+    "2020": -0.243,
+    "2021": -0.1047,
+    "2022": -0.0901
+   }
+  }
+ ],
+ "verdict": "does not hold",
+ "checks": [
+  "NOT MET: net R above zero with t at least 2.0",
+  "NOT MET: beats the mirrored trade at t 2.0",
+  "NOT MET: positive in the early and in the late years",
+  "NOT MET: positive on at least 4 markets and 2 groups",
+  "NOT MET: positive at twice the costs"
+ ]
+}

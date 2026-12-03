@@ -28,14 +28,26 @@ PERIOD = ("2016-01-01", "2022-12-31")
 N_PERM, SEED = 5000, 26
 
 
-def load() -> pd.DataFrame:
-    ev = pd.concat([pd.read_parquet(X.OUT / f"events_{s}.parquet") for s in XD.SYMS if (X.OUT / f"events_{s}.parquet").exists()],
+def load(folder: Path = X.OUT, syms=None, period=PERIOD) -> pd.DataFrame:
+    """Rows of a cross-market table. Default = the D48 table; a batch may name another folder, market list and period (D58)."""
+    ev = pd.concat([pd.read_parquet(folder / f"events_{s}.parquet") for s in (syms or XD.SYMS) if (folder / f"events_{s}.parquet").exists()],
                    ignore_index=True)
-    ev = ev[(ev["date"] >= PERIOD[0]) & (ev["date"] <= PERIOD[1])].copy()
-    assert not ev["sym"].isin(X.FUT).any() and ev["date"].max() <= pd.Timestamp(PERIOD[1])
-    ev["net"] = ev["r"] - ev["cost"]
+    ev = ev[(ev["date"] >= period[0]) & (ev["date"] <= period[1])].copy()
+    assert not ev["sym"].isin(X.FUT).any() and ev["date"].max() <= pd.Timestamp(period[1])
+    if "r" in ev.columns:
+        ev["net"] = ev["r"] - ev["cost"]
     ev["year"] = ev["date"].dt.year
     ev["cdate"] = ev["ts"].dt.tz_localize(None).dt.normalize()          # calendar date of the entry (02:00-15:30 New York)
+    return ev
+
+
+def with_outcome(ev: pd.DataFrame, outcome: str, cost: str) -> pd.DataFrame:
+    """The table with `r`, `cost` and `net` taken from the named outcome and cost columns (D58: tables with several exits)."""
+    if outcome == "r" and cost == "cost":
+        return ev
+    ev = ev.copy()
+    ev["r"], ev["cost"] = ev[outcome], ev[cost]
+    ev["net"] = ev["r"] - ev["cost"]
     return ev
 
 
@@ -50,7 +62,7 @@ def stat(x: pd.Series, dates) -> tuple[float, float, int]:
     return m, float(np.sqrt((infl ** 2).sum())), int(len(infl))
 
 
-def score(ev: pd.DataFrame, query: str, rng) -> dict:
+def score(ev: pd.DataFrame, query: str, rng, split_year: int = 2018) -> dict:
     sel = ev.query(query)
     real = sel[sel["ctrl"] == 0]
     mirror = ev[ev["ctrl"] == 1].set_index(["sym", "zid"])["net"]            # the mirror of each real trade, by its id (a query on
@@ -62,7 +74,7 @@ def score(ev: pd.DataFrame, query: str, rng) -> dict:
     cum = day.cumsum()
     flips = rng.choice([-1.0, 1.0], size=(N_PERM, len(day)))
     by = lambda col: {str(k): round(float(v), 4) for k, v in real.groupby(col)["net"].mean().items()}   # noqa: E731
-    early, late = real[real["year"] <= 2018]["net"], real[real["year"] >= 2019]["net"]
+    early, late = real[real["year"] <= split_year]["net"], real[real["year"] > split_year]["net"]
     bm = real.groupby("sym")["net"].mean()
     return dict(trades=len(real), dates=nd, r_net=round(m, 4), t=round(m / se, 2) if se else 0.0, se=round(se, 4),
                 r_gross=round(float(real["r"].mean()), 4) if len(real) else 0.0,
@@ -84,8 +96,8 @@ def verdict(p: dict, rule: dict) -> tuple[str, list[str]]:
     checks = {
         f"net R above zero with t at least {rule['t_min']}": p["r_net"] > 0 and p["t"] >= rule["t_min"],
         f"beats the mirrored trade at t {rule['t_mirror_min']}": p["t_vs_mirror"] >= rule["t_mirror_min"],
-        "positive in 2016-18 and in 2019-22": (p["r_2016_18"] or 0) > 0 and (p["r_2019_22"] or 0) > 0,
-        f"positive on at least {rule['mkts_min']} markets and {rule['groups_min']} of 3 groups": mk[0] >= rule["mkts_min"] and gp[0] >= rule["groups_min"],
+        "positive in the early and in the late years": (p["r_2016_18"] or 0) > 0 and (p["r_2019_22"] or 0) > 0,
+        f"positive on at least {rule['mkts_min']} markets and {rule['groups_min']} groups": mk[0] >= rule["mkts_min"] and gp[0] >= rule["groups_min"],
         "positive at twice the costs": p["r_2x"] > 0,
     }
     lines = [f"{'MET' if ok else 'NOT MET'}: {k}" for k, ok in checks.items()]
@@ -106,10 +118,14 @@ def main(argv: list[str]) -> None:
     control = "--control" in argv
     path = [a for a in argv if not a.startswith("--")][0]
     batch = json.loads(Path(path).read_text())
-    ev = load()
+    period = tuple(batch.get("period", PERIOD))
+    ev0 = load(X.OUT.parent / batch["folder"] if batch.get("folder") else X.OUT, batch.get("markets"), period)
+    split = int(batch.get("split_year", 2018))               # the two halves of rule 3; keys r_2016_18 / r_2019_22 = early / late
+    pick = lambda row: with_outcome(ev0, row.get("outcome", "r"), row.get("cost", "cost"))   # noqa: E731
     rng = np.random.default_rng(SEED)
     if control:
         for row in batch["rows"]:
+            ev = pick(row)
             sel = ev.query(row["query"])
             real = sel[sel["ctrl"] == 0]
             _, se, nd = stat(real["net"], real["cdate"].values)
@@ -118,12 +134,12 @@ def main(argv: list[str]) -> None:
         return
     if not committed(path):
         sys.exit("the batch file is not committed exactly as it stands: commit and push it before scoring (pre-registration)")
-    res = {"batch": Path(path).name, "period": PERIOD, "markets": sorted(ev["sym"].unique()), "rows": []}
+    res = {"batch": Path(path).name, "period": period, "split_year": split, "markets": sorted(ev0["sym"].unique()), "rows": []}
     for row in batch["rows"]:
-        r = score(ev, row["query"], rng)
-        res["rows"].append({"name": row["name"], "role": row["role"], "query": row["query"], **r})
+        r = score(pick(row), row["query"], rng, split)
+        res["rows"].append({"name": row["name"], "role": row["role"], "query": row["query"], "outcome": row.get("outcome", "r"), **r})
         print(f"{row['role']:9s} {row['name'][:58]:58s} n {r['trades']:6d} R {r['r_net']:+.3f} t {r['t']:+.2f} mirror t {r['t_vs_mirror']:+.2f} "
-              f"16-18 {r['r_2016_18']} 19-22 {r['r_2019_22']} mk {r['mkts_pos']} gr {r['groups_pos']} yr {r['yrs_pos']} 2x {r['r_2x']:+.3f} "
+              f"early {r['r_2016_18']} late {r['r_2019_22']} mk {r['mkts_pos']} gr {r['groups_pos']} yr {r['yrs_pos']} 2x {r['r_2x']:+.3f} "
               f"p {r['p_flip']} ${r['usd_1k']:,} dd ${r['dd_1k']:,}", flush=True)
     prim = next(r for r in res["rows"] if r["role"] == "primary")
     res["verdict"], res["checks"] = verdict(prim, batch["rule"])

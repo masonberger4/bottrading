@@ -1005,8 +1005,54 @@ the first partial, `r_j` stop to half risk then entry. Pre-registered 4f3af73, r
 - Decision: the regime label and the -0.5 level are dropped as context columns; the mid-gap table loses most of its
   case (the review's own rule) and moves to the end of the queue.
 
-## What cycle 35 starts from
-Queue in the coordinator's order: `/mnt/project-files/memory/scratch/loop_part10/queue.md` (`ote_ny` with tick-through fills first, then the same on HistData FX / WTI,
-then the Charter "level, run, body close" table). The `chain.py` machinery (pools fixed before the window, `run_chain`,
+## Cycles 35-36 (2026-12-03, part 11): ICT's New York OTE as one ordered event, table `ote_ny` (D58) — nothing
+Previous day's high / low, a 5m displacement leg, a 61.8% limit filled 08:30-11:00 a tick through, stop beyond the
+origin, scale-out at the projections. Pre-registered 5a4e70a (+ 735b10c, the reviewer's bid-bar condition), reviewer
+part 4 cleared the builder (1,966 mirrored days, 0 changed) before any score.
+
+Cycle 35, ES / NQ / YM 2019-22, low power (H1228-33):
+
+| row | fills | net R | t | vs mirrored | markets | years | $ at $1k | DD |
+|---|---|---|---|---|---|---|---|---|
+| the model, scale-out (r_i) | 2,436 | -0.065 | -1.3 | -0.8 | 0/3 | 0/4 | -$159k | $207k |
+| same fills, all out at the leg's end (r_a) | 2,436 | -0.087 | -3.0 | -1.4 | 0/3 | 0/4 | -$211k | $216k |
+| same fills, stop to half risk (r_j) | 2,436 | -0.049 | -1.0 | -0.7 | 0/3 | 1/4 | -$119k | $188k |
+| PLACEBO filled 11:00-13:30 | 1,786 | -0.104 | -1.9 | -0.6 | 0/3 | 1/4 | -$185k | $228k |
+| PLACEBO limit at 50% | 2,682 | -0.022 | -0.5 | -1.0 | 1/3 | 1/4 | -$60k | $121k |
+| PLACEBO limit at 38.2% | 2,867 | +0.019 | +0.5 | +0.1 | 3/3 | 2/4 | +$56k | $57k |
+
+Cycle 36, AUDUSD EURUSD GBPUSD USDCAD USDJPY WTIUSD 2019-22, one primary row at t 2.0, off the ledger
+(`results/c36_ote_ny_xmkt_result.json`). VERDICT: does not hold, none of the five conditions met.
+
+| row | fills | net R | t | vs mirrored | markets | $ at $1k | DD |
+|---|---|---|---|---|---|---|---|
+| PRIMARY the model (r_i) | 3,976 | -0.152 | -4.4 | -1.2 | 0/6 | -$606k | $624k |
+| all out at the leg's end (r_a) | 3,976 | -0.166 | -7.9 | -1.9 | 0/6 | -$661k | $680k |
+| stop to half risk (r_j) | 3,976 | -0.149 | -4.3 | -1.3 | 0/6 | -$593k | $620k |
+| PLACEBO filled 11:00-13:30 | 2,102 | -0.158 | -4.0 | -0.8 | 0/6 | -$332k | $338k |
+| PLACEBO limit at 50% | 4,341 | -0.114 | -3.7 | -1.8 | 0/6 | -$496k | $496k |
+| PLACEBO limit at 38.2% | 4,653 | -0.081 | -3.0 | -0.5 | 0/6 | -$378k | $386k |
+| FX only | 3,145 | -0.117 | -2.9 | 0.0 | 0/5 | -$368k | $403k |
+| form A (level run first) | 2,536 | -0.173 | -3.9 | -1.8 | 0/6 | -$438k | $454k |
+| form B (level still the draw) | 1,440 | -0.116 | -2.3 | +0.5 | 1/6 | -$167k | $194k |
+
+- The ordered model loses on all nine markets and every year. On FX and WTI it is -0.036 R before costs and pays
+  0.11 R (stops of about 0.09% of price against a spread near 0.01%); it wins 27% of the time. By market: EURUSD
+  -0.02, GBPUSD -0.03, USDJPY -0.10, USDCAD -0.19, AUDUSD -0.23, WTI -0.29.
+- The placebos are not worse than the model. The shallower the limit the better the row (38.2% > 50% > 61.8% on both
+  market sets): the opposite of "62% is the entry". The 08:30-11:00 window is a little better than 11:00-13:30 on the
+  futures (-0.065 against -0.104, not significant) and the same on FX.
+- Exit: the scale-out is again less bad than all out at the leg's end, and is not the difference between losing and
+  winning.
+- The bid-bar condition did not come into play (the primary does not hold).
+- Count: N 1,331 on the ledger plus 2 off-ledger cross-market primaries (c26, c36).
+- Standing after cycles 17, 23, 24, 28, 33-36: every rule-picked form of the OTE entry tested loses after costs
+  (any leg, named ranges, swing, ICT's exit, ICT's level + window + order, his own markets). What is NOT tested is the
+  leg chosen by eye on his charts (the review's caveat), his wider round-pip stops (P3) and the displacement filter
+  (P4; columns `leg_bars`, `body_share` are in the table, unscored). P3 / P4 are layers on a base that loses 0.07 to
+  0.15 R: by D23 they are not run.
+
+## What cycle 37 starts from
+Queue in the coordinator's order: `/mnt/project-files/memory/scratch/loop_part10/queue.md` (the OTE items are done; next the Charter "level, run, body close" table). The `chain.py` machinery (pools fixed before the window, `run_chain`,
 `sim_steps`, `--power`, `--pnet`, the reviewer's mirror tests in `/mnt/project-files/mentorship/loop/review/`) is the
 base for the Core Content morning model, the 2025 opening-range preset and the Charter table.
