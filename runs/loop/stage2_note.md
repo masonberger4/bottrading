@@ -924,3 +924,47 @@ Batch `c32_m2022son_engine.json` (pre-registered 975be2e, low power). H1209: the
 `t1_fixed_all`, `no_trade_after_win`, AM trades: 9 trades on 9 days, -0.77 R a trade, t -2.8, -$6.9k, 0 of 3 markets.
 Same limit as cycle 30: the engine makes almost no morning trade under these switches, so this says nothing about the
 5-point exit. The loop form is chain row A6 (cycle 31). N = 1,307.
+
+## Cycle 31 (2026-12-03, part 10): ICT's 2022 model as one chained event. Nothing; the chain earns about its costs
+Batch `c31_chain.json` (D55 / D56, table `chain` from `chain.py`), 12 counted rows, labelled low power before scoring
+(the planted control fails on the table: t 2.8 against 4.12), so every row is fail-only and only A2, P2 and G1 had the
+300 days to pass anyway. Pre-registration 9c5547c, fixed at 189594f after the reviewer found a fill-before-the-break
+look-ahead (about a fifth of fills; nothing had been scored), low-power label e32f22d, reviewer cleared it at 189594f.
+ES / NQ / YM 2019-22, ICT's stop (a tick above the swing high), costs $5 a side. N = 1,319.
+
+| row | what | trades | days | net R | t | vs mirrored | gross R | cost R | $ at $1k | DD | p_net |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| H1210 A1 | full chain: 15m pool run against the weekly bias, 1m shift, its gap, target past the day's 50%, stop steps, calendar | 348 | 268 | +0.006 | 0.1 | 1.0 | +0.064 | 0.058 | +2.0k | 20.0k | 0.46 |
+| H1211 A2 | no bias, no calendar, first side run | 680 | 486 | -0.062 | -0.9 | 0.4 | 0.000 | 0.062 | -42.0k | 62.6k | 0.81 |
+| H1212 A3 | bias = previous day's candle | 346 | 262 | +0.075 | 0.7 | 1.9 | +0.132 | 0.056 | +26.0k | 21.6k | 0.23 |
+| H1213 A4 | A1, exit at the first pool past 50% of entry-to-draw | 215 | 168 | -0.131 | -0.9 | -0.8 | | | -28.2k | 54.8k | 0.82 |
+| H1214 A5 | A1 without the stop steps | 348 | 268 | -0.029 | -0.3 | 0.7 | +0.029 | 0.058 | -10.0k | 32.0k | 0.61 |
+| H1215 A6 | A1 with the flat 5-point exit (son's model) | 100 | 82 | -0.196 | -1.6 | -1.0 | | | -19.6k | 28.6k | 0.94 |
+| H1216 A7 | A1, target-side pool untouched since midnight | 211 | 166 | -0.084 | -0.7 | 0.3 | | | -17.7k | 34.4k | 0.73 |
+| H1217 B1 | 2023 pool order, target the range's other side | 103 | 87 | -0.175 | -1.0 | -0.4 | | | -18.0k | 26.8k | 0.85 |
+| H1218 C1 | PM: lunch range run against the bias, target its other side | 199 | 152 | +0.092 | 0.5 | 0.8 | +0.177 | 0.085 | +18.4k | 22.4k | 0.30 |
+| H1219 P1 | PLACEBO: made-up level instead of a pool | 161 | 135 | -0.234 | -1.7 | -0.3 | | | -37.6k | 44.1k | 0.96 |
+| H1220 P2 | PLACEBO: pool run and gap, no shift required | 532 | 373 | -0.004 | 0.0 | 1.9 | +0.079 | 0.082 | -1.9k | 46.1k | 0.51 |
+| H1221 G1 | A2's fills with the plain trade (0.20% stop, 2R) | 693 | 494 | -0.042 | -0.8 | 0.0 | | | -29.4k | 56.7k | 0.77 |
+
+- No row is near t 2, none would be pass or keep. The full chain (A1) makes +0.06 R before costs and pays 0.06 R: flat.
+  It wins 27% of the time at a median target of 3.3 R (202 full stops, 45 stepped stops, 65 targets, 36 time exits).
+- The chain against its placebos: A1 +0.006 R, no-shift placebo P2 -0.004 R (same gross edge, +0.08 R), made-up level
+  P1 -0.23 R (t -1.7, 161 trades; on 83% of P1's rows the real pool was also run that morning on that side, so P1 is
+  mostly "the same morning, entered off the wrong level"). So the pool matters a little, the structure shift adds
+  nothing measurable, and neither is distinguishable from zero at this sample.
+- Bias: with no bias (A2) the gross edge is exactly zero; the weekly stand-in gives +0.06 R gross, the previous day's
+  candle +0.13 R gross (t 0.7 net, 1.9 against the mirrored trade). Direction is where whatever edge exists sits, as in
+  every earlier table, and it is still inside noise.
+- Exits: the stop steps help a little (A1 +0.006 against A5 -0.029, not significant). The 5-point exit (A6) and the
+  entry-to-draw exit (A4) are worse. No A1 trade has a stop under 4 ticks, so tiny stops are not driving the costs.
+- Power: A1 could have shown +0.21 R a trade at t 2. An edge of the size seen (+0.01 to +0.08 R net) would need
+  roughly 10 to 30 times the trades: more markets (the HistData set) rather than more rules.
+- Not tested here and still open from the reviews: the old-gap trigger, heavy_day, the PM fast-lunch entry, the
+  consolidation-day last hour, the fixed 30-minute opening ranges (2025 Lectures), the two-gap and opposing-array rules.
+
+## What cycle 33 starts from
+Queue in the coordinator's order: `/mnt/project-files/memory/scratch/loop_part10/queue.md` (OTE scale-out re-score first,
+then the Charter "level, run, body close" table). The `chain.py` machinery (pools fixed before the window, `run_chain`,
+`sim_steps`, `--power`, `--pnet`, the reviewer's mirror tests in `/mnt/project-files/mentorship/loop/review/`) is the
+base for the Core Content morning model, the 2025 opening-range preset and the Charter table.
