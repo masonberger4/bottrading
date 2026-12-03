@@ -1,0 +1,121 @@
+{
+ "cycle": 44,
+ "stage": 2,
+ "table": "exitsw",
+ "plant_share": 0.1,
+ "design": "D64",
+ "written": "2026-12-03 04:42 UTC, AFTER the path study (runs/loop/exitpath.py --study; its full print is committed with this batch as runs/loop/results/exitpath_study_2019_22.txt) and BEFORE any switch was scored in any period. The study is on 2019-22 outcomes, so the switch parameters are chosen with sight of that period: it shows, at minutes 5 to 240 and in every band of open profit, that the plain trade went on to make MORE than getting out at that minute (hold minus out +0.03 to +0.36 R in 47 of 48 cells; the one negative cell is minute 30 with the close under -0.75 R, -0.05 R, t -1.0), that 56% of the target winners had a 1m close through the array first, and that trades which reach +1 R and come back to the entry still end at +0.11 R. So the expected result, written down before scoring, is that every switch below LOSES against the plain trade on 2019-22. e01 is the single most favourable cell of the study; the others are one or two fixed settings per tell Mase named. Nothing from 2016-18 was looked at for this batch before the push.",
+ "measures": "Outcome columns r_e01 to r_e10 in /mnt/project-files/mentorship/loop/exitsw/exits_{SYM}.parquet (liq rows copied row for row; cycle.load_events joins the file, D57; gates.cost_col gives them cost_b, which is right: one round trip, the plain trade's position size, R in units of the plain 0.20% stop). Built for 2016-22 only: the 2023-26 rows are blank on purpose, so no holdout outcome exists for these switches. Simulator rules in exitpath.py's docstring: stop first in a bar, a moved stop is live from the next bar and fills at the open if gapped through, time and close-through exits fill at that 1m close, no extra slippage. The plain trade is reproduced to 2e-13 on all 46,388 rows. parent is left empty (D40 skip, as c41). The random-level control rows carry the same switch outcomes, so the ledger's t_vs_ctrl columns are filled.",
+ "pass_rule": "The ledger row (gate 1 on the switch's own net R) is NOT the evidence: H0188 is +0.157 R on these trades, so nine switches that change little will show a positive row. A switch 'works' only if, on the same 12,436 trades, its net R minus the plain trade's is at least +0.02 R with a day-clustered paired t of at least 2 (exitpath.py --score, run by this thread after the reviewer's go and reported with the rows), AND its drawdown at $1k risk is not worse than the plain trade's. A switch that lowers the mean but cuts the drawdown by a quarter or more is reported as 'smoother, not better' and is not a candidate. A switch that works on 2019-22 is a candidate only if its paired difference is also positive on 2016-18 (exitpath.py --diagnose, run after scoring; 2016-18 is burned for H0188, diagnosis only). No 2023-26 look. 10 counted tries.",
+ "hypotheses": [
+  {
+   "name": "H0188 exit: out at minute 30 if the close is under -0.75 R",
+   "source": "Mase 2026-12-03 04:30 UTC (cmsg_01FAHERC1Lsrg2bYtrKuRHmP859jj2FZfFzRW9HguTazXf): 'Is there a way we can exit losing trades earlier while keeping the winning trades?'. Coordinator: study the path, propose early-exit switches, every candidate counted. Not an ICT rule (his own stop steps were scored in cycles 31 and 33-34).",
+   "parent": "",
+   "query": "tf == '15m' and swept == 1",
+   "outcome": "r_e01",
+   "switch": {
+    "t_min": 30,
+    "t_below": -0.75
+   }
+  },
+  {
+   "name": "H0188 exit: out at minute 30 if the close is under -0.50 R",
+   "source": "Mase 2026-12-03 04:30 UTC (cmsg_01FAHERC1Lsrg2bYtrKuRHmP859jj2FZfFzRW9HguTazXf): 'Is there a way we can exit losing trades earlier while keeping the winning trades?'. Coordinator: study the path, propose early-exit switches, every candidate counted. Not an ICT rule (his own stop steps were scored in cycles 31 and 33-34).",
+   "parent": "",
+   "query": "tf == '15m' and swept == 1",
+   "outcome": "r_e02",
+   "switch": {
+    "t_min": 30,
+    "t_below": -0.5
+   }
+  },
+  {
+   "name": "H0188 exit: out at minute 30 if the best price so far is under +0.10 R",
+   "source": "Mase 2026-12-03 04:30 UTC (cmsg_01FAHERC1Lsrg2bYtrKuRHmP859jj2FZfFzRW9HguTazXf): 'Is there a way we can exit losing trades earlier while keeping the winning trades?'. Coordinator: study the path, propose early-exit switches, every candidate counted. Not an ICT rule (his own stop steps were scored in cycles 31 and 33-34).",
+   "parent": "",
+   "query": "tf == '15m' and swept == 1",
+   "outcome": "r_e03",
+   "switch": {
+    "m_min": 30,
+    "m_below": 0.1
+   }
+  },
+  {
+   "name": "H0188 exit: out at minute 60 if the best price so far is under +0.25 R",
+   "source": "Mase 2026-12-03 04:30 UTC (cmsg_01FAHERC1Lsrg2bYtrKuRHmP859jj2FZfFzRW9HguTazXf): 'Is there a way we can exit losing trades earlier while keeping the winning trades?'. Coordinator: study the path, propose early-exit switches, every candidate counted. Not an ICT rule (his own stop steps were scored in cycles 31 and 33-34).",
+   "parent": "",
+   "query": "tf == '15m' and swept == 1",
+   "outcome": "r_e04",
+   "switch": {
+    "m_min": 60,
+    "m_below": 0.25
+   }
+  },
+  {
+   "name": "H0188 exit: out at the first 1m close beyond the array's far edge",
+   "source": "Mase 2026-12-03 04:30 UTC (cmsg_01FAHERC1Lsrg2bYtrKuRHmP859jj2FZfFzRW9HguTazXf): 'Is there a way we can exit losing trades earlier while keeping the winning trades?'. Coordinator: study the path, propose early-exit switches, every candidate counted. Not an ICT rule (his own stop steps were scored in cycles 31 and 33-34).",
+   "parent": "",
+   "query": "tf == '15m' and swept == 1",
+   "outcome": "r_e05",
+   "switch": {
+    "arr": true,
+    "arr_tf": 1
+   }
+  },
+  {
+   "name": "H0188 exit: out at the first 5m close beyond the array's far edge",
+   "source": "Mase 2026-12-03 04:30 UTC (cmsg_01FAHERC1Lsrg2bYtrKuRHmP859jj2FZfFzRW9HguTazXf): 'Is there a way we can exit losing trades earlier while keeping the winning trades?'. Coordinator: study the path, propose early-exit switches, every candidate counted. Not an ICT rule (his own stop steps were scored in cycles 31 and 33-34).",
+   "parent": "",
+   "query": "tf == '15m' and swept == 1",
+   "outcome": "r_e06",
+   "switch": {
+    "arr": true,
+    "arr_tf": 5
+   }
+  },
+  {
+   "name": "H0188 exit: stop to the entry once the trade has been +1.0 R",
+   "source": "Mase 2026-12-03 04:30 UTC (cmsg_01FAHERC1Lsrg2bYtrKuRHmP859jj2FZfFzRW9HguTazXf): 'Is there a way we can exit losing trades earlier while keeping the winning trades?'. Coordinator: study the path, propose early-exit switches, every candidate counted. Not an ICT rule (his own stop steps were scored in cycles 31 and 33-34).",
+   "parent": "",
+   "query": "tf == '15m' and swept == 1",
+   "outcome": "r_e07",
+   "switch": {
+    "be_at": 1.0,
+    "be_to": 0.0
+   }
+  },
+  {
+   "name": "H0188 exit: stop to the entry once the trade has been +1.5 R",
+   "source": "Mase 2026-12-03 04:30 UTC (cmsg_01FAHERC1Lsrg2bYtrKuRHmP859jj2FZfFzRW9HguTazXf): 'Is there a way we can exit losing trades earlier while keeping the winning trades?'. Coordinator: study the path, propose early-exit switches, every candidate counted. Not an ICT rule (his own stop steps were scored in cycles 31 and 33-34).",
+   "parent": "",
+   "query": "tf == '15m' and swept == 1",
+   "outcome": "r_e08",
+   "switch": {
+    "be_at": 1.5,
+    "be_to": 0.0
+   }
+  },
+  {
+   "name": "H0188 exit: stop half as far (0.10%), same position size",
+   "source": "Mase 2026-12-03 04:30 UTC (cmsg_01FAHERC1Lsrg2bYtrKuRHmP859jj2FZfFzRW9HguTazXf): 'Is there a way we can exit losing trades earlier while keeping the winning trades?'. Coordinator: study the path, propose early-exit switches, every candidate counted. Not an ICT rule (his own stop steps were scored in cycles 31 and 33-34).",
+   "parent": "",
+   "query": "tf == '15m' and swept == 1",
+   "outcome": "r_e09",
+   "switch": {
+    "stop": 0.5
+   }
+  },
+  {
+   "name": "H0188 exit: stop tightened to -0.5 R from minute 120",
+   "source": "Mase 2026-12-03 04:30 UTC (cmsg_01FAHERC1Lsrg2bYtrKuRHmP859jj2FZfFzRW9HguTazXf): 'Is there a way we can exit losing trades earlier while keeping the winning trades?'. Coordinator: study the path, propose early-exit switches, every candidate counted. Not an ICT rule (his own stop steps were scored in cycles 31 and 33-34).",
+   "parent": "",
+   "query": "tf == '15m' and swept == 1",
+   "outcome": "r_e10",
+   "switch": {
+    "cut_min": 120,
+    "cut_at": -0.5
+   }
+  }
+ ]
+}
