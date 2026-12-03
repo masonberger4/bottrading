@@ -5,7 +5,7 @@
 2. Laptop folder C:\Users\mason\bottrading only; NEVER C:\Users\mason\X; ict_fetch processes are owned by the download thread only (other threads leave them alone); leave the Silver Bullet paper bot alone; one pytest run at a time, launched detached.
 3. Long work (>30 min): check in and commit+push at least every 30 min; while laptop work runs, verify it is moving every 15 min and update Mase every 30.
 4. No workflows/helper agents unless Mase asks (except build-stage review); short replies.
-5. Models: all threads run on Fable 5.2 at high effort, set as the project default (Mase 2026-12-03 06:59 UTC, as the coordinator relayed to the curator at 07:01 UTC; the curator has not read his message). This replaces "project default Opus 5.5" (Mase 2026-11-05).
+5. Models: all threads run on Fable 5.2 at high effort, set as the project default (Mase 2026-12-03 06:59 UTC in the project chat, cmsg_01FAHERC1Lsrg2bYtrKuRHmP9sotB9CGgrzTZDuNVJSvzH, read by the curator: "Move all current and future threads to fable 5.2 high effort"). This replaces "project default Opus 5.5" (Mase 2026-11-05).
 6. Free downloads pre-approved; paid purchases need Mase's OK in the thread that buys.
 7. "Exactly what ICT says", full detail, experienced-trader version default, most distinct videos wins (experienced version beats the count; ties go to Mase to decide); where ICT uses judgment label it "our interpretation".
 8. Every owner answer is a backtestable switch; defaults first, alternatives as switches.
