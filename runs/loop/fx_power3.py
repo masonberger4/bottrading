@@ -140,6 +140,16 @@ def main() -> None:
         n, rms, si, sc = clustered(sub)
         line(name, n, rms, si, sc, float(np.mean([mean_cost(s, sub[s].index) for s in XD.GROUPS["energy"]])), float("nan"), "no candle-only sign rule with a published size")
 
+    # 5. local trading hours (Breedon and Ranaldo 2013, table 2), only on the longer period. NOT TO BE BUILT: reviewer
+    #    part 7 ruled it already read on 2019-22 by cycle F1's windows (see lane_fx/note_fx.md).
+    if LONG:
+        for a, b, pub in (("02:00", "08:00", {"EURUSD": 8.4, "GBPUSD": 7.1, "USDCHF": 9.5}), ("08:00", "16:00", {"EURUSD": 10.0, "GBPUSD": 9.2, "USDCHF": 8.8})):
+            sub = {s: window_ret(bars[s], a, b) for s in pub}
+            n, rms, si, sc = clustered(sub)
+            c = float(np.mean([mean_cost(s, sub[s].index) for s in pub]))
+            line(f"5 local trading hours, EURUSD GBPUSD USDCHF, {a}-{b}", n, rms, si, sc, c, round(float(np.mean(list(pub.values()))) / 250 * 100, 2),
+                 "Breedon and Ranaldo 2013 table 2, mid quotes 1997-2007; RULED OUT: already read on 2019-22 by F1 (about 0.6 bp before costs)")
+
     # 4. gold / silver ratio, one position a day (long one, short the other: two round trips when it turns)
     g, s = dl["XAUUSD"], dl["XAGUSD"]
     j = g.join(s, lsuffix="_g", rsuffix="_s", how="inner")

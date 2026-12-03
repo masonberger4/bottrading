@@ -181,3 +181,20 @@ Read:
   requirement 3; the power above is at the PUBLISHED size, as the reviewer's rule asks, and at a third of that size the
   power is under 1%. The 08:00-16:00 leg, the no-stop form and the three-pair set were not tried. Also 2005 to
   mid-2007 lies inside the paper's own sample.
+
+### Reviewer part 7's ruling on candidate 5 (2026-12-03 07:09 UTC): RULED OUT, do not re-propose
+- On 2019-22 the local-trading-hours rule is already read in substance by cycle F1's stored windows on the 7 pairs,
+  and unfavourably: `pre_e` (long the dollar, European open to the ECB fix) +0.021 R before costs, -0.014 after;
+  `e_l` (long the dollar, ECB fix to London fix) +0.017 R before costs, so the reverse leg after 08:00 starts negative;
+  `post_l` (short the dollar, London fix to 16:30) -0.008 R before costs, -0.044 after. That is about a fifth of the
+  published 3.3 bp on the first leg and the wrong sign on most of the second, against a 1.5 bp cost.
+- So "positive in each period on its own" is already known to fail for 2019-22. The 96% / 95% power above is at the
+  published size and is NOT an honest figure here: the published-size rule is for rules with no direct reading on our
+  data. No pre-registration on the pooled periods, no D72 row, no confirmatory slot. A 2005-15-only test would be a
+  replication inside and just after the paper's own sample with no period left to check it; advised against.
+- Costs: 2x COST_PCT for 2005-15 is ACCEPTED as the base assumption; every 2005-15 result is also printed at 3x, and
+  "positive at 3x in 2005-15" is part of any pass rule.
+- General rule from this: before quoting published-size power, check every stored table for a window that already
+  reads the candidate on 2019-22 and quote that figure beside it.
+
+Standing after both screens: NO candidate qualifies on 2019-22 or on 2005-15 plus 2019-22. Lane registry 4 rows.
