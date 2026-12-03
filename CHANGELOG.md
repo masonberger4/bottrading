@@ -411,3 +411,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v405 | 2026-12-03 01:27:20Z | dreamer | proposals/dreamer__dream_2026-12-03_loop-part-8.md | proposal | On-resolve dream report | cmsg_01FAHERC1Lsrg2bYtrKuRHmPGGE3fTV1hqDP6q9RzUC4MP | ABSENT -> 1845b00e84 |
 | v406 | 2026-12-03 01:28:12Z | Run memory curator, part 6 | results.md | edit | R16 loop cycles 26 and 27 | PR #175; PR #176 | 5cc7410eb3 -> 8c557d0350 |
 | v407 | 2026-12-03 01:28:17Z | Run memory curator, part 6 | data.md | edit | S5 HistData 1m for other markets | PR #175 | 37a1cf1dd7 -> 1573f5afa0 |
+| v408 | 2026-12-03 01:28:18Z | Run memory curator, part 6 | lessons.md | edit | L6 Databento key is laptop-only | curator check 2026-12-03 01:30 UTC | 8a57c4cc0a -> 53bfbe67b6 |
