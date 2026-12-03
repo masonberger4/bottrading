@@ -16,7 +16,7 @@ from scipy import stats
 from . import wx_data as wd
 
 SOURCE = "NBS"
-LAG_H = {"GFS": 5, "NAM": 4, "NBS": 2}       # hours after the run time before the text is out (rounded up)
+LAG_H = {"GFS": 5, "NAM": 4, "NBS": 3}       # hours after the run time before a run is used (cautious round figure)
 RUN_KEYS = (7, 13, 19, 1)                     # NBS run hours (UTC) that can price day D: 07, 13, 19Z of D-1; 01Z of D
 SD_DAYS, MIN_N = 365, 45                      # trailing window (calendar days) and the minimum errors to trade
 XND_POWER = 0.5                               # spread scales with (run's own spread / its trailing mean) ** this
