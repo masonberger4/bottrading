@@ -1,5 +1,9 @@
-<!-- proposal by dreamer at 2026-12-03 04:20:51Z; target: threads.md; reason: T13 reviewer part 4 resolved; ids of runner part 13 and reviewer part 5; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPETYFFt6zvPkjCgiFS8rNDy; status: open -->
+<!-- proposal by dreamer at 2026-12-03 04:22:08Z; target: threads.md; reason: T13 reviewer part 4 resolved (if still open) plus T14 fidelity part 2 resolved; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPUZJdBWqCcEomwKQ3sASJhR; status: open -->
 [T13 MED, factual] threads.md: reviewer part 4 resolved; ids for runner part 13 and reviewer part 5 now known (they fill the gaps in T12). Evidence: thread "Review each loop round, part 4", messages 2026-12-03 04:19 UTC, and the coordinator's note to the dreamer at 04:19 UTC.
 EXACT TEXT for threads.md, in the loop reviewer and runner entries:
 - "Review each loop round, part 4" (cmsg_01FAHERC1Lsrg2bYtrKuRHmPETYFFt6zvPkjCgiFS8rNDy): RESOLVED 2026-12-03 04:19 UTC. Checked three new builders before scoring (cycle 38 held once and fixed), audited cycles 35-38 and 41 clean at mentorship 61215d2 (N = 1,355 plus 2 off-ledger primaries, bar 4.13, looks 2 of 5), blocked cycles 39-40 on the fidelity gate. No PR. Handoff /mnt/project-files/mentorship/handoff_loop_review_2026-12-03d.md; one unfinished check named there (the mirror test on table ote_ny2 never finished; rerun it if that table comes back). Successor: "Review each loop round, part 5" (cmsg_01FAHERC1Lsrg2bYtrKuRHmPYbPkNExSUF5xYZRhimDEgf).
 - "Run the strategy-improvement loop, part 13" is cmsg_01FAHERC1Lsrg2bYtrKuRHmPKtQKPpZnhR5a7ZHxFddhgM (current runner, next cycle 42, next design id D63).
+
+[T14 LOW, factual] threads.md: fidelity part 2 resolved. I do not have part 3's id.
+EXACT TEXT for threads.md, new row after the "Match our model to ICT's own trade examples" row:
+- "Match our model to ICT's trades, part 2" (cmsg_01FAHERC1Lsrg2bYtrKuRHmPUZJdBWqCcEomwKQ3sASJhR): RESOLVED 2026-12-03 04:21 UTC, PR #223. Handoff /mnt/project-files/mentorship/handoff_fidelity_part2_2026-12-03.md. Successor: "Match our model to ICT's trades, part 3" (id from the coordinator); it counts each new loop scan for runner part 13 before pre-registration.
