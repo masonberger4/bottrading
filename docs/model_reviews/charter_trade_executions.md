@@ -11,16 +11,26 @@ It lists only what the 2022, 2023 and Core Content reviews in this folder do not
   `mentorship/digests/te_charter_draft_rules.md`, the engine (`mentorship/strategy.py` on branch `mentorship`)
   and the loop (`runs/loop/`).
 - Video ids are the note file names (`ch12`, `te62`). Timestamps are video positions from the notes ("~").
-- Quotes of a full clause or more from ch03, ch05, ch26, ch32, ch34, te10, te57, te59, te62, te66 and te67 were
-  checked against the captions in this review (Charter: `data/ict_captions/PLVgHx4Z63paasvEhegIwtiaGalrQphFg3/`,
-  Trade Executions: `data/ict_captions/PLVgHx4Z63paYhYt0DTyeBBxQomkeCEIq1/`). Short quoted phrases and anything
-  marked (note) are the note's wording, not re-checked. te64's captions are a machine back-translation and
-  te61's note has no timestamps.
+- Method: `docs/extraction_method.md` (PR #193). After the first version of this file merged (PR #194), about
+  110 of its timestamps were looked up with `scripts/caption_check.py find` (Charter:
+  `data/ict_captions/PLVgHx4Z63paasvEhegIwtiaGalrQphFg3/`, Trade Executions:
+  `data/ict_captions/PLVgHx4Z63paYhYt0DTyeBBxQomkeCEIq1/`). About 30 were more than two minutes off in the
+  notes and are corrected here; the worst were ch32, ch33, ch28, ch12 and ch04, where the note's times ran to
+  about double the real position. The steps themselves were all found in the captions, except the three marked
+  "not located". Timestamps I did not look up are the notes' own.
+- Quotes of a full clause or more are ICT's spoken words as the captions have them (mis-hearings left in).
+  Short quoted phrases of two or three words, and anything marked "per the note", are the note's wording.
+  te64's captions are a machine back-translation and are not quoted. te61's note has no timestamps.
+- **[words only]**: no frame was read for this review. Every level, candle and price in Part B (the trade table
+  included) comes from what ICT says, not from the chart, and should not be treated as a confirmed level.
+- Scope: Charter numbers are forex pips for the model's own trader type (Models 1, 5, 11, 12 intraday; 2, 8,
+  9, 10 within the week; 3, 4 swing and position). Trade Executions is an experienced trader on NQ; ICT says in
+  the same videos that new students should not trade most of these days.
 - 41 Trade Executions videos have no speech. Their trades were read from frames earlier (PR #107, 38 trades) and
   are not rule sources. The caption files for TE 01-05 are empty, so they are silent too: the "pending" line in
   the draft rule list can be closed.
 - Charter is taught on forex in pips. ICT gives index numbers himself in only three places: Model 8 (25 handles
-  a week or 5 a day, ch25 ~9:45), Model 12 (20 ticks = 5 handles, or 10 handles, ch33 ~42:40) and Model 13
+  a week or 5 a day, ch25 ~10:04-11:07), Model 12 (20 ticks = 5 handles, or 10 handles, ch33 ~23:16, ~26:39) and Model 13
   (taught on index futures). Every other pip-to-point conversion would be ours.
 - Out of scope under standing rule 12 (candle data only): COT (Models 3, 4, 6.2), open interest. Sub-minute
   "scouts" (te28, te29, te40, te46) need 5s / 15s data we do not hold.
@@ -60,11 +70,11 @@ same order. The models differ only in the numbers.
 
 | # | Stage | What it fixes | Source |
 |---|---|---|---|
-| 1 | Preparation | The week's medium and high impact events. The dealing range: highest high and lowest low of the last 20 trading days, no Sundays; 40 then 60 only when 20 offers nothing. | ch03 ~11:14-13:27; ch05 ~5:20 |
-| 2 | Opportunity discovery | The draw: an old daily high / low or a gap inside that range, far enough to hold the model's fixed target. "No obvious one-sidedness = no trade." | ch03 ~13:27, ~17:41 |
-| 3 | Trade planning | A move AGAINST the bias (Judas) at a time the calendar says volatility arrives, into an array on the right side of the day's opening price (longs at or below it). | ch03 ~19:17; ch05 ~11:00 |
-| 4 | Execution | Kill zone only (London 02:00-05:00, New York 07:00-10:00). A limit at the array, offset 5 pips for spread; all orders at one price; fixed targets; fixed stop. | ch03 ~23:49-27:28; ch05 ~41:46 |
-| 5 | Management | The stop schedule, then the money rules (below). | ch03 ~29:00-35:19 |
+| 1 | Preparation | The week's medium and high impact events. The dealing range: highest high and lowest low of the last 20 trading days, no Sundays; 40 then 60 only when 20 offers nothing. | ch03 ~12:12-13:16; ch05 ~3:14 |
+| 2 | Opportunity discovery | The draw: an old daily high / low or a gap inside that range, far enough to hold the model's fixed target. "No obvious one-sidedness = no trade." | ch03 ~17:44 |
+| 3 | Trade planning | A move AGAINST the bias (Judas) at a time the calendar says volatility arrives, into an array on the right side of the day's opening price (longs at or below it). | ch03 ~20:13; ch05 ~5:52 |
+| 4 | Execution | Kill zone only (London 02:00-05:00, New York 07:00-10:00). A limit at the array, offset 5 pips for spread; all orders at one price; fixed targets; fixed stop. | ch03 ~24:31-26:43; ch05 ~42:11 |
+| 5 | Management | The stop schedule, then the money rules (below). | ch03 ~29:00-35:34 |
 
 New versus the other reviews:
 
@@ -75,12 +85,12 @@ New versus the other reviews:
   Charter is where the full form and the per-model pip versions are (Model 11: at +15 cut 5, at +20 break-even,
   ch31 ~6:36; Model 12: at +10 cut 10, at +15 break-even, ch33 ~10:23).
 - **Risk after a streak**: halve risk after a full loss until half of it is recovered (already in the engine),
-  and also halve it after 5 wins in a row (ch03 ~35:19). The second half is new.
-- **Total risk is split across the orders** of one idea, never per order (ch03 ~26:29).
+  and also halve it after 5 wins in a row (ch03 ~35:34). The second half is new.
+- **Total risk is split across the orders** of one idea, never per order (ch03 ~26:43).
 - **Re-entry depends on the model**: none for Models 1 and 2 ("one and done", ch03 ~27:28; ch05 ~14:15),
   allowed for Models 3 to 7 (ch07 ~42:26; ch13 ~9:30; ch19 ~9:42).
 - **Level calibration**: round a level to the nearest 5 or 0 on the side price comes from, then expect a run of
-  10 / 20 / 30 pips beyond it; through a big figure, 40 (ch04 ~28:00; ch12 ~20:40-25:33; ch14 ~28:00). Forex
+  10 / 20 / 30 pips beyond it; through a big figure, 40 (ch04 ~28:11; ch12 ~24:30-24:50; ch14 ~21:03). Forex
   only; ICT gives no index version.
 
 ### A1. The models: what each one is, and where it is already covered
@@ -104,22 +114,23 @@ New versus the other reviews:
 ### A2. Model 12: the one new entry sequence (ch32, ch33) [ICT gives index numbers]
 
 Market and timeframe: taught on forex 5m; "20 ticks = 5 handles ES / NQ, or 10 handles", once per session
-(ch33 ~42:40-44:39, ~50:21).
+(ch33 ~23:16-23:37, ~26:39-26:57).
 
 | | Step in ICT's order | Source |
 |---|---|---|
-| a | Direction of today's daily candle only (the weekly expansion direction is enough; the close is not forecast). Draw = the previous day's high or low, with at least the target distance left before it. | ch32 ~0:47; ch33 ~2:18, ~16:43 |
-| b | The order block may form at any time (even the 05:00-07:00 lull), but the RETURN and the entry must be inside the London or New York kill zone, "otherwise not viable". Not in an NFP week after Wednesday's New York session. | ch33 ~6:30-8:07, ~35:55 |
-| c | No raid is required. The first event is an order block: the down-close candle at the start of an initial expansion. A gap next to it is not required. | ch32 ~1:17-3:25 |
-| d | Price RETESTS the order block (its upper half down to the mean threshold). Do not buy the retest. Wait for the expansion swing away from it, "the proof in the price swing". | ch32 ~3:25-4:21, ~11:18 |
-| e | The gap INSIDE that expansion swing. For shorts it must be at or above half of the swing: "the high to this low split it in half it has to go above or at the 50% level" (ch32 ~11:40); a gap too far extended is ignored. | ch32 ~11:53-12:31, ~21:44 |
-| f | Limit at the gap's near edge plus spread (long: the gap high). | ch32 ~28:26; ch33 ~8:42 |
-| g | Beyond the far side of the gap. Plan: 20 pips, never under 15 for ICT himself. | ch32 ~29:51; ch33 ~0:31, ~10:23 |
-| h | A fixed 20 pips on a resting limit, "don't touch it"; about 80% off there, the rest to the next opposing array. Near an old high: 80% off one pip before it. | ch32 ~19:38; ch33 ~9:22, ~38:17 |
-| i | At +10 cut the stop by 10; at +15 break-even ("setups often give 12-15 then reverse"). | ch33 ~10:23-13:02 |
+| a | Direction of today's daily candle only (the weekly expansion direction is enough; the close is not forecast). Draw = the previous day's high or low, with at least the target distance left before it. | ch32 ~0:43; ch33 ~2:36, ~17:01 |
+| b | The order block may form at any time (even the 05:00-07:00 lull), but the RETURN and the entry must be inside the London or New York kill zone, "otherwise it's not a viable trade". Not in an NFP week after Wednesday's New York session. | ch33 ~6:41-8:04, ~36:06 |
+| c | No raid is required. The first event is an order block: the down-close candle at the start of an initial expansion. A gap next to it is not required. | ch32 ~1:47 |
+| d | Price RETESTS the order block (its upper half down to the mean threshold). Do not buy the retest. Wait for the expansion swing away from it, "the proof in the price swing". | ch32 ~1:47-1:58, ~5:03, ~11:10 |
+| e | The gap INSIDE that expansion swing. For shorts it must be at or above half of the swing: "the high to this low split it in half it has to go above or at the 50% level" (ch32 ~11:40); a gap too far extended is ignored. | ch32 ~7:34, ~11:18-11:40 |
+| f | Limit at the gap's near edge plus spread (long: the gap high). | ch32 ~6:08-8:07; ch33 ~9:06 |
+| g | Beyond the far side of the gap. Plan: 20 pips, never under 15 for ICT himself. | ch32 ~15:43-16:15; ch33 ~0:47, ~10:48 |
+| h | A fixed 20 pips on a resting limit, "don't touch it"; about 80% off there, the rest to the next opposing array. Near an old high: 80% off one pip before it. | ch32 ~10:23; ch33 ~9:22, ~38:26 |
+| i | At +10 cut the stop by 10; at +15 break-even (the note adds that setups often give 12-15 and reverse). | ch33 ~10:48-11:46 |
 
-Required: the order (block, retest, expansion, gap), the kill-zone return, the daily direction. "Do not trade
-every FVG; the gap must follow the OB-retest-expansion order" (ch32 ~24:22, note). Not required: a liquidity
+Required: the order (block, retest, expansion, gap), the kill-zone return, the daily direction. The model exists to
+answer "which Gap do I buy" (ch32 ~7:34): only the one that follows the block, retest, expansion order
+(ch32 ~1:47-1:58). Not required: a liquidity
 raid, a structure shift. That is the contradiction with the 2022 model, where the gap must come from the leg
 that broke structure after a raid (2022 review, steps 6-8).
 
@@ -127,15 +138,15 @@ that broke structure after a raid (2022 review, steps 6-8).
 
 | | Step | Source |
 |---|---|---|
-| a | Which way the next weekly candle expands; skip markets expected to range. | ch24 ~10:21, ~15:33 |
+| a | Which way the next weekly candle expands; skip markets expected to range. | ch24 ~5:25, ~15:38 |
 | b | Let the Monday, Tuesday or Wednesday high (bearish week) or low (bullish) form: the anchor point. Do not chase and do not try to catch the weekly extreme. Monday may be skipped and used as information. | ch24 ~16:29-20:46; ch25 ~15:08 |
 | c | The anchor itself is usually a raid (Wednesday takes Monday's equal highs = probable high of the week, trade Thursday). | ch24 ~19:52, ~21:42 |
 | d | A shift off the anchor that leaves a gap. | ch24 ~20:46 |
 | e | Anchor range = anchor high down to the low before the run-up. The gap or OTE ABOVE its equilibrium. | ch24 ~33:47-35:16 |
 | f | ONE limit order at the array, kill zone, at a calendar volatility time. | ch25 ~4:35-5:47 |
 | g | 15 pips. | ch25 ~6:51 |
-| h | 25 pips, one target. Index: 25 handles a week, or 5 handles a day in one chosen session. | ch25 ~5:47, ~9:45 |
-| i | At +25 the stop is moved to LOCK IN 25, with no partial until the week's extreme breaks; then scale 10 / 20 / 30 beyond it. After one winner, stop trading for the week. | ch24 ~14:07, ~36:12; ch25 ~22:31 |
+| h | 25 pips, one target. Index: 25 handles a week, or 5 handles a day in one chosen session. | ch25 ~5:39, ~10:04-11:07 |
+| i | At +25 the stop is moved to LOCK IN 25, with no partial until the week's extreme breaks; then scale 10 / 20 / 30 beyond it. After one winner, stop trading for the week. | ch24 ~14:16, ~37:22; ch25 ~26:49 |
 
 New versus other series: the weekly anchor as the range that frames premium and discount, the one-trade-a-week
 cap, and "lock in, do not bank" (this contradicts the partial-at-every-pool habit of 2023 and of Part B).
@@ -145,36 +156,37 @@ cap, and "lock in, do not bank" (this contradicts the partial-at-every-pool habi
 | | Step | Source |
 |---|---|---|
 | a | Weekly draw above (bullish) or below the weekly open; the week is matched to a weekly profile from the calendar. | ch04 ~2:11; ch05 ~3:00 |
-| b | Tuesday, else Wednesday. No Monday. If Tuesday traded, no Wednesday trade. | ch04 ~14:14-19:10; ch05 ~37:42 |
-| c | A Judas move against the bias through the day's reference open: Tuesday's midnight New York open (kept on standard time all year, ch04 ~12:12) in the lecture, the 02:00 European open in the plan (ch05 ~9:00). | |
+| b | Tuesday, else Wednesday. No Monday. If Tuesday traded, no Wednesday trade. | ch04 ~10:52; ch05 ~38:12 |
+| c | A Judas move against the bias through the day's reference open: Tuesday's midnight New York open (kept on standard time all year, ch04 ~12:12) in the lecture, the 02:00 European open in the plan (ch05 ~5:20). | |
 | d | None required. | |
-| e | A discount array below that open (15m OTE, or a short-term low), within 3 standard deviations of the Asian range. | ch05 ~12:30, ~40:42 |
-| f | Limit at the array. Alternative "lazy" entry: after 02:00, once the Asian low has been taken, a buy stop one pip above the Asian range high. | ch04 ~41:41; ch05 ~19:00 |
-| g | 25 pips beyond the array (limit) or 50 (stop-order entry). | ch05 ~13:00, ~45:52 |
-| h | +50, +75, all out at +100. | ch05 ~45:52 |
-| i | A hard time exit: "Thursday is the day of the week that we have to close based on time it doesn't matter where you are with the trade" (ch05 ~31:35), at the New York open. One and done. | ch04 ~17:33; ch05 ~14:15 |
+| e | A discount array below that open (15m OTE, or a short-term low), within 3 standard deviations of the Asian range. | ch05 ~7:00-8:02 |
+| f | Limit at the array. Alternative "lazy" entry: after 02:00, once the Asian low has been taken, a buy stop one pip above the Asian range high. | ch04 ~41:46; ch05 ~10:53 |
+| g | 25 pips beyond the array (limit) or 50 (stop-order entry). | ch05 ~14:12 |
+| h | +50, +75, all out at +100. | ch05 ~13:38 |
+| i | A hard time exit: "Thursday is the day of the week that we have to close based on time it doesn't matter where you are with the trade" (ch05 ~31:35), at the New York open. One and done. | ch04 ~9:52-13:20; ch05 ~14:12 |
 
-Reversal form (ch04 ~23:33-26:50): once last week reached the weekly objective at a monthly or weekly array,
+Reversal form (ch04 ~24:23-26:25): once last week reached the weekly objective at a monthly or weekly array,
 stop buying below the open and sell above the 06:00 platform open on Tuesday / Wednesday instead.
 Statistics ICT states and that can be counted on our data: Tuesday makes the weekly low or high "70%" of the
-time (ch10 ~12:04; ch27 ~16:00); Thursday's New York open makes the low of a bearish week (ch28 ~34:58).
+time (ch10 ~12:46; ch27 ~16:33); Thursday's New York open makes the low of a bearish week (ch28 ~17:54).
 
 ### A5. Model 1: the New York OTE scalp (ch01-ch03)
 
 | | Step | Source |
 |---|---|---|
 | a | The daily has broken a swing high in the last 20 days and price is NOT in the premium of the 20-day range (equilibrium is acceptable). Draw = a previous day's high inside that range, any prior day, not only yesterday. | ch01 ~3:19, ~12:30; ch03 ~47:51 |
-| b | Monday to Wednesday; Thursday only if the draw is untaken, at 25-40% size; no Friday. Entry 07:00-10:00 (11:00 when a 10:30 release is due). "No trade after 10:00." | ch01 ~13:41; ch03 ~23:49, ~48:37, ~51:34 |
-| c | A retracement against London's move inside the window (not a named raid). Amplified form: a low is run, then a high breaks, then the return to the breaker at or below half of the dealing range. | ch01 ~14:09; ch02 ~16:16 |
-| d | The New York initial swing. A WICK through the short-term swing counts as the break (ch04 ~37:37). | |
-| e | The 62% level of that swing, measured on candle BODIES, "62% only (not 70.5 / 79)". | ch01 ~14:09; ch02 ~18:15 |
+| b | Monday to Wednesday; Thursday only if the draw is untaken, at 25-40% size; no Friday. Entry 07:00-10:00 (11:00 when a 10:30 release is due). "No trade after 10:00." | ch01 ~13:43; ch03 ~24:31, ~49:23, ~51:47 |
+| c | A retracement against London's move inside the window (not a named raid). Amplified form: a low is run, then a high breaks, then the return to the breaker at or below half of the dealing range. | ch01 ~14:40; ch02 ~15:19-17:10 |
+| d | The New York initial swing. A WICK through the short-term swing counts as the break (ch04 ~38:12: "I do not need a close below"). | |
+| e | The 62% level of that swing, measured on candle BODIES, "62% only (not 70.5 / 79)". | ch01 ~14:40; ch02 ~18:35 |
 | f | Limit at 62% offset 5 pips. | ch03 ~25:21 |
 | g | The 07:00-10:00 extreme (the fib anchor) plus 5 pips. | ch03 ~27:28, ~49:26 |
 | h | First just before the session's initial high, then the previous high, then the symmetrical swing (the OTE leg projected once). | ch01 ~16:31; ch03 ~50:13 |
 | i | Stop untouched until 20 pips are scaled; no re-entry that day after a stop; keep the same protocol on following days until the daily pool is taken. | ch01 ~15:50-22:19 |
 
-Note on ch02 ~12:22: in a premium, after a high is raided and a short-term low breaks, the return is to the
-breaker, and a 62-79% OTE of that leg "never works" (note), because a deep retracement there means continuation.
+Note on ch02 ~14:35: in a premium, after a high is raided and a short-term low breaks, the return is to the
+breaker, not to a "62 to 79% retracement level optimal trade entry that's why they never work", because a deep
+retracement there means the high gets run.
 So ICT's own rule is OTE with the larger range (discount for longs), breaker against it. Standing rule 11 (OTE as
 an entry model) was tested on legs and named ranges without this split.
 
@@ -184,8 +196,8 @@ an entry model) was tested on legs and named ranges without this split.
   sell stop is placed at the open of that last up-close daily candle, stop at its high plus a pip. The entry is
   a stop order in the trade's direction, no return needed. Adds only at or above half of the range measured from
   the first sell signal to the low, sized 5-3-1 (ch09 ~1:03:00-1:08:49).
-- **Model 5 gap location (ch12 ~17:18-19:53, note)**: high-probability bearish gaps form in the LOWER half of
-  the previous day's range, bullish gaps in the UPPER half; take the first return in a kill zone at the near
+- **Model 5 gap location (ch12 ~9:27-9:59)**: "high probability fair value gaps are going to be in the lower
+  50 % of the previous daily range when the Market's bearish", and in the upper half for longs; take the first return in a kill zone at the near
   edge; Tuesday to Thursday; skip Thursday when Tuesday and Wednesday were both large days your way
   (ch13 ~7:08). The half-of-yesterday rule reads the opposite way to a plain premium / discount filter.
 - **Models 6 and 7 stage rules**: the first buy sits 20-30% of the way from origin to target (ch16 ~15:51);
@@ -193,38 +205,38 @@ an entry model) was tested on legs and named ranges without this split.
   expected range (ch20 ~7:35); with no gap in the consolidation expect the short-term low to be run first
   (ch16 ~7:09). Model 7's structure shift is only the break of the HIGHEST swing low that formed on the way up,
   after the target above was taken; "minor short-term breaks are NOT the MSS" (ch21 ~10:32-13:12, note). If
-  price breaks back above the earlier accumulation, there is no sell model (ch22 ~23:32).
+  price breaks back above the earlier accumulation, there is no sell model (ch22 ~23:32 per the note; I could not locate it in the captions).
 - **Model 9 (ch26, ch27)**: "if I'm entering on an external range liquidity, I'm aiming for internal range
   liquidity" and the reverse; "All of my trades, all of them, are framed on one of those two conditions"
   (ch26 ~11:43). The loop tested this (`irl.py`). New: two separate orders on one idea, each 1%: order A is the
   Model 8 trade (partials at the low and 10 pips under it), order B has no partial until one projection of the
   entry swing (ch27 ~20:45-23:37). The stop on B moves only when a lower-timeframe trade would have reached
   its own objective; break-even until Friday, then trail (ch26 ~29:10-35:33). Look-back = 20 WEEKS (ch27 ~2:08).
-- **Model 10 exit rule (ch28 ~20:11-23:43)**: no short unless above a previous short-term high, no cover
-  unless below an old low or a new short-term low; one partial at each new low taken, the third exit closes
+- **Model 10 exit rule (ch28 ~10:17-11:05)**: no short unless above a short-term high, and "you cannot cover
+  unless you cover below old low or a new short-term low"; one partial at each new low taken, the third exit closes
   everything; old lows to the left beat fresh ones.
 - **Model 11 filter (ch30 ~9:12, ~21:39)**: at Sunday's open at least 50 pips (ideally 100) must remain to the
   weekly draw; within 30 of it, not this model. The entry is NOT a raid: inside a retracement once the range
   has started to expand (ch30 ~3:50). Exit 10-15 pips before the hard level.
 - **Model 13 (ch34)**, beyond the 2022 review: entry "a sell limit order at the high of the discount low of
   the fair value gap" (ch34 ~4:22), meaning the near edge, to be sure of a fill; stop exactly at the far edge
-  with no tick added (slide), though the audio says the candle's high (flagged in the note). Use the first gap
-  found going down 5m, 4m, 3m, 2m, 1m (~7:04). PM raids: AM relative equal highs / lows come before lunch-hour
-  swings (~9:42). The times to look, in order: 08:30, 09:30, 10:00, 10:30, 11:00 only Thursday / Friday,
-  13:30, 14:00, 14:30, 15:00, 15:30; one setup per session (~16:43-22:20).
+  with no tick added (slide); the audio says "that candle's High that's the stop loss okay not one tick above
+  it" (~6:27). Use the first gap found going down 5m, 4m, 3m, 2m, 1m (~7:18, ~12:37). PM raids: AM relative
+  equal highs / lows come before lunch-hour swings (~9:52). The times to look, in order: 08:30, 09:30, 10:00, 10:30, 11:00 only Thursday / Friday,
+  13:30, 14:00, 14:30, 15:00, 15:30; one setup per session per the note (~17:03-19:05).
 
 ### A7. Where Charter contradicts another series
 
 | Charter | Other series | 
 |---|---|
-| A wick through the swing is a structure break (ch04 ~37:37). | Agrees with 2022 Ep 3 ~13:00; the 2023 rulebook wants a close. |
+| A wick through the swing is a structure break (ch04 ~38:12: "I do not need a close below"). | Agrees with 2022 Ep 3 ~13:00; the 2023 rulebook wants a close. |
 | Model 12 needs no raid and no shift. | 2022 Ep 3 ~10:00: the shift matters "only on the basis that we have taken liquidity". |
 | Model 1: no trade after 10:00, no Friday, no re-entry. | 2022 Ep 2 / Ep 5: entries to 11:00, PM session too. 2023 M12 TGIF trades Friday. |
 | Model 2 bans Monday; Models 3, 4, 9 name Mon / Tue / Wed. | te63 ~13:34 and te64: ICT trades every Monday of NFP week. |
 | Model 8: lock in 25 and take no partial. | 2023 M1 and all of Part B: a partial at every pool. |
 | Adds only in the premium of the dealing range for shorts (ch09), only above equilibrium (ch27 ~27:35). | Same rule as te62 ~22:22; the 2023 add ladder has no such location test. |
 | Model 5: bearish gaps in the lower half of yesterday's range. | 2022 Ep 2 ~36:00: short gaps should sit in the premium half of the range. |
-| Midnight open fixed to standard time all year (ch04 ~12:12). | Every later series uses local New York midnight. |
+| Midnight open fixed to standard time all year (ch04 ~7:52, ~21:51). | Every later series uses local New York midnight. |
 | Model 13 stop exactly at the gap's far edge. | 2022 Ep 2 ~32:00: above the candle that made the gap, or the swing high. |
 
 ---
@@ -268,7 +280,7 @@ Read across the rows:
   he waits for in any of them.
 - **Trigger.** An inversion gap in 8 (te09, te20, te43, te59, te61, te63, te66 add, te70); the CE of a wick or
   of a gap in 5 (te25, te57, te58, te68, te10's confirmation); a higher-timeframe level touched directly in the
-  rest. "Minimum criterion to buy sell-side: price is below the low" (te62 ~15:47, note).
+  rest. "it is below that low which is the minimum criteria" for buying sell-side (te62 ~15:50).
 
 ### B2. The executed sequence, as one ordered spec
 
@@ -276,15 +288,15 @@ Market NQ (ES in 2023-24), 1m chart with daily / 4h / 15m levels carried down.
 
 | | Step in the order he does it | Source |
 |---|---|---|
-| a | A daily or 4h level decides the side: an unfilled or inverted daily gap, the CE of a daily wick, an opening gap (16:00 close to 09:30 open; new day; new week), a prior day's first gap after 09:30. A daily objective that price FAILED to reach flips the day the other way (te62 ~0:01). Session bias is enough; a daily bias is not required (te59 ~20:21). High probability = only one side can be framed (te20 ~1:06:00). | te57 ~26:35; te62; te65 ~54:12; te67 ~3:54 |
+| a | A daily or 4h level decides the side: an unfilled or inverted daily gap, the CE of a daily wick, an opening gap (16:00 close to 09:30 open; new day; new week), a prior day's first gap after 09:30. A daily objective that price FAILED to reach flips the day the other way (te62 ~0:01). Session bias is enough; a daily bias is not required (te59 ~11:20). High probability = only one side can be framed (te20 ~1:06:00). | te57 ~26:35; te62; te65 ~56:55; te67 ~5:46 |
 | b | Window: 07:00-09:00 pre-market, the 08:30 release, 09:30-10:30, the macros (last 10 minutes of an hour plus the first 10 of the next). The pre-market range is graded first: 07:00-08:29 on 08:30 news days (te58 ~1:35), 07:00-07:30 in CPI / PPI weeks, 07:00-08:00 otherwise (te60 ~14:35). A run that starts 60 minutes after the open, at 10:30 (te20 ~47:55; te65 ~42:32). | te57 ~3:33; te60; te64 ~64:36 |
-| c | A fast run INTO the level that takes the nearest low or high (intraday low, relative equal lows, the pre-market range's projected low). On news days the first move is the fake one (te10 ~7:22; te58 ~10:32). | te61; te62 ~11:39; te63 ~0:00 |
-| d | No structure shift. The confirmation is a BODY close: above the CE of the raid wick (te10 ~11:09; te65 ~14:54), or through the last opposing gap, which makes it an inversion gap; a wick through does not (te65 ~42:32). Strongest when two closes have respected it (te59 ~11:20). | |
+| c | A fast run INTO the level that takes the nearest low or high (intraday low, relative equal lows, the pre-market range's projected low). On news days the first move is the fake one (te10 ~8:03; te58 ~10:40). | te61; te62 ~11:39; te63 ~0:00 |
+| d | No structure shift. The confirmation is a BODY close: above the CE of the raid wick (te10 ~6:30; te65 ~14:54 per the note), or through the last opposing gap, which makes it an inversion gap; a wick through does not (te65 ~42:32). Strongest when two closes have respected it (te59 ~11:20). | |
 | e | Which array: the LAST inefficiency of the run, "it's the last one on this run here" (te57 ~24:35), walking left from the extreme candle; a gap counts more when its edges sit on the graded levels (quarters, eighths) of the higher range (te58 ~3:44; te60 ~7:45). | |
-| f | Entry: on the candle that forms the inversion gap (te61), or a limit at the CE of the wick / gap. If gap limits keep missing, the CE of the latest wick (te25 ~2:01). Size is built: a first piece, adds on the retest that "kisses" the inversion gap (te59 ~0:44). | |
-| g | Stop: a tick or two beyond the CE of the raid wick (te43 ~0:55; te57 ~9:53), or under the wick. Three arrays behind the entry are named in advance as the defence, "three things I'm looking at that will cancel the trade" (te10 ~83:10): wick CE, the candle or gap edge, the block's body. | te61; te70 ~23:44 |
-| h | First exit = the nearest pool, a tick before it, about half or more off: "center mass", then "head shot" (te70 ~2:22). Or just past half way to the target (te58 ~7:17), or the midpoint between two pools (te64 ~68:07). A new short-term high with no partial taken yet = take one (te09 ~7:43; te68 ~10:14). | |
-| i | After the confirming close or the first partial: stop to cover costs (te59 ~5:52; te10 ~10:41). Then bodies must stay in the upper half of the reference wick: "I don't want to see any bodies buried south of its consequent encouragement levels" (te59 ~1:17; the caption mis-hears "encroachment"); if one closes there, the next candle must reverse at once. A stop moved into profit is never moved back (te57 ~42:07). Adds only at or below half of the range from the entry low to the target: "After we breach equilibrium" no more (te62 ~22:22). If stopped while the idea holds, re-enter at once at the same size (te62 ~19:52), or at half size on a "suspect rally" day (te20 ~16:43). Flat or funded before a scheduled 10:00 Fed speech (te63 ~6:56). | |
+| f | Entry: on the candle that forms the inversion gap (te61), or a limit at the CE of the wick / gap. If gap limits keep missing, the CE of the latest wick (te25 ~0:48). Size is built: a first piece, adds on the retest that "kisses" the inversion gap (te59 ~0:44). | |
+| g | Stop: a tick or two beyond the CE of the raid wick (te43 ~0:55; te57 ~9:53), or under the wick. Three arrays behind the entry are named in advance as the defence, "three things I'm looking at that will cancel the trade" (te10 ~83:10): wick CE, the candle or gap edge, the block's body. | te61; te70 ~16:55 |
+| h | First exit = the nearest pool, a tick before it, about half or more off: "center mass", then "head shot" (te70 ~5:27). Or just past half way to the target (te58 ~7:17), or the midpoint between two pools (te64 ~68:07). A new short-term high with no partial taken yet = take one (te09 ~19:17; te68 ~10:23). | |
+| i | After the confirming close or the first partial: stop to cover costs (te59 ~5:52; te10 ~10:41). Then bodies must stay in the upper half of the reference wick: "I don't want to see any bodies buried south of its consequent encouragement levels" (te59 ~1:17; the caption mis-hears "encroachment"); if one closes there, the next candle must reverse at once. A stop moved into profit is never moved back (te57 ~42:07). Adds only at or below half of the range from the entry low to the target: "After we breach equilibrium" no more (te62 ~22:22). If stopped while the idea holds, re-enter at once at the same size (te62 ~21:13), or at half size on a "suspect rally" day (te20 ~16:43). Flat or funded before a scheduled 10:00 Fed speech (te63 ~6:56). | |
 
 Required: a (a level), b (a window), the body-close test in d, and the stop tied to the same reference.
 Optional: the raid (he also enters at the level with none), partial sizes. Invalidation: a body close beyond
@@ -304,9 +316,9 @@ stage under 30 pips, no adds past half) are the only numeric handles ICT gives f
 ### B4. Rules found only in Trade Executions
 
 - **Opening gap** (previous 16:00 close to the 09:30 open): its half is reached by 10:00 about 70% of the time
-  (te64 ~95:42; te65 ~54:12). With a large gap, at least attempt the trade into it; a stop-out on the attempt
+  (te65 ~56:55: "with 70% likelihood by 10:00 a.m."; also in te64, not quoted). With a large gap, at least attempt the trade into it; a stop-out on the attempt
   often comes before the easier setup (te65 ~24:23). Best target = where a graded level of the gap coincides
-  with a daily array level (te65 ~54:12).
+  with a daily array level (te65 ~56:55).
 - **Day types**: CPI / PPI midweek, so Monday / Tuesday regular hours tend to range and London / pre-market
   trend; only one of AM / PM trends (te60 ~2:01-5:32). After an overnight trend expect AM consolidation
   (te65 ~27:56). Jackson Hole day 1 = both sides swept (te61). After a holiday, one contract or paper (te68).
@@ -317,9 +329,9 @@ stage under 30 pips, no adds past half) are the only numeric handles ICT gives f
   with a volume imbalance at both ends, entered at its CE (te57 ~4:18). A gap left partly open = continuation;
   a full fill makes continuation harder (te59 ~9:54).
 - **Stops**: after the inversion gap is confirmed by a close, stop to the midpoint of the last opposite candle
-  (te66 ~7:22); once the last up-close candles form a block, the stop belongs at that candle's open (te62 ~41:30,
+  (te66 ~7:22); once the last up-close candles form a block, the stop belongs at that candle's open (te62 ~44:09,
   ICT's own stated mistake); if price retraces and delivers the same range again, stop under that retrace low
-  (te65 ~67:18). Do not give back more than about half of open profit near the target (te67 ~19:19).
+  (te65 ~1:09:44). Do not give back more than about half of open profit near the target (te67 ~19:19 per the note; not located in the captions).
 
 ### B5. Where Trade Executions contradicts another series
 
@@ -327,9 +339,9 @@ stage under 30 pips, no adds past half) are the only numeric handles ICT gives f
 |---|---|
 | No structure shift before entry; the body close at the wick CE or the inversion is the trigger. | 2022 Ep 3 ~10:00-14:00 and 2023 M1 (067): raid, shift with displacement, then the leg's gap. 2023 M10 / M11 teach the no-shift entries as separate models. |
 | 7 of 17 entries before 09:30; an Asia trade (te70). | 2022 Ep 5: 08:30-11:00 and 13:30-16:00 only; 2023 067: wait out 09:30-10:00. |
-| He trades NFP Thursday and Friday (te09, te10, te57, te58, te66, te67). | Charter ch33 ~35:55: avoid NFP weeks after Wednesday. 2022 / 2023 beginner rules say the same. |
+| He trades NFP Thursday and Friday (te09, te10, te57, te58, te66, te67). | Charter ch33 ~36:06: avoid NFP weeks after Wednesday. 2022 / 2023 beginner rules say the same. |
 | Stop to cover costs right after the first partial or the confirming close. | 2022 Ep 41 ~45:00: the stop "is NOT rushed to break-even"; Charter: break-even only at 75% of the way. |
-| Re-enter at once at the same size if stopped (te62 ~19:52). | Charter Models 1-2: one and done; every Charter plan: halve risk after a loss. |
+| Re-enter at once at the same size if stopped (te62 ~21:13). | Charter Models 1-2: one and done; every Charter plan: halve risk after a loss. |
 | Half or more off at the first, nearest pool. | Charter Model 8: no partial, lock in. 2022 Ep 2: one nearest target. |
 | Fridays optional after a good week (te63 ~13:34). | Charter Model 1: no Friday. 2023 M12: Friday has its own model. |
 
@@ -430,7 +442,8 @@ which is better folded into the next OTE batch as one extra column than run as i
 
 - It did not view frames. "This candle / that level" in the 17 trades is resolved from the notes; entry prices
   and exact minutes are in the notes only where ICT spoke them.
-- Quotes were checked against captions; the other timestamps are the notes' and were not re-checked.
+- About 110 timestamps were looked up in the captions and about 30 corrected (see the top). The rest, mostly in
+  A6 and B4, are the notes' own and may be minutes off.
 - Engine switches were checked for existence and comment, not for behaviour. "Not found" means a search of
   `strategy.py` by the obvious names found nothing, which is weaker than proof of absence in 10,865 lines.
 - The 41 silent Trade Executions videos were not re-read; their trades are in `runs/ict_calls_2026-11-17/`
