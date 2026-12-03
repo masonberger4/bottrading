@@ -1,0 +1,6 @@
+controls: {'planted_t': 1.858, 'planted_r': 0.032, 'planted_found': False, 'random_t': -0.087, 'random_r': -0.001, 'random_flat': True, 'ok': False, 'plant_share': 0.75}
+low power batch: the planted control fails, rows are counted but can only end as fail (small or nothing)
+H1311 sign of yesterday's close to 10:00: WITH it from 15:30 to 15:59 (intraday momentum into the last half hour; family of H0175) [ICT-concept rule, not an ICT model, no fidelity count] ev   2905 days   973 R -0.054 t -1.86 vs random -2.03 vs matched -2.03 vs rest of parent +nan mk 0/3 yr 0/4 2x -0.077 $-156,002 dd $-203,509 fail
+H1312 PLACEBO: the same side traded 13:30 to 13:59 [ICT-concept rule, not an ICT model, no fidelity count] ev   2905 days   973 R +0.019 t +0.91 vs random +0.05 vs matched +0.05 vs rest of parent +nan mk 2/3 yr 2/4 2x -0.004 $55,193 dd $-61,405 fail
+health: {'controls_ok': True, 'run': 2, 'skipped': 0, 'written': True, 'empty_or_nan': [], 'ok': True}
+N = 1409, bar = 4.14, passes this cycle: 0, kept as consistent small edges: []

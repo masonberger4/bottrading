@@ -1437,3 +1437,23 @@ the faster signs are no better. Not retired as false, but not provable or tradea
 Disclosure: the "usable session" test on the entry session (half the median bar count, median over the whole sample)
 is only known after that session ends. No slicing was done. No 2017-18 read.
 Counts: off-ledger rows 11 -> 15, D72 rules tried 22 -> 25, ledger N unchanged at 1,407, looks 3 of 5.
+
+## Cycle 58 (D79, under D72): intraday momentum into the last half hour, ES / NQ / YM: nothing; the family is closed
+
+ICT-concept rule, not an ICT model, no fidelity count. Pre-registered at 7c58ebf, wording fix e4981b9 (the table spans
+2018-12-04 to 2022-12-30; only 2019-22 is scored), reviewer part 7 said go, scored once. Side = sign of yesterday's
+15:59 close to today's 09:59 close; trade 15:30 to 15:59, stop 0.20%, no target (r_a). Day clusters (973).
+
+| row | trades | net R | t | t vs coin | markets + | years + | 2x costs | $ at $1k | DD |
+|---|---|---|---|---|---|---|---|---|---|
+| H1311 PRIMARY im_last | 2,905 | -0.054 | -1.86 | -2.03 | 0/3 | 0/4 | -0.077 | -$156k | $204k |
+| H1312 placebo: same side 13:30-13:59 | 2,905 | +0.019 | +0.91 | +0.05 | 2/3 | 2/4 | -0.004 | +$55k | $61k |
+
+The six conditions for "small" (primary): NOT MET net R above zero at t 2; NOT MET beats the coin flip at t 2; NOT MET
+positive at twice the costs; NOT MET 3 of 3 markets; NOT MET 3 of 4 years; NOT MET 0.05 R over the placebo. NOTHING.
+"The opposite side leads" does not apply (it needs t at or below -2 and the primary is at -1.86); the mirror would be
+about +0.008 R after costs anyway (the loss is 0.031 R before costs and 0.023 R of costs), so there is nothing to
+fade. The placebo meets none of the lead conditions. As the batch said, the last-hour / last-half-hour continuation
+family (H0175, H1311) is CLOSED: no third form. The published effect (about +0.10 R here) is not in ES / NQ / YM
+2019-22; the sign is the other way in all four years.
+No slicing. No 2016-18 look. Counts: N 1,409 (ends H1312), bar 4.14, off-ledger rows 15, D72 rules tried 26, looks 3 of 5.
