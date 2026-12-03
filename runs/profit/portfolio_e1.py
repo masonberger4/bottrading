@@ -43,6 +43,9 @@ def nw_t(x: np.ndarray, lags: int = 5) -> float:
 def stats(x: pd.Series) -> dict:
     x = x.dropna()
     n, mu, sd = len(x), x.mean(), x.std(ddof=1)
+    if not sd > 0:                                           # a row that was never in (too few names every day)
+        return dict(days=int(n), sharpe=float("nan"), t=float("nan"), t_nw=float("nan"), usd_total=0, usd_year=0,
+                    dd=0, ann_ret_pct=0.0, ann_vol_pct=0.0)
     usd = x / sd * 1000.0
     eq = usd.cumsum()
     yrs = n / 252.0
@@ -65,9 +68,11 @@ def row(name: str, x: pd.Series, x2: pd.Series | None = None) -> dict:
     r["mean_2019_22_bp"] = round(float(x[x.index >= LATE_START].mean() * 1e4), 3)
     if x2 is not None:
         x2 = x2[x2.index >= START]
-        r["t_2x"] = round(float(x2.mean() / x2.std(ddof=1) * np.sqrt(len(x2))), 2)
+        r["t_2x"] = round(float(x2.mean() / x2.std(ddof=1) * np.sqrt(len(x2))), 2) if x2.std(ddof=1) > 0 else float("nan")
         r["sharpe_2x"] = sharpe(x2)
-    r["usd_by_year"] = {str(y): round(float(v)) for y, v in (x / x.std(ddof=1) * 1000).groupby(x.index.year).sum().items()}
+    sd = x.std(ddof=1)
+    r["usd_by_year"] = ({str(y): round(float(v)) for y, v in (x / sd * 1000).groupby(x.index.year).sum().items()}
+                        if sd > 0 else {})
     return r, x
 
 
@@ -88,7 +93,10 @@ def main():
     cal = ED.calendar()
     m = EE.market()
     ev = EE.events(cal, m)
-    sm, bg = ev[ev["group"] == "SMALL"], ev[ev["group"] == "BIG"]
+    d0 = ev["d0"].to_numpy()
+    pos = ev[m.days[d0 + 2] >= START]                    # 2009 feeds breakpoints only: no position from a 2009 event
+    sm, bg = pos[pos["group"] == "SMALL"], pos[pos["group"] == "BIG"]
+    prem = bg[m.days[bg["d0"].to_numpy() - 1] >= START]
     legs = {
         "top": EE.leg(sm[sm["comp"] >= 9], m, 2, 60), "bot": EE.leg(sm[sm["comp"] <= 3], m, 2, 60),
         "top_nf": EE.leg(sm[sm["comp"] >= 9], m, 2, 60, use_filter=False),
@@ -97,7 +105,7 @@ def main():
         "ear_top": EE.leg(sm[sm["ear5"] == 5], m, 2, 60), "ear_bot": EE.leg(sm[sm["ear5"] == 1], m, 2, 60),
         "top6": EE.leg(sm[sm["comp"] >= 9], m, 2, 6), "bot6": EE.leg(sm[sm["comp"] <= 3], m, 2, 6),
         "big_top": EE.leg(bg[bg["comp"] >= 9], m, 2, 60), "big_bot": EE.leg(bg[bg["comp"] <= 3], m, 2, 60),
-        "prem": EE.leg(bg, m, -1, 1, open_entry=False),
+        "prem": EE.leg(prem, m, -1, 1, open_entry=False),
     }
     L = legs
     spec = [

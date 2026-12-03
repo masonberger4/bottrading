@@ -82,9 +82,11 @@ def fetch(t: str):
 
 
 def download(symbols, work: Path, workers: int = 4):
+    import threading
     from concurrent.futures import ThreadPoolExecutor
     work.mkdir(parents=True, exist_ok=True)
     todo = [s for s in symbols if not (work / f"{s}.parquet").exists() and not (work / f"{s}.none").exists()]
+    lock = threading.Lock()                                                # the parquet writer is not thread-safe
 
     def one(s):
         try:
@@ -93,7 +95,8 @@ def download(symbols, work: Path, workers: int = 4):
                 (work / f"{s}.none").write_text("")
             else:
                 df["type"] = df.attrs.get("type")
-                df.to_parquet(work / f"{s}.parquet")
+                with lock:
+                    df.to_parquet(work / f"{s}.parquet")
             return None
         except Exception as e:                                             # noqa: BLE001
             return f"FAIL {s} {e}"
