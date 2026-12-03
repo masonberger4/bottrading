@@ -53,3 +53,13 @@ CEF (2026-12-03): `PREREG_CEF.md`; `cef_data.py` (free daily prices and NAVs of 
 NAV symbol X<ticker>X; raw files at /mnt/project-files/mentorship/data/cef/; survivors only), `cef_discount.py` (the
 discount rules, the drifting monthly book, the ETF hedge), `portfolio_cef.py` (scores once; `--dry` checks the plumbing
 on random returns; do not run again to choose), `results/cef_*`, rows PC0001-PC0012. Not confirmed; closed.
+X1 (2026-12-03, the single-stock cross-section screen; ids XS0001-XS0015): `PREREG_X1.md` (a free screen on SURVIVOR
+data of families 7 and 9 of the map: week and month reversal, sector-relative with earnings days left out; same-
+calendar-month and same-weekday seasonality; overnight persistence); `xs_data.py` (Yahoo daily bars from 1990 of the
+earnings lane's symbols, raw at /mnt/project-files/mentorship/data/yahoo_stocks/bars_1990_2026.parquet, and today's
+sectors from the Nasdaq screener, raw at /mnt/project-files/mentorship/data/nasdaq_screener/), `xs_build.py` (the
+builder: market matrices, signals, the book engine), `portfolio_x1.py` (scores once; do not run again to choose),
+`results/x1_*`, `tests/test_profit_x1.py`. Exploratory only. Result: week reversal in liquid names is a thin lead
+(Sharpe 0.82, t 2.32 before costs; 0.30, t 0.84 after costs with the hold rule; a loss at twice the costs); month
+reversal and calendar-month seasonality are gone; same-weekday and overnight effects exist before costs (0.62 and
+1.00) and cannot pay for their trading (break-even under 1 bp a side). X1 added 15 rows: shared count 1,557 with the closed-end-fund and crypto rows merged before it.

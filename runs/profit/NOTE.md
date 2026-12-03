@@ -531,6 +531,77 @@ Reading it:
 Not built: activist and tender events (no free event list from the cloud; SEC EDGAR wants a declared contact).
 Counts: 12 rows PC0001-PC0012 (shared count +12). No look, no confirmatory slot, nothing bought.
 
+## X1 (2026-12-03): reversal, seasonality and overnight persistence in single stocks, a free survivor-data screen
+
+Families 7 and 9 of the strategy map. `PREREG_X1.md` was pushed (53ad5a3) before any return was computed; the rows
+were scored once (`portfolio_x1.py`, `results/x1_*`). Yahoo daily bars from 1990 of the earnings lane's 5,212 symbols
+(survivors only), today's Nasdaq sectors, the Nasdaq earnings calendar for the earnings windows. Scored days:
+2010-13 and 2019-22 (2,014 days). BIG = at least $50M traded a day (379 names in 2010, 712 in 2019), MID = $10-50M
+(396 and 704). Costs 5 bp a side BIG, 10 bp MID, 0.5% a year borrow on the short leg. Dollars with one day's standard
+deviation = $1,000.
+
+| row | Sharpe | t (twice the costs) | 2010-13 | 2019-22 | $ a year | drawdown $ |
+|---|---|---|---|---|---|---|
+| 1 week reversal, BIG, sector-relative without earnings days, no costs (lead row) | 0.82 | 2.32 | 1.32 | 0.75 | 13,006 | -34,022 |
+| 2 the same after costs | 0.26 | 0.73 (-0.86) | 0.18 | 0.32 | 4,100 | -49,269 |
+| 3 the same with the hold rule, after costs (the tradable form) | 0.30 | 0.84 (-0.42) | 0.32 | 0.33 | 4,736 | -43,891 |
+| 4 week reversal, MID, no costs | 0.80 | 2.27 | 1.62 | 0.59 | 12,735 | -43,578 |
+| 5 MID with the hold rule, after costs | -0.17 | -0.47 (-3.04) | -0.27 | -0.15 | -2,643 | -77,897 |
+| 6 month reversal, BIG, no costs | 0.24 | 0.68 | 0.37 | 0.21 | 3,804 | -26,771 |
+| 7 the same after costs | 0.05 | 0.15 (-0.37) | 0.05 | 0.06 | 857 | -28,462 |
+| 8 plain week reversal, BIG, no costs (control) | 0.65 | 1.84 | 1.08 | 0.57 | 10,355 | -38,582 |
+| 9 same-calendar-month seasonality, LIQ, no costs (lead row) | 0.03 | 0.08 | 0.47 | -0.23 | 460 | -38,643 |
+| 10 the same after costs | -0.38 | -1.06 (-2.19) | -0.09 | -0.56 | -5,977 | -57,160 |
+| 11 same-weekday seasonality, BIG, no costs | 0.62 | 1.76 | 0.62 | 0.67 | 9,908 | -26,295 |
+| 12 the same after costs | -2.84 | -8.03 (-17.81) | -4.63 | -2.05 | -45,065 | -361,271 |
+| 13 overnight persistence, BIG, no costs | 1.00 | 2.83 | 1.77 | 0.79 | 15,876 | -28,081 |
+| 14 the same after costs | -5.29 | -14.94 (-32.71) | -9.71 | -4.03 | -83,913 | -672,152 |
+| 15 basket: rows 3 + 7 + 10 at equal risk | -0.01 | -0.03 (-1.39) | 0.12 | -0.06 | -179 | -39,701 |
+
+Verdict by the rule written first:
+- REVERSAL IS A LEAD (screen only): row 1 has t 2.32 (the counted bar is 4.14), is positive in each period, and row 3
+  is positive in each period at the stated costs. It is a thin one: see below.
+- Seasonality (row 9 t 0.08), the weekday rule (row 12 negative), the overnight rule (row 14 negative) and the
+  basket (row 15 zero) are NOT leads and are closed on these data. No other window, threshold, group, horizon or
+  signal is tried on these data for them.
+
+What the numbers say, in words:
+- Week reversal is still there in liquid names before costs: 4.9 bp a day (12.4% a year) between last week's losers
+  and winners, about 121 names a leg. Both sides carry it: the losers beat the whole group by 6.4% a year (t 1.83)
+  and the winners lagged it by 6.1% (t 2.31), so it is not only the missing dead losers. Removing the sector and the
+  earnings days helps a little (0.82 against 0.65 plain). It pays in stressed years (2010, 2011, 2020, 2022 make
+  $90k of the $104k) and nothing in calm ones (2012, 2019, 2021), as Nagel's liquidity story says.
+- After costs little is left. The naive form trades 63% of a leg a day and pays 3.4 bp a day of its 4.9. The hold
+  rule cuts trading to 43% a day and keeps 1.6 bp a day: 4.0% a year on 13.3% volatility, Sharpe 0.30, $4,736 a year
+  at $1k daily risk against a $43,891 drawdown, negative in 2012, 2019 and 2021, and a loss at twice the costs.
+  Break-even cost: 7.8 bp a side naive, 9.2 bp with the hold rule. Arithmetic from the printed figures, not a scored
+  row: at 2 bp a side row 3 would keep about 2.9 bp a day, a Sharpe near 0.55. So even with almost free trading the
+  ceiling here is about 0.55 to 0.75, on data whose long side is biased up.
+- MID names have the same gross size (0.80) and twice the cost: negative after costs.
+- Month reversal (the Novy-Marx form) is small: 3.3% a year, Sharpe 0.24, nothing after costs. Planned 0.5.
+- Same-calendar-month seasonality is gone: 0.25% a year, Sharpe 0.03 (0.47 in 2010-13, -0.23 in 2019-22). The
+  published 0.40% a month for 2003-11 was its last sign of life.
+- Same-weekday seasonality and overnight persistence both exist before costs (2.9 and 3.2 bp a day; the overnight
+  long side beats its group by 6.7% a year overnight, t 3.91) at about a fifth of the published sizes, and both need
+  a trade or more a day: break-even 0.9 and 0.8 bp a side. Not tradable by anyone who pays a spread.
+- Without the bad-tick guard: row 1 0.79 (t 2.24), row 9 0.01, row 11 0.59, row 13 1.05. Yahoo's open equals the
+  previous close on 0.3% to 0.6% of BIG name-days (13 bad opens in 22 million bars), so the open-priced rows are not
+  an artefact of stale opens.
+- Limits: survivors only (the reversal long side is biased up by an unknown amount); liquidity stands in for size;
+  sectors are today's; costs are assumptions; Yahoo's open is the first print, not a fill. Fifteen rows were scored
+  and one gross row cleared t 2; that is weak evidence on its own.
+
+What the lead earns (the coordinator decides; nothing was bought): the recommendation is NOT to buy Sharadar for
+this. Dead-company data can only lower the long side, cannot say what a trade costs, and the tradable row's power on
+any history we could buy is about 12% to 35% at a net Sharpe of 0.3. What decides reversal is the cost per side
+(needs about 3 bp or less), and that can be measured free once the Alpaca data key the opening-range lane is
+waiting for arrives: the gap between the official open and the first minutes' prices in the traded names, then a
+fresh pre-registration. Until then it is parked as a candidate sleeve, not an edge.
+
+Counts after X1: this lane adds 15 scored rows (XS0001-XS0015). Shared count as merged here: 1,519 after E1, + 12
+closed-end-fund rows (PC) + 11 crypto rows (CR) + these 15 = 1,557 (the six CL rows are look rows; the Kalshi lane
+is not merged yet and adds its own). Confirmatory 4 of 5, looks 4 of 5, ledger N 1,422: unchanged. 2014-18
+and 2023-26 untouched for single stocks: no return dated there was computed.
 ## IN1, insider buying in single stocks, scored once 2026-12-03 (pre-registration 4540eb0; builder b0cddf8 pushed before the run)
 EXPLORATORY SCREEN ON SURVIVORS (family 6 of the map). Filings: every SEC Form 4 since 2003 from the free Layline copy
 on Harvard Dataverse (245,938 qualifying officer / director purchase filings; 103,772 of them, 42%, find one of today's
