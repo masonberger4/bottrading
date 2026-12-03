@@ -26,7 +26,7 @@ import s4_s6 as S46  # noqa: E402
 import s7_rebal as S7  # noqa: E402
 
 OUT = HERE / "results"
-PREREG = "P3 screen (PREREG_COMMIT)"
+PREREG = "P3 screen (48a9550)"
 D88 = "2010-09..2013 + 2019-22"
 D88_START = pd.Timestamp("2010-09-01")
 

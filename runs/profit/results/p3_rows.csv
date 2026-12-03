@@ -1,0 +1,10 @@
+name,days,sharpe,t,t_nw,t_2x,sharpe_2010_13,sharpe_2019_22,usd_year,usd_total,dd,verdict
+"S7 trading ahead of rebalancers (SPY - IEF), all days  [LEAD ROW]",1847,0.28,0.76,0.72,0.16,0.156,0.363,4452,32629,-46136,not a lead: closed on these ETFs
+S7 on S1's scored days,1798,0.223,0.59,0.53,-0.0,0.045,0.339,3534,25215,-50166,
+"S7a Threshold part alone, all days",1847,0.578,1.56,1.37,1.14,0.232,0.769,9170,67212,-19252,
+"S7b Calendar part alone, all days",1847,-0.176,-0.48,-0.48,-0.99,0.017,-0.324,-2789,-20444,-54533,
+S7b placebo: Calendar windows 10 trading days earlier,1847,-0.389,-1.05,-1.24,,-1.267,0.046,-6183,-45317,-73582,
+S7 a day late,1847,-0.349,-0.94,-0.97,,-0.303,-0.383,-5536,-40577,-81608,
+S7 without March 2020,1825,-0.068,-0.18,-0.17,,0.156,-0.268,-1074,-7780,-66281,
+S7 on its own window (2002-08..2013 + 2019-22),3882,0.514,2.02,2.13,1.18,0.572,0.363,8165,125772,-43907,
+B3 = S1 + S2 + S4 + S7 equal risk (holds seen sleeves),1678,1.196,3.09,3.12,1.82,0.867,1.453,18993,126470,-18582,

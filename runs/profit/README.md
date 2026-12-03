@@ -14,5 +14,9 @@ P2 (2026-12-03): `PREREG_P2.md`; `s1_limit.py` (S1 through a resting limit order
 six-currency carry, dollar carry), `portfolio_p2.py` (scores once; do not run again to choose), `results/p2_*`.
 Policy rates: BIS file via `daily_data.py download_bis`. Needs `pip install pyarrow`.
 
-Counts: registry 17 scored rows (PR0001-PR0017) plus 9 look rows (PL0001-PL0009, 2014-18). Shared count 1,465. Loop ledger N unchanged at 1,422 (bar 4.14).
+P3 (2026-12-03): `PREREG_P3.md` (an exploratory screen: eleven candidates with power lines, one built); `s7_rebal.py`
+(S7, trading ahead of stock and bond rebalancers, SPY minus IEF), `portfolio_p3.py` (scores once; do not run again to
+choose), `results/p3_*`. S7 is not a lead and is closed on these ETFs.
+
+Counts: registry 26 scored rows (PR0001-PR0026) plus 9 look rows (PL0001-PL0009, 2014-18). Shared count 1,474. Loop ledger N unchanged at 1,422 (bar 4.14).
 Confirmatory rules used: 4 of 5 (P passed; Q of P2 not confirmed). Looks: 4 of 5 used (look 4 = P1 on 2014-18, passed). 2023-26 untouched.

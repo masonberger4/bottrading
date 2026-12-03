@@ -122,3 +122,53 @@ sealed-year number in any file, look rule frozen before the run. Corrections and
 - The integrity line above should read 816 days, not 768.
 - $5 a side is low for market orders on ES (about $8) and for the micros (about $12 to $15 in ES terms); S1 has nothing
   left at twice the costs, so the paper test must book real fees and the bid / ask.
+
+## P3, an exploratory screen, scored once 2026-12-03 (pre-registration 48a9550; no confirmatory slot, no look)
+Brief: low-cost, published, unrelated sleeves on data we have, choosing years only, every row counted, a power line
+each. Eleven candidates were listed with their power (PREREG_P3.md). ONE cleared the 50% line and was built: S7,
+trading ahead of stock and bond rebalancers (Harvey, Mazzoleni, Melone 2025; SPY minus IEF, daily). The paper's rule
+was read in full and our signals match its own table (Threshold sd 0.073 against 0.08, autocorrelation 0.66 against
+0.61; Calendar 0.174 against 0.16, 0.91 against 0.91) before any return was computed.
+
+| row (2010-09..2013 + 2019-22, after costs) | days | Sharpe | t | t at 2x costs | 2010-13 | 2019-22 | $ a year | drawdown |
+|---|---|---|---|---|---|---|---|---|
+| **S7 trading ahead of rebalancers, all days (LEAD ROW)** | 1,847 | **0.28** | **0.76** | 0.16 | 0.16 | 0.36 | 4,452 | 46,136 |
+| S7 on S1's scored days | 1,798 | 0.22 | 0.59 | 0.00 | 0.05 | 0.34 | 3,534 | 50,166 |
+| S7a Threshold part alone | 1,847 | 0.58 | 1.56 | 1.14 | 0.23 | 0.77 | 9,170 | 19,252 |
+| S7b Calendar part alone (month-end) | 1,847 | -0.18 | -0.48 | -0.99 | 0.02 | -0.32 | -2,789 | 54,533 |
+| S7b placebo (windows 10 trading days earlier) | 1,847 | -0.39 | -1.05 | | -1.27 | 0.05 | -6,183 | 73,582 |
+| S7 a day late | 1,847 | -0.35 | -0.94 | | -0.30 | -0.38 | -5,536 | 81,608 |
+| S7 without March 2020 | 1,825 | -0.07 | -0.18 | | 0.16 | -0.27 | -1,074 | 66,281 |
+| S7 on its own window (2002-08..2013 + 2019-22) | 3,882 | 0.51 | 2.02 | 1.18 | 0.57 | 0.36 | 8,165 | 43,907 |
+| B3 = S1 + S2 + S4 + S7 equal risk (holds seen sleeves) | 1,678 | 1.20 | 3.09 | 1.82 | 0.87 | 1.45 | 18,993 | 18,582 |
+
+S7 is NOT A LEAD (written rule: t >= 2, positive in each period, positive at twice the costs, positive without March
+2020; it fails the first and the last). By the rule written first it is closed on these ETFs: no other range, scale,
+window, instrument or timing.
+- Before costs S7 makes Sharpe 0.50 (t 1.36) against the paper's 1.11; costs take 1.85% a year (mean daily change of
+  weight 0.17), about what was assumed. So the shortfall is in the effect, not in our costs.
+- All of it is March 2020: the five best days are 141% of the total, and without that month the row is negative. By
+  year, $: 2010 -1,601; 2011 24,334; 2012 2,782; 2013 -18,535; 2019 -7,760; 2020 22,985; 2021 5,330; 2022 5,093. It pays
+  in the two years with a crash (2011, 2020) and loses in the smooth rises (2013, 2019), where it is short stocks.
+- The month-end (Calendar) part makes nothing: 0.02 before costs; the last-week days lose 1.5 bp a day net (440 days) and
+  the first-day reversal loses 5.5 bp (88 days). Its placebo is no better. So the paper's month-end leg does not show
+  on SPY and IEF in these years. (S4, long IEF over the last three days whatever stocks did, made Sharpe 0.92 on the
+  same days; the two are uncorrelated, 0.00.)
+- The Threshold part alone is the better half (0.58, t 1.56; before costs 0.73, t 1.98), all of it in 2019-22. It is a
+  part picked after the score, below 2, and it is mostly the March 2020 days; not a lead.
+- A day late it loses, as the paper's one-day effect would predict: whatever is there needs the same-close fill.
+- The own window passes 2 only with 2008 inside (0.57 before 2014), which is the paper's own best stretch.
+- S7 against SPY: beta 0.06, alpha t 0.44. Correlations with S1, S2, S4: 0.00, 0.08, 0.00. It is unrelated, as hoped,
+  but it adds nothing: B3 (1.20, t 3.09) is no better than P alone on the same days (1.24, t 3.21).
+
+What the screen says:
+1. No new sleeve. The lane still holds P (S1 + S2, being paper-traded) and one lead, S4 (month-end Treasuries).
+2. On free data and 7.3 choosing years, nothing else published reaches 50% power (the table in PREREG_P3.md). The two
+   that would are blocked on data or a ruling: the VIX futures basis (VIX futures history, free from Cboe but not from
+   the cloud; the laptop could fetch it) and the turn of the month in stocks (read once on 2019-22 futures; whether the
+   ETF version on 2010-13 + 2019-22 is open is the coordinator's ruling).
+3. The last confirmatory slot cannot add evidence on the choosing years for P or S4: both have been seen there. The
+   only unread evidence for them is the sealed years and forward paper.
+
+Counts after P3: registry 26 scored rows (PR0001-PR0026) plus 9 look rows. Shared count 1,474. Confirmatory 4 of 5,
+looks 4 of 5, ledger N 1,422 (bar 4.14): all unchanged.
