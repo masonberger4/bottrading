@@ -18,5 +18,9 @@ P3 (2026-12-03): `PREREG_P3.md` (an exploratory screen: eleven candidates with p
 (S7, trading ahead of stock and bond rebalancers, SPY minus IEF), `portfolio_p3.py` (scores once; do not run again to
 choose), `results/p3_*`. S7 is not a lead and is closed on these ETFs.
 
-Counts: registry 26 scored rows (PR0001-PR0026) plus 9 look rows (PL0001-PL0009, 2014-18). Shared count 1,474. Loop ledger N unchanged at 1,422 (bar 4.14).
+P4 (2026-12-03): `PREREG_P4.md`; `vx_data.py` (Cboe's free VIX futures files and their loader; raw files at
+/mnt/project-files/mentorship/data/cboe_vx/raw/), `s8_vixbasis.py` (S8, the VIX futures basis rule), `portfolio_p4.py`
+(scores once; do not run again to choose), `results/p4_*`. S8 is not a lead and is closed on these data.
+
+Counts: registry 34 scored rows (PR0001-PR0034) plus 9 look rows (PL0001-PL0009, 2014-18). Shared count 1,482. Loop ledger N unchanged at 1,422 (bar 4.14).
 Confirmatory rules used: 4 of 5 (P passed; Q of P2 not confirmed). Looks: 4 of 5 used (look 4 = P1 on 2014-18, passed). 2023-26 untouched.

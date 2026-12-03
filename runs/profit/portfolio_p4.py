@@ -25,7 +25,7 @@ import s4_s6 as S46  # noqa: E402
 import s8_vixbasis as S8  # noqa: E402
 
 OUT = HERE / "results"
-PREREG = "P4 screen (PREREG_COMMIT)"
+PREREG = "P4 screen (cd2ad6b)"
 D88 = "2010-09..2013 + 2019-22"
 D88_START = pd.Timestamp("2010-09-01")
 

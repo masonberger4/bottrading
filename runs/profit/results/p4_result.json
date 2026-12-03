@@ -1,0 +1,421 @@
+{
+ "rows": [
+  {
+   "name": "S8 VIX futures basis, hedged, all days  [LEAD ROW]",
+   "days": 1847,
+   "years": 7.33,
+   "sharpe": 0.624,
+   "t": 1.69,
+   "t_nw": 1.6,
+   "usd_total": 72580,
+   "usd_year": 9903,
+   "dd": -33530,
+   "ann_ret_pct": 661979.35,
+   "ann_vol_pct": 1061192.23,
+   "sharpe_2010_13": 1.506,
+   "t_2010_13": 2.75,
+   "sharpe_2019_22": 0.27,
+   "t_2019_22": 0.54,
+   "t_2x": 1.04,
+   "verdict": "not a lead: closed on these data",
+   "counted_bar": "t 1.69 against 4.14"
+  },
+  {
+   "name": "S8 on S1's scored days",
+   "days": 1798,
+   "years": 7.13,
+   "sharpe": 0.492,
+   "t": 1.32,
+   "t_nw": 1.4,
+   "usd_total": 55761,
+   "usd_year": 7815,
+   "dd": -30933,
+   "ann_ret_pct": 483229.82,
+   "ann_vol_pct": 981550.06,
+   "sharpe_2010_13": 1.409,
+   "t_2010_13": 2.54,
+   "sharpe_2019_22": 0.063,
+   "t_2019_22": 0.12,
+   "t_2x": 0.62
+  },
+  {
+   "name": "S8 short trades only (hedged)",
+   "days": 1847,
+   "years": 7.33,
+   "sharpe": 0.324,
+   "t": 0.88,
+   "t_nw": 0.94,
+   "usd_total": 37681,
+   "usd_year": 5141,
+   "dd": -40354,
+   "ann_ret_pct": 218586.06,
+   "ann_vol_pct": 674949.44,
+   "sharpe_2010_13": 1.256,
+   "t_2010_13": 2.29,
+   "sharpe_2019_22": -0.281,
+   "t_2019_22": -0.56
+  },
+  {
+   "name": "S8 long trades only (hedged)",
+   "days": 1847,
+   "years": 7.33,
+   "sharpe": 0.465,
+   "t": 1.26,
+   "t_nw": 1.11,
+   "usd_total": 54144,
+   "usd_year": 7387,
+   "dd": -36093,
+   "ann_ret_pct": 386203.01,
+   "ann_vol_pct": 829916.73,
+   "sharpe_2010_13": 0.826,
+   "t_2010_13": 1.51,
+   "sharpe_2019_22": 0.422,
+   "t_2019_22": 0.84
+  },
+  {
+   "name": "S8 without the hedge",
+   "days": 1847,
+   "years": 7.33,
+   "sharpe": 0.607,
+   "t": 1.64,
+   "t_nw": 1.63,
+   "usd_total": 70572,
+   "usd_year": 9629,
+   "dd": -29169,
+   "ann_ret_pct": 942837.47,
+   "ann_vol_pct": 1554439.11,
+   "sharpe_2010_13": 1.253,
+   "t_2010_13": 2.29,
+   "sharpe_2019_22": 0.286,
+   "t_2019_22": 0.57
+  },
+  {
+   "name": "S8 a day late",
+   "days": 1847,
+   "years": 7.33,
+   "sharpe": 0.158,
+   "t": 0.43,
+   "t_nw": 0.42,
+   "usd_total": 18430,
+   "usd_year": 2515,
+   "dd": -72218,
+   "ann_ret_pct": 182631.05,
+   "ann_vol_pct": 1152943.72,
+   "sharpe_2010_13": 1.382,
+   "t_2010_13": 2.52,
+   "sharpe_2019_22": -0.329,
+   "t_2019_22": -0.66
+  },
+  {
+   "name": "S8 on its own window (2007..2013 + 2019-22)",
+   "days": 2771,
+   "years": 11.0,
+   "sharpe": 1.112,
+   "t": 3.69,
+   "t_nw": 3.3,
+   "usd_total": 194060,
+   "usd_year": 17648,
+   "dd": -34277,
+   "ann_ret_pct": 1154028.75,
+   "ann_vol_pct": 1038047.37,
+   "sharpe_2010_13": 1.879,
+   "t_2010_13": 4.97,
+   "sharpe_2019_22": 0.27,
+   "t_2019_22": 0.54,
+   "t_2x": 2.86
+  },
+  {
+   "name": "B4 = S1 + S2 + S4 + S8 equal risk (holds seen sleeves)",
+   "days": 1678,
+   "years": 6.66,
+   "sharpe": 1.5,
+   "t": 3.87,
+   "t_nw": 3.53,
+   "usd_total": 158586,
+   "usd_year": 23816,
+   "dd": -18677,
+   "ann_ret_pct": 1300.82,
+   "ann_vol_pct": 867.05,
+   "sharpe_2010_13": 1.704,
+   "t_2010_13": 2.95,
+   "sharpe_2019_22": 1.374,
+   "t_2019_22": 2.63,
+   "t_2x": 2.47
+  }
+ ],
+ "extra": {
+  "S8 gross (before costs)": {
+   "days": 1847,
+   "years": 7.33,
+   "sharpe": 0.867,
+   "t": 2.35,
+   "t_nw": 2.22,
+   "usd_total": 100887,
+   "usd_year": 13765,
+   "dd": -25824,
+   "ann_ret_pct": 915330.62,
+   "ann_vol_pct": 1055627.73
+  },
+  "S8 one contract: $ a year net, cost $ a year, daily standard deviation $": [
+   6620,
+   2534,
+   668
+  ],
+  "S8 share of days in a trade": 0.498,
+  "S8 trades (hedged, D88 window)": {
+   "short": {
+    "trades": 114,
+    "mean $ a trade": 140,
+    "share of winners": 0.518,
+    "mean days": 7.1,
+    "t of the mean": 0.83,
+    "worst trade $": -7523,
+    "best trade $": 7732
+   },
+   "long": {
+    "trades": 20,
+    "mean $ a trade": 1625,
+    "share of winners": 0.45,
+    "mean days": 5.2,
+    "t of the mean": 1.56,
+    "worst trade $": -2705,
+    "best trade $": 15844
+   }
+  },
+  "S8 trades without the hedge": {
+   "short": {
+    "trades": 114,
+    "mean $ a trade": 390,
+    "share of winners": 0.544,
+    "mean days": 7.1,
+    "t of the mean": 1.73,
+    "worst trade $": -7903,
+    "best trade $": 6233
+   },
+   "long": {
+    "trades": 20,
+    "mean $ a trade": 1130,
+    "share of winners": 0.3,
+    "mean days": 5.2,
+    "t of the mean": 0.67,
+    "worst trade $": -5390,
+    "best trade $": 25197
+   }
+  },
+  "S8 worst five trades (side, entry, days, $ of one contract)": [
+   [
+    -1,
+    "2020-08-26",
+    6,
+    -7523
+   ],
+   [
+    -1,
+    "2021-11-19",
+    4,
+    -4430
+   ],
+   [
+    -1,
+    "2021-01-25",
+    2,
+    -3788
+   ],
+   [
+    -1,
+    "2020-07-02",
+    6,
+    -3561
+   ],
+   [
+    1,
+    "2020-04-21",
+    3,
+    -2705
+   ]
+  ],
+  "S8 without its best short and best long trade": {
+   "days": 1847,
+   "years": 7.33,
+   "sharpe": 0.382,
+   "t": 1.03,
+   "t_nw": 1.02,
+   "usd_total": 44430,
+   "usd_year": 6062,
+   "dd": -53699,
+   "ann_ret_pct": 340313.44,
+   "ann_vol_pct": 891180.07
+  },
+  "S8 best 5 days, share of the total": 0.64,
+  "S8 worst day, $ of one contract, and in daily standard deviations": [
+   -7445,
+   -11.1
+  ],
+  "S8 against SPY": {
+   "beta": -1163.841,
+   "alpha_yr_pct": 681459.47,
+   "alpha_t": 1.74
+  },
+  "S8 without the hedge against SPY": {
+   "beta": -11445.394,
+   "alpha_yr_pct": 1134407.92,
+   "alpha_t": 1.99
+  },
+  "S8 by year ($ at $1k risk a day)": {
+   "2010": 7634,
+   "2011": 20423,
+   "2012": 24006,
+   "2013": -350,
+   "2019": -10568,
+   "2020": 38130,
+   "2021": -10252,
+   "2022": 3556
+  },
+  "S8 by year ($ of one contract)": {
+   "2010": 5103,
+   "2011": 13653,
+   "2012": 16048,
+   "2013": -234,
+   "2019": -7065,
+   "2020": 25489,
+   "2021": -6853,
+   "2022": 2377
+  },
+  "S8 2010-09..2011 (inside the paper's sample)": {
+   "days": 337,
+   "years": 1.34,
+   "sharpe": 1.906,
+   "t": 2.2,
+   "t_nw": 1.95,
+   "usd_total": 40466,
+   "usd_year": 30259,
+   "dd": -8085,
+   "ann_ret_pct": 1402532.46,
+   "ann_vol_pct": 735793.99
+  },
+  "S8 2012-13 (after it)": {
+   "days": 502,
+   "years": 1.99,
+   "sharpe": 1.209,
+   "t": 1.71,
+   "t_nw": 2.04,
+   "usd_total": 38235,
+   "usd_year": 19194,
+   "dd": -11215,
+   "ann_ret_pct": 793850.09,
+   "ann_vol_pct": 656567.95
+  },
+  "S8 own window, trades": {
+   "short": {
+    "trades": 160,
+    "mean $ a trade": 342,
+    "share of winners": 0.569,
+    "mean days": 7.0,
+    "t of the mean": 2.3,
+    "worst trade $": -7523,
+    "best trade $": 8242
+   },
+   "long": {
+    "trades": 46,
+    "mean $ a trade": 1568,
+    "share of winners": 0.5,
+    "mean days": 5.3,
+    "t of the mean": 2.46,
+    "worst trade $": -3229,
+    "best trade $": 15844
+   }
+  },
+  "correlations (S1's scored days)": {
+   "S1": {
+    "S1": 1.0,
+    "S2": -0.05,
+    "S4": -0.049,
+    "S8": -0.042
+   },
+   "S2": {
+    "S1": -0.05,
+    "S2": 1.0,
+    "S4": -0.029,
+    "S8": 0.005
+   },
+   "S4": {
+    "S1": -0.049,
+    "S2": -0.029,
+    "S4": 1.0,
+    "S8": 0.004
+   },
+   "S8": {
+    "S1": -0.042,
+    "S2": 0.005,
+    "S4": 0.004,
+    "S8": 1.0
+   }
+  },
+  "plain mix of S1, S2, S4, S8 over all of S1's days (description)": {
+   "name": "plain mix",
+   "days": 1798,
+   "years": 7.13,
+   "sharpe": 1.431,
+   "t": 3.82,
+   "t_nw": 3.78,
+   "usd_total": 162114,
+   "usd_year": 22721,
+   "dd": -13149,
+   "ann_ret_pct": 1089.4,
+   "ann_vol_pct": 761.13,
+   "sharpe_2010_13": 1.485,
+   "t_2010_13": 2.67,
+   "sharpe_2019_22": 1.404,
+   "t_2019_22": 2.77
+  },
+  "B4 against SPY": {
+   "beta": -0.42,
+   "alpha_yr_pct": 1308.56,
+   "alpha_t": 3.89
+  },
+  "B4 by year ($ at $1k risk a day)": {
+   "2010": 5212,
+   "2011": 27250,
+   "2012": 31985,
+   "2013": 7723,
+   "2019": 6711,
+   "2020": 45438,
+   "2021": 1414,
+   "2022": 32853
+  },
+  "P = S1 + S2 on the same days as B4 (P1's row, for comparison)": {
+   "name": "P",
+   "days": 1678,
+   "years": 6.66,
+   "sharpe": 1.243,
+   "t": 3.21,
+   "t_nw": 3.06,
+   "usd_total": 131338,
+   "usd_year": 19724,
+   "dd": -20583,
+   "ann_ret_pct": 1441.23,
+   "ann_vol_pct": 1159.94,
+   "sharpe_2010_13": 0.85,
+   "t_2010_13": 1.47,
+   "sharpe_2019_22": 1.556,
+   "t_2019_22": 2.98
+  },
+  "S1 + S2 + S4 on the same days (for comparison)": {
+   "name": "S1+S2+S4",
+   "days": 1678,
+   "years": 6.66,
+   "sharpe": 1.443,
+   "t": 3.72,
+   "t_nw": 3.63,
+   "usd_total": 152553,
+   "usd_year": 22910,
+   "dd": -19876,
+   "ann_ret_pct": 1428.88,
+   "ann_vol_pct": 990.07,
+   "sharpe_2010_13": 1.158,
+   "t_2010_13": 2.01,
+   "sharpe_2019_22": 1.663,
+   "t_2019_22": 3.18
+  }
+ }
+}

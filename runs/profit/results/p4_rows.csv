@@ -1,0 +1,9 @@
+name,days,sharpe,t,t_nw,t_2x,sharpe_2010_13,sharpe_2019_22,usd_year,usd_total,dd,verdict
+"S8 VIX futures basis, hedged, all days  [LEAD ROW]",1847,0.624,1.69,1.6,1.04,1.506,0.27,9903,72580,-33530,not a lead: closed on these data
+S8 on S1's scored days,1798,0.492,1.32,1.4,0.62,1.409,0.063,7815,55761,-30933,
+S8 short trades only (hedged),1847,0.324,0.88,0.94,,1.256,-0.281,5141,37681,-40354,
+S8 long trades only (hedged),1847,0.465,1.26,1.11,,0.826,0.422,7387,54144,-36093,
+S8 without the hedge,1847,0.607,1.64,1.63,,1.253,0.286,9629,70572,-29169,
+S8 a day late,1847,0.158,0.43,0.42,,1.382,-0.329,2515,18430,-72218,
+S8 on its own window (2007..2013 + 2019-22),2771,1.112,3.69,3.3,2.86,1.879,0.27,17648,194060,-34277,
+B4 = S1 + S2 + S4 + S8 equal risk (holds seen sleeves),1678,1.5,3.87,3.53,2.47,1.704,1.374,23816,158586,-18677,

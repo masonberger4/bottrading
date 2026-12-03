@@ -172,3 +172,54 @@ What the screen says:
 
 Counts after P3: registry 26 scored rows (PR0001-PR0026) plus 9 look rows. Shared count 1,474. Confirmatory 4 of 5,
 looks 4 of 5, ledger N 1,422 (bar 4.14): all unchanged.
+
+## P4, the VIX futures basis, scored once 2026-12-03 (pre-registration cd2ad6b; second part of the screen; no slot, no look)
+P3's table had this rule as "no data". Cboe's public futures files now answer from the cloud (276 monthly contracts,
+`vx_data.py`) and the paper (Simon and Campasano 2014) was read in full, so it was built: sell one VIX future when the
+front contract stands more than 0.10 a day above the VIX, buy when more than 0.10 below, exit inside 0.05 or after 9
+days, hedged with SPY by the paper's regression. Before any profit was computed our rule made 65 short and 33 long
+entries on the paper's own years against its 62 and 40.
+
+| row (2010-09..2013 + 2019-22, after costs) | days | Sharpe | t | t at 2x costs | 2010-13 | 2019-22 | $ a year | drawdown |
+|---|---|---|---|---|---|---|---|---|
+| **S8 VIX futures basis, hedged, all days (LEAD ROW)** | 1,847 | **0.62** | **1.69** | 1.04 | 1.51 | 0.27 | 9,903 | 33,530 |
+| S8 on S1's scored days | 1,798 | 0.49 | 1.32 | 0.62 | 1.41 | 0.06 | 7,815 | 30,933 |
+| S8 short trades only | 1,847 | 0.32 | 0.88 | | 1.26 | -0.28 | 5,141 | 40,354 |
+| S8 long trades only | 1,847 | 0.47 | 1.26 | | 0.83 | 0.42 | 7,387 | 36,093 |
+| S8 without the hedge | 1,847 | 0.61 | 1.64 | | 1.25 | 0.29 | 9,629 | 29,169 |
+| S8 a day late | 1,847 | 0.16 | 0.43 | | 1.38 | -0.33 | 2,515 | 72,218 |
+| S8 on its own window (2007..2013 + 2019-22) | 2,771 | 1.11 | 3.69 | 2.86 | 1.88 | 0.27 | 17,648 | 34,277 |
+| B4 = S1 + S2 + S4 + S8 equal risk (holds seen sleeves) | 1,678 | 1.50 | 3.87 | 2.47 | 1.70 | 1.37 | 23,816 | 18,677 |
+
+S8 is NOT A LEAD (written rule: t >= 2; it is 1.69; the other three conditions hold, weakly: without its best short
+and best long trade Sharpe 0.38, t 1.03). By the rule written first it is closed on these data: no other threshold,
+hold, contract, hedge or timing.
+- It worked in the years next to the paper's sample and has faded since: 2010-09..2011 (inside the sample) Sharpe 1.91;
+  2012-13 (just after) 1.21; 2019-22 0.27, where the short side loses (-0.28). By year, $ of one contract: 2010 5,103;
+  2011 13,653; 2012 16,048; 2013 -234; 2019 -7,065; 2020 25,489; 2021 -6,853; 2022 2,377.
+- The short side, 114 of the 134 trades, makes $140 a trade against the paper's $792 (52% winners, t 0.83). The long
+  side makes $1,625 on 20 trades, most of it one trade of $15,844 in the 2020 crash. The five best days are 64% of
+  the total; the worst day is 11 daily standard deviations (a short trade, August 2020 was the worst trade, -$7,523).
+- Costs matter: before costs Sharpe 0.87 (t 2.35); the paper's $51.50 a side takes $2,534 a year of $9,154 on one
+  contract. A day late it makes nothing, so it also needs the same-settlement fill.
+- The hedge did not help here (0.61 without it).
+- The own window passes easily (t 3.69) only because it holds 2007-2011, the paper's sample.
+- It is unrelated to the other sleeves (correlations -0.04, 0.01, 0.00 with S1, S2, S4). B4 is the best-looking row of
+  the lane (1.50, t 3.87, drawdown $18.7k), but on the same days S1 + S2 + S4 without S8 already makes 1.44, t 3.72,
+  and every sleeve in it has been seen on these years. It is the trader's view, not evidence.
+
+What the whole screen (P3 + P4) says:
+1. Two published rules with real power were tested on fresh instruments and neither reached the size in its paper:
+   rebalancing 0.28 against 1.11, VIX basis 0.62 against about 1.6. Both are positive, both fail the written line.
+   Both papers' effects are concentrated in crashes, and outside them these years show little.
+2. The lane's holdings are unchanged: P (S1 + S2, being paper-traded) and the lead S4 (month-end Treasuries). S4 is
+   the only sleeve of P2-P4 that reproduced its paper (0.92 against 0.88) in both periods.
+3. Recommendation for the last confirmatory slot and the last look (the coordinator decides): do not spend the slot on
+   the choosing years (nothing unread is left there for P or S4). Add S4 to the forward paper test now (one IEF round
+   trip a month). Keep the last look for "P + S4" as one judged basket, when the coordinator is ready to decide what
+   is traded. S7 and S8 are not candidates.
+4. Still open, each needing a ruling or data: the turn of the month in stocks on ETFs (read once on 2019-22 futures);
+   S1 decided hourly (a change to a seen rule).
+
+Counts after P4: registry 34 scored rows (PR0001-PR0034) plus 9 look rows. Shared count 1,482. Confirmatory 4 of 5,
+looks 4 of 5, ledger N 1,422 (bar 4.14): all unchanged.
