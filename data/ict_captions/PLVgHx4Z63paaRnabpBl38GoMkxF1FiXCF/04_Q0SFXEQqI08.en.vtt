@@ -1,0 +1,1736 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:10.960 --> 00:00:13.630 align:start position:0%
+ 
+Welcome<00:00:11.160><c> back,</c><00:00:11.320><c> folks.</c><00:00:11.520><c> This</c><00:00:11.680><c> is</c><00:00:12.320><c> part</c><00:00:12.680><c> four</c>
+
+00:00:13.630 --> 00:00:13.640 align:start position:0%
+Welcome back, folks. This is part four
+ 
+
+00:00:13.640 --> 00:00:15.750 align:start position:0%
+Welcome back, folks. This is part four
+of<00:00:13.760><c> the</c><00:00:13.840><c> continuing</c><00:00:14.320><c> series</c><00:00:14.720><c> of</c><00:00:14.840><c> the</c><00:00:15.000><c> ICT</c>
+
+00:00:15.750 --> 00:00:15.760 align:start position:0%
+of the continuing series of the ICT
+ 
+
+00:00:15.760 --> 00:00:17.870 align:start position:0%
+of the continuing series of the ICT
+optimal<00:00:16.120><c> trade</c><00:00:16.400><c> entry</c><00:00:17.080><c> pattern</c><00:00:17.360><c> recognition</c>
+
+00:00:17.870 --> 00:00:17.880 align:start position:0%
+optimal trade entry pattern recognition
+ 
+
+00:00:17.880 --> 00:00:19.470 align:start position:0%
+optimal trade entry pattern recognition
+series.
+
+00:00:19.470 --> 00:00:19.480 align:start position:0%
+series.
+ 
+
+00:00:19.480 --> 00:00:20.670 align:start position:0%
+series.
+All<00:00:19.520><c> right,</c><00:00:19.640><c> so</c><00:00:19.720><c> now</c><00:00:19.840><c> we're</c><00:00:19.920><c> going</c><00:00:20.040><c> to</c><00:00:20.120><c> look</c><00:00:20.320><c> at</c>
+
+00:00:20.670 --> 00:00:20.680 align:start position:0%
+All right, so now we're going to look at
+ 
+
+00:00:20.680 --> 00:00:23.110 align:start position:0%
+All right, so now we're going to look at
+a<00:00:20.960><c> Forex</c><00:00:21.360><c> pair,</c><00:00:22.080><c> the</c><00:00:22.280><c> British</c><00:00:22.560><c> pound</c><00:00:22.840><c> versus</c>
+
+00:00:23.110 --> 00:00:23.120 align:start position:0%
+a Forex pair, the British pound versus
+ 
+
+00:00:23.120 --> 00:00:24.750 align:start position:0%
+a Forex pair, the British pound versus
+the<00:00:23.240><c> US</c><00:00:23.560><c> dollar.</c>
+
+00:00:24.750 --> 00:00:24.760 align:start position:0%
+the US dollar.
+ 
+
+00:00:24.760 --> 00:00:26.870 align:start position:0%
+the US dollar.
+And<00:00:24.960><c> this</c><00:00:25.120><c> is</c><00:00:25.240><c> going</c><00:00:25.520><c> to</c><00:00:25.640><c> be</c><00:00:25.800><c> an</c><00:00:25.880><c> example</c><00:00:26.400><c> of</c><00:00:26.680><c> a</c>
+
+00:00:26.870 --> 00:00:26.880 align:start position:0%
+And this is going to be an example of a
+ 
+
+00:00:26.880 --> 00:00:29.550 align:start position:0%
+And this is going to be an example of a
+trendless<00:00:27.440><c> market</c><00:00:28.080><c> where</c><00:00:28.320><c> it's</c><00:00:28.480><c> not</c><00:00:28.680><c> really</c>
+
+00:00:29.550 --> 00:00:29.560 align:start position:0%
+trendless market where it's not really
+ 
+
+00:00:29.560 --> 00:00:33.070 align:start position:0%
+trendless market where it's not really
+dependent<00:00:30.000><c> on</c><00:00:30.320><c> a</c><00:00:30.440><c> specific</c><00:00:31.480><c> daily</c><00:00:31.840><c> bias</c>
+
+00:00:33.070 --> 00:00:33.080 align:start position:0%
+dependent on a specific daily bias
+ 
+
+00:00:33.080 --> 00:00:35.830 align:start position:0%
+dependent on a specific daily bias
+and<00:00:33.280><c> we're</c><00:00:33.360><c> just</c><00:00:33.560><c> using</c><00:00:34.040><c> intraday</c><00:00:34.440><c> volatility</c>
+
+00:00:35.830 --> 00:00:35.840 align:start position:0%
+and we're just using intraday volatility
+ 
+
+00:00:35.840 --> 00:00:37.710 align:start position:0%
+and we're just using intraday volatility
+to<00:00:35.920><c> find</c><00:00:36.200><c> an</c><00:00:36.320><c> optimal</c><00:00:36.640><c> trade</c><00:00:36.840><c> entry.</c>
+
+00:00:37.710 --> 00:00:37.720 align:start position:0%
+to find an optimal trade entry.
+ 
+
+00:00:37.720 --> 00:00:38.910 align:start position:0%
+to find an optimal trade entry.
+But<00:00:37.800><c> before</c><00:00:38.080><c> I</c><00:00:38.160><c> get</c><00:00:38.280><c> into</c><00:00:38.520><c> it,</c><00:00:38.600><c> I</c><00:00:38.640><c> want</c><00:00:38.800><c> you</c><00:00:38.840><c> to</c>
+
+00:00:38.910 --> 00:00:38.920 align:start position:0%
+But before I get into it, I want you to
+ 
+
+00:00:38.920 --> 00:00:41.150 align:start position:0%
+But before I get into it, I want you to
+take<00:00:39.040><c> a</c><00:00:39.080><c> look</c><00:00:39.240><c> at</c><00:00:39.320><c> this</c><00:00:39.440><c> chart.</c>
+
+00:00:41.150 --> 00:00:41.160 align:start position:0%
+take a look at this chart.
+ 
+
+00:00:41.160 --> 00:00:44.510 align:start position:0%
+take a look at this chart.
+And<00:00:41.400><c> I</c><00:00:41.440><c> want</c><00:00:41.600><c> you</c><00:00:41.680><c> to</c><00:00:41.760><c> think</c><00:00:41.960><c> about</c><00:00:43.000><c> what</c>
+
+00:00:44.510 --> 00:00:44.520 align:start position:0%
+And I want you to think about what
+ 
+
+00:00:44.520 --> 00:00:47.910 align:start position:0%
+And I want you to think about what
+the<00:00:44.880><c> neophyte</c><00:00:45.800><c> or</c><00:00:46.160><c> the</c><00:00:46.440><c> new</c><00:00:46.680><c> trader</c><00:00:47.600><c> that's</c>
+
+00:00:47.910 --> 00:00:47.920 align:start position:0%
+the neophyte or the new trader that's
+ 
+
+00:00:47.920 --> 00:00:51.230 align:start position:0%
+the neophyte or the new trader that's
+just<00:00:48.160><c> being</c><00:00:48.400><c> exposed</c><00:00:49.160><c> to</c><00:00:49.760><c> what</c><00:00:50.000><c> I</c><00:00:50.120><c> teach</c><00:00:51.080><c> or</c>
+
+00:00:51.230 --> 00:00:51.240 align:start position:0%
+just being exposed to what I teach or
+ 
+
+00:00:51.240 --> 00:00:52.750 align:start position:0%
+just being exposed to what I teach or
+someone<00:00:51.600><c> that</c><00:00:51.720><c> thinks</c><00:00:51.960><c> they've</c><00:00:52.360><c> been</c><00:00:52.520><c> around</c>
+
+00:00:52.750 --> 00:00:52.760 align:start position:0%
+someone that thinks they've been around
+ 
+
+00:00:52.760 --> 00:00:54.070 align:start position:0%
+someone that thinks they've been around
+the<00:00:52.840><c> block</c><00:00:53.080><c> a</c><00:00:53.120><c> few</c><00:00:53.320><c> times</c><00:00:53.640><c> and</c><00:00:53.720><c> they</c><00:00:53.840><c> think</c>
+
+00:00:54.070 --> 00:00:54.080 align:start position:0%
+the block a few times and they think
+ 
+
+00:00:54.080 --> 00:00:55.670 align:start position:0%
+the block a few times and they think
+it's<00:00:54.240><c> just</c><00:00:54.400><c> something</c><00:00:54.800><c> being</c>
+
+00:00:55.670 --> 00:00:55.680 align:start position:0%
+it's just something being
+ 
+
+00:00:55.680 --> 00:00:58.990 align:start position:0%
+it's just something being
+renamed,<00:00:56.480><c> rehashed,</c><00:00:57.360><c> reinvented</c><00:00:58.640><c> to</c><00:00:58.720><c> try</c><00:00:58.840><c> to</c>
+
+00:00:58.990 --> 00:00:59.000 align:start position:0%
+renamed, rehashed, reinvented to try to
+ 
+
+00:00:59.000 --> 00:01:00.630 align:start position:0%
+renamed, rehashed, reinvented to try to
+take<00:00:59.240><c> credit</c><00:00:59.520><c> from</c><00:00:59.720><c> some</c><00:01:00.000><c> old</c><00:01:00.200><c> guy</c><00:01:00.400><c> that's</c>
+
+00:01:00.630 --> 00:01:00.640 align:start position:0%
+take credit from some old guy that's
+ 
+
+00:01:00.640 --> 00:01:04.390 align:start position:0%
+take credit from some old guy that's
+buried<00:01:01.000><c> in</c><00:01:01.600><c> a</c><00:01:01.640><c> long</c><00:01:02.120><c> since</c><00:01:02.360><c> been</c><00:01:02.520><c> forgotten.</c>
+
+00:01:04.390 --> 00:01:04.400 align:start position:0%
+buried in a long since been forgotten.
+ 
+
+00:01:04.400 --> 00:01:07.590 align:start position:0%
+buried in a long since been forgotten.
+Look<00:01:04.680><c> at</c><00:01:04.800><c> this</c><00:01:04.960><c> chart.</c>
+
+00:01:07.590 --> 00:01:07.600 align:start position:0%
+ 
+ 
+
+00:01:07.600 --> 00:01:10.070 align:start position:0%
+ 
+Now,<00:01:08.120><c> classically</c>
+
+00:01:10.070 --> 00:01:10.080 align:start position:0%
+Now, classically
+ 
+
+00:01:10.080 --> 00:01:11.430 align:start position:0%
+Now, classically
+people<00:01:10.320><c> will</c><00:01:10.440><c> say,</c><00:01:10.760><c> "Well,</c><00:01:11.040><c> it's</c><00:01:11.240><c> just</c>
+
+00:01:11.430 --> 00:01:11.440 align:start position:0%
+people will say, "Well, it's just
+ 
+
+00:01:11.440 --> 00:01:12.990 align:start position:0%
+people will say, "Well, it's just
+support<00:01:11.800><c> and</c><00:01:11.880><c> resistance</c>
+
+00:01:12.990 --> 00:01:13.000 align:start position:0%
+support and resistance
+ 
+
+00:01:13.000 --> 00:01:14.870 align:start position:0%
+support and resistance
+and<00:01:13.400><c> old</c><00:01:13.680><c> highs</c><00:01:13.960><c> and</c><00:01:14.120><c> old</c><00:01:14.320><c> lows</c><00:01:14.640><c> where</c><00:01:14.760><c> the</c>
+
+00:01:14.870 --> 00:01:14.880 align:start position:0%
+and old highs and old lows where the
+ 
+
+00:01:14.880 --> 00:01:16.550 align:start position:0%
+and old highs and old lows where the
+markets<00:01:15.240><c> turned</c><00:01:15.520><c> before.</c>
+
+00:01:16.550 --> 00:01:16.560 align:start position:0%
+markets turned before.
+ 
+
+00:01:16.560 --> 00:01:17.870 align:start position:0%
+markets turned before.
+That's<00:01:16.720><c> all</c><00:01:16.840><c> you</c><00:01:16.920><c> need</c><00:01:17.040><c> to</c><00:01:17.120><c> do.</c><00:01:17.560><c> Look</c><00:01:17.760><c> for</c>
+
+00:01:17.870 --> 00:01:17.880 align:start position:0%
+That's all you need to do. Look for
+ 
+
+00:01:17.880 --> 00:01:19.790 align:start position:0%
+That's all you need to do. Look for
+those<00:01:18.160><c> points."</c>
+
+00:01:19.790 --> 00:01:19.800 align:start position:0%
+those points."
+ 
+
+00:01:19.800 --> 00:01:21.790 align:start position:0%
+those points."
+And<00:01:20.200><c> when</c><00:01:20.360><c> I</c><00:01:20.480><c> first</c><00:01:20.760><c> started,</c><00:01:21.360><c> I</c><00:01:21.480><c> read</c><00:01:21.720><c> the</c>
+
+00:01:21.790 --> 00:01:21.800 align:start position:0%
+And when I first started, I read the
+ 
+
+00:01:21.800 --> 00:01:24.190 align:start position:0%
+And when I first started, I read the
+same<00:01:22.080><c> books</c><00:01:22.360><c> these</c><00:01:22.600><c> people</c><00:01:22.880><c> do,</c><00:01:23.080><c> too.</c>
+
+00:01:24.190 --> 00:01:24.200 align:start position:0%
+same books these people do, too.
+ 
+
+00:01:24.200 --> 00:01:26.670 align:start position:0%
+same books these people do, too.
+And<00:01:24.680><c> I</c><00:01:24.760><c> can</c><00:01:24.920><c> tell</c><00:01:25.160><c> you</c><00:01:25.440><c> that</c><00:01:25.800><c> if</c><00:01:25.960><c> it</c><00:01:26.080><c> was</c><00:01:26.280><c> just</c>
+
+00:01:26.670 --> 00:01:26.680 align:start position:0%
+And I can tell you that if it was just
+ 
+
+00:01:26.680 --> 00:01:28.590 align:start position:0%
+And I can tell you that if it was just
+that<00:01:26.960><c> simple</c>
+
+00:01:28.590 --> 00:01:28.600 align:start position:0%
+that simple
+ 
+
+00:01:28.600 --> 00:01:31.510 align:start position:0%
+that simple
+everyone<00:01:29.760><c> would</c><00:01:29.840><c> be</c><00:01:30.040><c> billionaires.</c>
+
+00:01:31.510 --> 00:01:31.520 align:start position:0%
+everyone would be billionaires.
+ 
+
+00:01:31.520 --> 00:01:32.550 align:start position:0%
+everyone would be billionaires.
+Okay?
+
+00:01:32.550 --> 00:01:32.560 align:start position:0%
+Okay?
+ 
+
+00:01:32.560 --> 00:01:35.590 align:start position:0%
+Okay?
+It's<00:01:32.760><c> not</c><00:01:33.280><c> support</c><00:01:33.640><c> resistance</c><00:01:34.560><c> that</c><00:01:35.120><c> leads</c>
+
+00:01:35.590 --> 00:01:35.600 align:start position:0%
+It's not support resistance that leads
+ 
+
+00:01:35.600 --> 00:01:36.870 align:start position:0%
+It's not support resistance that leads
+to
+
+00:01:36.870 --> 00:01:36.880 align:start position:0%
+to
+ 
+
+00:01:36.880 --> 00:01:38.790 align:start position:0%
+to
+Forex<00:01:37.360><c> riches.</c>
+
+00:01:38.790 --> 00:01:38.800 align:start position:0%
+Forex riches.
+ 
+
+00:01:38.800 --> 00:01:40.310 align:start position:0%
+Forex riches.
+I<00:01:38.880><c> needed</c><00:01:39.200><c> to</c><00:01:39.280><c> find</c><00:01:39.680><c> out</c><00:01:39.840><c> what</c><00:01:39.960><c> was</c><00:01:40.120><c> really</c>
+
+00:01:40.310 --> 00:01:40.320 align:start position:0%
+I needed to find out what was really
+ 
+
+00:01:40.320 --> 00:01:41.510 align:start position:0%
+I needed to find out what was really
+going<00:01:40.640><c> on.</c>
+
+00:01:41.510 --> 00:01:41.520 align:start position:0%
+going on.
+ 
+
+00:01:41.520 --> 00:01:43.830 align:start position:0%
+going on.
+And<00:01:42.280><c> when</c><00:01:42.560><c> I</c><00:01:42.680><c> did</c>
+
+00:01:43.830 --> 00:01:43.840 align:start position:0%
+And when I did
+ 
+
+00:01:43.840 --> 00:01:45.870 align:start position:0%
+And when I did
+all<00:01:44.080><c> these</c><00:01:44.400><c> ideas</c><00:01:44.880><c> of</c><00:01:45.160><c> support</c><00:01:45.480><c> resistance</c>
+
+00:01:45.870 --> 00:01:45.880 align:start position:0%
+all these ideas of support resistance
+ 
+
+00:01:45.880 --> 00:01:47.950 align:start position:0%
+all these ideas of support resistance
+levels<00:01:46.360><c> faded</c><00:01:46.880><c> away.</c>
+
+00:01:47.950 --> 00:01:47.960 align:start position:0%
+levels faded away.
+ 
+
+00:01:47.960 --> 00:01:50.390 align:start position:0%
+levels faded away.
+And<00:01:48.080><c> I</c><00:01:48.120><c> got</c><00:01:48.320><c> to</c><00:01:48.400><c> the</c><00:01:48.520><c> real</c><00:01:48.840><c> heart</c><00:01:49.200><c> of</c><00:01:49.400><c> what</c>
+
+00:01:50.390 --> 00:01:50.400 align:start position:0%
+And I got to the real heart of what
+ 
+
+00:01:50.400 --> 00:01:52.550 align:start position:0%
+And I got to the real heart of what
+turns<00:01:50.720><c> the</c><00:01:50.800><c> market</c><00:01:51.520><c> and</c><00:01:51.640><c> then</c><00:01:51.880><c> why</c><00:01:52.120><c> the</c><00:01:52.240><c> market</c>
+
+00:01:52.550 --> 00:01:52.560 align:start position:0%
+turns the market and then why the market
+ 
+
+00:01:52.560 --> 00:01:54.590 align:start position:0%
+turns the market and then why the market
+should<00:01:52.720><c> react</c><00:01:53.080><c> at</c><00:01:53.160><c> specific</c><00:01:53.560><c> price</c><00:01:53.840><c> levels.</c>
+
+00:01:54.590 --> 00:01:54.600 align:start position:0%
+should react at specific price levels.
+ 
+
+00:01:54.600 --> 00:01:56.230 align:start position:0%
+should react at specific price levels.
+So,<00:01:54.720><c> now</c><00:01:54.920><c> I</c><00:01:54.960><c> want</c><00:01:55.120><c> to</c><00:01:55.200><c> kind</c><00:01:55.400><c> of</c><00:01:55.720><c> show</c><00:01:55.960><c> you</c><00:01:56.120><c> what</c>
+
+00:01:56.230 --> 00:01:56.240 align:start position:0%
+So, now I want to kind of show you what
+ 
+
+00:01:56.240 --> 00:01:57.350 align:start position:0%
+So, now I want to kind of show you what
+it<00:01:56.400><c> is</c>
+
+00:01:57.350 --> 00:01:57.360 align:start position:0%
+it is
+ 
+
+00:01:57.360 --> 00:01:59.190 align:start position:0%
+it is
+and<00:01:58.080><c> it's</c><00:01:58.320><c> something</c><00:01:58.640><c> that</c><00:01:58.800><c> you</c><00:01:58.880><c> guys</c><00:01:59.120><c> are</c>
+
+00:01:59.190 --> 00:01:59.200 align:start position:0%
+and it's something that you guys are
+ 
+
+00:01:59.200 --> 00:02:00.350 align:start position:0%
+and it's something that you guys are
+familiar<00:01:59.520><c> with</c><00:01:59.680><c> if</c><00:01:59.760><c> you've</c><00:01:59.880><c> been</c><00:02:00.000><c> looking</c><00:02:00.240><c> at</c>
+
+00:02:00.350 --> 00:02:00.360 align:start position:0%
+familiar with if you've been looking at
+ 
+
+00:02:00.360 --> 00:02:02.990 align:start position:0%
+familiar with if you've been looking at
+my<00:02:00.440><c> content</c><00:02:01.360><c> for</c><00:02:01.480><c> any</c><00:02:01.600><c> length</c><00:02:01.840><c> of</c><00:02:01.960><c> time.</c>
+
+00:02:02.990 --> 00:02:03.000 align:start position:0%
+my content for any length of time.
+ 
+
+00:02:03.000 --> 00:02:04.830 align:start position:0%
+my content for any length of time.
+But<00:02:03.080><c> let's</c><00:02:03.200><c> go</c><00:02:03.320><c> to</c><00:02:03.440><c> another</c><00:02:04.000><c> chart.</c><00:02:04.600><c> Now</c><00:02:04.760><c> I'm</c>
+
+00:02:04.830 --> 00:02:04.840 align:start position:0%
+But let's go to another chart. Now I'm
+ 
+
+00:02:04.840 --> 00:02:06.790 align:start position:0%
+But let's go to another chart. Now I'm
+going<00:02:04.960><c> to</c><00:02:05.040><c> add</c><00:02:05.880><c> the</c><00:02:06.040><c> perspective</c><00:02:06.560><c> that</c><00:02:06.720><c> I</c>
+
+00:02:06.790 --> 00:02:06.800 align:start position:0%
+going to add the perspective that I
+ 
+
+00:02:06.800 --> 00:02:09.790 align:start position:0%
+going to add the perspective that I
+teach<00:02:07.120><c> my</c><00:02:07.280><c> students.</c>
+
+00:02:09.790 --> 00:02:09.800 align:start position:0%
+teach my students.
+ 
+
+00:02:09.800 --> 00:02:12.310 align:start position:0%
+teach my students.
+This<00:02:10.000><c> is</c><00:02:10.280><c> the</c><00:02:10.600><c> market</c><00:02:10.960><c> efficiency</c><00:02:11.480><c> paradigm.</c>
+
+00:02:12.310 --> 00:02:12.320 align:start position:0%
+This is the market efficiency paradigm.
+ 
+
+00:02:12.320 --> 00:02:15.270 align:start position:0%
+This is the market efficiency paradigm.
+Okay,<00:02:12.600><c> and</c><00:02:12.800><c> what</c><00:02:12.920><c> is</c><00:02:13.040><c> that?</c><00:02:13.560><c> It's</c><00:02:13.800><c> basically</c>
+
+00:02:15.270 --> 00:02:15.280 align:start position:0%
+Okay, and what is that? It's basically
+ 
+
+00:02:15.280 --> 00:02:18.110 align:start position:0%
+Okay, and what is that? It's basically
+the<00:02:15.680><c> narrative</c><00:02:16.680><c> of</c><00:02:16.880><c> why</c><00:02:17.120><c> price</c><00:02:17.520><c> goes</c><00:02:17.840><c> where</c><00:02:18.000><c> it</c>
+
+00:02:18.110 --> 00:02:18.120 align:start position:0%
+the narrative of why price goes where it
+ 
+
+00:02:18.120 --> 00:02:20.870 align:start position:0%
+the narrative of why price goes where it
+does<00:02:18.800><c> and</c><00:02:19.320><c> why</c><00:02:19.560><c> it</c><00:02:19.720><c> reacts</c><00:02:20.160><c> the</c><00:02:20.280><c> way</c><00:02:20.440><c> it</c><00:02:20.600><c> does</c>
+
+00:02:20.870 --> 00:02:20.880 align:start position:0%
+does and why it reacts the way it does
+ 
+
+00:02:20.880 --> 00:02:22.270 align:start position:0%
+does and why it reacts the way it does
+once<00:02:21.080><c> it</c><00:02:21.160><c> gets</c><00:02:21.440><c> there.</c>
+
+00:02:22.270 --> 00:02:22.280 align:start position:0%
+once it gets there.
+ 
+
+00:02:22.280 --> 00:02:24.670 align:start position:0%
+once it gets there.
+And<00:02:22.440><c> where</c><00:02:22.600><c> is</c><00:02:22.720><c> it</c><00:02:22.880><c> reaching</c><00:02:23.280><c> to</c><00:02:23.480><c> next?</c><00:02:24.440><c> Okay,</c>
+
+00:02:24.670 --> 00:02:24.680 align:start position:0%
+And where is it reaching to next? Okay,
+ 
+
+00:02:24.680 --> 00:02:25.990 align:start position:0%
+And where is it reaching to next? Okay,
+so
+
+00:02:25.990 --> 00:02:26.000 align:start position:0%
+so
+ 
+
+00:02:26.000 --> 00:02:28.510 align:start position:0%
+so
+this<00:02:26.400><c> particular</c><00:02:26.920><c> candle</c><00:02:27.320><c> here</c><00:02:27.720><c> cuts</c><00:02:28.160><c> to</c><00:02:28.400><c> the</c>
+
+00:02:28.510 --> 00:02:28.520 align:start position:0%
+this particular candle here cuts to the
+ 
+
+00:02:28.520 --> 00:02:29.870 align:start position:0%
+this particular candle here cuts to the
+whole
+
+00:02:29.870 --> 00:02:29.880 align:start position:0%
+whole
+ 
+
+00:02:29.880 --> 00:02:31.750 align:start position:0%
+whole
+narrative<00:02:30.440><c> immediately.</c><00:02:31.280><c> And</c><00:02:31.400><c> the</c><00:02:31.480><c> reason</c>
+
+00:02:31.750 --> 00:02:31.760 align:start position:0%
+narrative immediately. And the reason
+ 
+
+00:02:31.760 --> 00:02:34.150 align:start position:0%
+narrative immediately. And the reason
+why<00:02:32.000><c> is</c><00:02:32.200><c> you</c><00:02:32.320><c> want</c><00:02:32.440><c> to</c><00:02:32.520><c> look</c><00:02:32.640><c> at</c><00:02:32.720><c> price</c>
+
+00:02:34.150 --> 00:02:34.160 align:start position:0%
+why is you want to look at price
+ 
+
+00:02:34.160 --> 00:02:35.870 align:start position:0%
+why is you want to look at price
+and<00:02:34.320><c> look</c><00:02:34.480><c> for</c><00:02:34.600><c> areas</c><00:02:34.880><c> where</c><00:02:35.000><c> they</c><00:02:35.160><c> run</c><00:02:35.480><c> an</c><00:02:35.640><c> old</c>
+
+00:02:35.870 --> 00:02:35.880 align:start position:0%
+and look for areas where they run an old
+ 
+
+00:02:35.880 --> 00:02:36.949 align:start position:0%
+and look for areas where they run an old
+high
+
+00:02:36.949 --> 00:02:36.959 align:start position:0%
+high
+ 
+
+00:02:36.959 --> 00:02:38.350 align:start position:0%
+high
+because<00:02:37.160><c> old</c><00:02:37.360><c> highs</c><00:02:37.680><c> right</c><00:02:37.800><c> above</c><00:02:38.080><c> that</c><00:02:38.280><c> is</c>
+
+00:02:38.350 --> 00:02:38.360 align:start position:0%
+because old highs right above that is
+ 
+
+00:02:38.360 --> 00:02:39.550 align:start position:0%
+because old highs right above that is
+going<00:02:38.480><c> to</c><00:02:38.560><c> be</c><00:02:38.640><c> buy</c><00:02:38.880><c> stops</c><00:02:39.240><c> and</c><00:02:39.320><c> that's</c><00:02:39.440><c> what</c>
+
+00:02:39.550 --> 00:02:39.560 align:start position:0%
+going to be buy stops and that's what
+ 
+
+00:02:39.560 --> 00:02:41.110 align:start position:0%
+going to be buy stops and that's what
+buy<00:02:39.720><c> side</c><00:02:39.920><c> liquidity</c><00:02:40.360><c> is.</c>
+
+00:02:41.110 --> 00:02:41.120 align:start position:0%
+buy side liquidity is.
+ 
+
+00:02:41.120 --> 00:02:42.350 align:start position:0%
+buy side liquidity is.
+Buy<00:02:41.240><c> side</c><00:02:41.400><c> liquidity</c><00:02:41.760><c> could</c><00:02:41.920><c> be</c><00:02:42.000><c> in</c><00:02:42.080><c> the</c><00:02:42.160><c> form</c>
+
+00:02:42.350 --> 00:02:42.360 align:start position:0%
+Buy side liquidity could be in the form
+ 
+
+00:02:42.360 --> 00:02:44.430 align:start position:0%
+Buy side liquidity could be in the form
+of<00:02:42.520><c> buy</c><00:02:42.720><c> stops</c><00:02:43.080><c> for</c><00:02:43.240><c> new</c><00:02:43.480><c> entries</c><00:02:43.840><c> going</c><00:02:44.120><c> long</c>
+
+00:02:44.430 --> 00:02:44.440 align:start position:0%
+of buy stops for new entries going long
+ 
+
+00:02:44.440 --> 00:02:46.830 align:start position:0%
+of buy stops for new entries going long
+or<00:02:44.600><c> it</c><00:02:44.680><c> could</c><00:02:44.800><c> be</c><00:02:45.200><c> buy</c><00:02:45.400><c> stops</c><00:02:46.200><c> protecting</c>
+
+00:02:46.830 --> 00:02:46.840 align:start position:0%
+or it could be buy stops protecting
+ 
+
+00:02:46.840 --> 00:02:49.230 align:start position:0%
+or it could be buy stops protecting
+existing<00:02:47.440><c> shorts.</c>
+
+00:02:49.230 --> 00:02:49.240 align:start position:0%
+existing shorts.
+ 
+
+00:02:49.240 --> 00:02:51.630 align:start position:0%
+existing shorts.
+The<00:02:49.320><c> market</c><00:02:49.720><c> rams</c><00:02:50.120><c> through</c><00:02:50.400><c> that</c>
+
+00:02:51.630 --> 00:02:51.640 align:start position:0%
+The market rams through that
+ 
+
+00:02:51.640 --> 00:02:53.990 align:start position:0%
+The market rams through that
+and<00:02:51.840><c> this</c><00:02:52.360><c> action</c><00:02:52.760><c> right</c><00:02:52.920><c> here</c>
+
+00:02:53.990 --> 00:02:54.000 align:start position:0%
+and this action right here
+ 
+
+00:02:54.000 --> 00:02:55.870 align:start position:0%
+and this action right here
+is<00:02:54.120><c> what</c><00:02:54.240><c> I</c><00:02:54.320><c> teach</c><00:02:54.600><c> as</c><00:02:54.720><c> a</c><00:02:54.800><c> Judas</c><00:02:55.240><c> swing.</c><00:02:55.800><c> In</c>
+
+00:02:55.870 --> 00:02:55.880 align:start position:0%
+is what I teach as a Judas swing. In
+ 
+
+00:02:55.880 --> 00:02:58.190 align:start position:0%
+is what I teach as a Judas swing. In
+other<00:02:56.000><c> words,</c><00:02:56.160><c> it's</c><00:02:56.320><c> a</c><00:02:56.400><c> fake</c><00:02:56.880><c> move.</c><00:02:57.640><c> It's</c><00:02:57.840><c> the</c>
+
+00:02:58.190 --> 00:02:58.200 align:start position:0%
+other words, it's a fake move. It's the
+ 
+
+00:02:58.200 --> 00:02:59.630 align:start position:0%
+other words, it's a fake move. It's the
+lull<00:02:58.600><c> people</c><00:02:58.959><c> into</c><00:02:59.120><c> thinking</c><00:02:59.440><c> that</c><00:02:59.560><c> the</c>
+
+00:02:59.630 --> 00:02:59.640 align:start position:0%
+lull people into thinking that the
+ 
+
+00:02:59.640 --> 00:03:00.790 align:start position:0%
+lull people into thinking that the
+market's<00:02:59.959><c> going</c><00:03:00.080><c> to</c><00:03:00.120><c> be</c><00:03:00.239><c> bullish,</c><00:03:00.600><c> it's</c><00:03:00.680><c> going</c>
+
+00:03:00.790 --> 00:03:00.800 align:start position:0%
+market's going to be bullish, it's going
+ 
+
+00:03:00.800 --> 00:03:01.990 align:start position:0%
+market's going to be bullish, it's going
+to<00:03:00.880><c> go</c><00:03:01.040><c> up.</c>
+
+00:03:01.990 --> 00:03:02.000 align:start position:0%
+to go up.
+ 
+
+00:03:02.000 --> 00:03:04.190 align:start position:0%
+to go up.
+But<00:03:02.320><c> generally</c><00:03:03.239><c> when</c><00:03:03.400><c> we</c><00:03:03.519><c> see</c><00:03:03.720><c> these</c><00:03:03.920><c> sharp</c>
+
+00:03:04.190 --> 00:03:04.200 align:start position:0%
+But generally when we see these sharp
+ 
+
+00:03:04.200 --> 00:03:06.350 align:start position:0%
+But generally when we see these sharp
+moves<00:03:04.480><c> that</c><00:03:04.640><c> run</c><00:03:04.920><c> previous</c><00:03:05.320><c> highs,</c>
+
+00:03:06.350 --> 00:03:06.360 align:start position:0%
+moves that run previous highs,
+ 
+
+00:03:06.360 --> 00:03:08.430 align:start position:0%
+moves that run previous highs,
+this<00:03:06.800><c> to</c><00:03:06.959><c> me</c><00:03:07.440><c> is</c>
+
+00:03:08.430 --> 00:03:08.440 align:start position:0%
+this to me is
+ 
+
+00:03:08.440 --> 00:03:12.430 align:start position:0%
+this to me is
+highly<00:03:08.800><c> suspect.</c><00:03:09.959><c> And</c><00:03:10.440><c> if</c><00:03:10.800><c> we</c><00:03:10.959><c> get</c><00:03:11.160><c> back</c><00:03:11.440><c> below</c>
+
+00:03:12.430 --> 00:03:12.440 align:start position:0%
+highly suspect. And if we get back below
+ 
+
+00:03:12.440 --> 00:03:16.229 align:start position:0%
+highly suspect. And if we get back below
+the<00:03:12.560><c> lowest</c><00:03:12.920><c> down</c><00:03:13.200><c> closed</c><00:03:13.519><c> candle,</c>
+
+00:03:16.229 --> 00:03:16.239 align:start position:0%
+ 
+ 
+
+00:03:16.239 --> 00:03:19.270 align:start position:0%
+ 
+once<00:03:16.440><c> it</c><00:03:16.560><c> breaks</c><00:03:16.920><c> that,</c><00:03:17.800><c> which</c><00:03:17.920><c> it</c><00:03:18.040><c> does</c><00:03:18.280><c> here,</c>
+
+00:03:19.270 --> 00:03:19.280 align:start position:0%
+once it breaks that, which it does here,
+ 
+
+00:03:19.280 --> 00:03:22.150 align:start position:0%
+once it breaks that, which it does here,
+the<00:03:19.360><c> narrative</c><00:03:20.120><c> changes</c><00:03:20.600><c> to</c><00:03:20.720><c> bearish.</c><00:03:21.519><c> So</c><00:03:21.920><c> all</c>
+
+00:03:22.150 --> 00:03:22.160 align:start position:0%
+the narrative changes to bearish. So all
+ 
+
+00:03:22.160 --> 00:03:24.430 align:start position:0%
+the narrative changes to bearish. So all
+I<00:03:22.239><c> need</c><00:03:22.400><c> to</c><00:03:22.519><c> do</c><00:03:23.200><c> and</c><00:03:23.320><c> my</c><00:03:23.480><c> students</c><00:03:23.920><c> do</c><00:03:24.120><c> is</c><00:03:24.239><c> we</c><00:03:24.320><c> go</c>
+
+00:03:24.430 --> 00:03:24.440 align:start position:0%
+I need to do and my students do is we go
+ 
+
+00:03:24.440 --> 00:03:26.229 align:start position:0%
+I need to do and my students do is we go
+to<00:03:24.560><c> this</c><00:03:24.720><c> candle</c><00:03:25.080><c> here,</c>
+
+00:03:26.229 --> 00:03:26.239 align:start position:0%
+to this candle here,
+ 
+
+00:03:26.239 --> 00:03:27.910 align:start position:0%
+to this candle here,
+draw<00:03:26.480><c> it</c><00:03:26.600><c> out</c><00:03:26.720><c> in</c><00:03:26.800><c> time,</c><00:03:27.560><c> there's</c><00:03:27.800><c> your</c>
+
+00:03:27.910 --> 00:03:27.920 align:start position:0%
+draw it out in time, there's your
+ 
+
+00:03:27.920 --> 00:03:29.790 align:start position:0%
+draw it out in time, there's your
+turning<00:03:28.280><c> point.</c><00:03:28.560><c> That's</c><00:03:28.800><c> your</c><00:03:29.000><c> real</c><00:03:29.400><c> support</c>
+
+00:03:29.790 --> 00:03:29.800 align:start position:0%
+turning point. That's your real support
+ 
+
+00:03:29.800 --> 00:03:31.750 align:start position:0%
+turning point. That's your real support
+and<00:03:29.880><c> resistance</c><00:03:30.320><c> level</c><00:03:30.959><c> because</c><00:03:31.160><c> it's</c><00:03:31.320><c> based</c>
+
+00:03:31.750 --> 00:03:31.760 align:start position:0%
+and resistance level because it's based
+ 
+
+00:03:31.760 --> 00:03:34.190 align:start position:0%
+and resistance level because it's based
+on<00:03:32.519><c> the</c><00:03:32.640><c> market</c><00:03:32.880><c> efficiency</c><00:03:33.320><c> paradigm.</c><00:03:33.920><c> That</c>
+
+00:03:34.190 --> 00:03:34.200 align:start position:0%
+on the market efficiency paradigm. That
+ 
+
+00:03:34.200 --> 00:03:35.550 align:start position:0%
+on the market efficiency paradigm. That
+is<00:03:34.400><c> mine,</c><00:03:34.680><c> you're</c><00:03:34.840><c> not</c><00:03:35.080><c> going</c><00:03:35.200><c> to</c><00:03:35.239><c> find</c><00:03:35.440><c> that</c>
+
+00:03:35.550 --> 00:03:35.560 align:start position:0%
+is mine, you're not going to find that
+ 
+
+00:03:35.560 --> 00:03:36.949 align:start position:0%
+is mine, you're not going to find that
+in<00:03:35.680><c> books,</c><00:03:36.040><c> you're</c><00:03:36.120><c> not</c><00:03:36.239><c> going</c><00:03:36.360><c> to</c><00:03:36.519><c> see</c><00:03:36.720><c> any</c><00:03:36.880><c> of</c>
+
+00:03:36.949 --> 00:03:36.959 align:start position:0%
+in books, you're not going to see any of
+ 
+
+00:03:36.959 --> 00:03:39.790 align:start position:0%
+in books, you're not going to see any of
+that<00:03:37.519><c> anywhere</c><00:03:37.800><c> outside</c><00:03:38.239><c> of</c><00:03:38.480><c> what</c><00:03:38.720><c> I</c><00:03:38.840><c> teach.</c>
+
+00:03:39.790 --> 00:03:39.800 align:start position:0%
+that anywhere outside of what I teach.
+ 
+
+00:03:39.800 --> 00:03:41.350 align:start position:0%
+that anywhere outside of what I teach.
+And<00:03:39.880><c> there's</c><00:03:40.040><c> a</c><00:03:40.080><c> lot</c><00:03:40.440><c> of</c><00:03:40.640><c> things</c><00:03:41.040><c> that</c><00:03:41.200><c> go</c>
+
+00:03:41.350 --> 00:03:41.360 align:start position:0%
+And there's a lot of things that go
+ 
+
+00:03:41.360 --> 00:03:42.710 align:start position:0%
+And there's a lot of things that go
+along<00:03:41.600><c> with</c><00:03:41.720><c> this</c><00:03:41.920><c> pattern.</c><00:03:42.200><c> Too</c><00:03:42.280><c> many</c><00:03:42.440><c> people</c>
+
+00:03:42.710 --> 00:03:42.720 align:start position:0%
+along with this pattern. Too many people
+ 
+
+00:03:42.720 --> 00:03:44.750 align:start position:0%
+along with this pattern. Too many people
+go<00:03:42.920><c> on</c><00:03:43.040><c> YouTube</c><00:03:43.440><c> now</c><00:03:43.640><c> and</c><00:03:43.800><c> talk</c><00:03:44.000><c> about</c><00:03:44.320><c> the</c><00:03:44.440><c> ICT</c>
+
+00:03:44.750 --> 00:03:44.760 align:start position:0%
+go on YouTube now and talk about the ICT
+ 
+
+00:03:44.760 --> 00:03:47.310 align:start position:0%
+go on YouTube now and talk about the ICT
+breaker<00:03:45.080><c> or</c><00:03:45.200><c> they</c><00:03:45.320><c> just</c><00:03:45.560><c> remove</c><00:03:45.800><c> the</c><00:03:45.920><c> ICT</c>
+
+00:03:47.310 --> 00:03:47.320 align:start position:0%
+breaker or they just remove the ICT
+ 
+
+00:03:47.320 --> 00:03:48.590 align:start position:0%
+breaker or they just remove the ICT
+and<00:03:47.360><c> they</c><00:03:47.440><c> call</c><00:03:47.600><c> it</c><00:03:47.720><c> something</c><00:03:48.040><c> else,</c><00:03:48.519><c> a</c>
+
+00:03:48.590 --> 00:03:48.600 align:start position:0%
+and they call it something else, a
+ 
+
+00:03:48.600 --> 00:03:50.509 align:start position:0%
+and they call it something else, a
+banker's<00:03:49.120><c> candle.</c><00:03:49.720><c> You</c><00:03:49.800><c> know,</c><00:03:49.880><c> everybody's</c>
+
+00:03:50.509 --> 00:03:50.519 align:start position:0%
+banker's candle. You know, everybody's
+ 
+
+00:03:50.519 --> 00:03:52.830 align:start position:0%
+banker's candle. You know, everybody's
+got<00:03:50.720><c> a</c><00:03:50.760><c> new</c><00:03:50.959><c> twist</c><00:03:51.360><c> on</c><00:03:51.480><c> what</c><00:03:51.640><c> I'm</c><00:03:51.840><c> teaching.</c>
+
+00:03:52.830 --> 00:03:52.840 align:start position:0%
+got a new twist on what I'm teaching.
+ 
+
+00:03:52.840 --> 00:03:53.870 align:start position:0%
+got a new twist on what I'm teaching.
+And
+
+00:03:53.870 --> 00:03:53.880 align:start position:0%
+And
+ 
+
+00:03:53.880 --> 00:03:54.870 align:start position:0%
+And
+they<00:03:54.160><c> don't</c><00:03:54.360><c> know</c><00:03:54.440><c> what</c><00:03:54.520><c> they're</c><00:03:54.600><c> talking</c>
+
+00:03:54.870 --> 00:03:54.880 align:start position:0%
+they don't know what they're talking
+ 
+
+00:03:54.880 --> 00:03:57.390 align:start position:0%
+they don't know what they're talking
+about.<00:03:55.480><c> What</c><00:03:55.680><c> I'm</c><00:03:55.800><c> showing</c><00:03:56.120><c> you</c><00:03:56.240><c> here</c><00:03:56.640><c> is</c><00:03:57.240><c> the</c>
+
+00:03:57.390 --> 00:03:57.400 align:start position:0%
+about. What I'm showing you here is the
+ 
+
+00:03:57.400 --> 00:03:59.790 align:start position:0%
+about. What I'm showing you here is the
+narrative<00:03:57.880><c> behind</c><00:03:58.320><c> finding</c>
+
+00:03:59.790 --> 00:03:59.800 align:start position:0%
+narrative behind finding
+ 
+
+00:03:59.800 --> 00:04:01.710 align:start position:0%
+narrative behind finding
+an<00:03:59.920><c> optimal</c><00:04:00.240><c> trade</c><00:04:00.480><c> entry</c><00:04:00.920><c> with</c><00:04:01.280><c> this</c>
+
+00:04:01.710 --> 00:04:01.720 align:start position:0%
+an optimal trade entry with this
+ 
+
+00:04:01.720 --> 00:04:03.830 align:start position:0%
+an optimal trade entry with this
+structure<00:04:02.200><c> in</c><00:04:02.320><c> place.</c><00:04:03.000><c> It's</c><00:04:03.200><c> a</c><00:04:03.280><c> trendless</c>
+
+00:04:03.830 --> 00:04:03.840 align:start position:0%
+structure in place. It's a trendless
+ 
+
+00:04:03.840 --> 00:04:05.870 align:start position:0%
+structure in place. It's a trendless
+market<00:04:04.160><c> environment.</c><00:04:05.240><c> It</c><00:04:05.320><c> doesn't</c><00:04:05.640><c> have</c><00:04:05.800><c> to</c>
+
+00:04:05.870 --> 00:04:05.880 align:start position:0%
+market environment. It doesn't have to
+ 
+
+00:04:05.880 --> 00:04:07.350 align:start position:0%
+market environment. It doesn't have to
+have<00:04:06.000><c> a</c><00:04:06.040><c> bullish</c><00:04:06.360><c> or</c><00:04:06.440><c> bearish</c><00:04:06.720><c> bias</c><00:04:07.160><c> on</c><00:04:07.280><c> the</c>
+
+00:04:07.350 --> 00:04:07.360 align:start position:0%
+have a bullish or bearish bias on the
+ 
+
+00:04:07.360 --> 00:04:09.270 align:start position:0%
+have a bullish or bearish bias on the
+daily<00:04:07.640><c> chart.</c><00:04:08.320><c> So,</c><00:04:08.480><c> go</c><00:04:08.640><c> into</c><00:04:08.760><c> the</c><00:04:08.840><c> lower</c><00:04:09.000><c> time</c>
+
+00:04:09.270 --> 00:04:09.280 align:start position:0%
+daily chart. So, go into the lower time
+ 
+
+00:04:09.280 --> 00:04:11.870 align:start position:0%
+daily chart. So, go into the lower time
+frames<00:04:10.120><c> and</c><00:04:10.520><c> this</c><00:04:10.880><c> right</c><00:04:11.120><c> in</c><00:04:11.280><c> here</c><00:04:11.600><c> is</c><00:04:11.760><c> what</c>
+
+00:04:11.870 --> 00:04:11.880 align:start position:0%
+frames and this right in here is what
+ 
+
+00:04:11.880 --> 00:04:13.470 align:start position:0%
+frames and this right in here is what
+we're<00:04:11.959><c> going</c><00:04:12.080><c> to</c><00:04:12.160><c> zoom</c><00:04:12.400><c> in</c><00:04:12.520><c> on.</c><00:04:13.240><c> Okay,</c><00:04:13.360><c> so</c>
+
+00:04:13.470 --> 00:04:13.480 align:start position:0%
+we're going to zoom in on. Okay, so
+ 
+
+00:04:13.480 --> 00:04:14.510 align:start position:0%
+we're going to zoom in on. Okay, so
+we're<00:04:13.560><c> going</c><00:04:13.680><c> to</c><00:04:13.760><c> look</c><00:04:13.840><c> at</c><00:04:13.920><c> the</c><00:04:14.000><c> lower</c><00:04:14.240><c> time</c>
+
+00:04:14.510 --> 00:04:14.520 align:start position:0%
+we're going to look at the lower time
+ 
+
+00:04:14.520 --> 00:04:16.830 align:start position:0%
+we're going to look at the lower time
+frame<00:04:14.720><c> 5-minute</c><00:04:15.080><c> chart</c><00:04:15.400><c> right</c><00:04:15.800><c> here.</c><00:04:16.560><c> Okay,</c>
+
+00:04:16.830 --> 00:04:16.840 align:start position:0%
+frame 5-minute chart right here. Okay,
+ 
+
+00:04:16.840 --> 00:04:18.789 align:start position:0%
+frame 5-minute chart right here. Okay,
+but<00:04:17.079><c> before</c><00:04:17.400><c> we</c><00:04:17.480><c> go</c><00:04:17.640><c> into</c><00:04:17.880><c> it,</c><00:04:18.519><c> since</c><00:04:18.640><c> we're</c><00:04:18.720><c> on</c>
+
+00:04:18.789 --> 00:04:18.799 align:start position:0%
+but before we go into it, since we're on
+ 
+
+00:04:18.799 --> 00:04:22.670 align:start position:0%
+but before we go into it, since we're on
+the<00:04:18.880><c> hourly</c><00:04:19.160><c> chart,</c><00:04:19.480><c> I</c><00:04:19.519><c> want</c><00:04:19.680><c> to</c><00:04:19.799><c> annotate</c><00:04:20.920><c> the</c>
+
+00:04:22.670 --> 00:04:22.680 align:start position:0%
+the hourly chart, I want to annotate the
+ 
+
+00:04:22.680 --> 00:04:24.909 align:start position:0%
+the hourly chart, I want to annotate the
+previous<00:04:23.000><c> day's</c><00:04:23.400><c> range.</c>
+
+00:04:24.909 --> 00:04:24.919 align:start position:0%
+previous day's range.
+ 
+
+00:04:24.919 --> 00:04:27.670 align:start position:0%
+previous day's range.
+Okay,<00:04:25.160><c> so</c><00:04:25.320><c> we</c><00:04:25.440><c> have</c><00:04:26.120><c> this</c>
+
+00:04:27.670 --> 00:04:27.680 align:start position:0%
+Okay, so we have this
+ 
+
+00:04:27.680 --> 00:04:29.430 align:start position:0%
+Okay, so we have this
+as<00:04:27.800><c> the</c><00:04:27.840><c> beginning</c><00:04:28.160><c> of</c><00:04:28.240><c> the</c><00:04:28.360><c> 11th</c><00:04:29.080><c> and</c><00:04:29.360><c> the</c>
+
+00:04:29.430 --> 00:04:29.440 align:start position:0%
+as the beginning of the 11th and the
+ 
+
+00:04:29.440 --> 00:04:30.590 align:start position:0%
+as the beginning of the 11th and the
+12th,<00:04:29.840><c> which</c><00:04:30.000><c> is</c><00:04:30.080><c> the</c><00:04:30.200><c> day</c><00:04:30.360><c> of</c><00:04:30.440><c> this</c>
+
+00:04:30.590 --> 00:04:30.600 align:start position:0%
+12th, which is the day of this
+ 
+
+00:04:30.600 --> 00:04:31.909 align:start position:0%
+12th, which is the day of this
+recording.
+
+00:04:31.909 --> 00:04:31.919 align:start position:0%
+recording.
+ 
+
+00:04:31.919 --> 00:04:32.990 align:start position:0%
+recording.
+And
+
+00:04:32.990 --> 00:04:33.000 align:start position:0%
+And
+ 
+
+00:04:33.000 --> 00:04:34.550 align:start position:0%
+And
+if<00:04:33.200><c> this</c><00:04:33.440><c> is</c><00:04:33.600><c> going</c><00:04:33.800><c> to</c><00:04:33.880><c> be</c><00:04:33.960><c> a</c><00:04:34.040><c> breaker</c><00:04:34.360><c> that's</c>
+
+00:04:34.550 --> 00:04:34.560 align:start position:0%
+if this is going to be a breaker that's
+ 
+
+00:04:34.560 --> 00:04:35.670 align:start position:0%
+if this is going to be a breaker that's
+bearish,
+
+00:04:35.670 --> 00:04:35.680 align:start position:0%
+bearish,
+ 
+
+00:04:35.680 --> 00:04:36.630 align:start position:0%
+bearish,
+we're<00:04:35.720><c> going</c><00:04:35.840><c> to</c><00:04:35.919><c> be</c><00:04:35.960><c> looking</c><00:04:36.120><c> at</c><00:04:36.240><c> previous</c>
+
+00:04:36.630 --> 00:04:36.640 align:start position:0%
+we're going to be looking at previous
+ 
+
+00:04:36.640 --> 00:04:38.310 align:start position:0%
+we're going to be looking at previous
+day's<00:04:37.000><c> low.</c>
+
+00:04:38.310 --> 00:04:38.320 align:start position:0%
+day's low.
+ 
+
+00:04:38.320 --> 00:04:39.630 align:start position:0%
+day's low.
+That's<00:04:38.600><c> where</c><00:04:38.680><c> we're</c><00:04:38.800><c> going</c><00:04:38.919><c> to</c><00:04:38.960><c> be</c>
+
+00:04:39.630 --> 00:04:39.640 align:start position:0%
+That's where we're going to be
+ 
+
+00:04:39.640 --> 00:04:41.430 align:start position:0%
+That's where we're going to be
+targeting.
+
+00:04:41.430 --> 00:04:41.440 align:start position:0%
+targeting.
+ 
+
+00:04:41.440 --> 00:04:42.830 align:start position:0%
+targeting.
+So,<00:04:41.600><c> the</c><00:04:41.680><c> liquidity</c><00:04:42.040><c> that</c><00:04:42.160><c> would</c><00:04:42.280><c> rest</c><00:04:42.560><c> below</c>
+
+00:04:42.830 --> 00:04:42.840 align:start position:0%
+So, the liquidity that would rest below
+ 
+
+00:04:42.840 --> 00:04:44.510 align:start position:0%
+So, the liquidity that would rest below
+that,<00:04:43.640><c> that's</c><00:04:43.800><c> what</c><00:04:43.919><c> we're</c><00:04:44.000><c> really</c><00:04:44.240><c> aiming</c>
+
+00:04:44.510 --> 00:04:44.520 align:start position:0%
+that, that's what we're really aiming
+ 
+
+00:04:44.520 --> 00:04:45.870 align:start position:0%
+that, that's what we're really aiming
+for.<00:04:45.000><c> So,</c><00:04:45.080><c> we're</c><00:04:45.160><c> going</c><00:04:45.280><c> to</c><00:04:45.360><c> drop</c><00:04:45.600><c> down</c><00:04:45.760><c> to</c><00:04:45.840><c> a</c>
+
+00:04:45.870 --> 00:04:45.880 align:start position:0%
+for. So, we're going to drop down to a
+ 
+
+00:04:45.880 --> 00:04:47.870 align:start position:0%
+for. So, we're going to drop down to a
+5-minute<00:04:46.240><c> chart</c><00:04:46.400><c> in</c><00:04:46.480><c> this</c><00:04:46.640><c> box</c><00:04:47.000><c> here</c>
+
+00:04:47.870 --> 00:04:47.880 align:start position:0%
+5-minute chart in this box here
+ 
+
+00:04:47.880 --> 00:04:50.030 align:start position:0%
+5-minute chart in this box here
+and<00:04:48.040><c> get</c><00:04:48.160><c> a</c><00:04:48.200><c> closer</c><00:04:48.480><c> look</c><00:04:48.680><c> as</c><00:04:48.880><c> where</c><00:04:49.040><c> the</c><00:04:49.600><c> OTE</c>
+
+00:04:50.030 --> 00:04:50.040 align:start position:0%
+and get a closer look as where the OTE
+ 
+
+00:04:50.040 --> 00:04:51.710 align:start position:0%
+and get a closer look as where the OTE
+forms.
+
+00:04:51.710 --> 00:04:51.720 align:start position:0%
+forms.
+ 
+
+00:04:51.720 --> 00:04:52.990 align:start position:0%
+forms.
+Okay,<00:04:51.840><c> so</c><00:04:51.960><c> here's</c><00:04:52.120><c> the</c><00:04:52.200><c> 5-minute</c><00:04:52.640><c> chart</c><00:04:52.880><c> on</c>
+
+00:04:52.990 --> 00:04:53.000 align:start position:0%
+Okay, so here's the 5-minute chart on
+ 
+
+00:04:53.000 --> 00:04:55.150 align:start position:0%
+Okay, so here's the 5-minute chart on
+the<00:04:53.280><c> British</c><00:04:53.560><c> pound</c><00:04:54.240><c> versus</c><00:04:54.560><c> US</c><00:04:54.800><c> dollar</c><00:04:55.040><c> on</c><00:04:55.120><c> a</c>
+
+00:04:55.150 --> 00:04:55.160 align:start position:0%
+the British pound versus US dollar on a
+ 
+
+00:04:55.160 --> 00:04:58.870 align:start position:0%
+the British pound versus US dollar on a
+5-minute<00:04:55.560><c> chart</c><00:04:55.840><c> for</c><00:04:56.560><c> May</c><00:04:56.760><c> 12th,</c><00:04:57.240><c> 2020.</c>
+
+00:04:58.870 --> 00:04:58.880 align:start position:0%
+5-minute chart for May 12th, 2020.
+ 
+
+00:04:58.880 --> 00:05:01.110 align:start position:0%
+5-minute chart for May 12th, 2020.
+And<00:04:59.000><c> here's</c><00:04:59.320><c> trading</c><00:04:59.720><c> up</c><00:04:59.840><c> into</c><00:05:00.040><c> that</c><00:05:00.400><c> area</c><00:05:01.000><c> I</c>
+
+00:05:01.110 --> 00:05:01.120 align:start position:0%
+And here's trading up into that area I
+ 
+
+00:05:01.120 --> 00:05:02.630 align:start position:0%
+And here's trading up into that area I
+outlined<00:05:01.480><c> on</c><00:05:01.560><c> the</c><00:05:01.640><c> hourly</c><00:05:01.960><c> chart,</c><00:05:02.480><c> where</c><00:05:02.560><c> we</c>
+
+00:05:02.630 --> 00:05:02.640 align:start position:0%
+outlined on the hourly chart, where we
+ 
+
+00:05:02.640 --> 00:05:04.470 align:start position:0%
+outlined on the hourly chart, where we
+can<00:05:02.760><c> see</c><00:05:02.960><c> that</c><00:05:03.240><c> breaker.</c>
+
+00:05:04.470 --> 00:05:04.480 align:start position:0%
+can see that breaker.
+ 
+
+00:05:04.480 --> 00:05:06.310 align:start position:0%
+can see that breaker.
+Price<00:05:04.680><c> trades</c><00:05:04.960><c> up</c><00:05:05.120><c> into</c><00:05:05.440><c> it.</c>
+
+00:05:06.310 --> 00:05:06.320 align:start position:0%
+Price trades up into it.
+ 
+
+00:05:06.320 --> 00:05:09.070 align:start position:0%
+Price trades up into it.
+And<00:05:06.919><c> this</c><00:05:07.200><c> old</c><00:05:07.440><c> high</c><00:05:08.200><c> returned</c><00:05:08.600><c> to</c><00:05:08.720><c> it</c><00:05:08.840><c> here.</c>
+
+00:05:09.070 --> 00:05:09.080 align:start position:0%
+And this old high returned to it here.
+ 
+
+00:05:09.080 --> 00:05:11.070 align:start position:0%
+And this old high returned to it here.
+It<00:05:09.160><c> hits</c><00:05:09.320><c> the</c><00:05:09.440><c> same</c><00:05:09.720><c> level.</c><00:05:10.520><c> Again,</c><00:05:10.840><c> it's</c><00:05:11.000><c> the</c>
+
+00:05:11.070 --> 00:05:11.080 align:start position:0%
+It hits the same level. Again, it's the
+ 
+
+00:05:11.080 --> 00:05:12.190 align:start position:0%
+It hits the same level. Again, it's the
+breaker.
+
+00:05:12.190 --> 00:05:12.200 align:start position:0%
+breaker.
+ 
+
+00:05:12.200 --> 00:05:14.590 align:start position:0%
+breaker.
+It's<00:05:12.320><c> not</c><00:05:12.720><c> the</c><00:05:13.200><c> classic</c><00:05:13.600><c> support</c><00:05:13.880><c> resistance.</c>
+
+00:05:14.590 --> 00:05:14.600 align:start position:0%
+It's not the classic support resistance.
+ 
+
+00:05:14.600 --> 00:05:16.750 align:start position:0%
+It's not the classic support resistance.
+It's<00:05:14.760><c> not</c><00:05:15.040><c> the</c>
+
+00:05:16.750 --> 00:05:16.760 align:start position:0%
+It's not the
+ 
+
+00:05:16.760 --> 00:05:18.950 align:start position:0%
+It's not the
+supply<00:05:17.280><c> zone.</c>
+
+00:05:18.950 --> 00:05:18.960 align:start position:0%
+supply zone.
+ 
+
+00:05:18.960 --> 00:05:22.430 align:start position:0%
+supply zone.
+It's<00:05:19.040><c> none</c><00:05:19.200><c> of</c><00:05:19.280><c> that</c><00:05:19.440><c> stuff.</c><00:05:19.960><c> Okay,</c><00:05:20.200><c> it's</c>
+
+00:05:22.430 --> 00:05:22.440 align:start position:0%
+It's none of that stuff. Okay, it's
+ 
+
+00:05:22.440 --> 00:05:28.030 align:start position:0%
+It's none of that stuff. Okay, it's
+the<00:05:22.560><c> optimal</c><00:05:22.840><c> trade</c><00:05:23.040><c> entry.</c>
+
+00:05:28.030 --> 00:05:28.040 align:start position:0%
+ 
+ 
+
+00:05:28.040 --> 00:05:30.590 align:start position:0%
+ 
+Okay,<00:05:28.760><c> and</c>
+
+00:05:30.590 --> 00:05:30.600 align:start position:0%
+Okay, and
+ 
+
+00:05:30.600 --> 00:05:38.270 align:start position:0%
+Okay, and
+we'll<00:05:30.720><c> project</c><00:05:31.120><c> this</c><00:05:31.360><c> out</c><00:05:31.560><c> in</c><00:05:31.680><c> time.</c>
+
+00:05:38.270 --> 00:05:38.280 align:start position:0%
+ 
+ 
+
+00:05:38.280 --> 00:05:39.230 align:start position:0%
+ 
+Okay.
+
+00:05:39.230 --> 00:05:39.240 align:start position:0%
+Okay.
+ 
+
+00:05:39.240 --> 00:05:42.270 align:start position:0%
+Okay.
+So,<00:05:39.360><c> we</c><00:05:39.440><c> have</c><00:05:40.040><c> the</c><00:05:40.120><c> high</c><00:05:40.680><c> to</c><00:05:40.800><c> the</c><00:05:40.919><c> low,</c><00:05:41.840><c> returns</c>
+
+00:05:42.270 --> 00:05:42.280 align:start position:0%
+So, we have the high to the low, returns
+ 
+
+00:05:42.280 --> 00:05:44.110 align:start position:0%
+So, we have the high to the low, returns
+back<00:05:42.480><c> to</c><00:05:42.600><c> optimal</c><00:05:42.880><c> trade</c><00:05:43.080><c> entry.</c>
+
+00:05:44.110 --> 00:05:44.120 align:start position:0%
+back to optimal trade entry.
+ 
+
+00:05:44.120 --> 00:05:45.909 align:start position:0%
+back to optimal trade entry.
+79%<00:05:44.720><c> retracement</c><00:05:45.080><c> level</c><00:05:45.280><c> lays</c><00:05:45.440><c> right</c><00:05:45.600><c> on</c><00:05:45.720><c> top</c>
+
+00:05:45.909 --> 00:05:45.919 align:start position:0%
+79% retracement level lays right on top
+ 
+
+00:05:45.919 --> 00:05:47.390 align:start position:0%
+79% retracement level lays right on top
+of<00:05:46.000><c> that</c><00:05:46.200><c> level</c><00:05:46.480><c> here.</c><00:05:46.800><c> Your</c><00:05:46.960><c> stop</c><00:05:47.200><c> will</c><00:05:47.280><c> be</c>
+
+00:05:47.390 --> 00:05:47.400 align:start position:0%
+of that level here. Your stop will be
+ 
+
+00:05:47.400 --> 00:05:50.870 align:start position:0%
+of that level here. Your stop will be
+above<00:05:47.680><c> here.</c><00:05:48.440><c> And</c><00:05:49.400><c> the</c><00:05:49.440><c> market</c><00:05:49.800><c> raids</c>
+
+00:05:50.870 --> 00:05:50.880 align:start position:0%
+above here. And the market raids
+ 
+
+00:05:50.880 --> 00:05:52.150 align:start position:0%
+above here. And the market raids
+an<00:05:51.000><c> old</c><00:05:51.240><c> low</c>
+
+00:05:52.150 --> 00:05:52.160 align:start position:0%
+an old low
+ 
+
+00:05:52.160 --> 00:05:55.350 align:start position:0%
+an old low
+here.
+
+00:05:55.350 --> 00:05:55.360 align:start position:0%
+ 
+ 
+
+00:05:55.360 --> 00:05:57.390 align:start position:0%
+ 
+And<00:05:55.560><c> the</c><00:05:55.640><c> fib</c><00:05:55.800><c> level</c><00:05:56.040><c> is</c><00:05:56.120><c> here.</c><00:05:56.720><c> So,</c><00:05:56.880><c> you</c><00:05:57.000><c> could</c>
+
+00:05:57.390 --> 00:05:57.400 align:start position:0%
+And the fib level is here. So, you could
+ 
+
+00:05:57.400 --> 00:06:00.830 align:start position:0%
+And the fib level is here. So, you could
+use<00:05:58.400><c> 123</c><00:05:59.480><c> big</c><00:05:59.720><c> figure</c>
+
+00:06:00.830 --> 00:06:00.840 align:start position:0%
+use 123 big figure
+ 
+
+00:06:00.840 --> 00:06:03.470 align:start position:0%
+use 123 big figure
+as<00:06:01.000><c> your</c><00:06:01.120><c> level,</c><00:06:01.880><c> not</c><00:06:02.160><c> reaching</c><00:06:02.520><c> for</c><00:06:02.640><c> the</c><00:06:02.720><c> fib</c>
+
+00:06:03.470 --> 00:06:03.480 align:start position:0%
+as your level, not reaching for the fib
+ 
+
+00:06:03.480 --> 00:06:05.470 align:start position:0%
+as your level, not reaching for the fib
+cuz<00:06:03.600><c> the</c><00:06:03.720><c> magic</c><00:06:04.040><c> is</c><00:06:04.120><c> not</c><00:06:04.320><c> the</c><00:06:04.400><c> fib,</c><00:06:05.320><c> but</c>
+
+00:06:05.470 --> 00:06:05.480 align:start position:0%
+cuz the magic is not the fib, but
+ 
+
+00:06:05.480 --> 00:06:07.070 align:start position:0%
+cuz the magic is not the fib, but
+reaching<00:06:05.800><c> below</c><00:06:06.120><c> this</c><00:06:06.320><c> low</c><00:06:06.560><c> for</c><00:06:06.680><c> the</c><00:06:06.760><c> liquid</c>
+
+00:06:07.070 --> 00:06:07.080 align:start position:0%
+reaching below this low for the liquid
+ 
+
+00:06:07.080 --> 00:06:08.630 align:start position:0%
+reaching below this low for the liquid
+that<00:06:07.160><c> resides</c><00:06:07.520><c> below</c><00:06:07.800><c> here.</c>
+
+00:06:08.630 --> 00:06:08.640 align:start position:0%
+that resides below here.
+ 
+
+00:06:08.640 --> 00:06:12.030 align:start position:0%
+that resides below here.
+Now,<00:06:09.120><c> this</c><00:06:09.400><c> is</c><00:06:09.480><c> the</c><00:06:09.600><c> previous</c><00:06:10.160><c> day's</c><00:06:10.520><c> range.</c>
+
+00:06:12.030 --> 00:06:12.040 align:start position:0%
+Now, this is the previous day's range.
+ 
+
+00:06:12.040 --> 00:06:13.550 align:start position:0%
+Now, this is the previous day's range.
+Okay,<00:06:12.160><c> to</c><00:06:12.280><c> the</c><00:06:12.400><c> 11th.</c>
+
+00:06:13.550 --> 00:06:13.560 align:start position:0%
+Okay, to the 11th.
+ 
+
+00:06:13.560 --> 00:06:16.390 align:start position:0%
+Okay, to the 11th.
+We<00:06:13.680><c> also</c><00:06:14.000><c> have</c><00:06:14.280><c> more</c><00:06:14.600><c> time</c>
+
+00:06:16.390 --> 00:06:16.400 align:start position:0%
+We also have more time
+ 
+
+00:06:16.400 --> 00:06:18.430 align:start position:0%
+We also have more time
+here<00:06:16.720><c> in</c><00:06:16.920><c> our</c><00:06:17.120><c> New</c><00:06:17.280><c> York</c><00:06:17.480><c> session</c><00:06:18.080><c> to</c><00:06:18.200><c> look</c><00:06:18.360><c> for</c>
+
+00:06:18.430 --> 00:06:18.440 align:start position:0%
+here in our New York session to look for
+ 
+
+00:06:18.440 --> 00:06:21.070 align:start position:0%
+here in our New York session to look for
+another<00:06:18.640><c> trade</c><00:06:19.080><c> if</c><00:06:19.280><c> it</c><00:06:19.440><c> forms.</c><00:06:20.360><c> Has</c><00:06:20.600><c> it</c><00:06:20.720><c> taken</c>
+
+00:06:21.070 --> 00:06:21.080 align:start position:0%
+another trade if it forms. Has it taken
+ 
+
+00:06:21.080 --> 00:06:23.790 align:start position:0%
+another trade if it forms. Has it taken
+out<00:06:21.320><c> previous</c><00:06:21.680><c> day's</c><00:06:22.160><c> low?</c>
+
+00:06:23.790 --> 00:06:23.800 align:start position:0%
+out previous day's low?
+ 
+
+00:06:23.800 --> 00:06:26.110 align:start position:0%
+out previous day's low?
+Not<00:06:24.120><c> here.</c><00:06:25.000><c> It</c><00:06:25.040><c> starts</c><00:06:25.280><c> to</c><00:06:25.360><c> retrace</c><00:06:25.800><c> on</c><00:06:25.960><c> this</c>
+
+00:06:26.110 --> 00:06:26.120 align:start position:0%
+Not here. It starts to retrace on this
+ 
+
+00:06:26.120 --> 00:06:28.350 align:start position:0%
+Not here. It starts to retrace on this
+candle<00:06:26.400><c> here.</c><00:06:26.560><c> What</c><00:06:26.680><c> time</c><00:06:26.840><c> of</c><00:06:26.919><c> day</c><00:06:27.080><c> is</c><00:06:27.200><c> that?</c>
+
+00:06:28.350 --> 00:06:28.360 align:start position:0%
+candle here. What time of day is that?
+ 
+
+00:06:28.360 --> 00:06:30.830 align:start position:0%
+candle here. What time of day is that?
+11:00<00:06:28.760><c> in</c><00:06:28.800><c> the</c><00:06:28.880><c> morning.</c><00:06:29.480><c> That</c><00:06:29.840><c> is</c><00:06:30.240><c> still</c><00:06:30.520><c> time</c>
+
+00:06:30.830 --> 00:06:30.840 align:start position:0%
+11:00 in the morning. That is still time
+ 
+
+00:06:30.840 --> 00:06:32.870 align:start position:0%
+11:00 in the morning. That is still time
+to<00:06:30.960><c> take</c><00:06:31.160><c> another</c><00:06:31.760><c> trade</c><00:06:32.280><c> and</c><00:06:32.400><c> if</c><00:06:32.520><c> it's</c><00:06:32.640><c> still</c>
+
+00:06:32.870 --> 00:06:32.880 align:start position:0%
+to take another trade and if it's still
+ 
+
+00:06:32.880 --> 00:06:34.310 align:start position:0%
+to take another trade and if it's still
+there,<00:06:33.080><c> if</c><00:06:33.160><c> it's</c><00:06:33.360><c> valid.</c><00:06:33.960><c> All</c><00:06:34.000><c> right,</c><00:06:34.160><c> so</c><00:06:34.240><c> we</c>
+
+00:06:34.310 --> 00:06:34.320 align:start position:0%
+there, if it's valid. All right, so we
+ 
+
+00:06:34.320 --> 00:06:38.590 align:start position:0%
+there, if it's valid. All right, so we
+can<00:06:34.440><c> see</c><00:06:35.000><c> the</c><00:06:35.160><c> optimal</c><00:06:35.440><c> trade</c><00:06:35.640><c> entry</c><00:06:35.960><c> here.</c>
+
+00:06:38.590 --> 00:06:38.600 align:start position:0%
+ 
+ 
+
+00:06:38.600 --> 00:06:42.150 align:start position:0%
+ 
+Low<00:06:39.080><c> and</c><00:06:39.240><c> high,</c><00:06:39.840><c> retrace</c><00:06:40.680><c> back</c><00:06:40.960><c> into</c>
+
+00:06:42.150 --> 00:06:42.160 align:start position:0%
+Low and high, retrace back into
+ 
+
+00:06:42.160 --> 00:06:43.750 align:start position:0%
+Low and high, retrace back into
+the<00:06:42.240><c> New</c><00:06:42.400><c> York</c><00:06:42.640><c> session</c>
+
+00:06:43.750 --> 00:06:43.760 align:start position:0%
+the New York session
+ 
+
+00:06:43.760 --> 00:06:46.550 align:start position:0%
+the New York session
+and<00:06:44.240><c> previous</c><00:06:44.720><c> day</c><00:06:45.040><c> or</c><00:06:45.160><c> the</c><00:06:45.280><c> 11th</c><00:06:45.720><c> of</c><00:06:45.840><c> May's</c>
+
+00:06:46.550 --> 00:06:46.560 align:start position:0%
+and previous day or the 11th of May's
+ 
+
+00:06:46.560 --> 00:06:49.110 align:start position:0%
+and previous day or the 11th of May's
+low.<00:06:47.240><c> We</c><00:06:47.360><c> will</c><00:06:47.440><c> be</c><00:06:47.560><c> targeting</c><00:06:47.960><c> that</c><00:06:48.200><c> next.</c>
+
+00:06:49.110 --> 00:06:49.120 align:start position:0%
+low. We will be targeting that next.
+ 
+
+00:06:49.120 --> 00:06:50.710 align:start position:0%
+low. We will be targeting that next.
+Stop<00:06:49.400><c> will</c><00:06:49.480><c> be</c><00:06:49.560><c> above</c><00:06:49.840><c> here.</c><00:06:50.320><c> Your</c><00:06:50.440><c> short</c><00:06:50.640><c> will</c>
+
+00:06:50.710 --> 00:06:50.720 align:start position:0%
+Stop will be above here. Your short will
+ 
+
+00:06:50.720 --> 00:06:53.230 align:start position:0%
+Stop will be above here. Your short will
+be<00:06:50.840><c> in</c><00:06:50.960><c> here</c><00:06:51.360><c> at</c><00:06:51.440><c> the</c><00:06:51.520><c> 62%</c><00:06:52.160><c> retracement</c><00:06:52.560><c> level.</c>
+
+00:06:53.230 --> 00:06:53.240 align:start position:0%
+be in here at the 62% retracement level.
+ 
+
+00:06:53.240 --> 00:06:54.830 align:start position:0%
+be in here at the 62% retracement level.
+And<00:06:53.320><c> again,</c>
+
+00:06:54.830 --> 00:06:54.840 align:start position:0%
+And again,
+ 
+
+00:06:54.840 --> 00:06:57.150 align:start position:0%
+And again,
+below<00:06:55.120><c> the</c><00:06:55.240><c> level</c><00:06:56.080><c> of</c><00:06:56.280><c> the</c><00:06:56.360><c> previous</c><00:06:56.640><c> day's</c>
+
+00:06:57.150 --> 00:06:57.160 align:start position:0%
+below the level of the previous day's
+ 
+
+00:06:57.160 --> 00:06:58.350 align:start position:0%
+below the level of the previous day's
+range
+
+00:06:58.350 --> 00:06:58.360 align:start position:0%
+range
+ 
+
+00:06:58.360 --> 00:07:02.550 align:start position:0%
+range
+low<00:06:59.080><c> at</c><00:07:00.080><c> What</c><00:07:00.200><c> is</c><00:07:00.280><c> that?</c><00:07:00.440><c> 122.83</c>
+
+00:07:02.550 --> 00:07:02.560 align:start position:0%
+low at What is that? 122.83
+ 
+
+00:07:02.560 --> 00:07:04.030 align:start position:0%
+low at What is that? 122.83
+and<00:07:02.720><c> one</c><00:07:02.880><c> pip</c><00:07:03.040><c> at</c>
+
+00:07:04.030 --> 00:07:04.040 align:start position:0%
+and one pip at
+ 
+
+00:07:04.040 --> 00:07:07.390 align:start position:0%
+and one pip at
+And<00:07:04.160><c> then</c><00:07:04.280><c> the</c><00:07:04.360><c> next</c><00:07:04.720><c> fib</c><00:07:04.960><c> level</c><00:07:05.240><c> would</c><00:07:05.400><c> be</c><00:07:05.880><c> 122</c>
+
+00:07:07.390 --> 00:07:07.400 align:start position:0%
+And then the next fib level would be 122
+ 
+
+00:07:07.400 --> 00:07:09.630 align:start position:0%
+And then the next fib level would be 122
+and<00:07:07.600><c> 65</c><00:07:08.120><c> and</c><00:07:08.240><c> five</c><00:07:08.480><c> pip</c><00:07:08.600><c> bets.</c>
+
+00:07:09.630 --> 00:07:09.640 align:start position:0%
+and 65 and five pip bets.
+ 
+
+00:07:09.640 --> 00:07:11.470 align:start position:0%
+and 65 and five pip bets.
+So,<00:07:10.160><c> we</c><00:07:10.280><c> will</c><00:07:10.400><c> be</c><00:07:10.480><c> looking</c><00:07:10.760><c> for</c><00:07:10.880><c> this</c><00:07:11.280><c> as</c><00:07:11.440><c> a</c>
+
+00:07:11.470 --> 00:07:11.480 align:start position:0%
+So, we will be looking for this as a
+ 
+
+00:07:11.480 --> 00:07:13.550 align:start position:0%
+So, we will be looking for this as a
+potential<00:07:12.200><c> objective,</c><00:07:13.040><c> but</c><00:07:13.160><c> we</c><00:07:13.280><c> can</c><00:07:13.400><c> just</c>
+
+00:07:13.550 --> 00:07:13.560 align:start position:0%
+potential objective, but we can just
+ 
+
+00:07:13.560 --> 00:07:15.870 align:start position:0%
+potential objective, but we can just
+simply<00:07:13.840><c> use</c><00:07:14.120><c> the</c><00:07:14.240><c> 122.70</c>
+
+00:07:15.870 --> 00:07:15.880 align:start position:0%
+simply use the 122.70
+ 
+
+00:07:15.880 --> 00:07:18.510 align:start position:0%
+simply use the 122.70
+level.<00:07:16.080><c> It</c><00:07:16.200><c> would</c><00:07:16.280><c> be</c><00:07:16.400><c> below</c><00:07:17.440><c> the</c><00:07:17.520><c> 11th</c>
+
+00:07:18.510 --> 00:07:18.520 align:start position:0%
+level. It would be below the 11th
+ 
+
+00:07:18.520 --> 00:07:21.750 align:start position:0%
+level. It would be below the 11th
+low<00:07:19.480><c> and</c><00:07:20.080><c> not</c><00:07:20.320><c> demand</c><00:07:20.680><c> the</c><00:07:20.760><c> full</c><00:07:21.000><c> fib.</c><00:07:21.640><c> Now,</c>
+
+00:07:21.750 --> 00:07:21.760 align:start position:0%
+low and not demand the full fib. Now,
+ 
+
+00:07:21.760 --> 00:07:23.790 align:start position:0%
+low and not demand the full fib. Now,
+you<00:07:21.880><c> can</c><00:07:22.160><c> do</c><00:07:22.360><c> that,</c>
+
+00:07:23.790 --> 00:07:23.800 align:start position:0%
+you can do that,
+ 
+
+00:07:23.800 --> 00:07:25.670 align:start position:0%
+you can do that,
+but<00:07:24.160><c> in</c><00:07:24.280><c> this</c><00:07:24.440><c> example,</c><00:07:24.880><c> we're</c><00:07:25.280><c> sticking</c><00:07:25.600><c> to</c>
+
+00:07:25.670 --> 00:07:25.680 align:start position:0%
+but in this example, we're sticking to
+ 
+
+00:07:25.680 --> 00:07:27.550 align:start position:0%
+but in this example, we're sticking to
+the<00:07:25.800><c> rules,</c><00:07:26.480><c> rounding</c><00:07:26.919><c> down</c><00:07:27.240><c> and</c><00:07:27.360><c> being</c>
+
+00:07:27.550 --> 00:07:27.560 align:start position:0%
+the rules, rounding down and being
+ 
+
+00:07:27.560 --> 00:07:28.790 align:start position:0%
+the rules, rounding down and being
+content.
+
+00:07:28.790 --> 00:07:28.800 align:start position:0%
+content.
+ 
+
+00:07:28.800 --> 00:07:35.390 align:start position:0%
+content.
+And<00:07:29.640><c> the</c><00:07:29.720><c> result</c><00:07:30.200><c> of</c><00:07:30.320><c> this</c><00:07:30.800><c> is</c><00:07:31.480><c> here.</c>
+
+00:07:35.390 --> 00:07:35.400 align:start position:0%
+ 
+ 
+
+00:07:35.400 --> 00:07:37.270 align:start position:0%
+ 
+Market<00:07:35.680><c> trades</c><00:07:35.919><c> down</c><00:07:36.240><c> to</c>
+
+00:07:37.270 --> 00:07:37.280 align:start position:0%
+Market trades down to
+ 
+
+00:07:37.280 --> 00:07:38.950 align:start position:0%
+Market trades down to
+the
+
+00:07:38.950 --> 00:07:38.960 align:start position:0%
+the
+ 
+
+00:07:38.960 --> 00:07:42.590 align:start position:0%
+the
+standard<00:07:39.320><c> deviation</c><00:07:39.720><c> of</c><00:07:39.840><c> one</c><00:07:40.760><c> on</c><00:07:40.880><c> the</c><00:07:41.000><c> range.</c>
+
+00:07:42.590 --> 00:07:42.600 align:start position:0%
+standard deviation of one on the range.
+ 
+
+00:07:42.600 --> 00:07:44.390 align:start position:0%
+standard deviation of one on the range.
+and<00:07:42.880><c> we</c><00:07:43.040><c> blow</c><00:07:43.240><c> below</c>
+
+00:07:44.390 --> 00:07:44.400 align:start position:0%
+and we blow below
+ 
+
+00:07:44.400 --> 00:07:46.670 align:start position:0%
+and we blow below
+the<00:07:44.480><c> 11th</c><00:07:44.960><c> low.</c><00:07:45.520><c> We</c><00:07:45.600><c> sweep</c><00:07:45.840><c> it</c><00:07:45.920><c> here,</c><00:07:46.320><c> work</c><00:07:46.560><c> on</c>
+
+00:07:46.670 --> 00:07:46.680 align:start position:0%
+the 11th low. We sweep it here, work on
+ 
+
+00:07:46.680 --> 00:07:49.830 align:start position:0%
+the 11th low. We sweep it here, work on
+it<00:07:46.840><c> here,</c><00:07:47.520><c> and</c><00:07:47.600><c> then</c><00:07:47.720><c> expand</c><00:07:48.120><c> down.</c>
+
+00:07:49.830 --> 00:07:49.840 align:start position:0%
+it here, and then expand down.
+ 
+
+00:07:49.840 --> 00:07:51.630 align:start position:0%
+it here, and then expand down.
+So,<00:07:49.960><c> again,</c><00:07:50.400><c> this</c><00:07:50.520><c> is</c><00:07:50.640><c> another</c><00:07:50.920><c> example</c><00:07:51.480><c> of</c>
+
+00:07:51.630 --> 00:07:51.640 align:start position:0%
+So, again, this is another example of
+ 
+
+00:07:51.640 --> 00:07:53.870 align:start position:0%
+So, again, this is another example of
+the<00:07:51.760><c> optimal</c><00:07:52.000><c> trade</c><00:07:52.240><c> entry.</c><00:07:52.520><c> And</c><00:07:52.600><c> this</c><00:07:52.760><c> is</c>
+
+00:07:53.870 --> 00:07:53.880 align:start position:0%
+the optimal trade entry. And this is
+ 
+
+00:07:53.880 --> 00:07:55.950 align:start position:0%
+the optimal trade entry. And this is
+video<00:07:54.120><c> number</c><00:07:54.440><c> four</c><00:07:55.080><c> in</c><00:07:55.200><c> a</c><00:07:55.240><c> continuing</c><00:07:55.640><c> series</c>
+
+00:07:55.950 --> 00:07:55.960 align:start position:0%
+video number four in a continuing series
+ 
+
+00:07:55.960 --> 00:07:57.390 align:start position:0%
+video number four in a continuing series
+of<00:07:56.080><c> 20.</c><00:07:56.880><c> And</c><00:07:57.000><c> I</c><00:07:57.040><c> hope</c><00:07:57.120><c> you</c><00:07:57.160><c> found</c><00:07:57.360><c> it</c>
+
+00:07:57.390 --> 00:07:57.400 align:start position:0%
+of 20. And I hope you found it
+ 
+
+00:07:57.400 --> 00:07:58.510 align:start position:0%
+of 20. And I hope you found it
+insightful.<00:07:57.800><c> Until</c><00:07:58.000><c> next</c><00:07:58.200><c> time,</c><00:07:58.320><c> I</c><00:07:58.360><c> wish</c><00:07:58.480><c> you</c>
+
+00:07:58.510 --> 00:07:58.520 align:start position:0%
+insightful. Until next time, I wish you
+ 
+
+00:07:58.520 --> 00:08:01.720 align:start position:0%
+insightful. Until next time, I wish you
+good<00:07:58.680><c> luck</c><00:07:58.960><c> and</c><00:07:59.160><c> good</c><00:07:59.280><c> trading.</c>
+
