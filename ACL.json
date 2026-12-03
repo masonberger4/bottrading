@@ -3,7 +3,8 @@
   "writers": [
     "Mase",
     "coordinator",
-    "Run memory curator, part 9"
+    "Run memory curator, part 9",
+    "Run memory curator, part 10"
   ],
   "notes": {
     "removed 2026-11-16": "closed threads 'Organize project memory into folder' and 'Run memory curator' (Mase approved)",
@@ -12,6 +13,7 @@
     "Run memory curator, part 5": "role: curator (successor to 'Update and tidy the project memory', same rules: factual status, results, data and lessons entries without approval; rules and decisions need Mase's approval in chat). Added 2026-12-02 via PR #137; Mase approved on a decision card at 22:52 UTC. Handoff /mnt/project-files/mentorship/handoff_curator_2026-12-02.md",
     "removed 2026-12-03": "closed curator threads 'Update and tidy the project memory' and 'Run memory curator, part 5', removed by part 6 under the succession rule (decisions.md digest item 20); and 'Run memory curator, part 6' (resolved 02:12 UTC), removed by part 7 on the same basis; and 'Run memory curator, part 7' (resolved after its 03:12 UTC handover), removed by part 8 on the same basis; and 'Run memory curator, part 8' (resolved 04:30 UTC), removed by part 9 on the same basis",
     "curator succession (Mase 2026-12-03 00:24 UTC)": "each curator successor named in the curator handoff takes over the writer entry without a new approval; the successor removes its predecessor once that thread is resolved (curator's reading). 'Run memory curator, part 9' can be removed by part 10 on that basis.",
-    "Run memory curator, part 9": "role: curator, successor to 'Run memory curator, part 8' (same rules). Added 2026-12-03 by part 8 under Mase's succession rule of 2026-12-03 00:24 UTC (decisions.md digest item 20). Handoff /mnt/project-files/mentorship/handoff_curator_2026-12-03d.md"
+    "Run memory curator, part 9": "role: curator, successor to 'Run memory curator, part 8' (same rules). Added 2026-12-03 by part 8 under Mase's succession rule of 2026-12-03 00:24 UTC (decisions.md digest item 20). Handoff /mnt/project-files/mentorship/handoff_curator_2026-12-03d.md",
+    "Run memory curator, part 10": "role: curator, successor to 'Run memory curator, part 9' (same rules). Added 2026-12-03 by part 9 under Mase's succession rule of 2026-12-03 00:24 UTC (decisions.md digest item 20). Handoff /mnt/project-files/mentorship/handoff_curator_2026-12-03e.md"
   }
 }
