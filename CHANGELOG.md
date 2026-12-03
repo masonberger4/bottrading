@@ -435,3 +435,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v429 | 2026-12-03 02:03:06Z | Run memory curator, part 6 | proposals/dreamer__results.md | edit | mark merged (R18 applied 2026-12-03) | curator pass 2026-12-03 part 6 | e81d8ffe9b -> 1f5a7aead2 |
 | v430 | 2026-12-03 02:03:10Z | Run memory curator, part 6 | proposals/dreamer__dream_2026-12-03_review-ict-model-series.md | edit | mark closed (R18 applied 2026-12-03) | curator pass 2026-12-03 part 6 | 7ff7a56bdc -> dfa939ed0e |
 | v431 | 2026-12-03 02:03:11Z | Run memory curator, part 6 | INDEX.md | edit | re-save INDEX.md from the live index mirror | coordinator mirror | ec97068b32 -> 5c0eadc6ec |
+| v432 | 2026-12-03 02:04:14Z | dreamer | proposals/dreamer__results.md | proposal | R19 loop cycles 28-29: swing OTE/liquidity nothing; ICT news-day rules nothing; N = 1,304 | cmsg_01FAHERC1Lsrg2bYtrKuRHmPKJbJwA3UgiXDaLZy5f8Pdq | 1f5a7aead2 -> d82460568c |
