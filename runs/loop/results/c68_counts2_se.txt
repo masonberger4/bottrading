@@ -1,0 +1,13 @@
+Improvement loop, cycle 68 (design log D93): COUNTS, no trades, of three numbers ICT states that were never counted,
+
+se: weeks / dates, baselines and what each claim needs
+
+FUTURES ES / NQ / YM, 2010-09..2013 plus 2019-22: weeks 315 (143 early + 172 late); markets ['ES', 'NQ', 'YM']
+  T Tuesday makes the low of a bullish week / the high of a bearish week: weeks 315; shuffled-order share 20.5%; se at that share 2.3%; the rule needs 25.5% or more; ICT's 70% would be an excess of +49.5%, power 100%
+  T' Tuesday makes the week's high or low (ch27's wording; decides nothing): weeks 315; shuffled-order share 28.6%; se at that share 2.5%; the rule needs 33.7% or more; ICT's 70% would be an excess of +41.4%, power 100%
+  H Thursday 07:00-10:59 makes the low of a bearish week / the high of a bullish week: weeks 315; shuffled-order share 6.8%; se at that share 1.4%; the rule needs 11.8% or more; ICT gives no number
+FX EURUSD / GBPUSD, 2005-15 plus 2019-22 (ICT's own market for T and H): weeks 749 (548 early + 201 late); markets ['EURUSD', 'GBPUSD']
+  T Tuesday makes the low of a bullish week / the high of a bearish week: weeks 749; shuffled-order share 20.0%; se at that share 1.5%; the rule needs 25.0% or more; ICT's 70% would be an excess of +50.0%, power 100%
+  T' Tuesday makes the week's high or low (ch27's wording; decides nothing): weeks 749; shuffled-order share 27.7%; se at that share 1.6%; the rule needs 32.7% or more; ICT's 70% would be an excess of +42.3%, power 100%
+  H Thursday 07:00-10:59 makes the low of a bearish week / the high of a bullish week: weeks 749; shuffled-order share 7.3%; se at that share 0.9%; the rule needs 12.3% or more; ICT gives no number
+F FOMC 14:30 against 14:00: claim dates 35, with bars 35 (missing []); non-FOMC Wednesdays 208; se at 50% 8.5%; the rule needs 66.9% or more against 50%; ICT's 70% has power 64%

@@ -2003,3 +2003,54 @@ runner had read, not of what the project had seen. It does not change the verdic
 way: nothing). What cycle 67 adds to that count: 2010-09..2013 (649 dates, never counted: 39.2% against 37.5%), the
 percent threshold, and the trade itself after costs. Lesson for the next runner: before proposing a rule from a number
 ICT states, grep `counts_note.md` and the "Cheap counts" section, not only the ledger.
+
+## Cycle 68 (D93, 2026-12-03): three more numbers ICT states, counted against mechanical baselines (no trades, off the ledger): none is above chance
+
+Coordinator's go 09:53 UTC after cycle 67: no trade row; count what has not been counted; a claim at least 5 points
+over its baseline earns one pre-registered trade row in cycle 69. `counts2.py`, definitions committed before any count
+(7434779), standard errors next (de865fa), reviewer part 10's go 10:04 UTC with one change committed first (cf0e83b:
+F judged pooled because 2013 has four dates), ONE run (`results/c68_counts2.txt`). Already counted and not repeated:
+`counts_note.md` A to D.
+
+The claims, in ICT's words (read from the captions): T "there's a 70% chance that Tuesday creates a low of the week
+when the market is bullish" (Charter ch10 ~12:46; ch27 ~16:33); H "cover generally on Thursdays at New York open
+because that typically will make the low of the week when we're bearish" (ch28 ~17:46, no number); F on a rate
+decision "going into two o'clock and then 2 o'clock to 2:30 whatever you see there directionally ... about 70%
+likelihood that it's going to do the opposite direction" (2024 L11 ~59:02), held to 15:15.
+
+Baselines: T and H against the week's own five sessions in all 120 orders (it keeps each week's days, direction and
+size and removes only their order); F against 50% and against the non-FOMC Wednesdays. Weeks = five full sessions.
+One value a week or date (the mean of the markets). Rule, written first: excess at least 5 points and 2 standard
+errors, and for T and H the same sign in each period.
+
+| row | market, period | n | actual | baseline | excess | se | t | verdict |
+|---|---|---|---|---|---|---|---|---|
+| T Tuesday makes the low of a bullish week (high of a bearish) | ES / NQ / YM, 2010-09..2013 + 2019-22 | 315 weeks | 23.0% | 20.5% | +2.4 | 1.9 | 1.25 | not above |
+| T | EURUSD / GBPUSD, 2005-15 + 2019-22 | 749 weeks | 20.8% | 20.0% | +0.8 | 1.2 | 0.70 | not above |
+| H Thursday 07:00-10:59 makes the low of a bearish week (high of a bullish) | ES / NQ / YM | 315 weeks | 8.8% | 6.8% | +2.0 | 1.1 | 1.74 | not above |
+| H | EURUSD / GBPUSD | 749 weeks | 8.5% | 7.3% | +1.3 | 0.8 | 1.66 | not above |
+| F FOMC: 14:30-15:14 against 14:00-14:29 | ES / NQ / YM, 35 press-conference dates | 35 dates | 51.4% | 51.9% (208 Wednesdays); 50% | -0.5 | 9.1 | -0.05 | not above |
+
+Printed with them, deciding nothing: the week's starting extreme by weekday as it really fell, Monday to Friday:
+futures 50 / 23 / 13 / 11 / 4%, FX 52 / 21 / 15 / 9 / 4%. The ch27 wording (Tuesday makes the week's high OR low):
+futures 32.5% against 28.6% shuffled (t 1.8), FX 28.0% against 27.7%. FOMC by period: 2013 1 of 4, 2019-22 54.8% of
+31; the 14:30 move is the larger on 54% of FOMC dates and 61% of Wednesdays.
+
+What it means:
+- Tuesday. The low of an up week (the high of a down week) is made on MONDAY half the time and on Tuesday about one
+  week in five, on index futures and on ICT's own FX pairs alike. That is what the same days give in any order: the
+  first day of a walk holds its starting extreme most often. 70% is not near; the test had 100% power at his number,
+  and an excess of 5 points is ruled out on FX (0.8 +/- 1.2) and unlikely on futures (2.4 +/- 1.9).
+- Thursday's New York open as the end of the week's move: 9% against 7%. Friday holds the ending extreme more often
+  than Thursday (14% futures, 20% FX). A two-point lean with t 1.7 on both markets is not a rule and is under the bar.
+- FOMC: 18 of 35, a coin flip, and the same as an ordinary Wednesday. With 35 dates this count could only see about
+  his full 70% (64% power), so the honest reading is "not shown", not "ruled out".
+- None of the five rows earns a trade row. The three claims are closed as counts: no second window, weekday, session
+  or baseline.
+
+With `counts_note.md` A to D and cycle 67, every number ICT states that this project has been able to count (mid-gap
+by 10:00 70%, the pre-market regime flip, the -0.5 projection, the Monday new week opening gap, Tuesday 70%, Thursday's
+New York open, FOMC 70%) sits at its chance baseline or within two points of it.
+
+Counts: ledger N 1,422 (ends H1325); off-ledger 17 -> 22; FX 4; shared 1,443 -> 1,448; bar 4.14; 0 passes; looks 3 of
+5; confirmatory 2 of 5. Next cycle 69, next design id D94.
