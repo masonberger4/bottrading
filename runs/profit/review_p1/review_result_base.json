@@ -1,0 +1,390 @@
+{
+ "opt": {
+  "prev_close_any_session": true,
+  "daily_ret_tradable_only": false,
+  "s14_ddof": 1,
+  "cost_price": "open",
+  "ewm_adjust": true,
+  "borrow_days": 252,
+  "s3_var_ddof": 1,
+  "min_bars": 380
+ },
+ "choose": [
+  {
+   "name": "S1 sized",
+   "days": 1800,
+   "sharpe": 0.498,
+   "t": 1.33,
+   "t_nw": 1.37,
+   "usd_year": 7906,
+   "usd_total": 56471,
+   "dd": -28002,
+   "t_2x": 0.07,
+   "sharpe_2010_13": -0.122,
+   "sharpe_2019_22": 1.047
+  },
+  {
+   "name": "S1 fixed",
+   "days": 1800,
+   "sharpe": 0.616,
+   "t": 1.65,
+   "t_nw": 1.93,
+   "usd_year": 9781,
+   "usd_total": 69861,
+   "dd": -20703,
+   "sharpe_2010_13": 0.072,
+   "sharpe_2019_22": 0.982
+  },
+  {
+   "name": "S2",
+   "days": 1800,
+   "sharpe": 0.831,
+   "t": 2.22,
+   "t_nw": 2.2,
+   "usd_year": 13191,
+   "usd_total": 94218,
+   "dd": -21629,
+   "t_2x": 2.04,
+   "sharpe_2010_13": 0.768,
+   "sharpe_2019_22": 0.88
+  },
+  {
+   "name": "S2 long-or-flat",
+   "days": 1800,
+   "sharpe": 0.91,
+   "t": 2.43,
+   "t_nw": 2.36,
+   "usd_year": 14454,
+   "usd_total": 103240,
+   "dd": -22594,
+   "sharpe_2010_13": 0.701,
+   "sharpe_2019_22": 1.111
+  },
+  {
+   "name": "S3",
+   "days": 1800,
+   "sharpe": 0.72,
+   "t": 1.92,
+   "t_nw": 2.15,
+   "usd_year": 11428,
+   "usd_total": 81629,
+   "dd": -27040,
+   "t_2x": 1.9,
+   "sharpe_2010_13": 1.108,
+   "sharpe_2019_22": 0.452
+  },
+  {
+   "name": "S3 capped",
+   "days": 1800,
+   "sharpe": 0.99,
+   "t": 2.64,
+   "t_nw": 2.9,
+   "usd_year": 15709,
+   "usd_total": 112204,
+   "dd": -17251,
+   "sharpe_2010_13": 1.223,
+   "sharpe_2019_22": 0.787
+  },
+  {
+   "name": "P",
+   "days": 1680,
+   "sharpe": 1.25,
+   "t": 3.23,
+   "t_nw": 3.08,
+   "usd_year": 19840,
+   "usd_total": 132268,
+   "dd": -20623,
+   "t_2x": 2.24,
+   "sharpe_2010_13": 0.868,
+   "sharpe_2019_22": 1.555
+  },
+  {
+   "name": "P3",
+   "days": 1680,
+   "sharpe": 1.286,
+   "t": 3.32,
+   "t_nw": 3.42,
+   "usd_year": 20409,
+   "usd_total": 136058,
+   "dd": -21593,
+   "t_2x": 2.54,
+   "sharpe_2010_13": 1.215,
+   "sharpe_2019_22": 1.351
+  },
+  {
+   "name": "S1 gross",
+   "days": 1800,
+   "sharpe": 0.971,
+   "t": 2.6,
+   "t_nw": 2.69,
+   "usd_year": 15416,
+   "usd_total": 110111,
+   "dd": -23730,
+   "sharpe_2010_13": 0.632,
+   "sharpe_2019_22": 1.271
+  },
+  {
+   "name": "plain mix",
+   "days": 1800,
+   "sharpe": 0.964,
+   "t": 2.58,
+   "t_nw": 2.51,
+   "usd_year": 15302,
+   "usd_total": 109303,
+   "dd": -21331,
+   "sharpe_2010_13": 0.446,
+   "sharpe_2019_22": 1.382
+  }
+ ],
+ "info": {
+  "early ES": {
+   "sessions": 852,
+   "tradable": 831,
+   "adj_constant_in_session": true,
+   "first": "2010-09-01"
+  },
+  "early NQ": {
+   "sessions": 852,
+   "tradable": 831,
+   "adj_constant_in_session": true,
+   "first": "2010-09-01"
+  },
+  "early YM": {
+   "sessions": 852,
+   "tradable": 831,
+   "adj_constant_in_session": true,
+   "first": "2010-09-01"
+  },
+  "early fills a market-day": 1.82,
+  "early mean leverage": 2.6,
+  "late ES": {
+   "sessions": 1033,
+   "tradable": 997,
+   "adj_constant_in_session": true,
+   "first": "2019-01-02"
+  },
+  "late NQ": {
+   "sessions": 1033,
+   "tradable": 997,
+   "adj_constant_in_session": true,
+   "first": "2019-01-02"
+  },
+  "late YM": {
+   "sessions": 1033,
+   "tradable": 994,
+   "adj_constant_in_session": true,
+   "first": "2019-01-02"
+  },
+  "late fills a market-day": 1.71,
+  "late mean leverage": 2.17
+ },
+ "look": [
+  {
+   "name": "S1 sized",
+   "days": 1247,
+   "sharpe": 0.826,
+   "t": 1.84,
+   "t_nw": 1.89,
+   "usd_year": 13120,
+   "usd_total": 64921,
+   "dd": -28349,
+   "t_2x": 0.77,
+   "by_year_usd": {
+    "2014": 16643,
+    "2015": 19034,
+    "2016": -15796,
+    "2017": -3196,
+    "2018": 48237
+   }
+  },
+  {
+   "name": "S1 fixed",
+   "days": 1247,
+   "sharpe": 0.868,
+   "t": 1.93,
+   "t_nw": 2.19,
+   "usd_year": 13785,
+   "usd_total": 68212,
+   "dd": -20887,
+   "by_year_usd": {
+    "2014": 13677,
+    "2015": 12245,
+    "2016": -13293,
+    "2017": -1578,
+    "2018": 57161
+   }
+  },
+  {
+   "name": "S2",
+   "days": 1247,
+   "sharpe": 0.035,
+   "t": 0.08,
+   "t_nw": 0.08,
+   "usd_year": 554,
+   "usd_total": 2739,
+   "dd": -27492,
+   "t_2x": -0.13,
+   "by_year_usd": {
+    "2014": 2512,
+    "2015": 17952,
+    "2016": -19833,
+    "2017": 18592,
+    "2018": -16483
+   }
+  },
+  {
+   "name": "S2 long-or-flat",
+   "days": 1247,
+   "sharpe": 0.079,
+   "t": 0.18,
+   "t_nw": 0.17,
+   "usd_year": 1257,
+   "usd_total": 6218,
+   "dd": -40108,
+   "by_year_usd": {
+    "2014": 3132,
+    "2015": -2352,
+    "2016": -792,
+    "2017": 32074,
+    "2018": -25844
+   }
+  },
+  {
+   "name": "S3",
+   "days": 1247,
+   "sharpe": 0.43,
+   "t": 0.96,
+   "t_nw": 0.94,
+   "usd_year": 6820,
+   "usd_total": 33750,
+   "dd": -24435,
+   "t_2x": 0.93,
+   "by_year_usd": {
+    "2014": 2257,
+    "2015": -5075,
+    "2016": 8376,
+    "2017": 28249,
+    "2018": -56
+   }
+  },
+  {
+   "name": "S3 capped",
+   "days": 1247,
+   "sharpe": 0.559,
+   "t": 1.24,
+   "t_nw": 1.3,
+   "usd_year": 8867,
+   "usd_total": 43877,
+   "dd": -19969,
+   "by_year_usd": {
+    "2014": 14110,
+    "2015": -10882,
+    "2016": 11481,
+    "2017": 28213,
+    "2018": 955
+   }
+  },
+  {
+   "name": "P",
+   "days": 1247,
+   "sharpe": 0.695,
+   "t": 1.55,
+   "t_nw": 1.62,
+   "usd_year": 11037,
+   "usd_total": 54618,
+   "dd": -32069,
+   "t_2x": 0.57,
+   "by_year_usd": {
+    "2014": 10800,
+    "2015": 28552,
+    "2016": -27042,
+    "2017": 14658,
+    "2018": 27650
+   }
+  },
+  {
+   "name": "P3",
+   "days": 1247,
+   "sharpe": 0.61,
+   "t": 1.36,
+   "t_nw": 1.43,
+   "usd_year": 9690,
+   "usd_total": 47949,
+   "dd": -20508,
+   "by_year_usd": {
+    "2014": 6794,
+    "2015": 15265,
+    "2016": -15266,
+    "2017": 25991,
+    "2018": 15165
+   }
+  },
+  {
+   "name": "plain mix",
+   "days": 1247,
+   "sharpe": 0.657,
+   "t": 1.46,
+   "t_nw": 1.53,
+   "usd_year": 10432,
+   "usd_total": 51621,
+   "dd": -32431,
+   "by_year_usd": {
+    "2014": 14614,
+    "2015": 28218,
+    "2016": -27183,
+    "2017": 11746,
+    "2018": 24226
+   }
+  },
+  {
+   "name": "S1 gross",
+   "days": 1247,
+   "sharpe": 1.307,
+   "t": 2.91,
+   "t_nw": 3.0,
+   "usd_year": 20747,
+   "usd_total": 102664,
+   "dd": -23103,
+   "by_year_usd": {
+    "2014": 26403,
+    "2015": 26108,
+    "2016": -7913,
+    "2017": 4800,
+    "2018": 53266
+   }
+  },
+  {
+   "name": "S2 gross",
+   "days": 1247,
+   "sharpe": 0.13,
+   "t": 0.29,
+   "t_nw": 0.29,
+   "usd_year": 2067,
+   "usd_total": 10229,
+   "dd": -25888,
+   "by_year_usd": {
+    "2014": 4183,
+    "2015": 19347,
+    "2016": -18606,
+    "2017": 19863,
+    "2018": -14557
+   }
+  }
+ ],
+ "look_info": {
+  "ES": {
+   "tradable_2014_18": 1241
+  },
+  "NQ": {
+   "tradable_2014_18": 1241
+  },
+  "YM": {
+   "tradable_2014_18": 1246
+  },
+  "look path equals choose path on 2010-13": {
+   "days": 817,
+   "max_abs_diff": 0.0,
+   "missing": 0
+  }
+ }
+}

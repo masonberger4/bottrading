@@ -110,3 +110,15 @@ Window 2010-09..2013 plus 2019-22, after costs, daily statistics, dollars with o
 
 Counts after P2: registry 17 scored rows (PR0001-PR0017) plus 9 look rows. Shared count 1,465. Confirmatory 4 of 5
 (Q, not confirmed). Looks 4 of 5. Ledger N 1,422 (bar 4.14), untouched.
+
+## Independent review of P1 and the look (2026-12-03, thread "Re-check the profitable pair's results")
+Full text: `review_p1/REVIEW.md`; own scoring `review_p1/rescore.py`. All 17 registered rows match a scoring written from
+PREREG_P1.md alone, and the stored result files reproduce byte for byte. No lookahead in the rules, costs as written, no
+sealed-year number in any file, look rule frozen before the run. Corrections and cautions:
+- The four circuit-breaker days of March 2020 (03-09, 03-12, 03-16, 03-18) are missing from every choosing-year row,
+  because the 380-bar tradable-day rule is only known after the close and the window is S1's scored days. With them in:
+  P Sharpe 1.20, t 3.10 (2.11 at twice the costs), still a pass; S2 0.77, t 2.06; S2 long-or-flat 0.57, t 1.53; plain
+  mix 0.91, t 2.45. 2014-18 has no such day.
+- The integrity line above should read 816 days, not 768.
+- $5 a side is low for market orders on ES (about $8) and for the micros (about $12 to $15 in ES terms); S1 has nothing
+  left at twice the costs, so the paper test must book real fees and the bid / ask.
