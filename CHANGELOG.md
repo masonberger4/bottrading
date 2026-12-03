@@ -361,3 +361,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v355 | 2026-12-02 23:58:57Z | Run memory curator, part 5 | proposals/dreamer__results.md | edit | mark merged (R12 applied 2026-12-02) | curator pass 2026-12-02 part 5 | 69f798be12 -> 2e24bda608 |
 | v356 | 2026-12-02 23:59:00Z | Run memory curator, part 5 | proposals/dreamer__lessons.md | edit | mark merged (L4 applied 2026-12-02) | curator pass 2026-12-02 part 5 | bcf56561f1 -> a336e94e6b |
 | v357 | 2026-12-02 23:59:01Z | Run memory curator, part 5 | proposals/dreamer__dream_2026-12-02_add-volume-events.md | edit | mark closed (R12, L4 applied 2026-12-02) | curator pass 2026-12-02 part 5 | ecdee2a676 -> 59ca7154b8 |
+| v358 | 2026-12-03 00:00:37Z | Run memory curator, part 5 | status.md | edit | cycle 16 (PR #157); OTE cycle reported as losing (unverified, no PR yet); volume batch pending | PRs #157 #160; coordinator relay 2026-12-02 23:58 UTC | bbd27621c5 -> 6f0e2ecbf3 |
