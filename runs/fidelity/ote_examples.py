@@ -96,7 +96,7 @@ def our_fills(df1, sym, date, t0=0, scan=None, cap=O.CAP):
     return out
 
 
-def scan_live(hu, lu, ou, mod, o5, h5, l5, c5, comp, ph, pre_hi, tick, lookback=24, need_form=True):
+def scan_live(hu, lu, ou, mod, o5, h5, l5, c5, comp, ph, pre_hi, tick, lookback=24, need_form=True, stair=False, disp=0):
     """Switch tested here (NOT ote_ny's rule). Two changes to ote_ny.scan_day, nothing else:
     1. a leg's END is a 5m high that is the highest of the last `lookback` candles (2 hours) when it is made, not
        the highest of the whole day;
@@ -113,11 +113,25 @@ def scan_live(hu, lu, ou, mod, o5, h5, l5, c5, comp, ph, pre_hi, tick, lookback=
             continue
         lo = max(0, k - lookback + 1)
         q = lo + int(np.argmax(h5[lo:k + 1]))
-        p = next((s for s in reversed(swings) if s < q), -1)
-        if p >= 0 and (p, q) not in seen and l5[p:q + 1].min() >= l5[p] and h5[q] - l5[p] >= O.MIN_LEG * abs(h5[q]):
-            seen.add((p, q))
-            if ou[a] > h5[q] - 0.618 * (h5[q] - l5[p]):
-                live[(p, q)] = a
+        ps = [next((s for s in reversed(swings) if s < q), -1)]
+        if stair:                                   # part 2 switch: every successively lower swing low of the last `lookback` candles is an origin
+            ps, low = [], np.inf
+            for s in reversed(swings):
+                if s < q and s >= k - lookback + 1 and l5[s] < low:
+                    ps.append(s); low = l5[s]
+            lo_k = lo + int(np.argmin(l5[lo:q + 1]))    # and the window's lowest candle, when it is not a 3-candle swing
+            if lo_k < q and lo_k not in ps:
+                ps.append(lo_k)
+        if disp:                                    # part 2 switch, from ICT's words (Vol. 13 "the direct displacement from this high", Vol. 14 "one clear
+            d0 = max(0, q - disp + 1)               # candle"): the largest-bodied 5m candle in the leg's direction among the last `disp` candles up to the
+            dc = d0 + int(np.argmax((c5 - o5)[d0:q + 1]))   # end; the origin is the lowest low of that candle and the two before it
+            a0 = max(0, dc - 2)
+            ps = [a0 + int(np.argmin(l5[a0:dc + 1]))] if dc <= q and c5[dc] > o5[dc] else []
+        for p in ps:
+            if p >= 0 and p < q and (p, q) not in seen and l5[p:q + 1].min() >= l5[p] and h5[q] - l5[p] >= O.MIN_LEG * abs(h5[q]):
+                seen.add((p, q))
+                if ou[a] > h5[q] - 0.618 * (h5[q] - l5[p]):
+                    live[(p, q)] = a
         for e in range(a, b):
             for (p, q), known in list(live.items()):
                 org, ext = l5[p], h5[q]
@@ -136,6 +150,21 @@ def scan_live(hu, lu, ou, mod, o5, h5, l5, c5, comp, ph, pre_hi, tick, lookback=
 
 def scan_live_any(*a):
     return scan_live(*a, need_form=False)
+
+
+def scan_stair(*a):
+    return scan_live(*a, need_form=False, stair=True)
+
+
+def scan_disp(*a):
+    """Part 2 leg rule (the one sent to the loop): end = the highest 5m high of the last 45 minutes (9 candles) when made;
+    origin = the lowest low of the largest-bodied up candle of the 60 minutes (12 candles) up to the end and the two
+    candles before it; limits stay live; no form A / B test. 9 and 12 were picked from a 4 x 5 grid on ICT's 13 pinned legs."""
+    return scan_live(*a, lookback=9, need_form=False, disp=12)
+
+
+def scan_disp_form(*a):
+    return scan_live(*a, lookback=9, need_form=True, disp=12)
 
 
 def diagnose(df1, sym, date, side, tp, tq):
@@ -171,7 +200,7 @@ def main():
         dg = diagnose(df1, sym, date, side, tp, tq) if tp else {}
         e_ref = e_ict if e_ict is not None else (dg["l618"] - off if dg else None)
         res = {}
-        for name, kw in (("ours", {}), ("alt", dict(scan=scan_live)), ("alt2", dict(scan=scan_live_any)), ("alt3", dict(scan=scan_live_any, cap=99))):
+        for name, kw in (("ours", {}), ("alt", dict(scan=scan_live)), ("alt2", dict(scan=scan_live_any)), ("alt3", dict(scan=scan_live_any, cap=99)), ("alt4", dict(scan=scan_stair, cap=99)), ("alt5", dict(scan=scan_disp, cap=99))):
             f = our_fills(df1, sym, date, **kw)
             same = [g for g in f if g["dir"] == side]
             same.sort(key=lambda g: abs(g["entry"] - off - e_ref) if e_ref is not None else 0)
@@ -216,7 +245,7 @@ def write(rows):
             L.append(f"| {r['vol']} | {r['pin']} | not pinned | | | | | {r['note']} |")
             continue
         L.append(f"| {r['vol']} | {r['pin']} | {fmt(d['origin'] - r['off'], r['sym'])} to {fmt(d['end'] - r['off'], r['sym'])} | {'yes' if d['day_ext'] else 'NO'} | {d['end_back_min']} min | {'yes' if d['origin_latest'] else 'NO'} | {d['form']} | {r['note']} |")
-    names = (("ours", "ote_ny as scored"), ("alt", "switch (2-hour end, legs stay live)"), ("alt2", "switch, previous-day level not required"), ("alt3", "the same with no cap of 2 a day"))
+    names = (("ours", "ote_ny as scored"), ("alt", "switch (2-hour end, legs stay live)"), ("alt2", "switch, previous-day level not required"), ("alt3", "the same with no cap of 2 a day"), ("alt4", "the same, every lower swing low of the last 2 hours is an origin (part 2)"), ("alt5", "displacement origin, 45-minute end, no form, no cap (part 2, sent to the loop)"))
     L += ["", "## Table 3. One switch tried on the same examples (nothing scored for profit, not tuned further)", "",
           "Switch: (1) a leg's end is the highest 5m high of the last 2 hours when it is made, not of the whole day; (2) a leg's limit stays live until it fills or its end is exceeded. Origin, entry, window and cap as ote_ny.", "",
           "| Rule | " + " | ".join(("MATCH", "near", "same side, other leg", "opposite side only", "no trade")) + " | fills on the example days |", "|---|---|---|---|---|---|---|"]
@@ -226,7 +255,7 @@ def write(rows):
             t[r[key][0]] = t.get(r[key][0], 0) + 1
         nf = sum(len(f) for f in {(r["sym"], r["date"]): r[key][1] for r in rows}.values())
         L.append(f"| {label} | " + " | ".join(str(t.get(k, 0)) for k in ("MATCH", "near", "same side, other leg", "opposite side only", "no trade")) + f" | {nf} |")
-    L += ["", "| Vol | " + " | ".join(l for _, l in names) + " |", "|---|---|---|---|---|"]
+    L += ["", "| Vol | " + " | ".join(l for _, l in names) + " |", "|---|---|---|---|---|---|---|"]
     for r in rows:
         L.append(f"| {r['vol']} | " + " | ".join(r[k][0] for k, _ in names) + " |")
     ans = out.with_name("ote_examples_answer.md")

@@ -79,24 +79,26 @@ Switch: (1) a leg's end is the highest 5m high of the last 2 hours when it is ma
 | switch (2-hour end, legs stay live) | 7 | 1 | 4 | 2 | 2 | 20 |
 | switch, previous-day level not required | 8 | 2 | 3 | 2 | 1 | 26 |
 | the same with no cap of 2 a day | 9 | 2 | 4 | 0 | 1 | 33 |
+| the same, every lower swing low of the last 2 hours is an origin (part 2) | 11 | 1 | 4 | 0 | 0 | 119 |
+| displacement origin, 45-minute end, no form, no cap (part 2, sent to the loop) | 9 | 3 | 4 | 0 | 0 | 69 |
 
-| Vol | ote_ny as scored | switch (2-hour end, legs stay live) | switch, previous-day level not required | the same with no cap of 2 a day |
-|---|---|---|---|---|
-| 1 | MATCH | MATCH | MATCH | MATCH |
-| 2 | no trade | no trade | no trade | no trade |
-| 3 | opposite side only | opposite side only | MATCH | MATCH |
-| 4 | not checkable | not checkable | not checkable | not checkable |
-| 5 | same side, other leg | same side, other leg | same side, other leg | same side, other leg |
-| 6 | same side, other leg | same side, other leg | opposite side only | same side, other leg |
-| 7 | same side, other leg | same side, other leg | same side, other leg | same side, other leg |
-| 8 | not checkable | not checkable | not checkable | not checkable |
-| 10 | MATCH | MATCH | MATCH | MATCH |
-| 11 | opposite side only | opposite side only | opposite side only | MATCH |
-| 13 | MATCH | MATCH | MATCH | MATCH |
-| 14 | MATCH | MATCH | MATCH | MATCH |
-| 15 | same side, other leg | same side, other leg | same side, other leg | same side, other leg |
-| 15.2 | MATCH | MATCH | MATCH | MATCH |
-| 16 | no trade | near | near | near |
-| 17 | no trade | MATCH | MATCH | MATCH |
-| 19 | no trade | no trade | near | near |
-| 20 | MATCH | MATCH | MATCH | MATCH |
+| Vol | ote_ny as scored | switch (2-hour end, legs stay live) | switch, previous-day level not required | the same with no cap of 2 a day | the same, every lower swing low of the last 2 hours is an origin (part 2) | displacement origin, 45-minute end, no form, no cap (part 2, sent to the loop) |
+|---|---|---|---|---|---|---|
+| 1 | MATCH | MATCH | MATCH | MATCH | MATCH | MATCH |
+| 2 | no trade | no trade | no trade | no trade | same side, other leg | same side, other leg |
+| 3 | opposite side only | opposite side only | MATCH | MATCH | MATCH | MATCH |
+| 4 | not checkable | not checkable | not checkable | not checkable | not checkable | not checkable |
+| 5 | same side, other leg | same side, other leg | same side, other leg | same side, other leg | same side, other leg | same side, other leg |
+| 6 | same side, other leg | same side, other leg | opposite side only | same side, other leg | same side, other leg | same side, other leg |
+| 7 | same side, other leg | same side, other leg | same side, other leg | same side, other leg | MATCH | same side, other leg |
+| 8 | not checkable | not checkable | not checkable | not checkable | not checkable | not checkable |
+| 10 | MATCH | MATCH | MATCH | MATCH | MATCH | MATCH |
+| 11 | opposite side only | opposite side only | opposite side only | MATCH | MATCH | MATCH |
+| 13 | MATCH | MATCH | MATCH | MATCH | MATCH | near |
+| 14 | MATCH | MATCH | MATCH | MATCH | MATCH | MATCH |
+| 15 | same side, other leg | same side, other leg | same side, other leg | same side, other leg | same side, other leg | MATCH |
+| 15.2 | MATCH | MATCH | MATCH | MATCH | MATCH | MATCH |
+| 16 | no trade | near | near | near | MATCH | near |
+| 17 | no trade | MATCH | MATCH | MATCH | MATCH | MATCH |
+| 19 | no trade | no trade | near | near | near | near |
+| 20 | MATCH | MATCH | MATCH | MATCH | MATCH | MATCH |

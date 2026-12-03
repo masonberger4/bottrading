@@ -21,7 +21,7 @@ tf = int(sys.argv[6]) if len(sys.argv) > 6 else 5
 S.DEC_BASE.update(risk_dollars=1000.0, max_notional=1e12)          # Mase 2026-11-16: no sizing cap in backtests
 ST.FUNNEL = Counter()
 if os.environ.get("ICT_TRACE"):
-    _ict = pd.read_csv(os.path.dirname(os.path.abspath(__file__)) + "/ict_trades.csv", sep="|", dtype=str)
+    _ict = pd.read_csv(os.environ.get("ICT_TRADES", os.path.dirname(os.path.abspath(__file__)) + "/ict_trades.csv"), sep="|", dtype=str)
     ST.TRACE_DAYS |= set(_ict.date[_ict.sym == sym])
 rows, cap = [], {}
 run_day0, run0 = B.run_day, B.run
@@ -48,7 +48,7 @@ if os.environ.get("ICT_ORACLE"):
     # entry to 15 minutes after it.  It takes the direction and the time from him, so what is left is whether the
     # engine's entry model finds his entry.  Runner-side only (no engine switch): this is a measurement, not a strategy.
     import re
-    _i2 = pd.read_csv(os.path.dirname(os.path.abspath(__file__)) + "/ict_trades.csv", sep="|", dtype=str).fillna("")
+    _i2 = pd.read_csv(os.environ.get("ICT_TRADES", os.path.dirname(os.path.abspath(__file__)) + "/ict_trades.csv"), sep="|", dtype=str).fillna("")
     _win = {}
     for _x in _i2[_i2.sym == sym].itertuples():
         _ts = re.findall(r"\d\d:\d\d", _x.t_entry)
