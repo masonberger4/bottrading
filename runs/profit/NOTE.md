@@ -694,3 +694,34 @@ positive there, the family closes. Exchange data (the Databento quote, laptop) i
 Counts: 8 rows BF0001-BF0008 (shared count +8). No look, no confirmatory slot, nothing bought. 2014-18 and 2023 on
 untouched for these markets. Data: /mnt/project-files/mentorship/data/pst_futures/ (47 daily files, 33 MB; rebuild
 with `python3 runs/profit/bf_data.py download <dir>` then `build <dir>`). The files end 2024-03-28.
+
+## BF1, the lane's own look at 2014-18 (coordinator's approval 2026-12-03 22:13 UTC; module pushed at c639687 before the run; run once; outside the five holdout looks)
+Integrity first: the six rows rebuilt on the look's path equal the registered run on all 1,012 days of 2010-13.
+Pass rule written before the run: BF positive with t >= 1 on 2014-18 AND TS (carry + basis-momentum) positive.
+RESULT: LOOK FAILED (BF t 0.96; TS positive). The family is closed on free data.
+
+| row (2014-18, 1,288 days, after costs) | Sharpe | t | t at 2x costs | $ a year | drawdown | by year, $k |
+|---|---|---|---|---|---|---|
+| T trend, 47 futures | 0.47 | 1.07 | 0.86 | 7,522 | 24,680 | +27, +23, -7, +10, -14 |
+| C commodity carry | -0.09 | -0.20 | -0.38 | -1,381 | 38,766 | -30, +11, -13, +25, 0 |
+| BM commodity basis-momentum | 0.45 | 1.02 | 0.76 | 7,192 | 21,423 | +9, +17, -9, +22, -2 |
+| TS = C + BM | 0.20 | 0.46 | 0.18 | 3,225 | 28,957 | -13, +16, -11, +28, -3 |
+| **BF = T + C + BM (the look's row)** | **0.42** | **0.96** | 0.64 | 6,724 | 21,115 | +6, +22, -11, +27, -9 |
+| BFs small-account basket, 3x costs | 0.11 | 0.24 | -0.37 | 1,716 | 26,832 | +11, +9, -18, +21, -14 |
+
+Reading it:
+- A miss by 0.04 of a t is a miss; the rule was written first and is not bent. And a pass would only have earned a
+  data quote. BF kept a little over half its choosing-years size (0.42 against 0.77), two losing years in five.
+  All 13 years together it is about Sharpe 0.6, t about 2.3: a modest positive, far under the counted bar (4.14).
+- Trend on futures held up better here than S2 did on ETFs (0.47 against 0.04 in the same years), on 2014-15
+  (equity indices, bonds, energy). Commodity carry made nothing (gross -0.1% a year); with 0.09 in 2019-22 it has
+  now been flat for a decade. Basis-momentum was the better curve signal here (0.45, gross Sharpe 0.57) after 0.18
+  on the choosing years: about 0.3 over all 13 years, a third of the published 0.9, t about 1.
+- The small-account form made nothing at three times the costs (0.11) and lost at six. With the sizing problem
+  (most positions under one micro contract at $1,000 a day) there is no small-account version to carry forward.
+- What stands from this lane: a broad trend book makes about what S2 makes and is mostly the same bet; the
+  commodity curve signals are positive but small and unproven after costs; nothing here adds to P at a size that
+  can be shown or traded small. No Databento quote is requested.
+
+Counts: 6 look rows BL0001-BL0006 (shared count +6). 2014-18 is now SPENT for these 47 futures; 2023 on untouched
+(the free files end 2024-03-28). Nothing bought.
