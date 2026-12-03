@@ -5,6 +5,7 @@ a placebo. One row per event. Same columns as events.py (tf = the candle timefra
 Written to .../loop/irl/events_{SYM}.parquet; `enrich.py --folder .../loop/irl` adds the context columns.
 
     python3 runs/loop/irl.py              # under a minute a market
+    python3 runs/loop/irl.py --tf2        # the 5m and 240m neighbours (gap life 1 / 5 trading days), folder irl2
 
 Definitions (bullish side; bearish mirrored; all "our interpretation"):
 - fair value gap: candle k's low is above candle k-2's high; the gap is (high[k-2], low[k]), known when candle k closes.
@@ -39,13 +40,15 @@ import events as E  # noqa: E402
 OUT = E.OUT.parent / "irl"
 DAY = 1380
 TFS = {"15m": (15, DAY), "60m": (60, 3 * DAY)}
+TFS2 = {"5m": (5, DAY), "240m": (240, 5 * DAY)}             # cycle 21 (D39): H0272's neighbours, written to .../loop/irl2
+OUT2 = E.OUT.parent / "irl2"
 RR_MIN, RR_MAX = 0.5, 6.0
 RECLAIM = 30
 COLS = ["zid", "ctrl", "type", "tf", "dir", "ts", "date", "mod", "top", "bottom", "entry", "height_pct", "age_min", "pre",
         "risk_a_pct", "r_a", "exit_a", "bars_a", "cost_a", "r_b", "exit_b", "bars_b", "cost_b", "f30", "f60", "f120", "rr_a"]
 
 
-def build(sym: str, seed: int = 7) -> pd.DataFrame:
+def build(sym: str, seed: int = 7, tfs: dict = TFS) -> pd.DataFrame:
     t0 = time.time()
     df1 = E.load(sym)
     idx = df1.index
@@ -78,7 +81,7 @@ def build(sym: str, seed: int = 7) -> pd.DataFrame:
                          r_b, x_b, n_b, rt_cost / risk_b, *f, rr))
         return True
 
-    for tf, (minutes, life) in TFS.items():
+    for tf, (minutes, life) in tfs.items():
         b = E.bars(df1, minutes)
         hb, lb = b["high"].to_numpy(float), b["low"].to_numpy(float)
         nb = len(hb)
@@ -156,6 +159,8 @@ def build(sym: str, seed: int = 7) -> pd.DataFrame:
 
 
 if __name__ == "__main__":
-    OUT.mkdir(parents=True, exist_ok=True)
-    for s in (sys.argv[1:] or ["ES", "NQ", "YM"]):
-        build(s).to_parquet(OUT / f"events_{s}.parquet")
+    args = [a for a in sys.argv[1:] if a != "--tf2"]
+    out, tfs = (OUT2, TFS2) if "--tf2" in sys.argv else (OUT, TFS)
+    out.mkdir(parents=True, exist_ok=True)
+    for s in (args or ["ES", "NQ", "YM"]):
+        build(s, tfs=tfs).to_parquet(out / f"events_{s}.parquet")
