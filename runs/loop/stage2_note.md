@@ -612,3 +612,38 @@ Pass rule NOT met: no row reaches t 2 after costs, and every row is negative at 
   reasoned follow-up, not a slice hunt: the same event where the stop is wide enough that costs are a small share
   (risk_a_pct >= 0.15), and the 5m / 240m neighbours, each with its placebo. Write the pass rule first.
 - Mase's models not yet run as events: OTE on a chosen dealing range (session or week) rather than every leg.
+
+## Cycles 21 and 22 (2026-12-03): H0272's neighbours (tables `irl`, `irl2`; D42)
+Batches `c21_irl_wide.json` (4 run) and `c22_irl_tf.json` (10 run), pass rule written first, no `needs`. N = 394, bar 3.83.
+Trade A (gap tap, stop beyond the gap, target the swing beyond; or sweep and reclaim to the nearest gap), flat 16:00.
+
+| id | event | trades | R after costs | t | vs mirrored | mk | yr | 2x costs | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|---|
+| H0283 | 15m gap tap, stop >= 0.15% | 2,772 | +0.005 | 0.2 | 2.2 | 2/3 | 2/4 | -0.016 | +$14k | $60k |
+| H0284 | PLACEBO 15m made-up gap, stop >= 0.15% | 1,318 | -0.123 | -2.3 | -0.9 | 0/3 | 0/4 | -0.144 | -$163k | $170k |
+| H0285 | 60m gap tap, stop >= 0.15% | 1,859 | -0.001 | 0.0 | 1.3 | 1/3 | 3/4 | -0.019 | -$2k | $76k |
+| H0286 | PLACEBO 60m made-up gap, stop >= 0.15% | 1,023 | -0.035 | -0.6 | 0.0 | 0/3 | 2/4 | -0.053 | -$36k | $81k |
+| H0287 | 5m gap tap, stop >= 0.08% | 9,771 | +0.014 | 0.8 | 7.4 | 2/3 | 2/4 | -0.024 | +$137k | $130k |
+| H0288 | PLACEBO 5m made-up gap | 4,890 | -0.088 | -3.1 | 0.7 | 0/3 | 0/4 | -0.126 | -$432k | $455k |
+| H0289 | 240m gap tap, stop >= 0.08% | 1,348 | +0.032 | 0.7 | 2.1 | 2/3 | 3/4 | +0.010 | +$43k | $54k |
+| H0290 | PLACEBO 240m made-up gap | 621 | -0.137 | -2.1 | -1.4 | 0/3 | 0/4 | -0.158 | -$85k | $92k |
+| H0291 | 5m swing swept and reclaimed, to the nearest gap | 22,550 | +0.010 | 0.6 | 2.9 | 2/3 | 1/4 | -0.025 | +$236k | $252k |
+| H0292 | PLACEBO 5m made-up level swept | 24,159 | -0.013 | -0.6 | 1.5 | 1/3 | 1/4 | -0.048 | -$320k | $676k |
+| H0293 | 5m gap tap, stop >= 0.15% | 2,848 | -0.028 | -1.0 | 1.5 | 1/3 | 2/4 | -0.050 | -$81k | $125k |
+| H0294 | PLACEBO 5m made-up gap, stop >= 0.15% | 1,426 | -0.051 | -1.0 | 0.6 | 1/3 | 1/4 | -0.072 | -$72k | $128k |
+| H0295 | 240m gap tap, stop >= 0.15% | 1,047 | +0.053 | 1.1 | 2.4 | 2/3 | 4/4 | +0.037 | +$55k | $37k |
+| H0296 | PLACEBO 240m made-up gap, stop >= 0.15% | 485 | -0.111 | -1.6 | -1.2 | 0/3 | 1/4 | -0.127 | -$54k | $60k |
+
+Pass rule NOT met by any row (none reaches t 2 after costs).
+- The premise failed: a wider stop does NOT turn the gap tap into a clear winner. 15m falls from +0.027 R (all stops
+  >= 0.08%) to +0.005 R at >= 0.15%, 60m from +0.020 to -0.001, 5m from +0.014 to -0.028. So H0272 was not "an edge
+  hidden by costs"; it is about zero before and after.
+- The real gap beats the mirrored trade on every timeframe (t 1.3 to 7.4) and every placebo loses, as in cycle 20:
+  tapping a real gap picks the side better than chance, but the trade to the swing beyond pays about nothing.
+- 240m is the one neighbour that is positive at twice the costs (+0.053 R, 4/4 years at >= 0.15%), on 1,047 trades
+  with t 1.1: recorded as "small, not provable" under the rule written first. Not extended by slicing.
+- H0272's family is closed: 14 tries, 0 pass, 0 kept.
+
+## What cycle 23 starts from
+- Mase's remaining model: OTE (61.8 to 78.6%) on a chosen dealing range (the session's or the week's range) with the
+  exit at the range's other end, instead of every leg (cycle 17).

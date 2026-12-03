@@ -1,0 +1,48 @@
+orig63 (PR #97 main group)                                 trades  63 | winners  56% | right at horizon  78% | R +0.46 (t +2.7) | total $ +29.0k | max DD $ -5.0k | exits {'stop': 26, 'target': 24, 'time': 13}
+NEW, all 46                                                trades  46 | winners  50% | right at horizon  74% | R +0.32 (t +1.7) | total $ +14.8k | max DD $ -8.6k | exits {'stop': 18, 'time': 16, 'target': 12}
+  sets 1-4 partly/unclear (8)                              trades   8 | winners  50% | right at horizon  88% | R +0.46 (t +0.9) | total $  +3.6k | max DD $ -2.0k | exits {'stop': 3, 'target': 3, 'time': 2}
+  set 5 spoken TE + X                                      trades  10 | winners  70% | right at horizon  90% | R +0.68 (t +1.6) | total $  +6.8k | max DD $ -3.0k | exits {'time': 4, 'target': 3, 'stop': 3}
+  set 6 silent TE trades                                   trades  28 | winners  43% | right at horizon  64% | R +0.16 (t +0.7) | total $  +4.4k | max DD $ -6.3k | exits {'stop': 12, 'time': 10, 'target': 6}
+  new, spoken only (sets 1-5)                              trades  18 | winners  61% | right at horizon  89% | R +0.58 (t +1.8) | total $ +10.4k | max DD $ -3.0k | exits {'target': 6, 'stop': 6, 'time': 6}
+  new, call at or after 09:30                              trades  28 | winners  61% | right at horizon  75% | R +0.68 (t +2.8) | total $ +19.1k | max DD $ -2.1k | exits {'target': 11, 'time': 10, 'stop': 7}
+  new, call before 09:30 (entry at 09:30 is not his trade) trades  18 | winners  33% | right at horizon  72% | R -0.24 (t -0.9) | total $  -4.3k | max DD $ -7.4k | exits {'stop': 11, 'time': 6, 'target': 1}
+  silent, at or after 09:30                                trades  15 | winners  53% | right at horizon  60% | R +0.56 (t +1.7) | total $  +8.3k | max DD $ -1.6k | exits {'time': 6, 'target': 5, 'stop': 4}
+  silent, before 09:30                                     trades  13 | winners  31% | right at horizon  69% | R -0.30 (t -1.1) | total $  -3.9k | max DD $ -6.2k | exits {'stop': 8, 'time': 4, 'target': 1}
+  new NQ                                                   trades  36 | winners  44% | right at horizon  69% | R +0.19 (t +0.9) | total $  +6.7k | max DD $ -7.6k | exits {'stop': 15, 'time': 14, 'target': 7}
+  new ES                                                   trades  10 | winners  70% | right at horizon  90% | R +0.82 (t +1.9) | total $  +8.2k | max DD $ -2.0k | exits {'target': 5, 'stop': 3, 'time': 2}
+  new longs                                                trades  19 | winners  58% | right at horizon  74% | R +0.42 (t +1.6) | total $  +8.0k | max DD $ -3.8k | exits {'time': 11, 'stop': 5, 'target': 3}
+  new shorts                                               trades  27 | winners  44% | right at horizon  74% | R +0.25 (t +1.0) | total $  +6.9k | max DD $ -6.3k | exits {'stop': 13, 'target': 9, 'time': 5}
+ALL 109 together (before the 2022 set)                     trades 109 | winners  53% | right at horizon  76% | R +0.40 (t +3.2) | total $ +43.9k | max DD $-10.6k | exits {'stop': 44, 'target': 36, 'time': 29}
+2022 Mentorship live trades (added later, split fixed first) trades   3 | winners 100% | right at horizon 100% | R +1.99 (t +1494.5) | total $  +6.0k | max DD $  0.0k | exits {'target': 3}
+  2022, call at or after 09:30                             trades   3 | winners 100% | right at horizon 100% | R +1.99 (t +1494.5) | total $  +6.0k | max DD $  0.0k | exits {'target': 3}
+ALL 112 together                                           trades 112 | winners  54% | right at horizon  77% | R +0.45 (t +3.5) | total $ +49.8k | max DD $-10.6k | exits {'stop': 44, 'target': 39, 'time': 29}
+ALL at or after 09:30                                      trades  78 | winners  65% | right at horizon  74% | R +0.74 (t +5.0) | total $ +57.5k | max DD $ -3.1k | exits {'target': 34, 'stop': 22, 'time': 22}
+ALL before 09:30                                           trades  34 | winners  29% | right at horizon  82% | R -0.22 (t -1.1) | total $  -7.6k | max DD $-13.8k | exits {'stop': 22, 'time': 7, 'target': 5}
+  new 2023                                                 trades  15 | winners  73% | right at horizon  87% | R +0.90 (t +2.9) | total $ +13.5k | max DD $ -1.0k | exits {'target': 6, 'time': 6, 'stop': 3}
+  new 2024                                                 trades  27 | winners  37% | right at horizon  63% | R +0.00 (t +0.0) | total $  +0.1k | max DD $ -8.6k | exits {'stop': 13, 'time': 9, 'target': 5}
+  new 2025                                                 trades   1 | winners   0% | right at horizon 100% | R -1.00 (t +nan) | total $  -1.0k | max DD $ -1.0k | exits {'stop': 1}
+  new 2026                                                 trades   3 | winners  67% | right at horizon 100% | R +0.73 (t +0.8) | total $  +2.2k | max DD $ -1.0k | exits {'time': 1, 'stop': 1, 'target': 1}
+
+opp          orig63: trades  63 | winners  10% | right at horizon  78% | R -0.72 (t -7.2) | total $ -45.3k | max DD $-45.3k | exits {'stop': 53, 'time': 6, 'target': 4}
+opp          NEW   : trades  46 | winners  26% | right at horizon  74% | R -0.36 (t -2.1) | total $ -16.4k | max DD $-16.4k | exits {'stop': 33, 'target': 7, 'time': 6}
+his_late15   orig63: trades  63 | winners  52% | right at horizon  78% | R +0.33 (t +2.0) | total $ +20.6k | max DD $ -5.6k | exits {'stop': 26, 'target': 19, 'time': 18}
+his_late15   NEW   : trades  46 | winners  39% | right at horizon  74% | R -0.06 (t -0.4) | total $  -2.9k | max DD $-11.4k | exits {'stop': 22, 'time': 16, 'target': 8}
+his_late30   orig63: trades  63 | winners  57% | right at horizon  78% | R +0.47 (t +2.9) | total $ +29.3k | max DD $ -5.1k | exits {'stop': 22, 'time': 21, 'target': 20}
+his_late30   NEW   : trades  45 | winners  38% | right at horizon  73% | R -0.04 (t -0.3) | total $  -2.0k | max DD $ -9.2k | exits {'stop': 21, 'time': 16, 'target': 8}
+
+his         orig63 at/after 09:30: trades  47 | winners  66% | right at horizon  72% | R +0.69 (t +3.6) | total $ +32.4k | max DD $ -2.0k | exits {'target': 20, 'stop': 15, 'time': 12}
+his         orig63 before 09:30  : trades  16 | winners  25% | right at horizon  94% | R -0.21 (t -0.6) | total $  -3.3k | max DD $ -7.3k | exits {'stop': 11, 'target': 4, 'time': 1}
+his         NEW at/after 09:30   : trades  28 | winners  61% | right at horizon  75% | R +0.68 (t +2.8) | total $ +19.1k | max DD $ -2.1k | exits {'target': 11, 'time': 10, 'stop': 7}
+his         2022 live            : trades   3 | winners 100% | right at horizon 100% | R +1.99 (t +1494.5) | total $  +6.0k | max DD $  0.0k | exits {'target': 3}
+his_late15  orig63 at/after 09:30: trades  47 | winners  57% | right at horizon  72% | R +0.41 (t +2.2) | total $ +19.1k | max DD $ -3.6k | exits {'stop': 17, 'time': 16, 'target': 14}
+his_late15  orig63 before 09:30  : trades  16 | winners  38% | right at horizon  94% | R +0.09 (t +0.3) | total $  +1.5k | max DD $ -6.2k | exits {'stop': 9, 'target': 5, 'time': 2}
+his_late15  NEW at/after 09:30   : trades  28 | winners  50% | right at horizon  75% | R +0.24 (t +1.0) | total $  +6.8k | max DD $ -4.2k | exits {'stop': 11, 'time': 10, 'target': 7}
+his_late15  2022 live            : trades   3 | winners  33% | right at horizon 100% | R -0.01 (t -0.0) | total $  -0.0k | max DD $ -2.0k | exits {'stop': 2, 'target': 1}
+his_late30  orig63 at/after 09:30: trades  47 | winners  53% | right at horizon  72% | R +0.32 (t +1.7) | total $ +14.9k | max DD $ -5.6k | exits {'stop': 18, 'time': 17, 'target': 12}
+his_late30  orig63 before 09:30  : trades  16 | winners  69% | right at horizon  94% | R +0.91 (t +2.8) | total $ +14.5k | max DD $ -2.0k | exits {'target': 8, 'stop': 4, 'time': 4}
+his_late30  NEW at/after 09:30   : trades  27 | winners  37% | right at horizon  74% | R -0.05 (t -0.2) | total $  -1.4k | max DD $ -6.6k | exits {'stop': 12, 'time': 11, 'target': 4}
+his_late30  2022 live            : trades   3 | winners  33% | right at horizon 100% | R -0.42 (t -0.7) | total $  -1.3k | max DD $ -2.0k | exits {'stop': 2, 'time': 1}
+opp         orig63 at/after 09:30: trades  47 | winners   4% | right at horizon  72% | R -0.86 (t -10.5) | total $ -40.3k | max DD $-40.3k | exits {'stop': 42, 'time': 4, 'target': 1}
+opp         orig63 before 09:30  : trades  16 | winners  25% | right at horizon  94% | R -0.32 (t -1.1) | total $  -5.1k | max DD $ -5.1k | exits {'stop': 11, 'target': 3, 'time': 2}
+opp         NEW at/after 09:30   : trades  28 | winners   7% | right at horizon  75% | R -0.86 (t -9.1) | total $ -24.1k | max DD $-24.1k | exits {'stop': 25, 'time': 3}
+opp         2022 live            : trades   3 | winners   0% | right at horizon 100% | R -1.01 (t -755.5) | total $  -3.0k | max DD $ -3.0k | exits {'stop': 3}
