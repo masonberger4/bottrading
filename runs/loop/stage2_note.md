@@ -1174,3 +1174,21 @@ and on FX + WTI alike. c43 "does not hold" (0 of 5 conditions). The loss is more
 0.043 R against -0.078). This is the first OTE rule that passed the fidelity gate, so the mechanical 62% New York OTE,
 as far as his 16 examples pin it, is tested and has no edge; what the rule cannot carry is his discretion over which
 legs to take (about 870 fills in the 7 example weeks against his 20).
+
+## Cycle 46 (D66): the pre-market range on 08:30 release days. NOT SCORED, failed fidelity
+
+Table `pmr` (`pmr.py`), three entry types, counted against ICT's dated trades before any batch was written
+(`runs/fidelity/pmr_gate.py`, entries only, 2022-24, outcome columns dropped; 86 dated trades with a fill time).
+
+| Type | Rule | His trades in scope | Taken, strict price | Taken, loose | 2019-22 entries (release / no release) |
+|---|---|---|---|---|---|
+| pm | 07:00-08:29 range, release takes a side, 1m close back inside, target the other side | 9 | 0 | 1 | 500 on 207 days / 985 |
+| nr | 30-minute range after the release, first side taken is false | 15 | 0 | 2 | 1,625 / 4,009 |
+| fade | limit at two projections of the range, 08:50-09:10 | 1 (te58) | 1 (side and minute; no price given) | 1 | 35 on 24 days / 6 |
+
+Read: nothing scored, N stays 1,360. His release-day trades do not fade the release back into the pre-market range:
+on 4 of 9 he buys with the move after the range high is taken or the low holds, on 2 he buys well under the range.
+The Charter review's proposal 5 is our reading of "the first move is the fake one", not a rule his trades follow.
+The two-projection fade matches his one example but happens about 6 release days a year: too rare to prove.
+What his 08:30 trades share is the lrb family ("raid, then a later retracement into the gap the displacement
+leaves"), which fidelity part 3 holds; a release-day version belongs there, not in a new range table.
