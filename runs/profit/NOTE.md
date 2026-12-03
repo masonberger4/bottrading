@@ -319,3 +319,51 @@ timing signal. The timing row is not a lead either.
 
 Counts after P6: registry 39 PR rows + 11 PO rows + 9 look rows. Shared count +11 from this thread (the parallel
 thread adds its own; the coordinator sums). Confirmatory 4 of 5, looks 4 of 5, ledger N 1,422: unchanged.
+
+## The Databento quote for option chains (2026-12-03 20:43 UTC; `runs/quote_options.py` on the laptop; 160 free metadata calls, nothing bought)
+History: CME futures options (GLBX.MDP3) from 2010-06-06; US index and ETF options (OPRA.PILLAR) from 2013-04-01.
+"Monthly cycle" = the quarterly options plus the third-Friday weekly of the other months (ES + EW3; NQ + QN3).
+"All Fridays" adds the month-end and the other Friday weeklies. Dollars; credit left is about $0.89.
+
+| what | schema | 2010-13 | 2019-22 | both choosing periods | 2014-18 (sealed) | 2023 on (sealed) |
+|---|---|---|---|---|---|---|
+| ES monthly cycle | statistics (daily settlement of every strike, open interest) | 4.34 | 30.81 | 35.15 | 15.13 | 41.20 |
+| ES monthly cycle | definition (strike, expiry, put or call) | 5.42 | 11.38 | 16.80 | 11.09 | 17.14 |
+| ES monthly cycle | ohlcv-1d (daily bars of traded prices only) | 5.19 | 19.20 | 24.39 | 16.12 | 21.18 |
+| ES monthly cycle | ohlcv-1m | 14.39 | 36.50 | 50.89 | 36.29 | 42.02 |
+| ES monthly cycle | tbbo (bid and ask at every trade) | 15.11 | 28.94 | 44.05 | 36.34 | 36.31 |
+| ES monthly cycle | bbo-1m (bid and ask every minute) | 1,153 | 6,962 | 8,115 | 4,119 | 9,107 |
+| ES all Fridays | statistics | 7.58 | 71.45 | 79.03 | 33.00 | 87.42 |
+| ES all Fridays | definition | 8.89 | 24.83 | 33.72 | 22.27 | 37.43 |
+| ES all Fridays | tbbo | 26.22 | 68.71 | 94.93 | 66.03 | 94.86 |
+| NQ monthly cycle | statistics | 2.91 | 33.94 | 36.85 | 18.57 | 19.87 |
+| NQ monthly cycle | definition | 2.26 | 4.91 | 7.17 | 6.22 | 4.25 |
+| NQ monthly cycle | ohlcv-1d | 0.70 | 4.57 | 5.27 | 2.56 | 5.55 |
+| NQ monthly cycle | tbbo | 0.52 | 3.00 | 3.52 | 1.83 | 6.12 |
+| NQ all Fridays | statistics | 3.69 | 85.79 | 89.48 | 36.90 | 54.94 |
+| SPX index options (OPRA) | ohlcv-1d | none before 2013-04 | 47.11 | | 28.79 | 76.67 |
+| SPX index options (OPRA) | cbbo-1m (bid and ask every minute) | | 343.77 | | 211.85 | 473.63 |
+| SPXW weeklies (OPRA) | ohlcv-1d / cbbo-1m | | 124.85 / 737.46 | | 63.90 / 433.18 | 198.04 / 944.43 |
+| XSP (OPRA) | ohlcv-1d / cbbo-1m | | 18.42 / 470.62 | | 2.83 / 183.54 | 57.23 / 764.32 |
+| SPY (OPRA) | ohlcv-1d / cbbo-1m | | 710.36 / 533.39 | | 325.73 / 340.36 | 916.69 / 580.56 |
+
+Reading it:
+- THE CHEAPEST SET THAT CAN TEST SPREADS HELD FOR DAYS: ES monthly-cycle `statistics` for the two choosing periods,
+  $35.15 (daily settlement prices of every strike). The file's own symbol table names each option (root, month, put
+  or call, strike), so `definition` (+$16.80, total $51.95) is a convenience, not a need. NQ the same way: +$36.85.
+  ES + NQ settlements, both periods: $72.00.
+- `ohlcv-1d` is cheaper for NQ ($5.27) but holds only strikes that traded that day, at trade prices. Settlements are
+  the honest daily mark for a spread.
+- Anything intraday is `tbbo` (quotes at trade times; ES monthly $44, all Fridays $95). Minute-by-minute quotes cost
+  thousands and are out.
+- OPRA's `statistics` before 2023 is tiny (open interest only, by its size), so SPX needs `ohlcv-1d` ($47) or minute
+  quotes ($344) for 2019-22, and there is no 2010-13 at all. ES options are the better buy.
+- Nothing here is needed for 2014-18 or 2023 on while those years stay sealed.
+
+Recommendation on the quote (the coordinator decides; a purchase is Mase's): do not buy to re-test plain option
+selling or the standard spreads. CNDR and BFLY are those spreads and show nothing, and a spread held to expiry is a
+sum of the same legs. With 88 monthly trades on the choosing years a vertical or a calendar would need a Sharpe near
+0.74 to reach t 2 half the time, and no published size for one could be read. Worth asking Mase for only with a
+written rule that clears the power line and that the index files cannot speak to: (1) S1 through same-day ES options
+(defined risk, no stop slippage; needs `tbbo` on S1's days), (2) daily delta-hedged short straddles (the premium
+without the slow hedge used here). Handoff: /mnt/project-files/mentorship/handoff_options_2026-12-03.md.
