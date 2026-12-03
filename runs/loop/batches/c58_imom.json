@@ -1,0 +1,35 @@
+{
+ "cycle": 58,
+ "stage": 2,
+ "table": "imom",
+ "design": "D79",
+ "plant_share": 0.75,
+ "low_power": true,
+ "label": "ICT-concept rule, not an ICT model, no fidelity count (coordinator D72; the coordinator approved this rule 2026-12-03 06:27 UTC in its note to loop part 18: 'intraday momentum into the last half hour on ES/NQ/YM unless already tested as clock.py's last-hour continuation').",
+ "family": "Same family as the retired H0175 (cycle 10, clock.py last_hour: 15:00 entry WITH the 09:30-15:00 move, r_b 0.20% stop and 2R target, -0.008 R, t -0.29, fail). Reviewer part 7 ruled 06:33 UTC that this row is NOT retired by H0175: the signal here ends at 10:00 and includes the overnight gap, and the trade is 15:30-15:59 with no target. If it ends as 'nothing', the last-hour / last-half-hour continuation family is closed and no third form is proposed.",
+ "written": "2026-12-03 06:38 UTC, before any mean or sign of any real row on this table was seen (seen: imom.py's row counts, gate 0 on r_b, and counts / day-clustered standard errors of r_a only). Gate 0 (r_b): random flat at t -0.09; planted at share 0.75 t 1.86, under the ledger bar of 4.13, so low_power is set and the ledger rows can only end as fail; the batch's own rule below decides 'small'. POWER 2019-22: primary im_last 2,905 trades on 973 days, day-clustered se 0.029 R, so +0.058 R net reaches t 2 (with the 0.20% stop that is 1.2 basis points of price a trade after costs); 32% of trades stopped; median cost 0.023 R. Placebo im_mid 2,905 trades, se 0.021 R. The published effect on the S&P 500 fund, as I recall it and not re-checked, is about 2 to 3 basis points a day before costs, about +0.10 R net here, which would score near t 3.5; half that size would score under t 2.",
+ "what": "imom.py docstring. Each day and market: side = sign of (close of the 09:59 bar / close of yesterday's 15:59 bar - 1), fixed at 10:00. PRIMARY im_last: enter WITH it at the open of the 15:30 bar, flat at the close of the 15:59 bar, stop 0.20% of price, no target (r_a; costs $5 a side). Control = the same trade with the side by coin flip (the ledger's random control, same window). PLACEBO im_mid = the same side traded 13:30 to 13:59 (same frequency, same days). The table holds these two types and 2019-22 only; bars before 2018-12-01 and from 2023 on are cut on load.",
+ "rule": {
+  "t_min": 2.0,
+  "t_ctl_min": 2.0,
+  "yrs_min": 3,
+  "placebo_gap": 0.05
+ },
+ "pass_rule": "TWO counted ledger rows (N 1,407 -> 1,409; D72 rules tried 25 -> 26; the placebo is not a rule). ONE primary: row 1, im_last. A gate 1 pass only by the ledger's usual bar, which this small table cannot reach (low_power). It is called 'small, a usable side rule' only if ALL hold on 2019-22: net R above zero with a day-clustered t of at least 2.0; beats the coin-flip side at t 2.0 (t_vs_ctrl); positive at twice the costs; positive on 3 of 3 markets; positive in at least 3 of 4 years; at least 0.05 R better than its placebo (row 2). Otherwise 'nothing'. If 'small', the runner only reports to the coordinator, who decides on a look at 2016-18 (it would be look 4 of 5); nothing is traded, layered or sliced before that. The placebo can pass nothing; a placebo that itself meets the first five conditions is reported as 'the 10:00 sign carries through the afternoon' and is a LEAD with one pre-registered follow-up. A row with t at or below -2 that also loses to its coin flip at t -2 is 'the opposite side leads'; its mirror may only be one new counted row tested outside 2019-22 with the coordinator's approval. No slicing by market, year, weekday or size of the move unless the primary is 'small', and then each slice is a counted try.",
+ "hypotheses": [
+  {
+   "name": "sign of yesterday's close to 10:00: WITH it from 15:30 to 15:59 (intraday momentum into the last half hour; family of H0175) [ICT-concept rule, not an ICT model, no fidelity count]",
+   "source": "published intraday momentum (first half hour predicts the last); ICT's last-hour run with the day's order flow, used as a building block",
+   "parent": "",
+   "query": "type == 'im_last'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "PLACEBO: the same side traded 13:30 to 13:59 [ICT-concept rule, not an ICT model, no fidelity count]",
+   "source": "placebo: shifted window; should NOT do as well if the last half hour is special",
+   "parent": "",
+   "query": "type == 'im_mid'",
+   "outcome": "r_a"
+  }
+ ]
+}
