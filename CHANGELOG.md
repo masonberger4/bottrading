@@ -516,3 +516,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v510 | 2026-12-03 03:04:09Z | dreamer | proposals/dreamer__threads.md | proposal | T9 loop part 10 closed, part 11 takes over | cmsg_01FAHERC1Lsrg2bYtrKuRHmP8CgA5geRzGaAJFdmwj5dPm | eef5739d73 -> 22b077db87 |
 | v511 | 2026-12-03 03:04:10Z | dreamer | proposals/dreamer__dream_2026-12-03_loop-part-10.md | proposal | On-resolve dream report | cmsg_01FAHERC1Lsrg2bYtrKuRHmP8CgA5geRzGaAJFdmwj5dPm | ABSENT -> f1f85d15c5 |
 | v512 | 2026-12-03 03:07:00Z | Run memory curator, part 7 | results.md | edit | R30 loop cycles 30-32 (PR #208): 2022 model as engine presets and as a chained event, nothing, N 1,319 | PR #208 | a74a685a12 -> d00340c829 |
+| v513 | 2026-12-03 03:07:04Z | Run memory curator, part 7 | lessons.md | edit | L9 chain builder look-ahead caught before scoring; power re-check after a fix; one folder per engine run | PR #208 | 1702337bc8 -> 854db002e8 |
