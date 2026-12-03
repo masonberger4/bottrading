@@ -1927,3 +1927,65 @@ re-scores such a table on the same span. The ledger period stays "discovery" (a 
 
 Counts: ledger N 1,418 -> 1,420 (ends H1323); off-ledger 17; FX 4; shared 1,439 -> 1,441; D72 rules tried +1; bar 4.14;
 0 passes; looks 3 of 5; confirmatory 2 of 5. Next cycle 67, next design id D92.
+
+## Cycle 67 (D92, track D72, 2026-12-03): ICT's opening range gap half by 10:00, pooled 2010-09..2013 plus 2019-22: NOTHING; the 09:30-open gap fade is closed
+
+Label: "ICT-concept rule: the opening range gap's mid-gap by 10:00, entered at the 09:30 open without ICT's first-gap
+entry and his day filters; not the ICT model". No fidelity count. Source: 2024 Mentorship N1 (L29 ~35:10 "70% of the
+time in the first 30 minutes", ~50:19 "a gap of 40 handles or more"), Charter te64 / te65 ~56:55.
+
+Order kept:
+1. Coordinator's ruling (09:36 UTC): one D72 row, the power line and the reviewer's family ruling first.
+2. Power line first (`fut_power5.py`, 4e0ad7c, `results/c67_fut_power5.txt`). A rule with a target has no "unsigned
+   hold", so the trade and its MIRROR (the other side from the same open, target the same distance away) were both
+   simulated and only what is the same when the two are swapped was kept: 1,504 dates (649 + 855), 3,714 market-days;
+   a level half a gap away is touched by 10:00 on 38.4% of both-sides trials (57% on 40-75 handles, 42% on 75-120, 22%
+   on 120+); se 0.71 bp; ICT's 70% against that rate would be +16.4 bp net a trade (power 100%); a quarter of his
+   excess +3.3 bp (98 to 100%); 50% power at about 5 points of hit rate over chance.
+3. Reviewer part 10's family ruling (09:44 UTC): NOT H1298's family for the gate (the size filter, the mid-gap target
+   and the 10:00 exit are fixed by ICT's words; H1298 could only exclude a first-half-hour edge above about 5 bp gross,
+   and 2010-13 was never scored on this side), two ledger rows, the dependence on H1298 stated first in the batch.
+4. Builder before any build (229598d), build with counts only, pre-registration 9794967 (batch sha256 a20a1f3f...).
+   The reviewer rebuilt every real row of both types from the rule text with its own code: all equal. GO 09:49 UTC.
+5. ONE score (`cycle.py` and `orgh.py decide` in one command line, `results/c67_orgh_score.txt`); `audit.py --recompute
+   20`: audit: ok.
+
+The rule: gap = the 09:30 open minus the last full session's close at or before 16:14, at least 0.20% of the traded
+open (our conversion of 40 NQ handles at 20,000); at the 09:30 open toward mid-gap; out at mid-gap (limit) or the 09:59
+close; stop 0.50% of the traded entry (1 R = 50 bp). Placebo: the same trade on gaps of 0.05% to under 0.20%.
+$ at $1k risk a trade, no sizing cap.
+
+| id | row | trades | dates | R after costs (bp) | t | vs coin-flip side, t | 2x costs | mk | yr | $ at $1k | drawdown | reached mid-gap | mirror reached its target |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| H1324 | PRIMARY: gap of 40+ handles, to mid-gap by 10:00, pooled | 3,714 | 1,504 | -0.028 (-1.4) | -1.75 | -0.16 | -0.049 | 1/3 | 2/8 | -$103k | $114k | 39.4% | 37.4% |
+| | 2010-09..2013 alone | 1,581 | 649 | -0.045 (-2.3) | -2.17 | -0.46 | -0.079 | 0/3 | 0/4 | -$71k | $77k | 39.2% | 37.5% |
+| | 2019-22 alone | 2,133 | 855 | -0.015 (-0.7) | -0.65 | +0.17 | -0.026 | 1/3 | 2/4 | -$31k | $43k | 39.6% | 37.3% |
+| H1325 | PLACEBO: gaps of 10 to 40 handles, pooled | 1,331 | 794 | -0.002 (-0.1) | -0.18 | +1.25 | -0.023 | 1/3 | 3/8 | -$2k | $19k | 82.7% | 77.1% |
+
+Batch rule: none of the six conditions holds -> NOTHING. Hit rate minus the both-sides rate: the rule +1.0 point, the
+placebo +2.8 points (the placebo's target is 6 bp away, so it is reached four times in five on either side).
+Sub-rows, printed after the score, deciding nothing: discount gaps (long) -0.007 R (t -0.3), premium gaps (short)
+-0.043 R (t -2.4); 40-75 handles +0.005 R, 75-120 -0.013 R, 120+ -0.062 R (t -1.9); ES -0.030, NQ +0.001, YM -0.056.
+Target fills whose bar's extreme was within one tick of mid-gap: 356 of 1,463 (24%), so a real limit would have
+filled less often than the table says; the reviewer re-scores with the target rounded to the tick nearer the entry.
+Stopped: 15.5% of trades (the 0.50% stop is reached inside the half hour on one large-gap day in four).
+
+What it means: ICT's "70% of the time in the first 30 minutes" is not there on the 09:30 print. Mid-gap traded by
+10:00 on 39% of the 3,714 market-days, against 37% for a level the same distance on the far side: the gap's side is
+worth one to two points of hit rate, and the trade loses 0.3 bp before costs and 1.4 bp after. The test had 98 to
+100% power to see a quarter of his stated excess, so a hit rate more than about 5 points above chance is ruled out;
+one or two points is what is there, and it does not pay the costs. The rule is no better than its coin-flip control
+(t -0.16) and worse on the larger gaps ICT prefers ("the larger above 40 handles the better": 120+ handles is the
+worst bucket). The small-gap placebo he says to sit out has the higher excess. H1298 said the same about the whole
+day; this says it about the first half hour and about 2010-13.
+Honest limit: ICT counts mid-gap as reached on his own chart and enters at the first gap after 09:31 on 40-75
+handles; this row is the first print, with no day filter. The first-gap entry stays under D-FIDELITY.
+As the batch said: the 09:30-open gap fade is CLOSED, with no other size, time, target fraction, stop or side, and
+`/mnt/project-files/mentorship/loop/orgh/` is read no further. The short sub-row and the 120+ bucket are sub-rows seen
+after the score and are NOT leads.
+
+New in the process (D92): the sign-free power line of a rule with a target (the trade and its mirror pooled); the
+mirror's result and the ticks beyond the target carried in spare columns and printed only with the score.
+
+Counts: ledger N 1,420 -> 1,422 (ends H1325); off-ledger 17; FX 4; shared 1,441 -> 1,443; D72 rules tried +1; bar 4.14;
+0 passes; looks 3 of 5; confirmatory 2 of 5. Next cycle 68, next design id D93.
