@@ -888,6 +888,7 @@ DECISIONS = {
     "D11_entry_ladder_532": dict(SM_POST, entry="ladder", entry_ladder_fracs=(0.5, 0.3, 0.2), max_risk_pts=25),
     "D11_run_cancel_last": dict(run_cancel="last"),
     "D11_run_cancel_off": dict(run_cancel="off"),
+    "D11_run_cancel_old_test": dict(run_cancel_fresh=False),      # 2026-12-03 fix off: any print at t1 drops the order, even a rung the leg traded before the order was armed
     "D12_leg_ote_62_79": dict(leg_pd=0.38, leg_pd_min=0.21),            # fixed: the OTE band (62-79% retrace)
     "D12_leg_pd_min": dict(SM_POST, leg_pd_min=0.21),
     "D12_add_cutoff25": dict(add_cutoff=0.25),

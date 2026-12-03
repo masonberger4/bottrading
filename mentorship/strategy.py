@@ -845,6 +845,8 @@ class Params:
     sb_entry: str = "edge"               # E2: the Silver Bullet's entry price mode (no ladder: NOT BUILT for the SB)
     run_cancel: str = "t1"               # D11: a pending order is dropped when price runs to "t1" without it;
                                          # "last" = only at the last rung, "off" = never (loosened)
+    run_cancel_fresh: bool = True        # 2026-12-03 fix: with run_cancel "t1" only a rung the leg had NOT yet traded when the order was armed counts as
+                                         # "ran to target without us" (_run_target); False = the old test (any print at t1, even one made before the order)
     entry_order: str = "limit"           # E1: "stop_cc" = a buy stop at the array top [CC] (never chases)
     add_order: str = "limit"             # E1: "market" = an add fills at the open after the retest bar
     fill_through: float = 0.0            # E3: ticks a limit entry must print THROUGH (0 = any print below)
@@ -6748,6 +6750,26 @@ def _retrace_ok(sd, o, i, p) -> bool:
     return ok_
 
 
+def _run_target(sd, o, p) -> float:
+    """D11 run_cancel: the level whose print, with no fill, drops the resting order ("ran to target without us").
+    run_cancel_fresh (2026-12-03 fix): a level the leg had ALREADY traded through when the order was armed (at or
+    under the highest high from the sweep extreme to the arming bar) is not a run made without us - an order placed
+    after the structure shift (ob_entry "post_mss": the FVG under a leg that has already displaced) usually has its
+    first rung inside that leg, and the old test cancelled it on the bar after it was armed. "t1": the first rung
+    above that high (the last rung when none is); "last": the last rung as before. False = the old test."""
+    last = o["levels"][-1] if o.get("levels") else o["t1"]
+    if p.run_cancel != "t1":
+        return last
+    if not p.run_cancel_fresh:
+        return o["t1"]
+    a, b = int(o.get("ext_i", o["i"])), int(o["i"])
+    hi0 = float(sd.h[min(a, b):b + 1].max())
+    for v in sorted({float(o["t1"]), *(float(x) for x in (o.get("levels") or ()))}):
+        if v > hi0:
+            return v
+    return last
+
+
 def _fill_at(sd, o, i):
     """Fill price of pending order o on bar i (side space) or None. setups_models flags: market
     (the open), stop_entry (a buy stop: the high reached it; gap -> the open), through (a limit
@@ -7502,7 +7524,7 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
             elif (p.ep07_body_exit and p.ep07_body_fixes and i - 1 > pending["i"] and sd.l[i - 1] < pending["body_low"]):
                 pending = None                       # Ep07.7 pending guard: the same test cancels the waiting order
             elif (not mkt and p.run_cancel != "off" and sd.l[i] >= pending["entry"]
-                  and sd.h[i] >= (pending["t1"] if p.run_cancel == "t1" else pending["levels"][-1])):
+                  and sd.h[i] >= _run_target(sd, pending, p)):
                 pending = None                       # ran to target without us (D11 run_cancel loosens it)
             elif p.sb_only and t < sb_a:
                 pass                                 # armed before the window: wait for it
