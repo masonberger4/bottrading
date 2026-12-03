@@ -108,3 +108,18 @@ PC0009,2026-12-03,CEF screen (9c323a5),"Control: C richest fifth hedged, after c
 PC0010,2026-12-03,CEF screen (9c323a5),"Control: all eligible funds hedged, after costs [survivors only]",2005-03..2013 + 2019-22,3212,0.191,0.68,0.63,0.41,0.241,0.092,3038,38717,-64247,no,reported
 PC0011,2026-12-03,CEF screen (9c323a5),"C: 20 cheapest funds hedged, after costs (small account) [survivors only]",2005-03..2013 + 2019-22,3212,0.155,0.55,0.52,-1.04,0.182,0.103,2465,31421,-60776,no,reported
 PC0012,2026-12-03,CEF screen (9c323a5),"C: cheapest fifth unhedged, over bills, after costs [survivors only]",2005-03..2013 + 2019-22,3212,0.485,1.73,1.64,0.95,0.481,0.495,7701,98162,-57136,no,reported
+XS0001,2026-12-03,X1 screen (53ad5a3),"X1 week reversal, BIG, sector-relative ex earnings days, losers minus winners, no costs  [REVERSAL LEAD ROW]",2010..2013 + 2019-22,2014,0.819,2.32,2.17,,1.32,0.746,13006,103945,-34022,screen lead row,LEAD (screen only)
+XS0002,2026-12-03,X1 screen (53ad5a3),"X1 week reversal, BIG, after costs",2010..2013 + 2019-22,2014,0.258,0.73,0.68,-0.86,0.175,0.324,4100,32764,-49269,no,reported
+XS0003,2026-12-03,X1 screen (53ad5a3),"X1 week reversal, BIG, with the hold rule, after costs",2010..2013 + 2019-22,2014,0.298,0.84,0.79,-0.42,0.323,0.33,4736,37850,-43891,no,reported
+XS0004,2026-12-03,X1 screen (53ad5a3),"X1 week reversal, MID, no costs",2010..2013 + 2019-22,2014,0.802,2.27,1.98,,1.617,0.59,12735,101779,-43578,no,reported
+XS0005,2026-12-03,X1 screen (53ad5a3),"X1 week reversal, MID, with the hold rule, after costs",2010..2013 + 2019-22,2014,-0.166,-0.47,-0.41,-3.04,-0.266,-0.15,-2643,-21123,-77897,no,reported
+XS0006,2026-12-03,X1 screen (53ad5a3),"X1 month reversal, BIG, no costs",2010..2013 + 2019-22,2014,0.24,0.68,0.73,,0.368,0.206,3804,30400,-26771,no,reported
+XS0007,2026-12-03,X1 screen (53ad5a3),"X1 month reversal, BIG, after costs",2010..2013 + 2019-22,2014,0.054,0.15,0.16,-0.37,0.05,0.061,857,6846,-28462,no,reported
+XS0008,2026-12-03,X1 screen (53ad5a3),"X1 plain week reversal, BIG, no costs (control)",2010..2013 + 2019-22,2014,0.652,1.84,1.76,,1.082,0.574,10355,82756,-38582,no,reported
+XS0009,2026-12-03,X1 screen (53ad5a3),"X1 same-calendar-month seasonality, LIQ, top minus bottom fifth, no costs  [SEASONALITY LEAD ROW]",2010..2013 + 2019-22,2014,0.029,0.08,0.08,,0.47,-0.226,460,3679,-38643,screen lead row,not a lead: closed on these data
+XS0010,2026-12-03,X1 screen (53ad5a3),"X1 same-calendar-month seasonality, LIQ, after costs",2010..2013 + 2019-22,2014,-0.377,-1.06,-1.03,-2.19,-0.094,-0.561,-5977,-47768,-57160,no,reported
+XS0011,2026-12-03,X1 screen (53ad5a3),"X1 same-weekday seasonality, BIG, top minus bottom fifth, no costs",2010..2013 + 2019-22,2014,0.624,1.76,1.8,,0.619,0.667,9908,79189,-26295,no,reported
+XS0012,2026-12-03,X1 screen (53ad5a3),"X1 same-weekday seasonality, BIG, after costs",2010..2013 + 2019-22,2014,-2.839,-8.03,-8.18,-17.81,-4.625,-2.049,-45065,-360162,-361271,no,not a lead: closed on these data
+XS0013,2026-12-03,X1 screen (53ad5a3),"X1 overnight persistence, BIG, top minus bottom fifth, overnight only, no costs",2010..2013 + 2019-22,2014,1.0,2.83,2.97,,1.77,0.791,15876,126884,-28081,no,reported
+XS0014,2026-12-03,X1 screen (53ad5a3),"X1 overnight persistence, BIG, after costs",2010..2013 + 2019-22,2014,-5.286,-14.94,-15.72,-32.71,-9.708,-4.031,-83913,-670638,-672152,no,not a lead: closed on these data
+XS0015,2026-12-03,X1 screen (53ad5a3),X1 basket: rows 3 + 7 + 10 at equal risk (after costs),2010..2013 + 2019-22,2014,-0.011,-0.03,-0.03,-1.39,0.116,-0.059,-179,-1427,-39701,no,not a lead: closed on these data
