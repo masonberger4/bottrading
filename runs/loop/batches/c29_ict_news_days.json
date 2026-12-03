@@ -1,9 +1,9 @@
 {
- "cycle": null,
+ "cycle": 29,
  "stage": 2,
  "table": "stack",
- "design": "to be numbered by the runner",
- "status": "PROPOSED by the thread 'Test news days the way ICT uses them'; the loop runner is the only ledger writer and runs it",
+ "design": "D52",
+ "status": "PROPOSED by the thread 'Test news days the way ICT uses them' (PR #180); numbered cycle 29 / D52 and run by the loop runner (part 9), who changed only: cycle, design, load_tf, plant_share, the parent ids (the stack names are kept in parent_name) and the power line. Queries, names and the pass rule are as proposed",
  "written": "2026-12-03 02:15 UTC, before any of these rows or columns was built or scored; the author has seen only the cycle 27 summary and the old news_big / news_any rows (H0077, H0095, H0100, H0115, H0131, H0164)",
  "rules_file": "docs/ict_news_calendar_rules_2026-12-03.md",
  "why": "Cycle 27 traded the first move after a release. ICT's rules are about which days and sessions to trade his normal setup (stops run, displacement, fair value gap). Part A splits the loop's existing 5m fair value gap entry by his calendar conditions. Part B is the one release-reaction rule cycle 27 did not have: the range made around the report, after a 30-minute wait.",
@@ -19,79 +19,89 @@
   "ict_off": "1 when any holds: nfp_wk == 1 and nfp_ok == 0; the next trading day has CPI or the FOMC decision (calendar.eve_of); the row is before 12:00 on the trading day after an FOMC decision; tag holiday_eve"
  },
  "pass_rule": "A calendar rule is worth following only if its ON row is positive after costs with t >= 2 on 3/3 markets and at least 3/4 years, AND beats its stated comparison row (or its parent's rest, t_vs_rest) by at least 0.05 R with a day-clustered difference t >= 2. An OFF row counts for ICT only if it is worse than its comparison by the same margin. ON and comparison alike = the calendar adds nothing, whatever their sign. The ledger's gate 1 (current bar, 300 days) still decides pass / keep. No look outside 2019-22 follows from this batch. Every row counts as a try. No definition changes after the first score; the runner may only fix column spellings, and logs any such fix in design_log.md before running.",
- "power": "To be filled in by the runner from row counts only (no outcomes) before the run, as in c27: days per row and the smallest effect that reaches t 2 and the bar. Rows under the 300-day floor are reported and cannot pass. Expect rel_am == 1 on roughly 55 to 65% of days (claims make every Thursday a release day), nfp_wk on about 23%, wk_pos pre_late and post_early well under 300 days each (they are scored as one row for that reason).",
+ "power": "Filled in by the runner 2026-12-03 01:46 UTC from counts and day-clustered standard errors only (newsday.py --power, no mean seen). Trades / days / se / R that reaches t 2 / R that reaches the bar of 4.12: A1 8,509 / 524 / 0.018 / 0.036 / 0.073; A2 4,477 / 519 / 0.033 / 0.065 / 0.134; A3 7,682 / 462 / 0.019 / 0.037 / 0.077; A4 6,316 / 479 / 0.019 / 0.038 / 0.079; A4 comparison 6,893 / 522 / 0.018 / 0.036 / 0.075; A5 11,410 / 141 / 0.019 / 0.039 / 0.079; A5-OFF 10,154 / 145 / 0.021 / 0.041 / 0.085; A6 12,951 / 139 / 0.019 / 0.038 / 0.078; A6-OFF 7,679 / 86 / 0.020 / 0.041 / 0.084; A7 5,132 / 324 / 0.023 / 0.047 / 0.096. A5, A5-OFF, A6 and A6-OFF are under the 300-day floor: reported, cannot pass. A difference of 0.05 R between a row and its comparison has a standard error near 0.026, so the rule's 'beats by 0.05 R at t 2' is at the edge of what these rows can show; a difference under about 0.05 R cannot be told from nothing. Share of rows: rel_am 51%, nfp_wk 22%, nfp_ok 12%, wk_pos not 'none' 20%, ict_off 23%. Cases the definitions left open and how they were built (before any score): newsday.py docstring and design log D52.",
  "hypotheses": [
   {
    "name": "NEWS-DAY A1: fvg 5m tap 2r, AM, release in the session, 30 min after it",
    "source": "2022 Mentorship 40_koN1ge8bewI 0:25:15 'i focus on days that have high or medium impact calendar events only'; 2024 Mentorship 49_3YfetuXVhOE 2:08:20 'a medium impact or high impact news driver is synonymous with low resistance liquidity run'; 065 5:45:40 'just wait 30 minutes minimum'",
-   "parent": "STACK fvg 5m | tap | 2r | am | none",
+   "parent": "H0537",
    "query": "tgt_before == 0 and type == 'fvg' and tf == '5m' and ent == 'tap' and ex == '2r' and session == 'am' and mod >= 570 and rel_am == 1 and since_rel >= 30",
-   "outcome": "r_a"
+   "outcome": "r_a",
+   "parent_name": "STACK fvg 5m | tap | 2r | am | none"
   },
   {
    "name": "NEWS-DAY A2: A1 + daily draw agrees",
    "source": "2022 Mentorship 40_koN1ge8bewI 0:25:15 'i focus on days that have high or medium impact calendar events only'; 2024 Mentorship 49_3YfetuXVhOE 2:08:20 'a medium impact or high impact news driver is synonymous with low resistance liquidity run'; 065 5:45:40 'just wait 30 minutes minimum'; same passage: 'expecting the weekly range to expand lower ... i can go in short'",
-   "parent": "STACK fvg 5m | tap | 2r | am | none",
+   "parent": "H0537",
    "query": "tgt_before == 0 and type == 'fvg' and tf == '5m' and ent == 'tap' and ex == '2r' and session == 'am' and mod >= 570 and rel_am == 1 and since_rel >= 30 and b_draw == 1",
    "outcome": "r_a",
-   "needs": "NEWS-DAY A1: fvg 5m tap 2r, AM, release in the session, 30 min after it"
+   "needs": "NEWS-DAY A1: fvg 5m tap 2r, AM, release in the session, 30 min after it",
+   "parent_name": "STACK fvg 5m | tap | 2r | am | none"
   },
   {
    "name": "NEWS-DAY A3: A1 + exactly one morning driver",
    "source": "cc08_006 0:07:10 'we want to see generally one high impact or medium impact news event'; 100 1:30:40 'a news driver that's the second one in the same session'",
-   "parent": "STACK fvg 5m | tap | 2r | am | none",
+   "parent": "H0537",
    "query": "tgt_before == 0 and type == 'fvg' and tf == '5m' and ent == 'tap' and ex == '2r' and session == 'am' and mod >= 570 and rel_am == 1 and since_rel >= 30 and rel_n_am == 1",
    "outcome": "r_a",
-   "needs": "NEWS-DAY A1: fvg 5m tap 2r, AM, release in the session, 30 min after it"
+   "needs": "NEWS-DAY A1: fvg 5m tap 2r, AM, release in the session, 30 min after it",
+   "parent_name": "STACK fvg 5m | tap | 2r | am | none"
   },
   {
    "name": "NEWS-DAY A4: no morning driver, entries 13:30 to 15:30",
    "source": "2024 Mentorship 03_ZkLc4-adodg 1:20:10 'if there's no data medium impact or high impact in the morning session try to trade the afternoon session ... starting between 1:30 and 2:30'",
-   "parent": "STACK fvg 5m | tap | 2r | any | none",
+   "parent": "H0533",
    "query": "tgt_before == 0 and type == 'fvg' and tf == '5m' and ent == 'tap' and ex == '2r' and rel_am == 0 and mod >= 810 and mod < 930",
-   "outcome": "r_a"
+   "outcome": "r_a",
+   "parent_name": "STACK fvg 5m | tap | 2r | any | none"
   },
   {
    "name": "COMPARISON for A4: morning driver present, entries 13:30 to 15:30",
    "source": "comparison row; ICT predicts A4 is the better of the two",
-   "parent": "STACK fvg 5m | tap | 2r | any | none",
+   "parent": "H0533",
    "query": "tgt_before == 0 and type == 'fvg' and tf == '5m' and ent == 'tap' and ex == '2r' and rel_am == 1 and mod >= 810 and mod < 930",
-   "outcome": "r_a"
+   "outcome": "r_a",
+   "parent_name": "STACK fvg 5m | tap | 2r | any | none"
   },
   {
    "name": "NEWS-DAY A5: NFP week, Monday to Wednesday 11:00",
    "source": "003 0:02:35 'only focusing on Monday Tuesday and Wednesday up to New York session ... on non-farm payroll weeks'; 101 0:25:12 'come 11 o'clock ... on Wednesday it's time for you to close up shop'; 038 0:08:05",
-   "parent": "STACK fvg 5m | tap | 2r | any | none",
+   "parent": "H0533",
    "query": "tgt_before == 0 and type == 'fvg' and tf == '5m' and ent == 'tap' and ex == '2r' and nfp_wk == 1 and nfp_ok == 1",
-   "outcome": "r_a"
+   "outcome": "r_a",
+   "parent_name": "STACK fvg 5m | tap | 2r | any | none"
   },
   {
    "name": "NEWS-DAY A5-OFF: NFP week, Wednesday 11:00 through Friday (ICT: do not trade)",
    "source": "003 0:02:35 'only focusing on Monday Tuesday and Wednesday up to New York session ... on non-farm payroll weeks'; 101 0:25:12 'come 11 o'clock ... on Wednesday it's time for you to close up shop'; 038 0:08:05",
-   "parent": "STACK fvg 5m | tap | 2r | any | none",
+   "parent": "H0533",
    "query": "tgt_before == 0 and type == 'fvg' and tf == '5m' and ent == 'tap' and ex == '2r' and nfp_wk == 1 and nfp_ok == 0",
-   "outcome": "r_a"
+   "outcome": "r_a",
+   "parent_name": "STACK fvg 5m | tap | 2r | any | none"
   },
   {
    "name": "NEWS-DAY A6: the good part of the week by where the Destroyer sits",
    "source": "2024 Mentorship 40_YxpHUwZhu80 1:50:50 'if it's on a Thursday or Friday then ... best trading is going to be on Monday and or Tuesday if the report is on a Monday or a Tuesday ... do nothing at the beginning of the week and then ... easier Trading as the rest of the week'",
-   "parent": "STACK fvg 5m | tap | 2r | any | none",
+   "parent": "H0533",
    "query": "tgt_before == 0 and type == 'fvg' and tf == '5m' and ent == 'tap' and ex == '2r' and wk_pos in ['pre_late', 'post_early']",
-   "outcome": "r_a"
+   "outcome": "r_a",
+   "parent_name": "STACK fvg 5m | tap | 2r | any | none"
   },
   {
    "name": "NEWS-DAY A6-OFF: Monday / Tuesday ahead of a Wednesday Destroyer (ICT: reserved)",
    "source": "2026 SMC 039_C7CwjBOtHwM 0:02:01 'CPI on Wednesday, PPI on Thursday ... Monday and Tuesday are ... reserved ... holding all the volatility for the CPI number and the PPI number'",
-   "parent": "STACK fvg 5m | tap | 2r | any | none",
+   "parent": "H0533",
    "query": "tgt_before == 0 and type == 'fvg' and tf == '5m' and ent == 'tap' and ex == '2r' and wk_pos == 'pre_mid'",
-   "outcome": "r_a"
+   "outcome": "r_a",
+   "parent_name": "STACK fvg 5m | tap | 2r | any | none"
   },
   {
    "name": "NEWS-DAY A7: every ICT calendar rule at once (A1 + one driver + none of his stand-aside days)",
    "source": "2022 Mentorship 40_koN1ge8bewI 0:25:15 'i focus on days that have high or medium impact calendar events only'; 2024 Mentorship 49_3YfetuXVhOE 2:08:20 'a medium impact or high impact news driver is synonymous with low resistance liquidity run'; 065 5:45:40 'just wait 30 minutes minimum'; cc08_006 0:07:10 'we want to see generally one high impact or medium impact news event'; 100 1:30:40 'a news driver that's the second one in the same session'; 003 0:02:35 'only focusing on Monday Tuesday and Wednesday up to New York session ... on non-farm payroll weeks'; 101 0:25:12 'come 11 o'clock ... on Wednesday it's time for you to close up shop'; 038 0:08:05; 028 0:03:30 (day before CPI); 042 ~3:50 (day before FOMC); 095 0:51:20 (morning after FOMC); cc08_006 ~5:06 (holiday eve)",
-   "parent": "STACK fvg 5m | tap | 2r | am | none",
+   "parent": "H0537",
    "query": "tgt_before == 0 and type == 'fvg' and tf == '5m' and ent == 'tap' and ex == '2r' and session == 'am' and mod >= 570 and rel_am == 1 and since_rel >= 30 and rel_n_am == 1 and ict_off == 0",
-   "outcome": "r_a"
+   "outcome": "r_a",
+   "parent_name": "STACK fvg 5m | tap | 2r | am | none"
   }
  ],
  "part_b_new_table": {
@@ -120,5 +130,9 @@
    }
   ]
  },
- "not_testable_here": "Fed-chair speech days and bond auction days (no speech calendar on file); FOMC-only, NFP-only and CPI-only rules (32 to 48 days in 2019-22, under the 300-day floor); the 07:00 to 09:30 pre-market rule on no-news Mondays (the base table's AM session starts later; would need its own base)."
+ "not_testable_here": "Fed-chair speech days and bond auction days (no speech calendar on file); FOMC-only, NFP-only and CPI-only rules (32 to 48 days in 2019-22, under the 300-day floor); the 07:00 to 09:30 pre-market rule on no-news Mondays (the base table's AM session starts later; would need its own base).",
+ "plant_share": 0.1,
+ "load_tf": [
+  "5m"
+ ]
 }
