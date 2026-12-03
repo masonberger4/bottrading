@@ -1664,3 +1664,68 @@ the screen reaches 80% (pre-holiday 82% on paper but its 30 bp is pre-1990; turn
 The coordinator (07:20 UTC) gave this lane the seven HistData index CFDs of 2016-22 (DAX, FTSE, Nikkei, CAC, Hang Seng,
 ASX, Euro Stoxx to 2019): they could add markets for an ICT-concept index rule on 2019-22, each with its own control,
 but they are bid-quote CFDs with the same caveat. Paid data (Databento futures before 2016) would need Mase.
+
+## Cycle 63 (D87, track D72, 2026-12-03): the 15m array base against random levels on foreign index CFDs: DOES NOT HOLD
+
+The coordinator's cheap fallback while true 2010-15 futures were being bought. Cycle 62's gate showed that on bid-quote CFD
+bars the level of an array touch's result is not the futures level but real minus random level is (+0.050 R futures,
++0.048 R on SPXUSD / NSXUSD). So one question: do the 15-minute arrays (H0065's query, breaker / inversion gap / gap, trade
+B) beat their own random-level control on other stock indices? Label, fixed with the reviewer: SIGNAL CHECK, NOT AN EDGE;
+other instruments, the SAME years as the discovery sample. One off-ledger primary.
+
+Order kept (`arr_xidx.py` docstring has everything fixed):
+1. Reviewer part 8's rulings before anything was built (family allowed, D72, market in the control's cell, size line).
+2. Data check and INCLUSION RULE pushed before any table (e8028b3): median day at least 756 of 840 bars 02:00-15:59 New
+   York. GRXEUR, UKXGBP, JPXJPY, FRXEUR, AUXAUD stay; HKXHKD dropped (615 bars, stops at noon); ETXEUR ends 2019-02.
+   `results/c63_arr_xidx_datacheck.txt`. Disclosed: the runner had seen mean bars per clock hour before the rule.
+3. Statistic fix (c821a1e): gates.py pools control rows and time cells over markets with no weighting. Here costs differ
+   (0.04 to 0.125 R) and so does the control-to-real ratio (0.87 to 0.98), so `matched_mkt` re-weights the control to the
+   real rows' market (gap_mk) and to market, 30-minute bucket and age (gap_mm).
+4. Build (events.build unchanged, E.load swapped, bars 2019-22 only), then `power` (counts and standard errors only):
+   se gap_mk 0.0090 R, gap_mm 0.0068 R; 100% power for each t line at the futures gap +0.047 R.
+5. Batch fc74b33 (07:53 UTC), reviewer's builder check (stored == fresh, truncation changes 0 real rows), go 08:31 UTC,
+   scored ONCE. Print `results/c63_arr_xidx_print.txt`, json `results/c63_arr_xidx_result.json`.
+
+| five markets pooled, 2019-01-10 to 2022-12-30 | value |
+|---|---|
+| real touches / dates | 109,269 / 1,029 |
+| net R a trade, t | -0.062, -10.6 |
+| $ at $1k risk, drawdown | -$6.76M, -$6.86M (never positive; 0 of 5 markets, 0 of 4 years) |
+| gap to the market-matched control (gap_mk), t | +0.0056 R = 0.11 bp, t 0.61 |
+| gap to the market-and-time-matched control (gap_mm), t | +0.0156 R = 0.31 bp, t 2.29 |
+| markets with a positive gap_mm | 4 of 5 (JPXJPY +0.051 t 3.4; AUXAUD +0.026; FRXEUR +0.011; GRXEUR +0.005; UKXGBP -0.004) |
+| halves (gap_mm) | 2019-20 +0.017, 2021-22 +0.016 |
+| longs / shorts (gap_mm) | +0.020 (t 2.1) / +0.009 (t 1.0) |
+
+Batch rule: t_vs_ctrl_mk >= 2 NO (0.61); t_vs_ctrl_mm >= 2 yes (2.29); size (both gaps >= 0.0235 R, half the futures gap)
+NO; 4 of 5 markets yes; both halves yes. t_vs_ctrl_mk is under 1.0, so by the rule written first: DOES NOT HOLD.
+TRADEABLE: NO, as expected (net negative on every market and year).
+
+Reading, nothing sliced: the futures gap of +0.047 R does not repeat on these markets. What is there is a third of it
+against the time-matched control and a ninth against the plain one, and most of it is one market (the Nikkei CFD in its
+night session). The two controls disagree because real arrays are touched at different times of day and ages than random
+levels, and the time-matched control is 0.010 R worse than the plain one; that difference is about when touches happen,
+not about arrays. As the batch said beforehand: the array base is not taken to other markets, hours, stops, timeframes,
+array types or market subsets again, and these tables are read no further. No candidate, no look.
+
+Counts: ledger N 1,418 (ends H1321) unchanged; off-ledger rows 15 -> 16; shared count 1,438; D72 rules tried +1; bar 4.14;
+looks 3 of 5; confirmatory 2 of 5.
+
+### New data bought in this cycle's shadow (not used by cycle 63)
+Mase approved ("Buy it" 08:08 UTC in the project chat, "I approve" 08:13 UTC in the part 21 thread) and the laptop bought,
+for $21.59 of Databento credit (about $0.89 left): GLBX.MDP3 ohlcv-1m ES.v.0 / NQ.v.0 / YM.v.0 2010-09-01 to 2015-12-31
+(1,843,806 / 1,694,165 / 1,685,758 bars) and 66 next-contract windows (14 days before each quarterly expiry from
+September 2010). The dataset starts 2010-06-06; September was the latest start that fitted the credit. Script
+`runs/buy_fut_2010_15.py`. Files: laptop `data\databento_extra\fut_2010-15\` and `roll_next_2010-15\`; cloud
+`/mnt/project-files/mentorship/data/databento/fut_2010-15/` and `roll_next_2010-15/` (SHA256SUMS_2010-15.txt).
+Databento warned of degraded days 2014-06-11 / 12 / 13 (its list was cut short). NOTHING has been read from these files.
+
+Coordinator's ruling D88 (08:26 UTC, confirmed to the reviewer 08:28): this lane chooses on 2010-09 to 2013-12 plus
+2019-22, pooled. 2014-15 is held back and is checked together with 2016-18 as ONE look each time (coordinator's approval,
+rule written first). 2016-18 and 2023-26 stay sealed. Reviewer part 8's conditions before any table on the new bars:
+(1) a loader that refuses 2014-01-01 to 2018-12-31 and 2023 on comes first and every module loads through it; the
+back-adjust chain may use 2014-15 prices only as roll offsets inside one function that returns no bar of those years, and
+nothing about those years is printed except bar counts and roll dates; (2) costs from the real price level of the period
+($ a round trip over point value times traded price, by date); (3) R and bp on the traded price, with ONE stated convention
+for how the 0.20% stop is taken across both periods; (4) a pooled primary must also be positive in each period alone;
+(5) session bar counts and the clock per year; power in bp of the traded price.
