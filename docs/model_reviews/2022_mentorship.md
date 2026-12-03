@@ -1,4 +1,4 @@
-# Model review: 2022 ICT Mentorship (41 videos) and Emini Market Reviews (3): first pass and second pass (part 1), 2026-12-03
+# Model review: 2022 ICT Mentorship (41 videos) and Emini Market Reviews (3): first pass and second pass (parts 1 and 2), 2026-12-03
 
 Series: playlist PLVgHx4Z63paYiFGQ56PjTF1PGePL3r69s, captions in `data/ict_captions/PLVgHx4Z63paYiFGQ56PjTF1PGePL3r69s/`.
 Before this review the series had no notes and no rules; it had only been read for dated calls (PR #127).
@@ -184,5 +184,124 @@ are testable, not cosmetic.
 4. **`calendar_2022`**: one preset: no NFP Friday, no trades after Wednesday's New York session in NFP and FOMC weeks, no Fed-chair day, morning-only before a long weekend, no AM on the day after a holiday.
 5. **PM pair**: (a) bullish day, lunch lows run after 13:00, then shift-and-gap long (turn on `pm_lunch_raid`); (b) consolidation day, 15:00-16:00 run beyond the day's range, shift-and-gap back, exit at the day's midpoint. Loop form: two event types, same controls.
 
-## Second pass still owed
-Daily-review Ep 19-26 (Ep 19 is 2 hours), Ep 38 and Ep 39 in full (Ep 38 was keyword-read in the first pass). Handoff: `/mnt/project-files/mentorship/handoff_model_review_2022_2026-12-03.md`.
+## Second pass, part 2 (2026-12-03)
+
+Read IN FULL this pass: Ep 19, 20, 21, 22, 23, 24, 25, 26, 38, 39 (about 83k caption words). Notes written first, one section per
+episode: `docs/model_reviews/2022_mentorship_notes.md`, heading "Second pass, part 2". Method: `docs/extraction_method.md`
+(PR #193). Quote marks are ICT's spoken words; caption mis-hearings are read through and prices re-punctuated. The series has no
+frames, so every price level and every "this candle / this low" is **[words only]**. Quote check (`scripts/caption_check.py`):
+188 quotes in the new notes, 182 matched, the other 6 checked by hand.
+
+### G. Changes to the main model table (rows only where these episodes add or contradict)
+
+| Step | Change | Where |
+|---|---|---|
+| 2 Daily bias | A stated daily rule: take the daily dealing range (most recent daily swing low to the high). Price back at "about fifty percent, equilibrium" or a short-term discount, with a short-term low's sell stops run: "the next day we can expect it to go higher"; if that day fails, "you go into the next day expecting it to go higher. That's it." | Ep 19 ~77-80 |
+| 2 Daily target | The last up-close candle before the daily displacement down gives four levels in order of likelihood: low, open, mean threshold, high; "pick the easiest one". Its high is "the most unlikely level to be traded to". "Purge and revert": after sell stops under a daily low are purged, price reverts to "the high in the last three days". After a large down day that closes on its low, the next day's rally objective is the low of the day BEFORE it ("go back to the previous day's low"). | Ep 19 ~80-83, ~108; Ep 25 ~08, ~20-22 |
+| 3 Opening price (index) | Full rule. Midnight open is the base: "the price I want to preferably be buying below". 08:30 is the "last ditch for power 3": if price at or after 08:30 is already beyond the midnight open the wrong way, "then you use 8:30". Best case: beyond the midnight open AND then beyond the 08:30 open ("really, really oversold"). He does not use the daily candle's open. | Ep 19 ~94-99, ~104-105; Ep 21 ~13-16 |
+| 3 Heavy day (new) | Bearish and price never trades above the midnight open nor the 08:30 open: "extremely bearish ... it can't even rally to a short-term premium". No longs. The Judas step is dropped: "you're going to have to leave out the element of a rally above the opening price at 8:30"; short any imbalance while price is above the daily draw. He also says "the model doesn't exist in today's price action", so this is a variant, not the model. | Ep 21 ~17, ~21-22, ~28-31, ~36-37 |
+| 4 Time | 08:30-09:30 is the run that sets up the trade: "the algorithm will start seeking liquidity as early as [08:30] ... it might wait till 9:30"; "the short can form inside that hour or it could just provide the leg". 09:30 = "manipulation time", it can whipsaw both sides. PM: "around 1:30 that's when I like to go back in". Last hour: "three o'clock to four o'clock, that market-on-close macro ... forms most days". Holding time "90 minutes to two hours maximum"; flat before the close, never over a weekend. | Ep 25 ~31-35; Ep 21 ~23-27; Ep 22 ~18; Ep 39 ~73 |
+| 6 Which pool, and ORDER of the two pools (new) | Bearish: the buy side must be run FIRST. "If we would have gone down and took the previous low out, then ran up here, that to me is not bearish. This running above buy side liquidity ... WITHOUT having this low taken out, that is bearish." | Ep 25 ~28-30 |
+| 6 Second trigger (new) | The thing run may be an OLD FAIR VALUE GAP instead of old highs: "the low of the fair value gap, treat that like the same logic that you use for the relative equal highs"; it need not fill. "That's the two entry strategies for this model; there's no other." | Ep 24 ~35-37 |
+| 6 Sweep is not enough | "It's not that it goes above this old relative equal high and then goes down below that, that's not it." A pool taken with no displacement back = no trade (Ep 24's whole day). Taking equal lows is also not a reversal by itself: "not just going below relative equal lows to go higher ... narrative must be understood". Words: SWEEP = pierce and reverse; RUN = go through and continue. | Ep 24 ~22-23, ~33; Ep 39 ~06; Ep 23 ~04-05 |
+| 7 Which swing | Rule 1: after the pool is run, "find the nearest short-term low, because that right there is going to be your trigger". Rule 2: a low does not count if price has not left the gap: "the very next candle opens essentially right at that low, so it hasn't really moved away"; use the low broken by the energetic move. | Ep 24 ~33-34; Ep 20 ~12-13 |
+| 8 Premium rule, first statement | Stated on 10 May (Ep 25), before Ep 29: a gap in the lower half of the leg is refused: "we need to get to a premium; we don't want to sell in a discount ... that's a hard-line rule". The leg runs from the Judas high to the LAST low of the drop (it extends while short-term lows keep breaking). Search order for the gap: "five, four, three, two and one" minute. | Ep 25 ~36-41 |
+| 8 Two gaps, restated | "If there is only one fair value gap then you just put your entry there ... but because it has another one here, expect it to stab up into that." Entry at the NEARER gap, stop beyond the FARTHER gap. "Don't always assume that you can get up here and get the best entry." (The first pass read Ep 3 ~42 as waiting for the farther gap; Ep 21 and 22 say enter at the nearer one and size for the stab.) | Ep 21 ~19-21; Ep 22 ~22-24 |
+| 9 Order timing | The limit is placed only after price has displaced away from the gap; then "we wait, we don't chase it" while the window is open. | Ep 20 ~13-14 |
+| 10 Stop | Minimum: "one tick, two ticks" above the candle that creates the gap; conservative: the swing high. Cut size, not the stop, on a volatile day. Move it only after "a larger shift in structure: when this low is taken out down here, then you can move your stop". "You need to have time and price behind you." | Ep 25 ~42-45; Ep 22 ~17-18; Ep 21 ~37 |
+| 11 Target | First partial below the first short-term low, then the previous day's low. Intraday: 50% of the parent leg first, the imbalance beyond it for the day. Exit limits sit just inside the level. An exit may fill in the lunch hour. Inside a multi-day daily range the far target often is not reached that day. | Ep 25 ~28, ~49; Ep 20 ~17; Ep 22 ~36; Ep 38 ~31 |
+| 13 Frequency | Beginner rule from the son's model (H1 below): one live win a day. | Ep 39 ~66-73 |
+| 15 Counter-trend | Now specified, see H3. | Ep 19, Ep 26 |
+| Scope | "The model I've provided ... is a scalping model." Day trading the daily range uses the 15m and 5m, with the scalp model as the entry. "None of you should be trading this model with live funds" (said 5 May). | Ep 38 ~17; Ep 24 ~13 |
+
+### H. Sub-models taught in these episodes, each in ICT's order
+
+**H1. The 5-point model he teaches his son (Ep 39 ~39-73). ES, 1-5m. For a beginner, per setup, one contract.**
+1. Day: "a medium or high impact news event"; without one, practise or cut risk (~43).
+2. A clear pool for the draw: "I have to have a clear idea where the market's likely to go" (~40).
+3. Time: the 08:30 candle; bearish = price above the midnight open (~43-44).
+4. A short-term high is run: "it just has to take out a short-term high" (~46).
+5. A short-term swing low is traded through, leaving a fair value gap (~47).
+6. "Rally back up to it, sell short" (~47).
+7. Exit: all out at 5 points, "even if the framework allows for 30 points" (~57). Later stage: part off at 5, rest to the pool (~49).
+8. Session rules: one morning attempt, 08:30 OR 09:30; "if he gets his five points at 8:30 he won't trade at 9:30"; a loss or miss allows the next window; a morning win = paper trade only in the afternoon; windows are 08:30, 09:30, 13:30 and sometimes 15:00-16:00 (~66-73). After a loss "you stop, you don't rush to get it back" (~79).
+Required: steps 2-6 in that order and the time. Why 5: "the lowest threshold of points a setup should hopefully yield"; less and "the commission costs will kill you" (~48).
+
+**H2. Lunch and PM, completed (Ep 38 ~15-30; Ep 39 ~15-22, ~70-71; Ep 19 ~102; Ep 22 ~18-19).**
+1. Before any PM trade ask: is the daily range expanding up or down, did the morning reverse, or is it waiting on tomorrow's news (Ep 39 ~15-16).
+2. Normal lunch: price consolidates 12:00-13:00; the stops made in lunch are the pool; "at one o'clock the algorithm reprices and runs to take the stops" against the bias; enter after 13:30 by shift-and-gap (or a breaker, Ep 39 ~20) with the bias.
+3. Fast market: price is RETRACING, not consolidating, into 12:00: "they're going to work through lunch". The retrace, the short-term low inside a discount gap and the run on that low all happen inside the lunch hour, and the entry is taken there (Ep 38 ~22-25). This is an exception to the no-trade lunch hour.
+4. His PM entry in Ep 38, in order: displacement leg, its 50%, a gap below 50%, a short-term low forms inside the gap, a resting buy limit just below that low ("I'm buying sell stops inside the fair value gap"), half off under the prior high, rest toward the previous day's high (~29-30, ~37-38, ~45-46).
+5. Four entry styles for the same idea: optimal trade entry (62-79%); buy below the short-term low in the retrace ("turtle soup"); the top edge of the first gap below 50%; a buy stop above the swing high before the gap ("not ... the preferred entry") (Ep 38 ~42-43).
+
+**H3. Counter-trend trade (Ep 19 ~25-28, ~48-55; Ep 26). Not for new students: "don't do this".**
+1. A pool on the bias side has been run and price is at a higher-timeframe gap (Ep 26 ~00-02).
+2. No follow-through: "we traded down three times intraday and took out yesterday's low by doing so; that lack of follow-through" (Ep 26 ~04).
+3. Entry: the gap after the stop run; add at an order block (4 then 2).
+4. Target: the NEAREST opposite pool, where the bulk comes off; the far pool "doesn't need to" be reached. Forex version: exit at the 62% retracement of the prior leg (Ep 19 ~49).
+5. Stop raised early to just under the reaction low; break-even at the first objective; remainder trailed out (Ep 26 ~04-05, ~11-13).
+
+**H4. Changing or dropping a bias intraday (Ep 38 ~03-04, ~28-29, ~44; Ep 39 ~62-66).**
+Evidence, in order: several pools on the bias side taken "without moving very much"; the objective left untouched while a daily gap holds; SMT between ES and NQ at those lows; a 15m shift the other way leaving a 15m gap; a return into that gap that holds ("then I know it"). In a trade: the opposing order-block candle that "should have capped price" trades through = take more off before the stop. Even then he gave up the morning and traded the PM only.
+
+**H5. FOMC afternoon (Ep 23).** Wait a few minutes after 14:00; first leg ends "usually around 2:30"; a gap beyond 50% of the 14:00 range is the end of the fake move; the real move runs the other way. Anchors use wicks on FOMC, bodies on normal days. "Not an invitation ... to trade FOMC or ... non-farm payroll."
+
+**H6. Helpers added.** Risk-on / risk-off: DXY up supports index shorts (Ep 21 ~02-05). Seasonal: late April into May weak for indices (Ep 25 ~12). SMT ES vs NQ around 08:30 highs and at retrace lows (Ep 22 ~42-45; Ep 38 ~41-46). Nested structure: each high that leaves an imbalance is at least intermediate-term; a bullish block-plus-gap inside the retrace below them is "subordinate" and not traded (Ep 22 ~25-29). Pyramid 3-2-1, biggest first (Ep 22 ~33-36). Risk "half of one percent or maybe a quarter" while learning (Ep 20 ~15).
+
+### I. Required versus optional (part 2)
+Required: displacement back through a short-term swing after the pool is run (Ep 24); the entry gap in the premium/discount half of the leg ("hard-line rule", Ep 25); the bias-side pool run first without the target-side pool having been taken (Ep 25); time before price ("price levels are useless until time is considered", Ep 39 ~33).
+Optional: order blocks, breakers, SMT, DXY, seasonals, projections, pyramiding.
+Invalidates / no trade: no displacement after the sweep; a sloppy, back-and-forth chart ("closing the charts", Ep 19 ~61); objective met with no new level; the week after a holiday week ("I give that a few days", Ep 19 ~09-10).
+
+### J. Contradictions
+- Lunch: "not even in demo" 12:00-13:00 (Ep 5) versus an entry taken inside lunch on a fast day (Ep 38) and "if you're aggressive you can put on a trade here" (Ep 39 ~17).
+- News: the son's model wants "a medium or high impact news event" (Ep 39 ~43); part 1 B6 says no NFP Friday, no FOMC day. Read together: trade release days other than NFP / FOMC.
+- Two gaps: wait for the farther gap (first-pass reading of Ep 3) versus enter at the nearer gap with the stop beyond the farther (Ep 21, 22). The later wording is the clearer one.
+- Which swing: the nearest short-term low (Ep 24) versus a named 15m low on a volatile day (Ep 33, part 1).
+- One-sided bias all day (Ep 18, part 1) versus counter-trend trades (Ep 19, 26) and an intraday bias change (Ep 38). The last two are shown as his own trading, not the students' model.
+- Against the engine's default open filter (longs only below the midnight open, shorts only above, strategy.py:9, 513): on a heavy day ICT shorts although price never gets above either open (Ep 21).
+- Against the 2023-style ladder to a locked draw: the son's model takes a flat 5 points.
+
+### K. Gaps against what we built (part 2 items only)
+
+| Item | Engine (`mentorship/strategy.py`) | Loop (`runs/loop/`) | Verdict |
+|---|---|---|---|
+| Bias-side pool run first, target-side pool NOT yet taken | `scenario_check` (3535) cancels when the draw-side pool goes first with a close and a gap, off; `both_pools_gate` (3533), off | sweeps scored without the state of the other pool | SAME as a switch, off; MISSING in loop |
+| Old fair value gap as the thing run before the shift | not found as a sweep source; pools are highs / lows, higher-timeframe gaps are tags | `events.py` trades the gap itself, not a shift after it | MISSING (ORDER DIFFERS in loop) |
+| Sweep with no displacement back = no trade | displacement required for the shift | `sweeps.py` enters on the sweep alone | SAME in engine; ORDER DIFFERS in loop |
+| Opening price: midnight base, 08:30 fallback, both = best | `bias_open` "midnight" / "0830" / "0930" / "all" (513); `po3_ideal` tag (2195); no fallback logic | open filters as separate columns | SIMPLIFIED |
+| Heavy day: no trade above either open, enter on any gap toward the daily draw | the open filter blocks these shorts; `judas_required` (1466) off; no heavy-day state found | none | MISSING |
+| Daily bias: daily range back at 50% + a low purged = up next days | `htf_bias` / `bias_htf.py` premium-discount states | `drange.py`, `pdrange.py` trade back across the day after an old daily low is taken; no 50% condition | SIMPLIFIED |
+| Daily targets: order-block candle low / open / mid; high of the last 3 days; low of the day before a big down day | PDH / PDL and arrays are rungs; no "day before the big day" level found | previous-day level exits | SIMPLIFIED |
+| Leg extends while lows keep breaking; premium half required | `leg_pd=0.5` (182), `leg_pd_anchor="displacement_leg"` (2562) | none | SAME (leg end not re-checked here) |
+| Two gaps: entry nearer, stop beyond the farther | `pick_2022` (setups.py:333) chooses the gap; stop is per `stop_mode`, not tied to the second gap | none | SIMPLIFIED |
+| Stop moves only after a further structure break | `be_on="expansion"` (164), `trail_confirm` (2963, off) | fixed stops | SIMPLIFIED |
+| 5-point all-out exit | `t1_fixed_pts`, `t1_fixed_all` (275-276), off; `sloppy_scalp_pts=5` (336) | fixed 2R or level exits; no fixed-points exit | SAME as a switch |
+| One live win a day; AM win = no PM; a loss or miss allows the next window | `no_trade_after_win` (1163), `no_pm_after_am_win` (205), both off | one event per zone | SAME as switches |
+| Entry windows 08:30 / 09:30 / 13:30 / 15:00-16:00 | `am_from_0830` off; `last_hour` (120) | 02:00-15:30 | SIMPLIFIED |
+| Fast market works through lunch; entry inside lunch | `lunch` session off (1269), `lunch_macro_entry` (2522), `lunch_by_speed` (3142, off); no "retracing into noon" test found | none | SIMPLIFIED |
+| Limit below the short-term low that forms inside a discount gap | `turtle_soup` variants (384) use old lows / arrays; this in-gap form not found | none | MISSING |
+| Counter-trend: nearest pool, early stop | `counter_scalp` (2161), off | none | SAME as a switch |
+| Counter-trend exit at the 62% retracement | not found | `ote.py` uses 62-79% as an ENTRY | MISSING |
+| Bias change: pools taken without follow-through, opposing block traded through | `sweep_max_linger` (2163, off) is the nearest; no "N pools, no progress" state | none | MISSING |
+| Sloppy chart = no trade | `sloppy_mode="stand_aside"` (329) | none | SAME |
+| Hold at most 90-120 minutes | `time_stop_min` (195), off | flat at 16:00 | SAME as a switch |
+| DXY risk-off, seasonals, SMT | `dxy_filter="tag"` (3311), `seasonal_tag` (1453), `smt_*` | `smt.py` alone | SAME as switches |
+
+**Part 2 finding.** Three rules here decide WHICH events exist and are in neither the default engine nor any loop table:
+(1) the order of the two pools (bias-side pool first, with the target-side pool untouched), (2) an old fair value gap as the
+trigger level in place of a pool, and (3) the heavy day, where the engine's open filter removes exactly the trades ICT says
+to take. The son's model is the plainest full spec in the series (time, pool, run, break, gap, 5 points, one win a day) and
+every part of it already exists as a switch, so it can be run as a preset without new code.
+
+### L. Proposals from part 2 (switches; not run here)
+
+1. **Preset `M2022-son`**: `am_from_0830`, entries only at 08:30-09:30 and 09:30-10:30 (plus 13:30 and 15:00-16:00 as separate rows), short only above the midnight open after a short-term high is run, gap from the breaking leg, `t1_fixed_pts=5` with `t1_fixed_all`, `no_trade_after_win`, release days only. Report at $1k risk next to the same entries held to the pool, so the exit choice is isolated. Loop form: the part 10 chain event with a fixed 5-point exit.
+2. **`pool_order="bias_first"`**: a setup counts only if the bias-side pool is run while the target-side pool (previous day's low for a short) has not traded since midnight. One filter on the `M2022-series` preset and one context column on the loop's chain table.
+3. **Trigger level `old_fvg`**: the near edge of an untouched earlier gap on the bias side (15m / 1h) counts as the level run in step 6; then the same shift-and-gap. Compare with pools only.
+4. **`heavy_day`**: bearish daily bias, no trade above the midnight open by 08:30 and none above the 08:30 open by 09:30: lift the open filter and take the first gap of each new 1-5m breaking leg toward the daily draw, no longs that day (mirror for bullish). Compare with skipping those days.
+5. **PM fast-lunch entry**: AM displacement leg in the bias direction, price retracing (not flat) into 12:00, a gap beyond 50% of the leg, a short-term low forms inside it: resting limit one tick beyond that low, stop under the leg's origin, half off under the AM high, rest to the previous day's high or 15:00-16:00.
+
+## Second pass: what is still not read in full
+Ep 1, 4, 6, 7, 9, 10, 11, 14, 15, 27, 40 and 41 were keyword-read or partly read in the first pass and never in full; they were
+not in the second-pass ask. Ep 40-41 (the summary and money-management episodes) are the ones most likely to hold further rules.
