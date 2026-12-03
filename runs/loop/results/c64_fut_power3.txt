@@ -1,0 +1,22 @@
+holiday rule against the calendar file, 2019-22: 36 eves on file, 36 matched by the rule; only on file [], only by rule []
+sessions: 2010-09..2013 839 (2010-09-01 to 2013-12-31), 2019-22 1006 (2019-01-02 to 2022-12-30); scheduled FOMC decisions 27 + 31
+cost, bp of the traded price, mean over sessions: 2010-09..2013 1.66, 2019-22 0.57
+1 FOMC cycle even weeks (0, 2, 4, 6): long the 5-session block
+   dates 81 + 95; rms 215.8 / 257.2 bp; se 18.02 bp (2019-22 alone 26.39); net bp needed: 50% 36.0, 80% 51.2, 50% at the counted bar 74.6 (2019-22 alone 50% 52.8); cost 1.66 / 0.57 bp; published 30 bp gross: power 35% (half the size 11%; and positive in each period 34%); 2010-13 alone 21%, 2019-22 alone 19%
+2 turn of the month: last session and the first three, long
+   dates 39 + 47; rms 196.6 / 236.2 bp; se 23.63 bp (2019-22 alone 34.45); net bp needed: 50% 47.3, 80% 67.1, 50% at the counted bar 97.8 (2019-22 alone 50% 68.9); cost 1.65 / 0.57 bp; published 50 bp gross: power 53% (half the size 16%; and positive in each period 52%); 2010-13 alone 32%, 2019-22 alone 29%
+3 pre-holiday session, long
+   dates 29 + 35; rms 91.4 / 76.5 bp; se 10.45 bp (2019-22 alone 12.94); net bp needed: 50% 20.9, 80% 29.7, 50% at the counted bar 43.3 (2019-22 alone 50% 25.9); cost 1.67 / 0.57 bp; published 30 bp gross: power 78% (half the size 25%; and positive in each period 77%); 2010-13 alone 37%, 2019-22 alone 61%
+4 scale: every session, close to next close
+   dates 838 + 1005; rms 99.3 / 147.6 bp; se 2.98 bp (2019-22 alone 4.65); net bp needed: 50% 6.0, 80% 8.5, 50% at the counted bar 12.3 (2019-22 alone 50% 9.3); cost 1.66 / 0.57 bp
+5 scale: every session, 09:30 open to 15:59 close
+   dates 839 + 1006; rms 72.8 / 103.3 bp; se 2.11 bp (2019-22 alone 3.26); net bp needed: 50% 4.2, 80% 6.0, 50% at the counted bar 8.7 (2019-22 alone 50% 6.5); cost 1.65 / 0.57 bp
+6 scale: every night, 15:59 close to the next 09:30 open
+   dates 838 + 1005; rms 60.4 / 93.4 bp; se 1.87 bp (2019-22 alone 2.95); net bp needed: 50% 3.7, 80% 5.3, 50% at the counted bar 7.7 (2019-22 alone 50% 5.9); cost 1.66 / 0.57 bp
+
+THE BAR as a net yearly Sharpe ratio (t = Sharpe x sqrt(years); 3.99 years before, 7.32 now; shared count 1438, counted bar 4.14):
+   t 2, 50% power (a D72 row): 1.0 on 2019-22 alone -> 0.74 on both
+   t 2, 80% power (a confirmatory row): 1.42 on 2019-22 alone -> 1.05 on both
+   the counted bar 4.14, 50% power (gate 1): 2.07 on 2019-22 alone -> 1.53 on both
+   the counted bar 4.14, 80% power: 2.49 on 2019-22 alone -> 1.84 on both
+   a rule's standard error falls to 0.74 of what it was if its spread per trade is the same in both periods

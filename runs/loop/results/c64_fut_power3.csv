@@ -1,0 +1,7 @@
+candidate,dates_2010_13,dates_2019_22,rms_bp_2010_13,rms_bp_2019_22,se_bp,need50_net_bp,need80_net_bp,need50_at_counted_bar_net_bp,cost_bp_2010_13,cost_bp_2019_22,se_bp_2019_22_alone,need50_2019_22_alone_net_bp,published_gross_bp,power,power_half_size,power_both_pos,power_2010_13_alone,power_2019_22_alone,note
+"1 FOMC cycle even weeks (0, 2, 4, 6): long the 5-session block",81,95,215.8,257.2,18.02,36.0,51.2,74.6,1.66,0.57,26.39,52.8,30,0.347,0.11,0.342,0.207,0.188,"Cieslak-Morse-Vissing-Jorgensen 2019: +0.57% week 0, +0.30% week 2, 1994-2016; 30 bp as the typical even week. Unverified; 2010-13 is INSIDE its sample"
+"2 turn of the month: last session and the first three, long",39,47,196.6,236.2,23.63,47.3,67.1,97.8,1.65,0.57,34.45,68.9,50,0.528,0.162,0.523,0.321,0.286,"McConnell-Xu 2008: about 0.15% a day over the four days, 1926-2005 (my recollection, unverified); reported weaker since"
+"3 pre-holiday session, long",29,35,91.4,76.5,10.45,20.9,29.7,43.3,1.67,0.57,12.94,25.9,30,0.779,0.253,0.772,0.371,0.608,"Ariel 1990: about 0.5% before holidays 1963-82; later studies about 0.2-0.3% and fading (my recollection, unverified); 30 bp used"
+"4 scale: every session, close to next close",838,1005,99.3,147.6,2.98,6.0,8.5,12.3,1.66,0.57,4.65,9.3,,,,,,,not a candidate
+"5 scale: every session, 09:30 open to 15:59 close",839,1006,72.8,103.3,2.11,4.2,6.0,8.7,1.65,0.57,3.26,6.5,,,,,,,not a candidate
+"6 scale: every night, 15:59 close to the next 09:30 open",838,1005,60.4,93.4,1.87,3.7,5.3,7.7,1.66,0.57,2.95,5.9,,,,,,,not a candidate

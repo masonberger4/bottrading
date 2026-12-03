@@ -1,0 +1,10 @@
+pooled 3 markets: real 53797, control 55229, dates 835, se of net R 0.0095, se of real minus market-matched control (gap_mk) 0.0136 R = 0.27 bp of the traded price (1 R = 20 bp); se of the market-and-time-matched gap (gap_mm) 0.0109 R = 0.22 bp, cover 1.000
+t 2.0 needs a gap_mk of 0.0272 R = 0.54 bp, a gap_mm of 0.0218 R = 0.44 bp
+power at the 2019-22 gap +0.047 R: t_vs_ctrl_mk line alone 93%, t_vs_ctrl_mm line alone 99%; size line (gap >= 0.0235) on gap_mk 96%, on gap_mm 98%
+power at half of it: t_vs_ctrl_mk line alone 39%, t_vs_ctrl_mm line alone 56%; size line (gap >= 0.0235) on gap_mk 50%, on gap_mm 50%
+power at a quarter: t_vs_ctrl_mk line alone 13%, t_vs_ctrl_mm line alone 18%; size line (gap >= 0.0235) on gap_mk 19%, on gap_mm 14%
+  ES: real 14409, control 14508, dates 835, se of the gap 0.0192 R, of the matched gap 0.0183 R
+  NQ: real 19882, control 20523, dates 835, se of the gap 0.0168 R, of the matched gap 0.0157 R
+  YM: real 19506, control 20198, dates 835, se of the gap 0.0169 R, of the matched gap 0.0155 R
+  2010-09..2011: real 21968, control 22245, dates 331, se of the gap 0.0220 R, of the matched gap 0.0181 R
+  2012-13: real 31829, control 32984, dates 504, se of the gap 0.0172 R, of the matched gap 0.0132 R

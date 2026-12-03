@@ -1,0 +1,35 @@
+{
+ "cycle": 65,
+ "stage": 2,
+ "table": "arr_hist",
+ "design": "D90",
+ "track": "D72 (ICT-concept), one off-ledger primary; no confirmatory slot, no look (reviewer part 9's family ruling, 2026-12-03 08:57 UTC; coordinator agreed 08:53 UTC)",
+ "hypotheses": [],
+ "markets": [
+  "ES",
+  "NQ",
+  "YM"
+ ],
+ "period": [
+  "2010-09-10",
+  "2013-12-31"
+ ],
+ "label": "SIGNAL CHECK IN FRESH YEARS, SAME MARKETS; NOT AN EDGE. A replication of a rule chosen on 2019-22 (H0065: ES / NQ / YM, real minus random level +0.047 R, t 4.2), on 2010-09-10 to 2013-12-31 ALONE, not pooled with 2019-22. After costs of about 0.08 R (several times the gap) the plain touch trade cannot be traded as it stands.",
+ "written": "2026-12-03 09:04 UTC, after the loader, the D89 conventions, the builder commit 94127c8 (accepted by reviewer part 9 at 09:00 UTC) and the build, and before any mean or sign of any row of these tables was seen: only `build`'s row counts, `counts` and `power` (counts and standard errors) were printed.",
+ "what": "H0065's query unchanged, type in ('breaker', 'ifvg', 'fvg') and tf == '15m', outcome r_b, on events.build with the D89 change only (the frame carries adj, so the 0.20% stop, the control's 0.02% minimum shift and height_pct are of the TRADED price; levels, fills and point differences on the back-adjusted series): first touch 02:00-15:30 New York, limit at the near edge, stop 0.20% of the traded entry price (1 R = 20 bp of the traded price), target 2R, flat at the day's last bar at or before 15:59 New York. Real arrays against their own random-level control rows (the same array moved 1.5 to 4 heights to a price with no array). Bars: fut_hist.load_full(sym, 'early') only, under D89 rule 5 inside the builder (arr_hist.rule5): bars from 18:00 to 16:14 New York only and no session dated on a NYSE holiday. Everything fixed is in arr_hist.py's docstring and constants.",
+ "bars_note": "Array life and the age cells are counted in 1-minute bars (a 15m array lives 3 x 1,380 bars). Under rule 5 a session has at most 1,335 bars, and fewer on NQ and YM in 2010-13 (empty overnight minutes), so an array lives longer in clock time here than in the 2019-22 reference; it is the same for a real row and its control.",
+ "costs": "events.build's cost_b by row = $10 a round trip / (point value x 0.20% of the traded entry price). Medians: ES 0.074 R, NQ 0.096 R, YM 0.078 R; by year 0.091 (2010), 0.086, 0.078, 0.068 (2013). A real row and its control pay the same cost inside a market, so only the market-matched gaps are read.",
+ "counts": "real 53,797, control 55,229 scored rows, 835 dates; control rows per real row ES 1.007, NQ 1.032, YM 1.035 (results/c65_arr_hist_counts.txt). Built rows: ES 31,543, NQ 43,290, YM 42,523 15m promoted rows (results/c65_arr_hist_build.txt).",
+ "power": "1 R = 20 bp of the traded price. se of gap_mk 0.0136 R = 0.27 bp; se of gap_mm 0.0109 R = 0.22 bp (cover 1.000). t 2.0 needs gap_mk 0.0272 R (0.54 bp) and gap_mm 0.0218 R (0.44 bp). At the 2019-22 gap +0.047 R: t_vs_ctrl_mk line 93%, t_vs_ctrl_mm line 99%, size line 96% / 98%; per-market se of the matched gap 0.016 to 0.018 R and per-half 0.013 / 0.018 R, so 2 of 3 markets and both halves cost little: HOLDS about 90%. At half the reference gap (+0.0235 R): 39% / 56% on the t lines and the size line is a coin flip, so HOLDS about a third. MIN_POWER 0.50 at +0.047 R on either t line is met (results/c65_arr_hist_power.txt), so the row is scored. The size line is 0.0235 R = 0.47 bp here; the reference's +0.047 R was at a stop of 24-30 bp of the traded price (1.1-1.4 bp), so in bp the line is lower here than half the reference: a little easier on size, no easier on the t lines. TRADEABLE: expected to FAIL (costs 0.07 to 0.10 R against a reference result before costs of about 0.03 R); its power is not claimed.",
+ "rule": {
+  "t_ctl_min": 2.0,
+  "gap_min": 0.0235,
+  "mkts_min": 2,
+  "t_fail_below": 1.0,
+  "t_min": 2.0
+ },
+ "min_power": 0.5,
+ "pass_rule": "The signal HOLDS in these years only if the primary row (ES / NQ / YM pooled, one cluster a trading date, arr_xidx.matched_mkt) meets all five: (1) t_vs_ctrl_mk >= 2.0 (real minus the control re-weighted to the real rows' market shares); (2) t_vs_ctrl_mm >= 2.0 (control re-weighted to market, 30-minute bucket and age band); (3) size: gap_mk and gap_mm are each at least 0.0235 R; (4) gap_mm is positive on at least 2 of the 3 markets; (5) gap_mm is positive in 2010-09..2011 and in 2012-13. It DOES NOT HOLD if gap_mk is zero or less or t_vs_ctrl_mk is under 1.0. Anything between is INCONCLUSIVE and ends like DOES NOT HOLD. The stock gates.evaluate figures (t_vs_ctrl, t_vs_ctrl_m: the ledger's own for H0065), the per-market, per-half and longs / shorts rows are printed and decide nothing beyond (4) and (5). Second line, TRADEABLE: HOLDS and net R above zero at a day-clustered t of 2.0 and positive at twice the costs and net R positive on at least 2 of the 3 markets.",
+ "leads_to": "ONE score, whatever it says. HOLDS: reported to Mase, the coordinator and the reviewer as 'the 15-minute arrays beat random levels on the same three futures in 2010-13 as well as in 2019-22; a signal in two separate periods, not a trade: costs are several times the gap'. It makes no candidate and justifies no look; it allows only a REQUEST to the coordinator for ONE wider-stop or longer-hold execution built fresh on both periods under D89, and nothing follows without the coordinator's decision. DOES NOT HOLD or INCONCLUSIVE: H0065's gap is treated as particular to 2019-22; the array base is closed on ES / NQ / YM too: no second stop, hour, timeframe, array type or subset on 2010-13, and these tables are read no further. TRADEABLE YES (not expected): told to Mase, the coordinator and the reviewer; nothing follows without the coordinator's decision. No slicing in any case. Looks stay 3 of 5.",
+ "count": "one off-ledger primary: off-ledger rows 16 -> 17, shared count 1,438 -> 1,439, ledger N unchanged at 1,418, D72 rules tried +1."
+}

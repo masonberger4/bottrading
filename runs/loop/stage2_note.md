@@ -1513,3 +1513,353 @@ Count: N 1,414 (ends H1317), shared 1,433, bar 4.14, looks 3 of 5. audit --recom
 What cycle 61 starts from: the H0100 family carries about 0.8 bp a trade before costs at any intraday hold, under 2x
 costs. Left on the execution track, each needing its own pre-registration: an overnight / multi-day hold of the same
 touch, and limit-entry cost savings (the cost model has none). Neither has a reason to expect more than 0.8 bp.
+
+## Cycle 61 (D84, 2026-12-03): power screen for the confirmatory track on ES / NQ / YM; nothing built or scored
+
+`fut_power.py` (print in `results/c61_fut_power.csv`): counts, the spread of each holding window and our cost only; no
+mean or sign of any rule. The three indices count as one bet a date. Power is for t 2 on 2019-22 at the published size.
+
+| candidate | dates | se (bp) | 80% power needs (net bp) | published (bp) | power | at half the size |
+|---|---|---|---|---|---|---|
+| 1 close in the low fifth of the day's range: long to the next close | 168 | 8.9 | 25 | 35 | 97% | 47% |
+| 2 close in the high fifth: short to the next close | 289 | 6.0 | 17 | 13 | 53% | 16% |
+| 3 pre-FOMC drift, 14:00 to 13:59 | 31 | 13.2 | 38 | 40 | 84% | 30% |
+| 4 FOMC cycle even weeks | 95 | 19.2 | 55 | 30 | 32% | 11% |
+| 5 every day long (scale only) | 993 | 3.3 | 9 | 3 | 11% | 5% |
+
+Candidate 1 is the only one with a live prior that reaches 80% (candidate 3 does on paper, but Kurov, Wolfe and Gilbert
+2021 report the drift gone after 2015). Its size comes from a secondary summary of Pagonidis 2013 and is from 1990s-2013
+ETFs, so half the size (47% power) is as likely. It is the same family as the retired pd_close (H1301, H1310: yesterday's
+close location traded 09:30 to 15:59 only); this form is entered at the close and holds the night. The reviewer rules
+whether it may be pre-registered as confirmatory rule 1 of 5. Overnight drift, turn of month and intraday momentum are
+not listed: already read (known-edges check, cycle 58).
+
+### Cycle 61 result (confirmatory rule 1 of 5): the low close, NOT confirmed
+
+Batch `c61_ibs.json` pre-registered at e0efdc1, reviewer part 7's go 07:08 UTC, scored once (cycle.py, then
+`ibs.py decide`). Print `results/c61_ibs_print.txt`. $ at $1k risk after costs; 1 R is about 126 bp of price.
+
+| row | trades | dates | net R | bp | t | long on the other dates | difference t | 2x costs | markets | years | $ | drawdown | overnight half | rest |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| H1318 low close (IBS < 0.20), long to the next close | 474 | 158 | +0.010 | +1.2 | 0.16 | +0.024 | -0.21 | +0.005 | 1/3 | 1/4 | 4,552 | 30,291 | -0.023 | +0.037 |
+| H1319 PLACEBO mid-range close | 513 | 171 | +0.005 | +0.6 | 0.10 | +0.025 | -0.33 | +0.000 | 2/3 | 2/4 | 2,764 | 20,279 | +0.019 | -0.008 |
+
+Rule: t at least 2 against zero NO (0.16); t at least 2 against long on the other dates NO (-0.21, the low-close dates
+did worse than the other dates); positive at twice the costs yes; overnight half positive NO (-0.023 R before costs).
+NOT CONFIRMED. The rule is closed: no other threshold, side or hold is tried. The published +35 bp (unverified, ETFs
+to 2013) is not here: +1.2 bp against the 15.6 bp that t 2 needed, with 99% power at the published size.
+
+Disclosure: a "full date" needs the 15:50 and 15:59 bars and 380 session bars, known ten minutes after the signal is
+read; that is the regular-session calendar. Of 1,033 ES trading days with a 09:30 bar in 2019-22, 993 are in the table
+(40 removed: early closes, short or broken sessions on any of the three markets, and the last date, which has no exit).
+
+Count: N 1,416 (ends H1319), shared 1,435, bar 4.14, looks 3 of 5, confirmatory budget 1 of 5 used. audit ok.
+
+## Cycle 62 (D86, 2026-12-03): free index history for 2010-15, the CFD equivalence gate (FAILED), the longer power screen
+
+Coordinator's ruling D85 (07:10 UTC): D83 extends to this lane. It may choose on 2010-15 (free HistData index CFDs) plus
+2019-22; 2016-18 and 2023-26 stay sealed; looks unchanged. Reviewer part 8's conditions: clock and bar counts first, an
+equivalence gate with its tolerance pushed before the comparison, 2010-15 scored alone, costs 2x the futures model in bp
+with 3x printed, loaders refuse the sealed years.
+
+**Data** (`fut_data_long.py`; `/mnt/project-files/mentorship/data/histdata_index_2010_15/`, `overlap/` = 2019-22 for
+comparison only). SPXUSD (S&P 500), NSXUSD (Nasdaq 100), UDXUSD (the dollar index: HistData has NO Dow series, so two
+index markets), 2010-11-14 to 2015-12-31. Bid quotes, no volume.
+- Clock = New York local time: the daily break ends at 18:00 in winter and in summer of every year; the largest 1m
+  ranges sit at 09:30 and 10:00 in both halves; 1m returns correlate 0.79 / 0.85 with ES / NQ at lag 0 and 0.00-0.02 a
+  minute either side.
+- Bars a year 2011-15: SPXUSD 278k, 252k, 230k, 233k, 281k; NSXUSD 315k-335k. SPXUSD is sparse: median regular-session
+  bars 381, 358, 356, 370, 388 of 390 and 15, 25, 28, 24, 8 weekdays under 300 bars. NSXUSD: 390, and 7-10 such days.
+- Against the futures on 2019-22: 98.5% / 99.0% of regular-session minutes shared; close-to-close return correlation
+  0.9993 / 0.9981; the close sits on the same side of the low fifth of the day's range on 98.7% / 99.2% of days; 15m
+  candle colour equal on 94.4% / 95.9% of bars.
+- Found on the way: our fixed-roll futures file is BACK-ADJUSTED. ES on 2019-01-02 reads 3,286 against about 2,510
+  traded (CFD / future 0.76 to 0.84 over 2019-22). Ranges in points match (ratio 1.22 x 0.81 = 0.99), but every
+  "0.20% stop" in the ledger was 0.20% of the adjusted price, about 0.25% of the traded price in 2019-22.
+- No NFP / CPI calendar before 2016: bls.gov refuses this container (403) and ALFRED's connection fails; not worked
+  around. Scheduled FOMC decision dates 2010-15 (48) are in `data/mentorship/fomc_dates_2010_2015.csv`, parsed from the
+  Fed's fomchistorical pages.
+
+**Cost arithmetic, written before the gate** (stored 2019-22 rows only). H0100 before costs: ES +0.0435 R (0.87 bp of
+the adjusted price), NQ +0.0337 R; cost 0.0228 / 0.0173 R. At 2x costs the net is -0.002 / -0.001 R if the gross
+repeats exactly, at 3x -0.025 / -0.018; t 2 would need 1.4 to 1.5 times the 2019-22 gross (power about 2%). So no net
+edge test of the H0100 family was possible on 2010-15 whatever the gate said. The coordinator allowed a "signal check"
+(before costs, base query H0065, not an edge) and one frozen H0188 check, both behind the gate.
+
+**Equivalence gate** (`cfd_gate.py`; tolerance at 2d1072d, A3b / A5 at 5cd9759, pre rows left out at c921ee3, all pushed
+before the first run; run once on each table at 1cf5f5f; prints `results/c62_cfd_gate_print.txt`,
+`c62_cfd_gate_thin_print.txt`). `events.build` unchanged with only the bars swapped, 2019-01-10 to 2022-12-30, ES
+against SPXUSD and NQ against NSXUSD, before costs.
+
+| line | tolerance | futures | CFD | result |
+|---|---|---|---|---|
+| A1 base rows, CFD / futures | 0.80 to 1.25 | 22,510 / 24,663 | 1.120 / 1.068 | pass |
+| A2 same touch within 5 min, both ways | at least 50% | | ES 79.9% / 72.7%, NQ 83.7% / 79.3% | pass |
+| A3 H0100 query r_b, ES + NQ | within 0.015 R | +0.0406 | +0.0244 (ES +0.0187, NQ +0.0298) | FAIL (-0.0162) |
+| A3b base query r_b, ES + NQ | within 0.015 R | +0.0316 | +0.0163 (ES +0.0136, NQ +0.0189) | FAIL (-0.0153) |
+| A4 random-level control (printed) | | -0.0185 | -0.0321 | |
+| B1 H0188 rows with a target | 0.80 to 1.25 | 7,846 | 0.900 | pass |
+| B2 H0188 r_l | within 0.04 R | +0.1507 | +0.1025 | FAIL (-0.048) |
+| A5 the same with SPXUSD thinned to its 2012-13 pattern | all of the above | | A1 ES 1.286, A3 -0.0162, A3b -0.0152, B2 -0.049 | FAIL |
+
+The gate FAILED, narrowly, and the tolerance was fixed first: no array rule is scored on 2010-15 CFD bars. The H0065
+signal check and the frozen H0188 check were NOT run and no 2010-15 array table was built. No second gate is asked for.
+What the gate shows on its own: on the same four years the bid-quote CFD gives the 15m arrays about half the futures
+gross (ES a third), while real minus random level is unchanged (+0.050 R futures, +0.048 R CFD): real and control both
+sit about 0.014 R (0.3 bp) lower. Part of the futures "gross" of a touch is how a limit fills on trade prints against
+bid quotes, not the array. That is a second reason the H0100 family's 0.8 bp is not an edge after costs.
+
+**Power screen on the longer period** (`fut_power2.py`, e86c9fe; `results/c62_fut_power2.csv`): counts, window rms, cost
+and the published size only. One bet a date (SPXUSD + NSXUSD mean in 2010-15, ES / NQ / YM in 2019-22); cost 0.46 bp
+for 2019-22, 0.92 bp for 2010-15.
+
+| candidate | dates 2010-15 + 2019-22 | se (bp) | published (bp, unverified) | power | at half the size | 2019-22 alone |
+|---|---|---|---|---|---|---|
+| 1 pre-FOMC drift, 13:59 to 13:59 | 41 + 31 | 8.1 | 40 | 100% | 65% | 84% |
+| 2 FOMC-cycle even weeks | 124 + 95 | 14.1 | 30 | 53% | 16% | 28% |
+| 3 turn of the month (last session + first three) | 61 + 47 | 18.7 | 50 | 74% | 24% | 43% |
+| 4 pre-holiday session | 45 + 36 | 7.9 | 30 | 96% | 42% | 82% |
+| 5 every day long (scale only) | 1,291 + 1,005 | 2.2 | 3 | 16% | 5% | 10% |
+
+Reviewer part 8 (07:27 UTC): the pre-FOMC drift is not retired (cycles 27 and 29 and news_big are other families) and
+may be confirmatory rule 2 of 5, but NOT pooled: 2010-15 lies inside the published samples (a replication), and the
+published size for all scheduled dates there is nearer 20 bp than 40. Primary = 2019-22 alone on the futures. The
+pre-holiday 30 bp comes from pre-1990 samples and is not preferred.
+
+### Cycle 62 result (confirmatory rule 2 of 5): the pre-FOMC drift, NOT confirmed
+
+Batch `c62_prefomc.json` pre-registered at de663e3 (text corrected at c84a952 on the reviewer's ruling: true time, power
+in bp of the traded price), reviewer part 8's go 07:36 UTC, scored once (cycle.py, then `prefomc.py decide`, one command
+line). Print `results/c62_prefomc_print.txt`. $ at $1k risk after costs; 1 R is about 107 bp of the adjusted futures
+price = about 134 bp of the traded price.
+
+The 2010-15 leg was dropped before anything was built: the window gate (`prefomc.py wgate`, tolerance at f8db370:
+correlation at least 0.98, mean CFD minus futures within 0.0075 R and 1.0 bp, all pairs pooled) gave correlation 0.9815
+and -1.14 bp on the 2019-22 CFD bars, and 0.9574 and -1.38 bp with SPXUSD thinned: FAIL
+(`results/c62_prefomc_wgate_print.txt`). So the rule had three conditions, on 2019-22 futures alone.
+
+| row | trades | dates | net R | bp (adjusted price) | t | same hold on the other dates | difference t | 2x costs | markets | years | $ | drawdown | with no stop, before costs |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| H1320 long 14:00 the session before a scheduled decision to 12:25 on the day | 93 | 31 | +0.141 | +15.1 | 1.46 | +0.029 | 1.13 | +0.136 | 3/3 | 3/4 | 13,105 | 5,530 | +0.174 |
+| H1321 PLACEBO the same hold ending five sessions earlier | 93 | 31 | +0.171 | +18.9 | 1.73 | +0.028 | 1.41 | +0.166 | 3/3 | 4/4 | 15,899 | 4,988 | +0.275 |
+
+Rule: t at least 2 against zero NO (1.46); t at least 2 against the same hold on the other dates NO (1.13); positive at
+twice the costs yes. NOT CONFIRMED. The placebo five sessions earlier did at least as well (+0.171 R, t 1.73), so the
++0.141 R is not specific to decision days: both are the size of a good draw from 31 dates in a rising market (the hold
+on all other dates made +0.029 R). The rule is closed: no other window, exit time, side or date subset is tried, and no
+2016-18 look is asked for. About 19 bp of the traded price against the 26 bp that t 2 needed, with about 86% power at
+the published upper bound of 40 bp. Reviewer's reading, added after the score: about 19 bp of the traded price is half the
+published size, where this test had about a third power, so the result does not show the drift is absent; it is closed
+here by the rule written first.
+
+Disclosure: 8 of 1,006 pairs of consecutive sessions were dropped for a missing 14:00-15:59 entry bar or 09:30-12:25
+exit bar on any of the three markets (early closes the day before); none of them is a decision date.
+
+Count: N 1,418 (ends H1321), shared 1,437, bar 4.14, looks 3 of 5, confirmatory budget 2 of 5 used. audit ok.
+
+What cycle 63 starts from: the free HistData index CFDs are NOT a stand-in for the futures at the tolerances set (array
+rules: about half the futures gross on the same years; 22-hour windows: 1.1 bp lower a hold), so the 2010-15 extension
+adds power only to screens and counts on this lane, not to any scored row. On four years of futures nothing left on
+the screen reaches 80% (pre-holiday 82% on paper but its 30 bp is pre-1990; turn of the month 43%; FOMC weeks 28%).
+The coordinator (07:20 UTC) gave this lane the seven HistData index CFDs of 2016-22 (DAX, FTSE, Nikkei, CAC, Hang Seng,
+ASX, Euro Stoxx to 2019): they could add markets for an ICT-concept index rule on 2019-22, each with its own control,
+but they are bid-quote CFDs with the same caveat. Paid data (Databento futures before 2016) would need Mase.
+
+## Cycle 63 (D87, track D72, 2026-12-03): the 15m array base against random levels on foreign index CFDs: DOES NOT HOLD
+
+The coordinator's cheap fallback while true 2010-15 futures were being bought. Cycle 62's gate showed that on bid-quote CFD
+bars the level of an array touch's result is not the futures level but real minus random level is (+0.050 R futures,
++0.048 R on SPXUSD / NSXUSD). So one question: do the 15-minute arrays (H0065's query, breaker / inversion gap / gap, trade
+B) beat their own random-level control on other stock indices? Label, fixed with the reviewer: SIGNAL CHECK, NOT AN EDGE;
+other instruments, the SAME years as the discovery sample. One off-ledger primary.
+
+Order kept (`arr_xidx.py` docstring has everything fixed):
+1. Reviewer part 8's rulings before anything was built (family allowed, D72, market in the control's cell, size line).
+2. Data check and INCLUSION RULE pushed before any table (e8028b3): median day at least 756 of 840 bars 02:00-15:59 New
+   York. GRXEUR, UKXGBP, JPXJPY, FRXEUR, AUXAUD stay; HKXHKD dropped (615 bars, stops at noon); ETXEUR ends 2019-02.
+   `results/c63_arr_xidx_datacheck.txt`. Disclosed: the runner had seen mean bars per clock hour before the rule.
+3. Statistic fix (c821a1e): gates.py pools control rows and time cells over markets with no weighting. Here costs differ
+   (0.04 to 0.125 R) and so does the control-to-real ratio (0.87 to 0.98), so `matched_mkt` re-weights the control to the
+   real rows' market (gap_mk) and to market, 30-minute bucket and age (gap_mm).
+4. Build (events.build unchanged, E.load swapped, bars 2019-22 only), then `power` (counts and standard errors only):
+   se gap_mk 0.0090 R, gap_mm 0.0068 R; 100% power for each t line at the futures gap +0.047 R.
+5. Batch fc74b33 (07:53 UTC), reviewer's builder check (stored == fresh, truncation changes 0 real rows), go 08:31 UTC,
+   scored ONCE. Print `results/c63_arr_xidx_print.txt`, json `results/c63_arr_xidx_result.json`.
+
+| five markets pooled, 2019-01-10 to 2022-12-30 | value |
+|---|---|
+| real touches / dates | 109,269 / 1,029 |
+| net R a trade, t | -0.062, -10.6 |
+| $ at $1k risk, drawdown | -$6.76M, -$6.86M (never positive; 0 of 5 markets, 0 of 4 years) |
+| gap to the market-matched control (gap_mk), t | +0.0056 R = 0.11 bp, t 0.61 |
+| gap to the market-and-time-matched control (gap_mm), t | +0.0156 R = 0.31 bp, t 2.29 |
+| markets with a positive gap_mm | 4 of 5 (JPXJPY +0.051 t 3.4; AUXAUD +0.026; FRXEUR +0.011; GRXEUR +0.005; UKXGBP -0.004) |
+| halves (gap_mm) | 2019-20 +0.017, 2021-22 +0.016 |
+| longs / shorts (gap_mm) | +0.020 (t 2.1) / +0.009 (t 1.0) |
+
+Batch rule: t_vs_ctrl_mk >= 2 NO (0.61); t_vs_ctrl_mm >= 2 yes (2.29); size (both gaps >= 0.0235 R, half the futures gap)
+NO; 4 of 5 markets yes; both halves yes. t_vs_ctrl_mk is under 1.0, so by the rule written first: DOES NOT HOLD.
+TRADEABLE: NO, as expected (net negative on every market and year).
+
+Reading, nothing sliced: the futures gap of +0.047 R does not repeat on these markets. What is there is a third of it
+against the time-matched control and a ninth against the plain one, and most of it is one market (the Nikkei CFD in its
+night session). The two controls disagree because real arrays are touched at different times of day and ages than random
+levels, and the time-matched control is 0.010 R worse than the plain one; that difference is about when touches happen,
+not about arrays. As the batch said beforehand: the array base is not taken to other markets, hours, stops, timeframes,
+array types or market subsets again, and these tables are read no further. No candidate, no look.
+
+Counts: ledger N 1,418 (ends H1321) unchanged; off-ledger rows 15 -> 16; shared count 1,438; D72 rules tried +1; bar 4.14;
+looks 3 of 5; confirmatory 2 of 5.
+
+### New data bought in this cycle's shadow (not used by cycle 63)
+Mase approved ("Buy it" 08:08 UTC in the project chat, "I approve" 08:13 UTC in the part 21 thread) and the laptop bought,
+for $21.59 of Databento credit (about $0.89 left): GLBX.MDP3 ohlcv-1m ES.v.0 / NQ.v.0 / YM.v.0 2010-09-01 to 2015-12-31
+(1,843,806 / 1,694,165 / 1,685,758 bars) and 66 next-contract windows (14 days before each quarterly expiry from
+September 2010). The dataset starts 2010-06-06; September was the latest start that fitted the credit. Script
+`runs/buy_fut_2010_15.py`. Files: laptop `data\databento_extra\fut_2010-15\` and `roll_next_2010-15\`; cloud
+`/mnt/project-files/mentorship/data/databento/fut_2010-15/` and `roll_next_2010-15/` (SHA256SUMS_2010-15.txt).
+Databento warned of degraded days 2014-06-11 / 12 / 13 (its list was cut short). NOTHING has been read from these files.
+
+Coordinator's ruling D88 (08:26 UTC, confirmed to the reviewer 08:28): this lane chooses on 2010-09 to 2013-12 plus
+2019-22, pooled. 2014-15 is held back and is checked together with 2016-18 as ONE look each time (coordinator's approval,
+rule written first). 2016-18 and 2023-26 stay sealed. Reviewer part 8's conditions before any table on the new bars:
+(1) a loader that refuses 2014-01-01 to 2018-12-31 and 2023 on comes first and every module loads through it; the
+back-adjust chain may use 2014-15 prices only as roll offsets inside one function that returns no bar of those years, and
+nothing about those years is printed except bar counts and roll dates; (2) costs from the real price level of the period
+($ a round trip over point value times traded price, by date); (3) R and bp on the traded price, with ONE stated convention
+for how the 0.20% stop is taken across both periods; (4) a pooled primary must also be positive in each period alone;
+(5) session bar counts and the clock per year; power in bp of the traded price.
+
+## Cycle 64 (D89, 2026-12-03): the 2010-13 futures are built and checked; the conventions; the power screen. Nothing scored
+
+Order kept (reviewer part 8's conditions, reviewer part 9 took over at 08:40 UTC):
+1. THE LOADER FIRST: `fut_hist.py`, pushed as a05342e (08:42 UTC) before any 2010-15 file was opened; accepted by reviewer
+   part 9. `load` / `load_full` / `traded` return bars of 2010-09-01..2013-12-31 and 2019-01-01..2022-12-31 only and raise
+   `Sealed` for any other period, market or bar. The raw 2010-15 files are named in `_chain` only (a test checks that no
+   other loop module names them or the built folder). `_chain` returns the CHOOSE-year bars and a quality dict that for
+   2014-15 holds counts, roll dates, volume ratios and yes / no flags. Nothing of 2014-15 is written to disk.
+2. THE BUILD (`fut_hist.py build`, `results/c64_fut_hist_build.txt`, files in
+   `/mnt/project-files/mentorship/data/fixed_roll_2010_13/`, hashes in `results/c64_fut_hist_sha256.txt`):
+   ES 1,157,879 / NQ 1,053,921 / YM 1,040,001 bars of 2010-09-01..2013-12-31. 22 rolls and 23 contracts a market over
+   2010-09..2015, every roll in the session dated expiry-7 except June 2014 for ES and NQ: the vendor has NO bars for the
+   sessions dated 2014-06-12 and 2014-06-13 (two of its three warned days), so that roll lands in the session of 06-16
+   (named in code as `ROLL_EXCEPTIONS`; any other roll off the calendar, a contract with two expiries or a join to another
+   contract stops the build). The series ends on the March 2016 contract, the engine's first, so the engine's adjustment
+   at its first 2016 bar (ES 792, NQ 3,858, YM 4,305) joins the two.
+   Roll offset: runs/roll_fix_2026-11-10 used `adjust_same_bar`, which falls back to the new contract's first open minus
+   the old contract's last close when the new contract has no bar in the old one's last minute. On these files that
+   fallback would have put the 45-minute break's move (and for NQ in June 2014 two missing sessions' move) into the
+   offset. `adjust_last_common` takes the last minute in which both contracts traded instead (at most 60 bars back; it
+   never needed more than 10, and 4 in 2010-13). The same where both trade in the last minute. All 2010-13 offsets are
+   within 2 ticks of the last hour's median spread except NQ June and December 2013 (4 ticks = 1 point).
+   The expiring contract still had 53-78% (ES), 52-88% (NQ), 63-92% (YM) of the two contracts' regular-session volume in
+   the last session before each 2010-13 roll, so the calendar rule never holds the thinner contract.
+3. THE CHECKS (`fut_hist.py check`, `results/c64_fut_hist_check.txt`), prices read as data quality only:
+   - Clock: in every year of both periods the busiest minute is 09:30, then 15:59 / 16:00 (or 09:31), and the daily break
+     ends at 18:00 New York in winter and summer. The stamps are right.
+   - Hours: 18:00 to 16:14 New York is there on every session of every year. After that the periods differ: 2010-12 trade
+     16:30-17:29 Monday to Thursday only, 2013 16:30-17:14 every day, 2019-22 16:30-16:59 (and 16:15-16:29 from mid 2021).
+     RULE: a pooled rule reads bars from 18:00 to 16:14 only.
+   - Sessions: 405 regular-session bars (09:30-16:14) on the median day of every year. Weekdays with no bar in 2010-13
+     (15, the same for all three): 2010-12-24, 2011-04-22, 2011-12-26, 2012-01-02, 2012-11-22, 2012-12-25 and EVERY US
+     holiday of 2013 (01-01, 01-21, 02-18, 03-29, 05-27, 07-04, 09-02, 11-28, 12-25): the vendor has the short holiday
+     session in 2010-12 (about 120 regular bars) and not in 2013, which is why 2013 has 252 sessions against 258. Sessions
+     under 300 regular bars in 2010-13: 24, all holidays, half days (225 bars) and the storm days 2012-10-29 / 30 (0 bars).
+     RULE: NYSE holidays are dropped from every pooled rule (`fut_power3.nyse_holidays`, which reproduces the calendar
+     file's 36 holiday eves of 2019-22).
+   - Sealed years, counts only: 2014 has 250 ES / NQ sessions against 255 for YM. ES and NQ lack the sessions of 2014-06-12,
+     06-13, 09-23, 09-24, 09-25 and 12-31; YM lacks 2014-10-03. Weekdays with no bar in 2014-15: 13 (ES, NQ), 8 (YM). The
+     warned days that exist (06-11 all three; 06-12 and 06-13 YM) have a full 405 regular bars. This matters for a later
+     2014-15 check, not for choosing.
+   - No bar with an impossible OHLC or a price at or under zero in any year. One 1-minute move over 2% in 2010-13
+     (2011-08-05 08:30, the jobs report after the downgrade week; ES and YM). No roll bar moves the adjusted series 1%.
+4. THE CONVENTIONS (design log D89), fixed before any table:
+   - Percent quantities are of the TRADED price in both periods: the 0.20% stop, any height in %, bp, the R denominator.
+     Differences in points come from the back-adjusted series (a roll inside a hold is removed). `load()` is adjusted:
+     in 2010-13 the adjusted price is 44-55% (ES), 126-177% (NQ) and 23-25% (YM) above the traded price, so a percent of
+     it is badly wrong there. In 2019-22 it is 20-27% (ES), 25-48% (NQ) and 15-18% (YM) above, by yearly medians, so the
+     stored tables' "0.20% stop" was 0.24-0.25% of the traded price on ES, 0.25-0.30% on NQ and 0.23-0.24% on YM.
+   - Cost by date: 2 x $5 / (point value x traded price). Yearly medians, bp: ES 1.69 / 1.57 / 1.45 / 1.22 (2010-13) and
+     0.69 / 0.61 / 0.47 / 0.49 (2019-22); NQ 2.36 / 2.17 / 1.89 / 1.66 and 0.65 / 0.48 / 0.34 / 0.40; YM 1.81 / 1.67 /
+     1.55 / 1.33 and 0.76 / 0.73 / 0.58 / 0.61. One bet a date (mean of the three): 1.66 bp against 0.57 bp, which at a
+     0.20% stop is 0.083 R against 0.029 R. The same dollars cost three times as much of the move in 2010-13.
+   - A pooled row is built fresh for both periods under these conventions; a stored 2019-22 table (0.20% of the adjusted
+     price, about 0.24-0.25% of traded) is never joined to it. A pooled primary must be positive in each period alone.
+5. THE POWER SCREEN (`fut_power3.py`, `results/c64_fut_power3.csv`, `c64_fut_bar.csv`, `c64_fut_power3.txt`): counts,
+   unsigned window sizes, costs and published sizes only; no mean and no sign of any return.
+   839 + 1,006 sessions (3.33 + 3.99 years). Net bp a rule needs for 50% / 80% power at t 2, and at the counted bar 4.14:
+
+   | window | dates | rms bp 2010-13 / 2019-22 | 50% | 80% | counted bar | 50% on 2019-22 alone | published, power (and positive in each period) |
+   |---|---|---|---|---|---|---|---|
+   | FOMC even weeks | 81 + 95 | 216 / 257 | 36.0 | 51.2 | 74.6 | 52.8 | 30 bp: 35% (34%) |
+   | turn of the month | 39 + 47 | 197 / 236 | 47.3 | 67.1 | 97.8 | 68.9 | 50 bp: 53% (52%) |
+   | pre-holiday session | 29 + 35 | 91 / 77 | 20.9 | 29.7 | 43.3 | 25.9 | 30 bp: 78% (77%) |
+   | every session, close to close | 838 + 1,005 | 99 / 148 | 6.0 | 8.5 | 12.3 | 9.3 | scale |
+   | every session, 09:30 to 15:59 | 839 + 1,006 | 73 / 103 | 4.2 | 6.0 | 8.7 | 6.5 | scale |
+   | every night, 15:59 to 09:30 | 838 + 1,005 | 60 / 93 | 3.7 | 5.3 | 7.7 | 5.9 | scale |
+
+   THE BAR as a net yearly Sharpe ratio: 1.00 -> 0.74 (t 2 at 50%, a D72 row), 1.42 -> 1.05 (t 2 at 80%, a confirmatory
+   row), 2.07 -> 1.53 (the counted bar 4.14 at 50%), 2.49 -> 1.84 (the counted bar at 80%). A rule's standard error
+   falls to 0.74 of what it was. 2010-13 is calmer than 2019-22 (close-to-close rms 99 against 148 bp), so the gain in bp
+   is a little more than the years alone give (9.3 -> 6.0 bp for an every-session rule), but its costs are three times higher.
+   Against cycle 62's screen (2010-15 CFDs, 6 early years): fewer early dates, so LESS power than that screen showed
+   (pre-holiday 96% -> 78%, turn of the month 74% -> 53%, FOMC weeks 53% -> 35%). NO candidate reaches 80%, so the screen
+   offers no confirmatory rule. For a D72 row (50%) the pre-holiday session and the turn of the month clear the line on
+   paper; both have weak or fading published priors and the published sizes are from my recollection, unverified.
+
+Counts: ledger N 1,418 (ends H1321), off-ledger 16, FX 4, shared 1,438, bar 4.14, looks 3 of 5, confirmatory 2 of 5: all
+unchanged. Nothing pre-registered: the bar goes to the coordinator first.
+
+Reviewer part 9 on the screen (08:57 UTC, with cycle 64's acceptance): the two best lines are weaker than printed. A web
+search finds Ko and Yang 2024 (Critical Finance Review, 1983-2019): the pre-holiday effect is left only in small firms
+and is not significant for large firms after 1990; and Maberly and Waggoner report the turn of the month gone after 1990
+for the S&P 500 spot and futures (abstract level, not read in full). So 30 bp and 50 bp are not supported for ES / NQ /
+YM; at half size the screen's own line gives 25% and 16%. NEITHER may be proposed as a confirmatory or D72 row on those
+sizes. Its caution for later rules: NQ and YM have 1,150-1,260 bars a session in 2010-13 against 1,365 in 2019-22 (empty
+overnight minutes); a rule built on 1-minute structure outside 09:30-16:14 must say how it treats them.
+PR #310 merged into mentorship as ac1b2e8 on the reviewer's confirmation.
+
+## Cycle 65 (D90, track D72, 2026-12-03): the 15m array base against random levels on ES / NQ / YM 2010-13: DOES NOT HOLD
+
+The one question cycle 63 could not ask: H0065's gap (real 15-minute arrays did +0.047 R better than the same array moved
+to a price with no array, t 4.2, ES / NQ / YM 2019-22) on the SAME markets in OTHER years. Label, fixed with the reviewer:
+SIGNAL CHECK IN FRESH YEARS, SAME MARKETS; NOT AN EDGE. 2010-09-10 to 2013-12-31 alone, not pooled. One off-ledger primary.
+
+Order kept (`arr_hist.py` docstring and constants have everything fixed):
+1. Reviewer part 9's family ruling (08:57 UTC): allowed, D72, market-matched statistics, size line 0.0235 R, one score.
+2. Builder pushed before any build (94127c8): `events.build` takes percents of the traded price when the frame carries
+   `adj`; bars through `fut_hist` under rule 5 (18:00-16:14, no NYSE holiday session). With no `adj` column a fresh ES
+   build equals the stored 2019-22 rows in every column (`results/c65_arr_hist_stored_check.txt`).
+3. Build (row counts only), counts, power: real 53,797, control 55,229 rows, 835 dates; se of gap_mk 0.0136 R, of gap_mm
+   0.0109 R; at +0.047 R the two t lines had 93% and 99% power (HOLDS about 90%).
+4. Batch pushed (769e044, sha256 6a038cf0...), the reviewer's own truncation and stored == fresh checks, its go 09:08 UTC.
+5. ONE score (`results/c65_arr_hist_print.txt`, `c65_arr_hist_result.json`).
+
+Result, ES / NQ / YM pooled, 1 R = 20 bp of the traded price:
+
+| | n | before costs | net | market-matched gap (t) | market-and-time-matched gap (t) |
+|---|---|---|---|---|---|
+| PRIMARY | 53,797 | +0.017 R | -0.067 R (t -7.1) | +0.0125 R (0.92) | +0.0149 R (1.37) |
+| ES | 14,409 | +0.073 | -0.000 | +0.058 (3.03) | +0.058 (3.19) |
+| NQ | 19,882 | -0.016 | -0.114 | -0.016 (-0.97) | -0.006 (-0.41) |
+| YM | 19,506 | +0.008 | -0.070 | +0.008 (0.48) | +0.005 (0.30) |
+| 2010-09..2011 | 21,968 | +0.033 | -0.061 | +0.038 (1.74) | +0.027 (1.49) |
+| 2012-13 | 31,829 | +0.005 | -0.072 | -0.005 (-0.30) | +0.009 (0.66) |
+| longs | 27,023 | +0.042 | -0.042 | +0.001 (0.08) | -0.002 (-0.14) |
+| shorts | 26,774 | -0.009 | -0.093 | +0.023 (1.41) | +0.025 (1.60) |
+
+Verdict by the batch's rule: DOES NOT HOLD (t_vs_ctrl_mk 0.92 is under 1.0; neither t line reaches 2.0; both gaps are
+under the size line 0.0235 R). The gap is a quarter to a third of the 2019-22 reference (+0.25 to +0.30 bp of the traded
+price against about 1.1-1.4 bp), in a test that had about 90% power to see the reference size. TRADEABLE: NO, as
+expected: costs (0.07-0.10 R) are five to seven times the gap; at $1k risk the plain touch trade lost $3.62M over
+53,797 trades with a drawdown of $3.65M, positive on 0 of 3 markets and 0 of 4 years.
+
+What it means: with cycle 63 (five foreign index CFDs, same years: does not hold) this is the second independent sample
+in which the 15-minute arrays do not beat random levels by the 2019-22 margin. H0065's +0.047 R is best read as
+particular to 2019-22. ES alone shows the reference size here (+0.058 R, t 3.0) while NQ and YM show nothing; that is one
+of seven printed sub-rows (three markets, two halves, two sides), it decides nothing, and the batch said beforehand that no market subset follows.
+As the batch said: the array base is CLOSED on ES / NQ / YM too. No second stop, hour, timeframe, array type or market
+subset on 2010-13, and `/mnt/project-files/mentorship/loop/arr_hist/` is read no further. No candidate, no look.
+
+Counts: ledger N 1,418 (ends H1321) unchanged; off-ledger rows 16 -> 17; shared count 1,439; D72 rules tried +1; bar
+4.14; looks 3 of 5; confirmatory 2 of 5.
