@@ -1,0 +1,47 @@
+{
+ "cycle": "F2",
+ "lane": "fx",
+ "track": "D72",
+ "stage": 2,
+ "table": "fx_goldnight",
+ "design": "DF2",
+ "hypotheses": [],
+ "markets": [
+  "XAUUSD",
+  "XAGUSD"
+ ],
+ "period": [
+  "2019-01-01",
+  "2022-12-31"
+ ],
+ "plant_r": 0.05,
+ "label": "ICT-concept rule, not an ICT model, no fidelity count (coordinator D72). Track 'D72', NOT confirmatory under D80: the power below is far under 80% for the published size, so it takes none of the 5 confirmatory slots and gets no 2016-18 repeat from this run.",
+ "shared_count": "At this pre-registration: ledger N 1,409 (after cycle 58), main runner's off-ledger rows 15, this lane 4: 1,428 tried, bar 4.14; looks 3 of 5. This batch adds THREE counted rows (FX0005-FX0007).",
+ "written": "2026-12-03 06:50 UTC, before any mean or sign of any real row on this table was seen. Seen: a first power check on raw 13:30 and 08:20 closes (standard deviation and count of Monday-to-Thursday overnights only: gold 805, sd 0.672%; silver 803, sd 1.388%), build's row counts, and `power` (counts, standard errors, stop shares; gate 0 on the coin-flip rows: t +0.45, planted +0.05 R found at t 3.76). Nothing was changed after `power`. POWER 2019-22: primary 1,006 trades, one per date, se 0.0152 R = 2.06 basis points of price, so +0.030 R after costs reaches t 2; se of the difference to the coin flip 0.0208. Median cost 0.0156 R (1 bp round trip plus 1 bp a night financing), median stop 1.355% of price, 4% stopped. SIZE EXPECTED: the only figure I could read is a practitioner's 'roughly 0.04% per trade' for GLD close-to-open (the two papers are paywalled; their abstracts give signs, 1985-2012, and say the effect 'weakened substantially'). 4 bp is about +0.030 R before costs (t near 1.9) and +0.014 R after (t near 0.9). The chance of t 2 after costs at that size is about 15%; before costs about 45%. So a 'nothing' here does not refute the effect, and a pass would need an effect about twice the published one.",
+ "what": "Gold's overnight drift (Blose and Gondhalekar 2014; Blose, Gondhalekar and Kort 2018): long spot gold from the COMEX floor close 13:30 New York to the floor open 08:20 the next weekday, every weekday. Stop 1.0 x the 20-session mean daily range (wide on purpose, the coordinator's D80 execution point: cost per R falls with the stop), no target. Read beside it: the same on silver, and the published other half on gold (short 08:20 to 13:30). Control = the same entries with the side by coin flip. Not tried before: cycle 53's session windows were index futures with other edges; no metal time-of-day rule is in the ledger or the off-ledger rows.",
+ "costs": "xmkt.COST_PCT round trip (gold 0.010%, silver 0.035% of price) plus 0.010% of price for each calendar night held (three for Friday's trade), a fixed stand-in for the financing of a long spot position (about 3.65% a year; more than the dollar rate of 2019-21, less than late 2022). Bid bars, market entries and exits.",
+ "rule": {
+  "t_min": 2.0,
+  "t_ctl_min": 2.0,
+  "yrs_min": 3,
+  "t_line": 1.0
+ },
+ "pass_rule": "THREE counted rows, off the ledger. ONE primary: gold night long. 'Small, a usable side rule' only if ALL hold: net R above zero with a date-clustered t of at least 2.0; beats the coin-flip side at the same entries at t 2.0; positive at twice the costs (financing doubled too); positive in at least 3 of 4 years. If that fails but net R is above zero with t of at least 1.0: 'in line with the published effect, not provable on four years' (no candidate, nothing follows without the coordinator). Otherwise 'nothing'. No gate 1 pass or candidate can come from this run; if 'small', the lane reports to the coordinator and the reviewer, who decide whether it takes a confirmatory slot and a 2016-18 look (bars on file, cut off by the builder, never read). The secondaries can pass nothing; one that meets the primary's four conditions is a LEAD for one pre-registered follow-up. A row at t -2 or lower is reported as it is; its mirror is selected after the fact. No slicing by year, weekday, month or volatility unless 'small' or a lead, and then each slice is a counted try.",
+ "rows": [
+  {
+   "role": "primary",
+   "name": "gold: long 13:30 to 08:20 the next weekday [ICT-concept rule, not an ICT model, no fidelity count]",
+   "query": "sym == 'XAUUSD' and type == 'night'"
+  },
+  {
+   "role": "secondary",
+   "name": "silver: long 13:30 to 08:20 the next weekday [ICT-concept rule, not an ICT model, no fidelity count]",
+   "query": "sym == 'XAGUSD' and type == 'night'"
+  },
+  {
+   "role": "secondary",
+   "name": "gold: short 08:20 to 13:30 [ICT-concept rule, not an ICT model, no fidelity count]",
+   "query": "sym == 'XAUUSD' and type == 'day'"
+  }
+ ]
+}

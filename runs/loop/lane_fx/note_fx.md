@@ -45,3 +45,20 @@ D72 rules tried +4. Looks 3 of 5; 2023-26 untouched.
 - Costs of 0.03 to 0.04 R a trade rule out anything that trades every window of every day for under a basis point.
   The next rule should trade less often for more: for example gold's overnight-against-London-hours drift (one trade
   a day; Blose, Gondhalekar, Kort 2018) or a rule conditioned on a large prior move.
+
+## Cycle F2 (DF2): gold's overnight drift. PRE-REGISTERED, NEVER SCORED, dropped on the reviewer's advice
+
+Pre-registered at 73d1c2e (`fx_goldnight.py`, batch `f02_goldnight.json`, track D72). No mean and no sign of any real
+row was seen: only counts, spreads and the coin-flip gate. It adds 0 to the shared count, which stays 1,428.
+Why dropped (reviewer part 7, 2026-12-03 06:50 UTC, and my own power line): one trade a day on gold has a standard
+error of 2.06 basis points over 2019-22; the published size is about 4 bp a night, about 2 bp after a 1 bp round trip
+and 1 bp a night of financing, so the expected result was t about 0.9 and the chance of t 2 about 15%. "Nothing" would
+not have shown the drift is absent and a pass would more likely have been luck. It does not qualify as a confirmatory
+rule under the coordinator's D80 (80% power needed). The code and batch stay in the repo unscored; scoring it later
+needs the coordinator to overrule and the reviewer to review the builder first.
+
+## Rule for every later cycle on this lane (reviewer part 7)
+Write the power line BEFORE building: published effect net of our costs, over the standard error the data can give.
+Build only at about 50% power or more for a D72 row, 80% for a confirmatory one. Ideas that pool many independent
+bets (all 11 markets, or many trades a day) are the ones that can clear it; F1 shows the other side of that: trading
+every window pays 0.036 R of costs a trade, which a sub-basis-point effect cannot carry.
