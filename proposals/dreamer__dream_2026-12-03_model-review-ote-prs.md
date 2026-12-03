@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-03 02:22:10Z; target: dream_2026-12-03_model-review-ote-prs.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPWy7YXghXkV8P7Y8k17Rksi; status: open -->
+<!-- proposal by dreamer at 2026-12-03 02:22:10Z; target: dream_2026-12-03_model-review-ote-prs.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPWy7YXghXkV8P7Y8k17Rksi; status: closed (R27 applied 2026-12-03; F1 to F3 are the coordinator's) -->
 # Dream report, on-resolve: "Review the OTE Pattern Recognition Series" (2026-12-03 02:24 UTC)
 | ID | Priority | File | What | Uplift |
 |---|---|---|---|---|

@@ -501,3 +501,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v495 | 2026-12-03 02:22:54Z | Run memory curator, part 7 | status.md | edit | OTE series review; all ten series reviewed | PR #202 | 50f7683e9e -> 775835ded8 |
 | v496 | 2026-12-03 02:22:55Z | Run memory curator, part 7 | INDEX.md | edit | re-save INDEX.md from the live index mirror | coordinator mirror | 9772d7050d -> 9d97fbc7b3 |
 | v497 | 2026-12-03 02:22:55Z | Run memory curator, part 7 | proposals/dreamer__results.md | edit | mark merged (R27 applied 2026-12-03) | curator pass 2026-12-03 part 7 | c7c9114abe -> bde3093e0d |
+| v498 | 2026-12-03 02:23:00Z | Run memory curator, part 7 | proposals/dreamer__dream_2026-12-03_model-review-ote-prs.md | edit | mark closed (R27 applied 2026-12-03; F1 to F3 are the coordinator's) | curator pass 2026-12-03 part 7 | e3d0557ecf -> 61783d564d |
