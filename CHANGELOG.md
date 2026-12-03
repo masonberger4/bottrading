@@ -959,3 +959,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v953 | 2026-12-03 21:32:28Z | Run memory curator, part 16 | INDEX.md | edit | re-save INDEX.md from the live index mirror | coordinator mirror | bb3cf90497 -> 654e96a1a5 |
 | v954 | 2026-12-03 21:32:30Z | Run memory curator, part 16 | proposals/check-crypto-leads-on-sealed-years__results.md | edit | mark proposal merged | curator pass 2026-12-03 part 16 | 5dc9927b2e -> 20485a26ce |
 | v955 | 2026-12-03 21:32:37Z | Run memory curator, part 16 | proposals/check-crypto-leads-on-sealed-years__lessons.md | edit | mark proposal merged | curator pass 2026-12-03 part 16 | 171c4608e0 -> f896be0b4c |
+| v956 | 2026-12-03 21:32:57Z | test-closed-end-fund-discount-strategies | proposals/test-closed-end-fund-discount-strategies__results.md | proposal | CEF lane result (PR #373 merged) | https://github.com/masonberger4/bottrading/pull/373 | ABSENT -> 58072868b6 |
