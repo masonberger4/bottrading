@@ -395,3 +395,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v389 | 2026-12-03 00:39:07Z | Run memory curator, part 6 | proposals/dreamer__dream_2026-12-03_plan-parallel-loops-and-loop-part-6.md | edit | mark closed (D5, R14, T7 applied 2026-12-03) | curator pass 2026-12-03 part 6 | d48531103e -> 36c6a51991 |
 | v390 | 2026-12-03 00:39:08Z | Run memory curator, part 6 | proposals/dreamer__dream_2026-12-03_curator-part-5.md | edit | mark closed (no proposals) | curator pass 2026-12-03 part 6 | bdcb0555a1 -> cdac597574 |
 | v391 | 2026-12-03 00:39:25Z | Run memory curator, part 6 | decisions.md | edit | Mase deletion rule 2026-12-03 00:38 UTC (digest 23) | cmsg_01FAHERC1Lsrg2bYtrKuRHmPHjvTAMHKhuyWs3tFmB5q9h | 10356364ba -> bc90bf3063 |
+| v392 | 2026-12-03 00:39:29Z | Run memory curator, part 6 | status.md | edit | deletion rule | digest item 23 | 6dca501ebc -> 43015e2fd9 |
