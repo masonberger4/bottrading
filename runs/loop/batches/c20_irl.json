@@ -92,7 +92,8 @@
    "parent": "H0278",
    "needs": "60m external to internal: swing high / low swept and reclaimed, target the nearest untapped gap",
    "query": "tf == '60m' and type == 'e2i' and risk_a_pct >= 0.08 and pd20_disc == 1",
-   "outcome": "r_a"
+   "outcome": "r_a",
+   "skipped": "base '60m external to internal: swing high / low swept and reclaimed, target the nearest untapped gap' loses and does not beat random levels, or loses more than a layer can add"
   }
  ]
 }

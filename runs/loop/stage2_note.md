@@ -578,3 +578,37 @@ Pass rule NOT met by any row: nothing is positive after costs except the quiet 1
 condition beats its base's other trades at t 2. The one consistent pattern is negative: fading into an array is WORSE
 when volume is high (spike, busier market, heavy day: t against the rest -1.8 to -3.0). Avoiding high volume does not
 make the base profitable; it only loses less.
+
+## Cycle 20 (2026-12-03): internal to external liquidity and back (table `irl`, D37)
+Mase 2026-12-02 23:53 UTC. Batch `c20_irl.json`: 12 written, 11 run, 1 layer skipped. N = 380, bar 3.82. Every row
+needs a stop of at least 0.08% of price. Trade A, flat 16:00. Control = the mirrored trade.
+
+| id | event | trades | R after costs | t | vs mirrored | mk | yr | 2x costs | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|---|
+| H0272 | 15m gap tapped, target the swing high / low beyond | 6,767 | +0.027 | 1.3 | 5.6 | 2/3 | 4/4 | -0.007 | +$180k | $78k |
+| H0273 | PLACEBO the same at a made-up gap | 3,272 | -0.067 | -1.8 | -0.1 | 0/3 | 0/4 | -0.102 | -$221k | $248k |
+| H0274 | 15m swing swept and reclaimed, target the nearest untapped gap | 6,317 | +0.018 | 0.6 | 2.0 | 3/3 | 2/4 | -0.016 | +$117k | $148k |
+| H0275 | PLACEBO the same after a made-up level | 6,927 | -0.028 | -0.8 | 0.4 | 0/3 | 1/4 | -0.061 | -$191k | $369k |
+| H0276 | 60m gap tapped, target the swing beyond | 3,165 | +0.020 | 0.7 | 2.9 | 3/3 | 3/4 | -0.007 | +$65k | $90k |
+| H0277 | PLACEBO the same at a made-up gap | 1,642 | -0.024 | -0.5 | 0.0 | 1/3 | 1/4 | -0.051 | -$39k | $117k |
+| H0278 | 60m swing swept and reclaimed, target the nearest gap | 1,294 | -0.038 | -0.6 | -0.4 | 1/3 | 1/4 | -0.070 | -$49k | $104k |
+| H0279 | PLACEBO the same after a made-up level | 1,182 | -0.048 | -0.6 | 0.2 | 1/3 | 2/4 | -0.079 | -$56k | $114k |
+| H0280 | H0272 + discount / premium of the 20-day range | 3,194 | +0.002 | 0.1 | 4.9 | 2/3 | 3/4 | -0.032 | +$6k | $116k |
+| H0281 | H0274 + discount / premium of the 20-day range | 3,407 | -0.039 | -1.0 | 1.3 | 0/3 | 1/4 | -0.073 | -$133k | $207k |
+| H0282 | H0276 + discount / premium of the 20-day range | 1,401 | -0.000 | 0.0 | 2.1 | 1/3 | 3/4 | -0.028 | -$0k | $90k |
+
+Pass rule NOT met: no row reaches t 2 after costs, and every row is negative at twice the costs.
+- The direction of the idea is right more often than not: three of the four real events are slightly positive, each
+  beats its placebo (15m gap tap: +0.027 against -0.067 R) and the gap tap beats the mirrored trade clearly (t 5.6 on
+  15m, 2.9 on 60m). But the size is +0.02 to +0.03 R a trade, which is the costs again: not provable on 2019-22 (about
+  0.08 R would be needed on these counts) and gone if costs double.
+- Discount / premium of the 20-day range makes every base worse (t against the rest -0.5 to -2.1), as in cycle 2.
+- The i2e placebo fills less often and later than the real gap, so that comparison is rough.
+
+## What cycle 21 starts from
+- Cycles 15 to 20 (60 tries): macro windows, SMT as the event, OTE retracements (day and swing), volatility regime,
+  volume, internal / external liquidity. 0 pass, 0 kept. H0188 failed its 2016-18 look (looks 2 of 5).
+- The only thing left standing is small: the 15m gap tap aimed at the swing beyond (H0272, +0.027 R, 4/4 years). One
+  reasoned follow-up, not a slice hunt: the same event where the stop is wide enough that costs are a small share
+  (risk_a_pct >= 0.15), and the 5m / 240m neighbours, each with its placebo. Write the pass rule first.
+- Mase's models not yet run as events: OTE on a chosen dealing range (session or week) rather than every leg.
