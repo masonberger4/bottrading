@@ -1,0 +1,66 @@
+{
+ "cycle": 23,
+ "stage": 2,
+ "table": "htft",
+ "plant_share": 0.1,
+ "written": "2026-12-03, before any result was seen",
+ "pass_rule": "Written before any result. A row passes only if it is positive after costs with t >= 2, positive at twice the costs, on 3/3 markets and at least 3/4 years, beats the mirrored trade at t >= 2, AND is at least 0.03 R better than its shuffled-distance placebo (a target is only a distance, so the placebo is the real test of the gap's location). If real and placebo are alike, higher-timeframe gaps are not better targets than a random distance of the same size. Power: 21,000 to 80,000 trades a row, so an edge of 0.05 R would show at t 2 or more; every row can reach the bar. A look outside 2019-22 would be asked for only on a gate 1 pass or a keep that meets this whole rule. No parents, no 'needs'.",
+ "hypotheses": [
+  {
+   "name": "15m gap / inversion / breaker touch, target the nearest untapped 60m gap ahead",
+   "source": "ICT: the draw on liquidity is the nearest untapped higher-timeframe imbalance (missing_concepts.md item 2: untouched 1-hour / 4-hour gaps as targets)",
+   "parent": "",
+   "query": "tf == '15m' and type == 'g60'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "PLACEBO 15m touch, 60m target distances shuffled",
+   "source": "placebo: the same entries with the target distances shuffled, so the target is not at the gap; should NOT do as well if the gap's location matters",
+   "parent": "",
+   "query": "tf == '15m' and type == 'g60_pl'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "15m gap / inversion / breaker touch, target the nearest untapped 240m gap ahead",
+   "source": "ICT: the draw on liquidity is the nearest untapped higher-timeframe imbalance (missing_concepts.md item 2: untouched 1-hour / 4-hour gaps as targets)",
+   "parent": "",
+   "query": "tf == '15m' and type == 'g240'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "PLACEBO 15m touch, 240m target distances shuffled",
+   "source": "placebo: the same entries with the target distances shuffled, so the target is not at the gap; should NOT do as well if the gap's location matters",
+   "parent": "",
+   "query": "tf == '15m' and type == 'g240_pl'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "5m gap / inversion / breaker touch, target the nearest untapped 60m gap ahead",
+   "source": "ICT: the draw on liquidity is the nearest untapped higher-timeframe imbalance (missing_concepts.md item 2: untouched 1-hour / 4-hour gaps as targets)",
+   "parent": "",
+   "query": "tf == '5m' and type == 'g60'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "PLACEBO 5m touch, 60m target distances shuffled",
+   "source": "placebo: the same entries with the target distances shuffled, so the target is not at the gap; should NOT do as well if the gap's location matters",
+   "parent": "",
+   "query": "tf == '5m' and type == 'g60_pl'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "5m gap / inversion / breaker touch, target the nearest untapped 240m gap ahead",
+   "source": "ICT: the draw on liquidity is the nearest untapped higher-timeframe imbalance (missing_concepts.md item 2: untouched 1-hour / 4-hour gaps as targets)",
+   "parent": "",
+   "query": "tf == '5m' and type == 'g240'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "PLACEBO 5m touch, 240m target distances shuffled",
+   "source": "placebo: the same entries with the target distances shuffled, so the target is not at the gap; should NOT do as well if the gap's location matters",
+   "parent": "",
+   "query": "tf == '5m' and type == 'g240_pl'",
+   "outcome": "r_a"
+  }
+ ]
+}

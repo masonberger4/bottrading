@@ -40,7 +40,7 @@ import events as E  # noqa: E402
 OUT = E.OUT.parent / "irl"
 DAY = 1380
 TFS = {"15m": (15, DAY), "60m": (60, 3 * DAY)}
-TFS2 = {"5m": (5, DAY), "240m": (240, 5 * DAY)}             # cycle 21 (D39): H0272's neighbours, written to .../loop/irl2
+TFS2 = {"5m": (5, DAY), "240m": (240, 5 * DAY)}             # cycle 21 (D42): H0272's neighbours, written to .../loop/irl2
 OUT2 = E.OUT.parent / "irl2"
 RR_MIN, RR_MAX = 0.5, 6.0
 RECLAIM = 30

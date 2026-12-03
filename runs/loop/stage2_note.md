@@ -647,3 +647,28 @@ Pass rule NOT met by any row (none reaches t 2 after costs).
 ## What cycle 23 starts from
 - Mase's remaining model: OTE (61.8 to 78.6%) on a chosen dealing range (the session's or the week's range) with the
   exit at the range's other end, instead of every leg (cycle 17).
+
+## Cycle 23 (2026-12-03): higher-timeframe gaps as the target (table `htft`, D44)
+Batch `c23_htf_target.json`: 8 run, 0 pass, 0 kept. N = 402, bar 3.84. Entry = first touch of a 5m / 15m gap, inversion
+or breaker, stop 0.20%, target = the nearest untapped 60m / 240m gap ahead (0.5 to 6 R away), flat 16:00.
+
+| id | event | trades | R after costs | t | vs mirrored | mk | yr | 2x costs | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|---|
+| H0297 | 15m touch, target the 60m gap ahead | 27,937 | +0.002 | 0.1 | 1.4 | 2/3 | 1/4 | -0.021 | +$50k | $800k |
+| H0298 | PLACEBO distances shuffled | 27,937 | +0.001 | 0.0 | 1.6 | 1/3 | 1/4 | -0.022 | +$16k | $601k |
+| H0299 | 15m touch, target the 240m gap ahead | 21,073 | -0.003 | -0.1 | 0.3 | 1/3 | 2/4 | -0.026 | -$66k | $819k |
+| H0300 | PLACEBO distances shuffled | 21,073 | -0.002 | -0.1 | 0.3 | 1/3 | 1/4 | -0.024 | -$32k | $629k |
+| H0301 | 5m touch, target the 60m gap ahead | 79,745 | -0.010 | -0.6 | 0.9 | 0/3 | 1/4 | -0.033 | -$784k | $2.00M |
+| H0302 | PLACEBO distances shuffled | 79,745 | -0.013 | -0.9 | 0.6 | 0/3 | 1/4 | -0.035 | -$999k | $1.92M |
+| H0303 | 5m touch, target the 240m gap ahead | 59,517 | -0.004 | -0.2 | 0.5 | 1/3 | 2/4 | -0.027 | -$235k | $1.74M |
+| H0304 | PLACEBO distances shuffled | 59,517 | -0.002 | -0.1 | 0.4 | 1/3 | 1/4 | -0.025 | -$130k | $1.45M |
+
+Pass rule NOT met. Every real row is within 0.003 R of its placebo: aiming at the higher-timeframe gap is no better
+than aiming the same distance away at nothing. All rows are flat to slightly negative after costs. Family closed.
+
+OTE on a named dealing range (table `oter`, 6 ranges) was built but NOT run: the planted control fails on it (too few
+independent trades). Batch parked as `cXX_ote_range_not_run.json`; Mase was asked whether to run it labelled low power.
+
+## What cycle 24 starts from
+- Mase 2026-12-03 00:25 UTC: layer everything at once (PD array, entry, exit, day of week, bias) instead of asking each
+  layer for a gain before the next. Design a whole-stack cycle that keeps the multiple-testing count honest.
