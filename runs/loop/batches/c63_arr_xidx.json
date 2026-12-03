@@ -1,0 +1,39 @@
+{
+ "cycle": 63,
+ "stage": 2,
+ "table": "arr_xidx",
+ "design": "D87",
+ "track": "D72 (ICT-concept), one off-ledger cross-market primary; no confirmatory slot (reviewer part 8, 2026-12-03 07:45 UTC)",
+ "hypotheses": [],
+ "markets": [
+  "GRXEUR",
+  "UKXGBP",
+  "JPXJPY",
+  "FRXEUR",
+  "AUXAUD"
+ ],
+ "dropped": {
+  "ETXEUR": "file ends 2019-02-01 (23 days of 2019-22), left out before anything else",
+  "HKXHKD": "INCLUSION: median day 615 of 840 bars (73.2%), needs 756; results/c63_arr_xidx_datacheck.txt, commit e8028b3, before any table"
+ },
+ "period": [
+  "2019-01-10",
+  "2022-12-30"
+ ],
+ "label": "SIGNAL CHECK, NOT AN EDGE (the coordinator's 07:25 UTC terms for cycle 62's check, moved to other instruments). Other instruments, the SAME years as the discovery sample: not out of sample in time. H0065 (ES / NQ / YM 2019-22, gap to random levels +0.047 R, t 4.2) was itself chosen after stage 1 promoted these three array types.",
+ "written": "2026-12-03 07:53 UTC, after the data check (e8028b3), the statistic fix (c821a1e) and the build, and before any mean or sign of any row of these tables was seen: only `build`'s row counts, `counts` and `power` (counts and standard errors) were printed.",
+ "what": "H0065's query unchanged, type in ('breaker', 'ifvg', 'fvg') and tf == '15m', outcome r_b, on events.build with only E.load swapped (arr_xidx.build_from): first touch 02:00-15:30 New York, limit at the near edge, stop 0.20% of the CFD's own price, target 2R, flat at the day's last bar at or before 15:59 New York. Real arrays against their own random-level control rows (the same array moved 1.5 to 4 heights to a price with no array). Bars 2019-01-01 to 2022-12-31 only; 2016-18 is never built for any market. Everything fixed is in arr_xidx.py's docstring.",
+ "costs": "xmkt.COST_PCT (D48) as R of the 0.20% stop: GRXEUR 0.04, UKXGBP 0.06, FRXEUR 0.06, AUXAUD 0.10, JPXJPY 0.125 R. Bid quotes: a buy limit fills a spread early and a short's stop is lenient; both hit real and control rows alike, so only the market-matched gap is read. Longs and shorts are printed apart.",
+ "counts": "real 109,269, control 100,253 scored rows, 1,029 dates; control rows per real row AUXAUD 0.869, FRXEUR 0.886, GRXEUR 0.935, JPXJPY 0.905, UKXGBP 0.977.",
+ "power": "1 R = 20 bp of the traded price (CFD quotes are not back-adjusted). se of gap_mk 0.0090 R = 0.18 bp; se of gap_mm 0.0068 R = 0.14 bp (cover 1.000). t 2.0 needs gap_mk 0.0181 R (0.36 bp) and gap_mm 0.0136 R (0.27 bp). At the futures gap +0.047 R (0.94 bp): each t line 100%; with the size line (0.0235 R) about 99%; per-market se 0.014 to 0.016 R, so 4 of 5 markets and both halves cost little. At half the futures gap (+0.0235 R): t_vs_ctrl_mk 73%, t_vs_ctrl_mm 93%, but the size line is then a coin flip, so HOLDS about 45%. The reviewer's floor (50% at +0.047 R) is met. TRADEABLE: expected to FAIL (costs 0.04 to 0.125 R against a futures result before costs of about 0.03 R); its power is not claimed.",
+ "rule": {
+  "t_ctl_min": 2.0,
+  "gap_min": 0.0235,
+  "mkts_min": 4,
+  "t_fail_below": 1.0,
+  "t_min": 2.0
+ },
+ "pass_rule": "The signal HOLDS on these markets only if the primary row (five markets pooled, one cluster a trading date, arr_xidx.matched_mkt) meets all five: (1) t_vs_ctrl_mk >= 2.0 (real minus the control re-weighted to the real rows' market shares); (2) t_vs_ctrl_mm >= 2.0 (control re-weighted to market, 30-minute bucket and age band); (3) size: gap_mk and gap_mm are each at least 0.0235 R, half the futures gap; (4) gap_mm is positive on at least 4 of the 5 markets; (5) gap_mm is positive in 2019-20 and in 2021-22. It DOES NOT HOLD if gap_mk is zero or less or t_vs_ctrl_mk is under 1.0. Anything between is INCONCLUSIVE and treated as not holding. The stock gates.evaluate figures (t_vs_ctrl, t_vs_ctrl_m), the mean of the per-market gaps and the longs / shorts rows are printed and decide nothing. Second line, TRADEABLE: HOLDS and net R above zero at a day-clustered t of 2.0 and positive at twice the costs and net R positive on at least 4 of the 5 markets.",
+ "leads_to": "HOLDS: reported to the coordinator and the reviewer as 'the 15-minute arrays beat random levels on five other stock indices in the same years; a repeat across instruments, not across time, and not a trade after costs'. It makes no candidate and justifies no look by itself; its one use is as an argument for a sample that is independent in time (true ES / NQ / YM futures before 2016, a purchase that is Mase's decision). DOES NOT HOLD or INCONCLUSIVE: the futures gap is not carried to other instruments; the array base is not taken to other markets, hours, stops, timeframes, array types or market subsets again, and these tables are read no further. TRADEABLE YES (not expected): told to the coordinator and the reviewer only; nothing follows without the coordinator's decision and the reviewer's ruling on whether a 2016-18 build of these CFDs is a look. No slicing in any case. Looks stay 3 of 5.",
+ "count": "one off-ledger primary: off-ledger rows 15 -> 16, shared count 1,437 -> 1,438, ledger N unchanged at 1,418, D72 rules tried +1."
+}
