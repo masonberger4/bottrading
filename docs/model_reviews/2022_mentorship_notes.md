@@ -218,3 +218,23 @@ About 70 of the 124 minutes are talk with no rule content (mindset, leverage in 
 - [103-104] 1m entry (the YouTube model): run above a short-term high = shift; gap; "three consecutive down-close candles, that's your order block ... with a fair value gap, buy it there"; retest; another entry when price trades back to the midnight open and into another gap's midpoint.
 - [107-108] A second entry at the 09:30 equities open: the run after 09:30 gives an optimal trade entry.
 - [109] Invalidation of the call: "if it doesn't do that and it starts to trade lower I'm not chasing it".
+
+## Ep 20 (Q6GFu8-Z4rY, 18 min) London-session forex example, Thu 21 Apr 2022. DXY and EURUSD. 15m / 2m / 5m. Read in full.
+- [03] Scope: "this is not the model ... not an addition to the model", it answers requests for a London example.
+- [08, 12] London open kill zone "two o'clock in the morning to five o'clock in the morning New York local time"; it made the DXY low and the EURUSD high of the day.
+- [09-10] Inter-market check (forex only): EURUSD ran above the PREVIOUS WEEK'S HIGH at the same moment DXY reached the level he had named as a buy; that makes the euro breakout "a false breakout".
+- [12-13] WHICH SWING COUNTS FOR THE SHIFT: not the nearest low. "The fair value gap forms right here on this candle; once that candle closes the very next candle ... opens essentially right at that low, so it hasn't really moved away, hasn't really shown me ... displacement." The shift is the break of the low that price reaches by an "energetic" move AWAY from the gap.
+- [13-14] ORDER TIMING: the limit "is not going to be placed in the marketplace ... any time in here because it has to move away from the fair value gap" first. Price went lower before returning: "we wait, we don't chase it ... the kill zone for London open is still open".
+- [14] Entry: limit at the gap candle's high (the near edge), "maybe one pipette, maybe half a pip or maybe a full pip above". Stop above the high (12 pips). Drawdown about 5 pips.
+- [15] Risk: 1% maximum, "preferably ... half of one percent or maybe a quarter".
+- [17] TARGET: "a Fibonacci run from the low ... the most energetic [low] starting this price run, that would be your parent price leg; 50% ... would be your first target; if you're going to hold for the full day" the imbalance below it.
+
+## Ep 23 (TV9TfwHXuqs, 16 min) MNQ on FOMC day, Wed 4 May 2022, recorded live from about 14:05. 1m. Read in full.
+- [00-02] After the 14:00 release he "waited a few minutes for it to do its initial shakeout". FOMC, like NFP: "an initial leg, then another leg, then like a fake-out leg and then a real setup comes."
+- [02-04] Short scalp inside the drop: stop "at the high of the most recent [up] candle to the left".
+- [04-05] VOCABULARY: SWEEP = "goes above or below a low or high ... a little bit and then ... reverse" back into the range; RUN = "runs right over top of it and it just doesn't look back" (continuation).
+- [08-09, 11] Sequence called in advance: drop from the 14:00 high to a fair value gap sitting BELOW 50% of the range (measured from the 14:00 high down to the first low), "usually around 2:30 it finished its initial leg", then the real move the other way through Tuesday's high.
+- [08, 12-13] Target by projection: range = 14:00 high to the post-14:30 low, projected up. Anchors: "usually I'll use the highest open or close and the lowest open or close ... when it's not expected to have a whole lot of volatility; because it's FOMC ... the extreme of the ranges should be considered ... I'm going to use the wicks."
+- [10, 14-15] Eight setups counted in the afternoon; the run before 14:00 is "a gambler's setup". Any one of them can be a student's model.
+- [15] "I don't want you thinking this is an invitation for you to try to trade FOMC or ... non-farm payroll ... extremely risky."
+- [16] In the up move "all down-close candles should be supporting price".
