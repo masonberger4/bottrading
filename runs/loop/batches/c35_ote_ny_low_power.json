@@ -1,0 +1,54 @@
+{
+ "cycle": 35,
+ "stage": 2,
+ "table": "ote_ny",
+ "plant_share": 0.75,
+ "low_power": true,
+ "design": "D58",
+ "written": "2026-12-03 03:22 UTC, before any mean of any outcome on this table was seen (only ote_ny.py --power: counts, form counts, costs and standard errors; and the planted / random control on r_b)",
+ "pass_rule": "LOW POWER (D45): the planted control fails on this table (t 3.57 against a bar of 4.12 at plant_share 0.75; random levels t -0.70), so no row can be a pass or a keep and no look outside 2019-22 follows; each row ends as 'small' or 'nothing'. The model row (1) is 'small, not provable' only if it is positive after costs with t >= 2, positive at twice the costs, on 3/3 markets and at least 3/4 years, beats its mirrored trade at t >= 2, AND is at least 0.05 R better than each of its three placebos (the late window, the 50% limit, the 38.2% limit); otherwise 'nothing'. Rows 2 and 3 are the exit switches on the same fills. Fills are a tick through the level (D46). POWER (real rows 2019-22, ES + NQ + YM): model row 2,436 fills on 870 dates (form A 1,410, form B 1,026), median cost 0.037 R, standard error r_i 0.049 R, r_a 0.029, r_j 0.051: an edge of 0.05 R gives t 1.0, nothing under about 0.20 R can reach the counted bar. Late placebo 1,786 fills (se 0.054), 50% 2,682 (0.043), 38.2% 2,867 (0.038). 6 counted tries. The same builder on six other markets is batch c36, scored separately.",
+ "hypotheses": [
+  {
+   "name": "New York OTE in ICT's order: 61.8% limit filled 08:30-11:00, scale-out at the projections (r_i)",
+   "source": "ICT OTE Pattern Recognition series (docs/model_reviews/ote_pattern_recognition.md sections 3a-3i, proposal P1): previous day's high / low, a displacement leg, a 62% limit filled 08:30-11:00 New York, stop beyond the origin, partials at the -0.5 / -1 / -1.5 / -2 projections. Mase 2026-12-02 23:50 UTC: the 61.8% retracement is a very important entry model.",
+   "parent": "",
+   "query": "tf == 'ny' and type == 'f618'",
+   "outcome": "r_i"
+  },
+  {
+   "name": "New York OTE, same fills, all out at the leg's end (r_a)",
+   "source": "ICT OTE Pattern Recognition series (docs/model_reviews/ote_pattern_recognition.md sections 3a-3i, proposal P1): previous day's high / low, a displacement leg, a 62% limit filled 08:30-11:00 New York, stop beyond the origin, partials at the -0.5 / -1 / -1.5 / -2 projections. Mase 2026-12-02 23:50 UTC: the 61.8% retracement is a very important entry model.",
+   "parent": "",
+   "query": "tf == 'ny' and type == 'f618'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "New York OTE, same fills, stop to half risk then entry (r_j)",
+   "source": "ICT OTE Pattern Recognition series (docs/model_reviews/ote_pattern_recognition.md sections 3a-3i, proposal P1): previous day's high / low, a displacement leg, a 62% limit filled 08:30-11:00 New York, stop beyond the origin, partials at the -0.5 / -1 / -1.5 / -2 projections. Mase 2026-12-02 23:50 UTC: the 61.8% retracement is a very important entry model.",
+   "parent": "",
+   "query": "tf == 'ny' and type == 'f618'",
+   "outcome": "r_j"
+  },
+  {
+   "name": "PLACEBO New York OTE filled 11:00-13:30 (r_i)",
+   "source": "placebo: ICT says after 11:00 it 'is something other than what I'm teaching here' (V1 33:18); should NOT do as well if the window matters",
+   "parent": "",
+   "query": "tf == 'late' and type == 'f618'",
+   "outcome": "r_i"
+  },
+  {
+   "name": "PLACEBO New York OTE, limit at 50% (r_i)",
+   "source": "placebo: ICT says 62% is the entry; should NOT do as well if the level matters",
+   "parent": "",
+   "query": "tf == 'ny' and type == 'f500'",
+   "outcome": "r_i"
+  },
+  {
+   "name": "PLACEBO New York OTE, limit at 38.2% (r_i)",
+   "source": "placebo: ICT says 62% is the entry; should NOT do as well if the level matters",
+   "parent": "",
+   "query": "tf == 'ny' and type == 'f382'",
+   "outcome": "r_i"
+  }
+ ]
+}
