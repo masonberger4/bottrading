@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-03 05:01:21Z; target: dream_2026-12-03_dxy-with-stocks.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPX84mzqCQSgCBHbRop3SJzo; status: open -->
+<!-- proposal by dreamer at 2026-12-03 05:01:21Z; target: dream_2026-12-03_dxy-with-stocks.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPX84mzqCQSgCBHbRop3SJzo; status: closed (R37 applied 2026-12-03; F1 done by PR #233; F2, F3 are the coordinator's) -->
 # Dream report, on-resolve: "Find what ICT says about DXY moving with stocks" (2026-12-03 05:03 UTC)
 | ID | Priority | File | What | Uplift |
 |---|---|---|---|---|
