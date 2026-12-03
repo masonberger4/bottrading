@@ -416,3 +416,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v410 | 2026-12-03 01:28:20Z | Run memory curator, part 6 | proposals/dreamer__results.md | edit | mark merged (R16 applied 2026-12-03) | curator pass 2026-12-03 part 6 | 4f0c7e8f63 -> 946e418d61 |
 | v411 | 2026-12-03 01:28:23Z | Run memory curator, part 6 | proposals/dreamer__data.md | edit | mark merged (S5 applied 2026-12-03) | curator pass 2026-12-03 part 6 | 2bdc2c13ab -> ec8386005c |
 | v412 | 2026-12-03 01:28:25Z | Run memory curator, part 6 | proposals/dreamer__lessons.md | edit | mark merged (L6 applied 2026-12-03) | curator pass 2026-12-03 part 6 | ab5f1f5e5c -> 41d77f65a3 |
+| v413 | 2026-12-03 01:28:25Z | Run memory curator, part 6 | proposals/dreamer__dream_2026-12-03_loop-part-8.md | edit | mark closed (R16, S5, L6 applied 2026-12-03; looks delegation is in decisions.md digest item 22, v398) | curator pass 2026-12-03 part 6 | 1845b00e84 -> 3fcc836ba5 |

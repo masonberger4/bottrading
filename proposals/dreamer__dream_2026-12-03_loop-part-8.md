@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-03 01:27:20Z; target: dream_2026-12-03_loop-part-8.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPGGE3fTV1hqDP6q9RzUC4MP; status: open -->
+<!-- proposal by dreamer at 2026-12-03 01:27:20Z; target: dream_2026-12-03_loop-part-8.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPGGE3fTV1hqDP6q9RzUC4MP; status: closed (R16, S5, L6 applied 2026-12-03; looks delegation is in decisions.md digest item 22, v398) -->
 # Dream report, on-resolve: "Run the strategy-improvement loop, part 8" (2026-12-03 01:32 UTC)
 | ID | Priority | File | What | Uplift |
 |---|---|---|---|---|
