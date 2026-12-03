@@ -125,3 +125,59 @@ Added after the screen (2026-12-03 06:57 UTC):
   2023-26 stay sealed, looks unchanged. `fx_data_long.py` downloads HistData 2005-15 for the 11 markets into a separate
   folder (histdata_xmkt_2005_15); the 2016-22 tables are not rewritten. The screen is re-run on the longer period and
   goes to the reviewer before any builder.
+
+## F3 screen on the longer choosing period (D83: 2005-15 plus 2019-22), `fx_power3.py --long`, `results/f03_power_long.csv`
+
+Still no mean and no sign of any rule. D83 was confirmed to the reviewer by the coordinator directly (06:59 UTC) with
+three requirements that bind every batch using 2005-15: (1) clock and bar counts per market and year before any
+builder; (2) period costs for 2005-15, fixed before any score; (3) one pooled primary that must also be positive in
+each period on its own. Builders must refuse sealed bars on load: `fx_data_long.load_choose` asserts that no bar dated
+2016-18 or 2023 on is returned.
+
+Data (`fx_data_long.py`; folder /mnt/project-files/mentorship/data/histdata_xmkt_2005_15, 11 files, 430 MB, not on
+GitHub; the 2016-22 tables are untouched): 103 of 121 year-files exist. FX pairs from January 2005 (NZDUSD from
+August 2005), gold from March 2009, silver from May 2009, WTI and Brent from November 2010.
+Bars a year: FX 235k to 372k (thinner 2005-07: USDCAD 235k to 247k, AUDUSD 264k to 280k, NZDUSD 244k to 266k; all
+pairs 365k+ from 2012); gold 346k to 355k from 2010; silver 299k to 347k; WTI 308k to 334k; Brent 271k to 307k.
+Clock: (a) the most volatile minute of the day is 08:30 or 10:00 New York (US releases) in winter AND in summer in
+every year 2005-15 on EURUSD, USDJPY and USDCAD (gold: 08:20 / 08:30, the COMEX open and releases; WTI: 09:00, 14:28
+and 10:30), so the stamps are New York local time with daylight saving, as in 2016-22. (b) Friday's last bar is 16:59
+in both seasons from mid-2007 on; in 2005 to mid-2007 the FX files stop at about 16:29 on Fridays (the feed ends half
+an hour early; the 08:30 check shows the clock itself is right). Windows that end after 16:29 are short of Friday
+bars before mid-2007.
+Costs for 2005-15: ASSUMPTION `fx_data_long.COST_MULT_EARLY = 2.0`: every 2005-15 round trip costs twice
+xmkt.COST_PCT (EURUSD 1.6 bp, gold 2.0 bp, WTI 5.0 bp). HistData is bid-only, so this cannot be measured here, and I
+found no free published spread series for these years; it is a stated assumption for the reviewer to accept or raise.
+
+| candidate | trades | rms bp | cost bp | se indep / high-correlation bp | need 50% / 80% net bp | published gross bp | published net bp | power |
+|---|---|---|---|---|---|---|---|---|
+| 1 intraday momentum, 7 FX pairs | 25,919 | 9.0 | 1.7 | 0.06 / 0.10 | 0.20 / 0.28 | 0.36 | -1.32 | 0% |
+| 1 intraday momentum, gold silver oil | 9,874 | 21.8 | 3.9 | 0.22 / 0.30 | 0.60 / 0.86 | 1.72 | -2.22 | 0% |
+| 1 intraday momentum, gold only | 2,703 | 13.4 | 1.6 | 0.26 | 0.52 / 0.73 | 1.72 | +0.09 | 5% |
+| 2 next day after a daily move over 0.75 mean daily ranges, all 11 | 8,323 | 138 | 2.3 | 1.4 / 2.2 | 4.4 / 6.2 | none found | | not computable |
+| 2 same, over 1.0 mean daily ranges | 4,385 | 148 | 2.3 | 2.3 / 3.0 | 5.9 / 8.4 | none found | | not computable |
+| 3 oil, inventory half hour Wed 10:30-10:59 | 946 | 78 | 4.3 | 2.6 / 3.3 | 6.6 / 9.4 | none usable | | not computable |
+| 3 oil, inventory day Wed 10:30-14:29 | 946 | 147 | 4.3 | 4.9 / 6.6 | 13.3 / 18.8 | none usable | | not computable |
+| 4 gold / silver ratio, one position a day | 2,746 | 129 | 7.3 | 2.5 | 4.9 / 7.0 | none found | | needs net Sharpe 0.6 (50%), 0.86 (80%) |
+| 5 local trading hours, EURUSD GBPUSD USDCHF, 02:00-08:00 | 11,662 | 38 | 1.5 | 0.36 / 0.49 | 0.98 / 1.39 | 3.33 | +1.83 | 96% (2005-15 alone 74%, 2019-22 alone 88%) |
+| 5 same, 08:00-16:00 | 11,662 | 43 | 1.5 | 0.40 / 0.62 | 1.24 / 1.76 | 3.73 | +2.23 | 95% (2005-15 alone 73%, 2019-22 alone 80%) |
+
+("high-correlation" is the scheme called "common" above: one flip a date applied as long or short the dollar to every
+market. It is a high-correlation bound, not strictly the worst case: reviewer part 7.)
+
+Read:
+- Candidates 1 to 4: the longer period does not rescue them. Intraday momentum fails on costs at any sample length.
+  The other three still have no published size to put against the smaller standard errors. None is built.
+- Candidate 5 is new and is the only line that clears 50% (and 80%) at its published size: Breedon and Ranaldo,
+  "Intraday patterns in FX returns and order flow" (SNB working paper 2011-4; Journal of Money, Credit and Banking
+  2013), EBS data 1997 to June 2007, table 2. A currency falls in its own trading hours: EUR/USD -8.4% a year in the
+  European session and +10.0% in the US session at mid quotes; GBP/USD -7.1% / +9.2%; USD/CHF +9.5% / -8.8% (all
+  significant at 1%). After EBS bid-ask costs only EUR/USD stayed profitable (Sharpe 1.3 for the morning short, 0.9 for
+  the afternoon long). Sessions from its table 1: Europe opens 02:00 New York, the US 08:00 to 16:00; the trade is
+  short the European currency against the dollar 02:00-08:00 and long 08:00-16:00. Two trades a pair-day.
+- HONEST OVERLAP, for the reviewer to rule on: F1's `pre_e` window (European open to the ECB fix, long the dollar,
+  2019-22, all 7 pairs, with a stop) is nearly the 02:00-08:00 leg and scored +0.021 R before costs (about 0.6 bp),
+  -0.014 R after. If the effect on these three pairs in 2019-22 is that size, the rule fails after costs and fails
+  requirement 3; the power above is at the PUBLISHED size, as the reviewer's rule asks, and at a third of that size the
+  power is under 1%. The 08:00-16:00 leg, the no-stop form and the three-pair set were not tried. Also 2005 to
+  mid-2007 lies inside the paper's own sample.
