@@ -802,3 +802,54 @@ these funds), the broker question for Mase, and a paper test. Nothing is re-tune
 
 Counts: 24 rows MF0001-MF0024 (shared count +24: 1,573 to 1,597 if no other lane merged between). 2014-18 and
 2023 on untouched for these funds. Nothing bought.
+
+## MF1, the lane's own look at 2014-18 (coordinator's approval 2026-12-03 22:44 UTC; module pushed at 4784255 before the run; run once; outside the five holdout looks)
+Integrity first: the rows rebuilt on the look's path equal the registered run on every open day (difference 1e-16).
+Pass rule written before the run: the judged row positive over bills with Newey-West t >= 1; its alpha over holding
+the funds positive with t >= 1; its mean above the same rule on the ETFs at traded prices.
+RESULT: LOOK PASSED, on all three, with room.
+
+| row (2014-18, 1,258 days) | monthly Sharpe | NW t | % a year over bills | $ a year | drawdown | alpha over holding (t) | by year, % |
+|---|---|---|---|---|---|---|---|
+| Held: the funds, always in | 0.87 | 2.02 | 2.98 | 13,877 | 25,930 | | +4.5, -0.7, +8.6, +6.3, -3.9 |
+| R21, no hold rule (not allowed) | 1.82 | 4.33 | 3.98 | 28,901 | 9,267 | 2.93 (5.06) | +5.0, +1.5, +9.7, +4.4, -0.6 |
+| **R21, hold 30 / block 30 (the look's row)** | **1.35** | **3.26** | 3.04 | 21,532 | 15,504 | 1.74 (3.20) | +3.5, +1.2, +7.0, +3.9, -0.4 |
+| R21, hold 90 | 1.03 | 2.51 | 2.83 | 16,362 | 16,855 | 0.91 (1.79) | +4.5, +1.0, +6.4, +4.1, -1.9 |
+| The look's row, 27 no-load funds only | 1.20 | 2.96 | 2.73 | 19,040 | 15,414 | 1.46 (2.62) | +2.7, +0.9, +7.1, +3.5, -0.5 |
+| Same rule on the ETFs at traded prices, after costs | 0.39 | 0.93 | 0.92 | 6,152 | 29,278 | | +1.8, -0.8, +3.1, +1.5, -1.1 |
+
+Dollars are at the honest size (monthly risk = $1,000 a day). The rule beat the ETF form by 2.12% a year (t 4.28).
+
+Reading it:
+- The rule held up on years it had never seen: the same return as holding the funds (3.0% a year over bills) on
+  about 60% of the risk, one small losing year in five, and the alpha over holding did not fade to nothing
+  (1.74% a year against 2.82% on the judged years; t 3.20).
+- The edge is again the stale NAV: the identical rule on the ETFs made 0.92% (t 0.93).
+- Hold 90 was the best form on the judged years and the weakest here (alpha 0.91%, t 1.79). Had the rule been
+  switched to hold 90 after the first run it would have looked worse now; the registered hold 30 stands.
+- All 13 scored years together: eleven winning years, two losers (2018 -0.4%, 2022 -5.6%). Still not a claim of profit: every
+  figure is on funds that exist today, the size is 3% to 4% a year over bills on money that cannot be levered, and
+  the test that counts for a rule traded by hand through fund companies is whether the orders are accepted.
+
+What a small account can really do (checked today at the source unless marked):
+- Vanguard: no purchase back into a fund for 30 calendar days after selling it, any amount (fund filings). Minimum
+  $3,000 a fund (memory).
+- T. Rowe Price: the same 30-day block after a sale, but trades of $5,000 or less are exempt (fund filings).
+  Minimum $2,500 a fund (memory).
+- Fidelity's own funds: a round trip is a sale inside 30 days of the purchase; two in one fund in 90 days block
+  that fund for 85 days (fund filings). No minimum (FFRHX shows $0). At a Fidelity brokerage account, other
+  families' no-fee funds cost $49.95 when sold inside 60 days; Fidelity's own funds are exempt (Fidelity fee page).
+- Schwab: $49.95 on a no-fee fund sold after 90 days or less (Schwab pricing page).
+- Fund redemption fees (1% to 2% inside 30 to 90 days) were common until about 2016-19; whether any of the 27 funds
+  still has one was NOT checked fund by fund. The fee row shows what one does: it removes the edge.
+- So the registered rule (hold more than 30 days, no re-purchase for 30) is inside the stated rules at Vanguard,
+  T. Rowe Price and Fidelity for their own funds. Fidelity's seven (SPHIX, FAGIX, FHIFX high-yield; FFRHX loans;
+  FTABX, FHIGX munis; FNMIX emerging debt) cover all four groups with no minimum; that subset was not scored.
+- Every prospectus also lets the fund refuse any buyer it judges a frequent trader, whatever the stated rule.
+  About 3.5 round trips a fund a year is light, but only real orders show whether it is accepted.
+
+What the look's written rule earns: a forward paper test on the no-load funds and the broker question for Mase.
+2023 on stays sealed for one last check before money.
+
+Counts: 6 look rows ML0001-ML0006 (look rows are not counted). 2014-18 is now SPENT for these funds; 2023 on
+untouched. Nothing bought.
