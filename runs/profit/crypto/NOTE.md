@@ -69,3 +69,6 @@ Power was 15% at half the published size, so a t of 2.03 is as likely a lucky dr
 The sealed years (2023-01..2026-10, 3.8 years, unread) are the test. The look's pass line for M1 is in the
 pre-registration. T1 had no look line written; proposed to the coordinator before any look: alpha against the control
 positive at twice the costs, Sharpe at least half of 1.24, and alpha t >= 2 on CHOOSE and SEALED together.
+
+Update 21:19 UTC: the coordinator approved one look at 2023-01..2026-10 with M1 and T1 frozen together. T1's pass line
+is now in `PREREG_C1.md` (committed before the look). The look runs in a fresh thread from the handoff.
