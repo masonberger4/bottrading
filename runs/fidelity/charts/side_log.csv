@@ -1,0 +1,46 @@
+id|side|src|draw|draw_type|pre_entry|pre_code|htf_context
+E01|long|frame|60m bearish gap above, 3950.50-3969.25|gap_intraday|09:38 run under the swing low and the 5m breaker|raid|week called bearish (price in a daily bearish breaker); the long is against the weekly call
+E02|long|frame|4030, an old daily close named the Sunday before|level_daily|09:40 run under the 09:20 lows|raid|daily candles rising since Jan 6; target above not yet reached
+E03|short|frame|daily bullish gap below, 3943.75-3954.25|gap_daily|rally back into the lunch gap after equal lows broke|none|price turned at the 4030.75 daily level the same morning (draw above reached)
+E04|long|frame|buy-side 4027.75, the 07:45-08:30 highs|pool|09:30-09:39 run under the 4013 pre-open lows|raid|hourly gap below as support
+E05|short|frame|daily bullish gap below (its upper half), target 3962.50|gap_daily|09:40 run above a short-term high into a 15m gap|raid|price opened above a large daily gap; he then calls a long from inside it
+E06|long|frame|4072.75, the midpoint of a December daily wick, named the night before|gap_daily|15:46 run under the 15:24 low|raid|daily candles rising; next level 4117.75
+E07|long|frame|bottom of the 03:00 gap, 4059.25|gap_intraday|pre-open lows under the breaker taken|raid|none shown
+E08|long|frame|new week opening gap above, 4076.75-4084, labelled Draw On Liquidity|gap_open|15:25-15:30 run under the 4062.75 low|raid|none shown
+E09|short|frame|new week opening gap below, high 4146|gap_open|10:15-10:20 run above smooth equal highs into a 15m gap|raid|Feb 7 daily wick above; price under its 25% level
+E10|short|notes|4105.25 then 4098.50|unknown|entry at the new week opening gap high from below|unknown|prior day fell through the gap
+E11|short|frame|previous new week opening gap low, then the 08:30 low|gap_open|07:14 spike up to the new day opening gap|tag|expects a range day
+E12|long|frame|swing projection 4007.50|unknown|08:30 release displacement up through the Jan 22 opening gap|none|"daily-chart bullish reason" (not shown)
+E13|long|frame|new week opening gap above, 4018.25-4020|gap_open|09:25-09:32 dip under the 09:00-09:30 range to the opening range gap midpoint|raid|none shown
+E14|short|frame|daily gap below an old low, 4062-4078|gap_daily|08:30 spike up into a 15m bearish order block|raid|daily: May 1 took the April high and failed, two down days
+E15|short|notes|same daily gap|gap_daily|return up to an old new week opening gap|tag|same
+E16|short|notes|low 4063.50 in the daily gap|gap_daily|5m breaker (higher high, then sell-off)|raid|same
+E17|short|notes|same|gap_daily|PM rally to the new day / new week gap top|tag|same
+E18|short|frame|sell-side 4203.75, then the new week opening gap high 4198.25|gap_open|09:35-09:45 spike above the morning range|raid|none shown
+E19|long|notes|weekly volume imbalance above|gap_weekly|10:00 surge, entry on its gap|none|weekly draw named on May 17
+E20|long|notes|same, 0.25 of the weekly gap|gap_weekly|second position, no new run|none|same
+E21|long|frame|opening range gap and lunch buy-side above|gap_open|13:00 run under the lunch low|raid|weekly draw up
+E22|short|frame|sell-side 4358 (a loss; he calls himself offside)|pool|rally into a buy-side zone|raid|week down; Friday
+E23|long|frame|buy-side 4372.75, the Friday 20-30% retracement of the week|pool|10:31 run under the 4358 sell-side|raid|week down; Friday retracement up
+E24|long|frame|same|pool|re-entry, no new run|none|same
+E25|long|frame|equal highs 4593.50 and the old high 4598.50|pool|08:30 drop into a 4h bullish gap in discount|tag|daily bias bullish
+N01|long|frame|equal highs 11048 and the daily volume imbalance above|gap_daily|10:05 run under the low into a 1m gap / 5m order block|raid|FOMC day
+N02|short|frame|hourly gap below, 13153-13169|gap_intraday|rally into the new week opening gap, then a shift lower|tag|daily: equal highs just taken, gap left below
+N03|long|frame|buy-side 13360 the other indices had taken|pool|09:30 drop under sell-side into a 15m gap in discount|raid|quiet Monday; weakest index catches up
+N04|long|notes|none read|unknown|14:00 FOMC drop (the false first move)|raid|his week forecast was up (ES 4500)
+N05|short|frame|sell-side under 15289.25, gap below|pool|fall from the 13:30 high, entry above the midday gap|none|NFP Friday afternoon
+N06|long|frame|weekly volume imbalance above|gap_weekly|09:30 drop into an hourly gap|raid|weekly candles rising ("buy program")
+N07|short|frame|sell-side 15556.25, daily gap below|gap_daily|09:30 spike above the morning range|raid|week up; Friday retracement down
+N08|short|frame|none read|unknown|not readable (silent clip)|unknown|day after FOMC
+N09|long|frame|buy stops at the 11:45 and 11:00 highs|pool|lunch run under the morning lows|raid|none shown
+N10|long|frame|short-term high, then 14,928|pool|run under the 07:30 lows|raid|week down; Friday
+N11|short|frame|London equal lows and the new day opening gap below|gap_open|equal highs built after 07:00 are run first|raid|no morning news: wait for the afternoon
+N12|long|frame|measured move above the new day opening gap|gap_open|short-term low taken, price back in the gap at 19:00|raid|none shown
+N13|long|frame|new week opening gap high|gap_open|run under equal lows into Friday's new day opening gap|raid|Monday, price under the week's gap
+N14|short|frame|none read|unknown|not read|unknown|daily: price reached a daily volume imbalance / rejection block after many up days
+N15|short|frame|midpoint of a weekly bullish gap below|gap_weekly|buy-side above cleared, then a break into a 1m bearish gap|raid|weekly: bearish until price is above the week's open
+N16|short|frame|sell-side 21,490 (Thursday London equal lows)|pool|08:00 high taken first|raid|weekly objective 21,580 above not reached
+N17|long|none|29,212|unknown|not read|unknown|not read
+L01|long|none|gap up to Friday's close, 14,220|gap_open|10:34 low|raid|no frames held for 2022
+L02|long|none|13,680 gap above|gap_intraday|sell stops at 13,612 taken at 09:33|raid|no frames held for 2022
+L03|long|none|buy-side above the 09:50 high|pool|equal lows swept at 10:10|raid|no frames held for 2022
