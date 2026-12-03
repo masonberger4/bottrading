@@ -409,3 +409,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v403 | 2026-12-03 01:27:18Z | dreamer | proposals/dreamer__data.md | proposal | S5 free HistData 1m for 17 other markets, 2016-22 (2026-12-03) | cmsg_01FAHERC1Lsrg2bYtrKuRHmPGGE3fTV1hqDP6q9RzUC4MP | 1bc9348af2 -> 2bdc2c13ab |
 | v404 | 2026-12-03 01:27:19Z | dreamer | proposals/dreamer__lessons.md | proposal | L6 Databento API key is only on the laptop; cloud threads cannot get a cost quote | cmsg_01FAHERC1Lsrg2bYtrKuRHmPGGE3fTV1hqDP6q9RzUC4MP | e722b4546b -> ab5f1f5e5c |
 | v405 | 2026-12-03 01:27:20Z | dreamer | proposals/dreamer__dream_2026-12-03_loop-part-8.md | proposal | On-resolve dream report | cmsg_01FAHERC1Lsrg2bYtrKuRHmPGGE3fTV1hqDP6q9RzUC4MP | ABSENT -> 1845b00e84 |
+| v406 | 2026-12-03 01:28:12Z | Run memory curator, part 6 | results.md | edit | R16 loop cycles 26 and 27 | PR #175; PR #176 | 5cc7410eb3 -> 8c557d0350 |
