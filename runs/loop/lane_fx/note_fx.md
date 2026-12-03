@@ -283,3 +283,19 @@ a trade that never goes a tick against the order is missed, and those are the be
 It clears the 50% line only if fees are under about 0.3 of COST_PCT, which the futures' fee schedules do not support,
 and the +0.0223 is itself the better half of F1 picked after the fact. Recommendation sent to the reviewer and the
 coordinator: no build; the FX lane closes with registry FX0001-4.
+
+Reviewer part 8's ruling (2026-12-03 07:19 UTC): NO BUILD, and the fill model is NOT accepted; do not re-propose a
+limit form of the fix windows on bid-only bars. Besides the power, a description from the stored 2019-22 table
+(reviewer part 8) shows why a bid-bar fill model cannot be trusted on the pre_t window. Before costs, real rows by
+window and pair side: pre_t long the pair +0.0785 R (3,113 trades), pre_t short the pair -0.0211 R (4,150); post_t
+long +0.0259 (4,152), short +0.0193 (3,115). In pre_t every trade is long the dollar, so a real dollar move would pay
+both pair sides; instead the pair side decides the result by about 0.10 R (2.7 bp). That is what entering on a bid
+quote at 18:00 New York gives when the spread is wide at entry and normal at exit: longs gain half the extra spread,
+shorts lose it. It nearly cancels in the pooled +0.0216, so F1's score stands, but a limit placed at the 18:00 bid
+would fill the shorts as the spread closes and miss the longs, so its fills and prices would be an artefact. Only
+post_t (entry 09:55 Tokyo, both sides alike) could carry a bid-bar fill model, and that is half the trades at the same
+size, so less power than the table above.
+
+FX LANE CLOSED (coordinator, 2026-12-03 07:17 UTC): no qualifying candidate on 2019-22 or on 2005-15 plus 2019-22.
+Registry FX0001-4, looks 3 of 5, 2016-18 and 2023-26 untouched. Closing handoff:
+/mnt/project-files/mentorship/handoff_loop_fx_2026-12-03c.md.
