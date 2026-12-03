@@ -221,6 +221,10 @@ class Params:
                                        # low the shift came from (traded through) and the session's end do
     reentry_until_fill: bool = False   # fidelity part 7 (fd1.py): reentry_after_exit arms ONE gap order per exit (False, as built), and when that order is dropped unfilled (run_cancel, the 30-minute
                                        # expiry) the re-entry is spent (traced on L01, N13). True = every newer gap completed after the exit arms again until a trade fills
+    sweep_hold_min: int = 0            # fidelity part 8 (fd2.py; docs/fidelity/part8_prereg_2026-12-03.md, our construction): N > 0 = the sweep machine arms nothing (no order block order, no shift,
+                                       # no gap order) until the sweep's extreme has stood N minutes with no new low. 0 = off (the built behaviour: it arms from the bar after the sweep)
+    sweep_second: bool = False         # fidelity part 8 (fd2.py, our construction): True = the first setup the sweep machine arms in a session on a side is NOT sent and its sweep extreme is remembered;
+                                       # after that an order is sent only when its own sweep extreme is beyond the remembered one (a later run took the first setup's low)
     release_entry: bool = False        # fidelity part 3 section 1e #4 (fd1.py; E25, N07, N04, N05; FIDELITY THIN): the release bar of a jobs / CPI / FOMC day that runs a 60-minute low and closes back above
                                        # it arms an entry at its close, stop under its low. Needs a session window open at the release (am_from_0830 for 08:30)
     release_entry_times: tuple = (510, 840)   # the release bars of release_entry: 08:30 and 14:00
@@ -3691,6 +3695,8 @@ class Params:
             raise ValueError("run_cancel_spent in ('last', 'high')")
         if self.fd1_draw not in ("order", "off"):
             raise ValueError("fd1_draw in ('order', 'off')")
+        if int(self.sweep_hold_min) < 0:
+            raise ValueError("sweep_hold_min >= 0")
         if int(self.reentry_after_exit) < 0:
             raise ValueError("reentry_after_exit >= 0")
         if self.breaker_zone not in L.BREAKER_MODES:
@@ -8427,6 +8433,8 @@ def _scan(ctx, sd: Side, i, p: Params, session, w0, pctx, psides, ppos, risk_mul
     """Advance this side's sweep machine at bar i (_scan_core); with the M12.3 cc_limit / M12.4
     external turtle-soup variants, also their resting-limit setups (not sweep-driven)."""
     o_ = _scan_core(ctx, sd, i, p, session, w0, pctx, psides, ppos, risk_mult)
+    if o_ is not None and p.sweep_second:
+        o_ = _FD2.second_gate(sd, session, o_)                               # fidelity part 8: the session's first setup on a side is not sent; later ones only beyond its sweep extreme
     if o_ is None and p.turtle_soup == "cc_limit" and sd.sweep is None:
         o_ = _cc_limit(ctx, sd, i, p, session, risk_mult)
     elif o_ is None and p.turtle_soup == "external":
@@ -8678,6 +8686,8 @@ def _scan_core(ctx, sd: Side, i, p: Params, session, w0, pctx, psides, ppos, ris
         sw.update(ext=l[i], ext_i=i, broke=None, ob=None, ob_sent=False, ob_frozen=False, ts_sent=False,
                   ts_ok=False, follow_i=None, wce_sent=False, cisd_sent=False, leg2_from=None, broke2=None,
                   on_side=False, f1=None, reaper_dead=False, ob_void=False, adv_pre_sent=False, smt_sent=False)
+    if p.sweep_hold_min and _FD2.holding(sw, i, p, ctx.tf):
+        return None                  # fidelity part 8: the sweep extreme has not yet stood sweep_hold_min minutes - the machine waits (the sweep is kept)
     if _SM3.any_sweep_switch(p):
         r3_ = _SM3.sweep_step(ctx, sd, sw, i, p)       # caption-gap setups_models #3/7: wick CE reached, shallow-run wait, linger, array test
         if r3_ == "drop":
@@ -10923,3 +10933,4 @@ from . import bh5e as _BH5E  # noqa: E402  (caption-gap pass, bias_htf#5/7: engi
 from . import bh6e as _BH6E  # noqa: E402  (caption-gap pass, bias_htf#6/7: engine glue)
 from . import bh7e as _BH7E  # noqa: E402  (caption-gap pass, bias_htf#7/7: engine glue)
 from . import fd1 as _FD1  # noqa: E402  (fidelity part 3 section 1e: continuation / re-entry / release entries)
+from . import fd2 as _FD2  # noqa: E402  (fidelity part 8: sweep_hold_min / sweep_second, the two wait gates of the sweep machine)
