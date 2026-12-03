@@ -1,0 +1,6 @@
+candidate,dates,rms_bp,cost_bp,se_bp,need50_net_bp,need80_net_bp,published_gross_bp,published_net_bp,power,power_half_size,power_15y,power_15y_half_size,note
+"1 low close in the day's range (IBS < 0.20): long, close to next close",168,115.2,0.46,8.89,17.8,25.2,35,34.5,0.97,0.467,1.0,0.957,"Pagonidis 2013 via secondary summary: +0.35% next day, equity ETFs 1990s-2013; same family as the retired pd_close (H1301 / H1310 traded it 09:30-15:59 only)"
+"2 high close in the day's range (IBS > 0.80): short, close to next close",289,102.8,0.46,6.04,12.1,17.2,13,12.5,0.53,0.158,0.978,0.474,Pagonidis 2013 via secondary summary: -0.13% next day
+"3 pre-FOMC drift: 14:00 the day before to 13:59 on a scheduled decision day, long",31,73.5,0.46,13.2,26.4,37.5,40,39.5,0.84,0.302,1.0,0.807,"Lucca-Moench 2015: 49 bp 1994-2011 (my recollection), New York Fed 2018 about 40 bp; Kurov-Wolfe-Gilbert 2021: gone after 2015"
+"4 FOMC cycle even weeks (0, 2, 4, 6): long the 5-session block",95,187.2,0.46,19.2,38.4,54.5,30,29.5,0.322,0.107,0.836,0.297,"Cieslak-Morse-Vissing-Jorgensen 2019: +0.57% week 0, +0.30% week 2, 1994-2016; 30 bp used as the typical even week"
+"5 every day long, close to next close (the equity premium, for scale)",993,104.6,0.46,3.32,6.6,9.4,3,2.5,0.108,0.046,0.302,0.082,about 8% a year; not a candidate (known-edges check already read it)

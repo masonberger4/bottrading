@@ -1513,3 +1513,23 @@ Count: N 1,414 (ends H1317), shared 1,433, bar 4.14, looks 3 of 5. audit --recom
 What cycle 61 starts from: the H0100 family carries about 0.8 bp a trade before costs at any intraday hold, under 2x
 costs. Left on the execution track, each needing its own pre-registration: an overnight / multi-day hold of the same
 touch, and limit-entry cost savings (the cost model has none). Neither has a reason to expect more than 0.8 bp.
+
+## Cycle 61 (D84, 2026-12-03): power screen for the confirmatory track on ES / NQ / YM; nothing built or scored
+
+`fut_power.py` (print in `results/c61_fut_power.csv`): counts, the spread of each holding window and our cost only; no
+mean or sign of any rule. The three indices count as one bet a date. Power is for t 2 on 2019-22 at the published size.
+
+| candidate | dates | se (bp) | 80% power needs (net bp) | published (bp) | power | at half the size |
+|---|---|---|---|---|---|---|
+| 1 close in the low fifth of the day's range: long to the next close | 168 | 8.9 | 25 | 35 | 97% | 47% |
+| 2 close in the high fifth: short to the next close | 289 | 6.0 | 17 | 13 | 53% | 16% |
+| 3 pre-FOMC drift, 14:00 to 13:59 | 31 | 13.2 | 38 | 40 | 84% | 30% |
+| 4 FOMC cycle even weeks | 95 | 19.2 | 55 | 30 | 32% | 11% |
+| 5 every day long (scale only) | 993 | 3.3 | 9 | 3 | 11% | 5% |
+
+Candidate 1 is the only one with a live prior that reaches 80% (candidate 3 does on paper, but Kurov, Wolfe and Gilbert
+2021 report the drift gone after 2015). Its size comes from a secondary summary of Pagonidis 2013 and is from 1990s-2013
+ETFs, so half the size (47% power) is as likely. It is the same family as the retired pd_close (H1301, H1310: yesterday's
+close location traded 09:30 to 15:59 only); this form is entered at the close and holds the night. The reviewer rules
+whether it may be pre-registered as confirmatory rule 1 of 5. Overnight drift, turn of month and intraday momentum are
+not listed: already read (known-edges check, cycle 58).
