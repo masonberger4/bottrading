@@ -1,0 +1,486 @@
+{
+ "rows": [
+  {
+   "name": "E1 drift, SMALL, composite, days 2-60, TOP minus BOTTOM, no costs  [LEAD ROW]",
+   "days": 2014,
+   "sharpe": 0.642,
+   "t": 1.81,
+   "t_nw": 1.8,
+   "usd_total": 81396,
+   "usd_year": 10185,
+   "dd": -45165,
+   "ann_ret_pct": 6.35,
+   "ann_vol_pct": 9.9,
+   "sharpe_2010_13": 0.937,
+   "sharpe_2019_22": 0.517,
+   "mean_2010_13_bp": 2.529,
+   "mean_2019_22_bp": 2.514,
+   "usd_by_year": {
+    "2010": 2105,
+    "2011": 16563,
+    "2012": 1422,
+    "2013": 20685,
+    "2019": -7549,
+    "2020": 9295,
+    "2021": 21070,
+    "2022": 17805
+   },
+   "id": "EA0001",
+   "verdict": "not a lead: purchase not recommended for this family"
+  },
+  {
+   "name": "E1 drift, SMALL, composite, days 2-60, TOP hedged with IWM, after costs",
+   "days": 2014,
+   "sharpe": 0.17,
+   "t": 0.48,
+   "t_nw": 0.49,
+   "usd_total": 21569,
+   "usd_year": 2699,
+   "dd": -55667,
+   "ann_ret_pct": 1.23,
+   "ann_vol_pct": 7.25,
+   "sharpe_2010_13": -0.001,
+   "sharpe_2019_22": 0.276,
+   "mean_2010_13_bp": -0.003,
+   "mean_2019_22_bp": 0.98,
+   "t_2x": -1.17,
+   "sharpe_2x": -0.414,
+   "usd_by_year": {
+    "2010": -7364,
+    "2011": -11411,
+    "2012": -1457,
+    "2013": 20168,
+    "2019": -11043,
+    "2020": 2331,
+    "2021": 22314,
+    "2022": 8031
+   },
+   "id": "EA0002",
+   "verdict": "reported"
+  },
+  {
+   "name": "E1 drift, SMALL, surprise alone, days 2-60, top minus bottom fifth, no costs",
+   "days": 2014,
+   "sharpe": 0.716,
+   "t": 2.02,
+   "t_nw": 1.97,
+   "usd_total": 90835,
+   "usd_year": 11366,
+   "dd": -59929,
+   "ann_ret_pct": 6.35,
+   "ann_vol_pct": 8.87,
+   "sharpe_2010_13": 0.876,
+   "sharpe_2019_22": 0.648,
+   "mean_2010_13_bp": 2.301,
+   "mean_2019_22_bp": 2.737,
+   "usd_by_year": {
+    "2010": 13188,
+    "2011": 14360,
+    "2012": -1226,
+    "2013": 15116,
+    "2019": -10341,
+    "2020": -6469,
+    "2021": 21298,
+    "2022": 44909
+   },
+   "id": "EA0003",
+   "verdict": "reported"
+  },
+  {
+   "name": "E1 drift, SMALL, announcement return alone, days 2-60, top minus bottom fifth, no costs",
+   "days": 2014,
+   "sharpe": 0.253,
+   "t": 0.71,
+   "t_nw": 0.68,
+   "usd_total": 32036,
+   "usd_year": 4008,
+   "dd": -68162,
+   "ann_ret_pct": 2.21,
+   "ann_vol_pct": 8.75,
+   "sharpe_2010_13": 0.898,
+   "sharpe_2019_22": -0.103,
+   "mean_2010_13_bp": 2.191,
+   "mean_2019_22_bp": -0.436,
+   "usd_by_year": {
+    "2010": -1823,
+    "2011": 20137,
+    "2012": 2575,
+    "2013": 19130,
+    "2019": 2134,
+    "2020": -21246,
+    "2021": 10652,
+    "2022": 476
+   },
+   "id": "EA0004",
+   "verdict": "reported"
+  },
+  {
+   "name": "E1 drift, SMALL, composite, days 2-6, TOP minus BOTTOM, no costs",
+   "days": 2014,
+   "sharpe": 0.35,
+   "t": 0.99,
+   "t_nw": 0.98,
+   "usd_total": 44395,
+   "usd_year": 5555,
+   "dd": -33442,
+   "ann_ret_pct": 3.13,
+   "ann_vol_pct": 8.96,
+   "sharpe_2010_13": 1.208,
+   "sharpe_2019_22": -0.086,
+   "mean_2010_13_bp": 2.872,
+   "mean_2019_22_bp": -0.381,
+   "usd_by_year": {
+    "2010": -4550,
+    "2011": 17622,
+    "2012": 7955,
+    "2013": 30176,
+    "2019": -2114,
+    "2020": -16550,
+    "2021": 12741,
+    "2022": -886
+   },
+   "id": "EA0005",
+   "verdict": "reported"
+  },
+  {
+   "name": "E1 drift, BIG, composite, days 2-60, TOP minus BOTTOM, no costs (control)",
+   "days": 2014,
+   "sharpe": 0.341,
+   "t": 0.96,
+   "t_nw": 0.96,
+   "usd_total": 43280,
+   "usd_year": 5415,
+   "dd": -31808,
+   "ann_ret_pct": 2.49,
+   "ann_vol_pct": 7.3,
+   "sharpe_2010_13": 0.801,
+   "sharpe_2019_22": 0.114,
+   "mean_2010_13_bp": 1.566,
+   "mean_2019_22_bp": 0.411,
+   "usd_by_year": {
+    "2010": 1281,
+    "2011": 1737,
+    "2012": 3943,
+    "2013": 27305,
+    "2019": -1266,
+    "2020": 10513,
+    "2021": 2122,
+    "2022": -2355
+   },
+   "id": "EA0006",
+   "verdict": "reported"
+  },
+  {
+   "name": "E1 announcement premium, BIG, days -1..+1, hedged with SPY, no costs",
+   "days": 2014,
+   "sharpe": 0.401,
+   "t": 1.13,
+   "t_nw": 1.07,
+   "usd_total": 50878,
+   "usd_year": 6366,
+   "dd": -42898,
+   "ann_ret_pct": 6.78,
+   "ann_vol_pct": 16.9,
+   "sharpe_2010_13": 0.375,
+   "sharpe_2019_22": 0.453,
+   "mean_2010_13_bp": 1.45,
+   "mean_2019_22_bp": 3.927,
+   "usd_by_year": {
+    "2010": 11836,
+    "2011": -8658,
+    "2012": 9411,
+    "2013": 1113,
+    "2019": 2630,
+    "2020": 25590,
+    "2021": -19796,
+    "2022": 28752
+   },
+   "id": "EA0007",
+   "verdict": "reported"
+  },
+  {
+   "name": "E1 announcement premium, BIG, days -1..+1, hedged with SPY, after costs",
+   "days": 2014,
+   "sharpe": -0.153,
+   "t": -0.43,
+   "t_nw": -0.41,
+   "usd_total": -19460,
+   "usd_year": -2435,
+   "dd": -60419,
+   "ann_ret_pct": -2.59,
+   "ann_vol_pct": 16.89,
+   "sharpe_2010_13": -0.47,
+   "sharpe_2019_22": -0.028,
+   "mean_2010_13_bp": -1.811,
+   "mean_2019_22_bp": -0.247,
+   "t_2x": -2.0,
+   "sharpe_2x": -0.708,
+   "usd_by_year": {
+    "2010": 4303,
+    "2011": -16557,
+    "2012": 1945,
+    "2013": -6815,
+    "2019": -6944,
+    "2020": 15870,
+    "2021": -29938,
+    "2022": 18675
+   },
+   "id": "EA0008",
+   "verdict": "not a lead"
+  }
+ ],
+ "description": {
+  "events_by_year": {
+   "2010": {
+    "BIG": 2857,
+    "SMALL": 2553
+   },
+   "2011": {
+    "BIG": 3105,
+    "SMALL": 2644
+   },
+   "2012": {
+    "BIG": 3205,
+    "SMALL": 2735
+   },
+   "2013": {
+    "BIG": 3532,
+    "SMALL": 2997
+   },
+   "2018": {
+    "BIG": 0,
+    "SMALL": 1
+   },
+   "2019": {
+    "BIG": 5404,
+    "SMALL": 3773
+   },
+   "2020": {
+    "BIG": 5842,
+    "SMALL": 4213
+   },
+   "2021": {
+    "BIG": 6867,
+    "SMALL": 5069
+   },
+   "2022": {
+    "BIG": 6928,
+    "SMALL": 4910
+   }
+  },
+  "calendar_rows_choose": 92649,
+  "eligible_scored": 66635,
+  "eligible_share": 0.719,
+  "with_composite": {
+   "SMALL": 21738,
+   "BIG": 33830
+  },
+  "legs": {
+   "top": {
+    "positions": 3679,
+    "filtered": 1,
+    "days_in": 1974,
+    "avg_names": 101.1,
+    "vs_iwm_ann_pct": 5.59,
+    "vs_iwm_t": 2.14,
+    "largest_position_day_pct": 182.3,
+    "event_abnormal": {
+     "n": 3679,
+     "mean_pct": 1.539,
+     "months": 96,
+     "t_month": 1.98
+    }
+   },
+   "bot": {
+    "positions": 3827,
+    "filtered": 8,
+    "days_in": 1980,
+    "avg_names": 103.6,
+    "vs_iwm_ann_pct": -1.09,
+    "vs_iwm_t": -0.3,
+    "largest_position_day_pct": 133.8,
+    "event_abnormal": {
+     "n": 3827,
+     "mean_pct": 0.416,
+     "months": 96,
+     "t_month": -0.31
+    }
+   },
+   "top_nf": {
+    "positions": 3680,
+    "filtered": 0,
+    "days_in": 1974,
+    "avg_names": 101.1,
+    "vs_iwm_ann_pct": 5.57,
+    "vs_iwm_t": 2.13,
+    "largest_position_day_pct": 182.3,
+    "event_abnormal": {
+     "n": 3680,
+     "mean_pct": 1.538,
+     "months": 96,
+     "t_month": 1.98
+    }
+   },
+   "bot_nf": {
+    "positions": 3835,
+    "filtered": 0,
+    "days_in": 1980,
+    "avg_names": 103.8,
+    "vs_iwm_ann_pct": 0.02,
+    "vs_iwm_t": 0.01,
+    "largest_position_day_pct": 471.2,
+    "event_abnormal": {
+     "n": 3835,
+     "mean_pct": 0.799,
+     "months": 96,
+     "t_month": -0.24
+    }
+   },
+   "surp_top": {
+    "positions": 4275,
+    "filtered": 1,
+    "days_in": 1973,
+    "avg_names": 117.5,
+    "vs_iwm_ann_pct": 3.89,
+    "vs_iwm_t": 1.56,
+    "largest_position_day_pct": 155.1,
+    "event_abnormal": {
+     "n": 4275,
+     "mean_pct": 0.78,
+     "months": 96,
+     "t_month": 1.42
+    }
+   },
+   "surp_bot": {
+    "positions": 4467,
+    "filtered": 11,
+    "days_in": 1980,
+    "avg_names": 120.0,
+    "vs_iwm_ann_pct": -2.68,
+    "vs_iwm_t": -0.76,
+    "largest_position_day_pct": 133.8,
+    "event_abnormal": {
+     "n": 4467,
+     "mean_pct": -0.03,
+     "months": 96,
+     "t_month": -0.76
+    }
+   },
+   "ear_top": {
+    "positions": 5769,
+    "filtered": 12,
+    "days_in": 1980,
+    "avg_names": 156.6,
+    "vs_iwm_ann_pct": 2.49,
+    "vs_iwm_t": 0.89,
+    "largest_position_day_pct": 190.3,
+    "event_abnormal": {
+     "n": 5769,
+     "mean_pct": 0.795,
+     "months": 96,
+     "t_month": 0.91
+    }
+   },
+   "ear_bot": {
+    "positions": 5890,
+    "filtered": 12,
+    "days_in": 1982,
+    "avg_names": 158.6,
+    "vs_iwm_ann_pct": 0.25,
+    "vs_iwm_t": 0.07,
+    "largest_position_day_pct": 181.6,
+    "event_abnormal": {
+     "n": 5890,
+     "mean_pct": 0.359,
+     "months": 96,
+     "t_month": 0.07
+    }
+   },
+   "top6": {
+    "positions": 3679,
+    "filtered": 1,
+    "days_in": 595,
+    "avg_names": 24.9,
+    "vs_iwm_ann_pct": 6.49,
+    "vs_iwm_t": 0.66,
+    "largest_position_day_pct": 103.2,
+    "event_abnormal": {
+     "n": 3679,
+     "mean_pct": 0.137,
+     "months": 96,
+     "t_month": 0.51
+    }
+   },
+   "bot6": {
+    "positions": 3834,
+    "filtered": 1,
+    "days_in": 621,
+    "avg_names": 24.8,
+    "vs_iwm_ann_pct": -5.76,
+    "vs_iwm_t": -0.55,
+    "largest_position_day_pct": 64.5,
+    "event_abnormal": {
+     "n": 3834,
+     "mean_pct": -0.056,
+     "months": 96,
+     "t_month": -1.38
+    }
+   },
+   "big_top": {
+    "positions": 5465,
+    "filtered": 0,
+    "days_in": 1984,
+    "avg_names": 152.7,
+    "vs_iwm_ann_pct": 2.42,
+    "vs_iwm_t": 1.03,
+    "largest_position_day_pct": 71.2,
+    "event_abnormal": {
+     "n": 5465,
+     "mean_pct": 0.773,
+     "months": 96,
+     "t_month": 1.96
+    }
+   },
+   "big_bot": {
+    "positions": 5363,
+    "filtered": 4,
+    "days_in": 1985,
+    "avg_names": 148.7,
+    "vs_iwm_ann_pct": -0.11,
+    "vs_iwm_t": -0.04,
+    "largest_position_day_pct": 93.9,
+    "event_abnormal": {
+     "n": 5363,
+     "mean_pct": 0.228,
+     "months": 96,
+     "t_month": 1.1
+    }
+   },
+   "prem": {
+    "positions": 37736,
+    "filtered": 1,
+    "days_in": 1363,
+    "avg_names": 80.7,
+    "vs_iwm_ann_pct": 9.97,
+    "vs_iwm_t": 1.24,
+    "largest_position_day_pct": 108.3,
+    "event_abnormal": {
+     "n": 37736,
+     "mean_pct": 0.096,
+     "months": 96,
+     "t_month": 0.88
+    }
+   }
+  },
+  "row1_without_filter": {
+   "sharpe": 0.499,
+   "t": 1.41,
+   "t_nw": 1.46,
+   "sharpe_2010_13": 0.937,
+   "sharpe_2019_22": 0.312
+  },
+  "bar": 4.14,
+  "drift_lead": false,
+  "premium_lead": false
+ }
+}

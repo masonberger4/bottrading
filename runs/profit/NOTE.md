@@ -262,3 +262,228 @@ line (PREREG_P3.md's table lists what does not).
 
 Counts after P5: registry 39 scored rows (PR0001-PR0039) plus 9 look rows. Shared count 1,487. Confirmatory 4 of 5,
 looks 4 of 5, ledger N 1,422 (bar 4.14): all unchanged.
+
+## P6 (2026-12-03): month-end Treasuries (S4) on long free histories. Pre-registration PREREG_P6.md (acb03e1); scored once
+Brief: use longer free histories while the paper test runs. Approved by the coordinator at 20:30 and 20:35 UTC: S4's
+rule, unchanged, on a constant-maturity 7-year note built from free daily yield curves, on years and markets neither the
+paper nor this lane had read. No slot, no look, no sealed year. After costs of 2 bp a side:
+
+| row | days | Sharpe | t | t at 2x costs | before costs: Sharpe, t | hold days bp / other days bp | Welch t |
+|---|---|---|---|---|---|---|---|
+| US curve note 1990-01..2002-07 (VALIDATION, inside the paper's sample) | 3,127 | 0.66 | 2.34 | | 0.86, 3.02 | 5.9 / 1.2 | 2.23 |
+| **US curve note 1961-06..1989-12 (THE FRESH YEARS, lead row A1)** | 7,114 | **-0.18** | **-0.98** | -2.00 | 0.01, 0.05 | 0.1 / 0.4 | -0.23 |
+| proxy check: US curve note on IEF's days (IEF itself: 0.85, t 3.31) | 3,859 | 0.83 | 3.26 | | | 7.4 / 0.3 | 3.58 |
+| UK, 1979-01..2013 + 2019-22 | 9,856 | 0.30 | 1.89 | 0.78 | 0.48, 3.00 | 3.6 / 0.4 | 2.44 |
+| Germany, 1999-01..2013 + 2019-22 | 4,831 | 0.10 | 0.45 | -0.66 | 0.36, 1.56 | 1.9 / 0.4 | 1.09 |
+| Japan, 1974-09..2013 + 2019-22 | 11,169 | -0.08 | -0.52 | -2.88 | 0.28, 1.88 | 1.0 / 1.1 | -0.15 |
+| **ABROAD = the three at equal risk (lead row abroad)** | 11,578 | **-0.09** | **-0.60** | -3.38 | | | 1.54 |
+The six control rows (all other days) are in `results/p6_rows.csv`; registry rows PR0040-PR0052.
+
+Verdicts by the written rules: the PROXY IS GOOD (0.66 against the needed 0.5; and on IEF's days the curve note makes
+0.83, t 3.26 against IEF's 0.85, t 3.31, daily correlation 0.955). A1: NOT SHOWN BEFORE 1990, closed. S4 abroad: NOT
+SHOWN ABROAD, closed.
+
+What it says:
+- Before 1990 there is no month-end effect in US Treasuries. Hold days against other days, bp a day: 1960s -1.2 / -0.8,
+  1970s -1.5 / 0.2, 1980s 2.7 / 1.6, then 1990s 4.9 / 1.0, 2000-02 9.6 / 2.1, IEF's days 7.4 / 0.3. It appears with
+  the index funds and grows with them. That fits the paper's cause (index and insurer buying at month-end) and rules out
+  an old calendar habit. For S4 it cuts both ways: the cause is real and still here, but 29 fresh years add no evidence
+  that the effect pays, and an effect that arrived with a market structure can leave with one (the paper found it
+  weaker in 2015-18; ours was strong again in 2019-22).
+- Abroad it is a UK effect at half the US size and nothing elsewhere. UK before costs: Sharpe 0.48, t 3.0, hold days
+  3.6 bp against 0.4 (Welch 2.44); after 4 bp a month 0.30, t 1.89. Germany 0.36 before costs, 0.10 after. Japan
+  nothing (hold days 1.0 bp, other days 1.1). The plain mean of the three: Sharpe 0.22, t 1.49.
+- The judged basket is below zero (-0.09) because the equal-risk rule scales each country by its own recent risk, and
+  in quiet stretches (Japan under a pinned yield, the 1970s) a fixed 4 bp a month is large against the note's moves.
+  That is the written rule and it stands; the plain mean and the Welch test (1.54) fail it too.
+- All three foreign markets lost in 2019-22 (UK -0.20, Germany -0.27, Japan -0.53) while the US made 0.99 on the
+  same rule. UK and Germany were strong in 2010-13 (0.91 and 0.83). Monthly correlation of S4 with the US: UK 0.66,
+  Germany 0.52, Japan 0.44, so a foreign sleeve would mostly add the same days' risk.
+- Dollars at $1k risk a day: US 1961-89 -$2.9k a year (drawdown $183k); UK +$4.8k a year (drawdown $89k); ABROAD
+  -$1.4k a year (drawdown $177k).
+
+What follows (recommendations; the coordinator decides):
+1. Nothing new to trade. No gilt, Bund or JGB sleeve is to be pre-registered: the UK effect is half-size and lost in
+   2019-22; with futures costs (about 1 bp a month) it would be about 0.4, under the power line for any forward test.
+2. S4 keeps its place on paper and in the reserved "P + S4" basket, with this added to its file: it is a post-1990,
+   US-centred effect. The forward paper months matter more for it than we assumed; old years cannot vouch for it.
+3. Long free histories are now used up for S4 and S2 (PREREG_P6.md lists what was not built and why: sector momentum,
+   pre-holiday days, the Treasury auction cycle, factor portfolios, country momentum; all faded in print or not
+   tradable here). The open lanes are the strategy map's (STRATEGY_MAP_2026-12-03.md).
+
+How-to: `python3 runs/profit/curve_data.py download` (about 60 MB, one minute; needs openpyxl), `check` prints counts
+only. The Fed curve file (feds200628.csv), the Bank of England zip, the Bundesbank API and Japan's Ministry of Finance
+file all answer from the cloud; FRED and the Bank of Canada do not. The Treasury's auction list (fiscaldata API,
+`auctions_query`, from 1979-10) answers too and is saved beside the curves for later use.
+
+Counts after P6: registry 52 scored rows (PR0001-PR0052) plus 9 look rows, not counting the options thread's PO rows.
+Shared count 1,511 (1,487 + the options thread's 11 + these 13). Confirmatory 4 of 5, looks 4 of 5, ledger N 1,422
+(bar 4.14): all unchanged. 2014-18 and 2023 on were not read for any market.
+
+## P7 (2026-12-03): selling index options, on Cboe's free benchmark indexes (PREREG_P7.md; pushed as PREREG_P6.md at 1303e79, renamed because the parallel thread's month-end Treasuries test is also P6)
+Mase asked whether options, options on futures and option spreads are being looked at. First test with options in
+the project. Free data only: Cboe's daily total-return indexes of fixed S&P 500 option rules (history from 1986; the
+option is sold at the traded price on each roll, so the index is not marked at an untradeable mid). Each index is held
+against a short SPY position sized by its beta over the previous 252 days, so a row measures what the OPTION adds and
+not the stock exposure a put seller carries. Costs: 3 bp per roll on top of the index, plus the hedge. Choosing years
+only (before 2014 and 2019-22), scored once, eleven counted rows (PO0001-PO0011).
+
+| row | days | Sharpe | t | t at 2x costs | before 2014 | 2019-22 | $ a year at $1k risk | drawdown $ |
+|---|---|---|---|---|---|---|---|---|
+| Hedged PUTY (sell a 2% out-of-the-money put monthly), 1993-08..2013 + 2019-22. LEAD ROW | 6,148 | -0.05 | -0.23 | -0.68 | 0.08 | -0.55 | -737 | 113,894 |
+| Hedged PUTY, D88 window | 1,847 | -0.55 | -1.48 | -1.72 | -0.58 | -0.55 | -8,695 | 86,667 |
+| Hedged PUT (at the money), 2007-07 on | 2,643 | -0.08 | -0.26 | -0.55 | 0.12 | -0.42 | -1,253 | 63,102 |
+| Hedged WPUT (weekly puts), 2006-08 on | 2,873 | -0.51 | -1.71 | -2.57 | -0.01 | -1.48 | -8,043 | 120,895 |
+| Hedged BXMD (sell a 30-delta call against stock) | 6,147 | 0.06 | 0.31 | -0.43 | 0.23 | -0.72 | 995 | 79,042 |
+| Hedged CNDR (iron condor) | 6,147 | 0.13 | 0.62 | 0.06 | 0.26 | -0.52 | 1,982 | 89,742 |
+| Hedged BFLY (iron butterfly) | 6,147 | -0.02 | -0.11 | -0.47 | 0.03 | -0.26 | -355 | 101,042 |
+| Put overlay: PPUT minus SPY (always own a 5% put) | 6,274 | -0.38 | -1.91 | -2.09 | -0.42 | -0.26 | -6,068 | 152,317 |
+| Timed: hedged PUT only after the VIX closes below the 3-month VIX, D88 | 1,847 | -0.38 | -1.02 | -1.62 | -0.36 | -0.40 | -5,976 | 83,090 |
+| Unhedged PUTY in excess of bills | 6,148 | 0.35 | 1.71 | | 0.36 | 0.31 | 5,484 | 51,054 |
+| B6 = S1 + S2 + S4 + hedged PUTY, equal risk (holds seen sleeves) | 1,678 | 1.14 | 2.94 | 1.87 | 0.66 | 1.51 | 18,092 | 18,435 |
+
+S10 is NOT A LEAD (written rule: t >= 2, positive in each of three parts, positive at twice the costs; row 1 has
+t -0.23 and is negative in 2010-13 and in 2019-22). Closed on these data: no other index, hedge window, strike or
+timing signal. The timing row is not a lead either.
+- Once the stock exposure is taken out there is nothing left. Row 1 in three parts: 1993-08..2010-08 +1.2% a year
+  (Sharpe 0.20, t 0.82), 2010-09..2013 -3.1% (-0.58), 2019-22 -4.3% (-0.55). Costs are 0.57% a year, so it is not the
+  costs: gross Sharpe 0.04. A plain regression on SPY says the same: alpha of PUTY 0.13% a year (t 0.10), PUT 0.13%
+  (0.06), WPUT -1.05%, BXMD 1.11% (1.07), CNDR 1.38% (0.96), BFLY 0.38%. The published 2.4% a year for PUT
+  (1986-2018, monthly returns) is not in the daily returns of our choosing years; what was there sits before 2010.
+- The spreads are no better. The iron condor is the best row at a Sharpe of 0.13 (t 0.62) and it is negative in
+  2019-22; the iron butterfly is zero. Defined risk did not mean small drawdowns: 41% and 70% of notional.
+- Weekly puts are the worst (-0.51; -1.48 in 2019-22), before any of the extra trading a weekly seller does.
+- Unhedged put selling earns (Sharpe 0.35, 4.0% a year over bills at 11.6% volatility) because it is about half a
+  stock position (beta 0.48). SPY on the same days is the fair comparison, and the put seller's worst days are as
+  bad as the stock holder's: -11.6% on 2020-03-16 (SPY -10.9%), -16.6% in October 2008, -37% peak to trough in
+  2007-09, -29% in February to March 2020. On 1987-10-19 the back-calculated PUTY shows -29.9% (S&P 500 -20.5%).
+- Tail of the hedged rows (percent of the put's notional): worst day -3.9% (2011-08-08), worst month -9.0%
+  (2001-09), 2008 drawdown -16%, February to April 2020 -14%, deepest -45% (a ten-year slide to 2020-09).
+  Skewness -0.8.
+- Timing by the VIX term structure points the expected way and is far too weak: hedged PUT earns -6.0 bp on the
+  day after a backwardation close against -0.3 bp after contango (Welch t 0.72; 145 flat days, 80 switches). The
+  timed rule loses less than the untimed one in both periods (-0.5 against -0.8 bp a day; -0.9 against -1.2) and
+  still loses.
+- Hedges for P: always owning a 5% put costs 3.8% a year (t -1.91) and P does not need it. On the overlay's 20 best
+  days S1 alone makes +1.41 of its own daily standard deviations and P +0.31; the overlay's correlation with P is
+  -0.03. Adding the short-option sleeve to S1 + S2 + S4 lowers the Sharpe from 1.44 to 1.14 (B6).
+- What this does NOT show: (a) 2014-18 and 2023 on are sealed and unread; (b) these are Cboe's rules on S&P 500
+  index options with a slow beta hedge, held to expiry. A daily delta hedge, other strikes and expiries, verticals,
+  calendars, same-day options and options on ES / NQ futures cannot be tested on index files. They need option
+  chains; the quote is in the thread and in the handoff.
+- Weakness of the test, as pre-registered: power about 34% for row 1; a "nothing" does not prove the premium is
+  absent, and the daily hedge ratio is cruder than the monthly regressions in the papers.
+
+Counts after P7: this thread adds 11 PO rows to the registry. Shared count +11 from this thread (the parallel
+thread adds its own; the coordinator sums). Confirmatory 4 of 5, looks 4 of 5, ledger N 1,422: unchanged.
+
+## The Databento quote for option chains (2026-12-03 20:43 UTC; `runs/quote_options.py` on the laptop; 160 free metadata calls, nothing bought)
+History: CME futures options (GLBX.MDP3) from 2010-06-06; US index and ETF options (OPRA.PILLAR) from 2013-04-01.
+"Monthly cycle" = the quarterly options plus the third-Friday weekly of the other months (ES + EW3; NQ + QN3).
+"All Fridays" adds the month-end and the other Friday weeklies. Dollars; credit left is about $0.89.
+
+| what | schema | 2010-13 | 2019-22 | both choosing periods | 2014-18 (sealed) | 2023 on (sealed) |
+|---|---|---|---|---|---|---|
+| ES monthly cycle | statistics (daily settlement of every strike, open interest) | 4.34 | 30.81 | 35.15 | 15.13 | 41.20 |
+| ES monthly cycle | definition (strike, expiry, put or call) | 5.42 | 11.38 | 16.80 | 11.09 | 17.14 |
+| ES monthly cycle | ohlcv-1d (daily bars of traded prices only) | 5.19 | 19.20 | 24.39 | 16.12 | 21.18 |
+| ES monthly cycle | ohlcv-1m | 14.39 | 36.50 | 50.89 | 36.29 | 42.02 |
+| ES monthly cycle | tbbo (bid and ask at every trade) | 15.11 | 28.94 | 44.05 | 36.34 | 36.31 |
+| ES monthly cycle | bbo-1m (bid and ask every minute) | 1,153 | 6,962 | 8,115 | 4,119 | 9,107 |
+| ES all Fridays | statistics | 7.58 | 71.45 | 79.03 | 33.00 | 87.42 |
+| ES all Fridays | definition | 8.89 | 24.83 | 33.72 | 22.27 | 37.43 |
+| ES all Fridays | tbbo | 26.22 | 68.71 | 94.93 | 66.03 | 94.86 |
+| NQ monthly cycle | statistics | 2.91 | 33.94 | 36.85 | 18.57 | 19.87 |
+| NQ monthly cycle | definition | 2.26 | 4.91 | 7.17 | 6.22 | 4.25 |
+| NQ monthly cycle | ohlcv-1d | 0.70 | 4.57 | 5.27 | 2.56 | 5.55 |
+| NQ monthly cycle | tbbo | 0.52 | 3.00 | 3.52 | 1.83 | 6.12 |
+| NQ all Fridays | statistics | 3.69 | 85.79 | 89.48 | 36.90 | 54.94 |
+| SPX index options (OPRA) | ohlcv-1d | none before 2013-04 | 47.11 | | 28.79 | 76.67 |
+| SPX index options (OPRA) | cbbo-1m (bid and ask every minute) | | 343.77 | | 211.85 | 473.63 |
+| SPXW weeklies (OPRA) | ohlcv-1d / cbbo-1m | | 124.85 / 737.46 | | 63.90 / 433.18 | 198.04 / 944.43 |
+| XSP (OPRA) | ohlcv-1d / cbbo-1m | | 18.42 / 470.62 | | 2.83 / 183.54 | 57.23 / 764.32 |
+| SPY (OPRA) | ohlcv-1d / cbbo-1m | | 710.36 / 533.39 | | 325.73 / 340.36 | 916.69 / 580.56 |
+
+Reading it:
+- THE CHEAPEST SET THAT CAN TEST SPREADS HELD FOR DAYS: ES monthly-cycle `statistics` for the two choosing periods,
+  $35.15 (daily settlement prices of every strike). The file's own symbol table names each option (root, month, put
+  or call, strike), so `definition` (+$16.80, total $51.95) is a convenience, not a need. NQ the same way: +$36.85.
+  ES + NQ settlements, both periods: $72.00.
+- `ohlcv-1d` is cheaper for NQ ($5.27) but holds only strikes that traded that day, at trade prices. Settlements are
+  the honest daily mark for a spread.
+- Anything intraday is `tbbo` (quotes at trade times; ES monthly $44, all Fridays $95). Minute-by-minute quotes cost
+  thousands and are out.
+- OPRA's `statistics` before 2023 is tiny (open interest only, by its size), so SPX needs `ohlcv-1d` ($47) or minute
+  quotes ($344) for 2019-22, and there is no 2010-13 at all. ES options are the better buy.
+- Nothing here is needed for 2014-18 or 2023 on while those years stay sealed.
+
+Recommendation on the quote (the coordinator decides; a purchase is Mase's): do not buy to re-test plain option
+selling or the standard spreads. CNDR and BFLY are those spreads and show nothing, and a spread held to expiry is a
+sum of the same legs. With 88 monthly trades on the choosing years a vertical or a calendar would need a Sharpe near
+0.74 to reach t 2 half the time, and no published size for one could be read. Worth asking Mase for only with a
+written rule that clears the power line and that the index files cannot speak to: (1) S1 through same-day ES options
+(defined risk, no stop slippage; needs `tbbo` on S1's days), (2) daily delta-hedged short straddles (the premium
+without the slow hedge used here). Handoff: /mnt/project-files/mentorship/handoff_options_2026-12-03.md.
+
+## P7 follow-up (2026-12-03): power lines for the two option rules that would need bought chains. Neither clears; the options lane is closed
+The coordinator ruled (20:59 UTC): no purchase now; write the power lines for the two candidates from published
+sizes; pre-register one only if it clears the line. Nothing was scored for this section.
+
+| candidate | published size | what we could test | expected t, power | verdict |
+|---|---|---|---|---|
+| Daily delta-hedged short straddles on ES options (the variance premium without P7's slow hedge) | Before 2007: about 0.9 a year for the seller before costs (Coval and Shumway 2001, -3% a week on zero-beta straddles; Santa-Clara and Saretto 2009, who add that spreads and margin take much of it). SINCE ABOUT 2010: "over the past 15 years, option alphas have become indistinguishable from zero" (Dew-Becker and Giglio, "The Decline of the Variance Risk Premium", Chicago Fed WP 2025-17, abstract) | CME option history starts 2010-06, so only 2010-09..2013 + 2019-22 (7.33 years) can be bought: exactly the years the paper calls zero | At the old size less costs (0.8): t 2.2, 57%. At the size published for the years on sale (about 0): under 10%. Our own readings of those years agree: every hedged P7 row is negative in 2010-13 and 2019-22, the butterfly (a short straddle with wings) is 0.03 before 2014 and -0.26 in 2019-22, S8 fell from 1.51 to 0.27 | NO: the published size for the only years we can buy is zero |
+| S1 through same-day ES options (buy the option in the signal's direction instead of the future) | None could be read (one practitioner article, paywalled; no paper with a size after bid and ask) | S1's own choosing-year Sharpe is 0.50 (t 1.33) and it dies at twice the futures costs. An option costs about 2 to 4 times the future per side (half a tick-and-a-bit of spread on a 0.5 delta) and pays the day's time value on top. Same-day ES expiries exist only on Fridays in 2010-13 and on Monday, Wednesday, Friday in 2019-22 (CME launch dates, from memory): about 770 of the 1,847 days | At S1's seen size with no extra cost at all: t 0.96 on 770 days, 16%; lower with the costs. And it is a change to a seen rule, as "S1 decided hourly" was | NO: power, and no published size |
+
+So no chain data is asked for. The options lane is CLOSED with the P7 result: on free data, selling index options
+or the standard spreads earned nothing beyond stock exposure in our choosing years, and the one recent paper on the
+question says the premium has been gone since about 2010. To re-open it: a published option rule with a size for
+years after 2010 that reaches 50% power on 7.3 years, or a sealed-year look the coordinator chooses to spend.
+The quote above stays valid as a price list (`runs/quote_options.py` re-quotes for free).
+
+## E1, earnings events in single stocks, scored once 2026-12-03 (pre-registration 47cab36; a free screen on survivor data; no slot, no look)
+Thread "Test stock earnings-event strategies". Exploratory: its job was to decide whether paid data with dead
+companies in it ($69, Sharadar) is worth buying for this family. Rows EA0001-EA0008.
+
+Data: Nasdaq earnings calendar 2009-01..2026-12 (225,938 rows) and Yahoo daily bars of its 5,212 symbols. Both list
+only what still trades (2010: 8,729 rows, 2,311 symbols, against 4,000+ real companies), no time of day. On
+2010-13 and 2019-22: 92,649 calendar rows, 66,635 eligible events (72%), 21,738 SMALL ($0.5-10M a day traded) and
+33,830 BIG events with both ranks.
+
+| row | Sharpe | t | 2010-13 | 2019-22 | $ a year at $1k daily risk | drawdown |
+|---|---|---|---|---|---|---|
+| 1 SMALL, both signals, days 2-60, best minus worst, no costs (LEAD ROW) | 0.64 | 1.81 | 0.94 | 0.52 | 10,185 | -45,165 |
+| 2 SMALL, best group held long, hedged with IWM, after costs | 0.17 | 0.48 (twice the costs -1.17) | -0.00 | 0.28 | 2,699 | -55,667 |
+| 3 SMALL, analyst surprise alone, no costs | 0.72 | 2.02 | 0.88 | 0.65 | 11,366 | -59,929 |
+| 4 SMALL, announcement return alone, no costs | 0.25 | 0.71 | 0.90 | -0.10 | 4,008 | -68,162 |
+| 5 SMALL, both signals, days 2-6, no costs | 0.35 | 0.99 | 1.21 | -0.09 | 5,555 | -33,442 |
+| 6 BIG, both signals, days 2-60, no costs (control) | 0.34 | 0.96 | 0.80 | 0.11 | 5,415 | -31,808 |
+| 7 announcement premium, BIG, days -1..+1, hedged with SPY, no costs | 0.40 | 1.13 | 0.38 | 0.45 | 6,366 | -42,898 |
+| 8 the same after costs | -0.15 | -0.43 (twice the costs -2.00) | -0.47 | -0.03 | -2,435 | -60,419 |
+
+Verdict by the rule written first: NOT A LEAD, for the drift (row 1 t 1.81, under 2; row 2 not positive in 2010-13)
+and for the premium (row 8 negative). The purchase is not recommended for this family. No other window, threshold,
+group or signal is tried on these data.
+
+What the numbers say, in words:
+- The drift is there before costs at about the size the papers give: 6.4% a year between the best and worst small
+  names (Sharpe 0.64; planned 0.75 to 1.1 at Martineau's microcap size), positive in both periods and in 7 of 8
+  years. It is almost all on the long side: the best group beat IWM by 5.6% a year (t 2.14), the worst lagged by 1.1%.
+  About 100 names a leg; 3,679 and 3,827 positions.
+- What a small account can trade (long the best group, short IWM) keeps 1.2% a year of that after costs on 7.3%
+  volatility: $2,699 a year at $1k daily risk against a $55,667 drawdown, zero in 2010-13, and a loss at twice the
+  costs. Costs took about 4.4% a year (about 4.6 round trips a year in names that cost 25 to 50 bp a side). The costs
+  are assumptions (no quotes), so this row could be better or worse in real trading, but the gap to a usable Sharpe
+  is large either way.
+- The analyst surprise carries it (row 3, t 2.02); the price reaction alone does not (row 4), and nothing is left in
+  the first five days (row 5) or in large names (row 6) after 2019. That is Martineau's picture.
+- The announcement premium: 0.10% an event before costs (37,736 events, month-clustered t 0.88), less than the
+  10 to 20 bp it costs to trade in and out. Heitz et al. are right for our purposes.
+- Without the bad-tick filter (9 events dropped, one of them a +471% day in the worst group) row 1 is Sharpe 0.50,
+  t 1.41. The largest single position-day kept is +182%.
+- Limits: survivors only (long-only numbers are biased up; the spread probably toward zero), the surprise is as
+  stored today, the date is the actual one. "No reason to pay", not "shown absent".
+
+Counts after E1: this lane adds 8 scored rows (EA0001-EA0008) to the registry (now 52 PR + 11 PO + 8 EA scored rows,
+plus 9 look rows). Shared count 1,519 (1,511 after P6 and P7, + these 8; other lanes still running may add more).
+Confirmatory 4 of 5, looks 4 of 5, ledger N 1,422: unchanged. 2014-18 and 2023-26 untouched for single stocks: no
+return dated there was computed.
