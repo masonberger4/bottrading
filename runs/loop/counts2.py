@@ -50,11 +50,13 @@ F  Dates: scheduled FOMC decision days with a 14:00 statement and a 14:30 press 
    and YM. Indicator: the two have opposite signs (a date with a zero is dropped and counted). ICT: about 70%.
    BASELINE: 50%, and the same count on the Wednesdays of 2013-03-20..2013-12-31 and 2019-22 that are not FOMC decision
    days (scheduled or not), NYSE holidays or early closes. Excess = FOMC share minus the Wednesday share; standard
-   error from the two binomials. F must clear BOTH: the rule below against the Wednesdays, and at least 5 points over
-   50%. Also printed, deciding nothing: how often the 14:30 move is the larger of the two.
+   error from the two binomials. F must clear BOTH: at least 5 points and 2 standard errors over the Wednesdays, and
+   at least 5 points over 50%. F is judged POOLED: 2013 has four dates, so the period condition below is dropped for F
+   (reviewer part 10, 10:04 UTC, before the run); 2013 and 2019-22 are printed and decide nothing. Also printed,
+   deciding nothing: how often the 14:30 move is the larger of the two.
 
 DECISION RULE (reviewer part 10, written first): a claim is ABOVE ITS BASELINE only if the excess is at least 5 points
-AND at least 2 standard errors AND has the same sign in each period alone. One cluster a week (T, H) or a date (F);
+AND at least 2 standard errors AND (T and H only) has the same sign in each period alone. One cluster a week (T, H) or a date (F);
 the markets are never counted as separate observations. A claim above its baseline earns ONE pre-registered trade row
 in cycle 69, whose batch must say it was selected on the choose years. Otherwise the claim is closed as a count.
 ACCOUNTING: five off-ledger rows (T, H and F on futures; T and H on FX): off-ledger 17 -> 22, shared 1,443 -> 1,448.
@@ -298,8 +300,7 @@ def run(count: bool) -> str:
         fe, fl = f[f.index.year < 2015], f[f.index.year > 2015]
         we, wl = wed[wed.index.year < 2015], wed[wed.index.year > 2015]
         (pe, ne, _), (pl, nl, _), (qe, _, _), (ql, _, _) = share(fe), share(fl), share(we), share(wl)
-        same = np.sign(pe - qe) == np.sign(pl - ql)
-        verdict = "ABOVE ITS BASELINE" if (e >= NEED_PTS and e >= NEED_SE * se and min(pf - 0.5, e) >= NEED_PTS and same) else "not above its baseline"
+        verdict = "ABOVE ITS BASELINE" if (e >= NEED_PTS and e >= NEED_SE * se and pf - 0.5 >= NEED_PTS) else "not above its baseline"
         out.append(f"     COUNT: opposite on {pf:.1%} of {nf} FOMC dates (dropped for a zero: {len(f) - nf}); non-FOMC Wednesdays {pw:.1%} of {nw}; excess {e:+.1%}, se {se:.1%}, "
                    f"t {e / se:+.2f}; against 50%: {pf - 0.5:+.1%}, t {(pf - 0.5) / sqrt(0.25 / nf):+.2f}; 2013 {pe:.0%} of {ne} (Wednesdays {qe:.1%}); 2019-22 {pl:.1%} of {nl} "
                    f"(Wednesdays {ql:.1%}); the 14:30 move is the larger on {bf:.1%} of FOMC dates, {bw:.1%} of Wednesdays (decides nothing) -> {verdict}")
