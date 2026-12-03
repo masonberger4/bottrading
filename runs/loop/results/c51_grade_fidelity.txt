@@ -1,0 +1,6 @@
+2025 examples with a date, time and price: 0 -> FIDELITY THIN (nothing to count)
+description on his 35 dated ES / NQ trades of 2023-24 with a minute and a price:
+  minute in a :50-:10 macro: 12 of 35   in the :20-:40 placebo: 16 of 35   (share of the hour: 21 of 60 each)
+  a quadrant line within tolerance: 24 of 35   shifted lines: 19   random lines median 21, p95 24
+  BOTH (the layer's primary cell): 10 of 35   shifted lines and macro: 10   quadrant and placebo minutes: 11   random lines and macro p95 10
+  both: ['E03', 'E11', 'E15', 'E17', 'E18', 'E24', 'N02', 'N05', 'N12', 'N13']

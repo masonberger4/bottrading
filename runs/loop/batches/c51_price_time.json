@@ -1,0 +1,51 @@
+{
+ "cycle": 51,
+ "stage": 2,
+ "table": "arrays",
+ "design": "D71",
+ "load_tf": [
+  "1m",
+  "5m"
+ ],
+ "written": "2026-12-03 05:45 UTC, before any outcome of any of these rows was read (seen: grade.py's flag shares, grade.py --power row counts, and the entries-only fidelity print). Rows 2019-22: primary 22,044 on 1,026 days; placebo price 13,222; placebo time 22,271; price only 39,914; time only 184,420.",
+ "what": "ICT's 2025 two-key gate as a LAYER on rows the ledger already has (first touch of a 1m / 5m fair value gap, 0.20% stop, 2R, flat 16:00: parents H0007 -0.009 R and H0009 -0.004 R). No new entry model and no new table: four context columns from grade.py (definitions in its docstring, fixed from the 2025 review before the fidelity count: quadrants at 25 / 50 / 75% of the 20-day range, of the draw-side wicks of the last 5 daily candles and of the opening range gap; macro = hourly :50 to :10).",
+ "fidelity": "Light form asked by reviewer part 6 (runs/fidelity/grade_gate.py, print in results/c51_grade_fidelity.txt, run before this file was committed, entries only). The 2025 series gives NO dated example with a time and a price in our material: 0 of 0, FIDELITY THIN. Description only, on his 35 dated ES / NQ trades of 2023-24 (they predate the rule): both keys 10 of 35; shifted lines and macro 10; quadrant and :20-:40 minutes 11; random lines and macro p95 10. Minute in a macro 12 of 35 (placebo minutes 16). A quadrant within 4 ES / 16 NQ points 24 of 35 (shifted 19, random p95 24). So his earlier trades give the gate no support and no clear contradiction of a rule he stated later.",
+ "pass_rule": "FIVE counted rows (N + 5). ONE primary: row 1, the cell on_grade AND in_macro. It is a gate 1 pass only by the ledger's usual bar. It is called 'small, the claim has some support' only if ALL hold: net R above zero with a day-clustered t of 2 or more; positive at twice the costs; positive on 3/3 markets and at least 3/4 years; better than the rest of its parents at t 2 (t_vs_rest); at least 0.05 R better than EACH placebo (row 2 shifted lines, row 3 :20-:40 minutes) and than EACH single-key cell (rows 4, 5). Otherwise 'nothing': ICT's claim that only price-and-time gaps beat 50 / 50 is not seen on this entry. Rows 2 to 5 can pass nothing by themselves; a placebo or single-key row that is positive at t 2 is reported as a caution, not extended. No slicing by timeframe, session or year unless the primary is 'small', and then each slice is a counted try. Not modelled: the carry-to-the-next-macro arm, NDOG / NWOG quadrants, the 40-handle break-even.",
+ "hypotheses": [
+  {
+   "name": "2025 price AND time: 1m / 5m gap on a quadrant line, first touch inside a :50-:10 macro",
+   "source": "ICT 2025 Lectures, review Y6 / proposal 2 (docs/model_reviews/2025_lectures.md): 'Every high probability fair value gap ... lays on top of a quadrant' (L06 1:36:45); otherwise 'It's just a common gap ... 5050' (L04 2:07:43); 'Entries must occur on time and price' (L04 2:13:27)",
+   "query": "type == 'fvg' and tf in ['1m', '5m'] and on_grade == 1 and in_macro == 1",
+   "parent": "H0007/H0009",
+   "outcome": "r_b"
+  },
+  {
+   "name": "PLACEBO price: gap on a shifted (12.5 / 37.5 / 62.5%) line and on no quadrant, touch inside a macro",
+   "source": "placebo: lines that are not quadrants; should NOT do as well if the quadrant matters",
+   "query": "type == 'fvg' and tf in ['1m', '5m'] and on_grade == 0 and on_plc == 1 and in_macro == 1",
+   "parent": "H0007/H0009",
+   "outcome": "r_b"
+  },
+  {
+   "name": "PLACEBO time: gap on a quadrant line, first touch at :20 to :40",
+   "source": "placebo: the minutes between macros; should NOT do as well if the macro matters",
+   "query": "type == 'fvg' and tf in ['1m', '5m'] and on_grade == 1 and in_plc == 1",
+   "parent": "H0007/H0009",
+   "outcome": "r_b"
+  },
+  {
+   "name": "price only: gap on a quadrant line, touch outside the macros",
+   "source": "ICT 2025 Lectures, review Y6 / proposal 2 (docs/model_reviews/2025_lectures.md): 'Every high probability fair value gap ... lays on top of a quadrant' (L06 1:36:45); otherwise 'It's just a common gap ... 5050' (L04 2:07:43); 'Entries must occur on time and price' (L04 2:13:27)",
+   "query": "type == 'fvg' and tf in ['1m', '5m'] and on_grade == 1 and in_macro == 0",
+   "parent": "H0007/H0009",
+   "outcome": "r_b"
+  },
+  {
+   "name": "time only: common gap (no quadrant line), touch inside a macro",
+   "source": "ICT 2025 Lectures, review Y6 / proposal 2 (docs/model_reviews/2025_lectures.md): 'Every high probability fair value gap ... lays on top of a quadrant' (L06 1:36:45); otherwise 'It's just a common gap ... 5050' (L04 2:07:43); 'Entries must occur on time and price' (L04 2:13:27)",
+   "query": "type == 'fvg' and tf in ['1m', '5m'] and on_grade == 0 and in_macro == 1",
+   "parent": "H0007/H0009",
+   "outcome": "r_b"
+  }
+ ]
+}
