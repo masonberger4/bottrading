@@ -1284,3 +1284,26 @@ off-ledger cross-market primaries. No look follows; nothing is sliced.
   month's drift, which the control shares. That is what cycle 28's mirrored rows had picked up: fades lost, so their
   mirrors gained, but a rule that waits for the break to enter does not capture it.
 - The futures row (+0.010 R, t 0.2, under its control) agrees. The continuation observation is closed.
+
+## Cycle 51 (D71, part 16): ICT's 2025 "price AND time" gate on the 1m / 5m gap entry. Nothing
+
+Batch `c51_price_time.json`, pre-registration e65007d, reviewer part 6 cleared `grade.py` (brute force on 800 rows, 0
+disagreements). 5 run, 0 pass, 0 kept. N = 1,391, bar 4.13. Fidelity THIN: no dated 2025 example with a time and a
+price; no support from his earlier trades (both keys on 10 of his 35 dated 2023-24 trades, the same as the placebos).
+Base trade: first touch of a 1m / 5m fair value gap, 0.20% stop, 2R, flat 16:00 (parents H0007 / H0009). 2019-22.
+
+| id | row | trades | days | R after costs | t | vs rest of parents | mk | yr | 2x costs | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| H1289 | PRIMARY: gap on a quadrant line AND touched in a :50-:10 macro | 20,480 | 1,026 | -0.005 | -0.3 | +0.3 | 1/3 | 2/4 | -0.028 | -$99k | $417k |
+| H1290 | PLACEBO price: shifted lines, in a macro | 12,173 | 1,015 | -0.028 | -1.7 | -1.3 | 0/3 | 1/4 | -0.051 | -$342k | $531k |
+| H1291 | PLACEBO time: quadrant line, :20 to :40 | 20,563 | 1,025 | -0.013 | -0.9 | -0.4 | 1/3 | 1/4 | -0.037 | -$276k | $643k |
+| H1292 | price only: quadrant line, outside the macros | 36,904 | 1,030 | -0.011 | -0.9 | -0.3 | 1/3 | 1/4 | -0.035 | -$420k | $1,141k |
+| H1293 | time only: common gap, in a macro | 168,686 | 1,034 | -0.010 | -1.6 | -0.6 | 0/3 | 1/4 | -0.033 | -$1,734k | $2,037k |
+
+Against the rule written first: 'nothing'. The both-keys cell is not positive, is no better than the rest of its
+parents (t 0.3), and is within 0.02 R of every placebo and single-key cell (0.05 R was required). ICT's claim that
+only price-and-time gaps beat 50 / 50 is not seen on this entry: all five cells lose about the same. Not sliced.
+Not modelled: carrying an on-grade gap to the next macro, NDOG / NWOG quadrants, the 40-handle break-even.
+Counts: `grade.py --power` printed 22,044 rows for the primary and the score shows 20,480. The difference is the 1,564
+rows with `pre` = 1 (price already at or inside the gap when it became known), which `gates.py` leaves out of every
+score; `--power` did not apply that filter. No row lacked an outcome.
