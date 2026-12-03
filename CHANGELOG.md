@@ -692,3 +692,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v686 | 2026-12-03 06:49:12Z | Run memory curator, part 11 | threads.md | edit | Start all three message id; one ledger writer for both lanes | coordinator relay 2026-12-03 06:46 UTC | 446bab5ca3 -> f1c7cf7e3e |
 | v687 | 2026-12-03 06:49:12Z | Run memory curator, part 11 | status.md | edit | D80 answers | coordinator relay 2026-12-03 06:46 UTC | 4778682a6f -> 24116b1c27 |
 | v688 | 2026-12-03 06:51:22Z | Run memory curator, part 11 | results.md | edit | chart-frame read of how ICT picks his side (PR #268) | PR #268; coordinator relay 2026-12-03 06:48 UTC | 3e6cad03e1 -> 58e2a3c4d0 |
+| v689 | 2026-12-03 06:51:25Z | Run memory curator, part 11 | threads.md | edit | chart-side thread: PR #268 | PR #268; coordinator relay 2026-12-03 06:48 UTC | f1c7cf7e3e -> 7086672981 |
