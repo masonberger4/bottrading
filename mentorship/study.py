@@ -294,6 +294,7 @@ CURRENT.update(CARDS_S3_OLD)
 # stage S4 (2026-11-09): OSOK overnight hold
 CARDS_S4_OLD = dict(overnight_hold="off", htf_series="adjusted", venom_model=False)
 PRE_OWNER.update(CARDS_S4_OLD)
+PRE_OWNER["run_cancel_fresh"] = False        # 2026-12-03 run_cancel fix: the golden window reproduces the engine before it (any print at t1 drops a resting order)
 CURRENT.update(CARDS_S4_OLD)
 CURRENT.update(COVERAGE_OLD)
 LEGACY_1PCT_2PCT = dict(risk_dollars=1000.0, max_total_risk=2000.0)   # E8 / owner #12 preset
