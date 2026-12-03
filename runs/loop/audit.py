@@ -128,7 +128,7 @@ def check_tables(folder: Path) -> list[str]:
     return bad
 
 
-def recompute(rows: list[dict], k: int) -> list[str]:
+def recompute(rows: list[dict], k: int, batches: dict[int, dict] | None = None) -> list[str]:
     """Re-score the last k discovery rows from the tables and compare with the stored numbers (catches a rebuilt or
     changed table, or a row edited by hand)."""
     import cycle as C
@@ -143,11 +143,18 @@ def recompute(rows: list[dict], k: int) -> list[str]:
             continue
         tfs = sorted({tf for r in mine for tf in ("1m", "5m", "15m", "60m", "240m", "D", "W") if f"'{tf}'" in r["query"]})
         ev = C.load_events((tfs or None) if table == "arrays" else None, folder=folder)
-        for r in mine:
-            res = G.evaluate(ev, r["query"], r["outcome"], r["period"])
-            for key in ("events", "days", "r_net", "t", "t_vs_ctrl", "r_2x"):
-                if abs(float(res[key]) - float(r[key])) > TOL * max(1.0, abs(float(r[key]))):
-                    bad.append(f"{r['id']}: {key} stored {r[key]}, now {res[key]:.4f}")
+        d88 = any(b.get("choose") == "D88" and b.get("table", "arrays") == table for b in (batches or {}).values())
+        keep = G.PERIODS["discovery"]
+        if d88:                                                       # D91: this table's rows were scored on the pooled choosing period
+            G.PERIODS["discovery"] = G.CHOOSE_D88
+        try:
+            for r in mine:
+                res = G.evaluate(ev, r["query"], r["outcome"], r["period"])
+                for key in ("events", "days", "r_net", "t", "t_vs_ctrl", "r_2x"):
+                    if abs(float(res[key]) - float(r[key])) > TOL * max(1.0, abs(float(r[key]))):
+                        bad.append(f"{r['id']}: {key} stored {r[key]}, now {res[key]:.4f}")
+        finally:
+            G.PERIODS["discovery"] = keep
     return bad
 
 
@@ -180,7 +187,7 @@ def main(argv: list[str]) -> int:
         bad.append("compiled __pycache__ files are committed: git rm -r --cached runs/loop/__pycache__ (add batch files one by one, not the folder)")
     k = int(argv[argv.index("--recompute") + 1]) if "--recompute" in argv else 0
     if k:
-        bad += recompute(rows, k)
+        bad += recompute(rows, k, batches)
     disc = [r for r in rows if r["period"] == "discovery"]
     by = {}
     for r in disc:
