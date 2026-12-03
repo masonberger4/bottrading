@@ -60,6 +60,12 @@ def run(batch_path: str, ledger: Path = G.LEDGER) -> list[dict]:
     ctl = controls(ev, led.n, share)
     ctl["plant_share"] = share
     print("controls:", {k: (round(v, 3) if isinstance(v, float) else v) for k, v in ctl.items()})
+    low = bool(batch.get("low_power"))                      # D45: Mase allowed a labelled low-power run; random control still has to pass
+    if low and ctl["random_flat"] and not ctl["planted_found"]:
+        print("low power batch: the planted control fails, rows are counted but can only end as fail (small or nothing)")
+        ctl["ok"] = True
+    elif low:
+        sys.exit("a batch labelled low_power is only for a table whose planted control fails and whose random control passes")
     if not ctl["ok"]:
         sys.exit("a control failed: stop and fix before testing anything (stop rule 5)")
     rows, by_name = [], {}
@@ -77,7 +83,7 @@ def run(batch_path: str, ledger: Path = G.LEDGER) -> list[dict]:
             Path(batch_path).write_text(json.dumps(batch, indent=1))
             continue
         try:
-            row = led.test(ev, hyp, cycle=batch["cycle"], stage=batch["stage"], table=table)
+            row = led.test(ev, hyp, cycle=batch["cycle"], stage=batch["stage"], table=table, low_power=low)
         except ValueError as err:                           # a near-copy: not run, not counted
             print(f"skipped {hyp['name']}: {err}")
             hyp["skipped"] = str(err)                       # noted in the batch file so the audit can see it was not lost

@@ -120,6 +120,9 @@ def added_edge(ev: pd.DataFrame, query: str, parent_query: str, outcome: str = "
     return dict(r_rest=my, t_vs_rest=_t(mx - my, _infl(mx, nx, sx, kx).sub(_infl(my, ny, sy, ky), fill_value=0.0)))
 
 
+LOW_POWER = "low power: the planted control fails on this table, so the row cannot be pass or keep (D45)"
+
+
 def gate1(res: dict, n: int) -> tuple[bool, str]:
     """Discovery gate on 2019-22: enough days, positive net of costs and at 2x costs, better than its random-level control
     (and, when the table has touch time and age, than the control matched on time of day and minutes since the array formed),
@@ -253,8 +256,9 @@ class Ledger:
         return None
 
     def test(self, ev: pd.DataFrame, hyp: dict, cycle: int, stage: int, period: str = "discovery", check_copy: bool = True,
-             table: str = "arrays") -> dict:
-        """Test one hypothesis and write it down, pass or fail. `hyp`: name, source, query, optional outcome / parent / note."""
+             table: str = "arrays", low_power: bool = False) -> dict:
+        """Test one hypothesis and write it down, pass or fail. `hyp`: name, source, query, optional outcome / parent / note.
+        `low_power` (D45): the batch's table failed the planted control, so a row is counted but can never be pass or keep."""
         if period in ("holdout", "extra") and self.holdout_looks >= HOLDOUT_LOOKS:
             raise RuntimeError("holdout budget spent: ask Mase")
         if period == "discovery" and check_copy:
@@ -271,6 +275,10 @@ class Ledger:
         keep = period == "discovery" and not ok and keep_track(res)[0]
         if keep:
             why = "kept as a consistent small edge; " + why
+        if low_power:
+            if ok or keep:
+                why = "would be " + ("pass" if ok else "keep") + " on a table that can prove something; " + why
+            ok, keep, why = False, False, (LOW_POWER + "; " + why).strip("; ")
         row = dict(id=f"H{len(self.rows) + 1:04d}", date=dt.date.today().isoformat(), cycle=cycle, stage=stage,
                    parent=hyp.get("parent", ""), name=hyp["name"], source=hyp.get("source", ""), query=hyp["query"],
                    outcome=hyp.get("outcome", "r_b"), period=period, bar=round(bar(n), 2), n_at_test=n,
