@@ -703,7 +703,7 @@ a stand-alone model on these markets; it remains one entry choice inside the sta
   list, picking statistic, folds, null and pass rule in one commit, audited by the reviewer before any score.
 
 ## Cycle 25 (2026-12-03): the stack grid (table `stack`, D46 / D47)
-Batch `c25_stack_grid.json`, result `c25_stack_grid_result.json`. 864 full stacks scored in one pass (H0317-H1180),
+Batch `c25_stack_grid.json`, result `results/c25_stack_grid_result.json`. 864 full stacks scored in one pass (H0317-H1180),
 N = 1,278, bar 4.11. Single stacks are counted rows that cannot be pass or keep. Controls: +0.15 R planted on one
 narrow stack found (p 0.035); a sign-flipped world did not pass (p 0.18); +0.05 and +0.08 R planted on a broad stack
 would both have been found.

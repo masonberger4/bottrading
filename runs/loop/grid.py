@@ -240,7 +240,8 @@ def main(argv: list[str]) -> None:
     res["pick_names"] = {y: [hyps[i]["name"] for i in v] for y, v in res["picks"].items()}
     res["look_candidate_names"] = [hyps[i]["name"] for i in res["look_candidate"]]
     res["ledger_rows"] = [led.rows[n0]["id"], led.rows[-1]["id"]] if len(led.rows) > n0 else []
-    out = Path(path).with_name(Path(path).stem + "_result.json")
+    out = Path(path).resolve().parents[1] / "results" / (Path(path).stem + "_result.json")   # not in batches/: the audit reads every c*.json there
+    out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(res, indent=1))
     print(json.dumps(res, indent=1))
     print(f"N = {led.n}, bar = {G.bar(led.n):.2f}; grid {'PASSED' if res['passed'] else 'did not pass'}")
