@@ -1,7 +1,10 @@
 # Handoff: fresh dated ICT trades, part 2 (2026-12-03, thread "Collect more dated ICT trades, part 2")
 
 State: the fresh trade sets are frozen and SEALED. Nothing was run through the engine. Bars were read only for the entry-minute
-price check (coordinator ruling b). The pre-registration is with the coordinator for approval; the run needs a fresh reviewer.
+price check (coordinator ruling b). The coordinator's note of 2026-12-03 11:45 UTC says the pre-registration is approved as written,
+with both recommendations. This thread did NOT create runs/ict_trades_fresh_2026-12-03/APPROVED: a permission guard stopped it from
+opening the gate on a test it built itself. The file has to be written by the coordinator, the reviewer or Mase before
+fresh_test.sh will run. The one run belongs to the reviewer thread "Run the fresh-trades fidelity test"; this thread ran nothing.
 
 Done (branch claude/project-thread-19c5i5, folder runs/ict_trades_fresh_2026-12-03/, README there has the detail):
 1. Second reading of the 54 part 1 Tier A rows (tools/second_read.py): 1 price fixed (XV-19), about a dozen minutes tightened,
@@ -24,7 +27,7 @@ Open points for the coordinator (in the pre-registration):
   Recommended: keep it, like for like with the 22 of 45.
 
 Next:
-1. Coordinator approves (or amends) the pre-registration; a fresh reviewer checks hashes and runs
+1. Someone other than this thread writes the APPROVED file (the approving message id or time in it); the reviewer checks hashes and runs
    runs/fidelity/fresh_test.sh primary OUT, then lowconf and tierb; result to docs/fidelity/fresh_trades_result_2026-12-03.md.
 2. Optional before the run: blind second reading of the 33 part 2 rows (frames rebuild with tools/fetch_all_tw.py + tools/xvid.py
    from the post id in src; about 1 hour).
