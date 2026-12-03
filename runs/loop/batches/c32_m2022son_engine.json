@@ -1,0 +1,25 @@
+{
+ "cycle": 32,
+ "stage": 2,
+ "table": "engine",
+ "design": "D54",
+ "low_power": true,
+ "plant_share": 0.5,
+ "what": "The 5-point model ICT teaches his son (2022 Mentorship ep. 39 ~39-73; review PR #199 section H1 / L.1) as an engine preset built only from existing switches, next to the same preset held to the engine's targets (m2022, cycle 30). One counted row.",
+ "engine": "Same runner, data, years and markets as cycle 30, into the same output folder so the table holds all presets: python3 runs/bt/run.py --out /home/user/bt_m2022 --sym ES,NQ,YM --years 2019-2022 --workers 4 --no-defaults m2022son=\"dict(am_from_0830=True, pool_tf=15, fvg_pick='2022', ob_entry='post_mss', t1_fixed_pts=5.0, t1_fixed_all=True, no_trade_after_win=True)\" (trade files copied to /mnt/project-files/mentorship/runs/bt_m2022_2026-12-03; the mount cannot hold the runner's symlinks).",
+ "switches": {
+  "m2022son": "am_from_0830=True, pool_tf=15, fvg_pick='2022', ob_entry='post_mss', t1_fixed_pts=5.0 with t1_fixed_all=True (the whole position off at +5 ES points, scaled by the runner's es_pt on NQ / YM), no_trade_after_win=True (one win a day)."
+ },
+ "not_in_the_engine": "Not in the preset because no switch exists: entries only 08:30-10:30, short only above the midnight open after a short-term high is run, release days only. The loop's chain row A6 (cycle 31) carries those three.",
+ "rows": "AM-session trades only (session == 'AM'), as in cycle 30. Read beside it, not counted: the same row restricted to entries before 10:30, and m2022's AM trades (the exit comparison).",
+ "pass_rule": "Low power (D45): counted, fail-only. 'Worth more work' as in cycle 30: net R above zero, day-clustered t at least 2.0, positive at twice the costs, 2 of 3 markets, 3 of 4 years; it would allow one further counted row on 1-minute bars and nothing else.",
+ "power": "To be filled from engine_tbl.py --counts and sent to the reviewer before cycle.py.",
+ "hypotheses": [
+  {
+   "name": "ENGINE M2022SON: the M2022 preset with a flat 5-point exit and one win a day, AM trades",
+   "source": "2022 Mentorship ep. 39 ~39:00-73:00 (docs/model_reviews/2022_mentorship.md H1, L.1)",
+   "query": "variant == 'm2022son' and session == 'AM'",
+   "parent": ""
+  }
+ ]
+}
