@@ -1,0 +1,23 @@
+fresh_primary: takes 26 of 77 (4 ES / 16 NQ points, +/-10 min, same leg); 1-point 9; opposite side in the same run 1
+  taken: XW-04 XW-05 XV-01 XW-06 XV-03 XW-09 XV-24 XW-12 XV-25 XV-31 XW-14 XT-03 XT-05 XV-07 XV-08 XV-40 XV-41 XV-10 XV-13 XV-14 XV-45 XV-47 XV-16 XW-30 XW-31 XW-38
+  missed: XW-01 XV-20 XW-02 XW-03 XT-01 XV-21 XV-02 XW-07 XV-04 XW-10 XW-11 XV-23 XW-13 XV-26 XV-28 XV-29 XV-30 XW-16 XW-17 XV-05 XV-06 XT-04 XT-06 XT-07 XV-32 XV-36 XW-18 XW-19 XV-37 XW-20 XV-09 XV-38 XV-39 XW-21 XV-42 XW-23 XV-12 XV-44 XV-15 XV-46 XW-24 XW-25 XW-26 XW-29 XV-18 XW-32 XW-33 XW-34 XW-35 XW-36 XW-37
+  price placebo (200 draws, trades with a spoken price): median 1, 95th percentile 3; real takes with a price 24  ->  above the 95th percentile
+  chance (mirrored run fresh_primary_m: engine told the other side): 27 of 77  ->  does NOT beat chance, lead -1
+  mirrored takes: XW-01 XV-20 XW-03 XW-05 XV-01 XW-07 XV-04 XW-12 XV-28 XV-29 XV-31 XW-16 XV-06 XT-03 XT-04 XT-05 XT-07 XV-32 XW-20 XV-08 XV-40 XV-41 XV-12 XV-47 XW-24 XW-26 XW-36
+DAY-CLUSTERED: 77 trades on 65 days; takes 26 (34%), mirrored 27, lead -1; half = 39
+  take share, day bootstrap 5th / 50th / 95th percentile: 25% / 33% / 42%; draws at or above half: 0%
+  lead per trade, 5th / 50th / 95th percentile: -0.12 / -0.01 / +0.11; draws with lead above 0: 38%
+  by year: 2022 9/22 (mirrored 8); 2023 13/40 (mirrored 16); 2024 3/8 (mirrored 2); 2025 1/7 (mirrored 1)
+  by sym: ES 14/41 (mirrored 18); NQ 12/36 (mirrored 9)
+  by side: long 11/38 (mirrored 18); short 15/39 (mirrored 9)
+  by source: XT 2/6 (mirrored 4); XV 15/38 (mirrored 13); XW 9/33 (mirrored 10)
+  by exact: minute 17/40 (mirrored 16); window 9/37 (mirrored 11)
+  by priced: no price 2/3 (mirrored 3); price 24/74 (mirrored 24)
+  tolerance row, +/-5 min: fresh_primary: takes 20 of 77 (4 ES / 16 NQ points, +/-5 min, same leg); 1-point 5; opposite side in the same run 1
+  tolerance row, +/-5 min:   price placebo (200 draws, trades with a spoken price): median 1, 95th percentile 3; real takes with a price 19  ->  above the 95th percentile
+  tolerance row, +/-5 min:   chance (mirrored run fresh_primary_m: engine told the other side): 17 of 77  ->  beats chance, lead 3
+  tolerance row, +/-5 min:   mirrored takes: XV-20 XW-05 XV-01 XW-07 XV-04 XW-16 XT-03 XT-07 XV-32 XW-20 XV-40 XV-41 XV-12 XV-47 XW-24 XW-26 XW-36
+  tolerance row, +/-15 min: fresh_primary: takes 31 of 77 (4 ES / 16 NQ points, +/-15 min, same leg); 1-point 10; opposite side in the same run 1
+  tolerance row, +/-15 min:   price placebo (200 draws, trades with a spoken price): median 2, 95th percentile 4; real takes with a price 29  ->  above the 95th percentile
+  tolerance row, +/-15 min:   chance (mirrored run fresh_primary_m: engine told the other side): 32 of 77  ->  does NOT beat chance, lead -1
+  tolerance row, +/-15 min:   mirrored takes: XW-01 XV-20 XW-03 XW-05 XV-01 XW-07 XV-04 XW-12 XV-28 XV-29 XV-31 XW-16 XV-06 XT-03 XT-04 XT-05 XT-07 XV-32 XV-36 XV-37 XW-20 XV-08 XV-09 XV-40 XV-41 XW-21 XV-12 XV-47 XW-24 XV-16 XW-26 XW-36
