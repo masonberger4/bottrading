@@ -1,0 +1,468 @@
+{
+ "rows": [
+  {
+   "name": "M1 momentum across coins, 14-day sort, top 30 spot, 15 bp a side  [LEAD ROW]",
+   "days": 1398,
+   "years": 3.83,
+   "sharpe": 1.035,
+   "t": 2.03,
+   "t_nw": 2.02,
+   "usd_total": 75765,
+   "usd_year": 19781,
+   "dd": -20589,
+   "ann_ret_pct": 74.18,
+   "ann_vol_pct": 71.64,
+   "sharpe_pre2021": 1.098,
+   "sharpe_2021_22": 0.989,
+   "t_2x": 1.5,
+   "verdict": "LEAD (to the coordinator; not a confirmed result)",
+   "counted_bar": "t 2.03 against 4.14"
+  },
+  {
+   "name": "M1 a day late",
+   "days": 1397,
+   "years": 3.83,
+   "sharpe": 0.884,
+   "t": 1.73,
+   "t_nw": 1.7,
+   "usd_total": 64633,
+   "usd_year": 16887,
+   "dd": -21494,
+   "ann_ret_pct": 62.0,
+   "ann_vol_pct": 70.15,
+   "sharpe_pre2021": 0.94,
+   "sharpe_2021_22": 0.84,
+   "t_2x": 1.19
+  },
+  {
+   "name": "M1 with a 7-day sort",
+   "days": 1398,
+   "years": 3.83,
+   "sharpe": 0.799,
+   "t": 1.56,
+   "t_nw": 1.62,
+   "usd_total": 58432,
+   "usd_year": 15256,
+   "dd": -15806,
+   "ann_ret_pct": 51.43,
+   "ann_vol_pct": 64.41,
+   "sharpe_pre2021": 0.826,
+   "sharpe_2021_22": 0.776,
+   "t_2x": 0.81
+  },
+  {
+   "name": "M1 with a 21-day sort",
+   "days": 1398,
+   "years": 3.83,
+   "sharpe": 1.288,
+   "t": 2.52,
+   "t_nw": 2.36,
+   "usd_total": 94236,
+   "usd_year": 24604,
+   "dd": -18220,
+   "ann_ret_pct": 94.6,
+   "ann_vol_pct": 73.46,
+   "sharpe_pre2021": 1.792,
+   "sharpe_2021_22": 0.893,
+   "t_2x": 2.08
+  },
+  {
+   "name": "M1 with a 28-day sort",
+   "days": 1398,
+   "years": 3.83,
+   "sharpe": 1.1,
+   "t": 2.15,
+   "t_nw": 1.97,
+   "usd_total": 80458,
+   "usd_year": 21007,
+   "dd": -20654,
+   "ann_ret_pct": 82.35,
+   "ann_vol_pct": 74.89,
+   "sharpe_pre2021": 1.859,
+   "sharpe_2021_22": 0.512,
+   "t_2x": 1.77
+  },
+  {
+   "name": "M1 long side minus bitcoin",
+   "days": 1398,
+   "years": 3.83,
+   "sharpe": 0.44,
+   "t": 0.86,
+   "t_nw": 0.82,
+   "usd_total": 32201,
+   "usd_year": 8407,
+   "dd": -37703,
+   "ann_ret_pct": 31.33,
+   "ann_vol_pct": 71.2,
+   "sharpe_pre2021": -0.095,
+   "sharpe_2021_22": 0.883,
+   "t_2x": 0.61
+  },
+  {
+   "name": "M1 on perpetuals with funding, 8 bp a side",
+   "days": 1005,
+   "years": 2.75,
+   "sharpe": 1.003,
+   "t": 1.66,
+   "t_nw": 1.74,
+   "usd_total": 52756,
+   "usd_year": 19160,
+   "dd": -17870,
+   "ann_ret_pct": 73.86,
+   "ann_vol_pct": 73.65,
+   "sharpe_pre2021": 1.985,
+   "sharpe_2021_22": 0.683,
+   "t_2x": 1.43
+  },
+  {
+   "name": "T1 trend: hold each coin when its 28-day return is above zero (excess of bills)",
+   "days": 1398,
+   "years": 3.83,
+   "sharpe": 1.242,
+   "t": 2.43,
+   "t_nw": 2.43,
+   "usd_total": 90909,
+   "usd_year": 23735,
+   "dd": -27219,
+   "ann_ret_pct": 68.19,
+   "ann_vol_pct": 54.89,
+   "sharpe_pre2021": 1.462,
+   "sharpe_2021_22": 1.072,
+   "t_2x": 2.35,
+   "verdict": "LEAD (alpha t >= 2)"
+  },
+  {
+   "name": "Control: hold the universe in equal dollars (excess of bills)",
+   "days": 1398,
+   "years": 3.83,
+   "sharpe": 0.489,
+   "t": 0.96,
+   "t_nw": 0.98,
+   "usd_total": 35757,
+   "usd_year": 9336,
+   "dd": -38926,
+   "ann_ret_pct": 45.06,
+   "ann_vol_pct": 92.22,
+   "sharpe_pre2021": 0.884,
+   "sharpe_2021_22": 0.189
+  },
+  {
+   "name": "Carry, bitcoin: long spot, short perpetual (excess of bills), 2020..2026-10",
+   "days": 2495,
+   "years": 6.84,
+   "sharpe": 6.537,
+   "t": 17.09,
+   "t_nw": 7.98,
+   "usd_total": 853667,
+   "usd_year": 124885,
+   "dd": -33683,
+   "ann_ret_pct": 8.66,
+   "ann_vol_pct": 1.33,
+   "sharpe_pre2021": 7.911,
+   "sharpe_2021_22": 6.438,
+   "verdict": "not alive on the last 24 months: closed"
+  },
+  {
+   "name": "Carry, ether: long spot, short perpetual (excess of bills), 2020..2026-10",
+   "days": 2495,
+   "years": 6.84,
+   "sharpe": 6.086,
+   "t": 15.91,
+   "t_nw": 7.75,
+   "usd_total": 794812,
+   "usd_year": 116275,
+   "dd": -30907,
+   "ann_ret_pct": 10.6,
+   "ann_vol_pct": 1.74,
+   "sharpe_pre2021": 9.334,
+   "sharpe_2021_22": 5.494,
+   "verdict": "not alive on the last 24 months: closed"
+  }
+ ],
+ "extra": {
+  "window": [
+   "2019-03-05",
+   "2022-12-31"
+  ],
+  "perpetual window": [
+   "2020-04-01",
+   "2022-12-31"
+  ],
+  "M1 gross (no costs)": {
+   "days": 1398,
+   "years": 3.83,
+   "sharpe": 1.305,
+   "t": 2.55,
+   "t_nw": 2.55,
+   "usd_total": 95465,
+   "usd_year": 24925,
+   "dd": -16853,
+   "ann_ret_pct": 93.46,
+   "ann_vol_pct": 71.64
+  },
+  "M1 cost a year, percent of $1 a side": 19.28,
+  "M1 dollars traded a week per $1 a side (both legs)": 2.47,
+  "M1 break-even cost, bp a side": 72.7,
+  "M1 at 40 bp a side": {
+   "days": 1398,
+   "years": 3.83,
+   "sharpe": 0.587,
+   "t": 1.15,
+   "t_nw": 1.14,
+   "usd_total": 42937,
+   "usd_year": 11210,
+   "dd": -26815,
+   "ann_ret_pct": 42.04,
+   "ann_vol_pct": 71.65
+  },
+  "M1 long side alone (net, before bills)": {
+   "days": 1398,
+   "years": 3.83,
+   "sharpe": 0.945,
+   "t": 1.85,
+   "t_nw": 1.86,
+   "usd_total": 69133,
+   "usd_year": 18050,
+   "dd": -42309,
+   "ann_ret_pct": 97.97,
+   "ann_vol_pct": 103.7
+  },
+  "M1 short side alone (net)": {
+   "days": 1398,
+   "years": 3.83,
+   "sharpe": -0.229,
+   "t": -0.45,
+   "t_nw": -0.47,
+   "usd_total": -16741,
+   "usd_year": -4371,
+   "dd": -54729,
+   "ann_ret_pct": -23.79,
+   "ann_vol_pct": 103.99
+  },
+  "M1 long side: mean bp a day; short side: mean bp a day; bitcoin: mean bp a day": [
+   26.84,
+   -6.52,
+   18.26
+  ],
+  "M1 by year ($ at $1k risk a day)": {
+   "2019": -4945,
+   "2020": 40605,
+   "2021": 49759,
+   "2022": -9654
+  },
+  "M1 percent a year on $1 a side, yearly swing, worst week %, worst drawdown %": [
+   74.18,
+   71.64,
+   -42.5,
+   -77.2
+  ],
+  "M1 correlation with bitcoin, with the control": [
+   0.009,
+   -0.063
+  ],
+  "M1 against bitcoin": {
+   "beta": 0.008,
+   "alpha_yr_pct": 73.63,
+   "alpha_t": 2.01
+  },
+  "long side minus bitcoin, against bitcoin": {
+   "beta": 0.026,
+   "alpha_yr_pct": 29.58,
+   "alpha_t": 0.81
+  },
+  "perpetual row: gross, funding earned a year %, cost a year %": [
+   {
+    "days": 1005,
+    "years": 2.75,
+    "sharpe": 1.095,
+    "t": 1.82,
+    "t_nw": 1.91,
+    "usd_total": 57584,
+    "usd_year": 20914,
+    "dd": -15641,
+    "ann_ret_pct": 80.48,
+    "ann_vol_pct": 73.52
+   },
+   3.7,
+   10.31
+  ],
+  "spot M1 on the perpetual window (for comparison)": {
+   "days": 1005,
+   "years": 2.75,
+   "sharpe": 1.347,
+   "t": 2.23,
+   "t_nw": 2.27,
+   "usd_total": 70847,
+   "usd_year": 25730,
+   "dd": -19891,
+   "ann_ret_pct": 99.87,
+   "ann_vol_pct": 74.16
+  },
+  "T1 against the control": {
+   "beta": 0.492,
+   "alpha_yr_pct": 46.03,
+   "alpha_t": 2.91
+  },
+  "T1 share of the universe held (mean)": 0.516,
+  "T1 by year ($ at $1k risk a day)": {
+   "2019": 6433,
+   "2020": 40884,
+   "2021": 64945,
+   "2022": -21352
+  },
+  "control by year ($ at $1k risk a day)": {
+   "2019": -613,
+   "2020": 28565,
+   "2021": 40328,
+   "2022": -32523
+  },
+  "carry, last 23 months (2024-12..2026-10)": {
+   "BTCUSDT": {
+    "days": 700,
+    "years": 1.92,
+    "sharpe": 2.269,
+    "t": 3.14,
+    "t_nw": 1.82,
+    "usd_total": 83139,
+    "usd_year": 43351,
+    "dd": -76132,
+    "ann_ret_pct": 0.81,
+    "ann_vol_pct": 0.36,
+    "funding_yr_pct": 4.65,
+    "bill_yr_pct": 3.91
+   },
+   "ETHUSDT": {
+    "days": 700,
+    "years": 1.92,
+    "sharpe": 0.451,
+    "t": 0.63,
+    "t_nw": 0.42,
+    "usd_total": 16543,
+    "usd_year": 8626,
+    "dd": -78451,
+    "ann_ret_pct": 0.19,
+    "ann_vol_pct": 0.43,
+    "funding_yr_pct": 4.09,
+    "bill_yr_pct": 3.91
+   }
+  },
+  "carry by year (percent of $1, not annualised)": {
+   "BTCUSDT": {
+    "2020": {
+     "funding_pct": 17.29,
+     "spread_pct": -0.79,
+     "bill_pct": 0.34,
+     "net_pct": 16.16,
+     "days": 365,
+     "share_days_funding_negative": 0.145
+    },
+    "2021": {
+     "funding_pct": 30.6,
+     "spread_pct": 0.02,
+     "bill_pct": 0.03,
+     "net_pct": 30.58,
+     "days": 365,
+     "share_days_funding_negative": 0.074
+    },
+    "2022": {
+     "funding_pct": 4.16,
+     "spread_pct": -0.06,
+     "bill_pct": 1.96,
+     "net_pct": 2.14,
+     "days": 365,
+     "share_days_funding_negative": 0.184
+    },
+    "2023": {
+     "funding_pct": 7.89,
+     "spread_pct": -0.15,
+     "bill_pct": 5.03,
+     "net_pct": 2.71,
+     "days": 365,
+     "share_days_funding_negative": 0.063
+    },
+    "2024": {
+     "funding_pct": 11.93,
+     "spread_pct": 0.06,
+     "bill_pct": 4.97,
+     "net_pct": 7.02,
+     "days": 366,
+     "share_days_funding_negative": 0.066
+    },
+    "2025": {
+     "funding_pct": 5.13,
+     "spread_pct": -0.0,
+     "bill_pct": 4.05,
+     "net_pct": 1.07,
+     "days": 365,
+     "share_days_funding_negative": 0.077
+    },
+    "2026": {
+     "funding_pct": 2.6,
+     "spread_pct": 0.03,
+     "bill_pct": 3.08,
+     "net_pct": -0.45,
+     "days": 304,
+     "share_days_funding_negative": 0.237
+    }
+   },
+   "ETHUSDT": {
+    "2020": {
+     "funding_pct": 27.52,
+     "spread_pct": -1.29,
+     "bill_pct": 0.34,
+     "net_pct": 25.88,
+     "days": 365,
+     "share_days_funding_negative": 0.019
+    },
+    "2021": {
+     "funding_pct": 37.51,
+     "spread_pct": -0.25,
+     "bill_pct": 0.03,
+     "net_pct": 37.23,
+     "days": 365,
+     "share_days_funding_negative": 0.038
+    },
+    "2022": {
+     "funding_pct": 0.79,
+     "spread_pct": -0.08,
+     "bill_pct": 1.96,
+     "net_pct": -1.26,
+     "days": 365,
+     "share_days_funding_negative": 0.342
+    },
+    "2023": {
+     "funding_pct": 8.28,
+     "spread_pct": -0.16,
+     "bill_pct": 5.03,
+     "net_pct": 3.09,
+     "days": 365,
+     "share_days_funding_negative": 0.055
+    },
+    "2024": {
+     "funding_pct": 12.98,
+     "spread_pct": 0.04,
+     "bill_pct": 4.97,
+     "net_pct": 8.05,
+     "days": 366,
+     "share_days_funding_negative": 0.033
+    },
+    "2025": {
+     "funding_pct": 4.93,
+     "spread_pct": -0.05,
+     "bill_pct": 4.05,
+     "net_pct": 0.83,
+     "days": 365,
+     "share_days_funding_negative": 0.088
+    },
+    "2026": {
+     "funding_pct": 1.71,
+     "spread_pct": -0.02,
+     "bill_pct": 3.08,
+     "net_pct": -1.38,
+     "days": 304,
+     "share_days_funding_negative": 0.276
+    }
+   }
+  }
+ }
+}

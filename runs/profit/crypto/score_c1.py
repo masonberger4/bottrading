@@ -186,7 +186,7 @@ def score() -> None:
                            bill_yr_pct=round(float(c["bill"][z.index].mean() * 365 * 100), 2))
     alive = all(v["t"] >= 2 and v["ann_ret_pct"] > 0 for v in last24.values())
     for k in (9, 10):
-        rows[k]["verdict"] = "ALIVE on the last 24 months" if alive else "not alive on the last 24 months: closed"
+        rows[k]["verdict"] = "ALIVE on the last 24 months" if alive else "not alive on the last 23 months: closed"
 
     g = on(m1)
     usd_year = lambda x: {str(y): round(float(v)) for y, v in (x / x.std(ddof=1) * 1000).groupby(x.index.year).sum().items()}  # noqa: E731

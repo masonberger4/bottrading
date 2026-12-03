@@ -47,3 +47,14 @@ PR0036,2026-12-03,P5 screen (8972e20),S9 on S1's scored days,2010-09..2013 + 201
 PR0037,2026-12-03,P5 screen (8972e20),S9 control: SPY on all other days,2010-09..2013 + 2019-22,1847,0.59,1.6,1.7,,0.906,0.421,9373,68698,-38316,no,reported
 PR0038,2026-12-03,P5 screen (8972e20),S9 on its own window (1993-02..2013 + 2019-22),1993-02..2013 + 2019-22,6277,0.429,2.14,2.28,1.85,0.425,0.45,6805,169513,-38089,no,reported
 PR0039,2026-12-03,P5 screen (8972e20),B5 = S1 + S2 + S4 + S9 equal risk (holds seen sleeves),2010-09..2013 + 2019-22,1678,1.405,3.62,3.64,2.59,1.214,1.55,22300,148491,-16903,no,reported
+CR0001,2026-12-03,C1,"M1 momentum across coins, 14-day sort, top 30 spot, 15 bp a side  [LEAD ROW]",2019-03-05..2022-12,1398,1.035,2.03,2.02,1.5,,,19781,75765,-20589,lead row,LEAD (to the coordinator; not a confirmed result)
+CR0002,2026-12-03,C1,M1 a day late,2019-03-05..2022-12,1397,0.884,1.73,1.7,1.19,,,16887,64633,-21494,no,reported
+CR0003,2026-12-03,C1,M1 with a 7-day sort,2019-03-05..2022-12,1398,0.799,1.56,1.62,0.81,,,15256,58432,-15806,no,reported
+CR0004,2026-12-03,C1,M1 with a 21-day sort,2019-03-05..2022-12,1398,1.288,2.52,2.36,2.08,,,24604,94236,-18220,no,reported
+CR0005,2026-12-03,C1,M1 with a 28-day sort,2019-03-05..2022-12,1398,1.1,2.15,1.97,1.77,,,21007,80458,-20654,no,reported
+CR0006,2026-12-03,C1,M1 long side minus bitcoin,2019-03-05..2022-12,1398,0.44,0.86,0.82,0.61,,,8407,32201,-37703,no,reported
+CR0007,2026-12-03,C1,"M1 on perpetuals with funding, 8 bp a side",2020-04-01..2022-12,1005,1.003,1.66,1.74,1.43,,,19160,52756,-17870,no,reported
+CR0008,2026-12-03,C1,T1 trend: hold each coin when its 28-day return is above zero (excess of bills),2019-03-05..2022-12,1398,1.242,2.43,2.43,2.35,,,23735,90909,-27219,no,LEAD (alpha t >= 2)
+CR0009,2026-12-03,C1,Control: hold the universe in equal dollars (excess of bills),2019-03-05..2022-12,1398,0.489,0.96,0.98,,,,9336,35757,-38926,no,reported
+CR0010,2026-12-03,C1,"Carry, bitcoin: long spot, short perpetual (excess of bills), 2020..2026-10",2020..2026-10,2495,6.537,17.09,7.98,,,,124885,853667,-33683,no,not alive on the last 23 months: closed
+CR0011,2026-12-03,C1,"Carry, ether: long spot, short perpetual (excess of bills), 2020..2026-10",2020..2026-10,2495,6.086,15.91,7.75,,,,116275,794812,-30907,no,not alive on the last 23 months: closed

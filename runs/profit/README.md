@@ -27,3 +27,5 @@ once; do not run again to choose), `results/p5_*`. S9 is not a lead and is close
 
 Counts: registry 39 scored rows (PR0001-PR0039) plus 9 look rows (PL0001-PL0009, 2014-18). Shared count 1,487. Loop ledger N unchanged at 1,422 (bar 4.14).
 Confirmatory rules used: 4 of 5 (P passed; Q of P2 not confirmed). Looks: 4 of 5 used (look 4 = P1 on 2014-18, passed). 2023-26 untouched.
+
+Crypto lane (2026-12-03): `crypto/` (its own README, PREREG_C1.md and NOTE.md). Registry ids CR0001-CR0011.
