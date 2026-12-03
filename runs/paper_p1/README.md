@@ -9,6 +9,9 @@ order is ever sent, there is no broker code in this folder.
   fill at the next minute's open, flat at 16:00, leverage min(4, 2% / 14-day daily volatility), $5 a side a contract).
 - S2, trend on 24 ETFs (side and weight on the last trading day of the month, put on at the next day's close).
 - P = each sleeve divided by the standard deviation of its own previous 126 scored days, half of each.
+- Apart from P, added 2026-12-03 on the coordinator's ruling: month-end Treasuries (S4 of `runs/profit/PREREG_P2.md`),
+  long IEF from the close of the 4th-to-last trading day of each month to the last close, 2 bp a side. On the choosing
+  years Sharpe 0.92, $14.5k a year at $1k risk a day, drawdown $19.6k; not confirmed in its basket, sealed years unread.
 Backtests: choosing years Sharpe 1.24; sealed 2014-18 Sharpe 0.69, about $11k a year at $1k risk a day, drawdown $32k.
 
 **How it runs.** In the cloud, once each weekday after the close. No laptop, no paid data, and nothing of the Silver
@@ -20,17 +23,22 @@ reused; the futures bars are free Yahoo 1-minute bars through `runs/paper_h0080/
 
 | output in `/mnt/project-files/mentorship/paper_p1/` | what |
 |---|---|
-| `daily.csv` | one row a day, only grows: each sleeve's return, P, $ at $1k risk a day, the same at twice the costs |
+| `daily.csv` | one row a day, only grows: each sleeve's return, P, $ at $1k risk a day, the same at micro-contract costs |
+| `s4_daily.csv` | month-end Treasuries, one row a day, only grows: return, held or not, $ at its own $1k risk a day |
 | `report.md` | totals against the backtest expectation, drawdown, fills a day, the last 10 days |
 | `s1_decisions.csv` | every half-hour decision: price, upper and lower band, VWAP, position before and after, fill |
-| `s1_days.csv` | one row a market a day: net, gross, cost, fills, leverage |
+| `s1_days.csv` | one row a market a day: net, gross, cost, fills, leverage, net at micro costs, minutes of bars |
 | `s2_book.csv` | the ETF weights held each month |
 | `raw/`, `daily/` | the stored 1-minute futures bars per contract and the paper's own copy of the daily ETF files |
 
 **Checks done (2026-12-03).**
 - The rules are imported from `runs/profit`, not copied. The decision log is rebuilt by `trace`, and every day the run
-  stops if its fills or its return differ from `s1_noise.simulate`. On the real 2019-22 bars the paper path gives the
-  registered run exactly (ES 982 days, YM 979 days, every day's log equal to the rule).
+  stops if its fills or its return differ from `s1_noise.simulate`. On the real 2019-22 bars the paper path with the
+  registered 380-minute test gives the registered run exactly (ES 982 days, YM 979 days, every day's log equal to the
+  rule); with the paper's 370 it adds the four halt days of March 2020 (376 or 377 minutes) and nothing else.
+- Month-end Treasuries: the paper's calendar of scheduled NYSE days equals IEF's real trading days of 2010 to 2026
+  except four unscheduled closures (2012-10-29 and 30, 2018-12-05, 2025-01-09), and on every finished month the paper
+  path equals `s4_s6.month_end`. December 2026 is held on the 29th, 30th and 31st.
 - The ETF book is checked against `s2_tsmom.tsmom` the same way each day.
 - Yahoo against Databento on the 18 shared days (2026-09-23 to 10-16, 5-minute bars): volumes identical, VWAP within
   0.1 bp on average, the side of VWAP the price is on agrees on 99.8% of bars or more. No regular-session minute of the
@@ -42,17 +50,27 @@ divisor. S2's window is seeded with its own 126 days before the start (computed 
 input; never printed, saved or scored). S1's is seeded with its last 126 scored days of 2022, because no 1-minute bars
 of mid-2026 are in the store. Dollars use the registered run's own scale (P's standard deviation 0.7307 = $1,000).
 
+**Changed after the independent review of P1** (`runs/profit/review_p1/REVIEW.md`), before the first counted day.
+- Halt days are traded. The registered rule drops a day with fewer than 380 of its 390 minutes, which nobody can know at
+  10:00. The paper trades a day with 370 or more, so a 15-minute circuit-breaker halt is in. Each market-day's minutes
+  are logged (`bars` in `s1_days.csv`), so the registered test can be re-applied to the ledger. Half days stay out.
+- Micro-contract costs are booked beside the registered $5 a side: $13.50 a side in ES terms ($1.35 a micro: exchange
+  and broker fees of roughly $0.4 to $0.9 plus half a tick, $0.625 on MES; the review's $12 to $15, and it depends on
+  the broker). The ETF costs are the same in both columns.
+
 **Limits.**
 - This is a simulation on new bars, not an execution test. It assumes the fill at the next minute's open, as the
   backtest does. Real slippage needs a broker's paper account.
 - S1 has no room for extra cost: it was flat at twice the costs in both backtest windows. The rule's $5 a side is for
   the full-size contracts (about 0.3 bp a round trip now). A micro contract costs roughly $1.25 to $2 a side with the
-  spread, about three times as much per dollar traded. The report prints P at twice the costs beside the registered one.
+  spread, about three times as much per dollar traded. The report prints P at micro-contract costs beside the registered one.
 - Yahoo keeps 1-minute bars about 30 days. If the daily run is missed for more than about 3 weeks, days are lost.
 - A day's result is noise: at Sharpe 0.69 the expected day is +$43 against a $1,000 swing, so the forward days alone
   need about 8 years to reach t 2. The test can show sooner that the code misbehaves, that fills a day drift from the
   backtest's 1.76, or that the pair fails badly.
-- A half day, or a day a market misses more than 10 of its 390 minutes, is not tradable for S1 (the rule's own test).
+- A half day, or a day a market misses more than 20 of its 390 minutes, is not tradable for S1.
+- Month-end Treasuries takes the rest of the running month's trading days from the holiday rules. An unscheduled
+  closure in the last days of a month (four in 17 years) would move its days.
 - Days from 2026-12-04 did not exist when the rule was fixed, so they are not one of the five looks. Nothing dated
   before the start is printed, saved or scored.
 

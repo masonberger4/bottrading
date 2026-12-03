@@ -16,6 +16,16 @@ The rules are imported, not copied, so they cannot drift:
        runs/profit/results/p1_daily.csv (there are no 1-minute bars for mid-2026 to do the same; its swing is steady
        by construction, 2% a day a market). The seed is the one thing added here, fixed before the first counted day.
   $  = P x $1,000 / 0.7307, the standard deviation of P over the registered run ("one day's risk = $1k").
+  S4 = month-end Treasuries (`runs/profit/s4_s6.month_end`, PREREG_P2.md: long IEF over the last 3 trading days of each
+       month), logged APART from P in STORE/s4_daily.csv. The rule reads the month's trading calendar, which the live
+       month does not have yet, so the dates still to come are taken from the NYSE holiday rules (`nyse_days`).
+
+Two things follow the independent review of P1 (runs/profit/review_p1/REVIEW.md, findings 1 and 3):
+  * a day is tradable for S1 with 370 of its 390 minutes, not 380, so a 15-minute circuit-breaker halt day is TRADED
+    (nobody knows at 10:00 that the day will lose minutes); the day's bar count is logged so the registered 380 test can
+    be re-applied to the ledger. Scheduled half days stay out.
+  * beside the registered $5 a side, every S1 day is also booked at micro-contract costs: $13.50 a side in ES terms
+    (fees plus half a tick on MES / MNQ / MYM; the review's $12 to $15).
 
 The ledger (STORE/daily.csv) only grows: a day is added once, when its ETF closes and its 16:00 futures bars are stored,
 and is never rewritten. Nothing dated before START is printed, saved or scored (2023 on is sealed for the search; the
@@ -39,6 +49,10 @@ import feed  # noqa: E402
 import fut_hist as FH  # noqa: E402
 import s1_noise as S1  # noqa: E402
 import s2_tsmom as S2  # noqa: E402
+import s4_s6 as S46  # noqa: E402
+from pandas.tseries.holiday import (AbstractHolidayCalendar, GoodFriday, Holiday, USLaborDay,  # noqa: E402
+                                    USMartinLutherKingJr, USMemorialDay, USPresidentsDay, USThanksgivingDay,
+                                    nearest_workday, sunday_to_monday)
 
 STORE = Path("/mnt/project-files/mentorship/paper_p1")
 SEED_RAW = Path("/mnt/project-files/mentorship/paper_h0080/raw")     # read once to seed the warm-up; never written
@@ -52,7 +66,11 @@ RISK_USD = 1000.0
 # what the backtests say a day should look like at $1k risk a day
 EXPECT = {"sealed 2014-18 (Sharpe 0.69)": 0.69, "choosing years (Sharpe 1.24)": 1.24}
 BACKTEST_FILLS = 1.76                                                # S1 fills a market-day, registered run
-BASE = ["date", "s1", "s2", "s1_2x", "s2_2x", "s1_markets", "s1_fills", "s1_lev", "s2_etfs", "s2_lev", "added"]
+BASE = ["date", "s1", "s2", "s1_micro", "s1_markets", "s1_fills", "s1_lev", "s1_short_days", "s2_etfs", "s2_lev", "added"]
+PAPER_MIN_BARS = 370                                                 # review finding 1: a halt day is traded
+MICRO_SIDE_USD = 13.5                                                # review finding 3: a side, in ES terms, on micros
+S4_STD = 0.0015861                                                   # std of S4's daily return, registered run (p2_daily.csv)
+S4_SHARPE = 0.92                                                     # S4 on the choosing years (PR0011); its sealed years are unread
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -143,12 +161,21 @@ def trace(m: dict, i: int, j_ok_hist: np.ndarray) -> tuple[list[dict], float, in
     return rows, gross, fills
 
 
-def s1_market(df: pd.DataFrame, sym: str) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    """(per-day rows, decision log, day quality) of one market from its 1-minute front-contract bars (`feed.front`)."""
-    m = S1.day_matrix(df)
+def s1_market(df: pd.DataFrame, sym: str, min_bars: int = PAPER_MIN_BARS) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """(per-day rows, decision log, day quality) of one market from its 1-minute front-contract bars (`feed.front`).
+    `min_bars` = 380 is the registered tradable-day test; the paper uses 370 (see the module docstring)."""
+    keep = S1.MIN_BARS
+    S1.MIN_BARS = min_bars
+    try:
+        m = S1.day_matrix(df)
+    finally:
+        S1.MIN_BARS = keep
     cb = FH.cost_bp(sym, m["open"][:, 0])
     sim = S1.simulate(m, cb)
-    sim["net_2x"] = S1.simulate(m, cb, cost_mult=2.0)["net"]
+    sim["net_micro"] = S1.simulate(m, cb, cost_mult=MICRO_SIDE_USD / FH.SIDE_USD)["net"]
+    mod = np.asarray(df.index.hour * 60 + df.index.minute) - 570
+    reg = df.index[(mod >= 0) & (mod < S1.N_MIN)]
+    sim["bars"] = pd.Series(reg.tz_localize(None).normalize()).value_counts().reindex(sim.index).to_numpy()
     days = pd.DatetimeIndex(m["days"])
     idx_ok = np.flatnonzero(m["ok"])
     log = []
@@ -189,7 +216,6 @@ def s2_all(store: Path, refresh: bool) -> tuple[pd.DataFrame, pd.DataFrame, pd.D
     close = DD.closes(DD.UNIVERSE)
     cash = (DD.closes((DD.CASH,))[DD.CASH] / 100.0 / 252.0).shift(1)
     out = S2.tsmom(close, cash, DD.SIDE_BP, DD.BORROW_YR)
-    out["net_2x"] = S2.tsmom(close, cash, DD.SIDE_BP, DD.BORROW_YR, cost_mult=2.0)["net"]
     w, e = s2_weights(close, cash)
     return out, w, e, close
 
@@ -220,17 +246,15 @@ def divisor(hist: pd.Series, fwd: pd.Series) -> pd.Series:
 
 
 def portfolio(led: pd.DataFrame, s2_hist: pd.Series) -> pd.DataFrame:
-    """Adds s1_sc, s2_sc, P, usd (and the twice-the-costs versions, same divisors) to a ledger of s1 / s2 daily returns.
-    `s2_hist`: S2's daily returns before START (sizing input only)."""
+    """Adds s1_sc, s2_sc, P, usd to a ledger of s1 / s2 daily returns, and usd_micro: the same with S1 at micro-contract
+    costs (same divisors; the ETF costs do not change). `s2_hist`: S2's daily returns before START (sizing input only)."""
     led = led.copy()
     both = led["s1"].notna() & led["s2"].notna()
-    for a, hist in (("s1", history()), ("s2", s2_hist.tail(WIN))):
-        sd = divisor(hist, led.loc[both, a])
-        led[f"{a}_sc"] = led.loc[both, a] / sd
-        led[f"{a}_sc_2x"] = led.loc[both, f"{a}_2x"] / sd
+    sd = {a: divisor(hist, led.loc[both, a]) for a, hist in (("s1", history()), ("s2", s2_hist.tail(WIN)))}
+    led["s1_sc"], led["s2_sc"] = led.loc[both, "s1"] / sd["s1"], led.loc[both, "s2"] / sd["s2"]
     led["P"] = (led["s1_sc"] + led["s2_sc"]) / 2
     led["usd"] = led["P"] * RISK_USD / P_STD
-    led["usd_2x"] = (led["s1_sc_2x"] + led["s2_sc_2x"]) / 2 * RISK_USD / P_STD
+    led["usd_micro"] = (led.loc[both, "s1_micro"] / sd["s1"] + led["s2_sc"]) / 2 * RISK_USD / P_STD
     return led
 
 
@@ -269,9 +293,10 @@ def add_days(store: Path, now: pd.Timestamp, refresh: bool = True) -> pd.DataFra
         if abs((w.loc[d] * e.loc[d])[live].sum() / live.sum() - s2.at[d, "gross"]) > 1e-12:
             raise RuntimeError(f"S2 book and the registered rule differ on {d.date()}")
         rows.append(dict(date=d, s1=mk["net"].mean() if len(mk) else np.nan, s2=s2.at[d, "net"],
-                         s1_2x=mk["net_2x"].mean() if len(mk) else np.nan, s2_2x=s2.at[d, "net_2x"],
+                         s1_micro=mk["net_micro"].mean() if len(mk) else np.nan,
                          s1_markets=len(mk), s1_fills=int(mk["fills"].sum()) if len(mk) else 0,
                          s1_lev=mk["lev"].mean() if len(mk) else np.nan,
+                         s1_short_days=int((mk["bars"] < S1.MIN_BARS).sum()) if len(mk) else 0,
                          s2_etfs=int(s2.at[d, "n"]), s2_lev=s2.at[d, "lev"], added=now.strftime("%Y-%m-%d %H:%M")))
         _append(store / "s1_days.csv", mk)
         _append(store / "s1_decisions.csv", log[log["date"] == d])
@@ -292,6 +317,66 @@ def add_days(store: Path, now: pd.Timestamp, refresh: bool = True) -> pd.DataFra
 
 
 # ---------------------------------------------------------------------------------------------------------------------
+# S4, month-end Treasuries (its own ledger, apart from P)
+class NYSE(AbstractHolidayCalendar):
+    """Scheduled NYSE closures (a Saturday New Year is not observed; Juneteenth from 2022)."""
+    rules = [Holiday("New Year", month=1, day=1, observance=sunday_to_monday), USMartinLutherKingJr, USPresidentsDay,
+             GoodFriday, USMemorialDay, Holiday("Juneteenth", month=6, day=19, start_date="2022-06-19", observance=nearest_workday),
+             Holiday("Independence Day", month=7, day=4, observance=nearest_workday), USLaborDay, USThanksgivingDay,
+             Holiday("Christmas", month=12, day=25, observance=nearest_workday)]
+
+
+def nyse_days(start: pd.Timestamp, end: pd.Timestamp) -> pd.DatetimeIndex:
+    """Scheduled NYSE trading days from start to end, both included."""
+    return pd.bdate_range(start, end, freq="C", holidays=NYSE().holidays(start - pd.Timedelta(days=7), end + pd.Timedelta(days=7)))
+
+
+def s4_all(close: pd.Series, cash: pd.Series) -> pd.DataFrame:
+    """`month_end` rows of every date of `close`, with the rest of the last month's trading days added from the
+    calendar so "the last 3 trading days" is right for the month still running. Past months are not affected."""
+    last = close.index[-1]
+    ahead = nyse_days(last + pd.Timedelta(days=1), last + pd.offsets.MonthEnd(0))
+    return S46.month_end(close.reindex(close.index.append(ahead)), cash)
+
+
+def add_s4(store: Path, now: pd.Timestamp) -> pd.DataFrame:
+    """Append each finished day from START to STORE/s4_daily.csv (only grows). Reads the daily files `add_days` refreshed."""
+    DD.RAW = store / "daily"
+    close = DD.closes(("IEF",))["IEF"].dropna()
+    cash = (DD.closes((DD.CASH,))[DD.CASH] / 100.0 / 252.0).shift(1)
+    out = s4_all(close, cash)
+    path = store / "s4_daily.csv"
+    old = pd.read_csv(path, parse_dates=["date"]) if path.exists() else pd.DataFrame(columns=["date"])
+    done = set(pd.DatetimeIndex(old["date"]))
+    rows = [dict(date=d, s4=out.at[d, "net"], held=int(out.at[d, "w"]), ief_excess=out.at[d, "e"],
+                 usd=out.at[d, "net"] * RISK_USD / S4_STD, added=now.strftime("%Y-%m-%d %H:%M"))
+            for d in out.index[out.index >= START]
+            if d not in done and now >= d.tz_localize(NY) + pd.Timedelta(hours=16, minutes=30)]
+    _append(path, pd.DataFrame(rows))
+    return pd.read_csv(path, parse_dates=["date"]) if path.exists() else old
+
+
+def report_s4(led: pd.DataFrame) -> str:
+    out = ["", "## Month-end Treasuries (long IEF over the last 3 trading days of each month), logged apart from P", ""]
+    n = len(led)
+    if n == 0:
+        return "\n".join(out + ["No counted day yet."]) + "\n"
+    cum, exp = led["usd"].sum(), S4_SHARPE / np.sqrt(252) * RISK_USD * n
+    eq = led["usd"].cumsum()
+    out += [f"{n} counted day(s), {int(led['held'].sum())} of them held. Total ${cum:,.0f} at one day's risk = $1,000; "
+            f"expected at the choosing-years Sharpe {S4_SHARPE}: ${exp:,.0f}; paper minus expected "
+            f"{(cum - exp) / (RISK_USD * np.sqrt(n)):+.2f} standard errors; worst drawdown "
+            f"${float((eq - eq.cummax().clip(lower=0)).min()):,.0f}.",
+            "It only earns on the held days (about 3 a month), so most days are $0. This rule was not confirmed in its "
+            "basket and its sealed years are unread: a lead, not a result."]
+    held = led[led["held"] == 1].tail(6)
+    if len(held):
+        out += ["", "| held day | IEF return over bills | $ |", "|---|---|---|"]
+        out += [f"| {r['date'].date()} | {r['ief_excess'] * 100:+.2f}% | {r['usd']:,.0f} |" for _, r in held.iterrows()]
+    return "\n".join(out) + "\n"
+
+
+# ---------------------------------------------------------------------------------------------------------------------
 # report
 def report(led: pd.DataFrame, now: pd.Timestamp) -> str:
     out = ["# Paper test of portfolio P1 (intraday momentum + ETF trend), forward from " + str(START.date()), "",
@@ -301,14 +386,14 @@ def report(led: pd.DataFrame, now: pd.Timestamp) -> str:
     if n == 0:
         out.append(f"No counted day yet ({len(led)} day(s) logged without both sleeves).")
         return "\n".join(out) + "\n"
-    cum, cum2 = x["usd"].sum(), x["usd_2x"].sum()
+    cum, cum2 = x["usd"].sum(), x["usd_micro"].sum()
     eq = x["usd"].cumsum()
     dd = float((eq - eq.cummax().clip(lower=0)).min())
     out += [f"**{n} counted day(s), {x['date'].iloc[0].date()} to {x['date'].iloc[-1].date()}.** "
             f"Dollars at one day's risk = $1,000.", "",
-            "| | paper | at twice the costs |", "|---|---|---|",
+            "| | registered costs ($5 a side) | micro-contract costs ($13.50 a side in ES terms) |", "|---|---|---|",
             f"| total | ${cum:,.0f} | ${cum2:,.0f} |",
-            f"| last day | ${x['usd'].iloc[-1]:,.0f} | ${x['usd_2x'].iloc[-1]:,.0f} |",
+            f"| last day | ${x['usd'].iloc[-1]:,.0f} | ${x['usd_micro'].iloc[-1]:,.0f} |",
             f"| worst drawdown | ${dd:,.0f} | |", "",
             "| expectation | expected so far | paper minus expected | in standard errors |", "|---|---|---|---|"]
     for name, sh in EXPECT.items():
@@ -322,14 +407,15 @@ def report(led: pd.DataFrame, now: pd.Timestamp) -> str:
             f"ETF trend ${(x['s2_sc'] / 2 * RISK_USD / P_STD).sum():,.0f}.",
             f"Intraday momentum: {x['s1_fills'].sum() / x['s1_markets'].sum():.2f} fills a market-day "
             f"(backtest {BACKTEST_FILLS}), mean leverage {x['s1_lev'].mean():.2f}, "
-            f"{int(3 * n - x['s1_markets'].sum())} market-day(s) skipped for missing bars.",
+            f"{int(3 * n - x['s1_markets'].sum())} market-day(s) skipped for missing bars, "
+            f"{int(x['s1_short_days'].sum())} traded with 370 to 379 minutes (a halt or a small hole; outside the registered test).",
             f"ETF trend: {int(x['s2_etfs'].iloc[-1])} ETFs held, gross leverage {x['s2_lev'].iloc[-1]:.2f} per ETF on average.", ""]
     if len(led) > n:
         out.append(f"{len(led) - n} logged day(s) had only one sleeve (a half day or missing bars) and are not counted.\n")
-    out += ["## Last 10 days", "", "| date | intraday momentum | ETF trend | P $ | P $ at twice the costs | total $ |", "|---|---|---|---|---|---|"]
+    out += ["## Last 10 days", "", "| date | intraday momentum | ETF trend | P $ | P $ at micro costs | total $ |", "|---|---|---|---|---|---|"]
     t = x.assign(cum=eq).tail(10)
     for _, r in t.iterrows():
-        out.append(f"| {r['date'].date()} | {r['s1'] * 100:+.2f}% | {r['s2'] * 100:+.2f}% | {r['usd']:,.0f} | {r['usd_2x']:,.0f} | {r['cum']:,.0f} |")
+        out.append(f"| {r['date'].date()} | {r['s1'] * 100:+.2f}% | {r['s2'] * 100:+.2f}% | {r['usd']:,.0f} | {r['usd_micro']:,.0f} | {r['cum']:,.0f} |")
     out += ["", "A day's $ is noise: at Sharpe 0.69 the expected day is +$43 against a $1,000 swing. The forward days alone "
             "need about 8 years to reach t 2. What this test can show sooner: the code misbehaving, the fills a day "
             "drifting from the backtest, or the pair failing badly (more than 2 standard errors below expected)."]
@@ -345,7 +431,7 @@ def main() -> None:
     store.mkdir(parents=True, exist_ok=True)
     now = pd.Timestamp.now(tz=NY)
     led = add_days(store, now, refresh=not a.no_fetch)
-    text = report(led, now)
+    text = report(led, now) + report_s4(add_s4(store, now))
     (store / "report.md").write_text(text)
     print(text)
 
