@@ -20,7 +20,9 @@ The multi-day simulator (`sim_multi`), all stated so a reader can disagree:
   not the target; a later bar holding both counts as the stop.
 - time exit: the 15:59 close of the last trading day of the hold (240m events: 10 trading days after the entry day;
   daily, weekly and monthly events: 30).
-- entries only 02:00 to 15:30 New York; a level first touched outside those hours is dropped, never re-used.
+- entries only 02:00 to 15:30 New York; a level first filled outside those hours is dropped, never re-used.
+- limit fills (OTE levels, the gap tap, placebo levels too): only by a 1m bar that trades a tick THROUGH the level, at
+  the level, or at the bar's open when it opens beyond the level (D46).
 
 Events (bullish side; bearish mirrored; "our interpretation" where ICT leaves judgment), `fam` and `tf`:
 - fam 'ote', OTE on a range (Mase 2026-12-02 23:50 UTC; models digest 1.8). A limit at 38.2 / 50 (placebos) / 61.8 /
@@ -40,7 +42,9 @@ Events (bullish side; bearish mirrored; "our interpretation" where ICT leaves ju
 - trade B (r_b): same entry, stop 0.5% of the traded price, target 2R, same hold (the loop's controls run on it).
 - control (ctrl = 1): the mirrored trade (same entry, opposite side, same stop and target distance).
 Swing trades overlap in time and the three markets move together: `date` is the entry's trading date and `week` its
-Monday; read the day-clustered t-stat as an upper bound and use the week-clustered one (`--power`, batch pass rule).
+Monday. Trades are held up to 30 trading days, so neighbouring weeks share most of a holding period: the t-stat that
+decides has one cluster per entry calendar MONTH (`cluster_stats`, `--power`, batch pass rule); the week-clustered and
+the ledger's day-clustered figures are upper bounds.
 """
 from __future__ import annotations
 
@@ -86,6 +90,13 @@ def sim_multi(o, h, l, c, e: int, end: int, entry: float, stop: float, target: f
     if ti >= 0:
         return (target - entry) * d / risk, 1, ti, 0
     return (c[end] - entry) * d / risk, 0, end - e, 0
+
+
+def fill_bar(adv: np.ndarray, level: float, d: int, tick: float) -> int:
+    """First bar whose adverse extreme (low for a long, minus the high for a short) trades a tick THROUGH the limit; -1
+    if none. A touch of the level without a trade through it is no fill (D46)."""
+    hit = np.flatnonzero(adv <= d * level - tick)
+    return int(hit[0]) if len(hit) else -1
 
 
 def monday(days: np.ndarray) -> np.ndarray:
@@ -155,11 +166,11 @@ def build(sym: str, df1: pd.DataFrame | None = None, meta: pd.DataFrame | None =
             level = ext - d * frac * height
             if open_check and d * o[a0] <= d * level:
                 continue
-            hit = np.flatnonzero(adv[:c0 + 1] <= d * level)
-            if not len(hit) or hit[0] >= c0 or a0 + int(hit[0]) < s:
+            hit = fill_bar(adv[:c0 + 1], level, d, tick)
+            if hit < 0 or hit >= c0 or a0 + hit < s:
                 continue
-            e = a0 + int(hit[0])
-            trade("ote", typ, tf, e, d, level, org - d * tick, ext, max(org, ext), min(org, ext), height, e - s, hold)
+            e = a0 + hit
+            trade("ote", typ, tf, e, d, level if d * o[e] >= d * level else o[e], org - d * tick, ext, max(org, ext), min(org, ext), height, e - s, hold)
 
     # --- OTE on 240m / daily legs
     cand = {}
@@ -217,17 +228,17 @@ def build(sym: str, df1: pd.DataFrame | None = None, meta: pd.DataFrame | None =
                 for typ, nr, fr in (("i2e", near, far), ("i2e_pl", near - d * shift, far - d * shift)):
                     zid += 1
                     adv = l[k0:k1] if d > 0 else -h[k0:k1]
-                    hit = np.flatnonzero(adv <= d * nr)
-                    if d * o[k0] <= d * nr or not len(hit):
+                    hit = fill_bar(adv, nr, d, tick)
+                    if d * o[k0] <= d * nr or hit < 0:
                         if typ == "i2e" and d * o[k0] <= d * nr:
                             tap_real = k0
                         continue
-                    e = k0 + int(hit[0])
+                    e = k0 + hit
                     if typ == "i2e":
                         tap_real = e
                     seen = (h[k0:e].max() if d > 0 else l[k0:e].min()) if e > k0 else (hb[k] if d > 0 else lb[k])
                     ext = max(seen, hb[k]) if d > 0 else min(seen, lb[k])
-                    trade("irl", typ, tf, e, d, nr, fr - d * tick, ext, max(nr, fr), min(nr, fr), height, e - k0, life_d)
+                    trade("irl", typ, tf, e, d, nr if d * o[e] >= d * nr else o[e], fr - d * tick, ext, max(nr, fr), min(nr, fr), height, e - k0, life_d)
                 gaps[d].append((k0, tap_real, near))
         g = {d: tuple(np.array([x[j] for x in v]) for j in range(3)) for d, v in gaps.items()}
         for d in (-1, 1):                                        # the trade's side: -1 = short after a swept high
@@ -277,18 +288,19 @@ def load(folder: Path = OUT) -> pd.DataFrame:
     return pd.concat([pd.read_parquet(folder / f"events_{s}.parquet") for s in ("ES", "NQ", "YM")], ignore_index=True)
 
 
-def week_stats(ev: pd.DataFrame, query: str, outcome: str = "r_a") -> dict:
-    """Mean net R and its standard error with one cluster per entry week over all three markets (2019-22)."""
+def cluster_stats(ev: pd.DataFrame, query: str, outcome: str = "r_a") -> dict:
+    """Mean net R on 2019-22 and its standard error with one cluster per entry calendar month over all three markets
+    (the figure that decides) and per entry week (an upper bound on t)."""
     cost = "cost_a" if outcome == "r_a" else "cost_b"
     s = ev[(ev["date"] >= "2019-01-01") & (ev["date"] <= "2022-12-31") & (ev["ctrl"] == 0)].query(query)
     net = (s[outcome] - s[cost]).to_numpy()
     n = len(net)
-    if not n:
-        return dict(trades=0, days=0, weeks=0, r_net=0.0, se_week=float("nan"), t_week=0.0)
-    m = net.mean()
-    infl = pd.Series(net - m).groupby(s["week"].values).sum() / n
-    se = float(np.sqrt((infl ** 2).sum()))
-    return dict(trades=n, days=int(s["date"].nunique()), weeks=int(len(infl)), r_net=float(m), se_week=se, t_week=float(m / se) if se else 0.0)
+    out = dict(trades=n, days=int(s["date"].nunique()), r_net=float(net.mean()) if n else 0.0, floor=float(s["floor"].mean()) if n else 0.0)
+    for name, key in (("month", s["date"].values.astype("datetime64[M]")), ("week", s["week"].values)):
+        infl = pd.Series(net - out["r_net"]).groupby(key).sum() / max(n, 1)
+        se = float(np.sqrt((infl ** 2).sum()))
+        out.update({f"{name}s": int(len(infl)), f"se_{name}": se, f"t_{name}": out["r_net"] / se if se else 0.0})
+    return out
 
 
 def power(batch_path: str):
@@ -298,9 +310,10 @@ def power(batch_path: str):
     ev = load()
     need = G.bar(G.Ledger().n + len(batch["hypotheses"]))
     for hyp in batch["hypotheses"]:
-        w = week_stats(ev, hyp["query"], hyp.get("outcome", "r_a"))
-        print(f"{hyp['name'][:60]:<60} trades {w['trades']:>5} days {w['days']:>4} weeks {w['weeks']:>3} "
-              f"se {w['se_week']:.3f}  R for t=2: {2 * w['se_week']:.2f}  R for the bar ({need:.2f}): {need * w['se_week']:.2f}")
+        w = cluster_stats(ev, hyp["query"], hyp.get("outcome", "r_a"))
+        print(f"{hyp['name'][:44]:<44} trades {w['trades']:>5} days {w['days']:>4} months {w['months']:>2} weeks {w['weeks']:>3} "
+              f"floor {w['floor']:.2f} se month {w['se_month']:.3f} (week {w['se_week']:.3f})  R for t=2: {2 * w['se_month']:.2f}  "
+              f"R for the bar ({need:.2f}): {need * w['se_month']:.2f}")
 
 
 if __name__ == "__main__":

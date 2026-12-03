@@ -44,6 +44,14 @@ def test_time_exit_and_entry_bar_rule():
     assert S.sim_multi(o, h, l, c, 0, 1, 100.0, 98.0, 104.0, 1)[:2] == (-1.0, -1)
 
 
+def test_a_touch_without_a_trade_through_is_no_fill():
+    lows = np.array([101.0, 100.0, 100.0, 99.75, 99.0])
+    assert S.fill_bar(lows[:3], 100.0, 1, 0.25) == -1                   # touched twice, never traded through
+    assert S.fill_bar(lows, 100.0, 1, 0.25) == 3
+    highs = np.array([99.0, 100.0, 100.25])
+    assert S.fill_bar(-highs[:2], 100.0, -1, 0.25) == -1 and S.fill_bar(-highs, 100.0, -1, 0.25) == 2
+
+
 def _fake(days=70, seed=3):
     """A random walk on the futures clock (18:00 to 16:59 New York, weekdays), with one roll and a constant adjustment."""
     rng = np.random.default_rng(seed)
