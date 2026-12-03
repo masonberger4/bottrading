@@ -1,0 +1,36 @@
+{
+ "cycle": 59,
+ "stage": 2,
+ "table": "hsmt",
+ "design": "D81",
+ "track": "D72",
+ "plant_share": 0.75,
+ "low_power": true,
+ "label": "ICT-concept rule, not an ICT model, no fidelity count (coordinator D72; coordinator 2026-12-03 06:41 UTC: steer this lane to ICT-concept rules with wider stops and longer holds on ES/NQ/YM, multi-day swings to higher-timeframe liquidity). Track D72, not confirmatory.",
+ "family": "SMT divergence. Tried before: as a layer on arrays and sweeps (H0048, H0054, H0060, H0093, H0137: flat), and as its own INTRADAY event H0227-H0229 (smt.py: session extremes, 0.20% stop, flat 16:00: -0.018 R, nothing). Not tried: the divergence at a multi-day level, read once a day and held across days. If this ends as 'nothing', SMT as an entry or side rule is closed on these three markets at every horizon tried and no further form is proposed.",
+ "written": "2026-12-03 06:47 UTC, before any mean or sign of any real row on this table was seen (seen: hsmt.py build's row counts, gate 0 on r_b, and `power`: counts and standard errors only). Gate 0 (r_b): random flat at t -0.50; planted at share 0.75 t 0.13, far under the ledger bar of 4.14, so low_power is set and the ledger rows can only end as fail; the batch's own rule decides. POWER 2019-22: primary smt_d 959 trades on 320 dates in 163 weeks, week-clustered se 0.055 R (month-clustered 0.046), so +0.111 R reaches t 2; se of the difference to the coin flip 0.075. Placebo conf_d 983 trades on 328 dates, se 0.057. Median stop 1.52% of price, 37% of trades stopped, median cost 0.004 R. LOW POWER said first: three markets that move together give about 160 independent weeks; an edge under about 0.11 R a trade cannot be shown here.",
+ "what": "hsmt.py docstring. At each 15:59 close: a market 'took the low' when its low of the session so far is under the lowest low of its five sessions before (high mirrored). smt_d: one or two of ES / NQ / YM took the low and none took the high -> long all three; one or two took the high and none the low -> short all three. Entry at the open of the first bar from 16:00 (a minute after the read), flat at the 15:59 close three trading dates later, stop 1.0 x the mean session range of the 20 sessions before, no target (r_a; $5 a side plus a round trip a roll crossed). Control = the same trade with the side by coin flip. PLACEBO conf_d = the same raid with NO divergence (all three took the low, or all three the high): it tests whether the divergence adds anything to the raid; it is not of the same frequency by construction (328 against 320 dates as built), the coin flip is the same-frequency control. Only entry dates 2019-22 are written (warm-up days are skipped in the row loop).",
+ "rule": {
+  "t_min": 2.0,
+  "t_ctl_min": 2.0,
+  "yrs_min": 3,
+  "placebo_gap": 0.05
+ },
+ "pass_rule": "TWO counted ledger rows (N 1,409 -> 1,411; D72 rules tried 26 -> 27). ONE primary: row 1, smt_d. Decided by `hsmt.py decide` (week clusters), not by the ledger's day-clustered t, which is an upper bound. 'Small, a usable side rule' only if ALL hold: net R above zero with a week-clustered t of at least 2.0; beats the coin-flip side at t 2.0 (paired, week clusters); positive at twice the costs; positive on 3 of 3 markets; positive in at least 3 of 4 years; at least 0.05 R better than the placebo. Otherwise 'nothing'. If 'small', the runner only reports to the coordinator, who decides on a 2016-18 look; nothing is traded, layered or sliced before that. The placebo can pass nothing; a placebo that meets the first five conditions is reported as 'the raid of a five-session extreme leads, with or without divergence' and is a LEAD with one pre-registered follow-up. A row with week-clustered t at or below -2 that also loses to its coin flip at t -2 is 'the opposite side leads'; its mirror may only be one new counted row tested outside 2019-22 with the coordinator's approval. The long / short split printed by `decide` is description only. No slicing unless the primary is 'small', and then each slice is a counted try.",
+ "hypotheses": [
+  {
+   "name": "SMT at daily liquidity: one or two of ES / NQ / YM take the five-session low (high) by the close, long (short) all three for three days [ICT-concept rule, not an ICT model, no fidelity count]",
+   "source": "SMT divergence at higher-timeframe liquidity as a multi-day swing; family of H0227",
+   "parent": "",
+   "query": "type == 'smt_d'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "PLACEBO: all three take the five-session low (high), same trade [ICT-concept rule, not an ICT model, no fidelity count]",
+   "source": "placebo: the raid without a divergence; should NOT do as well if SMT adds anything",
+   "parent": "",
+   "query": "type == 'conf_d'",
+   "outcome": "r_a"
+  }
+ ]
+}
