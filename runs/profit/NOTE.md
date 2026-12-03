@@ -646,3 +646,51 @@ Reading it:
 Counts: 8 rows IN0001-IN0008 (shared count +8). No look, no confirmatory slot, nothing bought. 2014-18 and 2023-26
 untouched for single stocks. Data: /mnt/project-files/mentorship/data/layline_insider/ (three built files; rebuild
 with `python3 runs/profit/insider_data.py download`).
+
+## BF1, scored once 2026-12-03: trend, carry and the futures curve on 47 futures (pre-registration c02a34b; plumbing fix 0259f8c before the run; exploratory screen on a free data set)
+Window 2010-13 plus 2019-22 (2,032 days), after costs, daily statistics, dollars with one day's standard deviation
+= $1,000. Data: the pysystemtrade price files (held contract and the contract next to it), `bf_data.py`.
+
+| row | Sharpe | t | t at 2x costs | 2010-13 | 2019-22 | $ a year | drawdown |
+|---|---|---|---|---|---|---|---|
+| T trend, 47 futures | 0.76 | 2.16 | 1.96 | 0.89 | 0.66 | 12,093 | 21,940 |
+| C commodity carry (12-month average), 22 | 0.36 | 1.02 | 0.87 | 0.82 | 0.09 | 5,692 | 39,222 |
+| BM commodity basis-momentum, 22 | 0.18 | 0.51 | 0.25 | 0.02 | 0.31 | 2,833 | 36,667 |
+| M commodity cross-sectional momentum, 22 | -0.03 | -0.09 | -0.28 | 0.27 | -0.26 | -502 | 35,960 |
+| CA carry timing, all markets | 0.13 | 0.37 | 0.13 | 1.09 | -0.76 | 2,060 | 85,202 |
+| TS = C + BM at equal risk | 0.41 | 1.17 | 0.88 | 0.60 | 0.27 | 6,541 | 34,914 |
+| **BF = T + C + BM at equal risk (LEAD ROW)** | **0.77** | **2.18** | 1.84 | 1.01 | 0.57 | 12,206 | 22,387 |
+| BFs small-account basket, 3x costs (6x beside) | 0.64 | 1.81 | 1.21 | 0.70 | 0.60 | 10,117 | 24,946 |
+
+VERDICT by the written rule: A LEAD (BF t 2.18, Newey-West 2.03; positive in each period; positive at twice the
+costs; the non-trend half TS positive in each period). Below the counted bar (4.14). It earns a message to the
+coordinator, nothing more.
+
+Reading it (the lead is thin, and most of it is not new):
+- The basket is no better than its own trend sleeve (0.77 against 0.76). Adding the commodity curve sleeves did not
+  raise the Sharpe; it only kept it. TS alone is t 1.17: positive in both periods, shown in neither.
+- The trend sleeve is S2 again, on futures. Correlation of T with S2 0.65; T's alpha against S2 has t 0.75. BF against
+  P (what the paper test already holds): correlation 0.27, alpha t 1.07. So BF adds little to P that is shown.
+- T's money is in rates: of $107k gross (at $1k a day) $60k came from the ten bond futures (2010 and 2022), $17k
+  equity indices, $16k energy, currencies nothing, softs a loss. BF by year, $: 2010 29,235, 2011 6,721, 2012 336,
+  2013 22,625, 2019 17,203, 2020 -4,729, 2021 -2,217, 2022 29,249. The known good trend years carry it.
+- Commodity carry faded as the papers warned: 0.82 in 2010-13, 0.09 in 2019-22 (lost $17k in 2021). Basis-momentum
+  came in at a fifth of its published size (0.18 against 0.9) and made nothing in 2010-13. Cross-sectional
+  commodity momentum: nothing (-0.03). Carry timing across all markets: 1.09 then -0.76; it is not a rule.
+- Costs are not the problem: T pays 0.86% a year on 12% volatility (gross Sharpe 0.83), the rank sleeves 0.9 to
+  1.2% a year on 14 to 17%. BF as a plain mean of the three sleeves (no trailing scaling): Sharpe 0.66, t 1.89,
+  so about 0.3 of the t is the scaling rule. With the five extreme market-days set to zero: t 2.30.
+- Small account: BFs holds up at three times the costs (0.64, t 1.81) but not as a book of $1,000 a day: on the last
+  day most positions are under ONE micro contract (S&P -0.13, Nasdaq -0.09, the Treasury notes 0.07 to 0.13 of a
+  full contract, gold -0.94; only the energy and grain legs reach 1 to 3.5). Gross $215k. It needs roughly five
+  times that risk (about $5,000 a day, a several-hundred-thousand-dollar account) before the rounding stops
+  deciding the result. The map's "account-size problem" stands.
+
+What a lead earns here, and the recommendation sent to the coordinator: no purchase now. The free files cover
+2014-18, so the one honest next step is this lane's own look at 2014-18 with BF, pass rule written first. Prior
+knowledge says trend made nothing there (S2 0.04), so the look mostly asks whether C + BM hold up; if TS is not
+positive there, the family closes. Exchange data (the Databento quote, laptop) is worth asking for only after that.
+
+Counts: 8 rows BF0001-BF0008 (shared count +8). No look, no confirmatory slot, nothing bought. 2014-18 and 2023 on
+untouched for these markets. Data: /mnt/project-files/mentorship/data/pst_futures/ (47 daily files, 33 MB; rebuild
+with `python3 runs/profit/bf_data.py download <dir>` then `build <dir>`). The files end 2024-03-28.
