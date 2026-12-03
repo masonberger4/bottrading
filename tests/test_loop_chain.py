@@ -50,3 +50,19 @@ def test_chain_needs_the_run_then_the_break_then_the_gap():
     assert K.run_chain(H, L, O, rngm, last_sl, 5, n, n, 102.0, 0.25) is None                 # the level is never run: no chain
     assert "dead" in K.run_chain(H, L, O, np.full(n, 5.0), last_sl, 5, n, n, 101.0, 0.25)   # the same break without displacement
     assert "dead" in K.run_chain(H, L, O, rngm, last_sl, 5, n, 10, 101.0, 0.25)             # the order is pulled before bar 10: no fill
+
+
+def test_no_fill_before_the_break():
+    # run of 101 at bar 6 (high 101.5); bars 6-8 leave a gap (low of 6 = 100.9, high of 8 = 100.5) BEFORE the swing low 99 breaks;
+    # bar 9 trades back into that gap, the break only comes at bar 10: the early gap is used up, there is no fill at bar 9
+    bars = [(100, 100.4, 99.8, 100)] * 2 + [(100, 100.2, 99.5, 99.6), (99.6, 99.9, 99.0, 99.8), (99.8, 100.5, 99.7, 100.4),
+            (100.4, 100.9, 100.3, 100.8), (100.8, 101.5, 100.9, 101.2), (101.2, 101.2, 99.6, 99.8), (99.8, 100.5, 99.5, 100.4),
+            (100.4, 100.9, 100.2, 100.3), (100.3, 100.3, 98.0, 98.2), (98.2, 98.4, 97.9, 98.0), (98.0, 100.95, 97.9, 100.9)]
+    H, L, O, C = _arr(bars)
+    n = len(H)
+    sl = np.flatnonzero((L[1:-1] < L[:-2]) & (L[1:-1] < L[2:])) + 1
+    conf = np.full(n, -1)
+    conf[sl + 1] = sl
+    res = K.run_chain(H, L, O, np.full(n, 0.5), np.maximum.accumulate(conf), 5, n, n, 101.0, 0.25)
+    assert res.get("f") != 9                    # never a fill before the breaking bar
+    assert "dead" in res or res["f"] > 10

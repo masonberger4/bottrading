@@ -20,7 +20,9 @@ steps happen in order, each from bars already complete at that moment (short sid
    must hold a candle whose range is at least 1.5 x the mean range of the 50 one-minute bars before m (trailing
    only); a break without that ("weak, anemic") ends the day's chain for that side.
 4. fair value gap of THAT leg: three 1m candles, the middle one between m+1 and the breaking bar, known at the close
-   of its third candle, which must be before the window's end (the setup completes inside the window).
+   of its third candle, which must be before the window's end (the setup completes inside the window). The order is
+   live only from the bar after the breaking bar. A gap of the leg that price trades a tick into between its third
+   candle and the break is used up (no order is placed on it).
 5. entry: a sell limit at the gap's near (lower) edge, filled only by a 1m bar that trades a tick through it, at
    max(edge, open). The fill may come until 11:30 (PM 15:30), then the order is pulled. The gap must sit in the
    premium half of its own leg AT THE FILL: edge >= 50% of (high of m, lowest low since m before the fill bar).
@@ -53,7 +55,7 @@ Controls and placebos:
 Context: `w_wk`, `w_pd`, `w_d3` = +1 when the trade is with the bias, -1 against, from daily candles up to the PRIOR
 close only (week so far: prior close against the week's open, on the week's first day last week's candle; previous
 day's candle; prior close against the close three days before). `first_side` = 1 when this side's pool was run before
-the other side's that session. `cal_off` = the 2022 no-trade calendar (NFP Friday; Thursday / Friday of an NFP or
+the other side's that session (on 'nosweep' rows it is taken from the REAL pools' runs and must not be queried). `cal_off` = the 2022 no-trade calendar (NFP Friday; Thursday / Friday of an NFP or
 FOMC week, for PM rows Wednesday too; a Fed-chair day; the morning after a holiday).
 `tside_fresh` (review L.2, pool_order "bias_first") = 1 when the target-side pool, the previous day's low for a short,
 has not traded since midnight when the pool is run. `mno_ok` (L.1) = 1 when a short fills above the midnight open (a
@@ -135,7 +137,10 @@ def run_chain(H, L, O, rngm, last_sl, i0, i1, ifill, level, tick, need_shift=Tru
         disp = float((H[m + 1:brk + 1] - L[m + 1:brk + 1]).max() / base) if base > 0 else 0.0
         if disp < DISP:
             return dict(s=s, dead="weak shift")
-        gaps = [(H[a + 2], a + 3) for a in range(m, brk) if L[a] > H[a + 2] and a + 2 < i1]
+        # the order is live only once structure has broken: from bar brk + 1 (reviewer, 2026-12-03: a fill before the
+        # break would be kept only because of a later bar). A gap traded into between its third candle and the break is used up.
+        gaps = [(H[a + 2], max(a + 3, brk + 1)) for a in range(m, brk)
+                if L[a] > H[a + 2] and a + 2 < i1 and brk + 1 <= i1 and not (H[a + 3:brk + 1] >= H[a + 2] + tick).any()]
     else:
         disp, gaps = np.nan, []
         for a in range(s, i1 - 2):
@@ -322,7 +327,8 @@ def build(sym: str, y0: int = 2019, y1: int = 2022) -> pd.DataFrame:
                                 lows.append(x)
                         ie = pos(eve)
                         since = L[ie:f].min()
-                        d3 = [x for x in F["dlo"][di - 3:di] if x <= since]            # previous 3 days' lows not traded below since
+                        dl = F["dlo"]                                                  # previous 3 days' lows, each not traded below by a later day or since 18:00
+                        d3 = [dl[di - k] for k in (1, 2, 3) if dl[di - k] <= since and (k == 1 or dl[di - k] <= dl[di - k + 1:di].min())]
                         lows += d3
                         lows = sorted({x for x in lows if x <= entry - 0.5 * risk}, reverse=True)
                         i00 = pos(mid)
