@@ -1,0 +1,61 @@
+{
+ "cycle": 57,
+ "stage": 2,
+ "table": "trend",
+ "design": "D78",
+ "hypotheses": [],
+ "markets": [
+  "EURUSD",
+  "GBPUSD",
+  "USDJPY",
+  "AUDUSD",
+  "USDCAD",
+  "USDCHF",
+  "NZDUSD",
+  "XAUUSD",
+  "XAGUSD",
+  "WTIUSD",
+  "BCOUSD"
+ ],
+ "period": [
+  "2019-01-01",
+  "2022-12-31"
+ ],
+ "plant_r": 0.08,
+ "low_power": true,
+ "label": "ICT-concept rule, not an ICT model, no fidelity count (coordinator D72, 2026-12-03 05:54 UTC; coordinator 06:30 UTC via reviewer part 7: the 12-month trend sign is covered by D72 as ICT's higher-timeframe order flow).",
+ "written": "2026-12-03 06:31 UTC, before any mean or sign of any real row on this table was seen (seen: trend.py build's row counts, `power`: counts, standard errors, and gate 0 on the coin-flip rows only: flat at t -0.49, planted +0.08 R found at t 3.96). POWER 2019-22, written first: primary 2,260 trades in 206 weeks / 48 months on 11 markets, month-clustered se 0.026 R a trade (week-clustered 0.025), so +0.052 R a trade-week reaches t 2; se of the difference to the coin flip 0.032. Placebo 2,260 trades (se 0.027), tr6 se 0.021, tr3 se 0.023. Median stop 1.93% of price, 15% of trades stopped, median cost 0.006 R. LOW POWER, said before the score: t over four years is about the yearly Sharpe ratio of the equal-risk portfolio times 2, so t 2 needs a Sharpe near 1.0 over 2019-22. Published trend-following Sharpe on diversified futures is about 1 before costs in the long samples and nearer 0.3 to 0.5 in the last fifteen years, on 50+ markets; with 11 markets, 9 of them tied to the dollar, a TRUE effect of the published size is expected to score t about 0.6 to 1.0 here and to end as 'nothing'. A 'nothing' therefore does not show trend following is absent; it shows it is not provable on these bars in four years.",
+ "what": "Higher-timeframe order flow as plain time-series trend following (trend.py docstring): each week, each market, the side is the sign of the return over the 252 usable sessions ending at the last session before the week. Entry at the first bar at or after 02:00 of the week's first session (Monday, or Tuesday when Monday is missing or not usable), flat at the last bar at or before 15:59 of the week's last session; stop 2.0 times the 20-session mean daily range, no target. The side is fixed at the previous week's last close, at least a weekend before the entry. Lookback closes come from 2016 on (the placebo needs 504 sessions); no trade outcome before 2019 is computed and no bar from 2023 is loaded. Control = the same entry, stop and exit with the side by coin flip. Placebo = the 252-session return that ended 252 sessions earlier (a year-old trend sign, same frequency): it separates a trend effect from markets that simply kept one direction.",
+ "costs": "xmkt.COST_PCT round trip in % of price, paid every week (flat over the weekend). NOT modelled: overnight financing (carry) of a spot position held four nights a week, which can reach about 0.05 R a week on a currency pair when rate differences are 4% a year (late 2022); a 'small' result is reported as 'before financing' and the carry check is its first follow-up.",
+ "rule": {
+  "t_min": 2.0,
+  "t_ctl_min": 2.0,
+  "mkts_min": 7,
+  "groups_min": 2,
+  "yrs_min": 3,
+  "placebo_gap": 0.03
+ },
+ "pass_rule": "FOUR counted rows, off the ledger (off-ledger rows 11 -> 15; D72 rules tried 22 -> 25). ONE primary: tr12. 'Small, a usable side rule' only if ALL hold: net R above zero with a t of at least 2.0 with one cluster per calendar month over all 11 markets; beats the coin-flip side at the same entries at t 2.0 (paired, same clustering); positive at twice the costs; positive on at least 7 of 11 markets and 2 of 3 groups; positive in at least 3 of 4 years; at least 0.03 R (about one standard error) better than its placebo. Otherwise 'nothing'. Not a gate 1 pass or a candidate from this run: if 'small', the runner reports to the coordinator, who decides on a check on 2017-18 of these markets (2016 is the lookback; never read for this table) and the carry check. The placebo, tr6 and tr3 can pass nothing; tr6 or tr3 meeting the same conditions without the placebo clause is a LEAD with one pre-registered follow-up. Because the power is low, a primary with t between 1.0 and 2.0 that also beats its coin flip and its placebo in sign is reported as 'in line with the published effect, not provable here' and is NOT a lead and NOT traded; nothing follows from it without the coordinator. A row with t at or below -2 that also loses to its coin flip at t -2 is reported as 'the opposite side leads'; its mirror may only be pre-registered as one new counted row tested outside 2019-22 with the coordinator's approval. No slicing unless a row is 'small' or a lead, and then each slice is a counted try.",
+ "rows": [
+  {
+   "role": "primary",
+   "name": "side = sign of the trailing 12-month (252-session) return, one trade a market-week, Monday 02:00 to Friday 15:59 [ICT-concept rule (higher-timeframe order flow as a trend sign), not an ICT model, no fidelity count]",
+   "query": "type == 'tr12'"
+  },
+  {
+   "role": "placebo",
+   "name": "PLACEBO: the 12-month sign from a year earlier [ICT-concept rule (higher-timeframe order flow as a trend sign), not an ICT model, no fidelity count]",
+   "query": "type == 'tr12_stale'"
+  },
+  {
+   "role": "secondary",
+   "name": "the same with the trailing 6-month (126-session) return [ICT-concept rule (higher-timeframe order flow as a trend sign), not an ICT model, no fidelity count]",
+   "query": "type == 'tr6'"
+  },
+  {
+   "role": "secondary",
+   "name": "the same with the trailing 3-month (63-session) return [ICT-concept rule (higher-timeframe order flow as a trend sign), not an ICT model, no fidelity count]",
+   "query": "type == 'tr3'"
+  }
+ ]
+}

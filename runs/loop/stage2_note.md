@@ -1413,3 +1413,27 @@ N 1,407, bar 4.13, 0 passes, looks 3 of 5 (2023-26 untouched), D72 rules tried 2
 
 Read: none of the seven conditions is met on 2016-18; the sign flips. H1301's t -2.1 was the one-in-three chance row
 its batch warned of. pd_close is retired in BOTH directions. No slicing was done.
+
+## Cycle 57 (D78, under D72): higher-timeframe order flow as a 12-month trend sign, 11 HistData markets: nothing
+
+ICT-concept rule, not an ICT model, no fidelity count. Pre-registered at 5c64520, reviewer part 7 said go, scored once.
+One trade a market-week 2019-22: side = sign of the trailing 252-session return, Monday 02:00 to Friday 15:59, stop
+2.0 x the 20-session mean daily range (median 1.93% of price), no target. Month clusters (48). $ at $1k risk a trade.
+
+| row | trades | net R | t | coin flip | t vs coin | markets + | groups + | years + | 2x costs | $ at $1k | weekly DD |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| PRIMARY tr12 | 2,260 | +0.003 | +0.11 | -0.015 | +0.56 | 7/11 | 1/3 | 3/4 | -0.003 | +$6k | $30k |
+| placebo: 12-month sign a year old | 2,260 | -0.035 | -1.30 | +0.007 | -1.46 | 2/11 | 0/3 | 1/4 | -0.042 | -$80k | $108k |
+| tr6 | 2,260 | -0.004 | -0.17 | +0.004 | -0.31 | 5/11 | 1/3 | 2/4 | -0.010 | -$8k | $49k |
+| tr3 | 2,259 | -0.021 | -0.90 | -0.006 | -0.53 | 4/11 | 0/3 | 1/4 | -0.027 | -$46k | $67k |
+
+Verdict (primary): NOTHING. Two of six conditions met (3 of 4 years; 0.038 R better than the placebo). Of the batch's
+two other classes neither applies: t 0.11 is under 1.0, so it is not "in line with the published effect"; no row is at
+t -2, so no "opposite side leads". By year: 2019 +0.012, 2020 +0.030, 2021 -0.044, 2022 +0.013. By group: fx +0.010,
+metal -0.001, energy -0.021. 15% of trades stopped. Carry was not modelled and would not change a flat result's class.
+Read: as said before the score, four years on 11 markets cannot prove an effect of the published size (t 2 needed a
+Sharpe near 1.0); what the score adds is that the point estimate itself is flat (about +0.03 R a year a market), and
+the faster signs are no better. Not retired as false, but not provable or tradeable on this data.
+Disclosure: the "usable session" test on the entry session (half the median bar count, median over the whole sample)
+is only known after that session ends. No slicing was done. No 2017-18 read.
+Counts: off-ledger rows 11 -> 15, D72 rules tried 22 -> 25, ledger N unchanged at 1,407, looks 3 of 5.
