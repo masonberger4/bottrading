@@ -44,6 +44,7 @@ for c in calls.itertuples():
     near = d[(d.dir == sg) & ((d["mod"] - ref).abs() <= TMIN)]
     hit = near if px is None else near[(near.px - px).abs() <= TOL[c.sym]]
     opp = d[(d.dir == -sg) & ((d["mod"] - ref).abs() <= TMIN)]
+    mir = opp if px is None else opp[(opp.px - px).abs() <= TOL[c.sym]]      # part 5 wrong-side control: an opposite-side row meeting the same time and price tests
     best = hit.iloc[0] if len(hit) else None
     same = d[d.dir == sg]
     nb = same.iloc[(same["mod"] - ref).abs().argsort()[:1]] if len(same) else same
@@ -51,7 +52,7 @@ for c in calls.itertuples():
     rows.append(dict(id=c.id, date=c.date, sym=c.sym, ref=c.ref, side=c.dir, his_px=px, in_scope=420 <= ref < 660,
                      takes=bool(len(hit)), takes_with_level=bool(len(hit[hit.has_lvl == 1])), types=",".join(sorted(set(hit.type))),
                      our=("" if best is None else f"{int(best['mod']) // 60:02d}:{int(best['mod']) % 60:02d} {best.type} @{best.px:.2f} lvl={best.lvl or '-'}"),
-                     same_side_rows_that_morning=int((d.dir == sg).sum()), nearest_same_side=nearest, opposite_row_in_his_minutes=bool(len(opp)), his=c.trade[:90]))
+                     same_side_rows_that_morning=int((d.dir == sg).sum()), nearest_same_side=nearest, opposite_row_in_his_minutes=bool(len(opp)), mirrored_take=bool(len(mir)), his=c.trade[:90]))
 o = pd.DataFrame(rows)
 o.to_csv(Path(__file__).with_name(f"lrb_gate{TAG}.csv"), index=False)
 s = o[o.in_scope]
@@ -60,6 +61,7 @@ print(f"table takes his entry: {int(s.takes.sum())} of {len(s)} in scope ({int(o
 for t in ("mkt", "two", "lim"):
     print(f"  type {t}: {int(s.types.str.contains(t).sum())}")
 print(f"an opposite-side row inside his minutes: {int(s.opposite_row_in_his_minutes.sum())} of {len(s)}; no same-side row at all that morning: {int((s.same_side_rows_that_morning == 0).sum())}")
+print(f"wrong-side control (an opposite-side row inside his minutes AND his price band): {int(s.mirrored_take.sum())} of {len(s)} in scope  ->  {'above' if s.takes.sum() > s.mirrored_take.sum() else 'NOT above'} chance")
 print(f"rows per market-morning in the rebuilt table: {len(ev) / ev.groupby(['sym', 'day']).ngroups:.1f} on {ev.groupby(['sym', 'day']).ngroups} market-mornings")
 if not TAG:
     print(s[["id", "date", "sym", "ref", "side", "his_px", "takes", "our", "nearest_same_side"]].to_string(index=False))

@@ -123,3 +123,17 @@ def test_wired_into_the_scan_and_off_by_default(monkeypatch):
     for kw in (dict(continuation_entry=True), dict(reentry_after_exit=2), dict(release_entry=True)):
         calls.clear()
         assert S._scan(ctx, sd, 5, replace(p, **kw), "AM", 0, None, None, None) == "order" and calls
+
+
+def test_fd1_stop_ext_puts_the_gap_order_stop_under_the_leg_extreme(monkeypatch):
+    """Part 5: fd1_stop="ext" = one pad under the swept low the shift came from (never tighter than the gap stop); "gap" is the default."""
+    assert Params().fd1_stop == "gap"
+    with pytest.raises(ValueError):
+        Params(fd1_stop="mid")
+    got = capture(monkeypatch)
+    p = Params(**BASE, continuation_entry=True, fd1_stop="ext")
+    ctx, sd = stub_ctx(len(ROWS)), sd_of(ROWS)
+    F.note_shift(sd, SW, "AM", 1)
+    assert F.cont_order(ctx, sd, 3, p, "AM", 1.0) == "order"
+    a, _ = got[0]
+    assert a[6] == 4002.0 and a[7] == pytest.approx(3988.0 - p.pad)            # same entry, the stop under the leg's extreme (3988), not the gap's candles (3993)
