@@ -250,9 +250,23 @@ class Ledger:
 
     def near_copy(self, ev: pd.DataFrame, query: str, table: str = "arrays", outcome: str = "r_b") -> str | None:
         """Only rows scored on the same event table can be copies: row numbers mean nothing across tables (D14). The
-        same events with the other plain trade (zone stop r_a against fixed stop r_b) are a different idea (D22)."""
+        same events with the other plain trade (zone stop r_a against fixed stop r_b) are a different idea (D22).
+        D53 (speed only, same answer): the new query's events are found once, and an old row whose stored event count
+        is under half or over twice the new one is not compared (two sets that share over 90% differ in size by under
+        10%; the wide margin covers the few events the stored count leaves out for a missing outcome)."""
+        a, b = PERIODS["discovery"]
+        base = ev[(ev["date"] >= a) & (ev["date"] <= b) & (ev["ctrl"] == 0) & ~ev["pre"]]
+        s2 = set(base.query(query).index)
         for r in self.rows:
-            if r["period"] == "discovery" and (r.get("table") or "arrays") == table and (r.get("outcome") or "r_b") == outcome and (r["query"] == query or overlap(ev, r["query"], query) > 0.9):
+            if not (r["period"] == "discovery" and (r.get("table") or "arrays") == table and (r.get("outcome") or "r_b") == outcome):
+                continue
+            if r["query"] == query:
+                return r["id"]
+            n1 = int(float(r.get("events") or 0))
+            if n1 and s2 and not (0.5 * len(s2) <= n1 <= 2 * len(s2) + 10):
+                continue
+            s1 = set(base.query(r["query"]).index)
+            if len(s1 & s2) / max(1, len(s1 | s2)) > 0.9:
                 return r["id"]
         return None
 

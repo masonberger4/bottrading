@@ -855,3 +855,44 @@ none beats its mirrored trade, none beats its placebo by 0.05 R.
 - Mase 2026-12-03 01:33 / 01:35 UTC: candle data only (no order flow, dropped for good); test news days the way ICT
   uses them. Batch `proposed_ict_news_days.json` (thread "Test news days the way ICT uses them", PR #180) is next.
 - Then, if the reviewer agrees: the continuation observation above as one pre-written base with a cross-market check.
+
+## Cycle 29 (2026-12-03): ICT's news-day rules on the 5m gap entry (table `stack`, D52 / D53)
+Mase 01:33 UTC: reread how ICT uses economic calendar days and which ones matter. Batch `c29_ict_news_days.json`, written
+by the thread "Test news days the way ICT uses them" (PR #180, rules and quotes in
+`docs/ict_news_calendar_rules_2026-12-03.md`); pre-registration f065805. 10 written, 7 run, 3 skipped (A2 and A3 by
+`needs`: their base A1 loses and does not beat random levels). N = 1,304, bar 4.12, 0 pass, 0 kept.
+The first run was stopped by hand after A1 (the near-copy check took 10 minutes a row); D53 made it fast and resumable
+without changing any answer, and the rest ran from 2814cc1.
+Base trade: first tap of a 5m fair value gap, zone stop, 2R, flat 16:00. Bases: any time -0.020 R (H0533), morning
++0.003 R (H0537).
+
+| id | ICT rule | trades | days | R after costs | t | its comparison | difference t | mk | yr | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| H1199 | A1: morning, a release that session, 30 min after it | 8,509 | 524 | -0.013 | -0.7 | other mornings +0.014 | -1.1 | 1/3 | 2/4 | -$107k | $223k |
+| H1200 | A4: no morning release, trade 13:30 to 15:30 | 6,316 | 479 | -0.038 | -2.0 | H1201 | -2.2 | 0/3 | 1/4 | -$238k | $240k |
+| H1201 | comparison: morning release, 13:30 to 15:30 | 6,893 | 522 | +0.020 | 1.1 | H1200 | +2.2 | 2/3 | 2/4 | +$137k | $212k |
+| H1202 | A5: NFP week, Monday to Wednesday 11:00 | 11,410 | 141 | -0.035 | -1.8 | rest -0.018 | -0.8 | 0/3 | 1/4 | -$394k | $560k |
+| H1203 | A5-OFF: NFP week, Wednesday 11:00 to Friday | 10,154 | 145 | -0.022 | -1.1 | rest -0.020 | -0.1 | 0/3 | 1/4 | -$220k | $245k |
+| H1204 | A6: the good part of the week by the big report's day | 12,951 | 139 | -0.011 | -0.6 | rest -0.022 | +0.5 | 0/3 | 1/4 | -$141k | $449k |
+| H1205 | A6-OFF: Monday / Tuesday ahead of a Wednesday report | 7,679 | 86 | -0.013 | -0.6 | rest -0.021 | +0.3 | 1/3 | 2/4 | -$102k | $253k |
+| H1206 | A7: every rule at once | 5,132 | 324 | -0.011 | -0.5 | other mornings +0.007 | -0.7 | 1/3 | 2/4 | -$54k | $149k |
+
+Against the pass rule written in the batch: NO calendar rule is worth following on this entry. No ON row is positive,
+none beats its comparison by 0.05 R at t 2, and no OFF row is worse than its comparison.
+- Release mornings after the 30-minute wait are not better than other mornings (-0.013 against +0.014 R).
+- The one difference that reaches t 2 goes AGAINST the rule: afternoons after a morning with no release lose
+  (-0.038 R), afternoons after a release morning do not (+0.020 R), a difference of 0.057 R at t 2.2. One of seven rows
+  at t 2.2 is what chance gives; the comparison row is still not positive at twice the costs. Not extended.
+- NFP-week and week-position rules: every row within 0.02 R of the rest of the base. They sit on 86 to 145 days, so
+  only a difference of about 0.05 R or more could have shown.
+- Not run: Part B of the proposal (the 30-minute news range swept and reclaimed, 3 rows, needs a small new table).
+  Cycle 27 already traded a pre-release range sweep after the release (nothing); the runner's view is that it is a low
+  priority, the next thread may run it.
+
+## What cycle 30 starts from
+- Mase 01:35 UTC: candle data only. No order-flow purchase.
+- The continuation base (cycle 28's observation), under the reviewer's four conditions (2026-12-03 01:44 UTC): chosen
+  after seeing the mirrored rows, so the 2019-22 futures score is description only; the only test is a HistData
+  cross-market run with its rule written first; control = same-side random entry in the same month (same stop, target,
+  hold), longs and shorts reported separately; month clusters; the entry defined from ICT's own material (displacement
+  through a level / continuation after a market structure shift), not as the opposite of an old row.
