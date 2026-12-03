@@ -95,5 +95,7 @@
    "source": "2022 Mentorship ep. 2 ~20:00-48:00, ep. 3 ~06:00-46:00, ep. 5 ~13:00-21:00, ep. 41 ~45:00 (docs/model_reviews/2022_mentorship.md steps 4-12 and second pass A, B6)",
    "parent": ""
   }
- ]
+ ],
+ "low_power": true,
+ "low_power_note": "Added 2026-12-03 03:02 UTC before any score: on the fixed table (D56) cycle.py's gate 0 fails its planted control (planted t 2.78 against the bar 4.12 at share 0.5; random control flat), where the pre-fix table had passed (t 5.0). By D45 the batch runs labelled low power: every row is counted and can only end as fail; a row whose numbers would give pass or keep is marked 'would be' and the next step is a pre-registered wider sample, not a look. No query, outcome or row changed."
 }
