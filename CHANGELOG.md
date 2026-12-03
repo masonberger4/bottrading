@@ -373,3 +373,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v367 | 2026-12-03 00:17:23Z | Run memory curator, part 5 | status.md | edit | loop cycles 16-22, runner part 6 and reviewer part 2; redirect question closed | PRs #157 #164 #165 #166; coordinator relay 2026-12-03 00:15 UTC | 6f0e2ecbf3 -> dee678584b |
 | v368 | 2026-12-03 00:17:24Z | Run memory curator, part 5 | INDEX.md | edit | copy of the live index of 2026-12-03 00:15 UTC | PRs #157 #164 #165 #166; coordinator relay 2026-12-03 00:15 UTC | 6a1db766ac -> effe898171 |
 | v369 | 2026-12-03 00:17:25Z | Run memory curator, part 5 | proposals/dreamer__results.md | edit | mark merged (R13 applied 2026-12-03) | curator pass 2026-12-03 part 5 | f30c53d0b1 -> e50cbdae5a |
+| v370 | 2026-12-03 00:17:28Z | Run memory curator, part 5 | proposals/dreamer__threads.md | edit | mark merged (T6 applied 2026-12-03) | curator pass 2026-12-03 part 5 | 063c57bacb -> 5eb249850b |
