@@ -157,7 +157,7 @@ Invalidates: price through the intermediate-term high/low; objective already met
 | Order block = run of candles, needs a gap | last-candle pick; `ob_need_fvg` off (2545) | `events.py` order blocks, last candle | SIMPLIFIED |
 | Target: previous day's low/high | PDH/PDL are pools and rungs (471-475) | `targets.py` previous-day level exit | SAME |
 | Target: first pool below 50% of entry-to-draw | `draw_below_eq` (1062) tests the draw, not the exit choice | none | MISSING |
-| Body-to-body projection, valid after the fulcrum breaks | `sd_targets`, `sd_anchor` incl. "fulcrum" (141, 1029); body anchoring not confirmed | none | SIMPLIFIED |
+| Body-to-body projection, valid after the fulcrum breaks | `sd_targets` off (141), `sd_anchor` incl. "fulcrum" (1029), `leg_fib="body"` default (2568) | none | SAME as a switch |
 | Repeat entries, cap 2 AM + 2 PM | re-entries exist; caps are per week / month (206, 3253), no per-session cap of 2 found | one event per zone | SIMPLIFIED |
 | Adds 3-2-1 on new gaps | `adds=(0.5,0.33,0.17)` (136) | none | SAME |
 | PM: lunch lows run first, then continuation | `pm_lunch_raid` (2144), off | none | SAME as a switch |
