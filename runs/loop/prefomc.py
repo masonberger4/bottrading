@@ -10,6 +10,8 @@ one, 2011-18); Kurov, Wolfe and Gilbert 2021 (to December 2019): gone without a 
     python3 runs/loop/prefomc.py build        # table `prefomc` (2019-22, futures); prints counts only
     python3 runs/loop/prefomc.py build early  # table `prefomc_early` (2010-15, HistData CFDs): ONLY after the CFD gate and the reviewer's go
     python3 runs/loop/prefomc.py power        # counts and day-clustered standard errors, no mean, no sign
+    python3 runs/loop/prefomc.py wgate [thin] # WINDOW GATE for the 2010-15 leg (below); prints a correlation and a difference only
+    python3 runs/loop/prefomc.py count        # how many of the 2010-15 decision dates have both CFD bars (a count, no price)
     python3 runs/loop/prefomc.py decide       # after cycle.py has scored the batch: the batch rule, both periods in one print
 
 Definitions (New York time):
@@ -30,6 +32,20 @@ Definitions (New York time):
   (FUT_BP, the 2019-22 mean of $10 / point value / price); `decide` scores them at 2x (base) and prints 1x and 3x.
 - columns (clock.COLS): r_a = the trade. r_b = the same with a 2R target (gate 0 only). r_c = the window with no stop.
   r_d = 0. r_n = r_a. age_min = calendar days from p to d. Only r_a is scored.
+WINDOW GATE for the 2010-15 leg (reviewer part 8, 2026-12-03 07:31 UTC; the array gate of cfd_gate.py failed, and this leg
+is a 22-hour window, not a touch). Tolerance WTOL, written and pushed before any CFD pre-FOMC table is built:
+the same table is built on the 2019-22 CFD bars (SPXUSD as ES, NSXUSD as NQ) and compared with the futures table's ES
+and NQ rows, one number a date (the mean r_a of the two markets), ALL pairs pooled, decision dates not separated:
+correlation at least 0.98, and the mean of (CFD - futures) within 0.0075 R AND within 1.0 bp (each date's difference
+times that date's CFD risk in bp). It prints only counts, the correlation and the difference: never a level. It is run
+again with SPXUSD thinned to its 2012-13 pattern (cfd_gate.thin, seed 62), same tolerance; both must pass. If the
+window gate fails, the 2010-15 leg is dropped, the batch rule's "2010-15 positive" condition falls away and nothing
+else changes.
+Missing bars on CFD tables (overlap, thin, early), fixed here first: the entry bar is the first bar from 14:00 and must
+be at most 5 minutes late (14:00-14:05); the exit bar is the last bar at or before 12:25 and must be at most 5 minutes
+old (12:20-12:25); otherwise the pair is dropped on every market. `count` prints how many of the 2010-15 decision
+dates that drops.
+
 2019-22 table: d from 2019-01-01 to 2022-12-31, bars from 2018-11-01 for the 20-session range only. Nothing from 2016-18
 or 2023 on is loaded for a trade. 2010-15 table: bars 2010-11-14 to 2015-12-31, markets SPXUSD (as ES) and NSXUSD (as NQ).
 """
@@ -57,6 +73,12 @@ FUT_BP = {"ES": 0.456, "NQ": 0.346}       # 2019-22 mean round-trip cost in bp o
 MACRO = E.ROOT / "data" / "mentorship" / "macro_risk_dates.csv"
 FOMC_EARLY = E.ROOT / "data" / "mentorship" / "fomc_dates_2010_2015.csv"
 PERIOD = {"late": ("2019-01-01", "2022-12-31"), "early": ("2010-01-01", "2015-12-31")}
+WTOL = {"corr_min": 0.98, "diff_R": 0.0075, "diff_bp": 1.0}
+CFD_SLACK = 5                             # minutes: CFD entry bar 14:00-14:05, exit bar 12:20-12:25
+
+
+def _per(which: str) -> str:
+    return "early" if which == "early" else "late"        # overlap / thin = CFD bars of 2019-22
 
 
 def decision_dates(which: str) -> list[pd.Timestamp]:
@@ -77,10 +99,16 @@ def load(which: str) -> dict[str, pd.DataFrame]:
             out[s] = df[(df.index >= pd.Timestamp("2018-11-01", tz=df.index.tz)) & (df.index < pd.Timestamp("2023-01-01", tz=df.index.tz))]
         return out
     import fut_data_long as FL
-    return {s: FL.load(c)[["open", "high", "low", "close"]] for s, c in EARLY.items()}
+    if which == "early":
+        return {s: FL.load(c)[["open", "high", "low", "close"]] for s, c in EARLY.items()}
+    out = {s: FL.load_overlap(c)[["open", "high", "low", "close"]] for s, c in EARLY.items()}
+    if which == "thin":
+        import cfd_gate as CG
+        out["ES"] = CG.thin(out["ES"])
+    return out
 
 
-def sessions(df1: pd.DataFrame) -> pd.DataFrame:
+def sessions(df1: pd.DataFrame, slack: int | None = None) -> pd.DataFrame:
     """One row a calendar date: regular-session bar count and range, the entry bar (first from 14:00) and the exit bar
     (last at or before 12:25)."""
     idx = df1.index
@@ -91,20 +119,21 @@ def sessions(df1: pd.DataFrame) -> pd.DataFrame:
     f = pd.DataFrame({"cal": cal[rth], "pos": pos[rth], "mod": mod[rth], "h": df1["high"].to_numpy(float)[rth], "l": df1["low"].to_numpy(float)[rth]})
     g = f.groupby("cal")
     s = pd.DataFrame({"n": g.size(), "rng": g["h"].max() - g["l"].min()})
-    s["k_in"] = f[(f["mod"] >= T_IN) & (f["mod"] <= T_IN_LAST)].groupby("cal")["pos"].first()
-    s["k_out"] = f[(f["mod"] >= T_OUT_FIRST) & (f["mod"] <= T_OUT)].groupby("cal")["pos"].last()
+    in_last, out_first = (T_IN_LAST, T_OUT_FIRST) if slack is None else (T_IN + slack, T_OUT - slack)
+    s["k_in"] = f[(f["mod"] >= T_IN) & (f["mod"] <= in_last)].groupby("cal")["pos"].first()
+    s["k_out"] = f[(f["mod"] >= out_first) & (f["mod"] <= T_OUT)].groupby("cal")["pos"].last()
     return s[s["n"] >= MIN_BARS]
 
 
 def build(which: str = "late", bars: dict[str, pd.DataFrame] | None = None, fomc: list | None = None, eves: list | None = None) -> dict[str, pd.DataFrame]:
     bars = bars or load(which)
     syms = list(bars)
-    fomc = set(fomc if fomc is not None else decision_dates(which))
-    S = {s: sessions(bars[s]) for s in syms}
+    fomc = set(fomc if fomc is not None else decision_dates(_per(which)))
+    S = {s: sessions(bars[s], None if which == "late" else CFD_SLACK) for s in syms}
     days = S[syms[0]].index
     for s in syms[1:]:
         days = days.intersection(S[s].index)
-    if which == "late":
+    if which != "early":
         if eves is None:
             m = pd.read_csv(MACRO, comment="#", parse_dates=["date"])
             eves = list(m.loc[m["tag"] == "holiday_eve", "date"])
@@ -112,7 +141,7 @@ def build(which: str = "late", bars: dict[str, pd.DataFrame] | None = None, fomc
     days = days.sort_values()
     pos = {d: i for i, d in enumerate(days)}
     placebo = {days[pos[d] - PLACEBO_BACK] for d in fomc if d in pos and pos[d] >= PLACEBO_BACK}
-    a, b = (pd.Timestamp(x) for x in PERIOD[which])
+    a, b = (pd.Timestamp(x) for x in PERIOD[_per(which)])
     ok = np.ones(len(days), bool)                                   # a pair needs its entry and exit bar on every market
     for s in syms:
         ss = S[s].loc[days]
@@ -155,6 +184,42 @@ def build(which: str = "late", bars: dict[str, pd.DataFrame] | None = None, fomc
           {s: round(float(out[s]["cost_a"].median()), 4) for s in syms}, flush=True)
     print("   decision dates traded:", " ".join(str(d.date()) for d in sorted(real["date"])), flush=True)
     return out
+
+
+def wgate(which: str = "overlap") -> None:
+    """The window gate: correlation and mean difference of the per-date r_a, CFD against futures, all pairs. No level."""
+    fut = table("late")
+    fut = fut[(fut["type"] == "pre") & fut["sym"].isin(list(EARLY))]
+    import contextlib
+    import io
+    with contextlib.redirect_stdout(io.StringIO()):                  # build prints counts and the decision dates: not needed here
+        cfd = pd.concat(build(which).values(), ignore_index=True)
+    cfd = cfd[cfd["type"] == "pre"]
+    a = fut.groupby("date").agg(r_f=("r_a", "mean"), k=("r_a", "size"))
+    b = cfd.groupby("date").agg(r_c=("r_a", "mean"), k2=("r_a", "size"), bp=("risk_a_pct", "mean"))
+    j = a[a["k"] == 2].join(b[b["k2"] == 2], how="inner")
+    d = j["r_c"] - j["r_f"]
+    corr, d_r, d_bp = float(np.corrcoef(j["r_f"], j["r_c"])[0, 1]), float(d.mean()), float((d * j["bp"] * 100).mean())
+    ok = corr >= WTOL["corr_min"] and abs(d_r) <= WTOL["diff_R"] and abs(d_bp) <= WTOL["diff_bp"]
+    print(f"window gate ({which}): futures dates {len(a)}, CFD dates {len(b)}, shared {len(j)}; correlation {corr:.4f} (at least {WTOL['corr_min']}); "
+          f"mean CFD - futures {d_r:+.4f} R (within {WTOL['diff_R']}), {d_bp:+.2f} bp (within {WTOL['diff_bp']}): {'PASS' if ok else 'FAIL'}")
+
+
+def count_early() -> None:
+    """How many 2010-15 scheduled decision dates have the entry and the exit bar on both CFD markets. Bars only, no price."""
+    bars = load("early")
+    S = {s: sessions(bars[s], CFD_SLACK) for s in bars}
+    days = S["ES"].index.intersection(S["NQ"].index).sort_values()
+    ok = np.ones(len(days), bool)
+    for s in S:
+        ss = S[s].loc[days]
+        ok &= ss["k_in"].shift(1).notna().to_numpy() & ss["k_out"].notna().to_numpy()
+    ok[:RANGE_N + 1] = False
+    good = set(days[ok])
+    f = decision_dates("early")
+    inside = [d for d in f if d >= days[0]]
+    print(f"2010-15: scheduled decision dates {len(f)}, on or after the first CFD session {len(inside)}, with a trade {sum(d in good for d in inside)}, "
+          f"dropped {sum(d not in good for d in inside)}")
 
 
 def table(which: str = "late") -> pd.DataFrame:
@@ -226,6 +291,10 @@ if __name__ == "__main__":
             pd.DataFrame({"dow": ev["date"].dt.dayofweek.to_numpy()}).to_parquet(folder / f"ctx_{s}.parquet")   # cycle.py wants a context file
     elif cmd[:1] == ["power"]:
         power("early" if cmd[1:2] == ["early"] else "late")
+    elif cmd[:1] == ["wgate"]:
+        wgate("thin" if cmd[1:2] == ["thin"] else "overlap")
+    elif cmd == ["count"]:
+        count_early()
     elif cmd == ["decide"]:
         decide()
     else:
