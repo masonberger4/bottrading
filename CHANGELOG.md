@@ -706,3 +706,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v700 | 2026-12-03 07:00:30Z | Run memory curator, part 12 | decisions.md | edit | D83 recorded as item 34 (coordinator decision) | PR #276; coordinator relay 2026-12-03 06:56 UTC | 6b9f5a1d8c -> 9d0194f0c3 |
 | v701 | 2026-12-03 07:00:30Z | Run memory curator, part 12 | status.md | edit | F3 power screen, D83, fidelity part 6 next steps | PR #276; coordinator relay 2026-12-03 06:56 UTC | bba0ee0267 -> 74c999c21e |
 | v702 | 2026-12-03 07:03:03Z | Run memory curator, part 12 | results.md | edit | cycle 60 (PR #277), execution track closed on the H0100 family | PR #277; coordinator relay 2026-12-03 07:01 UTC | bb904daf11 -> 538a557146 |
+| v703 | 2026-12-03 07:03:05Z | Run memory curator, part 12 | decisions.md | edit | Mase 2026-12-03 06:59 UTC: all threads on Fable 5.2 at high effort (digest item 5) | PR #277; coordinator relay 2026-12-03 07:01 UTC | 9d0194f0c3 -> 3d55af60bf |
