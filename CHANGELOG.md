@@ -390,3 +390,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v384 | 2026-12-03 00:39:01Z | Run memory curator, part 6 | status.md | edit | cycle 23, stack grid direction, autonomy rule | PR #169; cmsg_01FAHERC1Lsrg2bYtrKuRHmP5DKbfDWRC6V2HSFAExcogb | dee678584b -> 6dca501ebc |
 | v385 | 2026-12-03 00:39:02Z | Run memory curator, part 6 | INDEX.md | edit | re-save INDEX.md from the live index (coordinator mirror, autonomy line and NOW) | coordinator relay 2026-12-03 00:37 UTC | effe898171 -> bbab93e0b1 |
 | v386 | 2026-12-03 00:39:02Z | Run memory curator, part 6 | proposals/dreamer__decisions.md | edit | mark merged (D5 applied 2026-12-03, digest item 21) | curator pass 2026-12-03 part 6 | 1b6414d5cd -> 5d68a5c060 |
+| v387 | 2026-12-03 00:39:05Z | Run memory curator, part 6 | proposals/dreamer__results.md | edit | mark merged (R14 applied 2026-12-03) | curator pass 2026-12-03 part 6 | 5c4bac9507 -> 8bf73cdb56 |
