@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-03 02:10:35Z; target: dream_2026-12-03_model-review-2024.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPNmbxYqm4vtJEGEyXYQFuKz; status: open -->
+<!-- proposal by dreamer at 2026-12-03 02:10:35Z; target: dream_2026-12-03_model-review-2024.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPNmbxYqm4vtJEGEyXYQFuKz; status: closed (R22 applied 2026-12-03) -->
 # Dream report, on-resolve: "Review 2024 Mentorship model design" (2026-12-03 02:22 UTC)
 | ID | Priority | File | What | Uplift |
 |---|---|---|---|---|
