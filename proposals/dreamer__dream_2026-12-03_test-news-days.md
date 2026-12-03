@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-03 01:42:34Z; target: dream_2026-12-03_test-news-days.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPAFkHoURGWCdSsVKW2oLtjk; status: open -->
+<!-- proposal by dreamer at 2026-12-03 01:42:34Z; target: dream_2026-12-03_test-news-days.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPAFkHoURGWCdSsVKW2oLtjk; status: closed (R17 applied 2026-12-03) -->
 # Dream report, on-resolve: "Test news days the way ICT uses them" (2026-12-03 01:46 UTC)
 | ID | Priority | File | What | Uplift |
 |---|---|---|---|---|
