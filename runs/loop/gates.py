@@ -73,12 +73,17 @@ def matched_control(real: pd.DataFrame, ctrl: pd.DataFrame, net: pd.Series, netc
     return dict(r_ctrl_m=m_ctrl, t_vs_ctrl_m=_t(m_real - m_ctrl, i_r.sub(i_c, fill_value=0.0)), cover_m=float(keep.mean()))
 
 
+def cost_col(outcome: str) -> str:
+    """The cost column of an outcome. r_a and its scale-out forms r_i / r_j (scaleout.py, D57) share the zone stop's risk."""
+    return "cost_a" if outcome in ("r_a", "r_i", "r_j") else "cost_b"
+
+
 def evaluate(ev: pd.DataFrame, query: str, outcome: str = "r_b", period: str = "discovery") -> dict:
     """Score one hypothesis. r_net is the mean net R per event (every event risks the same $1k); t is that mean over its
     day-clustered standard error; t_vs_ctrl is the same for the difference to the random-level control; $ is the sum over
     events at $1k risk, with the drawdown of the daily sums."""
     a, b = PERIODS[period]
-    cost = "cost_a" if outcome == "r_a" else "cost_b"
+    cost = cost_col(outcome)
     sel = ev[(ev["date"] >= a) & (ev["date"] <= b) & ~ev["pre"] & ev[outcome].notna()]
     sel = sel.query(query) if query else sel
     real, ctrl = sel[sel["ctrl"] == 0], sel[sel["ctrl"] == 1]
@@ -103,7 +108,7 @@ def added_edge(ev: pd.DataFrame, query: str, parent_query: str, outcome: str = "
     compared with the night). r_rest is the mean net R of those other events; t_vs_rest is the day-clustered t-stat of the
     difference. Reported, not a gate: a layer can clear gate 1 only because its parent array beats random levels."""
     a, b = PERIODS[period]
-    cost = "cost_a" if outcome == "r_a" else "cost_b"
+    cost = cost_col(outcome)
     par = ev[(ev["date"] >= a) & (ev["date"] <= b) & ~ev["pre"] & ev[outcome].notna() & (ev["ctrl"] == 0)].query(parent_query)
     sel = par.index.isin(par.query(query).index)
     if "mod" in par:

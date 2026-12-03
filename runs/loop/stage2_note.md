@@ -963,8 +963,50 @@ ES / NQ / YM 2019-22, ICT's stop (a tick above the swing high), costs $5 a side.
 - Not tested here and still open from the reviews: the old-gap trigger, heavy_day, the PM fast-lunch entry, the
   consolidation-day last hour, the fixed 30-minute opening ranges (2025 Lectures), the two-gap and opposing-array rules.
 
-## What cycle 33 starts from
-Queue in the coordinator's order: `/mnt/project-files/memory/scratch/loop_part10/queue.md` (OTE scale-out re-score first,
+## Cycles 33-34 (2026-12-03, part 11): ICT's scale-out exit on the OTE 61.8% rows (D57) — nothing
+Batches `c33_ote_scaleout.json` (H1222-25) and `c34_oter_scaleout_low_power.json` (H1226-27). Same fills and first stop as
+cycles 17 / 24; only the exit changes: quarters off at the -0.5 / -1 / -1.5 / -2 projections, `r_i` stop to mid-leg after
+the first partial, `r_j` stop to half risk then entry. Pre-registered 4f3af73, reviewer cleared it before any score.
+
+| row | events | net R | t | vs mirrored | markets | years | $ at $1k | DD | old exit (leg's end) |
+|---|---|---|---|---|---|---|---|---|---|
+| 15m leg, r_i | 12,595 | -0.059 | -2.9 | -2.3 | 0/3 | 0/4 | -$748k | $887k | -0.084 (H0230) |
+| 15m leg, r_j | 12,595 | -0.057 | -2.7 | -2.0 | 0/3 | 0/4 | -$718k | $861k | |
+| 60m leg, r_i | 3,841 | -0.012 | -0.4 | -0.8 | 2/3 | 2/4 | -$46k | $106k | -0.069 (H0235) |
+| 60m leg, r_j | 3,841 | -0.019 | -0.6 | -0.6 | 1/3 | 2/4 | -$71k | $112k | |
+| overnight range, r_i (low power) | 773 | -0.037 | -0.5 | -0.7 | 1/3 | 2/4 | -$29k | $50k | |
+| overnight range, r_j (low power) | 773 | -0.040 | -0.6 | -0.6 | 0/3 | 2/4 | -$31k | $51k | |
+
+- No row is positive after costs, so none is "worth building on" or "small". The exit alone does not rescue "buy any
+  61.8% pullback of a 3-bar leg".
+- The exit is less bad than all out at the leg's end (15m -0.084 to -0.059, 60m -0.069 to -0.012), and before costs
+  the 60m row is +0.015 R: the same flat-before-costs picture as every other table.
+- Why: 79 to 86% of fills never reach the -0.5 projection (59 to 69% are full stops); only 1 to 6% reach -2. ICT's
+  "all 22 trades shown reach at least one partial" is not what a rule-picked leg does.
+- The two stop readings do not differ (0.002 to 0.007 R).
+- Limits (reviewer): these tables fill a limit on a touch, not a tick through (D46 came later), the moved stop is not
+  checked inside the bar that takes a partial, and stops fill at the stop price. All three flatter the rows, and they
+  are negative anyway.
+- What it means for P1 (`ote_ny`): the exit is not the missing piece. P1 now rests on its level rule (previous day's
+  high / low), the 08:30-11:00 fill and the displacement leg. It is still built next, with tick-through fills.
+
+## Cheap counts, no trades (`counts.py`, 2019-22, ES / NQ / YM; full output in `counts_note.md`)
+- 2024 "mid-gap trades by 10:00 on 70% of days" (40+ NQ handle gaps): NQ 55% for 40-75 handles, 41% for 75-120, 20%
+  over 120. The level the same distance on the other side of the open is reached 49 / 37 / 22%. So the claim is not
+  true as a number, and the pull toward mid-gap is 4 to 6 points over a coin flip on NQ and nothing on the three
+  markets pooled. Discount gaps fill more than premium gaps (63% against 50% at 40-75), which is the 2019-22 up-drift.
+- 2026 pre-market regime flip: no flip. The morning trends on 48% of days after a trending 07:00-09:00 and 45% after
+  a ranging one (correlation +0.02; London -0.02; the 05:00-07:00 placebo -0.02). "Rarely three trending sessions":
+  47% against 46% on all days.
+- 2026 -0.5 projection of the 07:00-09:00 range as the day's high or low: 20% of days within 5 handles, the same as
+  -0.3, -0.4, -0.6 and -0.7 (20 to 21%). The level does not stand out.
+- 2026 Monday new week opening gap left alone overnight: near edge traded 39% of Mondays against 43% for the level the
+  same distance on the other side. Tuesday untouched 27% against 19% (221 days). Nothing on Monday, a hint on Tuesday.
+- Decision: the regime label and the -0.5 level are dropped as context columns; the mid-gap table loses most of its
+  case (the review's own rule) and moves to the end of the queue.
+
+## What cycle 35 starts from
+Queue in the coordinator's order: `/mnt/project-files/memory/scratch/loop_part10/queue.md` (`ote_ny` with tick-through fills first, then the same on HistData FX / WTI,
 then the Charter "level, run, body close" table). The `chain.py` machinery (pools fixed before the window, `run_chain`,
 `sim_steps`, `--power`, `--pnet`, the reviewer's mirror tests in `/mnt/project-files/mentorship/loop/review/`) is the
 base for the Core Content morning model, the 2025 opening-range preset and the Charter table.
