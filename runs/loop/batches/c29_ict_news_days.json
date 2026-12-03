@@ -36,7 +36,8 @@
    "query": "tgt_before == 0 and type == 'fvg' and tf == '5m' and ent == 'tap' and ex == '2r' and session == 'am' and mod >= 570 and rel_am == 1 and since_rel >= 30 and b_draw == 1",
    "outcome": "r_a",
    "needs": "NEWS-DAY A1: fvg 5m tap 2r, AM, release in the session, 30 min after it",
-   "parent_name": "STACK fvg 5m | tap | 2r | am | none"
+   "parent_name": "STACK fvg 5m | tap | 2r | am | none",
+   "skipped": "base 'NEWS-DAY A1: fvg 5m tap 2r, AM, release in the session, 30 min after it' loses and does not beat random levels, or loses more than a layer can add"
   },
   {
    "name": "NEWS-DAY A3: A1 + exactly one morning driver",
@@ -45,7 +46,8 @@
    "query": "tgt_before == 0 and type == 'fvg' and tf == '5m' and ent == 'tap' and ex == '2r' and session == 'am' and mod >= 570 and rel_am == 1 and since_rel >= 30 and rel_n_am == 1",
    "outcome": "r_a",
    "needs": "NEWS-DAY A1: fvg 5m tap 2r, AM, release in the session, 30 min after it",
-   "parent_name": "STACK fvg 5m | tap | 2r | am | none"
+   "parent_name": "STACK fvg 5m | tap | 2r | am | none",
+   "skipped": "base 'NEWS-DAY A1: fvg 5m tap 2r, AM, release in the session, 30 min after it' loses and does not beat random levels, or loses more than a layer can add"
   },
   {
    "name": "NEWS-DAY A4: no morning driver, entries 13:30 to 15:30",

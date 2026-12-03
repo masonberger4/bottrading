@@ -87,6 +87,16 @@ def run(batch_path: str, ledger: Path = G.LEDGER) -> list[dict]:
             print(f"skipped {hyp['name']}: {hyp['skipped']}")
             Path(batch_path).write_text(json.dumps(batch, indent=1))
             continue
+        done = [r for r in led.rows if r["period"] == "discovery" and str(r["cycle"]) == str(batch["cycle"]) and r["name"] == hyp["name"]
+                and r["query"] == hyp["query"] and (r.get("table") or "arrays") == table]
+        if done:                                            # D53: this batch was interrupted after writing this row; it is not scored twice
+            r = done[0]
+            by_name[hyp["name"]] = {**r, **{k: float(r[k]) for k in ("r_net", "t_vs_ctrl") if r.get(k) not in ("", None)}}
+            print(f"already in the ledger from an interrupted run of this batch: {r['id']} {r['name']}")
+            continue
+        if hyp.get("skipped"):                              # D53: skipped by rule in the interrupted run, the reason is in the batch file
+            print(f"skipped {hyp['name']}: {hyp['skipped']}")
+            continue
         try:
             row = led.test(ev, hyp, cycle=batch["cycle"], stage=batch["stage"], table=table, low_power=low)
         except ValueError as err:                           # a near-copy: not run, not counted
