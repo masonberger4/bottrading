@@ -1,0 +1,269 @@
+"""Profit lane, closed-end funds (PREREG_CEF.md): free daily prices and net asset values (NAV), and THE LOADER.
+
+Source (free; standing rule 4): Yahoo's public chart endpoint. A US closed-end fund with ticker ABC has its daily NAV
+under the fund-symbol XABCX. The fund list is found by asking Yahoo for X<ticker>X for every listed ticker of the
+Nasdaq screener file (all US exchanges) and keeping a pair only when the two names match.
+
+    python3 runs/profit/cef_data.py listed      # the screener file of listed tickers (one call)
+    python3 runs/profit/cef_data.py probe       # find the NAV symbols, save the raw NAV files (resumable)
+    python3 runs/profit/cef_data.py rescue      # second pass over name mismatches (renamed funds), by co-movement
+    python3 runs/profit/cef_data.py prices      # the price files again, with each day's distribution and split
+    python3 runs/profit/cef_data.py check       # counts and dates only; no price, NAV or discount is printed
+
+LIMIT, stated wherever a result of this data is shown: the list is the funds LISTED TODAY. A fund that was merged,
+liquidated or turned into an open-end fund before today is missing (Yahoo drops dead tickers).
+
+Periods (the lane's seal): CHOOSE first bar..2013-12-31 and 2019-01-01..2022-12-31; SEALED 2014-18 and 2023 on.
+The raw files hold every year. Rules that keep the seal (as in daily_data.py):
+  * only `_raw` reads a raw file; nothing but this module names the raw folder;
+  * `panel()` returns prices, NAVs and volumes of every date AS SIGNAL INPUT ONLY (a discount of a sealed date may set
+    a position for a CHOOSE date; no number dated in a sealed year is printed, saved or scored);
+  * `returns()` returns daily total returns of CHOOSE dates only and ends with `daily_data.guard`.
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import daily_data as dd                                                    # noqa: E402
+
+ROOT = Path("/mnt/project-files/mentorship/data/cef")
+RAW_NAV, RAW_PX = ROOT / "raw" / "nav", ROOT / "raw" / "px"
+LISTED, FUNDS, MISSES = ROOT / "listed.json", ROOT / "funds.csv", ROOT / "probe_log.csv"
+SCREENER = "https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=25&offset=0&download=true"
+FUNDLIKE = re.compile(r"fund|trust|income|municipal|opportunit|term|credit|yield|total return|portfolio|equity", re.I)
+STOP = {"inc", "the", "of", "common", "stock", "shares", "beneficial", "interest", "fund", "trust", "co", "corp",
+        "corporation", "company", "llc", "ltd", "and"}
+SLEEP = 0.35
+
+
+def _get(url: str) -> dict:
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
+    return json.load(urllib.request.urlopen(req, timeout=60))
+
+
+def _chart(sym: str):
+    """Yahoo's full daily history of one symbol: (meta, frame) or None when Yahoo has no such symbol."""
+    url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.request.quote(sym)}"
+           "?period1=0&period2=4102444800&interval=1d&events=div%2Csplits")
+    for k in range(5):
+        try:
+            res = _get(url)["chart"]["result"][0]
+            break
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None
+            if k == 4:
+                raise
+            time.sleep(5 * 2 ** k)                                         # rate limit: back off
+        except Exception:
+            if k == 4:
+                raise
+            time.sleep(2 ** (k + 1))
+    if not res.get("timestamp"):
+        return None
+    ts = (pd.to_datetime(res["timestamp"], unit="s", utc=True).tz_convert("America/New_York")
+          .normalize().tz_localize(None))
+    q = res["indicators"]["quote"][0]
+    adj = res["indicators"].get("adjclose", [{}])[0].get("adjclose")
+    df = pd.DataFrame({"high": q.get("high"), "low": q.get("low"), "close": q.get("close"),
+                       "adjclose": adj if adj is not None else q.get("close"), "volume": q.get("volume")}, index=ts)
+    df.index.name = "date"
+    df = df[~df.index.duplicated(keep="last")].dropna(subset=["close"])
+    ev = res.get("events", {})
+    for col, key, val in (("div", "dividends", lambda e: float(e["amount"])),
+                          ("split", "splits", lambda e: float(e["numerator"]) / float(e["denominator"]))):
+        df[col] = 0.0
+        for e in ev.get(key, {}).values():
+            d = pd.Timestamp(e["date"], unit="s", tz="UTC").tz_convert("America/New_York").normalize().tz_localize(None)
+            if d in df.index:
+                df.loc[d, col] += val(e) if col == "div" else 0.0
+                if col == "split":
+                    df.loc[d, col] = val(e)
+    meta = {"name": res["meta"].get("longName") or res["meta"].get("shortName") or "",
+            "type": res["meta"].get("instrumentType", ""), "n_div": len(ev.get("dividends", {})),
+            "n_split": len(ev.get("splits", {}))}
+    return meta, df
+
+
+def _tokens(name: str) -> set:
+    return {w for w in re.sub(r"[^a-z0-9 ]", " ", name.lower()).split() if w not in STOP}
+
+
+def same_fund(a: str, b: str) -> bool:
+    """Two Yahoo names are the same fund when their words (less filler) overlap by at least 0.6 (Jaccard)."""
+    x, y = _tokens(a), _tokens(b)
+    return bool(x) and bool(y) and len(x & y) / len(x | y) >= 0.6
+
+
+def nav_candidates(t: str, name: str) -> list:
+    if len(t) == 3:
+        return [f"X{t}X"]
+    if not FUNDLIKE.search(name):
+        return []
+    if len(t) == 4:
+        return list(dict.fromkeys([f"X{t[:3]}X", f"X{t[1:]}X", f"X{t[0]}{t[2:]}X", f"X{t[:2]}{t[3]}X"]))
+    if len(t) == 2:
+        return [f"X{t}{c}X" for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"]
+    return []
+
+
+def listed() -> None:
+    ROOT.mkdir(parents=True, exist_ok=True)
+    rows = _get(SCREENER)["data"]["rows"]
+    LISTED.write_text(json.dumps([{"symbol": r["symbol"].strip(), "name": r["name"]} for r in rows]))
+    print(f"listed tickers: {len(rows)}")
+
+
+def probe(shard: int = 0, of: int = 1) -> None:
+    """For every listed ticker ask Yahoo for the NAV symbol; keep the pair when the names match. Resumable; `probe k n`
+    takes every n-th ticker so that n copies can run side by side."""
+    RAW_NAV.mkdir(parents=True, exist_ok=True)
+    RAW_PX.mkdir(parents=True, exist_ok=True)
+    rows = [r for r in json.loads(LISTED.read_text()) if r["symbol"].isalpha()]
+    done = set(pd.read_csv(MISSES)["ticker"]) if MISSES.exists() else set()
+    if not MISSES.exists():
+        MISSES.write_text("ticker,nav_symbol,result,px_name,nav_name\n")
+    n = 0
+    for r in rows[shard::of]:
+        t = r["symbol"]
+        cands = nav_candidates(t, r["name"])
+        if t in done or not cands:
+            continue
+        out = (t, "", "none", "", "")
+        px = None
+        for c in cands:
+            time.sleep(SLEEP)
+            got = _chart(c)
+            if got is None or got[0]["type"] != "MUTUALFUND":
+                continue
+            if px is None:
+                time.sleep(SLEEP)
+                px = _chart(t) or ({"name": ""}, None)
+            if px[1] is None or not same_fund(px[0]["name"], got[0]["name"]):
+                out = (t, c, "name mismatch", px[0]["name"], got[0]["name"])
+                continue
+            got[1].to_csv(RAW_NAV / f"{t}.csv")
+            px[1].to_csv(RAW_PX / f"{t}.csv")
+            out = (t, c, f"ok div_nav={got[0]['n_div']} div_px={px[0]['n_div']} split_px={px[0]['n_split']}",
+                   px[0]["name"], got[0]["name"])
+            break
+        with MISSES.open("a") as f:
+            f.write(",".join('"' + str(x).replace('"', "'") + '"' for x in out) + "\n")
+        n += 1
+        if n % 100 == 0:
+            print(f"probed {n}", flush=True)
+    _funds_file()
+
+
+def _funds_file() -> None:
+    log = pd.read_csv(MISSES)
+    ok = log[log["result"].str.startswith("ok")]
+    ok[["ticker", "nav_symbol", "px_name", "result"]].to_csv(FUNDS, index=False)
+    print(f"probed {len(log)} tickers; funds with a matched NAV history: {len(ok)}; "
+          f"name mismatches left: {(log['result'] == 'name mismatch').sum()}")
+
+
+def rescue() -> None:
+    """Name mismatches whose listed name looks like a fund (a renamed fund keeps its old name on one of the two
+    symbols). Accepted when price and NAV move together: over the days both exist (at least 250), the median size of
+    price / NAV - 1 is under 0.35 and the correlation of their 5-day changes is above 0.5. Only the verdict is printed."""
+    log = pd.read_csv(MISSES)
+    for i, r in log[log["result"] == "name mismatch"].iterrows():
+        if not FUNDLIKE.search(str(r["px_name"])):
+            continue
+        time.sleep(SLEEP)
+        nav = _chart(r["nav_symbol"])
+        time.sleep(SLEEP)
+        px = _chart(r["ticker"])
+        if nav is None or px is None:
+            continue
+        j = pd.concat([px[1]["close"], nav[1]["close"]], axis=1, keys=["p", "n"]).dropna()
+        if len(j) < 250:
+            continue
+        med = float((j["p"] / j["n"] - 1).abs().median())
+        ch = np.log(j).diff(5).dropna()
+        cor = float(ch["p"].corr(ch["n"]))
+        if med < 0.35 and cor > 0.5:
+            nav[1].to_csv(RAW_NAV / f"{r['ticker']}.csv")
+            px[1].to_csv(RAW_PX / f"{r['ticker']}.csv")
+            log.loc[i, "result"] = (f"ok (rescued by co-movement) div_nav={nav[0]['n_div']} div_px={px[0]['n_div']} "
+                                    f"split_px={px[0]['n_split']}")
+            print(f"rescued {r['ticker']}: {r['px_name']} = {r['nav_name']}")
+    log.to_csv(MISSES, index=False)
+    _funds_file()
+
+
+def prices() -> None:
+    """The price and NAV files again, now carrying each day's distribution (`div`) and split ratio (`split`)."""
+    for t, c in pd.read_csv(FUNDS)[["ticker", "nav_symbol"]].itertuples(index=False):
+        if "div" in pd.read_csv(RAW_PX / f"{t}.csv", nrows=1).columns:
+            continue
+        for sym, folder in ((t, RAW_PX), (c, RAW_NAV)):
+            time.sleep(SLEEP)
+            got = _chart(sym)
+            if got is not None:
+                got[1].to_csv(folder / f"{t}.csv")
+    print(f"price and NAV files with events: {len(pd.read_csv(FUNDS))}")
+
+
+def tickers() -> list:
+    return sorted(pd.read_csv(FUNDS)["ticker"])
+
+
+def _raw(t: str, kind: str) -> pd.DataFrame:
+    df = pd.read_csv((RAW_NAV if kind == "nav" else RAW_PX) / f"{t}.csv", index_col=0, parse_dates=True)
+    assert df.index.is_monotonic_increasing and df.index.is_unique
+    return df
+
+
+def panel() -> dict:
+    """Wide frames (date x fund) of every date: SIGNAL INPUT ONLY (see the module docstring).
+    px, nav = closes as Yahoo gives them (split-adjusted, not dividend-adjusted); px_adj = dividend-adjusted price;
+    high, low = the price bar; dvol = close x shares; div = distribution a share on its ex-day; split = split ratio."""
+    ts = tickers()
+    px = {t: _raw(t, "px") for t in ts}
+    nav = {t: _raw(t, "nav") for t in ts}
+    out = {"px": pd.concat({t: px[t]["close"] for t in ts}, axis=1),
+           "px_adj": pd.concat({t: px[t]["adjclose"] for t in ts}, axis=1),
+           "high": pd.concat({t: px[t]["high"] for t in ts}, axis=1),
+           "low": pd.concat({t: px[t]["low"] for t in ts}, axis=1),
+           "dvol": pd.concat({t: px[t]["close"] * px[t]["volume"] for t in ts}, axis=1),
+           "div": pd.concat({t: px[t]["div"] for t in ts}, axis=1),
+           "split": pd.concat({t: px[t]["split"] for t in ts}, axis=1),
+           "nav": pd.concat({t: nav[t]["close"] for t in ts}, axis=1),
+           "nav_adj": pd.concat({t: nav[t]["adjclose"] for t in ts}, axis=1)}
+    days = dd._raw("SPY").index                                            # the exchange calendar
+    return {k: v.reindex(days[days >= "1990-01-01"]) for k, v in out.items()}
+
+
+def check() -> None:
+    """Counts and dates only."""
+    ts = tickers()
+    p = panel()
+    both = p["px"].notna() & p["nav"].notna()
+    first = both.idxmax()
+    print(f"funds: {len(ts)}; first day with both a price and a NAV: earliest {first.min().date()}, "
+          f"median {first.sort_values().iloc[len(first) // 2].date()}, latest {first.max().date()}")
+    for y in (1995, 2000, 2003, 2005, 2007, 2010, 2013, 2019, 2022):
+        d = both.loc[str(y)]
+        print(f"  {y}: funds with a price and a NAV on the median day {int(d.sum(axis=1).median()) if len(d) else 0}")
+    log = pd.read_csv(FUNDS)["result"]
+    nd = log.str.extract(r"div_nav=(\d+) div_px=(\d+) split_px=(\d+)").astype(int)
+    print(f"funds whose NAV file carries distributions: {(nd[0] > 0).sum()}; whose price file does: {(nd[1] > 0).sum()};"
+          f" with a split in the price file: {(nd[2] > 0).sum()}")
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "probe":
+        probe(*[int(a) for a in sys.argv[2:4]])
+    else:
+        {"listed": listed, "rescue": rescue, "prices": prices, "check": check}[sys.argv[1]]()
