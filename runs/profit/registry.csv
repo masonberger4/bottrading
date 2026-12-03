@@ -123,3 +123,5 @@ XS0012,2026-12-03,X1 screen (53ad5a3),"X1 same-weekday seasonality, BIG, after c
 XS0013,2026-12-03,X1 screen (53ad5a3),"X1 overnight persistence, BIG, top minus bottom fifth, overnight only, no costs",2010..2013 + 2019-22,2014,1.0,2.83,2.97,,1.77,0.791,15876,126884,-28081,no,reported
 XS0014,2026-12-03,X1 screen (53ad5a3),"X1 overnight persistence, BIG, after costs",2010..2013 + 2019-22,2014,-5.286,-14.94,-15.72,-32.71,-9.708,-4.031,-83913,-670638,-672152,no,not a lead: closed on these data
 XS0015,2026-12-03,X1 screen (53ad5a3),X1 basket: rows 3 + 7 + 10 at equal risk (after costs),2010..2013 + 2019-22,2014,-0.011,-0.03,-0.03,-1.39,0.116,-0.059,-179,-1427,-39701,no,not a lead: closed on these data
+OR0001,2026-12-03,O1 (9f8281e),"O1 row 1: paper replica on 1-minute bars, fills at the level, stop from the next minute (kind)",2016-01..2021-12,1497,4.124,10.05,9.59,,,,65472,388938,-9609,no,reported (replication)
+OR0002,2026-12-03,O1 (9f8281e),"O1 row 2: paper replica on 1-minute bars, fills at the level, stop in the entry minute counts (harsh)",2016-01..2021-12,1497,-4.524,-11.03,-10.8,,,,-71821,-426649,-433018,no,reported (replication)
