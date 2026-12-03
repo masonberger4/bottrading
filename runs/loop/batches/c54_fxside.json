@@ -1,0 +1,60 @@
+{
+ "cycle": 54,
+ "stage": 2,
+ "table": "fxside",
+ "design": "D75",
+ "hypotheses": [],
+ "markets": [
+  "EURUSD",
+  "GBPUSD",
+  "USDJPY",
+  "AUDUSD",
+  "USDCAD",
+  "USDCHF",
+  "NZDUSD",
+  "XAUUSD",
+  "XAGUSD",
+  "WTIUSD",
+  "BCOUSD"
+ ],
+ "period": [
+  "2019-01-01",
+  "2022-12-31"
+ ],
+ "plant_r": 0.05,
+ "label": "ICT-concept rule, not an ICT model, no fidelity count (coordinator D72, 2026-12-03 05:54 UTC; this step approved by the coordinator 06:05 UTC).",
+ "written": "2026-12-03 06:16 UTC, before any mean or sign of any real row on this table was seen (seen: fxside.py build's row counts, `power`: counts, standard errors, and gate 0 on the coin-flip rows only: flat at t -0.20, planted +0.05 R found at t 2.34; the placebo was changed once, on counts alone, from the prior session's Asian range (840 trades) to the re-centred range for a like frequency). POWER 2019-22: primary 3,774 trades on 961 dates, date-clustered se 0.023 R, so +0.046 R reaches t 2; se of the difference to the coin flip 0.026. Placebo 5,532 (se 0.021). ldn_end 8,360 (se 0.018). ny_side 8,361 (se 0.019). Median cost 0.031 R, median stop 0.37% of price.",
+ "what": "The Asian-range raid as a side rule in the markets the concept comes from (fxside.py docstring). Primary: the first run of the Asian high or low after midnight falls in London (02:00-04:59) and is faded at the next 1-minute open, flat by 11:59. Stop 0.382 of the 20-session mean daily range (cont.K_SW), no target. Control = the same entries with the side by coin flip. Placebo = the same rule on a range of the same width centred on the midnight open. Two fixed-time forms of the same condition are read beside it (05:00 to 11:59; 08:30 to 15:59). Yesterday's-range side rules are NOT in the batch: cycle 26 (D48, xmkt.py `chk`) already tested 'yesterday's low / high taken, trade to the other side' on these same markets and it failed, so a pd_untaken row here would be a retired idea under a new name.",
+ "costs": "xmkt.COST_PCT round trip in % of price, fixed for cycle 26 before any score. Bid bars; market entries. Trades are flat the same day, so no financing.",
+ "rule": {
+  "t_min": 2.0,
+  "t_ctl_min": 2.0,
+  "mkts_min": 7,
+  "groups_min": 2,
+  "yrs_min": 3,
+  "placebo_gap": 0.05
+ },
+ "pass_rule": "FOUR counted rows, off the ledger as in D48 / D70 (off-ledger rows 4 -> 8; D72 rules tried 14 -> 18). ONE primary: ldn_fade. It is 'small, a usable side rule' only if ALL hold: net R above zero with a t of at least 2.0 clustered by calendar date over all 11 markets; it beats the coin-flip side at the same entries at t 2.0 (paired difference, same clustering); positive at twice the costs; positive on at least 7 of 11 markets and 2 of 3 groups; positive in at least 3 of 4 years; at least 0.05 R better than its placebo. Otherwise 'nothing'. It cannot be a gate 1 pass or a candidate from this run: if 'small', the runner reports to the coordinator, who decides on a check on 2016-18 of these markets (bars on file, never read for this table: the builder cuts them off) before anything on ES / NQ / YM. The placebo, ldn_end and ny_side can pass nothing. Either of ldn_end / ny_side that meets the same conditions without the placebo clause is a LEAD and gets one pre-registered follow-up with its own placebo. A row with t at or below -2 is reported as 'the opposite side leads' (for ldn_fade: the London break of Asia continues); its mirror is selected after the fact and may only be pre-registered as one new counted row whose test is 2016-18, with the coordinator's approval. No slicing by market, group, year, weekday or range size unless a row is 'small' or a lead, and then each slice is a counted try.",
+ "rows": [
+  {
+   "role": "primary",
+   "name": "first run of the Asian high / low falls in London: fade it at the next bar, flat 11:59 [ICT-concept rule, not an ICT model, no fidelity count]",
+   "query": "type == 'ldn_fade'"
+  },
+  {
+   "role": "placebo",
+   "name": "PLACEBO: the same on a same-width range centred on the midnight open [ICT-concept rule, not an ICT model, no fidelity count]",
+   "query": "type == 'ldn_fade_pl'"
+  },
+  {
+   "role": "secondary",
+   "name": "London ran one side of Asia only: toward the other side at 05:00, flat 11:59 [ICT-concept rule, not an ICT model, no fidelity count]",
+   "query": "type == 'ldn_end'"
+  },
+  {
+   "role": "secondary",
+   "name": "London ran one side of Asia only: toward the other side at 08:30, flat 15:59 [ICT-concept rule, not an ICT model, no fidelity count]",
+   "query": "type == 'ny_side'"
+  }
+ ]
+}
