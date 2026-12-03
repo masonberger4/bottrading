@@ -109,7 +109,10 @@ def main() -> None:
         e, la = c[c["period"] == "early"], c[c["period"] == "late"]
         md_e, md_l = e["sessions"].sum(), la["sessions"].sum()
         d_e, d_l = len(set().union(*e["dates"])), len(set().union(*la["dates"]))
-        net_late = r["r_2019_22"] if r.get("r_2019_22") is not None else r["r_net"]
+        # c26 alone was scored on 2016-22 (split after 2018), so its stored "r_2019_22" is the 2019-22 mean; its gross and
+        # se are its 2016-22 figures. c36 / c43 were scored on 2019-22 with split_year 2020: their "r_2019_22" key is
+        # the mean of 2021-22 only, so r_net is the 2019-22 figure there (reviewer part 8, 2026-12-03).
+        net_late = r["r_2019_22"] if years == 7 else r["r_net"]
         k = years / 4                                          # c26's se covers 2016-22: seven years of the same markets
         ln = line(net_late, r["r_gross"], r["se"], k * md_l, md_e, md_l, k * d_l, d_e + d_l, float(la["vol"].median() / e["vol"].median()))
         l3 = line(net_late, r["r_gross"], r["se"], k * md_l, md_e, md_l, k * d_l, d_e + d_l, float(la["vol"].median() / e["vol"].median()), mult=3.0)

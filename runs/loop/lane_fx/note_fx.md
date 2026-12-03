@@ -208,7 +208,11 @@ was computed. From the bars (through `fx_data_long.load_choose`) only two things
 and period (a count) and the median 20-session mean daily range (a spread). Everything else is the stored, reviewed
 2019-22 result files.
 
-Every rule ever scored on these markets is in the table (13 rows from c26, c36, c43, c50, c54, c55, c57 and F1). The
+Every rule scored on these markets is in the table through its primary and nearest forms (13 of the 43 rows the
+eight result files c26, c36, c43, c50, c54, c55, c57 and F1 hold on these markets). The 30 omitted rows are variants
+and placebos of the same rules: every omitted non-placebo row is negative after costs on 2019-22 (checked by reviewer
+part 8), and the only positive omitted rows are two placebos (c54 +0.013, c55 +0.014), which are not rules. c26 was
+scored on 2016-22: its net is its stored 2019-22 mean, its gross and standard error are its 2016-22 figures. The
 size put against the longer period's standard error is the stored reading itself, as the reviewer's rule asks: 2019-22
 net as stored, and for 2005-15 the stored GROSS less that period's cost (2x, reviewer-accepted; 3x beside it; in R the
 2x is softened or sharpened by the period's daily range, which was 1.2 to 1.5 times today's on most pairs, about the
@@ -219,8 +223,8 @@ market on a date in one cluster).
 | rule | kind | stored 2019-22 net R (t) | stored gross R | 2005-15 net if the gross holds, 2x / 3x costs | pooled size | se, longer period | needed for 50% / 80% | power | positive in 2019-22 alone | against its control 2019-22 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | previous day's range: one side run, trade to the other (c26, H0188 form) | ICT-concept | -0.062 (-4.77) | +0.024 | -0.122 / -0.196 | -0.104 | 0.0079 | 0.016 / 0.022 | 0% | NO | t +2.00 |
-| New York OTE in ICT's order, 61.8% limit (c36) | ICT model | -0.151 (-4.43) | -0.036 | -0.224 / -0.318 | -0.203 | 0.0178 | 0.036 / 0.051 | 0% | NO | t -1.22 |
-| New York OTE on a displacement leg (c43, the fidelity-gate rule) | ICT model | -0.099 (-7.39) | -0.002 | -0.162 / -0.242 | -0.144 | 0.0087 | 0.018 / 0.025 | 0% | NO | t -2.09 |
+| New York OTE in ICT's order, 61.8% limit (c36) | ICT model | -0.152 (-4.43) | -0.036 | -0.227 / -0.323 | -0.206 | 0.0178 | 0.036 / 0.051 | 0% | NO | t -1.22 |
+| New York OTE on a displacement leg (c43, the fidelity-gate rule) | ICT model | -0.125 (-7.39) | -0.002 | -0.204 / -0.305 | -0.182 | 0.0087 | 0.018 / 0.025 | 0% | NO | t -2.09 |
 | displacement close through a 240m / daily swing level, with it (c50) | ICT-concept | -0.011 (-0.39) | +0.021 | -0.034 / -0.061 | -0.027 | 0.0146 | 0.029 / 0.042 | 0% | NO | t -1.42 |
 | the same, daily candles only (c50 secondary) | ICT-concept | +0.047 (+0.86) | +0.080 | +0.024 / -0.004 | +0.031 | 0.0282 | 0.056 / 0.080 | 19% | yes | t -0.85 |
 | Asian range: fade the first London run (c54) | ICT-concept | -0.046 (-1.99) | -0.014 | -0.068 / -0.095 | -0.061 | 0.0119 | 0.024 / 0.034 | 0% | NO | t -0.37 |

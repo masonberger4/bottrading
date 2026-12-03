@@ -1,7 +1,7 @@
 rule,kind,markets,trades_2019_22,trades_long_est,stored_net_2019_22,stored_t,stored_gross,cost_late,cost_early_2x,net_2005_15_if_gross_holds,net_2005_15_at_3x,pooled_size,se_long_indep,se_long_common,need50,need80,power,positive_2019_22_alone,beats_its_control_2019_22
 "previous day's range: one side run, trade to the other (c26, H0188 form)",ICT-concept,11,107545,351270,-0.0622,-4.77,0.0242,0.0864,0.1465,-0.1223,-0.1955,-0.1039,0.0085,0.0079,0.0159,0.0225,0.0,NO,t +2.00
-"New York OTE in ICT's order, 61.8% limit (c36)",ICT model,6,3976,13892,-0.1506,-4.43,-0.0364,0.1142,0.1879,-0.2243,-0.3183,-0.2032,0.0184,0.0178,0.0356,0.0505,0.0,NO,t -1.22
-"New York OTE on a displacement leg (c43, the fidelity-gate rule)",ICT model,6,19214,67133,-0.0993,-7.39,-0.0024,0.0969,0.1594,-0.1618,-0.2416,-0.1439,0.009,0.0087,0.0175,0.0248,0.0,NO,t -2.09
+"New York OTE in ICT's order, 61.8% limit (c36)",ICT model,6,3976,13892,-0.1523,-4.43,-0.0364,0.1159,0.1907,-0.2271,-0.3225,-0.2057,0.0184,0.0178,0.0356,0.0505,0.0,NO,t -1.22
+"New York OTE on a displacement leg (c43, the fidelity-gate rule)",ICT model,6,19214,67133,-0.1252,-7.39,-0.0024,0.1228,0.2021,-0.2045,-0.3055,-0.1818,0.009,0.0087,0.0175,0.0248,0.0,NO,t -2.09
 "displacement close through a 240m / daily swing level, with it (c50)",ICT-concept,11,6552,21401,-0.011,-0.39,0.0215,0.0325,0.0551,-0.0336,-0.0611,-0.0267,0.0157,0.0146,0.0293,0.0415,0.0,NO,t -1.42
 "the same, daily candles only (c50 secondary)",ICT-concept,11,1027,3354,0.0471,0.86,0.0799,0.0328,0.0556,0.0243,-0.0035,0.0313,0.0302,0.0282,0.0563,0.08,0.187,yes,t -0.85
 Asian range: fade the first London run (c54),ICT-concept,11,3774,12327,-0.0456,-1.99,-0.0137,0.0319,0.0541,-0.0678,-0.0948,-0.061,0.0127,0.0119,0.0238,0.0338,0.0,NO,t -0.37
