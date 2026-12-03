@@ -1,0 +1,114 @@
+{
+ "total_r": 876.9101672299928,
+ "total_r_2x": 652.4508482963466,
+ "t": 1.9028210181743346,
+ "by_year": {
+  "2019": 177.2097783736769,
+  "2020": 308.09734572645436,
+  "2021": 40.71003288098552,
+  "2022": 350.89301024887607
+ },
+ "trades": {
+  "2019": 21684,
+  "2020": 8149,
+  "2021": 5531,
+  "2022": 10626
+ },
+ "usd_1k": 876910.1672299928,
+ "dd_1k": -201993.12533645277,
+ "p": 0.017964071856287425,
+ "p_net": 0.017964071856287425,
+ "p_side": 0.007984031936127744,
+ "null_mean": 5.052971042063654,
+ "null_q95": 384.34661390405347,
+ "picks": {
+  "2019": [
+   771,
+   807,
+   663,
+   699,
+   123
+  ],
+  "2020": [
+   706,
+   670,
+   771,
+   123,
+   375
+  ],
+  "2021": [
+   707,
+   347,
+   59,
+   671,
+   703
+  ],
+  "2022": [
+   771,
+   699,
+   123,
+   663,
+   159
+  ]
+ },
+ "stable": true,
+ "look_candidate": [
+  771,
+  123,
+  663,
+  807,
+  159
+ ],
+ "passed": true,
+ "positive_but_unstable": false,
+ "controls": {
+  "planted_found": true,
+  "planted_p": 0.03482587064676617,
+  "null_flat": true,
+  "null_p": 0.1791044776119403,
+  "small_0.05_found": true,
+  "small_0.08_found": true,
+  "ok": true
+ },
+ "pick_names": {
+  "2019": [
+   "STACK brk 15m | tap | pd | any | swept",
+   "STACK brk 15m | ce | pd | any | swept",
+   "STACK brk 5m | tap | pd | any | swept",
+   "STACK brk 5m | ce | pd | any | swept",
+   "STACK any 15m | tap | pd | any | swept"
+  ],
+  "2020": [
+   "STACK brk 5m | ce | pd | am tue-thu | disc",
+   "STACK brk 5m | tap | pd | am tue-thu | disc",
+   "STACK brk 15m | tap | pd | any | swept",
+   "STACK any 15m | tap | pd | any | swept",
+   "STACK fvg 15m | ce | pd | any | swept"
+  ],
+  "2021": [
+   "STACK brk 5m | ce | pd | am tue-thu | swept",
+   "STACK fvg 15m | tap | pd | am tue-thu | swept",
+   "STACK any 5m | ce | pd | am tue-thu | swept",
+   "STACK brk 5m | tap | pd | am tue-thu | swept",
+   "STACK brk 5m | ce | pd | am | swept"
+  ],
+  "2022": [
+   "STACK brk 15m | tap | pd | any | swept",
+   "STACK brk 5m | ce | pd | any | swept",
+   "STACK any 15m | tap | pd | any | swept",
+   "STACK brk 5m | tap | pd | any | swept",
+   "STACK any 15m | ce | pd | any | swept"
+  ]
+ },
+ "look_candidate_names": [
+  "STACK brk 15m | tap | pd | any | swept",
+  "STACK any 15m | tap | pd | any | swept",
+  "STACK brk 5m | tap | pd | any | swept",
+  "STACK brk 15m | ce | pd | any | swept",
+  "STACK any 15m | ce | pd | any | swept"
+ ],
+ "ledger_rows": [
+  "H0317",
+  "H1180"
+ ]
+}
