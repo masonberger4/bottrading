@@ -25,5 +25,12 @@ P4 (2026-12-03): `PREREG_P4.md`; `vx_data.py` (Cboe's free VIX futures files and
 P5 (2026-12-03): `PREREG_P5.md`; `s9_tom.py` (S9, the turn of the month in stocks, SPY), `portfolio_p5.py` (scores
 once; do not run again to choose), `results/p5_*`. S9 is not a lead and is closed. The search is paused (NOTE.md).
 
+E1 (2026-12-03, the earnings lane; ids EA0001-EA0008): `PREREG_E1.md` (a free screen of earnings events in single
+stocks on SURVIVOR data: drift after the announcement, the announcement premium); `earn_data.py` (Nasdaq earnings
+calendar, raw at /mnt/project-files/mentorship/data/nasdaq_earnings/), `earn_prices.py` (Yahoo daily bars of the
+calendar's symbols and their loader, raw at /mnt/project-files/mentorship/data/yahoo_stocks/), `earn_event.py` (the
+builder), `portfolio_e1.py` (scores once; do not run again to choose), `results/e1_*`. Exploratory only: its job is
+to decide whether paid data with dead companies in it is worth buying for this family.
+
 Counts: registry 39 scored rows (PR0001-PR0039) plus 9 look rows (PL0001-PL0009, 2014-18). Shared count 1,487. Loop ledger N unchanged at 1,422 (bar 4.14).
 Confirmatory rules used: 4 of 5 (P passed; Q of P2 not confirmed). Looks: 4 of 5 used (look 4 = P1 on 2014-18, passed). 2023-26 untouched.
