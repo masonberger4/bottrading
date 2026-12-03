@@ -94,3 +94,33 @@ Charts are not visible to us; anything that depends on what was drawn is marked 
 - [48-49] ORDER HANDLING: place the limit and walk away. "What happens if it doesn't fill you by 11:30? Pull the order", never good-till-cancelled. "Kill zones are when you determine your entry and you place your orders ... You don't need to have your entry filled inside that kill zone window." No order idea by the end of the window = no trade that day.
 - [49] Filled exit at the previous day's low at 14:45 (caption says "2:45"), 40 pips.
 - [51-52] Gold: event-driven, "highly manipulated ... a lot of stop hunts and then consolidations"; not for aggressive short-term trading.
+
+# Emini Market Reviews (Sep 2022, 3 videos, playlist PLVgHx4Z63pabcuPMu6wlM56iPE10RV81X). All read in full.
+These are reviews of his own live trades (entries shown on charts and on X), posted after the 2022 Mentorship ended. They use terms from outside the 2022 model ("institutional order flow entry drill", "balanced price range", "rejection block", "purge and revert") without teaching them.
+
+## EM 1 (wOzyoZD7b7M, 17 min) ES, Thu 1 Sep 2022, AM and PM. Daily / 15m / 5m / 1m.
+- [00-02] Daily frame: a daily fair value gap (high 3922.25, low about 3909.50) and an old daily low 3913.25 below price = the draw. A pool of relative equal highs above is the following draw.
+- [04] 5m: structure shift at a short-term low after a pump into a 15m order block; gap entry formed before 09:30 (he was not at the screen).
+- [05-06] His short: at the 09:30 open price traded back into the gap repeatedly ("here and here and here"); he sold, then sold again lower. 10:00 news gave "a little bit of heat". Two partials below lows; final portion closed when 3913.25 traded. Bias in one line: "there's sell side below here and a fair value gap, so I sold short".
+- [05, 07] The high must hold: "that high should stay intact ... because we had a swing high here after filling the fair value gap"; after the 10:00 news drop left an imbalance, the high above it is the intermediate-term high.
+- [06] REVERSAL RULE: once the daily gap and old low are taken and structure shifts up, price "is going to want to come back up to this level" (the morning high): the intraday purge-and-revert.
+- [08-11] LUNCH LESSON: a resting buy limit in a gap filled at the start of lunch, too early; he scratched it. "This is the problem with entering your limit orders right before or at the beginning of the lunch hour, noon to 1 pm ... it can fill you prematurely."
+- [12-13] PM: after 13:00 price rallied through buy-side at 3938; at 14:00 it traded down to 3922.25 (the daily gap's high), then displaced up through a swing high leaving a gap; long on the return, stop below the low, two partials.
+- [03] Order block reference: the up-close candle's OPEN, not its low, when the candle has a wick: "an immediate draw your eye to the body of the candle".
+- [14] 15:00 hour setup missed; "3:30-3:45 window where the market-on-close algorithm runs" took price to the 15m bearish order block to the tick.
+- [17] "Non-farm payroll tomorrow, don't trade it."
+
+## EM 2 (mkAuOOPTEKw, 15 min) ES, Fri 2 Sep 2022 (non-farm payroll). Daily / 15m / 1m.
+- [01-03] He does not trade NFP: "if you try to take that trade at 8:30 you're going to get crushed with the slippage". He traded later that day only to show the level called the night before.
+- [02-04, 06] The draw called the night before (relative equal highs, 4017.75) was hit after 10:23 (high 4019.25); then a "false bull flag" under it failed and sell-side became the draw: "sweeping it, sell side is next". Price fell to the daily fair value gap.
+- [08] 10:00: a bullish order block plus gap sent price up because "we didn't take the buy side yet ... unfinished business above this high". Lunch "usually" retraces. About 13:15: a gap short, then a second gap short ("a little too early for my liking").
+- [09-11] Power of three restated on the day: open, rally to a premium array, expansion to the discount target, then distribution (shorts bought back) into the close. The gap entries belong to the EXPANSION part: "you want the meat of the move", not the high or the low.
+- [12] At 09:30 the first drop ran sell stops (accumulation of longs) before the rally to 4017.75.
+
+## EM 3 (y8cKMOHMVb0, 12 min) ES, Tue 6 Sep 2022 (day after Labor Day), AM. Daily / 1h / 5m / 1m.
+- [01-03] NO-BIAS RULE: "days after a holiday where we have either no trading or shortened trading sessions, the AM session ... can be problematic". He gave students no bias before the open; he waited: "I want to see how we opened, and we had displacement" [07].
+- [01-02] Frame: relative equal lows on the daily and Monday's holiday low below; on the 1h, relative equal highs were taken into an imbalance, then price broke lower.
+- [08] 1m: 09:30 Judas swing up into the low of a fair value gap; short. A second gap above was never reached; he would have added there.
+- [03-07] TARGET RULE ("projected dealing range"): from the fair value gap low (where the trade starts) down to the draw (old daily low + Monday's low). Take 50% of that. "You ... were looking for something below equilibrium to target": the first old low below the 50% line (3918; midpoint about 3920). "I did not need to trade to the draw on liquidity ... don't insist that your target or your draw on liquidity is the be-all end-all."
+- [07-08] The low of the day was near 3.5 standard deviations of the first leg and below the old daily low.
+- [09-11] Trade record: short 6 at 3940.25; 2 off at market at +10 handles; 4 off on a limit at 3918.00 (+22.25).
