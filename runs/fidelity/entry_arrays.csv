@@ -1,0 +1,46 @@
+id,traded,open_gaps,sweep_15m,arrays,note
+E01,09:44,1.0,True,,
+E02,09:42,1.0,False,ob_high@09:40,
+E03,no,,,,his price 3966.75 is outside our bars 3958.25-3964.5 in his minutes (other contract or price heard wrong)
+E04,09:38,0.0,True,,
+E05,09:40,0.0,False,,
+E06,15:45,0.0,False,ob_open@15:13; ob_mid@15:13; ob_high@15:13,
+E07,09:19,3.0,False,,
+E08,15:33,1.0,True,,
+E09,10:22,1.0,True,,
+E10,,,,,no time or no price
+E11,07:48,2.0,False,,
+E12,08:33,2.0,False,,
+E13,09:35,4.0,False,fvg_edge_first@09:35,
+E14,08:48,0.0,True,,
+E15,09:58,3.0,False,,
+E16,11:28,3.0,False,,
+E17,13:53,0.0,False,,
+E18,10:03,5.0,False,fvg_edge_first@10:03; fvg_ce_first@10:03; fvg_far_first@10:03,
+E19,10:12,2.0,False,,
+E20,,,,,no time or no price
+E21,13:31,0.0,False,,
+E22,10:29,1.0,False,,
+E23,10:31,0.0,False,,
+E24,10:51,1.0,False,ob_low@10:46,
+E25,no,,,,his price 4567.5 is outside our bars 4614.25-4640.5 in his minutes (other contract or price heard wrong)
+N01,10:39,1.0,False,,
+N02,09:58,0.0,False,,
+N03,no,,,,his price 13258.0 is outside our bars 13261.25-13288.5 in his minutes (other contract or price heard wrong)
+N04,14:23,0.0,False,,
+N05,14:08,5.0,False,,
+N06,10:40,0.0,False,,
+N07,09:31,0.0,True,,
+N08,09:45,0.0,True,,
+N09,12:54,1.0,False,,
+N10,,,,,no time or no price
+N11,12:44,2.0,False,,
+N12,18:58,2.0,False,,
+N13,09:59,1.0,False,,
+N14,,,,,no time or no price
+N15,,,,,no time or no price
+N16,,,,,no time or no price
+N17,,,,,no time or no price
+L01,10:33,5.0,False,,
+L02,09:32,0.0,True,,
+L03,10:09,2.0,False,,

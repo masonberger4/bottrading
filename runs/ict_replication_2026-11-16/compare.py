@@ -11,6 +11,8 @@ HERE = __file__.rsplit("/", 1)[0] if "/" in __file__ else "."
 import os
 ict = pd.read_csv(os.environ.get("ICT_TRADES", f"{HERE}/ict_trades.csv"), sep="|", dtype=str).fillna("")
 TOL = {"ES": 6.0, "NQ": 25.0}
+if os.environ.get("ICT_STRICT"):           # D-FIDELITY price test: within 1 ES / NQ point
+    TOL = {"ES": 1.0, "NQ": 1.0}
 
 
 def mins(s):
@@ -51,7 +53,8 @@ for v in VARS:
             ok = r.side == x.side and lo <= tm <= hi and (px is None or abs(r.entry - px) <= TOL[x.sym])
             m |= ok; s |= r.side == x.side
             opp |= r.side != x.side and lo <= tm <= hi and (px is None or abs(r.entry - px) <= TOL[x.sym])
-            tr.append(f"{'*' if ok else ''}{r.setup}/{r.entry_kind} {r.side} {str(r.entry_time)[11:16]} @{r.entry:.2f} stop {r.stop:.2f} out {str(r.exit_time)[11:16]} {r.exit_reason} {r.R:+.2f}R")
+            tr.append(f"{'*' if ok else ''}{r.setup}/{r.entry_kind} {r.side} {str(r.entry_time)[11:16]} @{r.entry:.2f} stop {r.stop:.2f}"
+                      + ("" if os.environ.get("ICT_NO_OUTCOME") else f" out {str(r.exit_time)[11:16]} {r.exit_reason} {r.R:+.2f}R"))
         n_match += m; n_side += s; n_opp += opp
         st = {r.key: r.n for r in f.itertuples()}
         xs = sorted(((n, key) for key, n in st.items() if key.startswith("x_")), reverse=True)[:6]
