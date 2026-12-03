@@ -1,0 +1,1061 @@
+{
+ "rows": [
+  {
+   "name": "S10 hedged PUTY (2% OTM put selling), own window  [LEAD ROW]",
+   "days": 6148,
+   "years": 24.4,
+   "sharpe": -0.046,
+   "t": -0.23,
+   "t_nw": -0.26,
+   "usd_total": -17985,
+   "usd_year": -737,
+   "dd": -113894,
+   "ann_ret_pct": -0.29,
+   "ann_vol_pct": 6.27,
+   "sharpe_2010_13": 0.083,
+   "t_2010_13": 0.38,
+   "sharpe_2019_22": -0.545,
+   "t_2019_22": -1.09,
+   "t_2x": -0.68,
+   "verdict": "not a lead: closed",
+   "counted_bar": "t -0.23 against 4.14"
+  },
+  {
+   "name": "S10 hedged PUTY, D88 window",
+   "days": 1847,
+   "years": 7.33,
+   "sharpe": -0.548,
+   "t": -1.48,
+   "t_nw": -1.74,
+   "usd_total": -63725,
+   "usd_year": -8695,
+   "dd": -86667,
+   "ann_ret_pct": -3.75,
+   "ann_vol_pct": 6.85,
+   "sharpe_2010_13": -0.576,
+   "t_2010_13": -1.05,
+   "sharpe_2019_22": -0.545,
+   "t_2019_22": -1.09,
+   "t_2x": -1.72
+  },
+  {
+   "name": "S10 hedged PUT (at the money), 2007-07..2013 + 2019-22",
+   "days": 2643,
+   "years": 10.49,
+   "sharpe": -0.079,
+   "t": -0.26,
+   "t_nw": -0.3,
+   "usd_total": -13145,
+   "usd_year": -1253,
+   "dd": -63102,
+   "ann_ret_pct": -0.59,
+   "ann_vol_pct": 7.52,
+   "sharpe_2010_13": 0.121,
+   "t_2010_13": 0.31,
+   "sharpe_2019_22": -0.418,
+   "t_2019_22": -0.84,
+   "t_2x": -0.55
+  },
+  {
+   "name": "S10 hedged WPUT (weekly), 2006-08..2013 + 2019-22",
+   "days": 2873,
+   "years": 11.4,
+   "sharpe": -0.507,
+   "t": -1.71,
+   "t_nw": -1.82,
+   "usd_total": -91691,
+   "usd_year": -8043,
+   "dd": -120895,
+   "ann_ret_pct": -3.65,
+   "ann_vol_pct": 7.21,
+   "sharpe_2010_13": -0.01,
+   "t_2010_13": -0.03,
+   "sharpe_2019_22": -1.476,
+   "t_2019_22": -2.95,
+   "t_2x": -2.57
+  },
+  {
+   "name": "S10 hedged BXMD (30-delta call selling), own window",
+   "days": 6147,
+   "years": 24.39,
+   "sharpe": 0.063,
+   "t": 0.31,
+   "t_nw": 0.4,
+   "usd_total": 24259,
+   "usd_year": 995,
+   "dd": -79042,
+   "ann_ret_pct": 0.32,
+   "ann_vol_pct": 5.18,
+   "sharpe_2010_13": 0.232,
+   "t_2010_13": 1.05,
+   "sharpe_2019_22": -0.716,
+   "t_2019_22": -1.43,
+   "t_2x": -0.43
+  },
+  {
+   "name": "S10 hedged CNDR (iron condor), own window",
+   "days": 6147,
+   "years": 24.39,
+   "sharpe": 0.125,
+   "t": 0.62,
+   "t_nw": 0.7,
+   "usd_total": 48355,
+   "usd_year": 1982,
+   "dd": -89742,
+   "ann_ret_pct": 0.91,
+   "ann_vol_pct": 7.26,
+   "sharpe_2010_13": 0.256,
+   "t_2010_13": 1.16,
+   "sharpe_2019_22": -0.521,
+   "t_2019_22": -1.04,
+   "t_2x": 0.06
+  },
+  {
+   "name": "S10 hedged BFLY (iron butterfly), own window",
+   "days": 6147,
+   "years": 24.39,
+   "sharpe": -0.022,
+   "t": -0.11,
+   "t_nw": -0.12,
+   "usd_total": -8661,
+   "usd_year": -355,
+   "dd": -101042,
+   "ann_ret_pct": -0.25,
+   "ann_vol_pct": 11.07,
+   "sharpe_2010_13": 0.032,
+   "t_2010_13": 0.14,
+   "sharpe_2019_22": -0.255,
+   "t_2019_22": -0.51,
+   "t_2x": -0.47
+  },
+  {
+   "name": "Put overlay: PPUT minus SPY (5% protective put), own window",
+   "days": 6274,
+   "years": 24.9,
+   "sharpe": -0.382,
+   "t": -1.91,
+   "t_nw": -2.46,
+   "usd_total": -151068,
+   "usd_year": -6068,
+   "dd": -152317,
+   "ann_ret_pct": -3.82,
+   "ann_vol_pct": 9.99,
+   "sharpe_2010_13": -0.418,
+   "t_2010_13": -1.91,
+   "sharpe_2019_22": -0.26,
+   "t_2019_22": -0.52,
+   "t_2x": -2.09
+  },
+  {
+   "name": "Timed: hedged PUT only after VIX < 3-month VIX, D88 window",
+   "days": 1847,
+   "years": 7.33,
+   "sharpe": -0.376,
+   "t": -1.02,
+   "t_nw": -1.08,
+   "usd_total": -43801,
+   "usd_year": -5976,
+   "dd": -83090,
+   "ann_ret_pct": -1.82,
+   "ann_vol_pct": 4.83,
+   "sharpe_2010_13": -0.355,
+   "t_2010_13": -0.65,
+   "sharpe_2019_22": -0.4,
+   "t_2019_22": -0.8,
+   "t_2x": -1.62,
+   "verdict": "not a lead: closed"
+  },
+  {
+   "name": "Unhedged PUTY in excess of bills, own window",
+   "days": 6148,
+   "years": 24.4,
+   "sharpe": 0.345,
+   "t": 1.71,
+   "t_nw": 2.01,
+   "usd_total": 133791,
+   "usd_year": 5484,
+   "dd": -51054,
+   "ann_ret_pct": 4.0,
+   "ann_vol_pct": 11.58,
+   "sharpe_2010_13": 0.359,
+   "t_2010_13": 1.62,
+   "sharpe_2019_22": 0.31,
+   "t_2019_22": 0.62
+  },
+  {
+   "name": "B6 = S1 + S2 + S4 + hedged PUTY equal risk (holds seen sleeves)",
+   "days": 1678,
+   "years": 6.66,
+   "sharpe": 1.14,
+   "t": 2.94,
+   "t_nw": 2.96,
+   "usd_total": 120470,
+   "usd_year": 18092,
+   "dd": -18435,
+   "ann_ret_pct": 1008.66,
+   "ann_vol_pct": 885.03,
+   "sharpe_2010_13": 0.66,
+   "t_2010_13": 1.14,
+   "sharpe_2019_22": 1.513,
+   "t_2019_22": 2.89,
+   "t_2x": 1.87
+  }
+ ],
+ "extra": {
+  "row 1 in three parts (1993-08..2010-08, 2010-09..2013, 2019-22)": [
+   {
+    "days": 4301,
+    "sharpe": 0.199,
+    "t": 0.82,
+    "ann_ret_pct": 1.19
+   },
+   {
+    "days": 839,
+    "sharpe": -0.576,
+    "t": -1.05,
+    "ann_ret_pct": -3.11
+   },
+   {
+    "days": 1008,
+    "sharpe": -0.545,
+    "t": -1.09,
+    "ann_ret_pct": -4.28
+   }
+  ],
+  "row 1 gross": {
+   "days": 6148,
+   "years": 24.4,
+   "sharpe": 0.044,
+   "t": 0.22,
+   "t_nw": 0.25,
+   "usd_total": 17086,
+   "usd_year": 700,
+   "dd": -103028,
+   "ann_ret_pct": 0.28,
+   "ann_vol_pct": 6.27
+  },
+  "row 1 cost a year, pct": 0.568,
+  "row 1 by year ($ at $1k risk a day)": {
+   "1993": 3523,
+   "1994": 5906,
+   "1995": -12509,
+   "1996": 3295,
+   "1997": 11219,
+   "1998": -9066,
+   "1999": 9950,
+   "2000": 24557,
+   "2001": -22640,
+   "2002": 12715,
+   "2003": 4999,
+   "2004": 12511,
+   "2005": 3269,
+   "2006": 1044,
+   "2007": 3493,
+   "2008": -17389,
+   "2009": 12481,
+   "2010": -3437,
+   "2011": -3836,
+   "2012": -11182,
+   "2013": -3536,
+   "2019": -18147,
+   "2020": -43453,
+   "2021": 8682,
+   "2022": 9565
+  },
+  "beta: mean, min, max": {
+   "PUTY": [
+    0.398,
+    0.083,
+    0.886
+   ],
+   "PUT": [
+    0.608,
+    0.39,
+    0.931
+   ],
+   "WPUT": [
+    0.522,
+    0.337,
+    0.764
+   ],
+   "BXMD": [
+    0.81,
+    0.603,
+    0.965
+   ],
+   "CNDR": [
+    0.143,
+    -0.43,
+    0.574
+   ],
+   "BFLY": [
+    0.087,
+    -0.776,
+    0.466
+   ]
+  },
+  "unhedged index against SPY (full-sample regression, excess returns)": {
+   "PUTY": {
+    "beta": 0.479,
+    "alpha_yr_pct": 0.13,
+    "alpha_t": 0.1
+   },
+   "PUT": {
+    "beta": 0.641,
+    "alpha_yr_pct": 0.13,
+    "alpha_t": 0.06
+   },
+   "WPUT": {
+    "beta": 0.534,
+    "alpha_yr_pct": -1.05,
+    "alpha_t": -0.49
+   },
+   "BXMD": {
+    "beta": 0.804,
+    "alpha_yr_pct": 1.11,
+    "alpha_t": 1.07
+   },
+   "CNDR": {
+    "beta": 0.13,
+    "alpha_yr_pct": 1.38,
+    "alpha_t": 0.96
+   },
+   "BFLY": {
+    "beta": 0.079,
+    "alpha_yr_pct": 0.38,
+    "alpha_t": 0.17
+   }
+  },
+  "gross Sharpe of each hedged row": {
+   "PUTY": 0.044,
+   "PUT": 0.011,
+   "WPUT": -0.253,
+   "BXMD": 0.211,
+   "CNDR": 0.237,
+   "BFLY": 0.051
+  },
+  "tail": {
+   "hedged PUTY": {
+    "worst day": [
+     "2011-08-08",
+     -3.85,
+     -9751
+    ],
+    "worst 5 days": [
+     [
+      "2011-08-08",
+      -3.85
+     ],
+     [
+      "2020-04-06",
+      -3.66
+     ],
+     [
+      "2008-10-07",
+      -3.47
+     ],
+     [
+      "2008-12-16",
+      -2.97
+     ],
+     [
+      "2020-03-24",
+      -2.92
+     ]
+    ],
+    "worst month": [
+     "2001-09",
+     -8.96,
+     -22660
+    ],
+    "best day": [
+     "2008-12-01",
+     4.2
+    ],
+    "skewness": -0.81,
+    "deepest drawdown: pct of notional, $ at $1k a day, trough": [
+     -45.01,
+     -113894,
+     "2020-09-02"
+    ],
+    "2007-10..2009-03: sum pct, drawdown pct, drawdown $": [
+     5.27,
+     -16.18,
+     -40939
+    ],
+    "2020-02-19..2020-04: sum pct, drawdown pct, drawdown $": [
+     -13.17,
+     -13.93,
+     -35254
+    ]
+   },
+   "hedged PUT": {
+    "worst day": [
+     "2020-04-06",
+     -3.65,
+     -7714
+    ],
+    "worst 5 days": [
+     [
+      "2020-04-06",
+      -3.65
+     ],
+     [
+      "2008-12-16",
+      -3.25
+     ],
+     [
+      "2008-11-24",
+      -3.05
+     ],
+     [
+      "2011-08-08",
+      -3.03
+     ],
+     [
+      "2008-10-07",
+      -2.99
+     ]
+    ],
+    "worst month": [
+     "2008-10",
+     -7.52,
+     -15872
+    ],
+    "best day": [
+     "2008-12-01",
+     4.62
+    ],
+    "skewness": -0.35,
+    "deepest drawdown: pct of notional, $ at $1k a day, trough": [
+     -29.89,
+     -63102,
+     "2020-09-02"
+    ],
+    "2007-10..2009-03: sum pct, drawdown pct, drawdown $": [
+     9.72,
+     -13.53,
+     -28561
+    ],
+    "2020-02-19..2020-04: sum pct, drawdown pct, drawdown $": [
+     -10.04,
+     -11.21,
+     -23672
+    ]
+   },
+   "hedged WPUT": {
+    "worst day": [
+     "2008-10-13",
+     -3.85,
+     -8469
+    ],
+    "worst 5 days": [
+     [
+      "2008-10-13",
+      -3.85
+     ],
+     [
+      "2020-03-12",
+      -3.5
+     ],
+     [
+      "2008-10-09",
+      -3.04
+     ],
+     [
+      "2020-04-06",
+      -2.77
+     ],
+     [
+      "2008-11-20",
+      -2.72
+     ]
+    ],
+    "worst month": [
+     "2008-10",
+     -7.46,
+     -16421
+    ],
+    "best day": [
+     "2008-11-13",
+     3.73
+    ],
+    "skewness": -0.87,
+    "deepest drawdown: pct of notional, $ at $1k a day, trough": [
+     -54.94,
+     -120895,
+     "2022-11-11"
+    ],
+    "2007-10..2009-03: sum pct, drawdown pct, drawdown $": [
+     2.5,
+     -15.72,
+     -34604
+    ],
+    "2020-02-19..2020-04: sum pct, drawdown pct, drawdown $": [
+     -6.85,
+     -8.18,
+     -17995
+    ]
+   },
+   "hedged BXMD": {
+    "worst day": [
+     "2008-12-16",
+     -3.08,
+     -9421
+    ],
+    "worst 5 days": [
+     [
+      "2008-12-16",
+      -3.08
+     ],
+     [
+      "2000-12-11",
+      -2.35
+     ],
+     [
+      "2020-04-14",
+      -2.31
+     ],
+     [
+      "2000-01-07",
+      -2.18
+     ],
+     [
+      "2020-04-17",
+      -2.11
+     ]
+    ],
+    "worst month": [
+     "2008-11",
+     -5.62,
+     -17212
+    ],
+    "best day": [
+     "2008-12-01",
+     3.79
+    ],
+    "skewness": -0.29,
+    "deepest drawdown: pct of notional, $ at $1k a day, trough": [
+     -25.82,
+     -79042,
+     "2020-06-08"
+    ],
+    "2007-10..2009-03: sum pct, drawdown pct, drawdown $": [
+     6.59,
+     -7.27,
+     -22271
+    ],
+    "2020-02-19..2020-04: sum pct, drawdown pct, drawdown $": [
+     -7.33,
+     -8.35,
+     -25578
+    ]
+   },
+   "hedged CNDR": {
+    "worst day": [
+     "2010-05-20",
+     -4.17,
+     -9116
+    ],
+    "worst 5 days": [
+     [
+      "2010-05-20",
+      -4.17
+     ],
+     [
+      "2007-03-13",
+      -3.5
+     ],
+     [
+      "2008-09-17",
+      -3.35
+     ],
+     [
+      "2000-04-14",
+      -3.34
+     ],
+     [
+      "2022-05-18",
+      -3.33
+     ]
+    ],
+    "worst month": [
+     "2011-08",
+     -9.55,
+     -20893
+    ],
+    "best day": [
+     "2000-10-19",
+     3.68
+    ],
+    "skewness": -0.91,
+    "deepest drawdown: pct of notional, $ at $1k a day, trough": [
+     -41.04,
+     -89742,
+     "2020-09-02"
+    ],
+    "2007-10..2009-03: sum pct, drawdown pct, drawdown $": [
+     17.88,
+     -8.14,
+     -17799
+    ],
+    "2020-02-19..2020-04: sum pct, drawdown pct, drawdown $": [
+     -3.55,
+     -5.97,
+     -13060
+    ]
+   },
+   "hedged BFLY": {
+    "worst day": [
+     "2022-06-01",
+     -5.83,
+     -8358
+    ],
+    "worst 5 days": [
+     [
+      "2022-06-01",
+      -5.83
+     ],
+     [
+      "2000-03-16",
+      -5.49
+     ],
+     [
+      "2011-09-30",
+      -4.47
+     ],
+     [
+      "1997-10-27",
+      -4.41
+     ],
+     [
+      "2013-06-20",
+      -4.27
+     ]
+    ],
+    "worst month": [
+     "2022-06",
+     -7.71,
+     -11066
+    ],
+    "best day": [
+     "2022-05-31",
+     6.86
+    ],
+    "skewness": -0.45,
+    "deepest drawdown: pct of notional, $ at $1k a day, trough": [
+     -70.44,
+     -101042,
+     "2020-02-12"
+    ],
+    "2007-10..2009-03: sum pct, drawdown pct, drawdown $": [
+     10.19,
+     -13.22,
+     -18958
+    ],
+    "2020-02-19..2020-04: sum pct, drawdown pct, drawdown $": [
+     2.14,
+     -4.06,
+     -5831
+    ]
+   },
+   "put overlay": {
+    "worst day": [
+     "2008-10-13",
+     -14.63,
+     -23247
+    ],
+    "worst 5 days": [
+     [
+      "2008-10-13",
+      -14.63
+     ],
+     [
+      "2020-03-13",
+      -8.54
+     ],
+     [
+      "2008-10-28",
+      -7.05
+     ],
+     [
+      "2020-03-10",
+      -5.37
+     ],
+     [
+      "2020-03-17",
+      -5.28
+     ]
+    ],
+    "worst month": [
+     "1998-09",
+     -7.32,
+     -11634
+    ],
+    "best day": [
+     "2020-03-16",
+     10.43
+    ],
+    "skewness": 0.47,
+    "deepest drawdown: pct of notional, $ at $1k a day, trough": [
+     -95.88,
+     -152317,
+     "2022-04-20"
+    ],
+    "2007-10..2009-03: sum pct, drawdown pct, drawdown $": [
+     10.23,
+     -14.63,
+     -23247
+    ],
+    "2020-02-19..2020-04: sum pct, drawdown pct, drawdown $": [
+     15.77,
+     -10.14,
+     -16108
+    ]
+   },
+   "unhedged PUTY": {
+    "worst day": [
+     "2020-03-16",
+     -11.56,
+     -15847
+    ],
+    "worst 5 days": [
+     [
+      "2020-03-16",
+      -11.56
+     ],
+     [
+      "2020-03-12",
+      -9.83
+     ],
+     [
+      "2008-10-15",
+      -9.28
+     ],
+     [
+      "2020-03-09",
+      -7.78
+     ],
+     [
+      "2008-10-09",
+      -6.83
+     ]
+    ],
+    "worst month": [
+     "2008-10",
+     -16.62,
+     -22785
+    ],
+    "best day": [
+     "2008-10-13",
+     11.53
+    ],
+    "skewness": -1.12,
+    "deepest drawdown: pct of notional, $ at $1k a day, trough": [
+     -37.24,
+     -51054,
+     "2009-03-09"
+    ],
+    "2007-10..2009-03: sum pct, drawdown pct, drawdown $": [
+     -22.57,
+     -37.24,
+     -51054
+    ],
+    "2020-02-19..2020-04: sum pct, drawdown pct, drawdown $": [
+     -16.76,
+     -29.04,
+     -39805
+    ]
+   },
+   "SPY in excess of bills (same days as row 1)": {
+    "worst day": [
+     "2020-03-16",
+     -10.94,
+     -8673
+    ],
+    "worst 5 days": [
+     [
+      "2020-03-16",
+      -10.94
+     ],
+     [
+      "2008-10-15",
+      -9.85
+     ],
+     [
+      "2020-03-12",
+      -9.57
+     ],
+     [
+      "2008-12-01",
+      -8.86
+     ],
+     [
+      "2008-09-29",
+      -7.84
+     ]
+    ],
+    "worst month": [
+     "1998-08",
+     -15.07,
+     -11943
+    ],
+    "best day": [
+     "2008-10-13",
+     14.52
+    ],
+    "skewness": -0.03,
+    "deepest drawdown: pct of notional, $ at $1k a day, trough": [
+     -72.15,
+     -57182,
+     "2009-03-09"
+    ],
+    "2007-10..2009-03: sum pct, drawdown pct, drawdown $": [
+     -54.3,
+     -72.15,
+     -57182
+    ],
+    "2020-02-19..2020-04: sum pct, drawdown pct, drawdown $": [
+     -9.96,
+     -38.23,
+     -30301
+    ]
+   },
+   "timed": {
+    "worst day": [
+     "2022-11-10",
+     -2.47,
+     -8139
+    ],
+    "worst 5 days": [
+     [
+      "2022-11-10",
+      -2.47
+     ],
+     [
+      "2020-06-05",
+      -1.83
+     ],
+     [
+      "2022-09-13",
+      -1.65
+     ],
+     [
+      "2020-06-16",
+      -1.34
+     ],
+     [
+      "2022-06-24",
+      -1.33
+     ]
+    ],
+    "worst month": [
+     "2019-01",
+     -3.38,
+     -11101
+    ],
+    "best day": [
+     "2020-06-11",
+     3.61
+    ],
+    "skewness": 0.17,
+    "deepest drawdown: pct of notional, $ at $1k a day, trough": [
+     -25.27,
+     -83090,
+     "2020-09-02"
+    ],
+    "2020-02-19..2020-04: sum pct, drawdown pct, drawdown $": [
+     -0.29,
+     -1.23,
+     -4040
+    ]
+   },
+   "B6": {
+    "worst day": [
+     "2021-02-25",
+     -428.19,
+     -7680
+    ],
+    "worst 5 days": [
+     [
+      "2021-02-25",
+      -428.19
+     ],
+     [
+      "2011-08-08",
+      -345.24
+     ],
+     [
+      "2012-06-29",
+      -269.84
+     ],
+     [
+      "2020-02-27",
+      -250.01
+     ],
+     [
+      "2011-08-04",
+      -241.01
+     ]
+    ],
+    "worst month": [
+     "2011-08",
+     -566.91,
+     -10168
+    ],
+    "best day": [
+     "2020-03-02",
+     355.56
+    ],
+    "skewness": 0.28,
+    "deepest drawdown: pct of notional, $ at $1k a day, trough": [
+     -1027.81,
+     -18435,
+     "2012-04-03"
+    ],
+    "2020-02-19..2020-04: sum pct, drawdown pct, drawdown $": [
+     564.76,
+     -386.73,
+     -6937
+    ]
+   }
+  },
+  "1987-10-19, pct (unhedged indexes; S&P 500 price index)": {
+   "PUTY": -29.85,
+   "BXMD": -20.07,
+   "CNDR": -8.47,
+   "BFLY": -7.58,
+   "PPUT": 1.78,
+   "SPX": -20.47
+  },
+  "October 1987, sum of daily pct": {
+   "PUTY": -16.23,
+   "BXMD": -18.09,
+   "CNDR": -8.21,
+   "BFLY": -4.12,
+   "PPUT": -10.89,
+   "SPX": -20.66
+  },
+  "timing: days held, days flat, switches": [
+   1702,
+   145,
+   80
+  ],
+  "timing: hedged PUT gross bp a day after contango closes, after backwardation closes, Welch t": [
+   -0.32,
+   -5.97,
+   0.72
+  ],
+  "timing by period (2010-13, 2019-22): timed net bp a day, untimed net bp a day": [
+   [
+    -0.52,
+    -0.81
+   ],
+   [
+    -0.89,
+    -1.21
+   ]
+  ],
+  "untimed hedged PUT on the timing row's days": {
+   "name": "hedged PUT, D88",
+   "days": 1847,
+   "years": 7.33,
+   "sharpe": -0.408,
+   "t": -1.11,
+   "t_nw": -1.26,
+   "usd_total": -47514,
+   "usd_year": -6483,
+   "dd": -74315,
+   "ann_ret_pct": -2.6,
+   "ann_vol_pct": 6.36,
+   "sharpe_2010_13": -0.41,
+   "t_2010_13": -0.75,
+   "sharpe_2019_22": -0.418,
+   "t_2019_22": -0.84
+  },
+  "correlations (S1's scored days)": {
+   "S1": {
+    "S1": 1.0,
+    "S2": -0.059,
+    "S4": -0.05,
+    "P": 0.677,
+    "hedged PUTY": -0.071,
+    "put overlay": 0.121
+   },
+   "S2": {
+    "S1": -0.059,
+    "S2": 1.0,
+    "S4": -0.03,
+    "P": 0.66,
+    "hedged PUTY": 0.164,
+    "put overlay": -0.177
+   },
+   "S4": {
+    "S1": -0.05,
+    "S2": -0.03,
+    "S4": 1.0,
+    "P": -0.021,
+    "hedged PUTY": 0.048,
+    "put overlay": 0.009
+   },
+   "P": {
+    "S1": 0.677,
+    "S2": 0.66,
+    "S4": -0.021,
+    "P": 1.0,
+    "hedged PUTY": 0.06,
+    "put overlay": -0.025
+   },
+   "hedged PUTY": {
+    "S1": -0.071,
+    "S2": 0.164,
+    "S4": 0.048,
+    "P": 0.06,
+    "hedged PUTY": 1.0,
+    "put overlay": -0.39
+   },
+   "put overlay": {
+    "S1": 0.121,
+    "S2": -0.177,
+    "S4": 0.009,
+    "P": -0.025,
+    "hedged PUTY": -0.39,
+    "put overlay": 1.0
+   }
+  },
+  "P on the put overlay's 20 best days: mean in its own daily standard deviations, share positive": [
+   0.31,
+   0.55
+  ],
+  "S1 the same": [
+   1.41
+  ],
+  "B6 by year ($ at $1k risk a day)": {
+   "2010": 4456,
+   "2011": 6497,
+   "2012": 15131,
+   "2013": 4431,
+   "2019": 18958,
+   "2020": 18284,
+   "2021": 14348,
+   "2022": 38364
+  },
+  "S1 + S2 + S4 on the same days (for comparison)": {
+   "name": "S1+S2+S4",
+   "days": 1678,
+   "years": 6.66,
+   "sharpe": 1.443,
+   "t": 3.72,
+   "t_nw": 3.63,
+   "usd_total": 152553,
+   "usd_year": 22910,
+   "dd": -19876,
+   "ann_ret_pct": 1428.88,
+   "ann_vol_pct": 990.07,
+   "sharpe_2010_13": 1.158,
+   "t_2010_13": 2.01,
+   "sharpe_2019_22": 1.663,
+   "t_2019_22": 3.18
+  }
+ }
+}

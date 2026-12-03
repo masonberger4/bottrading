@@ -1,0 +1,12 @@
+name,days,sharpe,t,t_nw,t_2x,sharpe_2010_13,sharpe_2019_22,ann_ret_pct,ann_vol_pct,usd_year,usd_total,dd,verdict
+"S10 hedged PUTY (2% OTM put selling), own window  [LEAD ROW]",6148,-0.046,-0.23,-0.26,-0.68,0.083,-0.545,-0.29,6.27,-737,-17985,-113894,not a lead: closed
+"S10 hedged PUTY, D88 window",1847,-0.548,-1.48,-1.74,-1.72,-0.576,-0.545,-3.75,6.85,-8695,-63725,-86667,
+"S10 hedged PUT (at the money), 2007-07..2013 + 2019-22",2643,-0.079,-0.26,-0.3,-0.55,0.121,-0.418,-0.59,7.52,-1253,-13145,-63102,
+"S10 hedged WPUT (weekly), 2006-08..2013 + 2019-22",2873,-0.507,-1.71,-1.82,-2.57,-0.01,-1.476,-3.65,7.21,-8043,-91691,-120895,
+"S10 hedged BXMD (30-delta call selling), own window",6147,0.063,0.31,0.4,-0.43,0.232,-0.716,0.32,5.18,995,24259,-79042,
+"S10 hedged CNDR (iron condor), own window",6147,0.125,0.62,0.7,0.06,0.256,-0.521,0.91,7.26,1982,48355,-89742,
+"S10 hedged BFLY (iron butterfly), own window",6147,-0.022,-0.11,-0.12,-0.47,0.032,-0.255,-0.25,11.07,-355,-8661,-101042,
+"Put overlay: PPUT minus SPY (5% protective put), own window",6274,-0.382,-1.91,-2.46,-2.09,-0.418,-0.26,-3.82,9.99,-6068,-151068,-152317,
+"Timed: hedged PUT only after VIX < 3-month VIX, D88 window",1847,-0.376,-1.02,-1.08,-1.62,-0.355,-0.4,-1.82,4.83,-5976,-43801,-83090,not a lead: closed
+"Unhedged PUTY in excess of bills, own window",6148,0.345,1.71,2.01,,0.359,0.31,4.0,11.58,5484,133791,-51054,
+B6 = S1 + S2 + S4 + hedged PUTY equal risk (holds seen sleeves),1678,1.14,2.94,2.96,1.87,0.66,1.513,1008.66,885.03,18092,120470,-18435,

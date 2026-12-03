@@ -262,3 +262,60 @@ line (PREREG_P3.md's table lists what does not).
 
 Counts after P5: registry 39 scored rows (PR0001-PR0039) plus 9 look rows. Shared count 1,487. Confirmatory 4 of 5,
 looks 4 of 5, ledger N 1,422 (bar 4.14): all unchanged.
+
+## P6 (2026-12-03): selling index options, on Cboe's free benchmark indexes (PREREG_P6.md at 1303e79)
+Mase asked whether options, options on futures and option spreads are being looked at. First test with options in
+the project. Free data only: Cboe's daily total-return indexes of fixed S&P 500 option rules (history from 1986; the
+option is sold at the traded price on each roll, so the index is not marked at an untradeable mid). Each index is held
+against a short SPY position sized by its beta over the previous 252 days, so a row measures what the OPTION adds and
+not the stock exposure a put seller carries. Costs: 3 bp per roll on top of the index, plus the hedge. Choosing years
+only (before 2014 and 2019-22), scored once, eleven counted rows (PO0001-PO0011).
+
+| row | days | Sharpe | t | t at 2x costs | before 2014 | 2019-22 | $ a year at $1k risk | drawdown $ |
+|---|---|---|---|---|---|---|---|---|
+| Hedged PUTY (sell a 2% out-of-the-money put monthly), 1993-08..2013 + 2019-22. LEAD ROW | 6,148 | -0.05 | -0.23 | -0.68 | 0.08 | -0.55 | -737 | 113,894 |
+| Hedged PUTY, D88 window | 1,847 | -0.55 | -1.48 | -1.72 | -0.58 | -0.55 | -8,695 | 86,667 |
+| Hedged PUT (at the money), 2007-07 on | 2,643 | -0.08 | -0.26 | -0.55 | 0.12 | -0.42 | -1,253 | 63,102 |
+| Hedged WPUT (weekly puts), 2006-08 on | 2,873 | -0.51 | -1.71 | -2.57 | -0.01 | -1.48 | -8,043 | 120,895 |
+| Hedged BXMD (sell a 30-delta call against stock) | 6,147 | 0.06 | 0.31 | -0.43 | 0.23 | -0.72 | 995 | 79,042 |
+| Hedged CNDR (iron condor) | 6,147 | 0.13 | 0.62 | 0.06 | 0.26 | -0.52 | 1,982 | 89,742 |
+| Hedged BFLY (iron butterfly) | 6,147 | -0.02 | -0.11 | -0.47 | 0.03 | -0.26 | -355 | 101,042 |
+| Put overlay: PPUT minus SPY (always own a 5% put) | 6,274 | -0.38 | -1.91 | -2.09 | -0.42 | -0.26 | -6,068 | 152,317 |
+| Timed: hedged PUT only after the VIX closes below the 3-month VIX, D88 | 1,847 | -0.38 | -1.02 | -1.62 | -0.36 | -0.40 | -5,976 | 83,090 |
+| Unhedged PUTY in excess of bills | 6,148 | 0.35 | 1.71 | | 0.36 | 0.31 | 5,484 | 51,054 |
+| B6 = S1 + S2 + S4 + hedged PUTY, equal risk (holds seen sleeves) | 1,678 | 1.14 | 2.94 | 1.87 | 0.66 | 1.51 | 18,092 | 18,435 |
+
+S10 is NOT A LEAD (written rule: t >= 2, positive in each of three parts, positive at twice the costs; row 1 has
+t -0.23 and is negative in 2010-13 and in 2019-22). Closed on these data: no other index, hedge window, strike or
+timing signal. The timing row is not a lead either.
+- Once the stock exposure is taken out there is nothing left. Row 1 in three parts: 1993-08..2010-08 +1.2% a year
+  (Sharpe 0.20, t 0.82), 2010-09..2013 -3.1% (-0.58), 2019-22 -4.3% (-0.55). Costs are 0.57% a year, so it is not the
+  costs: gross Sharpe 0.04. A plain regression on SPY says the same: alpha of PUTY 0.13% a year (t 0.10), PUT 0.13%
+  (0.06), WPUT -1.05%, BXMD 1.11% (1.07), CNDR 1.38% (0.96), BFLY 0.38%. The published 2.4% a year for PUT
+  (1986-2018, monthly returns) is not in the daily returns of our choosing years; what was there sits before 2010.
+- The spreads are no better. The iron condor is the best row at a Sharpe of 0.13 (t 0.62) and it is negative in
+  2019-22; the iron butterfly is zero. Defined risk did not mean small drawdowns: 41% and 70% of notional.
+- Weekly puts are the worst (-0.51; -1.48 in 2019-22), before any of the extra trading a weekly seller does.
+- Unhedged put selling earns (Sharpe 0.35, 4.0% a year over bills at 11.6% volatility) because it is about half a
+  stock position (beta 0.48). SPY on the same days is the fair comparison, and the put seller's worst days are as
+  bad as the stock holder's: -11.6% on 2020-03-16 (SPY -10.9%), -16.6% in October 2008, -37% peak to trough in
+  2007-09, -29% in February to March 2020. On 1987-10-19 the back-calculated PUTY shows -29.9% (S&P 500 -20.5%).
+- Tail of the hedged rows (percent of the put's notional): worst day -3.9% (2011-08-08), worst month -9.0%
+  (2001-09), 2008 drawdown -16%, February to April 2020 -14%, deepest -45% (a ten-year slide to 2020-09).
+  Skewness -0.8.
+- Timing by the VIX term structure points the expected way and is far too weak: hedged PUT earns -6.0 bp on the
+  day after a backwardation close against -0.3 bp after contango (Welch t 0.72; 145 flat days, 80 switches). The
+  timed rule loses less than the untimed one in both periods (-0.5 against -0.8 bp a day; -0.9 against -1.2) and
+  still loses.
+- Hedges for P: always owning a 5% put costs 3.8% a year (t -1.91) and P does not need it. On the overlay's 20 best
+  days S1 alone makes +1.41 of its own daily standard deviations and P +0.31; the overlay's correlation with P is
+  -0.03. Adding the short-option sleeve to S1 + S2 + S4 lowers the Sharpe from 1.44 to 1.14 (B6).
+- What this does NOT show: (a) 2014-18 and 2023 on are sealed and unread; (b) these are Cboe's rules on S&P 500
+  index options with a slow beta hedge, held to expiry. A daily delta hedge, other strikes and expiries, verticals,
+  calendars, same-day options and options on ES / NQ futures cannot be tested on index files. They need option
+  chains; the quote is in the thread and in the handoff.
+- Weakness of the test, as pre-registered: power about 34% for row 1; a "nothing" does not prove the premium is
+  absent, and the daily hedge ratio is cruder than the monthly regressions in the papers.
+
+Counts after P6: registry 39 PR rows + 11 PO rows + 9 look rows. Shared count +11 from this thread (the parallel
+thread adds its own; the coordinator sums). Confirmatory 4 of 5, looks 4 of 5, ledger N 1,422: unchanged.
