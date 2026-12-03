@@ -596,3 +596,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v590 | 2026-12-03 04:40:15Z | Run memory curator, part 9 | status.md | edit | loop cycles 42-43 (PR #226), OTE retirement (coordinator), runner part 14, H0188 exit thread, curator part 9 | PR #226 | 8cb82b5135 -> fba3121de0 |
 | v591 | 2026-12-03 04:40:15Z | Run memory curator, part 9 | INDEX.md | edit | re-save INDEX.md from the live index mirror | coordinator mirror | 0b2031978c -> 0456065323 |
 | v592 | 2026-12-03 04:40:16Z | Run memory curator, part 9 | proposals/dreamer__results.md | edit | mark merged (R35 applied 2026-12-03) | curator pass 2026-12-03 part 9 | 98f442886c -> 83618cf192 |
+| v593 | 2026-12-03 04:40:21Z | Run memory curator, part 9 | proposals/dreamer__threads.md | edit | mark merged (T15 applied 2026-12-03) | curator pass 2026-12-03 part 9 | 72e6692ee0 -> a5be092ddf |
