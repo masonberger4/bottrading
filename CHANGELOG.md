@@ -740,3 +740,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v734 | 2026-12-03 07:33:53Z | Run memory curator, part 12 | results.md | edit | cycle 62 groundwork: equivalence gate failed; back-adjusted stops | coordinator relay 2026-12-03 07:31 UTC (facts from loop part 20) | b57a2e27ed -> 7d6e2fcd96 |
 | v735 | 2026-12-03 07:33:55Z | Run memory curator, part 12 | data.md | edit | index CFD 2010-15 folder; back-adjusted futures caution | coordinator relay 2026-12-03 07:31 UTC (facts from loop part 20) | 3eb90c3f21 -> 650cb67244 |
 | v736 | 2026-12-03 07:33:56Z | Run memory curator, part 12 | decisions.md | edit | item 35 outcome: equivalence gate failed | coordinator relay 2026-12-03 07:31 UTC (facts from loop part 20) | 3e9bd0f846 -> 3b23534e2f |
+| v737 | 2026-12-03 07:33:56Z | Run memory curator, part 12 | status.md | edit | cycle 62 groundwork | coordinator relay 2026-12-03 07:31 UTC (facts from loop part 20) | 524519a06c -> 234f692c13 |
