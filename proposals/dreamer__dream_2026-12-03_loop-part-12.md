@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-03 04:18:41Z; target: dream_2026-12-03_loop-part-12.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPJJiLQjgfuZRYhY57Xeuxda; status: open -->
+<!-- proposal by dreamer at 2026-12-03 04:18:41Z; target: dream_2026-12-03_loop-part-12.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPJJiLQjgfuZRYhY57Xeuxda; status: closed (R33, L11, T12 applied 2026-12-03; F1 to F3 applied on the coordinator's word; F4, F5 are the coordinator's) -->
 # Dream report, on-resolve: "Run the strategy-improvement loop, part 12" (2026-12-03 04:24 UTC)
 Read: the whole thread except status cards (each message cut at 2,600 characters; none appeared cut).
 | ID | Priority | File | What | Uplift |
