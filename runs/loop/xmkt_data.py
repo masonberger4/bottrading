@@ -5,9 +5,9 @@ Source: HistData.com free ASCII 1-minute bars (bid quotes, no volume, no account
     python3 runs/loop/xmkt_data.py download [RAW_DIR]     # zips, about 3 seconds a file
     python3 runs/loop/xmkt_data.py build [RAW_DIR]        # one parquet a symbol in OUT, New York time
 
-Clock: HistData documents fixed EST (UTC-5, no daylight saving) for its files, but the index and dollar-index files
-this project checked before carry New York local time. `clock()` decides per symbol and year from the data: the last
-bar before the weekend is 16:59 if the stamps are New York local time all year, and 15:59 in summer if they are fixed EST.
+Clock: the stamps are New York local time, daylight saving included (not the fixed EST the site documents). Checked on
+the raw files 2016-22 before any score: the daily break of gold, silver, WTI and Brent, and the open and close of the
+European index CFDs, sit at the same clock minute in winter and in summer; EURUSD's week ends 16:59 all year.
 """
 from __future__ import annotations
 
@@ -74,31 +74,16 @@ def read_zip(path: Path) -> pd.DataFrame:
     return df[["open", "high", "low", "close"]]
 
 
-def clock(df: pd.DataFrame) -> str:
-    """'ny' or 'est' from the last bar before each weekend in June-August (see the module text)."""
-    d = df[(df.index.month >= 6) & (df.index.month <= 8) & (df.index.dayofweek == 4)]
-    if d.empty:
-        return "ny"
-    last = pd.Series(d.index, index=d.index).groupby(d.index.date).max()
-    hr = (last.dt.hour * 60 + last.dt.minute).median()
-    return "est" if hr < 16 * 60 + 30 else "ny"
-
-
 def build(raw: Path = RAW) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for sym in SYMS:
-        parts, clocks = [], {}
+        parts = []
         for y in YEARS:
             p = raw / f"{sym}_{y}.zip"
             if not p.exists():
                 continue
             df = read_zip(p)
-            ck = clocks[y] = clock(df)
-            if ck == "est":
-                idx = df.index.tz_localize("Etc/GMT+5").tz_convert("America/New_York")
-            else:
-                idx = df.index.tz_localize("America/New_York", ambiguous="NaT", nonexistent="NaT")
-            df.index = idx
+            df.index = df.index.tz_localize("America/New_York", ambiguous="NaT", nonexistent="NaT")
             parts.append(df[df.index.notna()])
         if not parts:
             print(sym, "no files", flush=True)
@@ -109,7 +94,7 @@ def build(raw: Path = RAW) -> None:
         df = df[~bad]
         df.astype(np.float64).to_parquet(OUT / f"{sym}_1min_hd.parquet")
         per_year = df.groupby(df.index.year).size().to_dict()
-        print(sym, len(df), "bars", str(df.index[0])[:16], "->", str(df.index[-1])[:16], "clock", clocks, "bars a year", per_year,
+        print(sym, len(df), "bars", str(df.index[0])[:16], "->", str(df.index[-1])[:16], "bars a year", per_year,
               "dropped", int(bad.sum()), flush=True)
 
 

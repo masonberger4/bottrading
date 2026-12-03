@@ -17,7 +17,7 @@
   "t_fail_below": 1.0
  },
  "pass_rule": "The idea HOLDS across markets only if the primary row meets all five: (1) net R above zero with t at least 2.0, every market's trades on one calendar date counted as one cluster; (2) it beats its mirrored trade at t 2.0; (3) net R positive in 2016-18 and in 2019-22 separately; (4) net R positive on at least 7 of the 11 markets and in at least 2 of the 3 groups; (5) net R positive at twice the costs. It DOES NOT HOLD if net R is zero or less or t is below 1.0. Anything between is inconclusive and is treated as not holding: no look is asked. A bar of t 2.0, not the ledger's 4.11, because this is one test written in advance, not a pick from many. If it holds, the runner reports to the coordinator, who decides on a look; the runner takes no look.",
- "power": "FILLED BEFORE SCORING from `xmkt_test.py --control` (standard errors only, no mean or sign).",
+ "power": "From `xmkt_test.py --control` (standard errors only) before scoring: primary row 188,204 trades on 1,783 dates and 11 markets, standard error 0.0116 R, so an edge of +0.023 R reaches t 2.0. H0203's +0.116 R on the futures would be t 10; a fifth of it would still be found. Well powered. Secondary rows reach t 2.0 at +0.020 to +0.058 R.",
  "rows": [
   {
    "role": "primary",
@@ -69,5 +69,6 @@
    "name": "energy only",
    "query": "type == 'chk' and stopv == 'vol' and group == 'energy'"
   }
- ]
+ ],
+ "dropped": "ETXEUR (Euro Stoxx 50): HistData has no file for 2020-22 and 2019 ends in February. Dropped before scoring; foreign indices = 6 markets. Clock: an automatic per-file clock guess was replaced before any score by New York local time for every file, from the daily-break check described in xmkt_data.py."
 }
