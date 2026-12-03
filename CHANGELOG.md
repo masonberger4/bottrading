@@ -674,3 +674,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v668 | 2026-12-03 06:28:14Z | Run memory curator, part 10 | threads.md | edit | runner part 17: cycle 56 look 3 failed (PR #258); part 18 being started | coordinator relay 2026-12-03 06:27 UTC | 47e902427a -> 2ac7ea4f10 |
 | v669 | 2026-12-03 06:28:15Z | Run memory curator, part 10 | status.md | edit | cycle 56: look 3 of 5 failed (PR #258) | PR #258 | dd8edc141d -> b2e99352fc |
 | v670 | 2026-12-03 06:33:23Z | Run memory curator, part 10 | results.md | edit | R47 corrected: PR #258 merged 06:29 UTC | PR #258 | 72a18b9085 -> 0ffa85c1ac |
+| v671 | 2026-12-03 06:33:25Z | Run memory curator, part 10 | threads.md | edit | runner part 18 id; curator part 10 hands over to part 11 | coordinator relay 2026-12-03 06:30 UTC | 2ac7ea4f10 -> 7a9123013c |
