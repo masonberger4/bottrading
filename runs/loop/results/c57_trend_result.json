@@ -1,0 +1,266 @@
+{
+ "batch": "c57_trend.json",
+ "rows": [
+  {
+   "name": "side = sign of the trailing 12-month (252-session) return, one trade a market-week, Monday 02:00 to Friday 15:59 [ICT-concept rule (higher-timeframe order flow as a trend sign), not an ICT model, no fidelity count]",
+   "role": "primary",
+   "query": "type == 'tr12'",
+   "trades": 2260,
+   "r_net": 0.0028,
+   "se": 0.0258,
+   "t": 0.11,
+   "r_gross": 0.0089,
+   "r_2x": -0.0033,
+   "r_ctl": -0.0149,
+   "diff": 0.0177,
+   "t_vs_ctl": 0.56,
+   "long": {
+    "trades": 1072,
+    "r_net": 0.0085,
+    "t": 0.26
+   },
+   "short": {
+    "trades": 1188,
+    "r_net": -0.0024,
+    "t": -0.07
+   },
+   "mkts_pos": "7/11",
+   "groups_pos": "1/3",
+   "yrs_pos": "3/4",
+   "usd_1k": 6280,
+   "win_share": 0.495,
+   "stop_pct_median": 1.933,
+   "cost_median": 0.0059,
+   "exits": {
+    "0": 1914,
+    "-1": 346
+   },
+   "by_market": {
+    "AUDUSD": 0.0026,
+    "BCOUSD": -0.0286,
+    "EURUSD": 0.0391,
+    "GBPUSD": 0.053,
+    "NZDUSD": 0.0345,
+    "USDCAD": -0.0851,
+    "USDCHF": 0.019,
+    "USDJPY": 0.0097,
+    "WTIUSD": -0.0129,
+    "XAGUSD": -0.0102,
+    "XAUUSD": 0.0092
+   },
+   "by_group": {
+    "energy": -0.0207,
+    "fx": 0.0104,
+    "metal": -0.0005
+   },
+   "by_year": {
+    "2019": 0.0115,
+    "2020": 0.03,
+    "2021": -0.0436,
+    "2022": 0.0129
+   },
+   "months": 48,
+   "dd_1k_weekly": -29999,
+   "weeks": 206,
+   "long_share": 0.474
+  },
+  {
+   "name": "PLACEBO: the 12-month sign from a year earlier [ICT-concept rule (higher-timeframe order flow as a trend sign), not an ICT model, no fidelity count]",
+   "role": "placebo",
+   "query": "type == 'tr12_stale'",
+   "trades": 2260,
+   "r_net": -0.0355,
+   "se": 0.0274,
+   "t": -1.3,
+   "r_gross": -0.0294,
+   "r_2x": -0.0416,
+   "r_ctl": 0.0067,
+   "diff": -0.0422,
+   "t_vs_ctl": -1.46,
+   "long": {
+    "trades": 1096,
+    "r_net": -0.0253,
+    "t": -0.74
+   },
+   "short": {
+    "trades": 1164,
+    "r_net": -0.0451,
+    "t": -1.33
+   },
+   "mkts_pos": "2/11",
+   "groups_pos": "0/3",
+   "yrs_pos": "1/4",
+   "usd_1k": -80287,
+   "win_share": 0.462,
+   "stop_pct_median": 1.933,
+   "cost_median": 0.0059,
+   "exits": {
+    "0": 1876,
+    "-1": 384
+   },
+   "by_market": {
+    "AUDUSD": -0.0473,
+    "BCOUSD": -0.0544,
+    "EURUSD": -0.0488,
+    "GBPUSD": -0.0525,
+    "NZDUSD": -0.0618,
+    "USDCAD": -0.0965,
+    "USDCHF": -0.0131,
+    "USDJPY": -0.0218,
+    "WTIUSD": 0.0167,
+    "XAGUSD": -0.0422,
+    "XAUUSD": 0.0305
+   },
+   "by_group": {
+    "energy": -0.0187,
+    "fx": -0.0488,
+    "metal": -0.006
+   },
+   "by_year": {
+    "2019": -0.0532,
+    "2020": 0.0576,
+    "2021": -0.0768,
+    "2022": -0.0689
+   },
+   "months": 48,
+   "dd_1k_weekly": -107620,
+   "weeks": 206,
+   "long_share": 0.485
+  },
+  {
+   "name": "the same with the trailing 6-month (126-session) return [ICT-concept rule (higher-timeframe order flow as a trend sign), not an ICT model, no fidelity count]",
+   "role": "secondary",
+   "query": "type == 'tr6'",
+   "trades": 2260,
+   "r_net": -0.0036,
+   "se": 0.021,
+   "t": -0.17,
+   "r_gross": 0.0025,
+   "r_2x": -0.0096,
+   "r_ctl": 0.0041,
+   "diff": -0.0077,
+   "t_vs_ctl": -0.31,
+   "long": {
+    "trades": 1099,
+    "r_net": 0.0036,
+    "t": 0.13
+   },
+   "short": {
+    "trades": 1161,
+    "r_net": -0.0103,
+    "t": -0.33
+   },
+   "mkts_pos": "5/11",
+   "groups_pos": "1/3",
+   "yrs_pos": "2/4",
+   "usd_1k": -8027,
+   "win_share": 0.487,
+   "stop_pct_median": 1.933,
+   "cost_median": 0.0059,
+   "exits": {
+    "0": 1909,
+    "-1": 351
+   },
+   "by_market": {
+    "AUDUSD": -0.0014,
+    "BCOUSD": -0.0139,
+    "EURUSD": 0.0314,
+    "GBPUSD": -0.0074,
+    "NZDUSD": -0.0329,
+    "USDCAD": -0.0494,
+    "USDCHF": 0.0086,
+    "USDJPY": -0.011,
+    "WTIUSD": 0.0079,
+    "XAGUSD": 0.0107,
+    "XAUUSD": 0.0182
+   },
+   "by_group": {
+    "energy": -0.003,
+    "fx": -0.0089,
+    "metal": 0.0145
+   },
+   "by_year": {
+    "2019": -0.0647,
+    "2020": 0.0293,
+    "2021": -0.0042,
+    "2022": 0.0253
+   },
+   "months": 48,
+   "dd_1k_weekly": -49297,
+   "weeks": 206,
+   "long_share": 0.486
+  },
+  {
+   "name": "the same with the trailing 3-month (63-session) return [ICT-concept rule (higher-timeframe order flow as a trend sign), not an ICT model, no fidelity count]",
+   "role": "secondary",
+   "query": "type == 'tr3'",
+   "trades": 2259,
+   "r_net": -0.0205,
+   "se": 0.0228,
+   "t": -0.9,
+   "r_gross": -0.0144,
+   "r_2x": -0.0266,
+   "r_ctl": -0.0056,
+   "diff": -0.0149,
+   "t_vs_ctl": -0.53,
+   "long": {
+    "trades": 1117,
+    "r_net": -0.0123,
+    "t": -0.42
+   },
+   "short": {
+    "trades": 1142,
+    "r_net": -0.0286,
+    "t": -0.9
+   },
+   "mkts_pos": "4/11",
+   "groups_pos": "0/3",
+   "yrs_pos": "1/4",
+   "usd_1k": -46332,
+   "win_share": 0.484,
+   "stop_pct_median": 1.934,
+   "cost_median": 0.0059,
+   "exits": {
+    "0": 1896,
+    "-1": 363
+   },
+   "by_market": {
+    "AUDUSD": -0.026,
+    "BCOUSD": -0.0433,
+    "EURUSD": 0.0031,
+    "GBPUSD": 0.0346,
+    "NZDUSD": -0.0676,
+    "USDCAD": -0.0718,
+    "USDCHF": -0.0509,
+    "USDJPY": 0.0532,
+    "WTIUSD": -0.0459,
+    "XAGUSD": -0.0662,
+    "XAUUSD": 0.0549
+   },
+   "by_group": {
+    "energy": -0.0446,
+    "fx": -0.0178,
+    "metal": -0.0058
+   },
+   "by_year": {
+    "2019": -0.0281,
+    "2020": 0.0096,
+    "2021": -0.0602,
+    "2022": -0.0037
+   },
+   "months": 48,
+   "dd_1k_weekly": -67179,
+   "weeks": 206,
+   "long_share": 0.494
+  }
+ ],
+ "verdict": "nothing",
+ "checks": [
+  "NOT MET: net R above zero with a month-clustered t of at least 2.0",
+  "NOT MET: beats the coin-flip side at the same entries at t 2.0",
+  "NOT MET: positive at twice the costs",
+  "NOT MET: positive on at least 7 markets and 2 groups",
+  "MET: positive in at least 3 of 4 years",
+  "MET: at least 0.03 R better than its placebo"
+ ]
+}

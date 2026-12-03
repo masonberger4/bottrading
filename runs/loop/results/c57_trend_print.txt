@@ -1,0 +1,12 @@
+primary   type == 'tr12'         n  2260 months 48 R +0.003 t +0.11 coin -0.015 vs coin t +0.56 L +0.009 S -0.002 mk 7/11 gr 1/3 yr 3/4 2x -0.003 $6,280 dd $-29,999
+placebo   type == 'tr12_stale'   n  2260 months 48 R -0.035 t -1.30 coin +0.007 vs coin t -1.46 L -0.025 S -0.045 mk 2/11 gr 0/3 yr 1/4 2x -0.042 $-80,287 dd $-107,620
+secondary type == 'tr6'          n  2260 months 48 R -0.004 t -0.17 coin +0.004 vs coin t -0.31 L +0.004 S -0.010 mk 5/11 gr 1/3 yr 2/4 2x -0.010 $-8,027 dd $-49,297
+secondary type == 'tr3'          n  2259 months 48 R -0.021 t -0.90 coin -0.006 vs coin t -0.53 L -0.012 S -0.029 mk 4/11 gr 0/3 yr 1/4 2x -0.027 $-46,332 dd $-67,179
+VERDICT (primary): nothing
+NOT MET: net R above zero with a month-clustered t of at least 2.0
+NOT MET: beats the coin-flip side at the same entries at t 2.0
+NOT MET: positive at twice the costs
+NOT MET: positive on at least 7 markets and 2 groups
+MET: positive in at least 3 of 4 years
+MET: at least 0.03 R better than its placebo
+wrote /home/user/bottrading/runs/loop/results/c57_trend_result.json
