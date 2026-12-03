@@ -434,3 +434,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v428 | 2026-12-03 02:03:05Z | Run memory curator, part 6 | status.md | edit | model-series reviews, new SMC video | PR #183; PR #184 | dbcdb48fed -> 7a0640255e |
 | v429 | 2026-12-03 02:03:06Z | Run memory curator, part 6 | proposals/dreamer__results.md | edit | mark merged (R18 applied 2026-12-03) | curator pass 2026-12-03 part 6 | e81d8ffe9b -> 1f5a7aead2 |
 | v430 | 2026-12-03 02:03:10Z | Run memory curator, part 6 | proposals/dreamer__dream_2026-12-03_review-ict-model-series.md | edit | mark closed (R18 applied 2026-12-03) | curator pass 2026-12-03 part 6 | 7ff7a56bdc -> dfa939ed0e |
+| v431 | 2026-12-03 02:03:11Z | Run memory curator, part 6 | INDEX.md | edit | re-save INDEX.md from the live index mirror | coordinator mirror | ec97068b32 -> 5c0eadc6ec |
