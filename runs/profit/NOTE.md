@@ -827,7 +827,7 @@ Reading it:
 - The edge is again the stale NAV: the identical rule on the ETFs made 0.92% (t 0.93).
 - Hold 90 was the best form on the judged years and the weakest here (alpha 0.91%, t 1.79). Had the rule been
   switched to hold 90 after the first run it would have looked worse now; the registered hold 30 stands.
-- All 13 scored years together: twelve winning years, one loser (2022, -5.6%). Still not a claim of profit: every
+- All 13 scored years together: eleven winning years, two losers (2018 -0.4%, 2022 -5.6%). Still not a claim of profit: every
   figure is on funds that exist today, the size is 3% to 4% a year over bills on money that cannot be levered, and
   the test that counts for a rule traded by hand through fund companies is whether the orders are accepted.
 
