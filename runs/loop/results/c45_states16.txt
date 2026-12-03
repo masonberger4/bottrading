@@ -1,0 +1,34 @@
+discovery: H0188 all 12436 trades, net +0.1567 R, t +3.56
+yield rising, bull, news day, SMT with the trade               n   214 days   54 net +0.170 R t +1.19 2x +0.150 $    36,456 dd $  -15,067 rest +0.156 t_vs_rest +0.09  (under 300: too small to judge)
+yield rising, bull, news day, no SMT with the trade            n  1026 days   79 net +0.109 R t +0.81 2x +0.088 $   112,043 dd $ -113,016 rest +0.161 t_vs_rest -0.37
+yield rising, bull, no news, SMT with the trade                n   329 days  111 net +0.348 R t +2.48 2x +0.327 $   114,609 dd $  -17,756 rest +0.152 t_vs_rest +1.36
+yield rising, bull, no news, no SMT with the trade             n  2828 days  181 net +0.145 R t +1.77 2x +0.124 $   411,222 dd $ -100,717 rest +0.160 t_vs_rest -0.15
+yield rising, bear, news day, SMT with the trade               n    17 days    8 net +0.867 R t +1.12 2x +0.846 $    14,747 dd $   -5,377 rest +0.149 t_vs_rest +0.93  (under 300: too small to judge)
+yield rising, bear, news day, no SMT with the trade            n   388 days   35 net -0.043 R t -0.17 2x -0.064 $   -16,769 dd $  -87,394 rest +0.163 t_vs_rest -0.80
+yield rising, bear, no news, SMT with the trade                n    55 days   29 net -0.295 R t -1.07 2x -0.317 $   -16,243 dd $  -26,107 rest +0.140 t_vs_rest -1.56  (under 300: too small to judge)
+yield rising, bear, no news, no SMT with the trade             n   916 days   77 net +0.387 R t +2.40 2x +0.366 $   354,103 dd $  -49,678 rest +0.138 t_vs_rest +1.49
+yield falling, bull, news day, SMT with the trade              n   225 days   61 net +0.286 R t +1.17 2x +0.261 $    64,288 dd $  -21,508 rest +0.154 t_vs_rest +0.54  (under 300: too small to judge)
+yield falling, bull, news day, no SMT with the trade           n  1619 days   94 net +0.192 R t +1.46 2x +0.167 $   310,310 dd $  -73,861 rest +0.151 t_vs_rest +0.29
+yield falling, bull, no news, SMT with the trade               n   425 days  118 net -0.072 R t -0.61 2x -0.096 $   -30,405 dd $  -56,833 rest +0.165 t_vs_rest -1.97
+yield falling, bull, no news, no SMT with the trade            n  3658 days  223 net +0.158 R t +1.94 2x +0.133 $   578,581 dd $ -114,592 rest +0.156 t_vs_rest +0.02
+yield falling, bear, news day, SMT with the trade              n    19 days    5 net -0.812 R t -5.52 2x -0.837 $   -15,421 dd $  -15,421 rest +0.156 t_vs_rest -6.18  (under 300: too small to judge)
+yield falling, bear, news day, no SMT with the trade           n   139 days   17 net -0.159 R t -0.55 2x -0.188 $   -22,130 dd $  -55,438 rest +0.142 t_vs_rest -1.02  (under 300: too small to judge)
+yield falling, bear, no news, SMT with the trade               n    72 days   16 net -0.086 R t -0.27 2x -0.115 $    -6,166 dd $  -24,001 rest +0.166 t_vs_rest -0.79  (under 300: too small to judge)
+yield falling, bear, no news, no SMT with the trade            n   506 days   45 net +0.118 R t +0.53 2x +0.089 $    59,609 dd $  -48,994 rest +0.158 t_vs_rest -0.18
+extra: H0188 all 11970 trades, net +0.0271 R, t +0.71
+yield rising, bull, news day, SMT with the trade               n   316 days   85 net -0.130 R t -1.13 2x -0.161 $   -41,137 dd $  -54,022 rest +0.031 t_vs_rest -1.36
+yield rising, bull, news day, no SMT with the trade            n  2090 days  140 net -0.182 R t -2.41 2x -0.212 $  -379,485 dd $ -400,778 rest +0.071 t_vs_rest -2.97
+yield rising, bull, no news, SMT with the trade                n   602 days  187 net +0.162 R t +1.78 2x +0.132 $    97,746 dd $  -26,315 rest +0.020 t_vs_rest +1.54
+yield rising, bull, no news, no SMT with the trade             n  4982 days  296 net +0.022 R t +0.47 2x -0.008 $   110,962 dd $ -107,116 rest +0.031 t_vs_rest -0.12
+yield rising, bear, news day, SMT with the trade               n     7 days    5 net -0.337 R t -0.76 2x -0.366 $    -2,360 dd $   -3,085 rest +0.001 t_vs_rest -0.77  (under 300: too small to judge)
+yield rising, bear, news day, no SMT with the trade            n    88 days   13 net -0.116 R t -0.28 2x -0.143 $   -10,220 dd $  -39,113 rest +0.037 t_vs_rest -0.37  (under 300: too small to judge)
+yield rising, bear, no news, SMT with the trade                n    15 days    7 net -0.508 R t -3.16 2x -0.539 $    -7,617 dd $   -7,617 rest +0.003 t_vs_rest -3.13  (under 300: too small to judge)
+yield rising, bear, no news, no SMT with the trade             n   153 days   14 net -0.021 R t -0.05 2x -0.051 $    -3,274 dd $  -65,884 rest +0.031 t_vs_rest -0.13  (under 300: too small to judge)
+yield falling, bull, news day, SMT with the trade              n    28 days    6 net +0.177 R t +0.55 2x +0.145 $     4,962 dd $   -2,685 rest +0.013 t_vs_rest +0.51  (under 300: too small to judge)
+yield falling, bull, news day, no SMT with the trade           n   123 days    9 net -0.481 R t -3.55 2x -0.513 $   -59,214 dd $  -59,214 rest +0.024 t_vs_rest -3.61  (under 300: too small to judge)
+yield falling, bull, no news, SMT with the trade               n    51 days   10 net -0.067 R t -0.37 2x -0.098 $    -3,397 dd $  -10,085 rest +0.046 t_vs_rest -0.61  (under 300: too small to judge)
+yield falling, bull, no news, no SMT with the trade            n   242 days   17 net +0.039 R t +0.34 2x +0.006 $     9,362 dd $  -18,283 rest +0.031 t_vs_rest +0.06  (under 300: too small to judge)
+yield falling, bear, news day, SMT with the trade              n     2 days    1 net -1.024 R t +0.00 2x -1.049 $    -2,049 dd $   -2,049 rest +0.138 t_vs_rest -19.47  (under 300: too small to judge)
+yield falling, bear, news day, no SMT with the trade           n    24 days    2 net +1.214 R t +9.16 2x +1.185 $    29,148 dd $   -1,034 rest +0.045 t_vs_rest +8.48  (under 300: too small to judge)
+yield falling, bear, no news, SMT with the trade               n      0
+yield falling, bear, no news, no SMT with the trade            n     9 days    1 net +1.212 R t +3070971134756125.00 2x +1.181 $    10,910 dd $        0 rest +0.053 t_vs_rest +31.38  (under 300: too small to judge)
