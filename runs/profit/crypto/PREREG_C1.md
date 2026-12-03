@@ -141,3 +141,30 @@ universe in equal dollars) is positive at twice the costs, (2) its Sharpe is at 
 and (3) the alpha against the control has t >= 2 on CHOOSE and SEALED together.
 Each rule passes or fails on its own line. The look is run once; no rule, cost, universe or sort length is changed
 after it. The look rows are counted (ids CL0001 on).
+
+## The look: readings, rows and one note (added 2026-12-03 with `look_c1.py`, pushed BEFORE the look was run)
+Written by the thread that runs the look. Nothing dated 2023 or later had been read when this was pushed, except the
+NAMES and first-listing DATES of the symbols in the sealed files and their date range (no price, volume or return).
+- Window: returns dated 2023-01-01..2026-10-31 (1,400 days, 3.84 years). The perpetual files run to 2026-11-30 and are
+  cut at 2026-10-31, the last day of the spot files.
+- Seam: `look_c1.py` builds CHOOSE and SEALED as one series with the functions `score_c1.py` used, and must reproduce
+  the committed CHOOSE days (`results/c1_daily.csv`) to 1e-10 before any sealed number is printed.
+- M1's line, as read: (1) mean daily net return at 30 bp a side above zero on the sealed days; (2) sealed Sharpe at
+  15 bp a side at least 0.5175 (half of 1.035); (3) the plain t of the daily mean over the CHOOSE and SEALED days
+  together at least 2.
+- T1's line, as read: (1) the alpha of T1 at twice its costs against the control at the control's standard costs, on
+  the sealed days, above zero (the stricter of the two readings; the other is printed as description); (2) sealed
+  Sharpe at 15 bp a side, in excess of bills, at least 0.62; (3) one regression over the CHOOSE and SEALED days together
+  at standard costs, plain t of the alpha at least 2 (the statistic that gave 2.91 on CHOOSE; Newey-West beside it).
+- Rows, all counted, ids CL0001 to CL0006: M1; M1 a day late; M1's long side minus bitcoin; M1 on perpetuals with
+  funding; T1; the control. The 7-, 21- and 28-day sorts are not read on the sealed years. Printed beside them: both at
+  40 bp a side (a small US account's fee), by year, dollars at $1k of daily risk with drawdown (sized on the window's
+  own swings, and sized on the CHOOSE swings), the sides of M1, correlations.
+- Note 4 (a type exclusion, from names and listing dates alone): from 2025-12 Binance lists perpetuals on gold, silver,
+  oil, shares, funds and private companies (XAU, TSLA, NVDA, SPY, OPENAI and others; 241 in all). They are not coins and
+  are excluded from the perpetual row by type, like the index perpetuals of Note 2. The rule: a perpetual first listed
+  on or after 2025-12-01 is excluded when its name is in the list in `look_c1.py` or when its name plus "B" is one of
+  the spot tokenised stocks already excluded. Nineteen late names could not be placed from the name alone; they stay
+  in as coins, and any that enters the universe is printed. No spot row is touched (the spot lists were complete), so
+  neither pass line depends on this note. CHOOSE is unchanged (the dry run checks that no CHOOSE perpetual is dropped).
+- The look is run once. `look_c1.py look` refuses to run when its result file exists.
