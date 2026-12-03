@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-03 05:19:58Z; target: dream_2026-12-03_fidelity-part-4.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmP75FPt1ijn5LU68arZXnQPe; status: open -->
+<!-- proposal by dreamer at 2026-12-03 05:19:58Z; target: dream_2026-12-03_fidelity-part-4.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmP75FPt1ijn5LU68arZXnQPe; status: closed (R41, L14 applied 2026-12-03; F1 pointers added to four results.md lines; F2 to F4 are the coordinator's) -->
 # Dream report, on-resolve: "Match our model to ICT's trades, part 4" (2026-12-03 05:24 UTC)
 | ID | Priority | File | What | Uplift |
 |---|---|---|---|---|

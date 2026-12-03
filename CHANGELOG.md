@@ -645,3 +645,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v639 | 2026-12-03 05:22:54Z | Run memory curator, part 9 | status.md | edit | fidelity part 4 (PRs #237, #238), cycle 47 unscored (PR #236) | PRs #237 #238 | bb1bb6856a -> 73893d9fd0 |
 | v640 | 2026-12-03 05:22:55Z | Run memory curator, part 9 | proposals/dreamer__results.md | edit | mark merged (R41 applied 2026-12-03) | curator pass 2026-12-03 part 9 | f7103b45fb -> 58b420670f |
 | v641 | 2026-12-03 05:23:00Z | Run memory curator, part 9 | proposals/dreamer__lessons.md | edit | mark merged (L14 applied 2026-12-03) | curator pass 2026-12-03 part 9 | 868cf9eacd -> e253d6debd |
+| v642 | 2026-12-03 05:23:02Z | Run memory curator, part 9 | proposals/dreamer__dream_2026-12-03_fidelity-part-4.md | edit | mark closed (R41, L14 applied 2026-12-03; F1 pointers added to four results.md lines; F2 to F4 are the coordinator's) | curator pass 2026-12-03 part 9 | a1e2ae476c -> 1a35062de7 |
