@@ -550,3 +550,31 @@ Batch `c18_vol.json` (written by the thread "Test a volatility regime filter" as
 Pass rule NOT met: no regime row is better than its base's other trades (t -1.0 to +1.2 against the 2 required). The
 bases made money in 2019-22 in calm and volatile stretches alike, so a volatility filter does not explain why they
 failed in 2016-18.
+
+## Cycle 19 (2026-12-02): relative volume as a layer on arrays and sweeps (table `volume`, D35)
+Batch `c19_volume.json` (written by the thread "Add volume events to the loop" as c18_volume, renumbered, unscored
+until this run): 16 run, 0 pass, 0 kept. N = 369, bar 3.82.
+
+| id | layer | trades | R after costs | t | vs the base's other trades (t) | mk | yr | $ at $1k |
+|---|---|---|---|---|---|---|---|---|
+| H0256 | 15m arrays, volume spike into the touch | 25,755 | -0.034 | -2.6 | -1.8 | 0/3 | 0/4 | -$880k |
+| H0257 | 15m arrays, quiet pullback | 30,208 | +0.005 | 0.4 | 1.7 | 2/3 | 2/4 | +$138k |
+| H0258 | 15m arrays, fresh adverse extreme with a climax bar | 16,885 | -0.040 | -2.0 | -1.4 | 0/3 | 1/4 | -$671k |
+| H0259 | 5m arrays, volume spike | 63,338 | -0.018 | -1.9 | -0.5 | 0/3 | 0/4 | -$1.12M |
+| H0260 | 5m arrays, quiet pullback | 90,337 | -0.022 | -2.9 | -1.5 | 0/3 | 0/4 | -$1.97M |
+| H0261 | 5m arrays, climax bar | 29,029 | -0.034 | -2.0 | -1.2 | 0/3 | 0/4 | -$996k |
+| H0262 | 60m arrays, volume spike | 9,332 | -0.047 | -2.3 | -1.2 | 1/3 | 1/4 | -$435k |
+| H0263 | 60m arrays, quiet pullback | 6,239 | -0.027 | -1.3 | -0.1 | 0/3 | 1/4 | -$166k |
+| H0264 | 15m arrays, fresh adverse extreme on falling volume | 10,745 | -0.029 | -1.4 | -0.8 | 0/3 | 1/4 | -$307k |
+| H0265 | 15m arrays, this market busier than the other two | 20,115 | -0.043 | -3.7 | -3.0 | 0/3 | 0/4 | -$871k |
+| H0266 | 15m arrays, this market quieter than the other two | 19,445 | -0.006 | -0.5 | 0.6 | 2/3 | 2/4 | -$118k |
+| H0267 | 15m arrays on a heavy-volume day | 68,106 | -0.026 | -3.3 | -2.2 | 0/3 | 0/4 | -$1.74M |
+| H0268 | PLACEBO yesterday's spike at the same minute | 22,020 | -0.011 | -0.9 | 0.1 | 2/3 | 0/4 | -$241k |
+| H0269 | sweeps with a climax bar | 2,158 | -0.049 | -1.5 | -0.2 | 1/3 | 1/4 | -$106k |
+| H0270 | sweeps with no volume | 2,195 | -0.025 | -0.7 | 0.6 | 0/3 | 1/4 | -$56k |
+| H0271 | sweeps on falling volume | 1,876 | -0.006 | -0.2 | 1.2 | 2/3 | 2/4 | -$11k |
+
+Pass rule NOT met by any row: nothing is positive after costs except the quiet 15m pullback at +0.005 R, and no volume
+condition beats its base's other trades at t 2. The one consistent pattern is negative: fading into an array is WORSE
+when volume is high (spike, busier market, heavy day: t against the rest -1.8 to -3.0). Avoiding high volume does not
+make the base profitable; it only loses less.

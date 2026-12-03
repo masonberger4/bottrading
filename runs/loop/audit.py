@@ -34,6 +34,8 @@ def _first_commit(path: Path, pattern: str | None = None) -> int | None:
     """Unix time of the first commit that added the file (or, with a pattern, that added a line matching it)."""
     args = ["log", "--format=%ct", "--reverse"] + (["-S", pattern] if pattern else ["--diff-filter=A"]) + ["--", str(path)]
     out = _git(*args).split()
+    if not out and not pattern:       # D38: a file renamed inside a merge commit has no "added" commit; use the first commit that touched this path
+        out = _git("log", "--format=%ct", "--reverse", "-m", "--first-parent", "--", str(path)).split()
     return int(out[0]) if out else None
 
 
