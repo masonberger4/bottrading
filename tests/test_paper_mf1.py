@@ -1,0 +1,142 @@
+"""Paper test of the bond-fund sleeve MF1: evening-by-evening orders equal the registered rule, the brokers' rules hold,
+the ledger holds no estimate and only grows."""
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "runs" / "paper_p1"))
+import paper_mf1 as MF  # noqa: E402
+
+NY = "America/New_York"
+CAL = MF.PP.nyse_days(pd.Timestamp("2025-06-02"), pd.Timestamp("2026-06-30"))
+FUNDS = pd.DataFrame({"group": ["HY", "HY", "LOAN", "MUNI", "MUNI", "EM"], "no_load": True},
+                     index=pd.Index(["A", "B", "C", "D", "E", "F"], name="sym"))
+RF = pd.Series(0.00015, index=CAL)
+FIRST = pd.Timestamp("2026-01-05")                              # the first evening of the test
+
+
+def _data(income: bool, seed=0):
+    """Slow-moving NAVs (so the signal flips a few times a year); with `income`, a dividend on each month's last day."""
+    rng = np.random.default_rng(seed)
+    nav, div = {}, {}
+    for k, s in enumerate(FUNDS.index):
+        drift = np.sin(np.arange(len(CAL)) / (18 + 5 * k)) * 0.0012
+        nav[s] = 10 * np.cumprod(1 + drift + rng.normal(0, 0.0008, len(CAL)))
+        d = np.zeros(len(CAL))
+        if income:
+            last = np.r_[CAL.to_period("M")[1:] != CAL.to_period("M")[:-1], True]
+            d[last] = 0.004 * nav[s][last]
+        div[s] = d
+    return pd.DataFrame(nav, index=CAL), pd.DataFrame(div, index=CAL)
+
+
+def _evenings(store, nav, div, days, skip=()):
+    for d in days:
+        if d in skip:
+            continue
+        MF.evening(store, nav[:d], div[:d], RF, FUNDS, d.tz_localize(NY) + pd.Timedelta(hours=18, minutes=40))
+
+
+def test_evening_orders_equal_the_registered_rule(tmp_path):
+    nav, div = _data(income=False)
+    days = CAL[(CAL >= FIRST) & (CAL <= "2026-06-26")]
+    _evenings(tmp_path, nav, div, days)
+    orders, runs = MF.read_orders(tmp_path), MF.read_runs(tmp_path)
+    assert len(runs) == len(days) and (orders["action"] == "SELL").sum() >= 3
+    assert (orders["fill_date"] > orders["decided_on"]).all()   # decided on NAVs to the day before the fill
+    assert runs["fill_date"].iloc[0] == CAL[CAL > FIRST][0]
+    ret, _ = MF.MT.returns_frame(nav, div)
+    first = runs["fill_date"].min()
+    want = MF.MT.wants(ret, RF, MF.L)
+    pos, _ = MF.MT.positions(want, MF.MT.live(ret), ((str(first.date()), "2100-01-01"),), 30, 30)
+    mine = MF.positions_from(orders, ret.index, ret.columns)
+    span = (ret.index >= first) & (ret.index <= days[-1])
+    assert (pos[span] == mine[span]).all().all()
+    c = MF.check_broker_rules(orders)
+    assert c["sales"] >= 3 and c["median_days_held"] > 30
+    fr = MF.frames(nav[:days[-1]], div[:days[-1]], days[-1])
+    assert MF.tracking(tmp_path, fr, RF)["differ"] == 0
+
+
+def test_broker_rules_are_enforced():
+    def log(rows):
+        return pd.DataFrame([dict(sym="A", action=a, fill_date=pd.Timestamp(d)) for a, d in rows])
+    MF.check_broker_rules(log([("BUY", "2026-01-05"), ("SELL", "2026-02-05"), ("BUY", "2026-03-09")]))
+    with pytest.raises(RuntimeError, match="holding rule"):     # a sale 30 days after the purchase is a round trip
+        MF.check_broker_rules(log([("BUY", "2026-01-05"), ("SELL", "2026-02-04")]))
+    with pytest.raises(RuntimeError, match="re-purchase rule"):
+        MF.check_broker_rules(log([("BUY", "2026-01-05"), ("SELL", "2026-02-10"), ("BUY", "2026-03-12")]))
+    with pytest.raises(RuntimeError):
+        MF.check_broker_rules(log([("BUY", "2026-01-05"), ("BUY", "2026-03-12")]))
+
+
+def test_one_run_a_fill_date_and_no_run_no_orders(tmp_path):
+    nav, div = _data(income=False)
+    days = CAL[(CAL >= FIRST) & (CAL <= "2026-03-31")]
+    skipped = days[10]
+    _evenings(tmp_path, nav, div, days, skip=(skipped,))
+    runs = MF.read_runs(tmp_path)
+    missed_fill = CAL[CAL > skipped][0]
+    assert missed_fill not in set(runs["fill_date"]) and missed_fill not in set(MF.read_orders(tmp_path)["fill_date"])
+    n = len(MF.read_orders(tmp_path))
+    d = days[-1]
+    MF.evening(tmp_path, nav[:d], div[:d], RF, FUNDS, d.tz_localize(NY) + pd.Timedelta(hours=21))   # a second run the same evening
+    assert len(MF.read_runs(tmp_path)) == len(runs) and len(MF.read_orders(tmp_path)) == n
+    with pytest.raises(RuntimeError, match="look ahead"):       # a NAV dated on the fill date must stop the run
+        nxt = CAL[CAL > d][0]
+        fresh = tmp_path / "fresh"
+        fresh.mkdir()
+        MF.write_orders(fresh, MF.frames(nav[:nxt], div[:nxt], nxt), RF, nxt.tz_localize(NY) + pd.Timedelta(hours=10))
+
+
+def test_income_estimate_and_late_navs(tmp_path):
+    nav, div = _data(income=True)
+    t = pd.Timestamp("2026-03-20")                              # mid-month: March's dividend is not posted yet
+    fr = MF.frames(nav[:t], div[:t], t)
+    full, _ = MF.MT.returns_frame(nav, div)                     # with hindsight
+    assert set(fr["kind"]) == {"accrual"}
+    gap_est = (fr["live"].loc[t] - full.loc[t]).abs().max()
+    gap_none = (fr["final"].loc[t] - full.loc[t]).abs().max()
+    assert gap_est < 0.25 * gap_none                            # the estimate recovers most of the day's accrued income
+    assert t not in MF.final_days(fr, t) and pd.Timestamp("2026-02-27") in MF.final_days(fr, t)
+    late = nav[:t].copy()
+    late.loc[t, "A"] = np.nan                                   # A's NAV of today is not out yet
+    fr2 = MF.frames(late, div[:t], t)
+    assert fr2["late"] == ["A"] and not fr2["missing"] and np.isfinite(fr2["live"].loc[t, "A"])
+    none = nav[:CAL[CAL < t][-1]]                               # no fund has today's NAV: the evening still knows the date
+    text = MF.evening(tmp_path, none, div[:t], RF, FUNDS, t.tz_localize(NY) + pd.Timedelta(hours=18, minutes=40))
+    assert "NOT OUT YET (6 of 6 late)" in text and not len(MF.read_runs(tmp_path))      # it waits, and writes nothing
+    nxt = CAL[CAL > t][0]
+    text = MF.evening(tmp_path, none, div[:t], RF, FUNDS, nxt.tz_localize(NY) + pd.Timedelta(hours=8, minutes=30))
+    assert "Late NAVs at that run: 6" in text and len(MF.read_runs(tmp_path)) == 1     # the morning run decides on what is known
+    drop = div.copy() * 0
+    assert MF.estimate(nav["A"], drop["A"], CAL).equals(drop["A"])
+
+
+def test_ledger_has_no_estimate_and_only_grows(tmp_path):
+    nav, div = _data(income=True)
+    days = CAL[(CAL >= FIRST) & (CAL <= "2026-04-15")]
+    _evenings(tmp_path, nav, div, days[:-20])
+    a = pd.read_csv(tmp_path / "mf1_daily.csv", parse_dates=["date"])
+    assert a["date"].max() <= pd.Timestamp("2026-02-27")        # March days wait for March's dividend
+    _evenings(tmp_path, nav, div, days[-20:])
+    b = pd.read_csv(tmp_path / "mf1_daily.csv", parse_dates=["date"])
+    pd.testing.assert_frame_equal(b.iloc[:len(a)], a)
+    assert b["date"].max() == pd.Timestamp("2026-03-31") and b["date"].is_monotonic_increasing and b["date"].is_unique
+    first = MF.read_runs(tmp_path)["fill_date"].min()
+    assert b["date"].min() == CAL[CAL > first][0]               # the day after the first fill is the first that earns
+    ret, _ = MF.MT.returns_frame(nav, div)                      # the registered return, with hindsight
+    reg = MF.book(MF.read_orders(tmp_path), ret, RF, FUNDS)
+    assert np.allclose(b.set_index("date")["ALL"], reg.loc[b["date"], "ALL"])
+    assert np.allclose(b["usd"], b["ALL"] * MF.CAPITAL_1K)
+
+
+def test_no_broker_code():
+    for f in ("paper_mf1.py", "run_all.py"):
+        text = (ROOT / "runs" / "paper_p1" / f).read_text().lower()
+        for word in ("schwab_broker", "place_order", "submit("):
+            assert word not in text

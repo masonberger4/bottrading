@@ -14,12 +14,17 @@ order is ever sent, there is no broker code in this folder.
   years Sharpe 0.92, $14.5k a year at $1k risk a day, drawdown $19.6k; not confirmed in its basket, sealed years unread.
 Backtests: choosing years Sharpe 1.24; sealed 2014-18 Sharpe 0.69, about $11k a year at $1k risk a day, drawdown $32k.
 
-**How it runs.** In the cloud, once each weekday after the close. No laptop, no paid data, and nothing of the Silver
+- Apart from both, added 2026-12-03 on the coordinator's ruling after the lane's 2014-18 look passed: the bond-fund trend
+  sleeve MF1 (`runs/profit/PREREG_MF1.md`, row 13), the 27 no-load funds bought and sold at NAV on a 21-day trend, held
+  more than 30 days, no re-purchase for 30. Registered: 3.32% a year over bills on unlevered money, monthly Sharpe 0.91
+  (1.20 on 2014-18). Its paper rules are `PREREG_PAPER_MF1.md`, written before its first order; code `paper_mf1.py`.
+
+**How it runs.** In the cloud, once each weekday evening (after 18:00 New York, when the funds' NAVs are out). No laptop, no paid data, and nothing of the Silver
 Bullet paper bot is touched (that bot reads SPY bars from Schwab, which has no futures history, so its feed could not be
 reused; the futures bars are free Yahoo 1-minute bars through `runs/paper_h0080/feed.py`).
 
     pip install pandas pyarrow requests
-    python3 runs/paper_p1/paper_p1.py
+    python3 runs/paper_p1/run_all.py        # every sleeve; paper_p1.py and paper_mf1.py run their own part alone
 
 | output in `/mnt/project-files/mentorship/paper_p1/` | what |
 |---|---|
@@ -30,6 +35,9 @@ reused; the futures bars are free Yahoo 1-minute bars through `runs/paper_h0080/
 | `s1_days.csv` | one row a market a day: net, gross, cost, fills, leverage, net at micro costs, minutes of bars |
 | `s2_book.csv` | the ETF weights held each month |
 | `raw/`, `daily/` | the stored 1-minute futures bars per contract and the paper's own copy of the daily ETF files |
+| `mf1/orders.csv`, `mf1/runs.csv` | bond funds: every order with the time it was written, and one row an evening run (only grow) |
+| `mf1/mf1_daily.csv` | bond funds: one row a FINAL day (group and basket return over bills, funds held, $); runs up to a month behind |
+| `mf1/raw/` | the paper's own copy of the 27 funds' NAV files |
 
 **Checks done (2026-12-03).**
 - The rules are imported from `runs/profit`, not copied. The decision log is rebuilt by `trace`, and every day the run

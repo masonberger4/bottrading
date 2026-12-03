@@ -23,7 +23,8 @@ about running it day by day.
 4. Positions and the two clocks (last purchase, last sale) come from the paper's own order log, never from a replay.
 5. No run, no orders: if an evening run is missed, nothing is ordered for the next day and positions stand.
 6. A fund whose NAV of the day is not yet on Yahoo at the run is decided on its last NAV (the registered "the last NAV
-   stands"). The count of such late NAVs is reported.
+   stands"). The count of such late NAVs is reported. While more than half of the 27 are late the evening run writes
+   nothing and is run again later; from 08:00 on the fill day it decides on what is known.
 
 ## Day one
 The book starts flat with clean clocks (the registered "each open period starts flat"). The first orders are written
