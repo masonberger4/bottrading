@@ -672,3 +672,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v666 | 2026-12-03 06:28:10Z | Run memory curator, part 10 | results.md | edit | R47 loop cycle 56 (D77, PR #258): holdout look 3 of 5 fails on 2016-18, pd_close retired both ways; N = 1,407; R46 corrected, PR #256 merged 06:20 UTC | PRs #258 #256 | f5a85ea705 -> 72a18b9085 |
 | v667 | 2026-12-03 06:28:13Z | Run memory curator, part 10 | decisions.md | edit | item 30: result of look 3 of 5 added (failed 2016-18) | PR #258 | c7376b7cdb -> ea35014bbf |
 | v668 | 2026-12-03 06:28:14Z | Run memory curator, part 10 | threads.md | edit | runner part 17: cycle 56 look 3 failed (PR #258); part 18 being started | coordinator relay 2026-12-03 06:27 UTC | 47e902427a -> 2ac7ea4f10 |
+| v669 | 2026-12-03 06:28:15Z | Run memory curator, part 10 | status.md | edit | cycle 56: look 3 of 5 failed (PR #258) | PR #258 | dd8edc141d -> b2e99352fc |
