@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-03 02:19:26Z; target: dream_2026-12-03_model-review-2025-lectures.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPFu9CA1EuT7GrFrd9ETkd75; status: open -->
+<!-- proposal by dreamer at 2026-12-03 02:19:26Z; target: dream_2026-12-03_model-review-2025-lectures.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPFu9CA1EuT7GrFrd9ETkd75; status: closed (R26 applied 2026-12-03) -->
 # Dream report, on-resolve: "Review 2025 Lectures model design" (2026-12-03 02:20 UTC)
 | ID | Priority | File | What | Uplift |
 |---|---|---|---|---|
