@@ -458,3 +458,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v452 | 2026-12-03 02:10:30Z | dreamer | proposals/dreamer__results.md | proposal | R21 2022 second pass part 1 (unchanged) plus R22 2024 Mentorship model review (PR #191) | cmsg_01FAHERC1Lsrg2bYtrKuRHmPNmbxYqm4vtJEGEyXYQFuKz | 3ffc392956 -> 3f4ba5fa7b |
 | v453 | 2026-12-03 02:10:35Z | dreamer | proposals/dreamer__dream_2026-12-03_model-review-2024.md | proposal | On-resolve dream report | cmsg_01FAHERC1Lsrg2bYtrKuRHmPNmbxYqm4vtJEGEyXYQFuKz | ABSENT -> 35abaa75d9 |
 | v454 | 2026-12-03 02:11:06Z | Run memory curator, part 6 | results.md | edit | R21 2022 Mentorship second pass part 1; R22 2024 Mentorship model review | PR #189; PR #191 | f71985082b -> 0427a73c41 |
+| v455 | 2026-12-03 02:11:08Z | Run memory curator, part 6 | threads.md | edit | T8 reviewer row keyed on the newest part N (part 3 since 02:05 UTC) | dreamer T8 | edff4d3698 -> 9e2a2afb64 |
