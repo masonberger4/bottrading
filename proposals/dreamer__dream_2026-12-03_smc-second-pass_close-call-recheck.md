@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-03 02:23:44Z; target: dream_2026-12-03_smc-second-pass_close-call-recheck.md; reason: On-resolve dream report (two threads); link: cmsg_01FAHERC1Lsrg2bYtrKuRHmP13KrFvKGwd3vHfHkUTfKyZ; status: open -->
+<!-- proposal by dreamer at 2026-12-03 02:23:44Z; target: dream_2026-12-03_smc-second-pass_close-call-recheck.md; reason: On-resolve dream report (two threads); link: cmsg_01FAHERC1Lsrg2bYtrKuRHmP13KrFvKGwd3vHfHkUTfKyZ; status: closed (R28, R29, D7 applied 2026-12-03) -->
 # Dream report, on-resolve: "Finish the 2026 SMC review" and "Recheck close-call rule defaults" (2026-12-03 02:27 UTC)
 | ID | Priority | File | What | Uplift |
 |---|---|---|---|---|

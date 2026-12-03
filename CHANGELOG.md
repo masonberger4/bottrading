@@ -510,3 +510,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v504 | 2026-12-03 02:25:11Z | Run memory curator, part 7 | status.md | edit | 2026 SMC second pass; close-call recheck | PRs #204, #205 | 775835ded8 -> 98ebb94d3b |
 | v505 | 2026-12-03 02:25:12Z | Run memory curator, part 7 | proposals/dreamer__results.md | edit | mark merged (R28, R29 applied 2026-12-03; R27 was already applied) | curator pass 2026-12-03 part 7 | d129fbfb3c -> fe2827adf9 |
 | v506 | 2026-12-03 02:25:16Z | Run memory curator, part 7 | proposals/dreamer__decisions.md | edit | mark merged (D7 applied 2026-12-03 on the coordinator's approval under AUTONOMY) | curator pass 2026-12-03 part 7 | 1932fe2ee6 -> 23c711690f |
+| v507 | 2026-12-03 02:25:17Z | Run memory curator, part 7 | proposals/dreamer__dream_2026-12-03_smc-second-pass_close-call-recheck.md | edit | mark closed (R28, R29, D7 applied 2026-12-03) | curator pass 2026-12-03 part 7 | e23f884765 -> a41e50d199 |
