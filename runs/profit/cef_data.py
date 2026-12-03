@@ -186,7 +186,7 @@ def rescue() -> None:
         px = _chart(r["ticker"])
         if nav is None or px is None:
             continue
-        j = pd.concat([px[1]["close"], nav[1]["close"]], axis=1, keys=["p", "n"]).dropna()
+        j = pd.concat([px[1]["close"], nav[1]["close"]], axis=1, keys=["p", "n"], sort=True).dropna()
         if len(j) < 250:
             continue
         med = float((j["p"] / j["n"] - 1).abs().median())
@@ -199,6 +199,68 @@ def rescue() -> None:
                                     f"split_px={px[0]['n_split']}")
             print(f"rescued {r['ticker']}: {r['px_name']} = {r['nav_name']}")
     log.to_csv(MISSES, index=False)
+    _funds_file()
+
+
+# Name audit of 2026-12-03, done by reading the two names of every pattern-guessed, rescued and mismatched pair, before
+# any return was read. REJECT: a sibling fund's NAV symbol or not a fund. ACCEPT: the same fund under an old name
+# (three-letter tickers, where the NAV symbol is not a guess; bond funds fail the co-movement rescue because their
+# NAVs barely move). REPROBE: four- and two-letter tickers, best name match among the candidates, at least 0.8.
+REJECT = ("BMEZ", "BSTZ", "ECAT", "FT", "RFMZ", "RMMZ", "PRT")
+ACCEPT = {"CLM": "XCLMX", "DHY": "XDHYX", "DMO": "XDMOX", "HQH": "XHQHX", "MIN": "XMINX", "MMT": "XMMTX",
+          "NCA": "XNCAX", "NNY": "XNNYX", "SRV": "XSRVX", "RSF": "XRSFX", "HFRO": "XHFOX"}
+REPROBE = ("BMEZ", "BSTZ", "FT", "RFMZ", "RMMZ", "GBAB", "CCIF", "SABA")   # ECAT: only its sibling BCAT answers
+
+
+def _jaccard(a: str, b: str) -> float:
+    x, y = _tokens(a), _tokens(b)
+    return len(x & y) / len(x | y) if x and y else 0.0
+
+
+def audit() -> None:
+    log = pd.read_csv(MISSES).drop_duplicates("ticker", keep="last").set_index("ticker")
+    names = {r["symbol"]: r["name"] for r in json.loads(LISTED.read_text())}
+    for t in REJECT:
+        if t in log.index and str(log.loc[t, "result"]).startswith("ok"):
+            log.loc[t, "result"] = "rejected by the name audit"
+            for f in (RAW_NAV / f"{t}.csv", RAW_PX / f"{t}.csv"):
+                f.unlink(missing_ok=True)
+    for t, c in ACCEPT.items():
+        time.sleep(SLEEP)
+        nav = _chart(c)
+        time.sleep(SLEEP)
+        px = _chart(t)
+        if nav is None or px is None:
+            continue
+        nav[1].to_csv(RAW_NAV / f"{t}.csv")
+        px[1].to_csv(RAW_PX / f"{t}.csv")
+        log.loc[t, ["nav_symbol", "result", "px_name", "nav_name"]] = [
+            c, f"ok (name audit) div_nav={nav[0]['n_div']} div_px={px[0]['n_div']} split_px={px[0]['n_split']}",
+            px[0]["name"], nav[0]["name"]]
+    for t in REPROBE:
+        cands = ([f"X{t}{c}X" for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"] if len(t) == 2 else
+                 list(dict.fromkeys([f"X{t[:3]}X", f"X{t[1:]}X", f"X{t[0]}{t[2:]}X", f"X{t[:2]}{t[3]}X"])))
+        time.sleep(SLEEP)
+        px = _chart(t)
+        best = (0.0, None, None)
+        for c in cands:
+            time.sleep(SLEEP)
+            got = _chart(c)
+            if got is None or got[0]["type"] != "MUTUALFUND" or px is None:
+                continue
+            j = max(_jaccard(px[0]["name"], got[0]["name"]), _jaccard(names.get(t, ""), got[0]["name"]))
+            if j > best[0]:
+                best = (j, c, got)
+        if best[0] >= 0.8:
+            best[2][1].to_csv(RAW_NAV / f"{t}.csv")
+            px[1].to_csv(RAW_PX / f"{t}.csv")
+            log.loc[t, ["nav_symbol", "result", "px_name", "nav_name"]] = [
+                best[1], f"ok (name audit, best match) div_nav={best[2][0]['n_div']} div_px={px[0]['n_div']} "
+                         f"split_px={px[0]['n_split']}", px[0]["name"], best[2][0]["name"]]
+            print(f"{t}: {best[1]} {best[2][0]['name']}")
+        else:
+            print(f"{t}: no NAV symbol found")
+    log.reset_index().to_csv(MISSES, index=False)
     _funds_file()
 
 
@@ -232,16 +294,16 @@ def panel() -> dict:
     ts = tickers()
     px = {t: _raw(t, "px") for t in ts}
     nav = {t: _raw(t, "nav") for t in ts}
-    out = {"px": pd.concat({t: px[t]["close"] for t in ts}, axis=1),
-           "px_adj": pd.concat({t: px[t]["adjclose"] for t in ts}, axis=1),
-           "high": pd.concat({t: px[t]["high"] for t in ts}, axis=1),
-           "low": pd.concat({t: px[t]["low"] for t in ts}, axis=1),
-           "dvol": pd.concat({t: px[t]["close"] * px[t]["volume"] for t in ts}, axis=1),
-           "div": pd.concat({t: px[t]["div"] for t in ts}, axis=1),
-           "split": pd.concat({t: px[t]["split"] for t in ts}, axis=1),
-           "nav_split": pd.concat({t: nav[t]["split"] for t in ts}, axis=1),
-           "nav": pd.concat({t: nav[t]["close"] for t in ts}, axis=1),
-           "nav_adj": pd.concat({t: nav[t]["adjclose"] for t in ts}, axis=1)}
+    out = {"px": pd.concat({t: px[t]["close"] for t in ts}, axis=1, sort=True),
+           "px_adj": pd.concat({t: px[t]["adjclose"] for t in ts}, axis=1, sort=True),
+           "high": pd.concat({t: px[t]["high"] for t in ts}, axis=1, sort=True),
+           "low": pd.concat({t: px[t]["low"] for t in ts}, axis=1, sort=True),
+           "dvol": pd.concat({t: px[t]["close"] * px[t]["volume"] for t in ts}, axis=1, sort=True),
+           "div": pd.concat({t: px[t]["div"] for t in ts}, axis=1, sort=True),
+           "split": pd.concat({t: px[t]["split"] for t in ts}, axis=1, sort=True),
+           "nav_split": pd.concat({t: nav[t]["split"] for t in ts}, axis=1, sort=True),
+           "nav": pd.concat({t: nav[t]["close"] for t in ts}, axis=1, sort=True),
+           "nav_adj": pd.concat({t: nav[t]["adjclose"] for t in ts}, axis=1, sort=True)}
     days = dd._raw("SPY").index                                            # the exchange calendar
     return {k: v.reindex(days[days >= "1990-01-01"]) for k, v in out.items()}
 
@@ -288,6 +350,23 @@ def returns(p: dict | None = None) -> pd.DataFrame:
     return dd.guard(r[dd.in_choose(r.index)])
 
 
+def check_splits() -> None:
+    """Data check, two numbers a convention: the median size of the one-day change of the discount on split days,
+    with Yahoo's closes as given and with the split adjustment taken back out (the lower one is the right reading)."""
+    p = panel()
+    f_px, f_nav = future_split_factor(p["split"]), future_split_factor(p["nav_split"])
+    for label, d in (("closes as Yahoo gives them", p["px"] / p["nav"] - 1),
+                     ("split adjustment taken back out", (p["px"] * f_px) / (p["nav"] * f_nav) - 1)):
+        j = d.diff().abs()
+        v = j.to_numpy()
+        on_px = v[(p["split"] > 0).to_numpy() & ~(p["nav_split"] > 0).to_numpy()]
+        on_both = v[(p["split"] > 0).to_numpy() & (p["nav_split"] > 0).to_numpy()]
+        on_px, on_both = on_px[~np.isnan(on_px)], on_both[~np.isnan(on_both)]
+        print(f"{label}: split days in the price file only {len(on_px)}, median jump {np.median(on_px) * 100:.2f} "
+              f"points; in both files {len(on_both)}, median jump {np.median(on_both) * 100:.2f} points; "
+              f"any day {np.nanmedian(v) * 100:.2f} points")
+
+
 def check() -> None:
     """Counts and dates only."""
     ts = tickers()
@@ -309,4 +388,5 @@ if __name__ == "__main__":
     if sys.argv[1] == "probe":
         probe(*[int(a) for a in sys.argv[2:4]])
     else:
-        {"listed": listed, "rescue": rescue, "prices": prices, "check": check}[sys.argv[1]]()
+        {"listed": listed, "rescue": rescue, "prices": prices, "check": check, "check_splits": check_splits,
+         "audit": audit}[sys.argv[1]]()

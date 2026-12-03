@@ -97,7 +97,8 @@ def build(inp: dict, ret: pd.DataFrame, etf_all: pd.DataFrame, etf_x: pd.DataFra
     held = {k: CF.hold(books[k], sides, months, ret) for k in books}
     rf = rf_all.reindex(ret.index)
     hd = {(k, m): CF.hedged(held[k], beta[k], months, etf_x, rf, m) for k in beta for m in (1.0, 2.0)}
-    return dict(months=months, tables=tables, books=books, beta=beta, held=held, hedged=hd, rf=rf)
+    hd0 = {k: CF.hedged(held[k], beta[k], months, etf_x, rf, 0.0) for k in ("L5", "Z5", "C5", "C1", "ALL")}
+    return dict(months=months, tables=tables, books=books, beta=beta, held=held, hedged=hd, hedged_gross=hd0, rf=rf)
 
 
 def rows_of(b: dict) -> list:
@@ -188,6 +189,9 @@ def main(dry: bool = False) -> None:
     sd = float(j.std(ddof=1))
     money = dict(long_capital_for_1k_a_day=round(1000.0 / sd), pct_a_year_on_long_capital=rows[6]["ann_ret_pct"],
                  vol_pct_a_year=rows[6]["ann_vol_pct"], usd_a_year_on_25k=round(rows[6]["ann_ret_pct"] / 100 * 25000),
+                 before_costs={k: dict(sharpe=PF.stats(x)["sharpe"], t=PF.stats(x)["t"], pct_a_year=PF.stats(x)["ann_ret_pct"])
+                               for k, x in b["hedged_gross"].items()},
+                 costs_pct_a_year=round(float((b["hedged_gross"]["C5"].mean() - j.mean()) * 252 * 100), 2),
                  by_year_usd_1k_day={int(y): round(float(x.sum() / sd * 1000)) for y, x in j.groupby(j.index.year)})
     if dry:
         print("DRY RUN ON RANDOM RETURNS (nothing written)")
