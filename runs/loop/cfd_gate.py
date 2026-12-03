@@ -225,7 +225,8 @@ def gate(which: str = "overlap") -> None:
         a1 = TOL["count_lo"] <= ratio <= TOL["count_hi"]
         tol = pd.Timedelta(minutes=TOL["match_minutes"])
         key = ["dir", "type"]
-        fs, cs = f.sort_values("ts")[["ts", *key]], c.sort_values("ts")[["ts", *key]]
+        fs, cs = f.sort_values("ts")[["ts", *key]].copy(), c.sort_values("ts")[["ts", *key]].copy()
+        fs["ts"], cs["ts"] = fs["ts"].astype("datetime64[ns, America/New_York]"), cs["ts"].astype("datetime64[ns, America/New_York]")   # one time unit for merge_asof
         cs2, fs2 = cs.assign(ts_c=cs["ts"]), fs.assign(ts_f=fs["ts"])
         mf = pd.merge_asof(fs, cs2, on="ts", by=key, tolerance=tol, direction="nearest")["ts_c"].notna().mean()
         mc = pd.merge_asof(cs, fs2, on="ts", by=key, tolerance=tol, direction="nearest")["ts_f"].notna().mean()
