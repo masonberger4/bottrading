@@ -32,3 +32,8 @@ again to choose), `results/p6_*`. S4 is not shown before 1990 in the US and not 
 
 Counts: registry 52 scored rows (PR0001-PR0052; P6 added 13). Before P6: registry 39 scored rows (PR0001-PR0039) plus 9 look rows (PL0001-PL0009, 2014-18). Shared count 1,487 before P6 and the options thread, 1,511 after both. Loop ledger N unchanged at 1,422 (bar 4.14).
 Confirmatory rules used: 4 of 5 (P passed; Q of P2 not confirmed). Looks: 4 of 5 used (look 4 = P1 on 2014-18, passed). 2023-26 untouched.
+
+P7 (2026-12-03, the options screen; filed as P6 at 1303e79 and renamed): `PREREG_P7.md`; `cboe_idx.py` (Cboe's free option-strategy index and VIX-family files and their
+loader; raw files at /mnt/project-files/mentorship/data/cboe_idx/raw/), `s10_optidx.py` (S10: an option index held
+against a beta-sized short SPY; the put overlay; the VIX term-structure timing), `portfolio_p7.py` (scores once; do
+not run again to choose), `results/p7_*`, rows PO0001-PO0011. Not a lead; closed on these data.
