@@ -453,3 +453,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v447 | 2026-12-03 02:09:12Z | Run memory curator, part 6 | ACL.json | edit | curator hands over to part 7; closed curators removed (digest item 20) | handoff_curator_2026-12-03b.md | 0420c97221 -> aa998c350a |
 | v448 | 2026-12-03 02:09:15Z | Run memory curator, part 6 | threads.md | edit | curator hands over to part 7 | handoff_curator_2026-12-03b.md | 10ace5e8b9 -> edff4d3698 |
 | v449 | 2026-12-03 02:09:36Z | dreamer | proposals/dreamer__results.md | proposal | R21 2022 Mentorship review, second pass part 1 (PR #189) | cmsg_01FAHERC1Lsrg2bYtrKuRHmPBh6qCZL8cayyL6vYnHf9tb | 49e457fed0 -> 3ffc392956 |
+| v450 | 2026-12-03 02:09:42Z | dreamer | proposals/dreamer__threads.md | proposal | T8 loop reviewer is part 3 (2026-12-03 02:05 UTC) | cmsg_01FAHERC1Lsrg2bYtrKuRHmPGB7CgCPFpDHyKyihVA3T7B | 8c1f8bd170 -> 9133ae6ac5 |
