@@ -1,0 +1,69 @@
+{
+ "cycle": 52,
+ "stage": 2,
+ "table": "side",
+ "design": "D73",
+ "plant_share": 0.75,
+ "label": "ICT-concept rule, not an ICT model, no fidelity count (coordinator D72, 2026-12-03 05:54 UTC, on Mase's 05:53 'keep the work moving, find an edge').",
+ "written": "2026-12-03 05:58 UTC, before any mean or sign of any real row on this table was seen (seen: side.py's row counts, gate 0 on the coin-flip control rows: planted found at share 0.5 and 0.75, random flat at t -1.5). Rows 2019-22 / days: pd_untaken 1,957 / 805; pd2_untaken 2,366 / 918; pd_near 977 / 476; asia_raid 2,351 / 900; org_fill 2,988 / 1,001; d3 2,994 / 1,001; pd20_disc 3,000 / 1,001; pd_close 1,860 / 799.",
+ "what": "The side question alone, since every entry model stopped at the side (cycles 46-49): one trade a market-day and rule at the 09:30 open, direction fixed from bars before 09:30 (side.py docstring), stop 0.5% of price, no target, flat 15:59 (r_a; costs about 0.01 R). Control = the same trade with the side by coin flip (the ledger's random control); the primary also has a shifted-level placebo. No entry pattern, so a row that works is a direction rule to put in front of existing entry tables, not a strategy by itself.",
+ "pass_rule": "EIGHT counted rows (N + 8; D72 rules tried so far: 8). ONE primary: row 1, pd_untaken. It is a gate 1 pass only by the ledger's usual bar. It is called 'small, a usable side rule' only if ALL hold: net R above zero with a day-clustered t of 2 or more; positive at twice the costs; positive on 3/3 markets and at least 3/4 years; beats the coin-flip control at t 2 (t_vs_ctrl); and at least 0.05 R better than its placebo (row 2, the levels of the session before yesterday). Otherwise 'nothing'. Rows 2 to 8 can pass nothing by themselves. Any of rows 3 to 8 that meets the same conditions without the placebo clause is reported as a LEAD: it gets one pre-registered follow-up with its own placebo before anything else. A row with t at or below -2 is reported as 'the opposite side leads'; its mirror is selected after the fact and may only be pre-registered as one new counted row whose test is 2016-18 (a look the coordinator must approve). No slicing by market, year, weekday or distance unless a row is 'small' or a lead, and then each slice is a counted try. Chosen on 2019-22 only; 2016-18 and 2023-26 rows exist in the table as in every loop table and are not read.",
+ "hypotheses": [
+  {
+   "name": "overnight ran one side of yesterday's range: 09:30 toward the untaken side, held to the close [ICT-concept rule, not an ICT model, no fidelity count]",
+   "source": "liquidity draw: after one side's stops are run the other side is the draw (ICT's internal / external liquidity language, used as a building block)",
+   "parent": "",
+   "query": "type == 'pd_untaken'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "PLACEBO: the same with the range of the session before yesterday [ICT-concept rule, not an ICT model, no fidelity count]",
+   "source": "placebo: shifted level; should NOT do as well if yesterday's range is special",
+   "parent": "",
+   "query": "type == 'pd2_untaken'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "overnight inside yesterday's range: 09:30 toward the nearer of its high / low [ICT-concept rule, not an ICT model, no fidelity count]",
+   "source": "nearest draw on liquidity",
+   "parent": "",
+   "query": "type == 'pd_near'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "London ran one side of the Asian range: 09:30 toward the other side [ICT-concept rule, not an ICT model, no fidelity count]",
+   "source": "London raid of Asia, New York in the opposite direction",
+   "parent": "",
+   "query": "type == 'asia_raid'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "09:30 toward yesterday's 16:14 close (the opening range gap fills) [ICT-concept rule, not an ICT model, no fidelity count]",
+   "source": "opening range gap as a draw (2024 / 2026 material), fill versus go",
+   "parent": "",
+   "query": "type == 'org_fill'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "yesterday's close above the close three sessions before: long at 09:30 [ICT-concept rule, not an ICT model, no fidelity count]",
+   "source": "daily order flow / prior-day bias",
+   "parent": "",
+   "query": "type == 'd3'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "09:30 open in the lower half of the 20-session range: long [ICT-concept rule, not an ICT model, no fidelity count]",
+   "source": "discount to premium on the 20-day range (2025 material)",
+   "parent": "",
+   "query": "type == 'pd20_disc'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "yesterday closed in the top / bottom quarter of its range: with it at 09:30 [ICT-concept rule, not an ICT model, no fidelity count]",
+   "source": "prior-day close location as bias",
+   "parent": "",
+   "query": "type == 'pd_close'",
+   "outcome": "r_a"
+  }
+ ]
+}
