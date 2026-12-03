@@ -131,3 +131,13 @@ other open lanes add (the coordinator totals). Confirmatory stays 4 of 5; looks 
 - Note 2: index perpetuals (BTCDOM, DEFI, FOOTBALL, BLUEBIRD, DOTECO) are baskets, not coins, and are excluded by type.
 - Note 3: Binance has not yet published the spot file for 2026-11, so the carry rows end 2026-10-31 and "the last 24
   months" is 2024-12..2026-10 (23 months).
+
+## T1's pass line for the look (added 2026-12-03 after the CHOOSE rows were scored, BEFORE any sealed bar was read)
+The CHOOSE result is known (T1 Sharpe 1.24, t 2.43; alpha against the control t 2.91); nothing dated 2023 or later
+has been read for any momentum or trend row. The coordinator approved ONE look at 2023-01..2026-10 with M1 and T1
+frozen together (21:19 UTC). M1's pass line is above and unchanged. T1 had none, so it is fixed here:
+T1 passes the look if, on 2023-01..2026-10 with the same rule and costs, (1) its alpha against the control (hold the
+universe in equal dollars) is positive at twice the costs, (2) its Sharpe is at least 0.62 (half the CHOOSE Sharpe),
+and (3) the alpha against the control has t >= 2 on CHOOSE and SEALED together.
+Each rule passes or fails on its own line. The look is run once; no rule, cost, universe or sort length is changed
+after it. The look rows are counted (ids CL0001 on).
