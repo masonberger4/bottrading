@@ -1,0 +1,713 @@
+{
+ "rows": [
+  {
+   "id": "MF0001",
+   "key": "held",
+   "window": "2010-13 + 2019-22",
+   "registered": {
+    "days": 2014,
+    "sharpe": 0.888,
+    "sharpe_monthly": 0.522,
+    "t_nw20": 1.38,
+    "ann_ret_pct": 3.82
+   },
+   "mine": {
+    "days": 2012,
+    "sharpe": 0.889,
+    "sharpe_monthly": 0.522,
+    "t_nw20": 1.38,
+    "ann_ret_pct": 3.82
+   },
+   "match": true
+  },
+  {
+   "id": "MF0002",
+   "key": "R21_norule",
+   "window": "2010-13 + 2019-22",
+   "registered": {
+    "days": 2014,
+    "sharpe": 3.038,
+    "sharpe_monthly": 1.554,
+    "t_nw20": 4.32,
+    "ann_ret_pct": 5.58
+   },
+   "mine": {
+    "days": 2012,
+    "sharpe": 3.04,
+    "sharpe_monthly": 1.554,
+    "t_nw20": 4.32,
+    "ann_ret_pct": 5.58
+   },
+   "match": true
+  },
+  {
+   "id": "MF0003",
+   "key": "R21_H30",
+   "window": "2010-13 + 2019-22",
+   "registered": {
+    "days": 2014,
+    "sharpe": 2.1,
+    "sharpe_monthly": 1.046,
+    "t_nw20": 3.03,
+    "ann_ret_pct": 3.86
+   },
+   "mine": {
+    "days": 2012,
+    "sharpe": 2.101,
+    "sharpe_monthly": 1.046,
+    "t_nw20": 3.03,
+    "ann_ret_pct": 3.86
+   },
+   "match": true
+  },
+  {
+   "id": "MF0004",
+   "key": "R21_H60",
+   "window": "2010-13 + 2019-22",
+   "registered": {
+    "days": 2014,
+    "sharpe": 2.087,
+    "sharpe_monthly": 1.086,
+    "t_nw20": 2.98,
+    "ann_ret_pct": 4.27
+   },
+   "mine": {
+    "days": 2012,
+    "sharpe": 2.088,
+    "sharpe_monthly": 1.086,
+    "t_nw20": 2.98,
+    "ann_ret_pct": 4.28
+   },
+   "match": true
+  },
+  {
+   "id": "MF0005",
+   "key": "R21_H90",
+   "window": "2010-13 + 2019-22",
+   "registered": {
+    "days": 2014,
+    "sharpe": 2.375,
+    "sharpe_monthly": 1.232,
+    "t_nw20": 3.47,
+    "ann_ret_pct": 5.26
+   },
+   "mine": {
+    "days": 2012,
+    "sharpe": 2.376,
+    "sharpe_monthly": 1.232,
+    "t_nw20": 3.47,
+    "ann_ret_pct": 5.26
+   },
+   "match": true
+  },
+  {
+   "id": "MF0006",
+   "key": "R21_H30_noblock",
+   "window": "2010-13 + 2019-22",
+   "registered": {
+    "days": 2014,
+    "sharpe": 1.913,
+    "sharpe_monthly": 0.938,
+    "t_nw20": 2.63,
+    "ann_ret_pct": 4.47
+   },
+   "mine": {
+    "days": 2012,
+    "sharpe": 1.914,
+    "sharpe_monthly": 0.938,
+    "t_nw20": 2.63,
+    "ann_ret_pct": 4.47
+   },
+   "match": true
+  },
+  {
+   "id": "MF0007",
+   "key": "R5_H30",
+   "window": "2010-13 + 2019-22",
+   "registered": {
+    "days": 2014,
+    "sharpe": 1.736,
+    "sharpe_monthly": 1.031,
+    "t_nw20": 2.77,
+    "ann_ret_pct": 3.9
+   },
+   "mine": {
+    "days": 2012,
+    "sharpe": 1.736,
+    "sharpe_monthly": 1.031,
+    "t_nw20": 2.77,
+    "ann_ret_pct": 3.9
+   },
+   "match": true
+  },
+  {
+   "id": "MF0008",
+   "key": "R63_H30",
+   "window": "2010-13 + 2019-22",
+   "registered": {
+    "days": 2014,
+    "sharpe": 2.273,
+    "sharpe_monthly": 1.156,
+    "t_nw20": 3.28,
+    "ann_ret_pct": 3.87
+   },
+   "mine": {
+    "days": 2012,
+    "sharpe": 2.274,
+    "sharpe_monthly": 1.156,
+    "t_nw20": 3.28,
+    "ann_ret_pct": 3.87
+   },
+   "match": true
+  },
+  {
+   "id": "MF0009",
+   "key": "R21_H30_fee",
+   "window": "2010-13 + 2019-22",
+   "registered": {
+    "days": 2014,
+    "sharpe": 0.644,
+    "sharpe_monthly": 0.315,
+    "t_nw20": 0.9,
+    "ann_ret_pct": 1.28
+   },
+   "mine": {
+    "days": 2012,
+    "sharpe": 0.648,
+    "sharpe_monthly": 0.317,
+    "t_nw20": 0.9,
+    "ann_ret_pct": 1.29
+   },
+   "match": true
+  },
+  {
+   "id": "MF0010",
+   "key": "E21_H30",
+   "window": "2010-13 + 2019-22",
+   "registered": {
+    "days": 2014,
+    "sharpe": 1.884,
+    "sharpe_monthly": 0.925,
+    "t_nw20": 2.79,
+    "ann_ret_pct": 3.61
+   },
+   "mine": {
+    "days": 2012,
+    "sharpe": 1.885,
+    "sharpe_monthly": 0.925,
+    "t_nw20": 2.79,
+    "ann_ret_pct": 3.61
+   },
+   "match": true
+  },
+  {
+   "id": "MF0011",
+   "key": "E21same_H30",
+   "window": "2010-13 + 2019-22",
+   "registered": {
+    "days": 2014,
+    "sharpe": 1.82,
+    "sharpe_monthly": 0.904,
+    "t_nw20": 2.64,
+    "ann_ret_pct": 3.76
+   },
+   "mine": {
+    "days": 2012,
+    "sharpe": 1.821,
+    "sharpe_monthly": 0.904,
+    "t_nw20": 2.64,
+    "ann_ret_pct": 3.76
+   },
+   "match": true
+  },
+  {
+   "id": "MF0012",
+   "key": "ETF_traded",
+   "window": "2010-13 + 2019-22",
+   "registered": {
+    "days": 2014,
+    "sharpe": 0.309,
+    "sharpe_monthly": 0.247,
+    "t_nw20": 0.75,
+    "ann_ret_pct": 1.06
+   },
+   "mine": {
+    "days": 2012,
+    "sharpe": 0.311,
+    "sharpe_monthly": 0.248,
+    "t_nw20": 0.75,
+    "ann_ret_pct": 1.07
+   },
+   "match": true
+  },
+  {
+   "id": "MF0013",
+   "key": "R21_H30_noload",
+   "window": "2010-13 + 2019-22",
+   "registered": {
+    "days": 2014,
+    "sharpe": 1.805,
+    "sharpe_monthly": 0.91,
+    "t_nw20": 2.64,
+    "ann_ret_pct": 3.32
+   },
+   "mine": {
+    "days": 2012,
+    "sharpe": 1.806,
+    "sharpe_monthly": 0.91,
+    "t_nw20": 2.64,
+    "ann_ret_pct": 3.33
+   },
+   "match": true
+  },
+  {
+   "id": "MF0014",
+   "key": "R21_H30_HY",
+   "window": "2010-13 + 2019-22",
+   "registered": {
+    "days": 2014,
+    "sharpe": 1.121,
+    "sharpe_monthly": 0.665,
+    "t_nw20": 1.96,
+    "ann_ret_pct": 3.2
+   },
+   "mine": {
+    "days": 2012,
+    "sharpe": 1.121,
+    "sharpe_monthly": 0.665,
+    "t_nw20": 1.96,
+    "ann_ret_pct": 3.21
+   },
+   "match": true
+  },
+  {
+   "id": "MF0015",
+   "key": "R21_H30_LOAN",
+   "window": "2010-13 + 2019-22",
+   "registered": {
+    "days": 2014,
+    "sharpe": 3.243,
+    "sharpe_monthly": 1.605,
+    "t_nw20": 4.54,
+    "ann_ret_pct": 4.16
+   },
+   "mine": {
+    "days": 2012,
+    "sharpe": 3.244,
+    "sharpe_monthly": 1.605,
+    "t_nw20": 4.54,
+    "ann_ret_pct": 4.17
+   },
+   "match": true
+  },
+  {
+   "id": "MF0016",
+   "key": "R21_H30_MUNI",
+   "window": "2010-13 + 2019-22",
+   "registered": {
+    "days": 2014,
+    "sharpe": 2.144,
+    "sharpe_monthly": 1.052,
+    "t_nw20": 3.21,
+    "ann_ret_pct": 4.43
+   },
+   "mine": {
+    "days": 2012,
+    "sharpe": 2.145,
+    "sharpe_monthly": 1.052,
+    "t_nw20": 3.21,
+    "ann_ret_pct": 4.44
+   },
+   "match": true
+  },
+  {
+   "id": "MF0017",
+   "key": "R21_H30_EM",
+   "window": "2010-13 + 2019-22",
+   "registered": {
+    "days": 2014,
+    "sharpe": 1.022,
+    "sharpe_monthly": 0.526,
+    "t_nw20": 1.54,
+    "ann_ret_pct": 3.63
+   },
+   "mine": {
+    "days": 2012,
+    "sharpe": 1.023,
+    "sharpe_monthly": 0.526,
+    "t_nw20": 1.54,
+    "ann_ret_pct": 3.63
+   },
+   "match": true
+  },
+  {
+   "id": "MF0018",
+   "key": "held",
+   "window": "2000-04",
+   "registered": {
+    "days": 1256,
+    "sharpe": 1.998,
+    "sharpe_monthly": 1.094,
+    "t_nw20": 2.4,
+    "ann_ret_pct": 5.29
+   },
+   "mine": {
+    "days": 1255,
+    "sharpe": 1.999,
+    "sharpe_monthly": 1.094,
+    "t_nw20": 2.4,
+    "ann_ret_pct": 5.29
+   },
+   "match": true
+  },
+  {
+   "id": "MF0019",
+   "key": "R21_norule",
+   "window": "2000-04",
+   "registered": {
+    "days": 1256,
+    "sharpe": 4.244,
+    "sharpe_monthly": 2.469,
+    "t_nw20": 5.34,
+    "ann_ret_pct": 7.12
+   },
+   "mine": {
+    "days": 1255,
+    "sharpe": 4.246,
+    "sharpe_monthly": 2.469,
+    "t_nw20": 5.34,
+    "ann_ret_pct": 7.13
+   },
+   "match": true
+  },
+  {
+   "id": "MF0020",
+   "key": "R21_H30",
+   "window": "2000-04",
+   "registered": {
+    "days": 1256,
+    "sharpe": 3.665,
+    "sharpe_monthly": 2.159,
+    "t_nw20": 4.75,
+    "ann_ret_pct": 6.2
+   },
+   "mine": {
+    "days": 1255,
+    "sharpe": 3.667,
+    "sharpe_monthly": 2.159,
+    "t_nw20": 4.75,
+    "ann_ret_pct": 6.2
+   },
+   "match": true
+  },
+  {
+   "id": "MF0021",
+   "key": "held",
+   "window": "2005-09",
+   "registered": {
+    "days": 1259,
+    "sharpe": 0.57,
+    "sharpe_monthly": 0.223,
+    "t_nw20": 0.48,
+    "ann_ret_pct": 2.18
+   },
+   "mine": {
+    "days": 1258,
+    "sharpe": 0.57,
+    "sharpe_monthly": 0.223,
+    "t_nw20": 0.48,
+    "ann_ret_pct": 2.18
+   },
+   "match": true
+  },
+  {
+   "id": "MF0022",
+   "key": "R21_norule",
+   "window": "2005-09",
+   "registered": {
+    "days": 1259,
+    "sharpe": 4.67,
+    "sharpe_monthly": 1.753,
+    "t_nw20": 3.93,
+    "ann_ret_pct": 8.31
+   },
+   "mine": {
+    "days": 1258,
+    "sharpe": 4.672,
+    "sharpe_monthly": 1.753,
+    "t_nw20": 3.93,
+    "ann_ret_pct": 8.32
+   },
+   "match": true
+  },
+  {
+   "id": "MF0023",
+   "key": "R21_H30",
+   "window": "2005-09",
+   "registered": {
+    "days": 1259,
+    "sharpe": 3.567,
+    "sharpe_monthly": 1.351,
+    "t_nw20": 3.0,
+    "ann_ret_pct": 6.31
+   },
+   "mine": {
+    "days": 1258,
+    "sharpe": 3.568,
+    "sharpe_monthly": 1.351,
+    "t_nw20": 3.0,
+    "ann_ret_pct": 6.32
+   },
+   "match": true
+  },
+  {
+   "id": "ML0001",
+   "key": "held",
+   "window": "2014-18",
+   "registered": {
+    "days": 1258,
+    "sharpe": 1.38,
+    "sharpe_monthly": 0.872,
+    "t_nw20": 2.02,
+    "ann_ret_pct": 2.98
+   },
+   "mine": {
+    "days": 1257,
+    "sharpe": 1.38,
+    "sharpe_monthly": 0.872,
+    "t_nw20": 2.02,
+    "ann_ret_pct": 2.98
+   },
+   "match": true
+  },
+  {
+   "id": "ML0002",
+   "key": "R21_norule",
+   "window": "2014-18",
+   "registered": {
+    "days": 1258,
+    "sharpe": 3.358,
+    "sharpe_monthly": 1.817,
+    "t_nw20": 4.33,
+    "ann_ret_pct": 3.98
+   },
+   "mine": {
+    "days": 1257,
+    "sharpe": 3.359,
+    "sharpe_monthly": 1.817,
+    "t_nw20": 4.33,
+    "ann_ret_pct": 3.99
+   },
+   "match": true
+  },
+  {
+   "id": "ML0003",
+   "key": "R21_H30",
+   "window": "2014-18",
+   "registered": {
+    "days": 1258,
+    "sharpe": 2.389,
+    "sharpe_monthly": 1.354,
+    "t_nw20": 3.26,
+    "ann_ret_pct": 3.04
+   },
+   "mine": {
+    "days": 1257,
+    "sharpe": 2.39,
+    "sharpe_monthly": 1.354,
+    "t_nw20": 3.26,
+    "ann_ret_pct": 3.04
+   },
+   "match": true
+  },
+  {
+   "id": "ML0004",
+   "key": "R21_H90",
+   "window": "2014-18",
+   "registered": {
+    "days": 1258,
+    "sharpe": 1.818,
+    "sharpe_monthly": 1.029,
+    "t_nw20": 2.51,
+    "ann_ret_pct": 2.83
+   },
+   "mine": {
+    "days": 1257,
+    "sharpe": 1.818,
+    "sharpe_monthly": 1.029,
+    "t_nw20": 2.51,
+    "ann_ret_pct": 2.83
+   },
+   "match": true
+  },
+  {
+   "id": "ML0005",
+   "key": "R21_H30_noload",
+   "window": "2014-18",
+   "registered": {
+    "days": 1258,
+    "sharpe": 2.085,
+    "sharpe_monthly": 1.197,
+    "t_nw20": 2.96,
+    "ann_ret_pct": 2.73
+   },
+   "mine": {
+    "days": 1257,
+    "sharpe": 2.086,
+    "sharpe_monthly": 1.197,
+    "t_nw20": 2.96,
+    "ann_ret_pct": 2.73
+   },
+   "match": true
+  },
+  {
+   "id": "ML0006",
+   "key": "ETF_traded",
+   "window": "2014-18",
+   "registered": {
+    "days": 1258,
+    "sharpe": 0.472,
+    "sharpe_monthly": 0.387,
+    "t_nw20": 0.93,
+    "ann_ret_pct": 0.92
+   },
+   "mine": {
+    "days": 1257,
+    "sharpe": 0.475,
+    "sharpe_monthly": 0.389,
+    "t_nw20": 0.94,
+    "ann_ret_pct": 0.93
+   },
+   "match": true
+  }
+ ],
+ "alpha_mine": {
+  "judged": {
+   "R21_norule": [
+    4.65,
+    4.69
+   ],
+   "R21_H30": [
+    2.83,
+    2.81
+   ],
+   "R21_H90": [
+    3.92,
+    3.17
+   ],
+   "R21_H30_noload": [
+    2.31,
+    2.32
+   ],
+   "R21_H30_fee": [
+    0.2,
+    0.18
+   ],
+   "rule_minus_etf": [
+    2.79,
+    4.13
+   ]
+  },
+  "2014-18": {
+   "R21_norule": [
+    2.93,
+    5.06
+   ],
+   "R21_H30": [
+    1.74,
+    3.2
+   ],
+   "R21_H90": [
+    0.91,
+    1.79
+   ],
+   "R21_H30_noload": [
+    1.46,
+    2.62
+   ],
+   "R21_H30_fee": [
+    -1.07,
+    -1.48
+   ],
+   "rule_minus_etf": [
+    2.11,
+    4.26
+   ]
+  },
+  "2010-13": {
+   "R21_norule": [
+    4.32,
+    4.12
+   ],
+   "R21_H30": [
+    1.83,
+    1.5
+   ],
+   "R21_H90": [
+    1.91,
+    2.25
+   ],
+   "R21_H30_noload": [
+    1.11,
+    0.94
+   ],
+   "R21_H30_fee": [
+    -0.81,
+    -0.55
+   ],
+   "rule_minus_etf": [
+    2.21,
+    2.29
+   ]
+  },
+  "2019-22": {
+   "R21_norule": [
+    4.06,
+    2.62
+   ],
+   "R21_H30": [
+    2.64,
+    1.79
+   ],
+   "R21_H90": [
+    4.0,
+    2.23
+   ],
+   "R21_H30_noload": [
+    2.52,
+    1.65
+   ],
+   "R21_H30_fee": [
+    -0.15,
+    -0.1
+   ],
+   "rule_minus_etf": [
+    3.37,
+    3.6
+   ]
+  }
+ },
+ "kinds": {
+  "accrual": 77,
+  "drop": 20
+ },
+ "daily_max_abs_diff": {
+  "held": 2.1293612521649206e-06,
+  "R21_norule": 2.1069075524125444e-06,
+  "R21_H30": 2.1069075524474557e-06,
+  "R21_H60": 2.1069075524585146e-06,
+  "R21_H90": 2.1293612521649206e-06,
+  "R21_H30_noblock": 2.1069075524678387e-06,
+  "R5_H30": 2.129361252104639e-06,
+  "R63_H30": 2.129361252107241e-06,
+  "R21_H30_fee": 0.0005208333333332506,
+  "E21_H30": 9.996344030316351e-17,
+  "E21same_H30": 9.996344030316351e-17,
+  "ETF_traded": 9.985502008591496e-17,
+  "R21_H30_noload": 6.320722657205541e-06,
+  "R21_H30_HY": 8.42763020952441e-06,
+  "R21_H30_LOAN": 9.996344030316351e-17,
+  "R21_H30_MUNI": 9.990923019453923e-17,
+  "R21_H30_EM": 9.996344030316351e-17
+ }
+}
