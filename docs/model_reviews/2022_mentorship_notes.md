@@ -54,3 +54,43 @@ Charts are not visible to us; anything that depends on what was drawn is marked 
 - [31] "They do it on the basis of time then price." He does not use the DOM.
 - [47] "Your unique model" = one setup you take the same way every time.
 - [49] Pyramid 5, 3, 2; never the reverse.
+
+## Ep 8 (7rbV8aWkcqY, 14 min) "Applying institutional order flow to forex". EURJPY, daily then 15m / 5m / 3m. Read in full.
+- [01-03] The same pattern on a DAILY chart: relative equal lows run, then two swing highs broken upward ("two points of market structure"), then look back through that up-leg for a gap; price returns to it and goes for the old high. The draw need not be reached: "even a failure swing ... if there's enough range from ... the open to reaching up to here, that's enough to take a stab at it" [04].
+- [05-06, 10-11] Forex windows, New York time: New York 07:00-10:00, London 02:00-05:00. "I'd prefer to have you just trade on these two." Asia and London close are possible but not preferred.
+- [07] ORDER CHECK on 3m: "do we take out a swing low? yes ... does it take out a swing high here? yes it does. So now we have a valid condition to see if there's a trade. Go back through this price leg, is there a fair value gap?" Two gaps: expect a stab into the farther one, "but try to get your entry in on" the nearer one.
+- [07-09] Expansion day with no old high nearby: target by anchoring a fib to the previous swing (low to high) and taking the -1 standard deviation; the day's high was that level to the pip (133.153).
+- [11-13] Cross-pair bias: EUR strong (6E rising) and JPY weak, so EURJPY bullish.
+
+## Ep 17 (5WIqHJDQ_p4, 27 min) Forex application, EURUSD, 5 Apr 2022. Daily / 1h / 15m / 5m / 4m. Read in full.
+- [01-02] Daily: relative equal highs were run, three down closes followed, and two sets of relative equal lows are untouched below ("unfinished business"), so the next day's bias is bearish.
+- [04-06] Target selection: sell-side pool + round number (1.0900; institutional levels 00, 20, 50, 80) + a standard-deviation projection of the retracement measured body to body. Projections "are only true if this low is broken" (the fulcrum). Pick the projection level that sits at the pool without passing the round number (1.0901).
+- [07-09] Power of three for the day: from the midnight New York open "preferably ... we want to see it rally first, that's the Judas swing", here into a 1h imbalance; "preferably if we're selling short we want to see price trade above this opening price".
+- [10] WINDOWS: forex 07:00-10:00 New York. "If you're going to trade an index ... you can work with the 8:30 to 11 o'clock." [24] Index: "I can take a trade all the way up to 10:40, 10:45 and still be okay." Forex: no new trades after 10:00 unless a high-impact release is due.
+- [10-11] The retrace overshoots the gap to the last up-close candle; that is a bearish order block BECAUSE there is a gap below it after a displacement lower.
+- [12, 25-26] News: 10:00 ISM. He ignores the number; he wants the volatility "at or around these specific times". A 10:00 high-impact release "extends the New York session kill zone into the 11, 11:30 time window". (10:30 crude inventories for CAD.)
+- [14-15] The high before the news is an intermediate-term high (it has an imbalance, the narrative is lower, and it was made above the midnight open): "it shouldn't take this high out".
+- [15] Order block reference = the candle BODY, not the wick.
+- [16] The pre-news run-up is a stop run on trailed stops: "this is what that's designed to do, take you out".
+- [18-19] WHICH OPENING PRICE: "if the opening price is lower at the 8:30 than ... at midnight use the lower one" when bearish, "to set the minimum threshold for a Judas swing"; reverse for longs. (Said for forex New York session trades.)
+- [17, 20] Entry on 4m: after the shift, a gap; price "goes right up into there, closes that in, then and only then the market starts to aggressively run".
+- [20-22] Exits: do not aim for the exact level; take 3-5 pips early (10 if new) to allow for spread. Stop above the entry candle's high (or the swing high "if you're scared"); round a 9.x-pip stop to 10. About 8:1 on this example.
+
+## Ep 18 (eai0nHhAC8w, 61 min) Step-by-step walk-through, EURUSD, 7 Apr 2022. Daily / 1h / 15m / 5m. Read in full.
+- [05-06] "If I was going to use one particular approach ... I would just do this ... unless I've mentioned it in this model I wouldn't even do any investment of time." No central bank dealers range, no Asian range.
+- [08, 11-12] STEP 1, bias: commit to one direction. "You're filtering out the other side of the marketplace. Unless you're proven clearly that you're absolutely wrong, you just simply wait for the setups to form with that bias in mind." Flipping intraday is what draws accounts down.
+- [08-09, 15-17] STEP 2, daily: after five down days into a discount, a daily fair value gap above; a bounce to that gap's near edge (the candle's high) "is enough to set the stage for a new round of selling". Touching the edge suffices; "you don't really need to catch the high of the day".
+- [17-20] STEP 3, the day's range of opportunity: the daily draw (an older low) "is not your trade target, not for intraday trading". Mark the PREVIOUS DAY'S high and low; target the previous day's low. "Highlight the previous day's highs and lows, and do that for the last 3 days ... you're never going to run out of trades." Range here about 60 pips; "can you get 25, 30, 40 pips out of that?"
+- [23, 26] Layout: daily (bias), 1h (the pool: relative equal highs sitting at the daily gap), 15m "my bellwether chart" (managing, stalking, trusting the intraday bias). The 1h gets only the pool marked.
+- [28-30] STEP 4: a vertical line at midnight New York; draw the midnight opening price forward to 11:00.
+- [30-32] STEP 5: inside the 07:00-10:00 window price runs above the relative equal highs into the daily gap. "Once it hits this, do we get displacement? ... We have a swing low here, it breaks down below that, and then once it does that, does it create an imbalance?"
+- [33] STEP 6, minimum entry on 15m: sell limit at the gap's near edge "or plus one pip"; stop above the gap candle's high when the gap is "really stretched out", or above the swing high.
+- [34-37] STEP 7, refine on 5m inside the 15m gap ("5, 4, 3, 2 and 1"): the 15m gap is the PARENT and "needs to get above that" (its near edge) first. Low-threshold entry = the nearest edge (most pips of risk, fill most likely). "If you get greedy you may not get your fill." Risk in money stays fixed; only pips change.
+- [38-42] Order block here = three consecutive up-close candles; "without the imbalance there is no order block". Price need not reach the last up-close candle because the 15m parent gap ends lower; the lowest of the three is enough.
+- [43-44] Two gaps: limit in the lower one, "your risk has to incorporate" a push into the upper one.
+- [46] "An order block ... is a change in the state of delivery ... as soon as we get below this candle's open the market starts delivering sell side, and then it breaks this swing low."
+- [47] The high above the gap is an intermediate-term high "because it has the imbalance"; that is why the stop goes there.
+- [45-46] Order of the day matters: London had already swept the previous day's low at 05:25, but he took nothing in London because "London didn't give me the initial rally higher into this area"; the rally to the level came at 09:30.
+- [48-49] ORDER HANDLING: place the limit and walk away. "What happens if it doesn't fill you by 11:30? Pull the order", never good-till-cancelled. "Kill zones are when you determine your entry and you place your orders ... You don't need to have your entry filled inside that kill zone window." No order idea by the end of the window = no trade that day.
+- [49] Filled exit at the previous day's low at 14:45 (caption says "2:45"), 40 pips.
+- [51-52] Gold: event-driven, "highly manipulated ... a lot of stop hunts and then consolidations"; not for aggressive short-term trading.
