@@ -1,0 +1,5 @@
+case,gross_bp,net_bp,net_bp_2010_13,net_bp_2019_22,power,power_and_each_period_positive
+ICT's stated rate: 70% of market-days reach mid-gap by 10:00,17.49,16.44,12.28,19.59,1.0,1.0
+half of ICT's excess over the chance rate p0,8.74,7.68,5.25,9.53,1.0,1.0
+a quarter of ICT's excess over the chance rate p0,4.36,3.3,1.73,4.5,0.996,0.966
+the chance rate p0 (no edge): costs only,-0.02,-1.08,-1.79,-0.54,0.0,0.0
