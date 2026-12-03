@@ -1,0 +1,51 @@
+# Scheduled FOMC decision dates 2010-2015 = last day of each scheduled meeting. Read 2026-12-03 from federalreserve.gov/monetarypolicy/fomchistorical20YY.htm (h5 headings with 'Meeting'; conference calls and unscheduled meetings left out).
+# Statement time is NOT in this file and changed over these years (14:15 until 2012; 12:30 on press-conference days April 2011 to 2012; 14:00 from 2013): check before any intraday FOMC rule.
+date,tag,heading
+2010-01-27,fomc,January 26-27
+2010-03-16,fomc,March 16
+2010-04-28,fomc,April 27-28
+2010-06-23,fomc,June 22-23
+2010-08-10,fomc,August 10
+2010-09-21,fomc,September 21
+2010-11-03,fomc,November 2-3
+2010-12-14,fomc,December 14
+2011-01-26,fomc,January 25-26
+2011-03-15,fomc,March 15
+2011-04-27,fomc,April 26-27
+2011-06-22,fomc,June 21-22
+2011-08-09,fomc,August 9
+2011-09-21,fomc,September 20-21
+2011-11-02,fomc,November 1-2
+2011-12-13,fomc,December 13
+2012-01-25,fomc,January 24-25
+2012-03-13,fomc,March 13
+2012-04-25,fomc,April 24-25
+2012-06-20,fomc,June 19-20
+2012-08-01,fomc,July 31-August 1
+2012-09-13,fomc,September 12-13
+2012-10-24,fomc,October 23-24
+2012-12-12,fomc,December 11-12
+2013-01-30,fomc,January 29-30
+2013-03-20,fomc,March 19-20
+2013-05-01,fomc,April/May 30-1
+2013-06-19,fomc,June 18-19
+2013-07-31,fomc,July 30-31
+2013-09-18,fomc,September 17-18
+2013-10-30,fomc,October 29-30
+2013-12-18,fomc,December 17-18
+2014-01-29,fomc,January 28-29
+2014-03-19,fomc,March 18-19
+2014-04-30,fomc,April 29-30
+2014-06-18,fomc,June 17-18
+2014-07-30,fomc,July 29-30
+2014-09-17,fomc,September 16-17
+2014-10-29,fomc,October 28-29
+2014-12-17,fomc,December 16-17
+2015-01-28,fomc,January 27-28
+2015-03-18,fomc,March 17-18
+2015-04-29,fomc,April 28-29
+2015-06-17,fomc,June 16-17
+2015-07-29,fomc,July 28-29
+2015-09-17,fomc,September 16-17
+2015-10-28,fomc,October 27-28
+2015-12-16,fomc,December 15-16
