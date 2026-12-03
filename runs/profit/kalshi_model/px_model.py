@@ -16,7 +16,8 @@ from scipy import stats
 
 BIN = 5                    # minutes
 PROFILE_DAYS = 60
-DF = 6                     # set on the underlying's own score (see PREREG_KM2.md)
+DF = 6                     # index proxies; set on the underlying's own score (see PREREG_KM2.md)
+DF_COIN = 2.5              # bitcoin: its standardized moves have heavier shoulders than t(3)
 SCALE_DAYS, SCALE_MIN = 250, 60          # walk-forward scale: trailing days of standardized moves, minimum to trade
 
 
@@ -63,18 +64,21 @@ def add_expected(g: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
-def heat(g: pd.DataFrame, windows: tuple) -> pd.Series:
-    """R at each bin end: mean over the windows (in bins) of realized / expected variance. Uses bins up to and
-    including that bin only."""
+def heat(g: pd.DataFrame, windows: tuple, geo: bool = False) -> pd.Series:
+    """R at each bin end: mean (geometric if geo) over the windows (in bins) of realized / expected variance.
+    Uses bins up to and including that bin only."""
     parts = []
     for w in windows:
         rv = g["cum_r2"] - g["cum_r2"].shift(w)
         ev = g["cum_e"] - g["cum_e"].shift(w)
         parts.append((rv / ev).where(ev > 0))
-    return pd.concat(parts, axis=1).mean(axis=1, skipna=False).clip(0.1, 10.0)
+    p = pd.concat(parts, axis=1)
+    if geo:
+        return np.exp(np.log(p.clip(lower=1e-3)).mean(axis=1, skipna=False)).clip(0.05, 20.0)
+    return p.mean(axis=1, skipna=False).clip(0.1, 10.0)
 
 
-def _t_scale(df: int = DF) -> float:
+def _t_scale(df: float = DF) -> float:
     """|t(df)| has this median; the walk-forward scale is matched to it."""
     return float(stats.t(df).ppf(0.75))
 
@@ -89,12 +93,13 @@ class Model:
     basis_var = per-day variance of the proxy-to-index error in logs, from earlier days only (None = 0)."""
 
     def __init__(self, px: pd.DataFrame, session=None, windows=(78, 390), horizons=None, skip_days=(),
-                 ratio: pd.Series | None = None, basis_var: pd.Series | None = None):
-        self.session = session
+                 ratio: pd.Series | None = None, basis_var: pd.Series | None = None, df: float = DF,
+                 geo: bool = False):
+        self.session, self.df = session, df
         g = bins_of(px, session)
         g = g[~g["day"].isin(skip_days)].reset_index(drop=True)
         g = add_expected(g)
-        g["R"] = heat(g, windows)
+        g["R"] = heat(g, windows, geo)
         self.g = g
         self.t_end = g["t_end"].to_numpy(dtype="datetime64[ns]") if g["t_end"].dt.tz is None else \
             g["t_end"].dt.tz_convert("UTC").dt.tz_localize(None).to_numpy(dtype="datetime64[ns]")
@@ -168,13 +173,13 @@ class Model:
             (b >= 0) & exact & (stale <= 3) & (var > 0) & np.isfinite(s) & (ex > ts)
         ratio = self.ratio.reindex(pd.DatetimeIndex(day)).to_numpy() if self.ratio is not None else 1.0
         bv = self.basis_var.reindex(pd.DatetimeIndex(day)).to_numpy() if self.basis_var is not None else 0.0
-        scale2 = var * (s / _t_scale()) ** 2 + bv * (DF - 2) / DF
+        scale2 = var * (s / _t_scale(self.df)) ** 2 + bv * max(self.df - 2, 0) / self.df
         out = pd.DataFrame({"s_t": price * ratio, "scale": np.sqrt(scale2)})
         out[~ok] = np.nan
         return out
 
 
-def prob_range(s_t, scale, lo, hi, df: int = DF):
+def prob_range(s_t, scale, lo, hi, df: float = DF):
     """P(lo <= S_T <= hi) for a log move that is Student-t(df) times `scale`. lo may be 0 and hi inf."""
     dist = stats.t(df)
     with np.errstate(divide="ignore", invalid="ignore"):
@@ -205,4 +210,5 @@ def index_model(etf: str, idx: str) -> Model:
 
 def coin_model(product: str = "BTC-USD") -> Model:
     from . import px_data as pd_
-    return Model(pd_.load_coinbase(product)[["ts", "close"]], None, (72, 288, 2016), (12, 48, 144))
+    return Model(pd_.load_coinbase(product)[["ts", "close"]], None, (12, 72, 288, 2016), (12, 48, 144),
+                 df=DF_COIN, geo=True)
