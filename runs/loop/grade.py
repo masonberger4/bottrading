@@ -67,6 +67,7 @@ def day_lines(df1: pd.DataFrame, q) -> tuple[np.ndarray, dict]:
 def columns(ev: pd.DataFrame, df1: pd.DataFrame) -> pd.DataFrame:
     res = {}
     date = ev["date"].values.astype("datetime64[D]")
+    assert ev["mod"].between(E.T_OPEN, E.T_LAST).all(), "touches after 15:30 would read the next day's 09:30 open"
     part_rth = (ev["mod"].to_numpy() > 570)
     lo, hi, dr = ev["bottom"].to_numpy(float), ev["top"].to_numpy(float), ev["dir"].to_numpy()
     for name, q in (("on_grade", Q), ("on_plc", Q_PLC)):
