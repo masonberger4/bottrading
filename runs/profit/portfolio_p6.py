@@ -23,7 +23,7 @@ import s4_long as SL  # noqa: E402
 import s4_s6 as S46  # noqa: E402
 
 OUT = HERE / "results"
-PREREG = "P6 screen"
+PREREG = "P6 screen (acb03e1)"
 FIRST_ID = 40
 D88_START = pd.Timestamp("2010-09-01")
 ABROAD = ("UK", "DE", "JP")
@@ -78,7 +78,7 @@ def decade_stats(x: pd.Series) -> dict:
 
 def basket(series: list[pd.Series]) -> pd.Series:
     """Each sleeve over the sd of its own previous 126 scored days, then the mean over the sleeves present that day."""
-    return pd.concat([PF.scaled(s) for s in series], axis=1).mean(axis=1, skipna=True).dropna()
+    return pd.concat([PF.scaled(s) for s in series], axis=1, sort=True).mean(axis=1, skipna=True).dropna()
 
 
 def basket_welch(frames: dict) -> float:
@@ -87,7 +87,7 @@ def basket_welch(frames: dict) -> float:
         z, hold = PF.scaled(g["e"]), g["w"] != 0
         hs.append(z[hold])
         os_.append(z[~hold])
-    return welch_t(pd.concat(hs, axis=1).mean(axis=1, skipna=True), pd.concat(os_, axis=1).mean(axis=1, skipna=True))
+    return welch_t(pd.concat(hs, axis=1, sort=True).mean(axis=1, skipna=True), pd.concat(os_, axis=1, sort=True).mean(axis=1, skipna=True))
 
 
 def monthly(x: pd.Series) -> pd.Series:
@@ -141,9 +141,9 @@ def main() -> None:
     lead["verdict"] = "S4 HOLDS ABROAD (to the coordinator; not a confirmed result)" if ab_pass else "not shown abroad: closed"
     lead["counted_bar"] = f"t {lead['t']} against {PF.BAR}"
 
-    plain = pd.concat([ab[m]["net"] for m in ABROAD], axis=1).mean(axis=1, skipna=True).dropna()
+    plain = pd.concat([ab[m]["net"] for m in ABROAD], axis=1, sort=True).mean(axis=1, skipna=True).dropna()
     mon = pd.concat({"US (IEF)": monthly(ief["net"]), **{NAMES[m]: monthly(ab[m]["net"]) for m in ABROAD}}, axis=1)
-    both = pd.concat([usp["e"], ief["e"]], axis=1).dropna()
+    both = pd.concat([usp["e"], ief["e"]], axis=1, sort=True).dropna()
     extra = {
         "hold days against other days": {"US 1990-2002": ho_v, "US 1961-89": ho_f, "US on IEF's days": hold_other(usp),
                                          **{NAMES[m]: hold_other(ab[m]) for m in ABROAD}},

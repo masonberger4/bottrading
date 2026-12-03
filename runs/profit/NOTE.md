@@ -262,3 +262,60 @@ line (PREREG_P3.md's table lists what does not).
 
 Counts after P5: registry 39 scored rows (PR0001-PR0039) plus 9 look rows. Shared count 1,487. Confirmatory 4 of 5,
 looks 4 of 5, ledger N 1,422 (bar 4.14): all unchanged.
+
+## P6 (2026-12-03): month-end Treasuries (S4) on long free histories. Pre-registration PREREG_P6.md (acb03e1); scored once
+Brief: use longer free histories while the paper test runs. Approved by the coordinator at 20:30 and 20:35 UTC: S4's
+rule, unchanged, on a constant-maturity 7-year note built from free daily yield curves, on years and markets neither the
+paper nor this lane had read. No slot, no look, no sealed year. After costs of 2 bp a side:
+
+| row | days | Sharpe | t | t at 2x costs | before costs: Sharpe, t | hold days bp / other days bp | Welch t |
+|---|---|---|---|---|---|---|---|
+| US curve note 1990-01..2002-07 (VALIDATION, inside the paper's sample) | 3,127 | 0.66 | 2.34 | | 0.86, 3.02 | 5.9 / 1.2 | 2.23 |
+| **US curve note 1961-06..1989-12 (THE FRESH YEARS, lead row A1)** | 7,114 | **-0.18** | **-0.98** | -2.00 | 0.01, 0.05 | 0.1 / 0.4 | -0.23 |
+| proxy check: US curve note on IEF's days (IEF itself: 0.85, t 3.31) | 3,859 | 0.83 | 3.26 | | | 7.4 / 0.3 | 3.58 |
+| UK, 1979-01..2013 + 2019-22 | 9,856 | 0.30 | 1.89 | 0.78 | 0.48, 3.00 | 3.6 / 0.4 | 2.44 |
+| Germany, 1999-01..2013 + 2019-22 | 4,831 | 0.10 | 0.45 | -0.66 | 0.36, 1.56 | 1.9 / 0.4 | 1.09 |
+| Japan, 1974-09..2013 + 2019-22 | 11,169 | -0.08 | -0.52 | -2.88 | 0.28, 1.88 | 1.0 / 1.1 | -0.15 |
+| **ABROAD = the three at equal risk (lead row abroad)** | 11,578 | **-0.09** | **-0.60** | -3.38 | | | 1.54 |
+The six control rows (all other days) are in `results/p6_rows.csv`; registry rows PR0040-PR0052.
+
+Verdicts by the written rules: the PROXY IS GOOD (0.66 against the needed 0.5; and on IEF's days the curve note makes
+0.83, t 3.26 against IEF's 0.85, t 3.31, daily correlation 0.955). A1: NOT SHOWN BEFORE 1990, closed. S4 abroad: NOT
+SHOWN ABROAD, closed.
+
+What it says:
+- Before 1990 there is no month-end effect in US Treasuries. Hold days against other days, bp a day: 1960s -1.2 / -0.8,
+  1970s -1.5 / 0.2, 1980s 2.7 / 1.6, then 1990s 4.9 / 1.0, 2000-02 9.6 / 2.1, IEF's days 7.4 / 0.3. It appears with
+  the index funds and grows with them. That fits the paper's cause (index and insurer buying at month-end) and rules out
+  an old calendar habit. For S4 it cuts both ways: the cause is real and still here, but 29 fresh years add no evidence
+  that the effect pays, and an effect that arrived with a market structure can leave with one (the paper found it
+  weaker in 2015-18; ours was strong again in 2019-22).
+- Abroad it is a UK effect at half the US size and nothing elsewhere. UK before costs: Sharpe 0.48, t 3.0, hold days
+  3.6 bp against 0.4 (Welch 2.44); after 4 bp a month 0.30, t 1.89. Germany 0.36 before costs, 0.10 after. Japan
+  nothing (hold days 1.0 bp, other days 1.1). The plain mean of the three: Sharpe 0.22, t 1.49.
+- The judged basket is below zero (-0.09) because the equal-risk rule scales each country by its own recent risk, and
+  in quiet stretches (Japan under a pinned yield, the 1970s) a fixed 4 bp a month is large against the note's moves.
+  That is the written rule and it stands; the plain mean and the Welch test (1.54) fail it too.
+- All three foreign markets lost in 2019-22 (UK -0.20, Germany -0.27, Japan -0.53) while the US made 0.99 on the
+  same rule. UK and Germany were strong in 2010-13 (0.91 and 0.83). Monthly correlation of S4 with the US: UK 0.66,
+  Germany 0.52, Japan 0.44, so a foreign sleeve would mostly add the same days' risk.
+- Dollars at $1k risk a day: US 1961-89 -$2.9k a year (drawdown $183k); UK +$4.8k a year (drawdown $89k); ABROAD
+  -$1.4k a year (drawdown $177k).
+
+What follows (recommendations; the coordinator decides):
+1. Nothing new to trade. No gilt, Bund or JGB sleeve is to be pre-registered: the UK effect is half-size and lost in
+   2019-22; with futures costs (about 1 bp a month) it would be about 0.4, under the power line for any forward test.
+2. S4 keeps its place on paper and in the reserved "P + S4" basket, with this added to its file: it is a post-1990,
+   US-centred effect. The forward paper months matter more for it than we assumed; old years cannot vouch for it.
+3. Long free histories are now used up for S4 and S2 (PREREG_P6.md lists what was not built and why: sector momentum,
+   pre-holiday days, the Treasury auction cycle, factor portfolios, country momentum; all faded in print or not
+   tradable here). The open lanes are the strategy map's (STRATEGY_MAP_2026-12-03.md).
+
+How-to: `python3 runs/profit/curve_data.py download` (about 60 MB, one minute; needs openpyxl), `check` prints counts
+only. The Fed curve file (feds200628.csv), the Bank of England zip, the Bundesbank API and Japan's Ministry of Finance
+file all answer from the cloud; FRED and the Bank of Canada do not. The Treasury's auction list (fiscaldata API,
+`auctions_query`, from 1979-10) answers too and is saved beside the curves for later use.
+
+Counts after P6: registry 52 scored rows (PR0001-PR0052) plus 9 look rows, not counting the options thread's PO rows.
+Shared count 1,511 (1,487 + the options thread's 11 + these 13). Confirmatory 4 of 5, looks 4 of 5, ledger N 1,422
+(bar 4.14): all unchanged. 2014-18 and 2023 on were not read for any market.
