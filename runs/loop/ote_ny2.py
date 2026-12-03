@@ -139,7 +139,7 @@ def no_examples() -> None:
     q = "tf == 'ny' and type == 'f618'"
     for label, qq in (("all of 2019-22", q), ("without 2020-05-07 to 2020-06-04", q + " and not (date >= '2020-05-07' and date <= '2020-06-04')")):
         r = G.evaluate(ev, qq, "r_i")
-        print(f"{label}: n {r['n']}, net R {r['r_net']:+.3f}, t {r['t']:+.2f}")
+        print(f"{label}: n {r['events']}, net R {r['r_net']:+.3f}, t {r['t']:+.2f}")
 
 
 if __name__ == "__main__":
