@@ -480,3 +480,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v474 | 2026-12-03 02:16:49Z | Run memory curator, part 7 | proposals/dreamer__data.md | edit | mark merged (S6, S7 applied 2026-12-03; TE count settled at 71) | curator pass 2026-12-03 part 7 | 6f6484f400 -> f50a93d698 |
 | v475 | 2026-12-03 02:16:53Z | Run memory curator, part 7 | proposals/dreamer__lessons.md | edit | mark merged (L8 applied 2026-12-03) | curator pass 2026-12-03 part 7 | 5f2dfb6850 -> 8c18a3c483 |
 | v476 | 2026-12-03 02:16:54Z | Run memory curator, part 7 | proposals/dreamer__results.md | edit | mark merged (R23 applied 2026-12-03 with the PR #198 correction) | curator pass 2026-12-03 part 7 | 4da2a963d7 -> 5426e0f9c7 |
+| v477 | 2026-12-03 02:16:54Z | Run memory curator, part 7 | proposals/dreamer__dream_2026-12-03_model-review-charter-te.md | edit | mark closed (R23 applied 2026-12-03) | curator pass 2026-12-03 part 7 | 8ba0e538ba -> f4819cf891 |

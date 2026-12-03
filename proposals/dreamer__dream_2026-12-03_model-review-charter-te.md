@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-03 02:12:30Z; target: dream_2026-12-03_model-review-charter-te.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmP8k4wUZrCLEZ25NUCV4V5fn; status: open -->
+<!-- proposal by dreamer at 2026-12-03 02:12:30Z; target: dream_2026-12-03_model-review-charter-te.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmP8k4wUZrCLEZ25NUCV4V5fn; status: closed (R23 applied 2026-12-03) -->
 # Dream report, on-resolve: "Review Charter and Trade Executions models" (2026-12-03 02:25 UTC)
 | ID | Priority | File | What | Uplift |
 |---|---|---|---|---|
