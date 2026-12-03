@@ -1,10 +1,10 @@
 """Second reading of the Tier A rows (thread "Collect more dated ICT trades, part 2", 2026-12-03).
 Reads tier_a_new.csv as built by build_tier_a.py (part 1) and tier_a_part2.csv (rows first extracted in part 2), applies the second
 reader's corrections below, and writes:
-  tier_a_checked.csv   every Tier A row with two more columns: conf (high / medium / low) and second_read (what the check found)
+  tier_a_checked.csv   every Tier A row with two more columns: conf (high / medium / low / contract) and second_read (what the check found)
   test_primary.csv     conf high or medium  -> the primary set of the pre-registration
-  test_lowconf.csv     conf low             -> the sensitivity set
-  test_tierb.csv       tier_b_logged.csv without the YM row (the engine runs ES and NQ)
+  test_lowconf.csv     conf low or contract -> the sensitivity set
+  test_tierb.csv       tier_b_logged.csv without the YM row (the engine runs ES and NQ) and without the 2 rows the price check puts beyond tolerance
 Method of the second reading: each X video was downloaded again and cut to one frame a second; every sampled frame was read by an
 OCR pass (rapidocr, tools/ocr_frames.py) and the frame part 1 cited, or the first frame with the position, was read by eye. 20 rows
 were read blind (before the part 1 value was looked at), the rest against the cited frame. Post-text rows were re-read against the
@@ -43,7 +43,7 @@ C = {
            "CORRECTED: at 11:40:14 the position is already 25 at 3994.50 and +4.5 points; part 1 read the 50-lot average 3995.50 after the add. Entry minute not shown: moved to low confidence"),
  "XV-20": ({"t_entry": "08:57"}, "high", "blind read: toast 'BOUGHT 16 ESM2022 at 4125.50' at 08:57:35; part 1 had 08:58-09:01"),
  "XV-21": ({}, "high", "blind read agrees; the YouTube review of that day also states the 11684.75 fill"),
- "XV-22": ({}, "high", "confirmed: position 1 at 4087.50 at 09:17:00 (-1 tick), arrow on the 09:16 candle"),
+ "XV-22": ({}, "contract", "confirmed: position 1 at 4087.50 at 09:17:00 (-1 tick), arrow on the 09:16 candle. PRICE CHECK: 17.5 points below our bars at his minute; the frame shows the September 2022 contract in its last week, our file has rolled to December: not matchable, sensitivity set"),
  "XV-23": ({}, "high", "confirmed on the 15:37:54 frame: first sell arrow at 15:15; label 'Sell 8 @ 3893.50' (OCR)"),
  "XV-24": ({"t_entry": "08:43"}, "high", "confirmed and narrowed: no position label through 08:43:09, position at 08:43:13 to 08:43:27; was 08:40-08:43"),
  "XV-25": ({}, "high", "confirmed by OCR: position 24 on screen at 10:09:26"),
@@ -54,9 +54,9 @@ C = {
  "XV-30": ({}, "high", "confirmed by OCR: position on at 14:18:22, labels 'Buy 6 @ 3930.25'"),
  "XV-31": ({}, "high", "time confirmed by OCR (position at 09:47:37); price not re-read"),
  "XV-32": ({}, "medium", "price confirmed by OCR (label 'Buy 4 @ 3978.50'); entry is from arrows 8 minutes apart, video starts 15:27 in the position"),
- "XV-33": ({}, "high", "confirmed: frame 10:51:50, position 5 at 3892.00 (-62.50 USD), stop 3887.25"),
- "XV-34": ({}, "low", "not re-read (part 1: low confidence)"),
- "XV-35": ({"t_entry": "12:52-12:53"}, "high", "confirmed by OCR: toast 'SOLD 6 ESH2023 at 3890.00' at 12:53:00, stop 3893.25"),
+ "XV-33": ({}, "contract", "confirmed: frame 10:51:50, position 5 at 3892.00 (-62.50 USD), stop 3887.25. PRICE CHECK: 30.75 points below our bars; he is on the expiring March 2023 contract (frame), our file is on June: not matchable, sensitivity set"),
+ "XV-34": ({}, "low", "not re-read (part 1: low confidence); PRICE CHECK: 29.5 points below our bars (expiring March 2023 contract)"),
+ "XV-35": ({"t_entry": "12:52-12:53"}, "contract", "confirmed by OCR: toast 'SOLD 6 ESH2023 at 3890.00' at 12:53:00, stop 3893.25. PRICE CHECK: 33.75 points below our bars; expiring March 2023 contract: not matchable, sensitivity set"),
  "XV-36": ({}, "high", "confirmed by OCR: toast 'SOLD 6 ESM2023 at 3915.25 (Limit)' at 15:18:38"),
  "XV-37": ({}, "high", "confirmed by OCR: label 'Sell 6 @ 13421.75' at 09:30:48, stop 13433.75"),
  "XV-38": ({}, "high", "blind read agrees: label 'Sell 10 @ 4460.50' at about 08:01 on the 15s chart"),
@@ -95,9 +95,11 @@ for r in rows("tier_a_part2.csv"):          # rows first extracted in part 2 car
     out.append(r)
 out.sort(key=lambda r: (r["date"], r["t_entry"]))
 write("tier_a_checked.csv", out, COLS + ["conf", "second_read"])
-write("test_primary.csv", [r for r in out if r["conf"] != "low"], COLS + ["conf", "second_read"])
-write("test_lowconf.csv", [r for r in out if r["conf"] == "low"], COLS + ["conf", "second_read"])
-tb = [r for r in rows("tier_b_logged.csv") if r["sym"] in ("ES", "NQ")]
+SENS = ("low", "contract")              # low: entry minute not shown; contract: he trades a contract month our bars do not hold that day (price check)
+write("test_primary.csv", [r for r in out if r["conf"] not in SENS], COLS + ["conf", "second_read"])
+write("test_lowconf.csv", [r for r in out if r["conf"] in SENS], COLS + ["conf", "second_read"])
+TB_OUT = {"CTS-05": "211 points below our bars at his minute (December 2023 roll week)", "CTS-36": "42.5 points below our bars at his minute"}   # price check, beyond 16 NQ points
+tb = [r for r in rows("tier_b_logged.csv") if r["sym"] in ("ES", "NQ") and r["id"] not in TB_OUT]
 write("test_tierb.csv", tb, COLS)
 n = lambda c: sum(1 for r in out if r["conf"] == c)
-print(f"Tier A checked: {len(out)} rows; high {n('high')}, medium {n('medium')}, low {n('low')}; primary {len(out) - n('low')}; Tier B test rows {len(tb)}")
+print(f"Tier A checked: {len(out)} rows; high {n('high')}, medium {n('medium')}, low {n('low')}, contract mismatch {n('contract')}; primary {n('high') + n('medium')}; Tier B test rows {len(tb)}")
