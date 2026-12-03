@@ -175,3 +175,13 @@ Two details of the data changed while it was being collected. No rule, row, wind
   The signed gap is the dollar-weighted mean over those trades, entries and exits together and separately.
   BIG for the unsigned gaps and for M2 is this lane's Alpaca rebuild (it includes funds); the signed gap uses X1's own
   names (Yahoo survivors, stocks only).
+
+## Addendum 2 (2026-12-03 22:52 UTC, before any return of the rule was computed): two downloads made for other lanes
+This thread holds the only Alpaca key, so two other lanes asked it to fetch data. Neither file is read by any code of
+this lane, and only row counts are printed here.
+- ETF flow lane: the best bid and offer 10 minutes before the close for its 223 ETFs on the 12 quarter-end days of
+  2019-21 (its 2022 days were left out because this lane seals 2022 on).
+- Kalshi forecast lane (by the coordinator's ruling for that lane): SPY and QQQ 1-minute bars, regular session,
+  2021-07..2025-12, into `alpaca_sip/minute_spy_qqq/`. This IS intraday data dated inside this lane's sealed window
+  for two tickers of its universe; it is the one exception to "not downloaded", it is written straight to that
+  folder, and `sip_orb.py` cannot read it (its loaders stop at 2021-12-31).
