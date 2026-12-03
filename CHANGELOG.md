@@ -734,3 +734,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v728 | 2026-12-03 07:23:17Z | Run memory curator, part 12 | threads.md | edit | FX lane closed, part 3 resolved | handoff_loop_fx_2026-12-03c.md; FX lane part 3 closing message; coordinator relay 2026-12-03 07:20 UTC | 88ba294603 -> 229db12703 |
 | v729 | 2026-12-03 07:26:02Z | Run memory curator, part 12 | ACL.json | edit | add successor Run memory curator, part 13; remove resolved part 11 from writers (succession rule, digest item 20) | handoff_curator_2026-12-03h.md | 33fca03ab0 -> a79d7d5d0e |
 | v730 | 2026-12-03 07:26:04Z | Run memory curator, part 12 | threads.md | edit | curator hands over to part 13 | handoff_curator_2026-12-03h.md | 229db12703 -> fb87f517dd |
+| v731 | 2026-12-03 07:26:04Z | Run memory curator, part 12 | status.md | edit | curator handover | handoff_curator_2026-12-03h.md | 0894cd8453 -> 524519a06c |
