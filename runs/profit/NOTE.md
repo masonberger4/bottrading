@@ -602,3 +602,47 @@ Counts after X1: this lane adds 15 scored rows (XS0001-XS0015). Shared count as 
 closed-end-fund rows (PC) + 11 crypto rows (CR) + these 15 = 1,557 (the six CL rows are look rows; the Kalshi lane
 is not merged yet and adds its own). Confirmatory 4 of 5, looks 4 of 5, ledger N 1,422: unchanged. 2014-18
 and 2023-26 untouched for single stocks: no return dated there was computed.
+## IN1, insider buying in single stocks, scored once 2026-12-03 (pre-registration 4540eb0; builder b0cddf8 pushed before the run)
+EXPLORATORY SCREEN ON SURVIVORS (family 6 of the map). Filings: every SEC Form 4 since 2003 from the free Layline copy
+on Harvard Dataverse (245,938 qualifying officer / director purchase filings; 103,772 of them, 42%, find one of today's
+3,368 linked price series). Prices: the E1 Yahoo file. Window 2010-13 plus 2019-22, 2,014 days. A position is bought
+at the open of the day after the filing day and held 63 trading days; "matched survivors" = 3 random stocks of the
+same traded-value tier and the same past-126-day-return fifth, bought and held the same way. Costs 25 to 50 bp a side
+in small names ($0.5M to $10M traded a day), IWM hedge 2 bp a side and 0.5% a year.
+
+| row | Sharpe | t | t at 2x costs | 2010-13 | 2019-22 | $ a year | drawdown |
+|---|---|---|---|---|---|---|---|
+| IN0001 small, all buys, 63 days, minus matched survivors, NO costs (lead row) | 0.75 | 2.13 | | 1.82 | 0.14 | 11,959 | 34,781 |
+| **IN0002 small, all buys, 63 days, hedged with IWM, after costs (the tradable form)** | **0.26** | **0.73** | -0.59 | 0.93 | -0.09 | 4,098 | 37,279 |
+| IN0003 small, 3+ insiders in 30 days, minus matched, no costs | 0.38 | 1.08 | | 0.84 | 0.08 | 6,063 | 22,712 |
+| IN0004 small, 3+ insiders, hedged, after costs | 0.15 | 0.42 | -0.45 | 0.57 | -0.14 | 2,365 | 33,050 |
+| IN0005 small, opportunistic (the paper's rule), minus matched, no costs | 0.30 | 0.84 | | 1.14 | -0.10 | 4,724 | 37,691 |
+| IN0006 small, all buys, 126 days, hedged, after costs | 0.30 | 0.84 | -0.04 | 0.98 | -0.05 | 4,718 | 36,022 |
+| IN0007 small, all buys, 21 days, minus matched, no costs | 0.91 | 2.57 | | 1.50 | 0.47 | 14,438 | 32,936 |
+| IN0008 big ($10M+ a day), all buys, 63 days, minus matched, no costs | 0.69 | 1.94 | | 0.62 | 0.77 | 10,914 | 28,214 |
+
+VERDICT by the written rule: NOT A LEAD. Row 1 clears t 2 and is positive in both periods, but the tradable form
+(row 2) loses in 2019-22 and at twice the costs. Insider buying in small names is closed on free data.
+
+Reading it:
+- The effect is there before costs and about the published size: bought small names beat their matched survivors by
+  5.1% a year (1.23% per position against IWM over 63 days, month-clustered t 3.25; the matched survivors 0.46%,
+  t 0.77). Without the bad-tick filter row 1 is t 1.92.
+- It has faded: Sharpe 1.82 in 2010-13, 0.14 in 2019-22 (2020 lost, 2021-22 flat). The paper's own "opportunistic"
+  filter and the cluster rule do not rescue it; both are worse than plain buys, on a fifth of the names.
+- It is front-loaded, which is what kills the small account. Held 21 days it earns 9.1% a year over matched stocks
+  before costs (t 2.57) but that many trades cost 9.8% a year. Held 63 days the cost is 3.1% a year against 5.7% over
+  IWM; held 126 days, 1.7% against 4.3%. After costs and the hedge about 2% a year is left on 7 to 8% of volatility:
+  on $25,000 about $500 a year, and nothing at twice the costs.
+- Big names (row 8) are the one row that did not fade (0.62 then 0.77, t 1.94 before costs, 3.6% a year over matched
+  stocks, and they would cost only about 0.65% a year to trade). It is one of eight rows, in the group the papers
+  said would be weaker, and no after-cost row was written for it, so it is an observation, not a lead; by the
+  written rule nothing more is tried on these data. A fresh pre-registration would have to spend 2014-18.
+- The long leg by itself after costs: 17.3% a year at 26.7% volatility (Sharpe 0.65), most of it the small-cap
+  market. Correlation of row 2 with P: -0.05.
+- Survivors only: the control leg takes out the average survivor's advantage, not all of it (purchases in companies
+  that later died are missing on the long side only). Even row 1 is a screen, not a claim.
+
+Counts: 8 rows IN0001-IN0008 (shared count +8). No look, no confirmatory slot, nothing bought. 2014-18 and 2023-26
+untouched for single stocks. Data: /mnt/project-files/mentorship/data/layline_insider/ (three built files; rebuild
+with `python3 runs/profit/insider_data.py download`).
