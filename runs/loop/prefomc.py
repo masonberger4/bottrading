@@ -264,7 +264,7 @@ def decide():
     res = {}
     for typ in ("pre", "pre_m5"):
         r = res[typ] = _line(late, typ, "discovery")
-        print(f"2019-22 {typ}: n {r['events']} dates {r['days']} net {r['r_net']:+.4f} R ({r['r_net'] * r['bp']:+.1f} bp) t {r['t']:+.2f} | other dates "
+        print(f"2019-22 {typ}: n {r['events']} dates {r['days']} net {r['r_net']:+.4f} R ({r['r_net'] * r['bp']:+.1f} bp of the adjusted price) t {r['t']:+.2f} | other dates "
               f"{r['r_ctrl']:+.4f} R, difference t {r['t_vs_ctrl']:+.2f} | 2x costs {r['r_2x']:+.4f} | markets {r['mkts_pos']} years {r['yrs_pos']} | "
               f"$ {r['usd_1k']:,.0f} dd {r['dd_1k']:,.0f} | with no stop {r['nostop']:+.4f} R before costs")
     e = {}
@@ -272,7 +272,7 @@ def decide():
         for mult in (1.0, 2.0, 3.0):
             r = e[(typ, mult)] = _line(early, typ, "early", mult)
             if mult == 2.0:
-                print(f"2010-15 {typ} (CFD, cost 2x): n {r['events']} dates {r['days']} net {r['r_net']:+.4f} R ({r['r_net'] * r['bp']:+.1f} bp) t {r['t']:+.2f} | "
+                print(f"2010-15 {typ} (CFD, cost 2x): n {r['events']} dates {r['days']} net {r['r_net']:+.4f} R ({r['r_net'] * r['bp']:+.1f} bp of the adjusted price) t {r['t']:+.2f} | "
                       f"other dates {r['r_ctrl']:+.4f} R, difference t {r['t_vs_ctrl']:+.2f} | markets {r['mkts_pos']} years {r['yrs_pos']} | "
                       f"$ {r['usd_1k']:,.0f} dd {r['dd_1k']:,.0f} | with no stop {r['nostop']:+.4f} R before costs")
         print(f"   2010-15 {typ} net at 1x / 2x / 3x costs: {e[(typ, 1.0)]['r_net']:+.4f} / {e[(typ, 2.0)]['r_net']:+.4f} / {e[(typ, 3.0)]['r_net']:+.4f} R")
