@@ -15,7 +15,7 @@ Model 10 (swing, stalk 50-75 pips/week, any TF): stage = weekly range expansion;
 - Partials: one at each new short-term low taken; two partials, the third exit closes everything; or one partial then full ~20:43-23:43, ~26:59-27:34, ~44:50-45:20
 - After two partials trail the stop tightly, but not 5-10 pip stops; think three drives ~24:12-25:25
 - Ignore minor highs/lows too close to the entry; wait for a meaningful one ~25:25-26:59, ~46:22-46:46
-- Entry timing: raid of single high / double top during a kill zone (London or NY open), on Mon/Tue/Wed of a bearish week ~29:54-31:44
+- Entry timing: raid of single high / double top during a kill zone (London or NY open), on Mon/Tue/Wed of a bearish week ~15:25-15:54
 - OSOK cover: generally Thursday NY open makes the low of a bearish week; London close for day traders ~34:58-35:46
 - Sell 10/15/20/30 pips above an old high in a bearish market ~19:38-20:03
 - Big figure targets: price can reach 10/20/30 pips below a big figure; ICT rarely holds beyond 20 pips below ~40:58-42:42

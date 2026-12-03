@@ -19,7 +19,7 @@ NFP Friday. ICT never trades ahead of NFP/FOMC/CPI/PPI and does not know the num
 - NEWS 08:30-10:00: some driver (08:30, 08:45, 09:15, 09:30, 09:45, 10:00, speeches) usually lands in that window as a smokescreen; 10:30 crude is not a factor for indices ~1:16
 - ORG SEQUENCE: premium ORG = 70% to mid-gap in the first 30 minutes (first bias, scalp OK); then decide continuation vs full gap closure; below a premium gap use the gap bottom as resistance and project multiples (deviations) of the ORG ~1:13-1:14, ~1:25, ~1:51 (ORG-CE-WINDOW)
 - QUADRANT BODY SIGNATURE: grade an FVG (include the adjoining volume imbalance in the range) with quadrants; bearish = bodies close below the upper quadrant; wicks outside ("Mohawk") are allowed ~1:48-1:51 (FVG-VALID)
-  - A breakaway gap: price returns to its half "not one tick more", then continues ~1:46, ~1:51
+  - A breakaway gap: price returns to its half "not one tick more", then continues ~1:50:30, ~1:59:32
 - A consistent 25-30 handles every day is the goal; don't chase NFP candles ~1:14
 - RTH vs ETH: ETH 18:00-17:00, RTH 09:30-16:15; the ORG always uses RTH ~1:10
 
