@@ -487,3 +487,46 @@ Counts after E1: this lane adds 8 scored rows (EA0001-EA0008) to the registry (n
 plus 9 look rows). Shared count 1,519 (1,511 after P6 and P7, + these 8; other lanes still running may add more).
 Confirmatory 4 of 5, looks 4 of 5, ledger N 1,422: unchanged. 2014-18 and 2023-26 untouched for single stocks: no
 return dated there was computed.
+## CEF, closed-end fund discounts, scored once 2026-12-03 (pre-registration 9c323a5; builder d29edd6, e1158cd pushed before the run)
+EXPLORATORY SCREEN ON SURVIVORS: 302 funds listed today with a daily NAV on Yahoo (106 eligible in 2005, 248 in 2022;
+the industry listed about 635 and 441). Window 2005-03..2013 plus 2019-22, 3,212 days, monthly re-forming, signal one
+day before the trade. Costs 30 / 60 bp a side on the funds, 3% a year to borrow a fund short, hedge with six ETFs.
+
+| row | Sharpe | t | t at 2x costs | before 2010 | 2010-13 | 2019-22 | $ a year | drawdown |
+|---|---|---|---|---|---|---|---|---|
+| PC0001 L: cheapest minus richest fifth, BEFORE costs | 1.56 | 5.56 | | 1.68 | 1.26 | 1.79 | 24,705 | 22,516 |
+| PC0002 L: the same after costs and borrow | 0.65 | 2.33 | -0.82 | 0.76 | 0.48 | 0.73 | 10,368 | 34,158 |
+| PC0003 L: cheapest fifth hedged | 0.32 | 1.14 | 0.28 | 0.39 | 0.15 | 0.36 | 5,054 | 65,242 |
+| PC0004 Z: cheapest minus richest, after costs | 0.35 | 1.26 | -3.70 | 0.66 | -0.44 | 0.69 | 5,603 | 56,702 |
+| PC0005 Z: cheapest fifth hedged | 0.15 | 0.53 | -0.97 | 0.24 | 0.22 | 0.03 | 2,359 | 55,338 |
+| PC0006 C: cheapest minus richest, after costs | 0.68 | 2.44 | -2.21 | 0.83 | 0.33 | 0.88 | 10,838 | 30,561 |
+| **PC0007 C: cheapest fifth hedged (JUDGED)** | **0.18** | **0.66** | -0.77 | 0.31 | 0.03 | 0.11 | 2,913 | 61,472 |
+| PC0008 C: cheapest fifth minus all funds | 0.46 | 1.63 | -1.24 | 0.63 | 0.06 | 0.71 | 7,251 | 39,319 |
+| PC0009 control: richest fifth hedged | -0.95 | -3.37 | -4.79 | -0.82 | -1.20 | -1.04 | -15,002 | 192,821 |
+| PC0010 control: all funds hedged | 0.19 | 0.68 | 0.41 | 0.20 | 0.39 | 0.09 | 3,038 | 64,247 |
+| PC0011 C: 20 cheapest funds hedged | 0.16 | 0.55 | -1.04 | 0.30 | -0.12 | 0.10 | 2,465 | 60,776 |
+| PC0012 C: cheapest fifth unhedged, over bills | 0.49 | 1.73 | 0.95 | 0.37 | 0.75 | 0.50 | 7,701 | 57,136 |
+
+VERDICT by the written rules: the signal REPLICATES (row 1: 1.56 against the papers' 1.52), the judged row is NOT
+CONFIRMED (t 0.66; fails a, c and d; passes b and e). The simple discount rules are closed on free data.
+
+Reading it:
+- The effect is real before costs and has not faded (1.79 in 2019-22). The discount of the cheapest fifth narrows 0.44
+  points over the next month, that of the richest widens 0.81.
+- A small account cannot collect it. The cheapest fifth hedged makes 6.8% a year before costs (Sharpe 0.58, t 2.08)
+  and 2.1% after: costs take 4.6% a year at 4.65 turns a year. On $25,000 that is about $530 a year at 11.6%
+  volatility. At $1,000 a day of risk it needs $137,000 long and had a $61,000 drawdown (2008: -$25k, 2009: +$43k).
+- The hedge is loose: 11.6% a year left over, against the 6 to 8% planned, because discounts widen together in a
+  sell-off. Regressed on the six ETFs the judged row's intercept is -1.4% a year (t -0.55).
+- More than half of the long-short figure is the SHORT side: the richest fifth hedged loses 11.3% a year after costs
+  (6.3% before). Avoiding funds at a premium is the usable finding; shorting them needs a borrow that a small
+  account often cannot get, and rows 2 and 6 are gone at twice the costs.
+- Costs decide it and are assumed, not quoted. The bars put the median spread near 26 bp in 2010-13 and 2019-22
+  (75th percentile 40 to 54), so 30 bp a side is on the high side for the median fund and about right for the wide
+  ones; no cheaper figure was scored. Correlation of the judged row with P: 0.02.
+- Disclosure: the dry run on random returns printed one real description before the scored run, the next-month
+  discount change by fifth (above). No rule, cost or row was changed after it.
+- Survivors only: dead funds are missing and the bias is of unknown sign, so even row 1 is a screen, not a claim.
+
+Not built: activist and tender events (no free event list from the cloud; SEC EDGAR wants a declared contact).
+Counts: 12 rows PC0001-PC0012 (shared count +12). No look, no confirmatory slot, nothing bought.
