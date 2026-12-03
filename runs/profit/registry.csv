@@ -47,6 +47,30 @@ PR0036,2026-12-03,P5 screen (8972e20),S9 on S1's scored days,2010-09..2013 + 201
 PR0037,2026-12-03,P5 screen (8972e20),S9 control: SPY on all other days,2010-09..2013 + 2019-22,1847,0.59,1.6,1.7,,0.906,0.421,9373,68698,-38316,no,reported
 PR0038,2026-12-03,P5 screen (8972e20),S9 on its own window (1993-02..2013 + 2019-22),1993-02..2013 + 2019-22,6277,0.429,2.14,2.28,1.85,0.425,0.45,6805,169513,-38089,no,reported
 PR0039,2026-12-03,P5 screen (8972e20),B5 = S1 + S2 + S4 + S9 equal risk (holds seen sleeves),2010-09..2013 + 2019-22,1678,1.405,3.62,3.64,2.59,1.214,1.55,22300,148491,-16903,no,reported
+PR0040,2026-12-03,P6 screen (acb03e1),"S4 on the US curve note, 1990-01..2002-07  [VALIDATION]",1990-01..2002-07,3127,0.664,2.34,2.18,,0.664,,10537,130756,-35461,no,proxy good
+PR0041,2026-12-03,P6 screen (acb03e1),"control: US curve note on all other days, 1990-01..2002-07",1990-01..2002-07,3127,0.346,1.22,1.22,,0.346,,5500,68252,-39969,no,reported
+PR0042,2026-12-03,P6 screen (acb03e1),"S4 on the US curve note, 1961-06..1989-12  [LEAD ROW A1: the fresh years]",1961-06..1989-12,7114,-0.184,-0.98,-0.91,-2.0,-0.184,,-2923,-82526,-182651,screen lead row,not shown before 1990: closed
+PR0043,2026-12-03,P6 screen (acb03e1),"control: US curve note on all other days, 1961-06..1989-12",1961-06..1989-12,7114,0.051,0.27,0.23,,0.051,,804,22694,-129602,no,reported
+PR0044,2026-12-03,P6 screen (acb03e1),proxy check: S4 on the US curve note on IEF's days (2002-07-31..2013 + 2019-22),2002-07-31..2013 + 2019-22,3859,0.834,3.26,3.35,,0.792,0.986,13243,202792,-35788,no,reported
+PR0045,2026-12-03,P6 screen (acb03e1),S4 on the UK curve note,1979-01..2013 + 2019-22,9856,0.302,1.89,1.85,0.78,0.348,-0.201,4792,187433,-88664,no,reported
+PR0046,2026-12-03,P6 screen (acb03e1),control: UK curve note on all other days,1979-01..2013 + 2019-22,9856,0.053,0.33,0.3,,0.122,-0.682,839,32800,-85371,no,reported
+PR0047,2026-12-03,P6 screen (acb03e1),S4 on the Germany curve note,1999-01..2013 + 2019-22,4831,0.102,0.45,0.46,-0.66,0.206,-0.27,1619,31045,-71692,no,reported
+PR0048,2026-12-03,P6 screen (acb03e1),control: Germany curve note on all other days,1999-01..2013 + 2019-22,4831,0.091,0.4,0.41,,0.349,-0.932,1440,27611,-79595,no,reported
+PR0049,2026-12-03,P6 screen (acb03e1),S4 on the Japan curve note,1974-09..2013 + 2019-22,11169,-0.078,-0.52,-0.52,-2.88,-0.06,-0.529,-1238,-54854,-158144,no,reported
+PR0050,2026-12-03,P6 screen (acb03e1),control: Japan curve note on all other days,1974-09..2013 + 2019-22,11169,0.57,3.8,3.4,,0.644,-0.878,9050,401100,-96484,no,reported
+PR0051,2026-12-03,P6 screen (acb03e1),ABROAD = UK + Germany + Japan at equal risk  [LEAD ROW abroad],1974-09..2013 + 2019-22,11578,-0.088,-0.6,-0.53,-3.38,-0.049,-0.546,-1397,-64193,-177279,screen lead row,not shown abroad: closed
+PR0052,2026-12-03,P6 screen (acb03e1),"control: the three countries on all other days, equal risk",1974-09..2013 + 2019-22,11578,0.248,1.68,1.3,,0.361,-1.029,3936,180831,-219571,no,reported
+PO0001,2026-12-03,P7 options screen (1303e79; filed as P6),"S10 hedged PUTY (2% OTM put selling), own window  [LEAD ROW]",1993-08..2013 + 2019-22,6148,-0.046,-0.23,-0.26,-0.68,0.083,-0.545,-737,-17985,-113894,screen lead row,not a lead: closed
+PO0002,2026-12-03,P7 options screen (1303e79; filed as P6),"S10 hedged PUTY, D88 window",2010-09..2013 + 2019-22,1847,-0.548,-1.48,-1.74,-1.72,-0.576,-0.545,-8695,-63725,-86667,no,reported
+PO0003,2026-12-03,P7 options screen (1303e79; filed as P6),"S10 hedged PUT (at the money), 2007-07..2013 + 2019-22",2007-07..2013 + 2019-22,2643,-0.079,-0.26,-0.3,-0.55,0.121,-0.418,-1253,-13145,-63102,no,reported
+PO0004,2026-12-03,P7 options screen (1303e79; filed as P6),"S10 hedged WPUT (weekly), 2006-08..2013 + 2019-22",2006-08..2013 + 2019-22,2873,-0.507,-1.71,-1.82,-2.57,-0.01,-1.476,-8043,-91691,-120895,no,reported
+PO0005,2026-12-03,P7 options screen (1303e79; filed as P6),"S10 hedged BXMD (30-delta call selling), own window",1993-08..2013 + 2019-22,6147,0.063,0.31,0.4,-0.43,0.232,-0.716,995,24259,-79042,no,reported
+PO0006,2026-12-03,P7 options screen (1303e79; filed as P6),"S10 hedged CNDR (iron condor), own window",1993-08..2013 + 2019-22,6147,0.125,0.62,0.7,0.06,0.256,-0.521,1982,48355,-89742,no,reported
+PO0007,2026-12-03,P7 options screen (1303e79; filed as P6),"S10 hedged BFLY (iron butterfly), own window",1993-08..2013 + 2019-22,6147,-0.022,-0.11,-0.12,-0.47,0.032,-0.255,-355,-8661,-101042,no,reported
+PO0008,2026-12-03,P7 options screen (1303e79; filed as P6),"Put overlay: PPUT minus SPY (5% protective put), own window",1993-02..2013 + 2019-22,6274,-0.382,-1.91,-2.46,-2.09,-0.418,-0.26,-6068,-151068,-152317,no,reported
+PO0009,2026-12-03,P7 options screen (1303e79; filed as P6),"Timed: hedged PUT only after VIX < 3-month VIX, D88 window",2010-09..2013 + 2019-22,1847,-0.376,-1.02,-1.08,-1.62,-0.355,-0.4,-5976,-43801,-83090,no,not a lead: closed
+PO0010,2026-12-03,P7 options screen (1303e79; filed as P6),"Unhedged PUTY in excess of bills, own window",1993-08..2013 + 2019-22,6148,0.345,1.71,2.01,,0.359,0.31,5484,133791,-51054,no,reported
+PO0011,2026-12-03,P7 options screen (1303e79; filed as P6),B6 = S1 + S2 + S4 + hedged PUTY equal risk (holds seen sleeves),2010-09..2013 + 2019-22,1678,1.14,2.94,2.96,1.87,0.66,1.513,18092,120470,-18435,no,reported
 EA0001,2026-12-03,E1 screen (47cab36),"E1 drift, SMALL, composite, days 2-60, TOP minus BOTTOM, no costs  [LEAD ROW]",2010..2013 + 2019-22,2014,0.642,1.81,1.8,,0.937,0.517,10185,81396,-45165,screen lead row,not a lead: purchase not recommended for this family
 EA0002,2026-12-03,E1 screen (47cab36),"E1 drift, SMALL, composite, days 2-60, TOP hedged with IWM, after costs",2010..2013 + 2019-22,2014,0.17,0.48,0.49,-1.17,-0.001,0.276,2699,21569,-55667,no,reported
 EA0003,2026-12-03,E1 screen (47cab36),"E1 drift, SMALL, surprise alone, days 2-60, top minus bottom fifth, no costs",2010..2013 + 2019-22,2014,0.716,2.02,1.97,,0.876,0.648,11366,90835,-59929,no,reported
