@@ -477,3 +477,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v471 | 2026-12-03 02:16:47Z | Run memory curator, part 7 | results.md | edit | R23 Charter and Trade Executions model review (PRs #194, #198); Trade Executions count corrected to 71 in the inventory line | PR #194; PR #198 | 0427a73c41 -> 7c6be3538a |
 | v472 | 2026-12-03 02:16:47Z | Run memory curator, part 7 | threads.md | edit | curator is part 7 | coordinator relay 2026-12-03 02:12 UTC | 9e2a2afb64 -> fdcbfed032 |
 | v473 | 2026-12-03 02:16:48Z | Run memory curator, part 7 | status.md | edit | extraction audit, Charter/TE review, OTE series, curator part 7 | PRs #193, #194, #196, #198 | 2d14765558 -> 08a40fb40f |
+| v474 | 2026-12-03 02:16:49Z | Run memory curator, part 7 | proposals/dreamer__data.md | edit | mark merged (S6, S7 applied 2026-12-03; TE count settled at 71) | curator pass 2026-12-03 part 7 | 6f6484f400 -> f50a93d698 |
