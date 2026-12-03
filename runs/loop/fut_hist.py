@@ -206,6 +206,10 @@ def adjust_last_common(df: pd.DataFrame, pool: pd.DataFrame, look: int = 60) -> 
 
 
 COLS = ["open", "high", "low", "close", "volume", "instrument_id", "exp"]
+# The one roll that is not in the session dated expiry-7: the vendor has no ES / NQ bars at all for the sessions dated
+# 2014-06-12 and 2014-06-13 (its warned days), so the first bar on the September contract is in the session of 06-16.
+# {market: {expected session: session the roll bar is in}}. Any other roll off the calendar stops the build.
+ROLL_EXCEPTIONS = {"ES": {"2014-06-13": "2014-06-16"}, "NQ": {"2014-06-13": "2014-06-16"}, "YM": {}}
 DEGRADED = ("2014-06-11", "2014-06-12", "2014-06-13")           # Databento's warning (its list was cut short)
 
 
@@ -248,6 +252,9 @@ def _chain(sym: str) -> tuple[pd.DataFrame, dict]:
     pool = pd.concat([v0[COLS], nxt[COLS]])
     pool.index = pd.DatetimeIndex(pool.index).tz_convert(NY)
     pool = pool[~pool.set_index("instrument_id", append=True).index.duplicated(keep="first")].sort_index()
+    # the v.0 tag is by run of instrument_id: a flip-flop run would give one contract two expiries
+    assert pool.groupby("instrument_id")["exp"].nunique().max() == 1, f"{sym}: an instrument_id carries two expiries"
+    assert pool.groupby("exp")["instrument_id"].nunique().max() == 1, f"{sym}: an expiry carries two instrument_ids"
     sd = session_date(pool.index)
     us = sd.unique()
     want = sd.map(dict(zip(us, target(us))))
@@ -272,6 +279,11 @@ def _chain(sym: str) -> tuple[pd.DataFrame, dict]:
     # a roll is on the calendar when its first bar belongs to the session dated expiry-7 (the first bar can be 18:01 or 18:02)
     q["roll_sessions"] = [str(d) for d in session_date(rolls)]
     q["roll_sessions_expected"] = [str((t + pd.Timedelta(hours=6)).date()) for t in roll_times()]
+    assert q["same_contract_at_join"], f"{sym}: the series does not end on the engine's first contract"
+    assert len(rolls) == len(roll_times()) == 22, f"{sym}: {len(rolls)} rolls"
+    off = {b: a for a, b in zip(q["roll_sessions"], q["roll_sessions_expected"]) if a != b}
+    assert off == ROLL_EXCEPTIONS[sym], f"{sym}: rolls off the calendar {off}"
+    assert all(b >= "2014-01-01" for b in off), f"{sym}: a CHOOSE-year roll is off the calendar {off}"
     q["contracts"] = int(df.instrument_id.nunique())
     q["bars_by_year"] = df.groupby(df.index.year).size().to_dict()
     q["v0_bars"], q["next_bars"], q["series_bars"] = len(v0), len(nxt), len(df)
@@ -326,6 +338,12 @@ def _chain(sym: str) -> tuple[pd.DataFrame, dict]:
     w = src[(src.sd >= dt.date(2014, 6, 9)) & (src.sd <= dt.date(2014, 6, 18))]
     q["pool_bars_2014_06"] = {f"{a} {b} exp {c}": int(n) for (a, b, c), n in w.groupby(["sd", "src", "exp"]).size().items()}
     q["session_dates"] = [str(d.date()) for d in sc.index]
+    # weekdays with no bar at all: listed for the CHOOSE years, counted for 2014-15
+    nobar = pd.bdate_range(sc.index[0], sc.index[-1]).difference(sc.index)
+    q["weekdays_without_bars_choose"] = [str(d.date()) for d in nobar if d.year <= 2013]
+    q["weekdays_without_bars_2014_15"] = int((nobar.year >= 2014).sum())
+    short = sc[(sc.rth_bars < 300) & (sc.index.year <= 2013)]
+    q["sessions_under_300_rth_bars_choose"] = {str(d.date()): int(n) for d, n in short["rth_bars"].items()}
     q["median_2014"] = {"bars": float(sc[sc.index.year == 2014]["bars"].median()), "rth_bars": float(sc[sc.index.year == 2014]["rth_bars"].median())}
     q["bad_ohlc_bars_by_year"] = ((df.high < df[["open", "close"]].max(axis=1)) | (df.low > df[["open", "close"]].min(axis=1))
                                   | (df[["open", "high", "low", "close"]].sub(df.adj, axis=0) <= 0).any(axis=1)).groupby(df.index.year).sum().to_dict()
@@ -350,6 +368,8 @@ def build() -> None:
             print("   ", r)
         print(f"   sessions by year {q['sessions_by_year']}; median bars a session {q['median_bars_per_session_by_year']}; "
               f"median regular-session bars {q['median_rth_bars_by_year']}; sessions under 300 regular bars {q['sessions_under_300_rth_bars_by_year']}")
+        print(f"   weekdays with no bar, 2010-13: {q['weekdays_without_bars_choose']}; 2014-15: {q['weekdays_without_bars_2014_15']} (count only)")
+        print(f"   sessions under 300 regular bars, 2010-13 (date: regular bars): {q['sessions_under_300_rth_bars_choose']}")
         print(f"   pool bars a session around the June 2014 roll (session source contract: bars): {q['pool_bars_2014_06']}")
         print(f"   bars with an impossible OHLC or a price <= 0, by year: {q['bad_ohlc_bars_by_year']}")
         print(f"   June 2014 (Databento warned 11 / 12 / 13), bars a session; the year's median {q['median_2014']}:")
@@ -400,6 +420,18 @@ def check() -> None:
         print("   clock (year | winter | summer):")
         for line in _edges(df):
             print("     ", line)
+        mod = np.asarray(df.index.hour * 60 + df.index.minute)
+        day = df.index.tz_localize(None).normalize()
+        wk = np.asarray(df.index.dayofweek)
+        n_days = pd.Series(day[(mod >= 570) & (mod < 960)]).groupby(df.index.year[(mod >= 570) & (mod < 960)]).nunique()
+        print("   share of regular-session days with at least one bar in each stretch of the New York day, by year:")
+        for name, a, z, days_ok in (("18:00-23:59 (Sun-Thu)", 1080, 1440, (6, 0, 1, 2, 3)), ("00:00-09:29", 0, 570, (0, 1, 2, 3, 4)),
+                                    ("09:30-16:14", 570, 975, (0, 1, 2, 3, 4)), ("16:15-16:29", 975, 990, (0, 1, 2, 3, 4)),
+                                    ("16:30-16:59", 990, 1020, (0, 1, 2, 3, 4)), ("17:00-17:14", 1020, 1035, (0, 1, 2, 3, 4)),
+                                    ("17:15-17:29", 1035, 1050, (0, 1, 2, 3, 4)), ("17:30-17:59", 1050, 1080, (0, 1, 2, 3, 4))):
+            k = (mod >= a) & (mod < z) & np.isin(wk, days_ok)
+            got = pd.Series(day[k]).groupby(df.index.year[k]).nunique().reindex(n_days.index).fillna(0)
+            print(f"      {name}: " + ", ".join(f"{y} {v:.0%}" for y, v in (got / n_days).items()))
         tr = traded(df)
         r = tr["close"].pct_change()
         same = df["instrument_id"].eq(df["instrument_id"].shift())

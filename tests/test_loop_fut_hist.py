@@ -122,3 +122,21 @@ def test_adjust_last_common_uses_the_last_minute_both_contracts_traded():
     # no common minute at all: falls back to open minus close and says so
     out3 = FH.adjust_last_common(held, held)
     assert out3["adj"].iloc[0] == 8.0 and out3.loc[new_t[0], "adj_lag"] == -1
+
+
+def test_no_other_loop_module_names_the_raw_or_built_folders():
+    """Only fut_hist.py may name the bought 2010-15 files or the built 2010-13 folder: everything else loads through it."""
+    loop = Path(FH.__file__).resolve().parent
+    bad = []
+    for f in sorted(loop.rglob("*.py")):
+        if f.name == "fut_hist.py":
+            continue
+        txt = f.read_text(errors="ignore")
+        bad += [(f.name, w) for w in ("fut_2010-15", "roll_next_2010-15", "fixed_roll_2010_13") if w in txt]
+    assert bad == []
+
+
+def test_roll_exceptions_are_sealed_year_only():
+    for sym, ex in FH.ROLL_EXCEPTIONS.items():
+        assert all(k >= "2014-01-01" and v >= "2014-01-01" for k, v in ex.items())
+    assert FH.ROLL_EXCEPTIONS["YM"] == {}
