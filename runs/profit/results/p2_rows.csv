@@ -1,0 +1,10 @@
+name,days,sharpe,t,t_nw,t_2x,sharpe_2010_13,sharpe_2019_22,usd_year,usd_total,dd,verdict
+"S1L intraday momentum through a limit order, sized",1798,0.183,0.49,0.5,-0.41,-0.396,0.695,2903,20710,-36676,execution track: not confirmed
+S1L with every fill at $5 (fill-price effect only),1798,0.047,0.12,0.13,,-0.614,0.633,738,5268,-47412,
+"S4 month-end Treasuries (IEF, last 3 days)",1798,0.915,2.44,2.58,1.93,0.96,0.878,14521,103607,-19593,
+S4 control: IEF on all other days,1798,-0.49,-1.31,-1.35,,-0.055,-0.844,-7773,-55459,-82211,
+S5 six-currency carry (ETFs),1798,0.268,0.72,0.71,0.54,0.216,0.333,4260,30397,-29792,
+S6 dollar carry (ETFs),1798,0.134,0.36,0.36,0.25,0.021,0.234,2133,15219,-47679,
+Q = S4 + S5 + S6 equal risk  [JUDGED],1678,0.704,1.82,1.88,1.3,0.509,0.861,11174,74403,-26346,not confirmed
+Q on its own window (2007-03..2013 + 2019-22),2610,0.48,1.54,1.56,0.98,0.298,0.818,7616,78876,-38874,
+B = S1L + S2 + S4 + S5 + S6 equal risk,1678,1.165,3.01,2.93,2.15,0.762,1.51,18494,123149,-23824,
