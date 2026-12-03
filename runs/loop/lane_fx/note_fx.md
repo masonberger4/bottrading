@@ -255,3 +255,27 @@ Read:
 
 Standing: NO stored ICT rule qualifies for a build on 2005-15 plus 2019-22. Lane registry stays 4 rows; nothing
 scored; looks 3 of 5; 2016-18 and 2023-26 untouched.
+
+### Limit-order form of F1's Tokyo-fix windows: power line only, NOT built (part 3, 2026-12-03 07:20 UTC)
+
+The coordinator (07:15 UTC) asked for the one follow-up with a stored gross reading behind it, with the reviewer to
+accept the fill model first. Proposed model, on bid bars: a limit at the bid open of the window's first bar on the
+rule's side; filled only when a later bar's bid trades THROUGH it by 0.5 x COST_PCT (one tick of the matching future;
+D46's rule), at the limit price, up to the window's midpoint, else no trade; stop and window-end market exit as F1.
+Cost of a filled trade = 0.5 x COST_PCT: a passive entry with a market exit pays no net spread in bid terms, so what is
+left is fees, which on the matching currency futures are about 0.45 (EUR) to 0.75 (GBP, AUD) of COST_PCT.
+
+Power at the stored reading (F1's Tokyo secondary, 2019-22: +0.0223 R before costs, t 2.89, market cost 0.0356 R, se
+0.0077; longer period se 0.0040), assuming the gross holds in 2005-15 and that the fill rule loses no winners (kind:
+a trade that never goes a tick against the order is missed, and those are the best ones):
+
+| fee share of COST_PCT | 2019-22 net R | 2005-15 net R at 2x / 3x | pooled at 2x | power at 2x / 3x | 2019-22 alone |
+|---|---|---|---|---|---|
+| 1.0 (market orders, F1 as scored) | -0.013 | -0.030 / -0.056 | -0.026 | 0% / 0% | 0% |
+| 0.5 (proposed) | +0.005 | -0.004 / -0.017 | -0.002 | 1% / 0% | 8% |
+| 0.3 | +0.012 | +0.007 / -0.001 | +0.008 | 50% / 7% | 31% |
+| 0.25 | +0.013 | +0.009 / +0.003 | +0.010 | 72% / 27% | 40% |
+
+It clears the 50% line only if fees are under about 0.3 of COST_PCT, which the futures' fee schedules do not support,
+and the +0.0223 is itself the better half of F1 picked after the fact. Recommendation sent to the reviewer and the
+coordinator: no build; the FX lane closes with registry FX0001-4.
