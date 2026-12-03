@@ -95,6 +95,76 @@ Charts are not visible to us; anything that depends on what was drawn is marked 
 - [49] Filled exit at the previous day's low at 14:45 (caption says "2:45"), 40 pips.
 - [51-52] Gold: event-driven, "highly manipulated ... a lot of stop hunts and then consolidations"; not for aggressive short-term trading.
 
+## Ep 28 (j0Z2EbuJXGU, 2.6 min). No speech (chart video, no captions). Not reviewable from captions.
+
+## Ep 29 (QkokVv0owSE, 18 min) ES long, Mon 16 May 2022 (demo, recorded live). 1m. Read in full.
+- [00-01] Bias bullish for the start of the week: NQ relative equal highs at 12553.25 as the draw; ES had a daily swing low.
+- [01, 03, 17] CALENDAR: next day 08:30 retail sales and 14:00 Fed chair. The day BEFORE the Fed chair speaks is "very low volatility ... a small range day"; tradable only with experience. On the Fed-chair day itself: "do not try to trade tomorrow".
+- [02] 09:30: a short-term high is taken and price declines. No short: against the bias and "it does not give me a pattern anyway, notice that there's no fair value gap revisited".
+- [03-04] SMT: after 10:00 NQ made a lower low, ES refused. "I'm using inter-market relationships"; it only supports a bias already held.
+- [05] QUALIFIER FOR THE GAP: a shift down and a gap appeared, but "this doesn't fit the criteria because the displacement leg here would require us to see a fair value gap above 50% of the high and the low [of] the displacement leg, and we don't have that, so nothing here fits the model for a short".
+- [05-08] Long: run on sell stops (relative equal lows), rally that shifts structure, retrace into the gap. Price sat in or next to the gap for "eight candles" on the 1m. CLOSE-PROXIMITY ENTRY: missed the ideal fill, bought next to the gap; "as long as you're getting in there really close ... I don't think there's anything wrong with it". Heat 1.75 handles.
+- [08] ADD: after more highs were taken, a second small gap; a limit there filled. Full exit near the high (4022.50).
+
+## Ep 30 (CL94EnGqB4Q, 12 min) NQ, Tue 17 May 2022, Fed chair at 14:00. 1m / 5m / 15m. Read in full.
+- [00-01] Before 14:00 a run toward the morning high fell one tick short, then broke lower: "no model short in here".
+- [01, 11-12] PM CONTINUATION RULE: "many times when there's an afternoon continuation to the upside you'll see that the lows at lunch time will get swept". "If you're bullish and it consolidates in lunch, find the lunch lows, wait for it to run that out, and then they'll resume."
+- [03] His long: below the lunch relative equal lows, in an imbalance; stop below. A gap overhead was "not ... resistance".
+- [05] "At three o'clock the algorithms will start to spool price in the direction [of] the liquidity" (12553.25, hit).
+- [07-08] The afternoon sell-off before the real move "did not give a setup ... these algorithmic principles will not appear in markets that are not likely to deliver".
+
+## Ep 31 (OYNpIeu9czw, 10 min) ES short, 18 May 2022, late morning. 15m / 5m / 1m. Read in full.
+- [02-04] He names the draw (the 16 May low) and leaves the entry to the student: "I'm acting like a scout, you're the sniper".
+- [04-05] NOT ONLY THE OPEN: "some of you are fixated on only looking for the setup at the opening. Well, what happens if you don't get a trade at the opening? Can't you use a fair value gap to get involved with the move?" Yes.
+- [05-07] Entry: a 15m bearish order block (up-close candle) is hit; on 5m/1m price runs through a gap, overshoots, then prints a three-candle swing high. "As soon as this candle closed ... get in and go short." Stop above the swing high. (Entry on the swing-high close, not on a resting limit.)
+- [07] Stop moved early "only because the volatility is so high right now ... that's just sound money management".
+- [08] One partial, then a limit at the target. Each lunch consolidation ran the stops above it before the next leg down.
+
+## Ep 32 (hzoMJQlEv5M, 20 min) ES, 19 May 2022, a consolidation day. Daily / 1h / 5m / 1m. Read in full.
+- [01-02] DAY-TYPE RULE: after an OUTSIDE DAY that closed down, if price trades toward an old low "but falls short of it ... it tends to be a choppy day" (stopped 1 handle above 3855).
+- [04] In the middle of the range it is "50/50". Nothing in the morning fit the model.
+- [06-08, 11, 17] CONSOLIDATION-DAY SETUP: the market makes an initial range and stays in it. Mark 15:00 and 16:00. "Many times at three o'clock to four the algorithm will do something where it goes outside the bounds of the daily range" (here a run through relative equal highs), then returns to the MIDDLE of the day's range (midpoint of the day's high and low). Entry by the model: swing low breaks, gap, return into the gap. 15:00 "used to be the bond close".
+- [09] His trade: short 3940.75, four off at 3908.75 (mid-range), a runner with a limit at the old low 3855.
+
+## Ep 33 (8z6My18WZqA, 16 min) ES, Fri 20 May 2022. 1h / 15m / 5m / 1m. Read in full. (He calls this the last of the daily reviews.)
+- [04, 10-11] WHICH LOW TO BREAK: he refused to act until a specific 15m low (3915.25) broke, not the nearer short-term lows: "you could have if you want to be ultra aggressive ... I don't want to catch a break below a short-term low and then [see it] run relative equal highs".
+- [13] He stopped talking at 10:00 expecting the break at the 10:00 hour; it came.
+- [13-15] PREMIUM EXCEPTION: the return gap after that break was not in the premium half of the displacement leg. "I don't expect it to go to a premium in here because it's going to be in a hurry to ... get down below that 3855 level for the week." On the 1m the entry was at equilibrium or above of the short-term dealing range.
+- [08-09, 11] LEVEL + GAP: shorts were at gaps that formed right after an old low broke. "If the fair value gap doesn't exist I don't trust that level as an old support broken turned resistance."
+- [06-07] PM: "at 1:30 that's when we start watching the afternoon PM session". Friday reversal back to a premium (above 50% of the day's range) into an old imbalance, with a spool into the close after 15:00.
+- [05] "I'm not limited to just one model."
+
+## Ep 34 (t8flQP5jy-Q, 19 min) ES, 24 May 2022 (FOMC week). 5m / 2m. Read in full.
+- [00-01, 05-06, 09-10] SUNDAY OPENING GAP: plot the gap from Sunday's open and extend it across the week. "If [price is] above it look for it to act as support, if it's below it look for it to act as resistance." Most useful in consolidation weeks (FOMC). A dip into the gap with relative equal highs above = long to those highs.
+- [07-08] The morning was "sloppy": a good delivery but without "all of the mechanics of entry". The afternoon gave three clean entries (order block, gap, 15m order block) into his level 3953 (high 3954.50).
+- [15-17] HOW TO MEASURE PREMIUM/DISCOUNT: use the impulse leg IN THE DIRECTION YOU TRADE. For a long: fib from the leg's low to its high, wait for the retrace to 50% or lower, a gap there is the entry. Do not measure a down-leg to find a discount for a long.
+
+## Ep 35 (MdYrslpUezU, 17 min) ES, Thu 26 May 2022. Daily / 15m / 5m / 1h. Read in full.
+- [00-01] Daily bearish order block (up-close candle): "the low, the open and the middle of the range, those are the three sensitive areas". Trading through its mean threshold (50%) "bodes well for a continuation" through the high above.
+- [03-04] Dealing range choice: a leg delivered in two stages; he uses the most recent stage (short-term low to short-term high), 50% = equilibrium, wants a drop into the discount where a gap sits.
+- [05] The 08:30 candle traded into that gap; at 09:30 price exploded up.
+- [07-08] SMT with the lows plotted: NQ made a lower low, ES a higher low inside its gap. It appears "at 8:30, 9:30, at news events". Without a bias, SMT often appears "and then it disappears".
+- [08] He missed the ideal entry and used a close-proximity entry at an order block.
+- [11-12] Do not short into a trend: a run back down through many down-close candles would be "a high resistance liquidity run".
+- [13-15] TIMING TELL: "it gave a nice run earlier, before seven o'clock in the morning, that means we're probably going to have a deep retracement"; then "SMT usually will occur around a 9:30 time period when there has already been a nice early run before seven o'clock".
+- [15-16] Holiday rule: no trade on the Friday before Memorial Day or on the Monday; if trading that Friday, morning only.
+
+## Ep 36 (pWnMpdN_g98, 9 min) ES, Tue 31 May 2022. 1h / 5m / 1m. Read in full.
+- [01] 1h dealing range (swing low to swing high): price is below 50% and in a gap = discount.
+- [05] "I didn't believe we were going to take out the lows here because we should have done it at 8:30 news, it didn't do it."
+- [05-06] The drop at 09:30 gave "no model entry ... that's telling": a rush to clear sell-side, then longs who picked the bottom are stopped once more before the real rally.
+- [04-07] Long 5 at 4120 after sell stops were cleared a second time; three off at 4139.25, two on a limit at 4143.75 (target: the morning high).
+- [08] NFP WEEK: "I typically like to have all my trading done by Wednesday." With no clear daily objective left, "I'm going to sit on my hands".
+
+## Ep 37 (HuZurY0ghDI, 25 min) ES, Thu 2 Jun 2022 (day before NFP). Daily / 1h / 15m / 2m. Read in full.
+- [00] Breaker defined in passing ("low, high, low[er] low ... the high in between, extended out in time"); here it overlapped a daily gap.
+- [01] DAILY BIAS RULE: after a swing low, each day is expected bullish "until we take out this high"; then a day or two of retracement into the gap it left; then up again toward the next short-term high.
+- [03] 08:30 CONDITION: "if we're above the fair value gap high ... at 8:30 and we have not taken out that high, I would expect price to try to make an attempt to get to that level".
+- [01-02, 05-06, 10-11] NO-TRADE: non-farm payroll Friday; and in NFP and FOMC weeks "stop trading by the New York session on Wednesday". Thursday and Friday of NFP week "lose a lot of their precision". If nothing by Wednesday, no trades that week.
+- [08-09] Power of three on the day: open, drop to the daily gap's low (low of the day), rally and close high.
+- [13-19] Late morning (11:37) call: a 5m gap ABOVE price as the draw; a down-close order block, a drop into a gap, delivery 6 minutes after the touch, about 20 minutes to the objective. Price was above the midnight open after making the low of the day.
+- [23] Lunch: the short-term low is run ("a stop run") and price drifts up to the old high. "No model entry" after the low formed, but a gap continuation long was available.
+
 # Emini Market Reviews (Sep 2022, 3 videos, playlist PLVgHx4Z63pabcuPMu6wlM56iPE10RV81X). All read in full.
 These are reviews of his own live trades (entries shown on charts and on X), posted after the 2022 Mentorship ended. They use terms from outside the 2022 model ("institutional order flow entry drill", "balanced price range", "rejection block", "purge and revert") without teaching them.
 
