@@ -1,0 +1,9 @@
+id,name,days,sharpe,t,t_nw,t_2x,sharpe_2010_13,sharpe_2019_22,usd_year,usd_total,dd,ann_ret_pct,ann_vol_pct,verdict
+IN0001,"IN1 insider buys, SMALL, all, 63 days, minus matched survivors, no costs  [LEAD ROW] [survivors only]",2014,0.753,2.13,2.3,,1.822,0.136,11959,95574,-34781,5.09,6.76,not a lead: family closed on free data
+IN0002,"IN1 insider buys, SMALL, all, 63 days, hedged with IWM, after costs  [TRADABLE FORM] [survivors only]",2014,0.258,0.73,0.8,-0.59,0.929,-0.091,4098,32754,-37279,1.99,7.69,reported
+IN0003,"IN1 insider buys, SMALL, cluster of 3+, 63 days, minus matched survivors, no costs [survivors only]",2014,0.382,1.08,1.22,,0.838,0.079,6063,48458,-22712,4.56,11.93,reported
+IN0004,"IN1 insider buys, SMALL, cluster of 3+, 63 days, hedged with IWM, after costs [survivors only]",2014,0.149,0.42,0.45,-0.45,0.567,-0.135,2365,18902,-33050,1.69,11.37,reported
+IN0005,"IN1 insider buys, SMALL, opportunistic, 63 days, minus matched survivors, no costs [survivors only]",2014,0.298,0.84,0.91,,1.141,-0.103,4724,37758,-37691,4.29,14.4,reported
+IN0006,"IN1 insider buys, SMALL, all, 126 days, hedged with IWM, after costs [survivors only]",2014,0.297,0.84,0.94,-0.04,0.984,-0.054,4718,37707,-36022,2.08,7.01,reported
+IN0007,"IN1 insider buys, SMALL, all, 21 days, minus matched survivors, no costs [survivors only]",2014,0.91,2.57,2.63,,1.496,0.47,14438,115392,-32936,9.05,9.95,reported
+IN0008,"IN1 insider buys, BIG, all, 63 days, minus matched survivors, no costs [survivors only]",2014,0.688,1.94,2.02,,0.619,0.767,10914,87228,-28214,3.55,5.17,reported

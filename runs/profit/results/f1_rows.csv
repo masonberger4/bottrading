@@ -1,0 +1,10 @@
+name,days,years,sharpe,t,t_nw,usd_total,usd_year,dd,ann_ret_pct,ann_vol_pct,sharpe before 2010,mean_bp before 2010,sharpe 2010-13,mean_bp 2010-13,sharpe 2019-22,mean_bp 2019-22,sharpe_2010_13,sharpe_2019_22,t_2x,mean_2x_bp
+"Paper's sample (assets $50M+, any spread, geared included): redeemed tenth minus created tenth, monthly, BEFORE costs (replication)",2625,10.42,0.496,1.6,1.75,82013,7873,-33218,13.81,27.84,0.735,15.144,0.688,3.834,0.231,1.262,0.605,0.231,,
+"Paper's sample, ungeared funds only: redeemed minus created tenth, monthly, BEFORE costs",2625,10.42,0.018,0.06,0.06,2910,279,-46460,0.15,8.57,0.24,1.167,-0.293,-0.849,0.108,0.296,-0.023,0.108,,
+"Tight funds: redeemed fifth minus created fifth, monthly, BEFORE costs",2625,10.42,0.411,1.33,1.48,68005,6528,-33338,12.87,31.3,0.607,13.768,0.649,4.691,0.045,0.276,0.539,0.045,,
+"Tight funds: redeemed minus created fifth, monthly, after costs and borrow (JUDGED)",2625,10.42,0.345,1.11,1.24,57071,5479,-33759,10.8,31.3,0.566,12.851,0.526,3.803,-0.069,-0.422,0.479,-0.069,0.9,3.466
+"Tight ungeared funds only: redeemed minus created fifth, monthly, after costs and borrow",2625,10.42,-0.294,-0.95,-1.01,-48622,-4668,-91181,-2.71,9.23,-0.102,-0.52,-0.78,-2.34,-0.049,-0.155,-0.42,-0.049,-1.43,-1.623
+"Tight geared funds only: redeemed minus created third, monthly, after costs and borrow",2625,10.42,0.464,1.5,1.58,76743,7367,-34219,31.99,68.94,0.945,36.731,0.864,15.485,-0.175,-4.658,0.847,-0.175,1.32,11.215
+"Tight ungeared: redeemed fifth minus all tight ungeared funds, after its costs (long-only tilt)",2625,10.42,-0.32,-1.03,-1.13,-52919,-5080,-81615,-1.68,5.26,-0.263,-0.798,-0.58,-1.006,-0.151,-0.25,-0.401,-0.151,-1.31,-0.845
+"Tight ungeared: all tight ungeared funds minus created fifth, after its costs and borrow (the short side)",2625,10.42,-0.175,-0.56,-0.63,-28934,-2778,-71122,-1.03,5.9,0.079,0.279,-0.767,-1.334,0.05,0.095,-0.282,0.05,-1.07,-0.778
+"Tight ungeared: redeemed minus created fifth, WEEKLY, after costs and borrow",2617,10.38,-0.176,-0.57,-0.62,-28971,-2790,-49542,-1.55,8.82,0.163,0.825,-0.253,-0.74,-0.484,-1.363,-0.039,-0.484,-2.06,-2.243

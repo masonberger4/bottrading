@@ -1,0 +1,564 @@
+{
+ "rows": [
+  {
+   "name": "IN1 insider buys, SMALL, all, 63 days, minus matched survivors, no costs  [LEAD ROW] [survivors only]",
+   "days": 2014,
+   "sharpe": 0.753,
+   "t": 2.13,
+   "t_nw": 2.3,
+   "usd_total": 95574,
+   "usd_year": 11959,
+   "dd": -34781,
+   "ann_ret_pct": 5.09,
+   "ann_vol_pct": 6.76,
+   "sharpe_2010_13": 1.822,
+   "sharpe_2019_22": 0.136,
+   "mean_2010_13_bp": 3.606,
+   "mean_2019_22_bp": 0.44,
+   "usd_by_year": {
+    "2010": 11522,
+    "2011": 33913,
+    "2012": 33136,
+    "2013": 6584,
+    "2019": 16531,
+    "2020": -11967,
+    "2021": 2939,
+    "2022": 2917
+   },
+   "id": "IN0001",
+   "verdict": "not a lead: family closed on free data"
+  },
+  {
+   "name": "IN1 insider buys, SMALL, all, 63 days, hedged with IWM, after costs  [TRADABLE FORM] [survivors only]",
+   "days": 2014,
+   "sharpe": 0.258,
+   "t": 0.73,
+   "t_nw": 0.8,
+   "usd_total": 32754,
+   "usd_year": 4098,
+   "dd": -37279,
+   "ann_ret_pct": 1.99,
+   "ann_vol_pct": 7.69,
+   "sharpe_2010_13": 0.929,
+   "sharpe_2019_22": -0.091,
+   "mean_2010_13_bp": 1.922,
+   "mean_2019_22_bp": -0.344,
+   "t_2x": -0.59,
+   "sharpe_2x": -0.209,
+   "usd_by_year": {
+    "2010": 8753,
+    "2011": 4968,
+    "2012": 21897,
+    "2013": 4291,
+    "2019": 5337,
+    "2020": -6143,
+    "2021": 3629,
+    "2022": -9979
+   },
+   "id": "IN0002",
+   "mean_2x_bp": -0.637,
+   "verdict": "reported"
+  },
+  {
+   "name": "IN1 insider buys, SMALL, cluster of 3+, 63 days, minus matched survivors, no costs [survivors only]",
+   "days": 2014,
+   "sharpe": 0.382,
+   "t": 1.08,
+   "t_nw": 1.22,
+   "usd_total": 48458,
+   "usd_year": 6063,
+   "dd": -22712,
+   "ann_ret_pct": 4.56,
+   "ann_vol_pct": 11.93,
+   "sharpe_2010_13": 0.838,
+   "sharpe_2019_22": 0.079,
+   "mean_2010_13_bp": 3.182,
+   "mean_2019_22_bp": 0.437,
+   "usd_by_year": {
+    "2010": 9431,
+    "2011": 21630,
+    "2012": 15386,
+    "2013": -3857,
+    "2019": 5098,
+    "2020": -13059,
+    "2021": 17606,
+    "2022": -3779
+   },
+   "id": "IN0003",
+   "verdict": "reported"
+  },
+  {
+   "name": "IN1 insider buys, SMALL, cluster of 3+, 63 days, hedged with IWM, after costs [survivors only]",
+   "days": 2014,
+   "sharpe": 0.149,
+   "t": 0.42,
+   "t_nw": 0.45,
+   "usd_total": 18902,
+   "usd_year": 2365,
+   "dd": -33050,
+   "ann_ret_pct": 1.69,
+   "ann_vol_pct": 11.37,
+   "sharpe_2010_13": 0.567,
+   "sharpe_2019_22": -0.135,
+   "mean_2010_13_bp": 2.056,
+   "mean_2019_22_bp": -0.709,
+   "t_2x": -0.45,
+   "sharpe_2x": -0.16,
+   "usd_by_year": {
+    "2010": 11442,
+    "2011": 5132,
+    "2012": 17644,
+    "2013": -5344,
+    "2019": 3145,
+    "2020": -12359,
+    "2021": 11228,
+    "2022": -11986
+   },
+   "id": "IN0004",
+   "mean_2x_bp": -0.721,
+   "verdict": "reported"
+  },
+  {
+   "name": "IN1 insider buys, SMALL, opportunistic, 63 days, minus matched survivors, no costs [survivors only]",
+   "days": 2014,
+   "sharpe": 0.298,
+   "t": 0.84,
+   "t_nw": 0.91,
+   "usd_total": 37758,
+   "usd_year": 4724,
+   "dd": -37691,
+   "ann_ret_pct": 4.29,
+   "ann_vol_pct": 14.4,
+   "sharpe_2010_13": 1.141,
+   "sharpe_2019_22": -0.103,
+   "mean_2010_13_bp": 4.149,
+   "mean_2019_22_bp": -0.743,
+   "usd_by_year": {
+    "2010": 5404,
+    "2011": 15191,
+    "2012": 18550,
+    "2013": 6869,
+    "2019": -3127,
+    "2020": 16783,
+    "2021": -4220,
+    "2022": -17691
+   },
+   "id": "IN0005",
+   "verdict": "reported"
+  },
+  {
+   "name": "IN1 insider buys, SMALL, all, 126 days, hedged with IWM, after costs [survivors only]",
+   "days": 2014,
+   "sharpe": 0.297,
+   "t": 0.84,
+   "t_nw": 0.94,
+   "usd_total": 37707,
+   "usd_year": 4718,
+   "dd": -36022,
+   "ann_ret_pct": 2.08,
+   "ann_vol_pct": 7.01,
+   "sharpe_2010_13": 0.984,
+   "sharpe_2019_22": -0.054,
+   "mean_2010_13_bp": 1.843,
+   "mean_2019_22_bp": -0.188,
+   "t_2x": -0.04,
+   "sharpe_2x": -0.014,
+   "usd_by_year": {
+    "2010": 5006,
+    "2011": 2346,
+    "2012": 16775,
+    "2013": 17859,
+    "2019": 1769,
+    "2020": 2999,
+    "2021": 279,
+    "2022": -9325
+   },
+   "id": "IN0006",
+   "mean_2x_bp": -0.04,
+   "verdict": "reported"
+  },
+  {
+   "name": "IN1 insider buys, SMALL, all, 21 days, minus matched survivors, no costs [survivors only]",
+   "days": 2014,
+   "sharpe": 0.91,
+   "t": 2.57,
+   "t_nw": 2.63,
+   "usd_total": 115392,
+   "usd_year": 14438,
+   "dd": -32936,
+   "ann_ret_pct": 9.05,
+   "ann_vol_pct": 9.95,
+   "sharpe_2010_13": 1.496,
+   "sharpe_2019_22": 0.47,
+   "mean_2010_13_bp": 5.109,
+   "mean_2019_22_bp": 2.078,
+   "usd_by_year": {
+    "2010": 13456,
+    "2011": 22299,
+    "2012": 34659,
+    "2013": 11569,
+    "2019": 19981,
+    "2020": -18791,
+    "2021": 31052,
+    "2022": 1166
+   },
+   "id": "IN0007",
+   "verdict": "reported"
+  },
+  {
+   "name": "IN1 insider buys, BIG, all, 63 days, minus matched survivors, no costs [survivors only]",
+   "days": 2014,
+   "sharpe": 0.688,
+   "t": 1.94,
+   "t_nw": 2.02,
+   "usd_total": 87228,
+   "usd_year": 10914,
+   "dd": -28214,
+   "ann_ret_pct": 3.55,
+   "ann_vol_pct": 5.17,
+   "sharpe_2010_13": 0.619,
+   "sharpe_2019_22": 0.767,
+   "mean_2010_13_bp": 0.881,
+   "mean_2019_22_bp": 1.936,
+   "usd_by_year": {
+    "2010": 2470,
+    "2011": 5365,
+    "2012": 7646,
+    "2013": 11767,
+    "2019": -14,
+    "2020": 9579,
+    "2021": 33923,
+    "2022": 16491
+   },
+   "id": "IN0008",
+   "verdict": "reported"
+  }
+ ],
+ "description": {
+  "filings": {
+   "qualifying_filings": 245938,
+   "linked_filings": 103772,
+   "linked_issuers": 3368,
+   "opportunistic_filings": 9774,
+   "linked_by_year": {
+    "2003": 943,
+    "2004": 2556,
+    "2005": 2861,
+    "2006": 2724,
+    "2007": 4113,
+    "2008": 5766,
+    "2009": 3937,
+    "2010": 3199,
+    "2011": 4471,
+    "2012": 3981,
+    "2013": 3432,
+    "2014": 4124,
+    "2015": 5009,
+    "2016": 4489,
+    "2017": 4127,
+    "2018": 5182,
+    "2019": 5264,
+    "2020": 7423,
+    "2021": 5491,
+    "2022": 7300,
+    "2023": 6675,
+    "2024": 5433,
+    "2025": 5272
+   }
+  },
+  "event_days_thinned": {
+   "ALL": 36833,
+   "CLUSTER": 7597,
+   "OPP": 5393
+  },
+  "eligible_in_window": {
+   "ALL": 10967,
+   "CLUSTER": 2024,
+   "OPP": 1561
+  },
+  "with_controls": {
+   "ALL": 10725,
+   "CLUSTER": 1969,
+   "OPP": 1547
+  },
+  "small_events_by_year": {
+   "ALL": {
+    "2010": 491,
+    "2011": 583,
+    "2012": 507,
+    "2013": 480,
+    "2018": 1,
+    "2019": 698,
+    "2020": 932,
+    "2021": 876,
+    "2022": 1045
+   },
+   "CLUSTER": {
+    "2010": 80,
+    "2011": 145,
+    "2012": 96,
+    "2013": 78,
+    "2019": 164,
+    "2020": 236,
+    "2021": 163,
+    "2022": 241
+   },
+   "OPP": {
+    "2010": 87,
+    "2011": 112,
+    "2012": 97,
+    "2013": 81,
+    "2019": 112,
+    "2020": 144,
+    "2021": 117,
+    "2022": 153
+   }
+  },
+  "big_events": 5112,
+  "legs": {
+   "all63": {
+    "positions": 5606,
+    "filtered": 7,
+    "days_in": 1983,
+    "avg_names": 171.6,
+    "vs_iwm_ann_pct": 5.67,
+    "vs_iwm_t": 2.05,
+    "cost_ann_pct": 3.14,
+    "largest_position_day_pct": 199.7,
+    "event_abnormal": {
+     "n": 5606,
+     "mean_pct": 1.23,
+     "months": 97,
+     "t_month": 3.25
+    }
+   },
+   "all63_ctl": {
+    "positions": 16804,
+    "filtered": 35,
+    "days_in": 2007,
+    "avg_names": 508.5,
+    "vs_iwm_ann_pct": 1.29,
+    "vs_iwm_t": 0.53,
+    "cost_ann_pct": 3.22,
+    "largest_position_day_pct": 181.2,
+    "event_abnormal": {
+     "n": 16804,
+     "mean_pct": 0.464,
+     "months": 97,
+     "t_month": 0.77
+    }
+   },
+   "all63_nf": {
+    "positions": 5613,
+    "filtered": 0,
+    "days_in": 1983,
+    "avg_names": 171.8,
+    "vs_iwm_ann_pct": 5.55,
+    "vs_iwm_t": 1.97,
+    "cost_ann_pct": 3.14,
+    "largest_position_day_pct": 318.1,
+    "event_abnormal": {
+     "n": 5613,
+     "mean_pct": 1.213,
+     "months": 97,
+     "t_month": 3.17
+    }
+   },
+   "all63_ctl_nf": {
+    "positions": 16839,
+    "filtered": 0,
+    "days_in": 2007,
+    "avg_names": 509.5,
+    "vs_iwm_ann_pct": 1.42,
+    "vs_iwm_t": 0.56,
+    "cost_ann_pct": 3.22,
+    "largest_position_day_pct": 402.6,
+    "event_abnormal": {
+     "n": 16839,
+     "mean_pct": 0.323,
+     "months": 97,
+     "t_month": 0.77
+    }
+   },
+   "cl63": {
+    "positions": 1203,
+    "filtered": 0,
+    "days_in": 1950,
+    "avg_names": 37.4,
+    "vs_iwm_ann_pct": 5.37,
+    "vs_iwm_t": 1.29,
+    "cost_ann_pct": 3.12,
+    "largest_position_day_pct": 125.3,
+    "event_abnormal": {
+     "n": 1203,
+     "mean_pct": 1.526,
+     "months": 95,
+     "t_month": 2.39
+    }
+   },
+   "cl63_ctl": {
+    "positions": 3602,
+    "filtered": 7,
+    "days_in": 1983,
+    "avg_names": 110.6,
+    "vs_iwm_ann_pct": -0.19,
+    "vs_iwm_t": -0.05,
+    "cost_ann_pct": 3.18,
+    "largest_position_day_pct": 182.3,
+    "event_abnormal": {
+     "n": 3602,
+     "mean_pct": 0.214,
+     "months": 95,
+     "t_month": 0.24
+    }
+   },
+   "opp63": {
+    "positions": 903,
+    "filtered": 0,
+    "days_in": 1953,
+    "avg_names": 28.1,
+    "vs_iwm_ann_pct": 8.89,
+    "vs_iwm_t": 1.88,
+    "cost_ann_pct": 3.15,
+    "largest_position_day_pct": 83.3,
+    "event_abnormal": {
+     "n": 903,
+     "mean_pct": 2.088,
+     "months": 96,
+     "t_month": 2.6
+    }
+   },
+   "opp63_ctl": {
+    "positions": 2704,
+    "filtered": 5,
+    "days_in": 1971,
+    "avg_names": 83.5,
+    "vs_iwm_ann_pct": 4.49,
+    "vs_iwm_t": 1.12,
+    "cost_ann_pct": 3.23,
+    "largest_position_day_pct": 167.2,
+    "event_abnormal": {
+     "n": 2704,
+     "mean_pct": 1.372,
+     "months": 96,
+     "t_month": 1.82
+    }
+   },
+   "all126": {
+    "positions": 5596,
+    "filtered": 17,
+    "days_in": 1983,
+    "avg_names": 330.8,
+    "vs_iwm_ann_pct": 4.34,
+    "vs_iwm_t": 1.72,
+    "cost_ann_pct": 1.71,
+    "largest_position_day_pct": 199.7,
+    "event_abnormal": {
+     "n": 5596,
+     "mean_pct": 1.871,
+     "months": 97,
+     "t_month": 3.74
+    }
+   },
+   "all21": {
+    "positions": 5610,
+    "filtered": 3,
+    "days_in": 1983,
+    "avg_names": 58.8,
+    "vs_iwm_ann_pct": 11.02,
+    "vs_iwm_t": 2.92,
+    "cost_ann_pct": 9.76,
+    "largest_position_day_pct": 199.7,
+    "event_abnormal": {
+     "n": 5610,
+     "mean_pct": 0.881,
+     "months": 97,
+     "t_month": 3.09
+    }
+   },
+   "all21_ctl": {
+    "positions": 16824,
+    "filtered": 15,
+    "days_in": 2007,
+    "avg_names": 174.5,
+    "vs_iwm_ann_pct": 2.62,
+    "vs_iwm_t": 0.92,
+    "cost_ann_pct": 9.78,
+    "largest_position_day_pct": 177.0,
+    "event_abnormal": {
+     "n": 16824,
+     "mean_pct": 0.353,
+     "months": 97,
+     "t_month": 1.4
+    }
+   },
+   "big63": {
+    "positions": 5109,
+    "filtered": 3,
+    "days_in": 1995,
+    "avg_names": 156.8,
+    "vs_iwm_ann_pct": 3.06,
+    "vs_iwm_t": 1.17,
+    "cost_ann_pct": 0.65,
+    "largest_position_day_pct": 80.6,
+    "event_abnormal": {
+     "n": 5109,
+     "mean_pct": 1.286,
+     "months": 97,
+     "t_month": 0.74
+    }
+   },
+   "big63_ctl": {
+    "positions": 15329,
+    "filtered": 7,
+    "days_in": 2010,
+    "avg_names": 467.1,
+    "vs_iwm_ann_pct": -0.6,
+    "vs_iwm_t": -0.27,
+    "cost_ann_pct": 0.69,
+    "largest_position_day_pct": 174.5,
+    "event_abnormal": {
+     "n": 15329,
+     "mean_pct": 0.268,
+     "months": 97,
+     "t_month": -0.31
+    }
+   }
+  },
+  "long_leg_unhedged_after_costs": {
+   "all63": {
+    "days": 2014,
+    "sharpe": 0.647,
+    "t": 1.83,
+    "t_nw": 1.93,
+    "usd_total": 82056,
+    "usd_year": 10267,
+    "dd": -32955,
+    "ann_ret_pct": 17.29,
+    "ann_vol_pct": 26.73
+   },
+   "all126": {
+    "days": 2014,
+    "sharpe": 0.661,
+    "t": 1.87,
+    "t_nw": 1.96,
+    "usd_total": 83869,
+    "usd_year": 10494,
+    "dd": -33412,
+    "ann_ret_pct": 17.38,
+    "ann_vol_pct": 26.3
+   }
+  },
+  "row1_without_filter": {
+   "sharpe": 0.678,
+   "t": 1.92,
+   "t_nw": 2.1,
+   "sharpe_2010_13": 1.717,
+   "sharpe_2019_22": 0.123
+  },
+  "bar": 4.14,
+  "lead": false,
+  "corr_row2_with_P": -0.053,
+  "corr_days": 1678
+ }
+}

@@ -1,0 +1,193 @@
+{
+ "look": "BF1, the lane's own look at 2014-18",
+ "rules": "PREREG_BF1.md (c02a34b)",
+ "module": "c639687",
+ "window": "2014-18 (the lane's own look)",
+ "check_days_2010_13": 1012,
+ "passed": false,
+ "rows": [
+  {
+   "name": "BF1 T trend, 47 futures, after costs",
+   "days": 1288,
+   "sharpe": 0.474,
+   "t": 1.07,
+   "t_nw": 0.97,
+   "usd_total": 38447,
+   "usd_year": 7522,
+   "dd": -24680,
+   "ann_ret_pct": 5.0,
+   "ann_vol_pct": 10.56,
+   "mean_bp": 1.9854,
+   "t_2x": 0.86,
+   "sharpe_2x": 0.382,
+   "usd_by_year": {
+    "2014": 26654,
+    "2015": 23011,
+    "2016": -7368,
+    "2017": 10226,
+    "2018": -14077
+   }
+  },
+  {
+   "name": "BF1 C commodity carry (carry1-12), 22 commodities, rank weights, after costs",
+   "days": 1288,
+   "sharpe": -0.087,
+   "t": -0.2,
+   "t_nw": -0.18,
+   "usd_total": -7061,
+   "usd_year": -1381,
+   "dd": -38766,
+   "ann_ret_pct": -1.12,
+   "ann_vol_pct": 12.87,
+   "mean_bp": -0.4443,
+   "t_2x": -0.38,
+   "sharpe_2x": -0.166,
+   "usd_by_year": {
+    "2014": -29713,
+    "2015": 10966,
+    "2016": -12758,
+    "2017": 24598,
+    "2018": -153
+   }
+  },
+  {
+   "name": "BF1 BM commodity basis-momentum, 22 commodities, rank weights, after costs",
+   "days": 1288,
+   "sharpe": 0.453,
+   "t": 1.02,
+   "t_nw": 1.08,
+   "usd_total": 36762,
+   "usd_year": 7192,
+   "dd": -21423,
+   "ann_ret_pct": 5.21,
+   "ann_vol_pct": 11.51,
+   "mean_bp": 2.0692,
+   "t_2x": 0.76,
+   "sharpe_2x": 0.336,
+   "usd_by_year": {
+    "2014": 9263,
+    "2015": 16671,
+    "2016": -8985,
+    "2017": 21723,
+    "2018": -1911
+   }
+  },
+  {
+   "name": "BF1 TS = C + BM at equal risk, after costs",
+   "days": 1288,
+   "sharpe": 0.203,
+   "t": 0.46,
+   "t_nw": 0.45,
+   "usd_total": 16482,
+   "usd_year": 3225,
+   "dd": -28957,
+   "ann_ret_pct": 268.53,
+   "ann_vol_pct": 1321.92,
+   "mean_bp": 106.5585,
+   "t_2x": 0.18,
+   "sharpe_2x": 0.082,
+   "usd_by_year": {
+    "2014": -13196,
+    "2015": 15675,
+    "2016": -10651,
+    "2017": 27706,
+    "2018": -3052
+   }
+  },
+  {
+   "name": "BF1 BF = T + C + BM at equal risk, after costs [THE LOOK'S ROW]",
+   "days": 1288,
+   "sharpe": 0.424,
+   "t": 0.96,
+   "t_nw": 0.91,
+   "usd_total": 34365,
+   "usd_year": 6724,
+   "dd": -21115,
+   "ann_ret_pct": 481.93,
+   "ann_vol_pct": 1137.85,
+   "mean_bp": 191.2434,
+   "t_2x": 0.64,
+   "sharpe_2x": 0.282,
+   "usd_by_year": {
+    "2014": 6125,
+    "2015": 21897,
+    "2016": -10766,
+    "2017": 26577,
+    "2018": -9467
+   }
+  },
+  {
+   "name": "BF1 BFs small-account basket (24 markets, 12 commodities), three times the costs",
+   "days": 1288,
+   "sharpe": 0.108,
+   "t": 0.24,
+   "t_nw": 0.24,
+   "usd_total": 8770,
+   "usd_year": 1716,
+   "dd": -26832,
+   "ann_ret_pct": 124.66,
+   "ann_vol_pct": 1153.24,
+   "mean_bp": 49.4673,
+   "t_2x": -0.37,
+   "sharpe_2x": -0.164,
+   "usd_by_year": {
+    "2014": 10559,
+    "2015": 8542,
+    "2016": -18123,
+    "2017": 21409,
+    "2018": -13617
+   }
+  }
+ ],
+ "description": {
+  "sleeve_T": {
+   "gross_pct_year": 5.97,
+   "cost_pct_year": 0.97,
+   "vol_pct_year": 10.56,
+   "sharpe_gross": 0.566
+  },
+  "sleeve_C": {
+   "gross_pct_year": -0.1,
+   "cost_pct_year": 1.016,
+   "vol_pct_year": 12.87,
+   "sharpe_gross": -0.008
+  },
+  "sleeve_BM": {
+   "gross_pct_year": 6.56,
+   "cost_pct_year": 1.342,
+   "vol_pct_year": 11.51,
+   "sharpe_gross": 0.57
+  },
+  "T_gross_usd_by_sector": {
+   "energy": 12069,
+   "equity": 17735,
+   "fx": 960,
+   "grains": -9432,
+   "livestock": 5515,
+   "metals": 2134,
+   "rates": 16679,
+   "softs": 238
+  },
+  "BF_plain_mean": {
+   "sharpe": 0.409,
+   "t": 0.92
+  },
+  "sleeve_corr": {
+   "T": {
+    "T": 1.0,
+    "C": 0.22,
+    "BM": 0.11
+   },
+   "C": {
+    "T": 0.22,
+    "C": 1.0,
+    "BM": 0.29
+   },
+   "BM": {
+    "T": 0.11,
+    "C": 0.29,
+    "BM": 1.0
+   }
+  }
+ }
+}
