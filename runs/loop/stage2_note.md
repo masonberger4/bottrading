@@ -1513,3 +1513,44 @@ Count: N 1,414 (ends H1317), shared 1,433, bar 4.14, looks 3 of 5. audit --recom
 What cycle 61 starts from: the H0100 family carries about 0.8 bp a trade before costs at any intraday hold, under 2x
 costs. Left on the execution track, each needing its own pre-registration: an overnight / multi-day hold of the same
 touch, and limit-entry cost savings (the cost model has none). Neither has a reason to expect more than 0.8 bp.
+
+## Cycle 61 (D84, 2026-12-03): power screen for the confirmatory track on ES / NQ / YM; nothing built or scored
+
+`fut_power.py` (print in `results/c61_fut_power.csv`): counts, the spread of each holding window and our cost only; no
+mean or sign of any rule. The three indices count as one bet a date. Power is for t 2 on 2019-22 at the published size.
+
+| candidate | dates | se (bp) | 80% power needs (net bp) | published (bp) | power | at half the size |
+|---|---|---|---|---|---|---|
+| 1 close in the low fifth of the day's range: long to the next close | 168 | 8.9 | 25 | 35 | 97% | 47% |
+| 2 close in the high fifth: short to the next close | 289 | 6.0 | 17 | 13 | 53% | 16% |
+| 3 pre-FOMC drift, 14:00 to 13:59 | 31 | 13.2 | 38 | 40 | 84% | 30% |
+| 4 FOMC cycle even weeks | 95 | 19.2 | 55 | 30 | 32% | 11% |
+| 5 every day long (scale only) | 993 | 3.3 | 9 | 3 | 11% | 5% |
+
+Candidate 1 is the only one with a live prior that reaches 80% (candidate 3 does on paper, but Kurov, Wolfe and Gilbert
+2021 report the drift gone after 2015). Its size comes from a secondary summary of Pagonidis 2013 and is from 1990s-2013
+ETFs, so half the size (47% power) is as likely. It is the same family as the retired pd_close (H1301, H1310: yesterday's
+close location traded 09:30 to 15:59 only); this form is entered at the close and holds the night. The reviewer rules
+whether it may be pre-registered as confirmatory rule 1 of 5. Overnight drift, turn of month and intraday momentum are
+not listed: already read (known-edges check, cycle 58).
+
+### Cycle 61 result (confirmatory rule 1 of 5): the low close, NOT confirmed
+
+Batch `c61_ibs.json` pre-registered at e0efdc1, reviewer part 7's go 07:08 UTC, scored once (cycle.py, then
+`ibs.py decide`). Print `results/c61_ibs_print.txt`. $ at $1k risk after costs; 1 R is about 126 bp of price.
+
+| row | trades | dates | net R | bp | t | long on the other dates | difference t | 2x costs | markets | years | $ | drawdown | overnight half | rest |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| H1318 low close (IBS < 0.20), long to the next close | 474 | 158 | +0.010 | +1.2 | 0.16 | +0.024 | -0.21 | +0.005 | 1/3 | 1/4 | 4,552 | 30,291 | -0.023 | +0.037 |
+| H1319 PLACEBO mid-range close | 513 | 171 | +0.005 | +0.6 | 0.10 | +0.025 | -0.33 | +0.000 | 2/3 | 2/4 | 2,764 | 20,279 | +0.019 | -0.008 |
+
+Rule: t at least 2 against zero NO (0.16); t at least 2 against long on the other dates NO (-0.21, the low-close dates
+did worse than the other dates); positive at twice the costs yes; overnight half positive NO (-0.023 R before costs).
+NOT CONFIRMED. The rule is closed: no other threshold, side or hold is tried. The published +35 bp (unverified, ETFs
+to 2013) is not here: +1.2 bp against the 15.6 bp that t 2 needed, with 99% power at the published size.
+
+Disclosure: a "full date" needs the 15:50 and 15:59 bars and 380 session bars, known ten minutes after the signal is
+read; that is the regular-session calendar. Of 1,033 ES trading days with a 09:30 bar in 2019-22, 993 are in the table
+(40 removed: early closes, short or broken sessions on any of the three markets, and the last date, which has no exit).
+
+Count: N 1,416 (ends H1319), shared 1,435, bar 4.14, looks 3 of 5, confirmatory budget 1 of 5 used. audit ok.
