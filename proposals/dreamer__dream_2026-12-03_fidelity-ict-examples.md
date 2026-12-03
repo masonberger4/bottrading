@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-03 04:01:29Z; target: dream_2026-12-03_fidelity-ict-examples.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPFQJB8s2Gw7jbo3aWsZsYgB; status: open -->
+<!-- proposal by dreamer at 2026-12-03 04:01:29Z; target: dream_2026-12-03_fidelity-ict-examples.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPFQJB8s2Gw7jbo3aWsZsYgB; status: closed (R32, S8, T11 applied 2026-12-03; F2 became decisions.md digest item 25 by the coordinator; F1, F3, F4 are the coordinator's) -->
 # Dream report, on-resolve: "Match our model to ICT's own trade examples" (2026-12-03 04:05 UTC)
 | ID | Priority | File | What | Uplift |
 |---|---|---|---|---|
