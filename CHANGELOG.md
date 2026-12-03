@@ -558,3 +558,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v552 | 2026-12-03 04:18:24Z | dreamer | proposals/dreamer__results.md | proposal | R33 loop cycles 37-41 (PRs #217, #219, #222) | cmsg_01FAHERC1Lsrg2bYtrKuRHmPJJiLQjgfuZRYhY57Xeuxda | 1aaa250218 -> 7d5b628bbb |
 | v553 | 2026-12-03 04:18:30Z | dreamer | proposals/dreamer__lessons.md | proposal | L11 fidelity count needs the swing test; other reviewer catches in cycles 37-41 | cmsg_01FAHERC1Lsrg2bYtrKuRHmPJJiLQjgfuZRYhY57Xeuxda | 588ab7ed58 -> b0b6648cbb |
 | v554 | 2026-12-03 04:18:35Z | dreamer | proposals/dreamer__threads.md | proposal | T12 loop part 12 resolved, part 13 takes over | cmsg_01FAHERC1Lsrg2bYtrKuRHmPJJiLQjgfuZRYhY57Xeuxda | 5744858f6f -> 513123f995 |
+| v555 | 2026-12-03 04:18:41Z | dreamer | proposals/dreamer__dream_2026-12-03_loop-part-12.md | proposal | On-resolve dream report | cmsg_01FAHERC1Lsrg2bYtrKuRHmPJJiLQjgfuZRYhY57Xeuxda | ABSENT -> 61a3cd9fe3 |
