@@ -1,4 +1,4 @@
-# Model review: Charter Content (34 videos) and Trade Executions (66 videos, 25 with speech)
+# Model review: Charter Content (34 videos) and Trade Executions (71 videos, 25 with speech)
 
 Written 2026-12-03 for Mase's ask: "separate reviews for the different model series ... make sure that we aren't
 missing anything about how these trades are supposed to be designed and what order they should be done in".
