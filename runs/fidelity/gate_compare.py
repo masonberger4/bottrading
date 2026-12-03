@@ -37,11 +37,26 @@ def window(t):
     return (*{"AM": (570, 720), "PM": (720, 960)}.get(t, (0, 1440)), False)
 
 
+ADDS = bool(os.environ.get("GATE_ADDS"))      # part 6: each pyramid add of an engine trade also counts as an entry (its time and price, the trade's side and stop)
+_rd = {}
+
+
 def rd(v, sym, y):
-    try:
-        return pd.read_csv(f"{OUT}/trades_{sym}_{v}_{y}.csv")
-    except Exception:
-        return pd.DataFrame()
+    k = (v, sym, y)
+    if k not in _rd:
+        try:
+            t = pd.read_csv(f"{OUT}/trades_{sym}_{v}_{y}.csv")
+        except Exception:
+            t = pd.DataFrame()
+        if ADDS and len(t) and "adds_list" in t.columns:
+            extra = []
+            for r in t[t.adds_list.notna()].itertuples():
+                for a in str(r.adds_list).split(";"):
+                    ts, px, _ = a.split("|")
+                    extra.append(dict(date=r.date, side=r.side, entry_time=ts, entry=float(px), stop=r.stop))
+            t = pd.concat([t[["date", "side", "entry_time", "entry", "stop"]], pd.DataFrame(extra)], ignore_index=True) if extra else t
+        _rd[k] = t
+    return _rd[k]
 
 
 _leg = {}

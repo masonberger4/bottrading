@@ -70,6 +70,16 @@ if os.environ.get("ICT_ORACLE"):
         return o
 
     ST._scan = _scan
+    # Fidelity part 6: also write each trade's pyramid adds (time|contract price|size; ';' between adds), so an add can be
+    # compared with his entry.  A column in this runner's output only; the engine is untouched.
+    _row0 = ST.Trade.row
+
+    def _row(self, cost):
+        d = _row0(self, cost)
+        d["adds_list"] = ";".join(f"{ts}|{round(px - (self.adj or 0.0), 2)}|{q}" for ts, px, q in self.adds)
+        return d
+
+    ST.Trade.row = _row
 t0 = time.time()
 if sym == "ES":
     S.DECISIONS[name] = kw
