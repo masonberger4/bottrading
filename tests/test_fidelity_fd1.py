@@ -137,3 +137,41 @@ def test_fd1_stop_ext_puts_the_gap_order_stop_under_the_leg_extreme(monkeypatch)
     assert F.cont_order(ctx, sd, 3, p, "AM", 1.0) == "order"
     a, _ = got[0]
     assert a[6] == 4002.0 and a[7] == pytest.approx(3988.0 - p.pad)            # same entry, the stop under the leg's extreme (3988), not the gap's candles (3993)
+
+
+def test_fd1_draw_off_keeps_the_continuation_past_the_first_orders_last_rung(monkeypatch):
+    """Part 7: fd1_draw="off" = the first order's final target does not end the idea (the low the shift came from still does); "order" is the default."""
+    assert Params().fd1_draw == "order"
+    with pytest.raises(ValueError):
+        Params(fd1_draw="lock")
+    capture(monkeypatch)
+    p = Params(**BASE, continuation_entry=True, fd1_draw="off")
+    ctx, sd = stub_ctx(len(ROWS)), sd_of(ROWS)
+    F.note_shift(sd, SW, "AM", 1)
+    F.note_order(sd, "AM", dict(levels=[4005.0, 4012.0], fvg_i=3))
+    assert F.cont_order(ctx, sd, 7, p, "AM", 1.0) == "order"                   # 4012 traded at bar 6 and the next gap still arms
+    assert not F._notes(sd)["AM"].get("dead")
+    low = list(ROWS)
+    low[5] = (4005, 4008, 3987, 4007)
+    sd = sd_of(low)
+    F.note_shift(sd, SW, "AM", 1)
+    assert F.cont_order(ctx, sd, 7, p, "AM", 1.0) is None and F._notes(sd)["AM"]["dead"]      # the shift's low traded through ends it as before
+
+
+def test_reentry_until_fill_arms_each_newer_gap(monkeypatch):
+    """Part 7: with reentry_until_fill the re-entry is not spent by its first order; the next close clears it."""
+    assert Params().reentry_until_fill is False
+    capture(monkeypatch)
+    tr = SimpleNamespace(session="AM", side="long")
+    for until in (False, True):
+        p = Params(**BASE, reentry_after_exit=2, reentry_until_fill=until)
+        ctx, sd = stub_ctx(len(ROWS)), sd_of(ROWS)
+        done, state = {"AM": True}, {}
+        F.after_close(ctx, tr, done, "AM", state, p, 1)
+        assert F.cont_order(ctx, sd, 3, p, "AM", 1.0) == "order"               # the gap completed at bar 3
+        assert F.cont_order(ctx, sd, 7, p, "AM", 1.0) == ("order" if until else None)      # the gap completed at bar 7 arms again only with the switch
+        if until:
+            F.after_close(ctx, tr, done, "AM", state, p, 8)                    # the trade it filled closed: a fresh re-entry from bar 8, the old one gone
+            assert ctx._fd1_re["AM"]["i"] == 8
+            F.after_close(ctx, tr, done, "AM", state, p, 8)                    # the count is spent: no re-entry left behind
+            assert "AM" not in ctx._fd1_re

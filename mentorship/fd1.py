@@ -6,6 +6,9 @@ machine cannot arm. All off by default; each is fitted on the handful of trades 
   target of the first order armed after the shift is traded) or the low the shift came from is traded through.
 - `reentry_after_exit` (int, re-entries per session slot; fitted on 5: E20, E24 and the 2023-05-04 shorts): after a trade closes (stop or target)
   the slot re-opens and the same side arms on the next gap completed after the exit bar, again with no new sweep.
+- `fd1_draw` ("order" as built / "off") and `reentry_until_fill` (part 7): the traces of L01 and N13 showed the continuation idea ending 1 to 3 bars
+  after the shift (the "draw" is the first order's last rung, a few points away with min_draw_pts=0) and the one re-entry order being dropped
+  unfilled by run_cancel. "off" keeps the idea until the shift's low is traded through; reentry_until_fill lets each newer gap arm again.
 - `release_entry` (fitted on 4: E25, N07, N04, N05; FIDELITY THIN): a bar that opens at 08:30 or 14:00 on a jobs / CPI / FOMC day, runs a pool
   and closes back above it arms an entry at that bar's close (the next bar fills it), stop under the bar's low.
 
@@ -63,6 +66,8 @@ def after_close(ctx, tr, done, key, state, p, i) -> None:
     if not p.reentry_after_exit or ctx is None or i is None or done is None:
         return
     S = _S()
+    if p.reentry_until_fill:
+        (ctx.__dict__.get("_fd1_re") or {}).pop(tr.session, None)      # the re-entry this trade filled from is over (a new one opens below when the count allows)
     n_ = state.setdefault("fd1_re_n", {})
     if n_.get(key, 0) >= int(p.reentry_after_exit) or state.get("day_done") or S._MG.blocked_now(state, tr.session):
         return
@@ -103,7 +108,7 @@ def cont_order(ctx, sd, i: int, p, session: str, risk_mult: float):
         if float(l[n["broke"]:i + 1].min()) < n["ext"] - 1e-9:
             n["dead"] = True                                     # the low the shift came from was traded through: the idea is over
             hit("cont_dead_low")
-        elif n["draw"] is not None and float(h[n["broke"]:i + 1].max()) >= n["draw"] - 1e-9:
+        elif p.fd1_draw == "order" and n["draw"] is not None and float(h[n["broke"]:i + 1].max()) >= n["draw"] - 1e-9:
             n["dead"] = True                                     # the session's draw is met
             hit("cont_dead_draw")
     live = n is not None and not n.get("dead")
@@ -128,8 +133,8 @@ def cont_order(ctx, sd, i: int, p, session: str, risk_mult: float):
         if o is not None:
             if n is not None:
                 note_order(sd, session, o)
-            if kind == "reentry":
-                ctx.__dict__["_fd1_re"].pop(session, None)       # one order per re-entry
+            if kind == "reentry" and not p.reentry_until_fill:
+                ctx.__dict__["_fd1_re"].pop(session, None)       # one order per re-entry (reentry_until_fill: the newer gaps keep arming until a trade closes again)
             return o
     return None
 
