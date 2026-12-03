@@ -1,0 +1,2 @@
+ES: rows dated 2019-22 fresh 1032573, stored 1032573; columns equal: True
+ES: STORED == FRESH: True; columns that differ: []

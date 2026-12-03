@@ -1809,3 +1809,57 @@ Order kept (reviewer part 8's conditions, reviewer part 9 took over at 08:40 UTC
 
 Counts: ledger N 1,418 (ends H1321), off-ledger 16, FX 4, shared 1,438, bar 4.14, looks 3 of 5, confirmatory 2 of 5: all
 unchanged. Nothing pre-registered: the bar goes to the coordinator first.
+
+Reviewer part 9 on the screen (08:57 UTC, with cycle 64's acceptance): the two best lines are weaker than printed. A web
+search finds Ko and Yang 2024 (Critical Finance Review, 1983-2019): the pre-holiday effect is left only in small firms
+and is not significant for large firms after 1990; and Maberly and Waggoner report the turn of the month gone after 1990
+for the S&P 500 spot and futures (abstract level, not read in full). So 30 bp and 50 bp are not supported for ES / NQ /
+YM; at half size the screen's own line gives 25% and 16%. NEITHER may be proposed as a confirmatory or D72 row on those
+sizes. Its caution for later rules: NQ and YM have 1,150-1,260 bars a session in 2010-13 against 1,365 in 2019-22 (empty
+overnight minutes); a rule built on 1-minute structure outside 09:30-16:14 must say how it treats them.
+PR #310 merged into mentorship as ac1b2e8 on the reviewer's confirmation.
+
+## Cycle 65 (D90, track D72, 2026-12-03): the 15m array base against random levels on ES / NQ / YM 2010-13: DOES NOT HOLD
+
+The one question cycle 63 could not ask: H0065's gap (real 15-minute arrays did +0.047 R better than the same array moved
+to a price with no array, t 4.2, ES / NQ / YM 2019-22) on the SAME markets in OTHER years. Label, fixed with the reviewer:
+SIGNAL CHECK IN FRESH YEARS, SAME MARKETS; NOT AN EDGE. 2010-09-10 to 2013-12-31 alone, not pooled. One off-ledger primary.
+
+Order kept (`arr_hist.py` docstring and constants have everything fixed):
+1. Reviewer part 9's family ruling (08:57 UTC): allowed, D72, market-matched statistics, size line 0.0235 R, one score.
+2. Builder pushed before any build (94127c8): `events.build` takes percents of the traded price when the frame carries
+   `adj`; bars through `fut_hist` under rule 5 (18:00-16:14, no NYSE holiday session). With no `adj` column a fresh ES
+   build equals the stored 2019-22 rows in every column (`results/c65_arr_hist_stored_check.txt`).
+3. Build (row counts only), counts, power: real 53,797, control 55,229 rows, 835 dates; se of gap_mk 0.0136 R, of gap_mm
+   0.0109 R; at +0.047 R the two t lines had 93% and 99% power (HOLDS about 90%).
+4. Batch pushed (769e044, sha256 6a038cf0...), the reviewer's own truncation and stored == fresh checks, its go 09:08 UTC.
+5. ONE score (`results/c65_arr_hist_print.txt`, `c65_arr_hist_result.json`).
+
+Result, ES / NQ / YM pooled, 1 R = 20 bp of the traded price:
+
+| | n | before costs | net | market-matched gap (t) | market-and-time-matched gap (t) |
+|---|---|---|---|---|---|
+| PRIMARY | 53,797 | +0.017 R | -0.067 R (t -7.1) | +0.0125 R (0.92) | +0.0149 R (1.37) |
+| ES | 14,409 | +0.073 | -0.000 | +0.058 (3.03) | +0.058 (3.19) |
+| NQ | 19,882 | -0.016 | -0.114 | -0.016 (-0.97) | -0.006 (-0.41) |
+| YM | 19,506 | +0.008 | -0.070 | +0.008 (0.48) | +0.005 (0.30) |
+| 2010-09..2011 | 21,968 | +0.033 | -0.061 | +0.038 (1.74) | +0.027 (1.49) |
+| 2012-13 | 31,829 | +0.005 | -0.072 | -0.005 (-0.30) | +0.009 (0.66) |
+| longs | 27,023 | +0.042 | -0.042 | +0.001 (0.08) | -0.002 (-0.14) |
+| shorts | 26,774 | -0.009 | -0.093 | +0.023 (1.41) | +0.025 (1.60) |
+
+Verdict by the batch's rule: DOES NOT HOLD (t_vs_ctrl_mk 0.92 is under 1.0; neither t line reaches 2.0; both gaps are
+under the size line 0.0235 R). The gap is a quarter to a third of the 2019-22 reference (+0.25 to +0.30 bp of the traded
+price against about 1.1-1.4 bp), in a test that had about 90% power to see the reference size. TRADEABLE: NO, as
+expected: costs (0.07-0.10 R) are five to seven times the gap; at $1k risk the plain touch trade lost $3.62M over
+53,797 trades with a drawdown of $3.65M, positive on 0 of 3 markets and 0 of 4 years.
+
+What it means: with cycle 63 (five foreign index CFDs, same years: does not hold) this is the second independent sample
+in which the 15-minute arrays do not beat random levels by the 2019-22 margin. H0065's +0.047 R is best read as
+particular to 2019-22. ES alone shows the reference size here (+0.058 R, t 3.0) while NQ and YM show nothing; that is one
+of seven printed sub-rows (three markets, two halves, two sides), it decides nothing, and the batch said beforehand that no market subset follows.
+As the batch said: the array base is CLOSED on ES / NQ / YM too. No second stop, hour, timeframe, array type or market
+subset on 2010-13, and `/mnt/project-files/mentorship/loop/arr_hist/` is read no further. No candidate, no look.
+
+Counts: ledger N 1,418 (ends H1321) unchanged; off-ledger rows 16 -> 17; shared count 1,439; D72 rules tried +1; bar
+4.14; looks 3 of 5; confirmatory 2 of 5.

@@ -1,0 +1,10 @@
+ES: 566479 rows in 64s
+ES: 31543 15m promoted rows (real 15710, control 15833), 2010-09-01 to 2013-12-31, cost_b median 0.074 R
+NQ: 1099018 rows in 104s
+NQ: 43290 15m promoted rows (real 21154, control 22136), 2010-09-01 to 2013-12-31, cost_b median 0.097 R
+YM: 1142796 rows in 117s
+YM: 42523 15m promoted rows (real 20783, control 21740), 2010-09-01 to 2013-12-31, cost_b median 0.078 R
+
+real	4m50.033s
+user	4m40.324s
+sys	0m5.026s
