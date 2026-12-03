@@ -56,7 +56,8 @@
    "source": "ICT: a scheduled release is the liquidity injection; the first run takes stops, then the real move shows as displacement and a fair value gap (2022 Mentorship; news embargo lifts 08:30, FOMC 14:00)",
    "parent": "",
    "query": "type == 'sw' and big == 1",
-   "needs": "release sw: pre-release hour's range swept and reclaimed, against the sweep"
+   "needs": "release sw: pre-release hour's range swept and reclaimed, against the sweep",
+   "skipped": "base 'release sw: pre-release hour's range swept and reclaimed, against the sweep' loses and does not beat random levels, or loses more than a layer can add"
   },
   {
    "name": "release brk, CPI / employment / FOMC only",
