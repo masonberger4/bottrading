@@ -1,4 +1,5 @@
-"""Profit lane MF1, THE LANE'S OWN LOOK AT 2014-18 (NOT YET APPROVED, NOT YET RUN when this file was pushed): the
+"""Profit lane MF1, THE LANE'S OWN LOOK AT 2014-18 (pushed at 4784255 before approval and before the run; approved by the
+coordinator 2026-12-03 22:44 UTC; RUN ONCE: LOOK PASSED; do not run again): the
 registered rule of PREREG_MF1.md (frozen at effc0b6, code at 7d7e8bb, result at 8174391) on 2014-01-01..2018-12-31.
 It needs the coordinator's approval before the real run; it is outside the project's five holdout looks (a new lane's
 own sealed window). Written and pushed BEFORE it is run; it is run ONCE.

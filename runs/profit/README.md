@@ -73,3 +73,7 @@ re-purchase for 30) PASSED its six written checks: monthly Sharpe 1.05, Newey-We
 funds 2.82% a year (t 2.81), alpha over S2 t 2.71, correlation with S2 0.04. A lead (t under the counted bar of 4.14,
 survivors only); it earns a request for the lane's own 2014-18 look. Daily Sharpes of these rows are inflated by stale
 NAVs: use the monthly ones. MF1 added 24 rows.
+MF1 look (2026-12-03): `look_mf1.py` (the lane's own look at 2014-18, coordinator-approved, run once; do not run
+again), `results/look_mf1_result.json`, rows ML0001-ML0006. LOOK PASSED: monthly Sharpe 1.35, Newey-West t 3.26,
+3.04% a year over bills, alpha over holding 1.74% (t 3.20), 2.12% a year above the ETF form (t 4.28). 2014-18 is
+spent for these funds; 2023 on is sealed. Next: a forward paper test on the no-load funds.
