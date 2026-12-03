@@ -420,3 +420,10 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v414 | 2026-12-03 01:30:34Z | Run memory curator, part 6 | INDEX.md | edit | re-save INDEX.md from the live index mirror (as of 01:08 UTC) | coordinator mirror | 831ced5df7 -> 7f99fcd63d |
 | v415 | 2026-12-03 01:35:52Z | Run memory curator, part 6 | decisions.md | edit | Mase rule 2026-12-03 01:35 UTC: candle data only (digest 24) | cmsg_01FAHERC1Lsrg2bYtrKuRHmPVyQArwqVzjdsrAxgNtfHhE | 69cdcee883 -> 0401266283 |
 | v416 | 2026-12-03 01:35:56Z | Run memory curator, part 6 | status.md | edit | candle data only | digest item 24 | a472036e57 -> 08e1a0b6b9 |
+| v417 | 2026-12-03 01:42:28Z | dreamer | proposals/dreamer__results.md | proposal | R17 ICT calendar-day rules reread; 10-row news-day batch handed to the runner, not scored | cmsg_01FAHERC1Lsrg2bYtrKuRHmPAFkHoURGWCdSsVKW2oLtjk | 946e418d61 -> 1552e93480 |
+| v418 | 2026-12-03 01:42:34Z | dreamer | proposals/dreamer__dream_2026-12-03_test-news-days.md | proposal | On-resolve dream report | cmsg_01FAHERC1Lsrg2bYtrKuRHmPAFkHoURGWCdSsVKW2oLtjk | ABSENT -> a6286b27fe |
+| v419 | 2026-12-03 01:43:00Z | Run memory curator, part 6 | results.md | edit | R17 ICT calendar-day rules reread, news-day batch not yet scored | PR #180 | 8c557d0350 -> 87b391882b |
+| v420 | 2026-12-03 01:43:05Z | Run memory curator, part 6 | status.md | edit | ICT calendar-day rules, batch pending | PR #180 | 08e1a0b6b9 -> dbcdb48fed |
+| v421 | 2026-12-03 01:43:06Z | Run memory curator, part 6 | proposals/dreamer__results.md | edit | mark merged (R17 applied 2026-12-03) | curator pass 2026-12-03 part 6 | 1552e93480 -> ec37701027 |
+| v422 | 2026-12-03 01:43:07Z | Run memory curator, part 6 | proposals/dreamer__dream_2026-12-03_test-news-days.md | edit | mark closed (R17 applied 2026-12-03) | curator pass 2026-12-03 part 6 | a6286b27fe -> 45f3bb8eec |
+| v423 | 2026-12-03 01:43:20Z | Run memory curator, part 6 | INDEX.md | edit | re-save INDEX.md from the live index mirror | coordinator mirror | 7f99fcd63d -> ec97068b32 |
