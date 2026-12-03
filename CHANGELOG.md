@@ -602,3 +602,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v596 | 2026-12-03 04:41:04Z | Run memory curator, part 9 | threads.md | edit | T16 fidelity part 3 resolved (PR #228), part 4 takes over | coordinator relay 2026-12-03 04:39 UTC | 119d632ac8 -> b0cb874591 |
 | v597 | 2026-12-03 04:41:05Z | Run memory curator, part 9 | decisions.md | edit | digest item 25 (l) (coordinator): a fidelity gate pass must also beat the chance rate of a mirrored or same-frequency random rule | coordinator relay 2026-12-03 04:39 UTC | 006b0165b1 -> 87f3a4aadd |
 | v598 | 2026-12-03 04:41:06Z | Run memory curator, part 9 | status.md | edit | fidelity part 3 (PR #228), gate must beat chance, fidelity part 4 | PR #228 | fba3121de0 -> fc1c61706b |
+| v599 | 2026-12-03 04:41:07Z | Run memory curator, part 9 | proposals/dreamer__results.md | edit | mark merged (R35 and R36 applied 2026-12-03) | curator pass 2026-12-03 part 9 | 83618cf192 -> a06ae9e545 |
