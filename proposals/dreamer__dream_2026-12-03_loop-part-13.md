@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-03 04:38:40Z; target: dream_2026-12-03_loop-part-13.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPKtQKPpZnhR5a7ZHxFddhgM; status: open -->
+<!-- proposal by dreamer at 2026-12-03 04:38:40Z; target: dream_2026-12-03_loop-part-13.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPKtQKPpZnhR5a7ZHxFddhgM; status: closed (R35, T15 applied 2026-12-03; F1 became the coordinator's decision, digest item 26; F2 to F4 are the coordinator's) -->
 # Dream report, on-resolve: "Run the strategy-improvement loop, part 13" (2026-12-03 04:42 UTC)
 | ID | Priority | File | What | Uplift |
 |---|---|---|---|---|
