@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-03 02:02:20Z; target: dream_2026-12-03_review-ict-model-series.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmP4X6VibJFkwfo4MEvx6Mfrx; status: open -->
+<!-- proposal by dreamer at 2026-12-03 02:02:20Z; target: dream_2026-12-03_review-ict-model-series.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmP4X6VibJFkwfo4MEvx6Mfrx; status: closed (R18 applied 2026-12-03) -->
 # Dream report, on-resolve: "Review each ICT model series for trade design" (2026-12-03 02:06 UTC)
 | ID | Priority | File | What | Uplift |
 |---|---|---|---|---|
