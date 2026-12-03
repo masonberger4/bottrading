@@ -18,6 +18,9 @@ for k, ln in enumerate(src):
         out.append(f'{m.group(1)}_tr(ctx, i, locals(), "D{n}", {1 if k > s_loop else 0})')
     elif m and c0 < k < c1 and m.group(2) != "continue":
         out.append(f'{m.group(1)}_tr(ctx, i, locals(), "S{n}", 1)')
+    mp = re.match(r"^(\s+)pending = None\b", ln)
+    if mp and d0 < k < d1:                    # fidelity part 7: every cancel of the resting order in the day loop (label P<line>, the order's own side and session)
+        out.append(f'{mp.group(1)}_trp(ctx, i, pending, "P{n}")')
     out.append(ln)
     if k == d0:
         out.append("        _CUR[:] = [str(ctx.day), int(ctx.t[i]), None, 0]")
@@ -39,6 +42,12 @@ def _tr(ctx, i, loc, label, side):
     sd = loc.get("sd") if side else None
     _CUR[:] = [d, int(ctx.t[i]), loc.get("session"), sd.sign if sd is not None else 0]
     TRACE.append((d, int(ctx.t[i]), loc.get("session"), sd.sign if sd is not None else 0, label))
+
+
+def _trp(ctx, i, o, label):
+    d = str(ctx.day)
+    if d in TRACE_DAYS and o is not None:
+        TRACE.append((d, int(ctx.t[i]), o.get("session"), o["side"].sign, label))
 
 
 def _trf(key):
