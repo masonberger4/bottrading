@@ -21,9 +21,9 @@ NEWS-HOLD,News,A,4,No: square positions ahead of CPI/PPI; don't trade the number
 FOMC-DAY,News,B,5,"Trade the afternoon two-stage delivery: first FVG after 14:00, second wave from 14:30 (often the opposite way)",C(2) A(1) D(1),
 NFP-THU-FRI,News,B,15,Yes: experienced traders trade NFP Thursday and Friday (after the initial volatility),A(15),experienced version (overrides count)
 FED-SPEECH,News,A,3,No AM trades on a 10:00 Fed chair speech/testimony day (observe only); trade the PM 13:30-16:00,B(3) C(2),tie: Mase picked
-MONDAY,Day filters,A,9,Trade Mondays like any other day (he shows many Monday trades),B(9) C(1),tie: Mase picked
+MONDAY,Day filters,A,6,Trade Mondays like any other day (he shows many Monday trades),B(8) C(1),experienced version (overrides count)
 CPI-WEEK,Day filters,A,4,"Day before CPI: quiet, small risk, bread-and-butter only, then stop",B(2) C(1),
-AFTER-BIG-DAY,Day filters,B,4,After a very large down day avoid the whole morning session (no trades 09:30-10:30),A(3) C(1),margin 1
+AFTER-BIG-DAY,Day filters,B,5,After a very large down day avoid the whole morning session (no trades 09:30-10:30),A(2) C(1),
 TWO-SIDED,Day filters,A,6,Stand aside (low probability); in rollover week trade very light and expect to be wrong,B(2),
 RANGE-REGIME,Day filters,A,5,Fade: a run beyond the prior day's high/low is turtle soup back into the range; target the FVG just inside the old extreme,B(0),
 SEASON-ACTIVITY,Day filters,A,5,"Yes: measure risk Jan-Feb, start dabbling in Feb, clean late Mar-May, choppy summer, best late Aug/Sep to mid Dec",C(3) B(0),
@@ -37,7 +37,7 @@ OB-CANDLE,PD arrays,A,19,The series is one block; use the open of the first (hig
 OB-CLOSE,PD arrays,A,11,No close needed: trading through the OB open is the change in state,B(4),
 IFVG-CONFIRM,PD arrays,A,13,"One candle close beyond the gap, then a new candle returns to it",B(9) D(3) C(2),
 BREAKER-ZONE,PD arrays,A,11,Body of the breaker candle,B(5),
-UNICORN,PD arrays,A,4,An FVG inside a breaker (same location),B(3) C(1),margin 1
+UNICORN,PD arrays,A,3,An FVG inside a breaker (same location),B(3) C(1),tie: recheck 2026-12-03 kept A (coordinator decides)
 FVG-VALID,PD arrays,B,15,"Only first-presented FVGs, or FVGs anchored to (touching) an octant/quadrant grade level",D(5) C(1) A(0),
 WICK-PRIORITY,PD arrays,B,9,"The wick takes precedence: grade it (CE, quadrants) and set the stop beyond the wick",A(0),
 TF-CHOP,PD arrays,A,4,"Go up (5m, 15m, then 1h/4h) to find the array the chop is working toward",B(3),margin 1
@@ -52,10 +52,10 @@ SMT-USE,Bias and SMT,A,11,Qualifier only: confirms a turn at a PD array with tim
 SMT-SET,Bias and SMT,B,3,"NQ vs ES only; the Dow is down-weighted (""only 30 stocks"")",A(2),margin 1
 BIAS-SOURCE,Bias and SMT,A,9,"Top-down: weekly, then daily draw; intraday trades follow it",B(3) D(1) C(1) E(1),
 ATH-RULE,Bias and SMT,A,12,"Near all-time highs, don't pick the top: daily bias stays long; shorts only intraday and only when seasoned",C(2) B(0),
-PYRAMID-WHERE,Management,A,8,Only on the favourable side of equilibrium of the leg/range; no adds past EQ or after partials,B(8) C(2) D(1),tie: Mase picked
+PYRAMID-WHERE,Management,A,8,Only on the favourable side of equilibrium of the leg/range; no adds past EQ or after partials,B(7) C(2) D(1),margin 1
 PYRAMID-SIZES,Management,A,5,"Decreasing: largest first (6,3,1 / 6,3,2,1 / 5,4,3,2,1)",B(4),margin 1
 REENTRY,Management,A,9,"Yes, same narrative and same (full) size",B(5) C(5),
-MIN-ROOM,Management,B,7,NQ 10 / ES 5 minimum move; setup needs ~20 NQ handles of room,A(6) C(3) D(3),margin 1
+MIN-ROOM,Management,B,5,NQ 10 / ES 5 minimum move; setup needs ~20 NQ handles of room,A(7) D(3) C(2),experienced version (overrides count)
 FIXED-RR,Management,A,2,"Targets at liquidity / PD arrays (the draw), not a fixed multiple",B(2),tie: Mase picked; thin (<=2 videos)
 STOP-MGMT,Management,A,10,"Keep the initial stop (day trade) and pay yourself with partials; trail only to structure, not early",E(8) B(3) H(3) C(2) D(2) I(1) K(1) J(1) G(1) F(1),
 EXIT-DEPTH,Management,B,4,Lower exit threshold: close or trail tight from 75% of the projection; don't demand the exact target,A(0),

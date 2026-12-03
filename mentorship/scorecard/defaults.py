@@ -12,6 +12,15 @@ for r in rows:
 # Mase 2026-11-06: where ICT gives a beginner and an experienced version, the experienced one is
 # the default whatever the count. Cards where that changes the count winner:
 EXPERIENCED = {'NFP-THU-FRI': 'B', 'RESISTANCE-DAY': 'B'}  # RESISTANCE-DAY A is ICT's beginner version
+# 2026-12-03 close-call recheck: with the NFP-week Monday trades taken out (out of the card's scope) B leads MONDAY
+# 8 to 6, but 5 of B's 8 videos say "new students", and 2023 065 (~4:12:36) says "once you know how to trade you can
+# trade Mondays all day long". B is the beginner version, so A stays (it was also Mase's tie pick on 2026-11-08).
+EXPERIENCED['MONDAY'] = 'A'
+# MIN-ROOM: after the recheck A (10 handles of room to take 5) leads B by 7 videos to 5, but A is the version ICT
+# labels for new traders: 2023 046 ~34:00 "because you're new ... for the folks that know what they're doing obviously
+# you don't need the 10 handle filter ... find your five handles wherever you can find them". The experienced version
+# is the 5-handle minimum, which is what position B sets in the engine (min_draw_pts=5; owner correction #2).
+EXPERIENCED['MIN-ROOM'] = 'B'
 # Mase 2026-11-07: ties on video count go to Mase; no automatic tie-break.
 # Fill in his pick here as {card: pos}; until then the card shows PENDING.
 TIE_PICKS = {  # Mase's picks, 2026-11-08 16:00-16:09 UTC
@@ -22,6 +31,9 @@ TIE_PICKS = {  # Mase's picks, 2026-11-08 16:00-16:09 UTC
     'FED-SPEECH': 'A', 'MONDAY': 'A', 'PYRAMID-WHERE': 'A', 'CONTRACT': 'B',
     'OVERNIGHT-HOLD': 'B', 'FIXED-RR': 'A', 'VENOM-STOP': 'B',
 }
+# Ties found by the 2026-12-03 close-call recheck. Mase 2026-12-03 (AUTONOMY): the thread takes its recommended
+# option and the coordinator decides; change the pick here if the coordinator rules otherwise.
+RECHECK_PICKS = {'UNICORN': 'A'}   # 3-3 after SMC 067 was taken out; A is what the engine builds, B (market maker stages) is not built
 key = lambda r: (int(r['videos']), int(r['m2023']), r['newest'] or '')
 out = []
 for c, ps in cards.items():
@@ -38,6 +50,9 @@ for c, ps in cards.items():
         if c in TIE_PICKS:
             ranked = [p for p in ranked if p['pos'] == TIE_PICKS[c]] + [p for p in ranked if p['pos'] != TIE_PICKS[c]]
             win = ranked[0]; flags.append('tie: Mase picked')
+        elif c in RECHECK_PICKS:
+            ranked = [p for p in ranked if p['pos'] == RECHECK_PICKS[c]] + [p for p in ranked if p['pos'] != RECHECK_PICKS[c]]
+            win = ranked[0]; flags.append('tie: recheck 2026-12-03 kept ' + RECHECK_PICKS[c] + ' (coordinator decides)')
         else:
             flags.append('TIE PENDING Mase: ' + '/'.join(p['pos'] for p in tied))
     elif second and int(win['videos']) - int(second['videos']) == 1:
