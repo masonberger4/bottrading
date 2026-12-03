@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-03 05:03:18Z; target: dream_2026-12-03_h0188-exits.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmP859jj2FZfFzRW9HguTazXf; status: open -->
+<!-- proposal by dreamer at 2026-12-03 05:03:18Z; target: dream_2026-12-03_h0188-exits.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmP859jj2FZfFzRW9HguTazXf; status: closed (R38, L12, T17 applied 2026-12-03; F1 and F2 became the coordinator's digest item 27; its note that R37 was still open is wrong, R37 was applied at v605; F3, F4 are the coordinator's) -->
 # Dream report, on-resolve: "Cut H0188's losers early, keep winners" (2026-12-03 05:07 UTC)
 | ID | Priority | File | What | Uplift |
 |---|---|---|---|---|
