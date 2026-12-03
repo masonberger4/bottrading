@@ -15,12 +15,14 @@ Definitions ("our interpretation" wherever ICT leaves judgment; fixed before any
   later bar that trades a tick above the most recent swing high that precedes the lowest bar since the sweep. Entry
   (M5 e/f "the gap / order block of the leg"): a buy limit at the top of the leg's fair value gap (middle candle from
   the low bar to the shift bar; FVG_PICK newest or first), else at the open of the last down-close candle in the five
-  bars ending at the low bar (the order block). The order rests from the bar after the gap completes (after the shift
-  bar for the order block) to the last bar of the window and fills when a bar trades a tick THROUGH it, at the limit.
+  bars ending at the low bar (the order block). A gap whose middle candle is the shift bar completes one bar later, so
+  the order always rests from the second bar after the shift bar to the last bar of the window (no look at the bar
+  after the shift before it has closed) and fills when a bar trades a tick THROUGH it, at the limit. A shift with
+  neither a gap nor an order block is no trade (and no 'moc' trade either).
   One setup per window. `r_a`: stop one tick below the low, 2R, flat at the 15:59 bar. `r_b`: stop 0.20% away, 2R (in
   the last hour this is close to holding to the close). Shorts mirrored.
-- type 'bm' = the same setup entered at the open of the bar after the gap completes (after the shift bar when the leg
-  has no gap): the entry for a leg that does not come back. Same stop.
+- type 'bm' = the same setup entered at the open of the second bar after the shift bar: the entry for a leg that does
+  not come back. Same stop.
 - type 'moc' (032 ~1:01:00: "no setup by 15:40, expect a 5-8 point run"; M5 h "liquidity not yet engaged that day").
   When no shift has printed by 25 minutes into the window: at the open of that bar, toward the day's high or low
   (09:30 to `ref`) that has not been traded since `ref` and is within MOC_PCT of price; the nearer when both
@@ -49,6 +51,7 @@ YEARS = ("2019-01-01", "2022-12-31")
 MODEL, PLACEBO, WLEN, REF = 915, (620, 680, 820, 860), 30, 15
 MOC_AT, MOC_PCT = 25, 0.25
 FVG_PICK = "newest"
+ENTRIES_ONLY = False                                  # True: no trade is simulated, outcome columns are NaN (fidelity counts on 2023-26)
 PER_SIDE = False                                      # True: one setup for each side in a window instead of the first sweep only
 COLS = ["zid", "ctrl", "type", "tf", "dir", "ts", "date", "mod", "top", "bottom", "entry", "height_pct", "age_min", "pre",
         "risk_a_pct", "r_a", "exit_a", "bars_a", "cost_a", "r_b", "exit_b", "bars_b", "cost_b", "f30", "f60", "f120",
@@ -83,16 +86,18 @@ def setup_b(o, h, l, c, r0: int, b0: int, b1: int, tick: float, pick: str = "new
                 continue
             if hi_s[m] >= hi_s[ks[-1]] + tick:
                 gaps = [q for q in range(max(lb, r0 + 1), m + 1) if q + 1 < len(o) and lo_s[q + 1] - hi_s[q - 1] >= tick]
+                # the gap whose middle candle is the shift bar needs bar m + 1, so every order rests and every market
+                # entry is taken from bar m + 2: nothing about bar m + 1 is used before it has closed (reviewer part 6)
+                lvl, zone = None, ""
                 if gaps:
                     q = gaps[-1] if pick == "newest" else gaps[0]
-                    lvl, zone, live = lo_s[q + 1], "fvg", max(q + 2, m + 1)
+                    lvl, zone = float(d * lo_s[q + 1]), "fvg"
                 else:
                     cc, oo = (c, o) if d > 0 else (-c, -o)
                     obs = [k for k in range(max(lb - 4, r0), lb + 1) if cc[k] < oo[k]]
-                    if not obs:
-                        return None
-                    lvl, zone, live = oo[obs[-1]], "ob", m + 1
-                return dict(d=d, s=s, lb=lb, m=m, lvl=float(d * lvl), zone=zone, live=live, mk=live, stop=float(d * (lo_s[lb] - tick)))
+                    if obs:
+                        lvl, zone = float(d * oo[obs[-1]]), "ob"
+                return dict(d=d, s=s, lb=lb, m=m, lvl=lvl, zone=zone, live=m + 2, mk=m + 2, stop=float(d * (lo_s[lb] - tick)))
         return dict(d=d, s=s, lb=None, m=None)                        # swept, no shift inside the window
     return None
 
@@ -133,6 +138,8 @@ def build(sym: str, seed: int = 7) -> pd.DataFrame:
             sbs = [sb for sb in sbs if sb and sb["m"] is not None]
             for sb in sbs:
                 d, lvl = sb["d"], sb["lvl"]
+                if lvl is None:                                       # a shift with no gap and no order block: no order, and no moc either
+                    continue
                 thru = np.flatnonzero((l[sb["live"]:b1] <= lvl - tick) if d > 0 else (h[sb["live"]:b1] >= lvl + tick))
                 if len(thru) and (lvl - sb["stop"]) * d > 0:
                     e = sb["live"] + int(thru[0])
@@ -157,9 +164,13 @@ def build(sym: str, seed: int = 7) -> pd.DataFrame:
                 risk_a, risk_b = (entry - stop_a0) * d0, E.FIX_PCT * entry
                 coin = int(rng.choice((-1, 1)))
                 for ctrl, d in ((0, int(d0)), (1, coin)):
-                    r_a, x_a, n_a = E.simulate(h, l, c, e, fl, entry, entry - d * risk_a, d, rr=rr)
-                    r_b, x_b, n_b = E.simulate(h, l, c, e, fl, entry, entry - d * risk_b, d)
-                    f = [(c[min(e + m, fl)] - entry) * d / entry * 100 for m in (30, 60, 120)]
+                    if ENTRIES_ONLY:
+                        r_a = x_a = n_a = r_b = x_b = n_b = np.nan
+                        f = [np.nan] * 3
+                    else:
+                        r_a, x_a, n_a = E.simulate(h, l, c, e, fl, entry, entry - d * risk_a, d, rr=rr)
+                        r_b, x_b, n_b = E.simulate(h, l, c, e, fl, entry, entry - d * risk_b, d)
+                        f = [(c[min(e + m, fl)] - entry) * d / entry * 100 for m in (30, 60, 120)]
                     rows.append((zid, ctrl, typ, "lasthr", d, idx[e], td[e], int(mod[e]), max(entry, stop_a0), min(entry, stop_a0), entry,
                                  risk_a / entry * 100, int(mod[e]) - w0, False, risk_a / entry * 100, r_a, x_a, n_a, rt_cost / risk_a,
                                  r_b, x_b, n_b, rt_cost / risk_b, *f, w0, int(w0 == MODEL), smod, wait, zone))

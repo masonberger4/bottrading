@@ -1,0 +1,99 @@
+#### python3 runs/fidelity/lasthr_gate.py newest
+entries a market-day, 2023-01 to 2026-06: {'b': 0.777, 'bm': 0.926, 'moc': 0.084}
+
+  E06         2023-01-26 ES his long 15:46 @4063.25 (sweep of the 15:24 low, FVG on the 15s chart) | ours: b short 15:25 @4065.50 (ob, sweep 15:15) | take False, opposite False
+  E08=C23-04  2023-01-31 ES his long 15:35-15:38 @4068.25 (order block entry, draw NWOG CE 4080.50) | ours: no row | take False, opposite False
+  C23-08      2023-02-10 ES his long 15:32 @no price, fill bar 4092.00-4093.50 (hypothetical long off the 1m gap toward the day's high) | ours: no row | take False, opposite False
+  CTE-04      2024-01-17 NQ his long 15:42 @no price, fill bar 16835.75-16843.00 (long at the wick midpoint into the 15:50 run) | ours: b short 15:30 @16810.75 (fvg, sweep 15:16) | take False, opposite False
+  C26-19      2026-05-26 ES his long 15:15 @no price, fill bar 7525.25-7526.75 (long into the relative equal highs) | ours: b short 15:23 @7527.75 (ob, sweep 15:16) | take False, opposite True
+
+  E06         2023-01-26 ES his long 15:46 @4063.25 (sweep of the 15:24 low, FVG on the 15s chart) | ours: bm short 15:25 @4066.75 (ob, sweep 15:15) | take False, opposite False
+  E08=C23-04  2023-01-31 ES his long 15:35-15:38 @4068.25 (order block entry, draw NWOG CE 4080.50) | ours: bm long 15:32 @4068.00 (fvg, sweep 15:17) | take True, opposite False
+  C23-08      2023-02-10 ES his long 15:32 @no price, fill bar 4092.00-4093.50 (hypothetical long off the 1m gap toward the day's high) | ours: bm long 15:31 @4092.75 (fvg, sweep 15:15) | take True, opposite False
+  CTE-04      2024-01-17 NQ his long 15:42 @no price, fill bar 16835.75-16843.00 (long at the wick midpoint into the 15:50 run) | ours: bm short 15:26 @16801.50 (fvg, sweep 15:16) | take False, opposite False
+  C26-19      2026-05-26 ES his long 15:15 @no price, fill bar 7525.25-7526.75 (long into the relative equal highs) | ours: bm short 15:23 @7528.00 (ob, sweep 15:16) | take False, opposite True
+
+  E06         2023-01-26 ES his long 15:46 @4063.25 (sweep of the 15:24 low, FVG on the 15s chart) | ours: no row | take False, opposite False
+  E08=C23-04  2023-01-31 ES his long 15:35-15:38 @4068.25 (order block entry, draw NWOG CE 4080.50) | ours: no row | take False, opposite False
+  C23-08      2023-02-10 ES his long 15:32 @no price, fill bar 4092.00-4093.50 (hypothetical long off the 1m gap toward the day's high) | ours: no row | take False, opposite False
+  CTE-04      2024-01-17 NQ his long 15:42 @no price, fill bar 16835.75-16843.00 (long at the wick midpoint into the 15:50 run) | ours: no row | take False, opposite False
+  C26-19      2026-05-26 ES his long 15:15 @no price, fill bar 7525.25-7526.75 (long into the relative equal highs) | ours: no row | take False, opposite False
+
+  E06         2023-01-26 ES his long 15:46 @4063.25 (sweep of the 15:24 low, FVG on the 15s chart) | ours: b short 15:25 @4065.50 (ob, sweep 15:15) | take False, opposite False
+  E08=C23-04  2023-01-31 ES his long 15:35-15:38 @4068.25 (order block entry, draw NWOG CE 4080.50) | ours: no row | take False, opposite False
+  C23-08      2023-02-10 ES his long 15:32 @no price, fill bar 4092.00-4093.50 (hypothetical long off the 1m gap toward the day's high) | ours: no row | take False, opposite False
+  CTE-04      2024-01-17 NQ his long 15:42 @no price, fill bar 16835.75-16843.00 (long at the wick midpoint into the 15:50 run) | ours: b short 15:30 @16810.75 (fvg, sweep 15:16) | take False, opposite False
+  C26-19      2026-05-26 ES his long 15:15 @no price, fill bar 7525.25-7526.75 (long into the relative equal highs) | ours: b short 15:23 @7527.75 (ob, sweep 15:16) | take False, opposite True
+
+  E06         2023-01-26 ES his long 15:46 @4063.25 (sweep of the 15:24 low, FVG on the 15s chart) | ours: bm short 15:25 @4066.75 (ob, sweep 15:15) | take False, opposite False
+  E08=C23-04  2023-01-31 ES his long 15:35-15:38 @4068.25 (order block entry, draw NWOG CE 4080.50) | ours: bm long 15:32 @4068.00 (fvg, sweep 15:17) | take True, opposite False
+  C23-08      2023-02-10 ES his long 15:32 @no price, fill bar 4092.00-4093.50 (hypothetical long off the 1m gap toward the day's high) | ours: bm long 15:31 @4092.75 (fvg, sweep 15:15) | take True, opposite False
+  CTE-04      2024-01-17 NQ his long 15:42 @no price, fill bar 16835.75-16843.00 (long at the wick midpoint into the 15:50 run) | ours: bm short 15:26 @16801.50 (fvg, sweep 15:16) | take False, opposite False
+  C26-19      2026-05-26 ES his long 15:15 @no price, fill bar 7525.25-7526.75 (long into the relative equal highs) | ours: bm short 15:23 @7528.00 (ob, sweep 15:16) | take False, opposite True
+
+#### python3 runs/fidelity/lasthr_gate.py newest side
+entries a market-day, 2023-01 to 2026-06: {'b': 1.28, 'bm': 1.556, 'moc': 0.044}
+
+  E06         2023-01-26 ES his long 15:46 @4063.25 (sweep of the 15:24 low, FVG on the 15s chart) | ours: b long 15:30 @4066.00 (ob, sweep 15:23); b short 15:25 @4065.50 (ob, sweep 15:15) | take False, opposite False
+  E08=C23-04  2023-01-31 ES his long 15:35-15:38 @4068.25 (order block entry, draw NWOG CE 4080.50) | ours: b short 15:29 @4064.75 (ob, sweep 15:25) | take False, opposite True
+  C23-08      2023-02-10 ES his long 15:32 @no price, fill bar 4092.00-4093.50 (hypothetical long off the 1m gap toward the day's high) | ours: no row | take False, opposite False
+  CTE-04      2024-01-17 NQ his long 15:42 @no price, fill bar 16835.75-16843.00 (long at the wick midpoint into the 15:50 run) | ours: b short 15:30 @16810.75 (fvg, sweep 15:16) | take False, opposite False
+  C26-19      2026-05-26 ES his long 15:15 @no price, fill bar 7525.25-7526.75 (long into the relative equal highs) | ours: b long 15:25 @7528.50 (ob, sweep 15:21); b short 15:23 @7527.75 (ob, sweep 15:16) | take True, opposite True
+
+  E06         2023-01-26 ES his long 15:46 @4063.25 (sweep of the 15:24 low, FVG on the 15s chart) | ours: bm long 15:27 @4068.50 (ob, sweep 15:23); bm short 15:25 @4066.75 (ob, sweep 15:15) | take False, opposite False
+  E08=C23-04  2023-01-31 ES his long 15:35-15:38 @4068.25 (order block entry, draw NWOG CE 4080.50) | ours: bm long 15:32 @4068.00 (fvg, sweep 15:17); bm short 15:29 @4064.75 (ob, sweep 15:25) | take True, opposite True
+  C23-08      2023-02-10 ES his long 15:32 @no price, fill bar 4092.00-4093.50 (hypothetical long off the 1m gap toward the day's high) | ours: bm long 15:31 @4092.75 (fvg, sweep 15:15) | take True, opposite False
+  CTE-04      2024-01-17 NQ his long 15:42 @no price, fill bar 16835.75-16843.00 (long at the wick midpoint into the 15:50 run) | ours: bm long 15:32 @16814.50 (fvg, sweep 15:24); bm short 15:26 @16801.50 (fvg, sweep 15:16) | take False, opposite False
+  C26-19      2026-05-26 ES his long 15:15 @no price, fill bar 7525.25-7526.75 (long into the relative equal highs) | ours: bm long 15:25 @7528.50 (ob, sweep 15:21); bm short 15:23 @7528.00 (ob, sweep 15:16) | take True, opposite True
+
+  E06         2023-01-26 ES his long 15:46 @4063.25 (sweep of the 15:24 low, FVG on the 15s chart) | ours: no row | take False, opposite False
+  E08=C23-04  2023-01-31 ES his long 15:35-15:38 @4068.25 (order block entry, draw NWOG CE 4080.50) | ours: no row | take False, opposite False
+  C23-08      2023-02-10 ES his long 15:32 @no price, fill bar 4092.00-4093.50 (hypothetical long off the 1m gap toward the day's high) | ours: no row | take False, opposite False
+  CTE-04      2024-01-17 NQ his long 15:42 @no price, fill bar 16835.75-16843.00 (long at the wick midpoint into the 15:50 run) | ours: no row | take False, opposite False
+  C26-19      2026-05-26 ES his long 15:15 @no price, fill bar 7525.25-7526.75 (long into the relative equal highs) | ours: no row | take False, opposite False
+
+  E06         2023-01-26 ES his long 15:46 @4063.25 (sweep of the 15:24 low, FVG on the 15s chart) | ours: b long 15:30 @4066.00 (ob, sweep 15:23); b short 15:25 @4065.50 (ob, sweep 15:15) | take False, opposite False
+  E08=C23-04  2023-01-31 ES his long 15:35-15:38 @4068.25 (order block entry, draw NWOG CE 4080.50) | ours: b short 15:29 @4064.75 (ob, sweep 15:25) | take False, opposite True
+  C23-08      2023-02-10 ES his long 15:32 @no price, fill bar 4092.00-4093.50 (hypothetical long off the 1m gap toward the day's high) | ours: no row | take False, opposite False
+  CTE-04      2024-01-17 NQ his long 15:42 @no price, fill bar 16835.75-16843.00 (long at the wick midpoint into the 15:50 run) | ours: b short 15:30 @16810.75 (fvg, sweep 15:16) | take False, opposite False
+  C26-19      2026-05-26 ES his long 15:15 @no price, fill bar 7525.25-7526.75 (long into the relative equal highs) | ours: b long 15:25 @7528.50 (ob, sweep 15:21); b short 15:23 @7527.75 (ob, sweep 15:16) | take True, opposite True
+
+  E06         2023-01-26 ES his long 15:46 @4063.25 (sweep of the 15:24 low, FVG on the 15s chart) | ours: bm long 15:27 @4068.50 (ob, sweep 15:23); bm short 15:25 @4066.75 (ob, sweep 15:15) | take False, opposite False
+  E08=C23-04  2023-01-31 ES his long 15:35-15:38 @4068.25 (order block entry, draw NWOG CE 4080.50) | ours: bm long 15:32 @4068.00 (fvg, sweep 15:17); bm short 15:29 @4064.75 (ob, sweep 15:25) | take True, opposite True
+  C23-08      2023-02-10 ES his long 15:32 @no price, fill bar 4092.00-4093.50 (hypothetical long off the 1m gap toward the day's high) | ours: bm long 15:31 @4092.75 (fvg, sweep 15:15) | take True, opposite False
+  CTE-04      2024-01-17 NQ his long 15:42 @no price, fill bar 16835.75-16843.00 (long at the wick midpoint into the 15:50 run) | ours: bm long 15:32 @16814.50 (fvg, sweep 15:24); bm short 15:26 @16801.50 (fvg, sweep 15:16) | take False, opposite False
+  C26-19      2026-05-26 ES his long 15:15 @no price, fill bar 7525.25-7526.75 (long into the relative equal highs) | ours: bm long 15:25 @7528.50 (ob, sweep 15:21); bm short 15:23 @7528.00 (ob, sweep 15:16) | take True, opposite True
+
+#### python3 runs/fidelity/lasthr_gate.py first side
+entries a market-day, 2023-01 to 2026-06: {'b': 1.159, 'bm': 1.556, 'moc': 0.044}
+
+  E06         2023-01-26 ES his long 15:46 @4063.25 (sweep of the 15:24 low, FVG on the 15s chart) | ours: b long 15:30 @4066.00 (ob, sweep 15:23); b short 15:25 @4065.50 (ob, sweep 15:15) | take False, opposite False
+  E08=C23-04  2023-01-31 ES his long 15:35-15:38 @4068.25 (order block entry, draw NWOG CE 4080.50) | ours: b short 15:29 @4064.75 (ob, sweep 15:25) | take False, opposite True
+  C23-08      2023-02-10 ES his long 15:32 @no price, fill bar 4092.00-4093.50 (hypothetical long off the 1m gap toward the day's high) | ours: no row | take False, opposite False
+  CTE-04      2024-01-17 NQ his long 15:42 @no price, fill bar 16835.75-16843.00 (long at the wick midpoint into the 15:50 run) | ours: b short 15:31 @16813.50 (fvg, sweep 15:16) | take False, opposite False
+  C26-19      2026-05-26 ES his long 15:15 @no price, fill bar 7525.25-7526.75 (long into the relative equal highs) | ours: b long 15:25 @7528.50 (ob, sweep 15:21); b short 15:23 @7527.75 (ob, sweep 15:16) | take True, opposite True
+
+  E06         2023-01-26 ES his long 15:46 @4063.25 (sweep of the 15:24 low, FVG on the 15s chart) | ours: bm long 15:27 @4068.50 (ob, sweep 15:23); bm short 15:25 @4066.75 (ob, sweep 15:15) | take False, opposite False
+  E08=C23-04  2023-01-31 ES his long 15:35-15:38 @4068.25 (order block entry, draw NWOG CE 4080.50) | ours: bm long 15:32 @4068.00 (fvg, sweep 15:17); bm short 15:29 @4064.75 (ob, sweep 15:25) | take True, opposite True
+  C23-08      2023-02-10 ES his long 15:32 @no price, fill bar 4092.00-4093.50 (hypothetical long off the 1m gap toward the day's high) | ours: bm long 15:31 @4092.75 (fvg, sweep 15:15) | take True, opposite False
+  CTE-04      2024-01-17 NQ his long 15:42 @no price, fill bar 16835.75-16843.00 (long at the wick midpoint into the 15:50 run) | ours: bm long 15:32 @16814.50 (fvg, sweep 15:24); bm short 15:26 @16801.50 (fvg, sweep 15:16) | take False, opposite False
+  C26-19      2026-05-26 ES his long 15:15 @no price, fill bar 7525.25-7526.75 (long into the relative equal highs) | ours: bm long 15:25 @7528.50 (ob, sweep 15:21); bm short 15:23 @7528.00 (ob, sweep 15:16) | take True, opposite True
+
+  E06         2023-01-26 ES his long 15:46 @4063.25 (sweep of the 15:24 low, FVG on the 15s chart) | ours: no row | take False, opposite False
+  E08=C23-04  2023-01-31 ES his long 15:35-15:38 @4068.25 (order block entry, draw NWOG CE 4080.50) | ours: no row | take False, opposite False
+  C23-08      2023-02-10 ES his long 15:32 @no price, fill bar 4092.00-4093.50 (hypothetical long off the 1m gap toward the day's high) | ours: no row | take False, opposite False
+  CTE-04      2024-01-17 NQ his long 15:42 @no price, fill bar 16835.75-16843.00 (long at the wick midpoint into the 15:50 run) | ours: no row | take False, opposite False
+  C26-19      2026-05-26 ES his long 15:15 @no price, fill bar 7525.25-7526.75 (long into the relative equal highs) | ours: no row | take False, opposite False
+
+  E06         2023-01-26 ES his long 15:46 @4063.25 (sweep of the 15:24 low, FVG on the 15s chart) | ours: b long 15:30 @4066.00 (ob, sweep 15:23); b short 15:25 @4065.50 (ob, sweep 15:15) | take False, opposite False
+  E08=C23-04  2023-01-31 ES his long 15:35-15:38 @4068.25 (order block entry, draw NWOG CE 4080.50) | ours: b short 15:29 @4064.75 (ob, sweep 15:25) | take False, opposite True
+  C23-08      2023-02-10 ES his long 15:32 @no price, fill bar 4092.00-4093.50 (hypothetical long off the 1m gap toward the day's high) | ours: no row | take False, opposite False
+  CTE-04      2024-01-17 NQ his long 15:42 @no price, fill bar 16835.75-16843.00 (long at the wick midpoint into the 15:50 run) | ours: b short 15:31 @16813.50 (fvg, sweep 15:16) | take False, opposite False
+  C26-19      2026-05-26 ES his long 15:15 @no price, fill bar 7525.25-7526.75 (long into the relative equal highs) | ours: b long 15:25 @7528.50 (ob, sweep 15:21); b short 15:23 @7527.75 (ob, sweep 15:16) | take True, opposite True
+
+  E06         2023-01-26 ES his long 15:46 @4063.25 (sweep of the 15:24 low, FVG on the 15s chart) | ours: bm long 15:27 @4068.50 (ob, sweep 15:23); bm short 15:25 @4066.75 (ob, sweep 15:15) | take False, opposite False
+  E08=C23-04  2023-01-31 ES his long 15:35-15:38 @4068.25 (order block entry, draw NWOG CE 4080.50) | ours: bm long 15:32 @4068.00 (fvg, sweep 15:17); bm short 15:29 @4064.75 (ob, sweep 15:25) | take True, opposite True
+  C23-08      2023-02-10 ES his long 15:32 @no price, fill bar 4092.00-4093.50 (hypothetical long off the 1m gap toward the day's high) | ours: bm long 15:31 @4092.75 (fvg, sweep 15:15) | take True, opposite False
+  CTE-04      2024-01-17 NQ his long 15:42 @no price, fill bar 16835.75-16843.00 (long at the wick midpoint into the 15:50 run) | ours: bm long 15:32 @16814.50 (fvg, sweep 15:24); bm short 15:26 @16801.50 (fvg, sweep 15:16) | take False, opposite False
+  C26-19      2026-05-26 ES his long 15:15 @no price, fill bar 7525.25-7526.75 (long into the relative equal highs) | ours: bm long 15:25 @7528.50 (ob, sweep 15:21); bm short 15:23 @7528.00 (ob, sweep 15:16) | take True, opposite True
+

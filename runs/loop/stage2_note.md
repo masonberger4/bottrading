@@ -1192,3 +1192,28 @@ The Charter review's proposal 5 is our reading of "the first move is the fake on
 The two-projection fade matches his one example but happens about 6 release days a year: too rare to prove.
 What his 08:30 trades share is the lrb family ("raid, then a later retracement into the gap the displacement
 leaves"), which fidelity part 3 holds; a release-day version belongs there, not in a new range table.
+
+## Cycle 47 (D67): the 2023 last-hour model. NOT SCORED, failed fidelity
+
+Table `lasthr` (`lasthr.py`), count `runs/fidelity/lasthr_gate.py` (print in `results/c47_lasthr_fidelity.txt`): entries
+only, 2023-01 to 2026-06, no trade simulated. D-FIDELITY (k): same side, within 10 minutes, within 4 ES / 16 NQ points
+(of his price, or of the range his fill minute traded when he gives none). (l): above the 95th percentile of 200
+same-frequency random rules and above the mirrored rule.
+
+| Type | Rule | Takes of his 5 (first sweep only) | One setup per side | Opposite side in his minutes | Random p95 | Entries a market-day |
+|---|---|---|---|---|---|---|
+| b | swing low taken 15:15-15:45, shift one tick through, limit at the leg's gap / order block | 0 | 1 | 1 / 2 | 2 / 3 | 0.78 / 1.28 |
+| bm | the same setup at the market two bars after the shift | 2 | 3 | 1 / 2 | 3 / 3 | 0.93 / 1.56 |
+| moc | no shift by 15:40: toward the day's untouched high / low within 0.25% | 0 | 0 | 0 | 1 / 0 | 0.08 / 0.04 |
+
+Read: nothing scored, N stays 1,386. The best variant takes 3 of 5, which is what a coin-flip rule of the same
+frequency reaches, so it is not evidence that the rule is his. What the misses say: (1) side. On E06, CTE-04 and
+C26-19 the first pool taken in the window is buy-side and the rule goes short; he is long on all five because the
+higher-timeframe draw is above (NWOG CE, the day's high, relative equal highs). A last-hour rule needs the draw as its
+side rule first, and no side rule has passed (fidelity thread: 60 tried). (2) His entries are not one pattern: a
+15-second gap one minute after the low (E06), an order block two bars into the leg (E08), a wick midpoint 10 minutes
+into the run (CTE-04), the window's first minute (C26-19). (3) The limit at the 1m gap almost never fills on his days:
+his last-hour legs do not come back.
+Reviewer part 6 caught a look-ahead in the first scanner before any score (the gap at the shift bar read the next
+bar); fixed by resting every order from the second bar after the shift.
+
