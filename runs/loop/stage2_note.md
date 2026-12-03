@@ -1481,3 +1481,35 @@ before Martin Luther King Day, Presidents' Day, 3 July, Labor Day, Thanksgiving 
 of the data (2022-12-28). Thursday and Friday entries run into the next week, so week clusters overlap a little.
 No slicing. No 2016-18 look. Counts: N 1,411 (ends H1314), bar 4.14, off-ledger rows 15 + 4 FX-lane registry rows,
 D72 rules tried 27 (+ 4 on the FX lane), looks 3 of 5.
+
+## Cycle 60 (D82, track execution, 2026-12-03): the 15m array touch held to the close: nothing
+
+Batch `c60_wide.json` pre-registered at 5d980b6, reviewer part 7's go 06:59 UTC, scored once. Table `wide` (`wide.py`):
+the array table's 15m fvg / ifvg / breaker touches of 2019-22 with a 0.50% stop, no target, flat 15:59. Print:
+`results/c60_wide_print.txt`. $ at $1k risk after costs.
+
+| row | trades | net R | t | vs time-matched random | vs random | 2x costs | markets | years | $ | drawdown |
+|---|---|---|---|---|---|---|---|---|---|---|
+| H1315 PRIMARY H0100's filter | 62,165 | +0.006 | 0.51 | 1.69 | 2.53 | -0.003 | 3/3 | 3/4 | 390,963 | 341,307 |
+| H1316 H0113's filter (dollar) | 37,949 | +0.001 | 0.07 | 1.11 | 1.75 | -0.008 | 2/3 | 2/4 | 36,111 | 400,991 |
+| H1317 tall arrays | 16,252 | +0.020 | 0.99 | 1.08 | 1.87 | +0.011 | 3/3 | 4/4 | 331,244 | 162,372 |
+
+Verdict: NOTHING on all three (net t against zero 0.5, 0.1, 1.0; the bar is 4.14, "small" needed 2.0; none beats the
+time-matched random levels at t 2). Holding the 15m array touch to the close is closed.
+
+What it shows (description): the edge does not grow with the hold. On the primary's rows the held trade makes +0.77 bp
+of price before costs and +0.31 bp after; the parent's short trade (0.20% stop, 2R) made +0.78 bp before and +0.32 bp
+after on the same rows. The wider stop only made the R unit bigger (cost 0.009 R instead of 0.023 R); the basis points
+are the same, with more variance. With the dollar filter the held trade is worse than the short one (+0.50 against
++1.02 bp before costs); tall arrays are a little better (+1.47 against +1.14 bp) but t 1.0.
+
+Selection warning (reviewer): the three filters were chosen on these same 2019-22 rows by r_b, and r_a is correlated with
+r_b on the same touches (0.47 / 0.46 / 0.41), so even these small positive figures are biased upward. With no filter,
+all 71,571 15m promoted touches held to the close make +0.24 bp before costs and -0.22 bp after (t -0.38). The random
+levels lose at this hold (t -3.3 as arrays), which is why "vs random" reads 2.5 on a row that is flat against zero.
+
+Count: N 1,414 (ends H1317), shared 1,433, bar 4.14, looks 3 of 5. audit --recompute 3: ok.
+
+What cycle 61 starts from: the H0100 family carries about 0.8 bp a trade before costs at any intraday hold, under 2x
+costs. Left on the execution track, each needing its own pre-registration: an overnight / multi-day hold of the same
+touch, and limit-entry cost savings (the cost model has none). Neither has a reason to expect more than 0.8 bp.

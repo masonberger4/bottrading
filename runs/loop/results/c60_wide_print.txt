@@ -1,0 +1,12 @@
+controls: {'planted_t': 8.435, 'planted_r': 0.14, 'planted_found': True, 'random_t': -5.648, 'random_r': -0.039, 'random_flat': True, 'ok': True, 'plant_share': 0.1}
+H1315 15m promoted arrays, not an NFP / CPI / FOMC day: 0.50% stop, no target, held to 15:59 (H0100 reworked) [execution track: the H0100-family entry with a longer hold; not a new ICT model] ev  62165 days   905 R +0.006 t +0.51 vs random +2.53 vs matched +1.69 vs rest of parent +nan mk 3/3 yr 3/4 2x -0.003 $390,963 dd $-341,307 fail
+H1316 15m promoted arrays, dollar moving the other way (60 min): 0.50% stop, no target, held to 15:59 (H0113 reworked) [execution track: the H0100-family entry with a longer hold; not a new ICT model] ev  37949 days  1032 R +0.001 t +0.07 vs random +1.75 vs matched +1.11 vs rest of parent +nan mk 2/3 yr 2/4 2x -0.008 $36,111 dd $-400,991 fail
+H1317 15m promoted arrays, not a big release day, tall array (0.074% or more): 0.50% stop, no target, held to 15:59 (fewer trades; H0163's cut) [execution track: the H0100-family entry with a longer hold; not a new ICT model] ev  16252 days   886 R +0.020 t +0.99 vs random +1.87 vs matched +1.08 vs rest of parent +1.18 mk 3/3 yr 4/4 2x +0.011 $331,244 dd $-162,372 fail
+health: {'controls_ok': True, 'run': 3, 'skipped': 0, 'written': True, 'empty_or_nan': [], 'ok': True}
+N = 1414, bar = 4.14, passes this cycle: 0, kept as consistent small edges: []
+
+Description only (reviewer part 7's items 1 and 3; not counted rows):
+row 1 news_big == 0: n 62165; r_a (0.50%, no target) before costs +0.0155 R = +0.77 bp, net +0.0063 R = +0.31 bp, cost 0.0092 R, t +0.51; parent r_b (0.20%, 2R) before costs +0.0391 R = +0.78 bp, net +0.0162 R = +0.32 bp, cost 0.0229 R; corr(r_a, r_b) 0.47
+row 2 dxy_al == 1: n 37949; r_a (0.50%, no target) before costs +0.0101 R = +0.50 bp, net +0.0010 R = +0.05 bp, cost 0.0091 R, t +0.07; parent r_b (0.20%, 2R) before costs +0.0512 R = +1.02 bp, net +0.0283 R = +0.57 bp, cost 0.0229 R; corr(r_a, r_b) 0.46
+row 3 tall: n 16252; r_a (0.50%, no target) before costs +0.0295 R = +1.47 bp, net +0.0204 R = +1.02 bp, cost 0.0091 R, t +0.99; parent r_b (0.20%, 2R) before costs +0.0572 R = +1.14 bp, net +0.0344 R = +0.69 bp, cost 0.0227 R; corr(r_a, r_b) 0.41
+ALL 15m promoted rows, no filter (description): n 71571; r_a (0.50%, no target) before costs +0.0047 R = +0.24 bp, net -0.0044 R = -0.22 bp, cost 0.0092 R, t -0.38; parent r_b (0.20%, 2R) before costs +0.0308 R = +0.62 bp, net +0.0078 R = +0.16 bp, cost 0.0229 R; corr(r_a, r_b) 0.46
