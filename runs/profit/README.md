@@ -6,8 +6,9 @@ every scored row is counted, dollars at $1k risk with drawdown, rules written an
 - `PREREG_P1.md`: the first pre-registration (three published strategies, one judged portfolio).
 - `daily_data.py`: free daily ETF history and its loader (the only module that names the raw folder).
 - `s1_noise.py`, `s2_tsmom.py`: the builders. `portfolio.py`: scores the rows. `registry.csv`: every scored row.
+- `look_p1.py`: the approved 2014-18 look (run once; do not run again). `results/look_p1_result.json`.
 - `results/`: `p1_rows.csv`, `p1_result.json`, `p1_daily.csv` (daily returns of CHOOSE days only).
 - `NOTE.md`: results in words, newest last.
 
-Counts: registry 8 rows (PR0001-PR0008). Shared count 1,448 + 8 = 1,456. Loop ledger N unchanged at 1,422 (bar 4.14).
-Confirmatory rules used: 3 of 5 (P). Looks: 3 of 5 used; a 2014-18 look at P would be look 4.
+Counts: registry 8 scored rows (PR0001-PR0008) plus 9 look rows (PL0001-PL0009, 2014-18). Shared count 1,448 + 8 = 1,456. Loop ledger N unchanged at 1,422 (bar 4.14).
+Confirmatory rules used: 3 of 5 (P). Looks: 4 of 5 used (look 4 = P1 on 2014-18, passed). 2023-26 untouched.

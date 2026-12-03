@@ -31,3 +31,31 @@ What weakens it, read after the score (description, no new row):
 - S3 is the market: against holding SPY its alpha has t 1.83 on 24.8 years; SPY itself had Sharpe 1.07 on this window.
 - These are well-known effects; the choosing years were known to be kind to them (2020, 2022 for trend; a rising market).
   Only the sealed years can say more.
+
+## P1, the look at 2014-18 (look 4 of 5; coordinator's approval 18:59 UTC; module pushed at 32be430 before the run; run once)
+Integrity first: S1 rebuilt on the look's path equals the registered run on all 768 days of 2010-13.
+Pass rule written before the run: P positive with t >= 1 on 2014-18 and S2 positive alone. RESULT: LOOK PASSED.
+
+| row (2014-18, 1,247 days, after costs) | Sharpe | t | t at 2x costs | $ a year | drawdown | by year, $k |
+|---|---|---|---|---|---|---|
+| S1 intraday momentum, sized | 0.83 | 1.84 | 0.77 | 13,120 | 28,346 | +17, +19, -16, -3, +48 |
+| S1 fixed size | 0.87 | 1.93 | | 13,785 | 20,887 | |
+| S2 trend, 24 ETFs | 0.04 | 0.08 | -0.13 | 562 | 27,363 | +3, +18, -20, +18, -16 |
+| S2 long-or-flat | 0.08 | 0.18 | | 1,262 | 40,036 | |
+| S3 vol-managed SPY | 0.43 | 0.96 | 0.93 | 6,821 | 24,434 | |
+| S3 capped at 2 | 0.56 | 1.24 | | 8,868 | 19,971 | |
+| **P = S1 + S2 at equal risk (JUDGED)** | **0.69** | **1.54** | 0.57 | 11,020 | 32,068 | +11, +29, -27, +15, +28 |
+| P3 = S1 + S2 + S3 | 0.61 | 1.36 | | 9,679 | 20,529 | |
+| secondary: plain half-and-half mix | 0.66 | 1.46 | | 10,439 | 32,416 | |
+
+Reading it:
+- P kept about half its choosing-years size (Sharpe 0.69 against 1.24, or against 0.97 for the plain mix). One losing
+  year in five (2016). All twelve years together (two windows, 2,925 days): t about 3.4, Sharpe about 1.0. Still below
+  the counted bar of 4.14.
+- The sleeves swapped places. S1 held up and was better than on the choosing years (0.83; before costs 1.31, t 2.9;
+  NQ 1.13, ES 0.49, YM 0.37). S2 made nothing (0.04; "positive alone" by $2.8k in five years, which is zero in any
+  honest sense; negative at twice the costs). 2014-18 was a known poor stretch for trend following.
+- S3 against holding SPY: alpha t -0.11. No sign that volatility management adds to simply holding the market here.
+- So what is supported: the two together make a modest profit after costs with no reliance on the market's direction;
+  neither sleeve is shown alone; the size to expect is nearer Sharpe 0.7 than 1.2.
+- 2014-18 is now SPENT for P1's rules. 2023-26 is untouched (it would be look 5 of 5, the last).

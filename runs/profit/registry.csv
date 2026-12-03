@@ -7,3 +7,12 @@ PR0005,2026-12-03,P1 (dc5a992),S3 vol-managed SPY (D88 window),2010-09..2013 + 2
 PR0006,2026-12-03,P1 (dc5a992),S3 capped at 2 (D88 window),2010-09..2013 + 2019-22,1798,0.992,2.65,2.9,,1.23,0.787,15755,112409,-17239,no,reported
 PR0007,2026-12-03,P1 (dc5a992),P = S1 + S2 equal risk  [JUDGED],2010-09..2013 + 2019-22,1678,1.243,3.21,3.06,2.22,0.85,1.556,19724,131338,-20583,yes,PASS (ask for the 2014-18 look)
 PR0008,2026-12-03,P1 (dc5a992),P3 = S1 + S2 + S3,2010-09..2013 + 2019-22,1678,1.279,3.3,3.4,2.52,1.201,1.351,20299,135163,-21563,no,reported
+PL0001,2026-12-03,"P1 (dc5a992), look module 32be430","S1 intraday momentum, sized (ES+NQ+YM)",2014-18 (look 4 of 5),1247,0.826,1.84,1.89,0.77,,,13120,64924,-28346,no,"look, reported"
+PL0002,2026-12-03,"P1 (dc5a992), look module 32be430",S1 fixed size,2014-18 (look 4 of 5),1247,0.868,1.93,2.19,,,,13785,68212,-20887,no,"look, reported"
+PL0003,2026-12-03,"P1 (dc5a992), look module 32be430","S2 trend, 24 ETFs",2014-18 (look 4 of 5),1247,0.035,0.08,0.08,-0.13,,,562,2781,-27363,no,"look, reported"
+PL0004,2026-12-03,"P1 (dc5a992), look module 32be430",S2 long-or-flat,2014-18 (look 4 of 5),1247,0.079,0.18,0.17,,,,1262,6245,-40036,no,"look, reported"
+PL0005,2026-12-03,"P1 (dc5a992), look module 32be430",S3 vol-managed SPY,2014-18 (look 4 of 5),1247,0.43,0.96,0.94,0.93,,,6821,33754,-24434,no,"look, reported"
+PL0006,2026-12-03,"P1 (dc5a992), look module 32be430",S3 capped at 2,2014-18 (look 4 of 5),1247,0.559,1.24,1.3,,,,8868,43881,-19971,no,"look, reported"
+PL0007,2026-12-03,"P1 (dc5a992), look module 32be430",P = S1 + S2 equal risk  [JUDGED],2014-18 (look 4 of 5),1247,0.694,1.54,1.62,0.57,,,11020,54532,-32068,yes,"LOOK PASSED (t >= 1, S2 positive alone)"
+PL0008,2026-12-03,"P1 (dc5a992), look module 32be430",P3 = S1 + S2 + S3,2014-18 (look 4 of 5),1247,0.61,1.36,1.43,,,,9679,47898,-20529,no,"look, reported"
+PL0009,2026-12-03,"P1 (dc5a992), look module 32be430",secondary: plain half-and-half mix of S1 and S2,2014-18 (look 4 of 5),1247,0.658,1.46,1.53,,,,10439,51659,-32416,no,"look, reported"

@@ -1,0 +1,282 @@
+{
+ "rows": [
+  {
+   "name": "S1 intraday momentum, sized (ES+NQ+YM)",
+   "days": 1247,
+   "years": 4.95,
+   "sharpe": 0.826,
+   "t": 1.84,
+   "t_nw": 1.89,
+   "usd_total": 64924,
+   "usd_year": 13120,
+   "dd": -28346,
+   "ann_ret_pct": 11.06,
+   "ann_vol_pct": 13.38,
+   "t_2x": 0.77,
+   "by_year_usd": {
+    "2014": 16641,
+    "2015": 19035,
+    "2016": -15786,
+    "2017": -3196,
+    "2018": 48230
+   }
+  },
+  {
+   "name": "S1 fixed size",
+   "days": 1247,
+   "years": 4.95,
+   "sharpe": 0.868,
+   "t": 1.93,
+   "t_nw": 2.19,
+   "usd_total": 68212,
+   "usd_year": 13785,
+   "dd": -20887,
+   "ann_ret_pct": 4.99,
+   "ann_vol_pct": 5.75,
+   "by_year_usd": {
+    "2014": 13677,
+    "2015": 12245,
+    "2016": -13293,
+    "2017": -1578,
+    "2018": 57161
+   }
+  },
+  {
+   "name": "S2 trend, 24 ETFs",
+   "days": 1247,
+   "years": 4.95,
+   "sharpe": 0.035,
+   "t": 0.08,
+   "t_nw": 0.08,
+   "usd_total": 2781,
+   "usd_year": 562,
+   "dd": -27363,
+   "ann_ret_pct": 0.57,
+   "ann_vol_pct": 15.99,
+   "t_2x": -0.13,
+   "by_year_usd": {
+    "2014": 2513,
+    "2015": 17962,
+    "2016": -19843,
+    "2017": 18498,
+    "2018": -16349
+   }
+  },
+  {
+   "name": "S2 long-or-flat",
+   "days": 1247,
+   "years": 4.95,
+   "sharpe": 0.079,
+   "t": 0.18,
+   "t_nw": 0.17,
+   "usd_total": 6245,
+   "usd_year": 1262,
+   "dd": -40036,
+   "ann_ret_pct": 1.09,
+   "ann_vol_pct": 13.74,
+   "by_year_usd": {
+    "2014": 3133,
+    "2015": -2353,
+    "2016": -791,
+    "2017": 32024,
+    "2018": -25767
+   }
+  },
+  {
+   "name": "S3 vol-managed SPY",
+   "days": 1247,
+   "years": 4.95,
+   "sharpe": 0.43,
+   "t": 0.96,
+   "t_nw": 0.94,
+   "usd_total": 33754,
+   "usd_year": 6821,
+   "dd": -24434,
+   "ann_ret_pct": 22.83,
+   "ann_vol_pct": 53.12,
+   "t_2x": 0.93,
+   "by_year_usd": {
+    "2014": 2257,
+    "2015": -5075,
+    "2016": 8375,
+    "2017": 28246,
+    "2018": -49
+   }
+  },
+  {
+   "name": "S3 capped at 2",
+   "days": 1247,
+   "years": 4.95,
+   "sharpe": 0.559,
+   "t": 1.24,
+   "t_nw": 1.3,
+   "usd_total": 43881,
+   "usd_year": 8868,
+   "dd": -19971,
+   "ann_ret_pct": 11.67,
+   "ann_vol_pct": 20.9,
+   "by_year_usd": {
+    "2014": 14111,
+    "2015": -10883,
+    "2016": 11482,
+    "2017": 28215,
+    "2018": 955
+   }
+  },
+  {
+   "name": "P = S1 + S2 equal risk  [JUDGED]",
+   "days": 1247,
+   "years": 4.95,
+   "sharpe": 0.694,
+   "t": 1.54,
+   "t_nw": 1.62,
+   "usd_total": 54532,
+   "usd_year": 11020,
+   "dd": -32068,
+   "ann_ret_pct": 773.45,
+   "ann_vol_pct": 1114.17,
+   "t_2x": 0.57,
+   "by_year_usd": {
+    "2014": 10772,
+    "2015": 28539,
+    "2016": -27056,
+    "2017": 14561,
+    "2018": 27717
+   }
+  },
+  {
+   "name": "P3 = S1 + S2 + S3",
+   "days": 1247,
+   "years": 4.95,
+   "sharpe": 0.61,
+   "t": 1.36,
+   "t_nw": 1.43,
+   "usd_total": 47898,
+   "usd_year": 9679,
+   "dd": -20529,
+   "ann_ret_pct": 644.74,
+   "ann_vol_pct": 1057.39,
+   "by_year_usd": {
+    "2014": 6771,
+    "2015": 15257,
+    "2016": -15280,
+    "2017": 25925,
+    "2018": 15226
+   }
+  },
+  {
+   "name": "secondary: plain half-and-half mix of S1 and S2",
+   "days": 1247,
+   "years": 4.95,
+   "sharpe": 0.658,
+   "t": 1.46,
+   "t_nw": 1.53,
+   "usd_total": 51659,
+   "usd_year": 10439,
+   "dd": -32416,
+   "ann_ret_pct": 684.1,
+   "ann_vol_pct": 1040.26,
+   "by_year_usd": {
+    "2014": 14615,
+    "2015": 28228,
+    "2016": -27185,
+    "2017": 11675,
+    "2018": 24326
+   }
+  }
+ ],
+ "extra": {
+  "verdict": "LOOK PASSED",
+  "rule": "P positive with t >= 1 on 2014-18 and S2 positive alone",
+  "S1 by market": {
+   "ES": {
+    "days": 1241,
+    "years": 4.92,
+    "sharpe": 0.491,
+    "t": 1.09,
+    "t_nw": 1.17,
+    "usd_total": 38354,
+    "usd_year": 7788,
+    "dd": -36270,
+    "ann_ret_pct": 7.49,
+    "ann_vol_pct": 15.28
+   },
+   "NQ": {
+    "days": 1241,
+    "years": 4.92,
+    "sharpe": 1.125,
+    "t": 2.5,
+    "t_nw": 2.6,
+    "usd_total": 87968,
+    "usd_year": 17863,
+    "dd": -23022,
+    "ann_ret_pct": 18.0,
+    "ann_vol_pct": 16.0
+   },
+   "YM": {
+    "days": 1246,
+    "years": 4.94,
+    "sharpe": 0.373,
+    "t": 0.83,
+    "t_nw": 0.82,
+    "usd_total": 29270,
+    "usd_year": 5920,
+    "dd": -32513,
+    "ann_ret_pct": 5.31,
+    "ann_vol_pct": 14.24
+   }
+  },
+  "S1 gross": {
+   "days": 1247,
+   "years": 4.95,
+   "sharpe": 1.307,
+   "t": 2.91,
+   "t_nw": 3.0,
+   "usd_total": 102666,
+   "usd_year": 20747,
+   "dd": -23103,
+   "ann_ret_pct": 17.47,
+   "ann_vol_pct": 13.37
+  },
+  "S2 gross": {
+   "days": 1247,
+   "years": 4.95,
+   "sharpe": 0.13,
+   "t": 0.29,
+   "t_nw": 0.29,
+   "usd_total": 10230,
+   "usd_year": 2067,
+   "dd": -25888,
+   "ann_ret_pct": 2.08,
+   "ann_vol_pct": 15.99
+  },
+  "SPY excess": {
+   "days": 1247,
+   "years": 4.95,
+   "sharpe": 0.675,
+   "t": 1.5,
+   "t_nw": 1.58,
+   "usd_total": 52998,
+   "usd_year": 10710,
+   "dd": -21897,
+   "ann_ret_pct": 8.89,
+   "ann_vol_pct": 13.18
+  },
+  "S3 against holding SPY": {
+   "beta": 2.779,
+   "alpha_yr_pct": -1.89,
+   "alpha_t": -0.11
+  },
+  "P against SPY": {
+   "beta": 11.637,
+   "alpha_yr_pct": 669.95,
+   "alpha_t": 1.35
+  },
+  "correlation S1, S2": -0.141,
+  "tradable S1 days": {
+   "ES": 1241,
+   "NQ": 1241,
+   "YM": 1246
+  }
+ }
+}
