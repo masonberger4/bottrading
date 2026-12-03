@@ -39,6 +39,8 @@ ADDED on the reviewer's ruling (2026-12-03 07:25 UTC), pushed before `gate` was 
      minute of the day has a bar on the drawn date. Donor dates include the days with under 300 bars. If A5 fails,
      SPXUSD is dropped from every 2010-15 row and the power is redone on NSXUSD alone.
  No day is dropped from any 2010-15 table for its bar count.
+ Also before the first run: every gate line leaves out the rows with pre == True (price already inside the array when
+ it is known, 4.5% of the base rows), on both sides, because gates.evaluate leaves them out of every ledger row.
 
 What differs by construction and is NOT tuned away: CFD bid quotes with no volume; a price near the cash index; no
 bars 16:15-18:00; minutes with no quote are missing (SPXUSD 2010-15 has 356-388 of 390 regular-session bars on a
@@ -207,7 +209,7 @@ def selftest() -> None:
 def _load(folder: Path, sym: str) -> pd.DataFrame:
     ev = pd.concat([pd.read_parquet(folder / f"events_{sym}.parquet"), pd.read_parquet(folder / f"ctx_{sym}.parquet")], axis=1)
     ev = ev.loc[:, ~ev.columns.duplicated()]
-    return ev[(ev["date"] >= A) & (ev["date"] <= Z)]
+    return ev[(ev["date"] >= A) & (ev["date"] <= Z) & ~ev["pre"]]     # ~pre: gates.evaluate leaves out arrays price is already inside
 
 
 def gate(which: str = "overlap") -> None:
