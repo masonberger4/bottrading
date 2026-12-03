@@ -426,3 +426,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v420 | 2026-12-03 01:43:05Z | Run memory curator, part 6 | status.md | edit | ICT calendar-day rules, batch pending | PR #180 | 08e1a0b6b9 -> dbcdb48fed |
 | v421 | 2026-12-03 01:43:06Z | Run memory curator, part 6 | proposals/dreamer__results.md | edit | mark merged (R17 applied 2026-12-03) | curator pass 2026-12-03 part 6 | 1552e93480 -> ec37701027 |
 | v422 | 2026-12-03 01:43:07Z | Run memory curator, part 6 | proposals/dreamer__dream_2026-12-03_test-news-days.md | edit | mark closed (R17 applied 2026-12-03) | curator pass 2026-12-03 part 6 | a6286b27fe -> 45f3bb8eec |
+| v423 | 2026-12-03 01:43:20Z | Run memory curator, part 6 | INDEX.md | edit | re-save INDEX.md from the live index mirror | coordinator mirror | 7f99fcd63d -> ec97068b32 |
