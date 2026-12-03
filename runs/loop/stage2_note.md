@@ -1832,7 +1832,7 @@ Order kept (`arr_hist.py` docstring and constants have everything fixed):
    build equals the stored 2019-22 rows in every column (`results/c65_arr_hist_stored_check.txt`).
 3. Build (row counts only), counts, power: real 53,797, control 55,229 rows, 835 dates; se of gap_mk 0.0136 R, of gap_mm
    0.0109 R; at +0.047 R the two t lines had 93% and 99% power (HOLDS about 90%).
-4. Batch pushed (769e044, sha256 6a038cf0...), the reviewer's own truncation and stored == fresh checks, its go 09:07 UTC.
+4. Batch pushed (769e044, sha256 6a038cf0...), the reviewer's own truncation and stored == fresh checks, its go 09:08 UTC.
 5. ONE score (`results/c65_arr_hist_print.txt`, `c65_arr_hist_result.json`).
 
 Result, ES / NQ / YM pooled, 1 R = 20 bp of the traded price:
@@ -1857,7 +1857,7 @@ expected: costs (0.07-0.10 R) are five to seven times the gap; at $1k risk the p
 What it means: with cycle 63 (five foreign index CFDs, same years: does not hold) this is the second independent sample
 in which the 15-minute arrays do not beat random levels by the 2019-22 margin. H0065's +0.047 R is best read as
 particular to 2019-22. ES alone shows the reference size here (+0.058 R, t 3.0) while NQ and YM show nothing; that is one
-of eight printed sub-rows, it decides nothing, and the batch said beforehand that no market subset follows.
+of seven printed sub-rows (three markets, two halves, two sides), it decides nothing, and the batch said beforehand that no market subset follows.
 As the batch said: the array base is CLOSED on ES / NQ / YM too. No second stop, hour, timeframe, array type or market
 subset on 2010-13, and `/mnt/project-files/mentorship/loop/arr_hist/` is read no further. No candidate, no look.
 
