@@ -1729,3 +1729,83 @@ nothing about those years is printed except bar counts and roll dates; (2) costs
 ($ a round trip over point value times traded price, by date); (3) R and bp on the traded price, with ONE stated convention
 for how the 0.20% stop is taken across both periods; (4) a pooled primary must also be positive in each period alone;
 (5) session bar counts and the clock per year; power in bp of the traded price.
+
+## Cycle 64 (D89, 2026-12-03): the 2010-13 futures are built and checked; the conventions; the power screen. Nothing scored
+
+Order kept (reviewer part 8's conditions, reviewer part 9 took over at 08:40 UTC):
+1. THE LOADER FIRST: `fut_hist.py`, pushed as a05342e (08:42 UTC) before any 2010-15 file was opened; accepted by reviewer
+   part 9. `load` / `load_full` / `traded` return bars of 2010-09-01..2013-12-31 and 2019-01-01..2022-12-31 only and raise
+   `Sealed` for any other period, market or bar. The raw 2010-15 files are named in `_chain` only (a test checks that no
+   other loop module names them or the built folder). `_chain` returns the CHOOSE-year bars and a quality dict that for
+   2014-15 holds counts, roll dates, volume ratios and yes / no flags. Nothing of 2014-15 is written to disk.
+2. THE BUILD (`fut_hist.py build`, `results/c64_fut_hist_build.txt`, files in
+   `/mnt/project-files/mentorship/data/fixed_roll_2010_13/`, hashes in `results/c64_fut_hist_sha256.txt`):
+   ES 1,157,879 / NQ 1,053,921 / YM 1,040,001 bars of 2010-09-01..2013-12-31. 22 rolls and 23 contracts a market over
+   2010-09..2015, every roll in the session dated expiry-7 except June 2014 for ES and NQ: the vendor has NO bars for the
+   sessions dated 2014-06-12 and 2014-06-13 (two of its three warned days), so that roll lands in the session of 06-16
+   (named in code as `ROLL_EXCEPTIONS`; any other roll off the calendar, a contract with two expiries or a join to another
+   contract stops the build). The series ends on the March 2016 contract, the engine's first, so the engine's adjustment
+   at its first 2016 bar (ES 792, NQ 3,858, YM 4,305) joins the two.
+   Roll offset: runs/roll_fix_2026-11-10 used `adjust_same_bar`, which falls back to the new contract's first open minus
+   the old contract's last close when the new contract has no bar in the old one's last minute. On these files that
+   fallback would have put the 45-minute break's move (and for NQ in June 2014 two missing sessions' move) into the
+   offset. `adjust_last_common` takes the last minute in which both contracts traded instead (at most 60 bars back; it
+   never needed more than 10, and 4 in 2010-13). The same where both trade in the last minute. All 2010-13 offsets are
+   within 2 ticks of the last hour's median spread except NQ June and December 2013 (4 ticks = 1 point).
+   The expiring contract still had 53-78% (ES), 52-88% (NQ), 63-92% (YM) of the two contracts' regular-session volume in
+   the last session before each 2010-13 roll, so the calendar rule never holds the thinner contract.
+3. THE CHECKS (`fut_hist.py check`, `results/c64_fut_hist_check.txt`), prices read as data quality only:
+   - Clock: in every year of both periods the busiest minute is 09:30, then 15:59 / 16:00 (or 09:31), and the daily break
+     ends at 18:00 New York in winter and summer. The stamps are right.
+   - Hours: 18:00 to 16:14 New York is there on every session of every year. After that the periods differ: 2010-12 trade
+     16:30-17:29 Monday to Thursday only, 2013 16:30-17:14 every day, 2019-22 16:30-16:59 (and 16:15-16:29 from mid 2021).
+     RULE: a pooled rule reads bars from 18:00 to 16:14 only.
+   - Sessions: 405 regular-session bars (09:30-16:14) on the median day of every year. Weekdays with no bar in 2010-13
+     (15, the same for all three): 2010-12-24, 2011-04-22, 2011-12-26, 2012-01-02, 2012-11-22, 2012-12-25 and EVERY US
+     holiday of 2013 (01-01, 01-21, 02-18, 03-29, 05-27, 07-04, 09-02, 11-28, 12-25): the vendor has the short holiday
+     session in 2010-12 (about 120 regular bars) and not in 2013, which is why 2013 has 252 sessions against 258. Sessions
+     under 300 regular bars in 2010-13: 24, all holidays, half days (225 bars) and the storm days 2012-10-29 / 30 (0 bars).
+     RULE: NYSE holidays are dropped from every pooled rule (`fut_power3.nyse_holidays`, which reproduces the calendar
+     file's 36 holiday eves of 2019-22).
+   - Sealed years, counts only: 2014 has 250 ES / NQ sessions against 255 for YM. ES and NQ lack the sessions of 2014-06-12,
+     06-13, 09-23, 09-24, 09-25 and 12-31; YM lacks 2014-10-03. Weekdays with no bar in 2014-15: 13 (ES, NQ), 8 (YM). The
+     warned days that exist (06-11 all three; 06-12 and 06-13 YM) have a full 405 regular bars. This matters for a later
+     2014-15 check, not for choosing.
+   - No bar with an impossible OHLC or a price at or under zero in any year. One 1-minute move over 2% in 2010-13
+     (2011-08-05 08:30, the jobs report after the downgrade week; ES and YM). No roll bar moves the adjusted series 1%.
+4. THE CONVENTIONS (design log D89), fixed before any table:
+   - Percent quantities are of the TRADED price in both periods: the 0.20% stop, any height in %, bp, the R denominator.
+     Differences in points come from the back-adjusted series (a roll inside a hold is removed). `load()` is adjusted:
+     in 2010-13 the adjusted price is 44-55% (ES), 126-177% (NQ) and 23-25% (YM) above the traded price, so a percent of
+     it is badly wrong there. In 2019-22 it is 20-27% (ES), 25-48% (NQ) and 15-18% (YM) above, by yearly medians, so the
+     stored tables' "0.20% stop" was 0.24-0.25% of the traded price on ES, 0.25-0.30% on NQ and 0.23-0.24% on YM.
+   - Cost by date: 2 x $5 / (point value x traded price). Yearly medians, bp: ES 1.69 / 1.57 / 1.45 / 1.22 (2010-13) and
+     0.69 / 0.61 / 0.47 / 0.49 (2019-22); NQ 2.36 / 2.17 / 1.89 / 1.66 and 0.65 / 0.48 / 0.34 / 0.40; YM 1.81 / 1.67 /
+     1.55 / 1.33 and 0.76 / 0.73 / 0.58 / 0.61. One bet a date (mean of the three): 1.66 bp against 0.57 bp, which at a
+     0.20% stop is 0.083 R against 0.029 R. The same dollars cost three times as much of the move in 2010-13.
+   - A pooled row is built fresh for both periods under these conventions; a stored 2019-22 table (0.20% of the adjusted
+     price, about 0.24-0.25% of traded) is never joined to it. A pooled primary must be positive in each period alone.
+5. THE POWER SCREEN (`fut_power3.py`, `results/c64_fut_power3.csv`, `c64_fut_bar.csv`, `c64_fut_power3.txt`): counts,
+   unsigned window sizes, costs and published sizes only; no mean and no sign of any return.
+   839 + 1,006 sessions (3.33 + 3.99 years). Net bp a rule needs for 50% / 80% power at t 2, and at the counted bar 4.14:
+
+   | window | dates | rms bp 2010-13 / 2019-22 | 50% | 80% | counted bar | 50% on 2019-22 alone | published, power (and positive in each period) |
+   |---|---|---|---|---|---|---|---|
+   | FOMC even weeks | 81 + 95 | 216 / 257 | 36.0 | 51.2 | 74.6 | 52.8 | 30 bp: 35% (34%) |
+   | turn of the month | 39 + 47 | 197 / 236 | 47.3 | 67.1 | 97.8 | 68.9 | 50 bp: 53% (52%) |
+   | pre-holiday session | 29 + 35 | 91 / 77 | 20.9 | 29.7 | 43.3 | 25.9 | 30 bp: 78% (77%) |
+   | every session, close to close | 838 + 1,005 | 99 / 148 | 6.0 | 8.5 | 12.3 | 9.3 | scale |
+   | every session, 09:30 to 15:59 | 839 + 1,006 | 73 / 103 | 4.2 | 6.0 | 8.7 | 6.5 | scale |
+   | every night, 15:59 to 09:30 | 838 + 1,005 | 60 / 93 | 3.7 | 5.3 | 7.7 | 5.9 | scale |
+
+   THE BAR as a net yearly Sharpe ratio: 1.00 -> 0.74 (t 2 at 50%, a D72 row), 1.42 -> 1.05 (t 2 at 80%, a confirmatory
+   row), 2.07 -> 1.53 (the counted bar 4.14 at 50%), 2.49 -> 1.84 (the counted bar at 80%). A rule's standard error
+   falls to 0.74 of what it was. 2010-13 is calmer than 2019-22 (close-to-close rms 99 against 148 bp), so the gain in bp
+   is a little more than the years alone give (9.3 -> 6.0 bp for an every-session rule), but its costs are three times higher.
+   Against cycle 62's screen (2010-15 CFDs, 6 early years): fewer early dates, so LESS power than that screen showed
+   (pre-holiday 96% -> 78%, turn of the month 74% -> 53%, FOMC weeks 53% -> 35%). NO candidate reaches 80%, so the screen
+   offers no confirmatory rule. For a D72 row (50%) the pre-holiday session and the turn of the month clear the line on
+   paper; both have weak or fading published priors and the published sizes are from my recollection, unverified.
+
+Counts: ledger N 1,418 (ends H1321), off-ledger 16, FX 4, shared 1,438, bar 4.14, looks 3 of 5, confirmatory 2 of 5: all
+unchanged. Nothing pre-registered: the bar goes to the coordinator first.
