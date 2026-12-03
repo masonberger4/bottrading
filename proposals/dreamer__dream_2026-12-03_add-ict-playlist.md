@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-03 02:13:58Z; target: dream_2026-12-03_add-ict-playlist.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPBahc4eAJ3Zvw5JW6ufp14J; status: closed (S7 applied 2026-12-03; TE count settled at 71, ten series) -->
+<!-- proposal by dreamer at 2026-12-03 02:13:58Z; target: dream_2026-12-03_add-ict-playlist.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPBahc4eAJ3Zvw5JW6ufp14J; status: open -->
 # Dream report, on-resolve: "Add this ICT playlist to the reviews" (2026-12-03 02:32 UTC)
 | ID | Priority | File | What | Uplift |
 |---|---|---|---|---|
