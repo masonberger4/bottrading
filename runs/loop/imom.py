@@ -21,7 +21,8 @@ The other outcome columns of clock.COLS are filled with the same trade (r_b = r_
 / 1R target for r_b / r_c) so gates.py and cycle.py work unchanged; only r_a is pre-registered.
 Control (ctrl = 1, same zid): the same entry and trade with the side by coin flip (seeded in the builder).
 height_pct = the size of the signal move, % of price. Bars before 2018-12-01 and from 2023 on are cut on load: the
-table holds 2019-22 only.
+table holds 2018-12-04 to 2022-12-30. Its December 2018 rows are outside the scored period (2019-22) and are never read;
+any later 2016-18 look uses a separately built table.
 """
 from __future__ import annotations
 
