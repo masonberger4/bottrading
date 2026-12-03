@@ -16,7 +16,8 @@ from scipy import stats
 
 BIN = 5                    # minutes
 PROFILE_DAYS = 60
-DF = 4                     # set on the underlying's own score (see PREREG_KM2.md)
+DF = 6                     # set on the underlying's own score (see PREREG_KM2.md)
+SCALE_DAYS, SCALE_MIN = 250, 60          # walk-forward scale: trailing days of standardized moves, minimum to trade
 
 
 def bins_of(px: pd.DataFrame, session: tuple | None = None) -> pd.DataFrame:
@@ -38,7 +39,7 @@ def bins_of(px: pd.DataFrame, session: tuple | None = None) -> pd.DataFrame:
         g["prev"] = g["prev"].fillna(g["day"].map(first))
         g["slot"] = g["end"].astype(int)
         g["t_end"] = (pd.DatetimeIndex(g["day"]).tz_localize("America/New_York")
-                      + pd.to_timedelta(o + (g["slot"] + 1) * BIN, unit="m")).tz_convert("UTC")
+                      + pd.to_timedelta((o + (g["slot"] + 1) * BIN).to_numpy(), unit="m")).tz_convert("UTC")
     else:
         c5 = s.resample(f"{BIN}min", label="right", closed="left").last().ffill()   # bars stamped at their start
         g = pd.DataFrame({"t_end": c5.index, "close": c5.to_numpy()})
@@ -73,12 +74,135 @@ def heat(g: pd.DataFrame, windows: tuple) -> pd.Series:
     return pd.concat(parts, axis=1).mean(axis=1, skipna=False).clip(0.1, 10.0)
 
 
-def prob_between(s_t, var, lo, hi, df: int = DF):
-    """P(lo <= S_T < hi) given S_t and the variance of the log return to T. lo may be 0 and hi inf."""
-    sd = np.sqrt(np.asarray(var, dtype=float))
-    scale = sd * np.sqrt((df - 2) / df) if df else sd
-    dist = stats.t(df) if df else stats.norm()
-    with np.errstate(divide="ignore"):
+def _t_scale(df: int = DF) -> float:
+    """|t(df)| has this median; the walk-forward scale is matched to it."""
+    return float(stats.t(df).ppf(0.75))
+
+
+class Model:
+    """Variance model of one underlying, built once from its 1-minute closes.
+
+    session = ('09:30', '16:00') for an index proxy (SPY, QQQ), None for a coin.
+    windows = trailing windows (in 5-minute bins) of the heat ratio R.
+    horizons = bins ahead used to measure the walk-forward scale (for a session: None = to that day's close).
+    ratio = per-day multiplier from the proxy to the settlement index, known before the day (None = 1).
+    basis_var = per-day variance of the proxy-to-index error in logs, from earlier days only (None = 0)."""
+
+    def __init__(self, px: pd.DataFrame, session=None, windows=(78, 390), horizons=None, skip_days=(),
+                 ratio: pd.Series | None = None, basis_var: pd.Series | None = None):
+        self.session = session
+        g = bins_of(px, session)
+        g = g[~g["day"].isin(skip_days)].reset_index(drop=True)
+        g = add_expected(g)
+        g["R"] = heat(g, windows)
+        self.g = g
+        self.t_end = g["t_end"].to_numpy(dtype="datetime64[ns]") if g["t_end"].dt.tz is None else \
+            g["t_end"].dt.tz_convert("UTC").dt.tz_localize(None).to_numpy(dtype="datetime64[ns]")
+        self.px_t = (px["ts"].dt.tz_convert("UTC").dt.tz_localize(None) + pd.Timedelta(minutes=1)).to_numpy(
+            dtype="datetime64[ns]")                                   # when each 1-minute bar is complete
+        self.px_c = px["close"].to_numpy(dtype=float)
+        self.ratio, self.basis_var = ratio, basis_var
+        self._scale(horizons)
+
+    def _scale(self, horizons) -> None:
+        """s = trailing median of |move / sqrt(V)| over the last SCALE_DAYS days, days before D only."""
+        g = self.g
+        if self.session:
+            last = g.groupby("day").agg(close_T=("close", "last"), cum_T=("cum_e", "last"), n=("slot", "size"))
+            x = g.join(last, on="day")
+            x = x[(x["n"] == x["n"].max()) & x["e"].notna() & x["R"].notna() & x["slot"].isin([2, 11, 23, 35, 47, 59, 71])]
+            z = np.log(x["close_T"] / x["close"]) / np.sqrt(x["R"] * (x["cum_T"] - x["cum_e"]))
+            day_done = x["day"]                                       # known once that day has closed
+        else:
+            parts = []
+            for h in horizons:
+                v = g["R"] * (g["cum_e"].shift(-h) - g["cum_e"])
+                zz = np.log(g["close"].shift(-h) / g["close"]) / np.sqrt(v)
+                ok = (g["slot"] % 12 == 0) & g["e"].notna() & g["R"].notna()
+                done = (g["t_end"].shift(-h) - pd.Timedelta(minutes=BIN)).dt.tz_localize(None).dt.normalize()
+                parts.append(pd.DataFrame({"z": zz[ok], "day": done[ok]}))
+            x = pd.concat(parts).dropna()
+            z, day_done = x["z"], x["day"]
+        zs = pd.DataFrame({"a": z.abs().to_numpy(), "day": pd.to_datetime(day_done.to_numpy())}).dropna()
+        zs = zs[np.isfinite(zs["a"])]
+        by = zs.groupby("day")["a"].apply(list)
+        days = pd.DatetimeIndex(sorted(set(self.g["day"])))
+        out, pool = {}, []
+        j = 0
+        idx = list(by.index)
+        for d in days:                                                # scale for day d uses days strictly before d
+            while j < len(idx) and idx[j] < d:
+                pool.append(by.iloc[j])
+                j += 1
+            recent = pool[-SCALE_DAYS:]
+            vals = [v for lst in recent for v in lst]
+            out[d] = float(np.median(vals)) if len(recent) >= SCALE_MIN else np.nan
+        self.scale = pd.Series(out)
+
+    def at(self, ts, expiry) -> pd.DataFrame:
+        """For trades at times ts on contracts expiring at `expiry` (UTC, naive or aware): the underlying's price in
+        index terms and the t-scale of the log move to expiry. Rows the model cannot price come back NaN."""
+        ts = pd.to_datetime(pd.Series(ts), utc=True).dt.tz_localize(None).to_numpy(dtype="datetime64[ns]")
+        ex = pd.to_datetime(pd.Series(expiry), utc=True).dt.tz_localize(None).to_numpy(dtype="datetime64[ns]")
+        g = self.g
+        n = len(g)
+        i = np.searchsorted(self.px_t, ts, side="right") - 1         # last complete 1-minute bar
+        price = np.where(i >= 0, self.px_c[np.clip(i, 0, None)], np.nan)
+        stale = np.where(i >= 0, (ts - self.px_t[np.clip(i, 0, None)]) / np.timedelta64(1, "m"), np.inf)
+        b = np.searchsorted(self.t_end, ts, side="right") - 1         # last complete 5-minute bin
+        bc = np.clip(b, 0, n - 1)
+        cum = g["cum_e"].to_numpy()
+        e = g["e"].to_numpy()
+        nxt = np.clip(bc + 1, 0, n - 1)
+        frac = np.clip((ts - self.t_end[bc]) / np.timedelta64(BIN, "m"), 0, 1)
+        cum_t = cum[bc] + frac * np.where(nxt > bc, np.nan_to_num(e[nxt]), 0.0)
+        k = np.searchsorted(self.t_end, ex, side="left")              # the bin that ends at the expiry
+        kc = np.clip(k, 0, n - 1)
+        exact = (k < n) & (self.t_end[kc] == ex)
+        var = g["R"].to_numpy()[bc] * (cum[kc] - cum_t)
+        day = g["day"].to_numpy()[bc]
+        same = (g["day"].to_numpy()[kc] == day) if self.session else np.ones(len(ts), dtype=bool)
+        s = self.scale.reindex(pd.DatetimeIndex(day)).to_numpy()
+        ok = (b >= 0) & exact & same & (stale <= 3) & (var > 0) & np.isfinite(s) & (ex > ts) & (nxt > bc) & \
+            ((self.t_end[nxt] - self.t_end[bc]) == np.timedelta64(BIN, "m")) if self.session else \
+            (b >= 0) & exact & (stale <= 3) & (var > 0) & np.isfinite(s) & (ex > ts)
+        ratio = self.ratio.reindex(pd.DatetimeIndex(day)).to_numpy() if self.ratio is not None else 1.0
+        bv = self.basis_var.reindex(pd.DatetimeIndex(day)).to_numpy() if self.basis_var is not None else 0.0
+        scale2 = var * (s / _t_scale()) ** 2 + bv * (DF - 2) / DF
+        out = pd.DataFrame({"s_t": price * ratio, "scale": np.sqrt(scale2)})
+        out[~ok] = np.nan
+        return out
+
+
+def prob_range(s_t, scale, lo, hi, df: int = DF):
+    """P(lo <= S_T <= hi) for a log move that is Student-t(df) times `scale`. lo may be 0 and hi inf."""
+    dist = stats.t(df)
+    with np.errstate(divide="ignore", invalid="ignore"):
         up = dist.cdf(np.log(np.asarray(hi, dtype=float) / s_t) / scale)
         dn = dist.cdf(np.log(np.maximum(np.asarray(lo, dtype=float), 1e-12) / s_t) / scale)
     return up - dn
+
+
+def index_model(etf: str, idx: str) -> Model:
+    """SPY -> S&P 500 or QQQ -> Nasdaq-100. The multiplier for day D is yesterday's index close over yesterday's
+    last regular ETF minute, less today's ETF dividend; the error of that multiplier at the close is measured on
+    earlier days (trailing 250) and added to the variance."""
+    from . import px_data as pd_
+    m = pd_.load_minutes(etf)
+    loc = m["ts"].dt.tz_convert("America/New_York")
+    day = loc.dt.normalize().dt.tz_localize(None)
+    mins = loc.dt.hour * 60 + loc.dt.minute
+    reg = (mins >= 570) & (mins < 960) & ~day.isin(pd_.EARLY_CLOSE)
+    last = m[reg].groupby(day[reg])["close"].last()
+    i, e = pd_.load_yahoo(idx).set_index("day"), pd_.load_yahoo(etf).set_index("day")
+    d = pd.DataFrame({"idx": i["close"], "etf": last, "div": e["div"]}).dropna()
+    ratio = d["idx"].shift(1) / (d["etf"].shift(1) - d["div"])
+    err = np.log(ratio * d["etf"] / d["idx"])
+    bvar = (err ** 2).shift(1).rolling(250, min_periods=60).mean()
+    return Model(m[reg.to_numpy()].reset_index(drop=True), ("09:30", "16:00"), (78, 390), None, pd_.EARLY_CLOSE,
+                 ratio, bvar)
+
+
+def coin_model(product: str = "BTC-USD") -> Model:
+    from . import px_data as pd_
+    return Model(pd_.load_coinbase(product)[["ts", "close"]], None, (72, 288, 2016), (12, 48, 144))
