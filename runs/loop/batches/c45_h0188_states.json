@@ -1,0 +1,158 @@
+{
+ "cycle": 45,
+ "stage": 2,
+ "table": "regime",
+ "plant_share": 0.1,
+ "design": "D65",
+ "written": "First pushed 2026-12-03 04:37 UTC (8cdb335); time corrected 2026-12-03 04:45 UTC on reviewer part 5's note; before any outcome of H0188 was split by two or more of these conditions together in any period. Seen before: cycle 41's eleven single-condition rows on 2019-22 (H1247 to H1257, all fail) and their 2016-18 diagnosis; cycle 25's stack grid (other layers). Seen for this batch: the cell counts below only (no outcome).",
+ "measures": "The cycle 41 columns of runs/loop/regime.py, unchanged: rate_up, bull, news_any, smt_al. SMT is made two-state for the 16 cells, fixed before any result: 'with the trade' = smt_al == 1, 'not' = smt_al in (0, -1). parent is left empty (D40 skip, as in c41); parent_query carries H0188 so t_vs_rest compares each cell with H0188's other trades in the same half hours.",
+ "cell_counts_2019_22": {
+  "H0188: yield rising, bull, news day, SMT with the trade": "214 trades on 54 days (too small to judge)",
+  "H0188: yield rising, bull, news day, no SMT with the trade": "1026 trades on 79 days",
+  "H0188: yield rising, bull, no news, SMT with the trade": "329 trades on 111 days",
+  "H0188: yield rising, bull, no news, no SMT with the trade": "2828 trades on 181 days",
+  "H0188: yield rising, bear, news day, SMT with the trade": "17 trades on 8 days (too small to judge)",
+  "H0188: yield rising, bear, news day, no SMT with the trade": "388 trades on 35 days",
+  "H0188: yield rising, bear, no news, SMT with the trade": "55 trades on 29 days (too small to judge)",
+  "H0188: yield rising, bear, no news, no SMT with the trade": "916 trades on 77 days",
+  "H0188: yield falling, bull, news day, SMT with the trade": "225 trades on 61 days (too small to judge)",
+  "H0188: yield falling, bull, news day, no SMT with the trade": "1619 trades on 94 days",
+  "H0188: yield falling, bull, no news, SMT with the trade": "425 trades on 118 days",
+  "H0188: yield falling, bull, no news, no SMT with the trade": "3658 trades on 223 days",
+  "H0188: yield falling, bear, news day, SMT with the trade": "19 trades on 5 days (too small to judge)",
+  "H0188: yield falling, bear, news day, no SMT with the trade": "139 trades on 17 days (too small to judge)",
+  "H0188: yield falling, bear, no news, SMT with the trade": "72 trades on 16 days (too small to judge)",
+  "H0188: yield falling, bear, no news, no SMT with the trade": "506 trades on 45 days"
+ },
+ "pass_rule": "As c41, stricter for size. A cell 'rescues' H0188 only if (1) it has at least 300 trades (coordinator: smaller cells are reported and counted but are too small to judge and cannot be a candidate), (2) it passes standard gate 1 at this count, and (3) it is at least 0.05 R better after costs than the rest of H0188 with t_vs_rest >= 2. H0188 as a whole is +0.157 R on 2019-22, so a positive cell is expected and is not evidence. Stated before scoring: with 16 cells, about one t_vs_rest beyond 2 in either direction is expected by chance, and the rate and bull states are close to one per year (c41), so a cell is mostly a year. A cell that meets the rule is a 'rescue candidate' only if the SAME cell is also positive on 2016-18 and better there than the rest of H0188 (regime-style diagnosis, run after this batch is pushed; 2016-18 is burned for H0188 so it is a diagnosis, not a blind check); otherwise '2019-22 only'. No 2023-26 look is taken; any candidate goes to the reviewer and then the coordinator. 16 counted tries.",
+ "hypotheses": [
+  {
+   "name": "H0188: yield rising, bull, news day, SMT with the trade",
+   "source": "Mase 2026-12-03 04:32 UTC (cmsg_01FAHERC1Lsrg2bYtrKuRHmP4Q2PdqW11rZ3y8d7JyL8zZ): 'Did we do multiple layers at once on H0188?'. Coordinator 04:32: the four cycle 41 conditions stacked as all 16 combined states, every cell counted. Not an ICT rule except the news days and SMT.",
+   "parent": "",
+   "parent_query": "tf == '15m' and swept == 1",
+   "query": "(tf == '15m' and swept == 1) and rate_up == 1 and bull == 1 and news_any == 1 and smt_al == 1",
+   "outcome": "r_l"
+  },
+  {
+   "name": "H0188: yield rising, bull, news day, no SMT with the trade",
+   "source": "Mase 2026-12-03 04:32 UTC (cmsg_01FAHERC1Lsrg2bYtrKuRHmP4Q2PdqW11rZ3y8d7JyL8zZ): 'Did we do multiple layers at once on H0188?'. Coordinator 04:32: the four cycle 41 conditions stacked as all 16 combined states, every cell counted. Not an ICT rule except the news days and SMT.",
+   "parent": "",
+   "parent_query": "tf == '15m' and swept == 1",
+   "query": "(tf == '15m' and swept == 1) and rate_up == 1 and bull == 1 and news_any == 1 and smt_al != 1",
+   "outcome": "r_l"
+  },
+  {
+   "name": "H0188: yield rising, bull, no news, SMT with the trade",
+   "source": "Mase 2026-12-03 04:32 UTC (cmsg_01FAHERC1Lsrg2bYtrKuRHmP4Q2PdqW11rZ3y8d7JyL8zZ): 'Did we do multiple layers at once on H0188?'. Coordinator 04:32: the four cycle 41 conditions stacked as all 16 combined states, every cell counted. Not an ICT rule except the news days and SMT.",
+   "parent": "",
+   "parent_query": "tf == '15m' and swept == 1",
+   "query": "(tf == '15m' and swept == 1) and rate_up == 1 and bull == 1 and news_any == 0 and smt_al == 1",
+   "outcome": "r_l"
+  },
+  {
+   "name": "H0188: yield rising, bull, no news, no SMT with the trade",
+   "source": "Mase 2026-12-03 04:32 UTC (cmsg_01FAHERC1Lsrg2bYtrKuRHmP4Q2PdqW11rZ3y8d7JyL8zZ): 'Did we do multiple layers at once on H0188?'. Coordinator 04:32: the four cycle 41 conditions stacked as all 16 combined states, every cell counted. Not an ICT rule except the news days and SMT.",
+   "parent": "",
+   "parent_query": "tf == '15m' and swept == 1",
+   "query": "(tf == '15m' and swept == 1) and rate_up == 1 and bull == 1 and news_any == 0 and smt_al != 1",
+   "outcome": "r_l"
+  },
+  {
+   "name": "H0188: yield rising, bear, news day, SMT with the trade",
+   "source": "Mase 2026-12-03 04:32 UTC (cmsg_01FAHERC1Lsrg2bYtrKuRHmP4Q2PdqW11rZ3y8d7JyL8zZ): 'Did we do multiple layers at once on H0188?'. Coordinator 04:32: the four cycle 41 conditions stacked as all 16 combined states, every cell counted. Not an ICT rule except the news days and SMT.",
+   "parent": "",
+   "parent_query": "tf == '15m' and swept == 1",
+   "query": "(tf == '15m' and swept == 1) and rate_up == 1 and bull == 0 and news_any == 1 and smt_al == 1",
+   "outcome": "r_l"
+  },
+  {
+   "name": "H0188: yield rising, bear, news day, no SMT with the trade",
+   "source": "Mase 2026-12-03 04:32 UTC (cmsg_01FAHERC1Lsrg2bYtrKuRHmP4Q2PdqW11rZ3y8d7JyL8zZ): 'Did we do multiple layers at once on H0188?'. Coordinator 04:32: the four cycle 41 conditions stacked as all 16 combined states, every cell counted. Not an ICT rule except the news days and SMT.",
+   "parent": "",
+   "parent_query": "tf == '15m' and swept == 1",
+   "query": "(tf == '15m' and swept == 1) and rate_up == 1 and bull == 0 and news_any == 1 and smt_al != 1",
+   "outcome": "r_l"
+  },
+  {
+   "name": "H0188: yield rising, bear, no news, SMT with the trade",
+   "source": "Mase 2026-12-03 04:32 UTC (cmsg_01FAHERC1Lsrg2bYtrKuRHmP4Q2PdqW11rZ3y8d7JyL8zZ): 'Did we do multiple layers at once on H0188?'. Coordinator 04:32: the four cycle 41 conditions stacked as all 16 combined states, every cell counted. Not an ICT rule except the news days and SMT.",
+   "parent": "",
+   "parent_query": "tf == '15m' and swept == 1",
+   "query": "(tf == '15m' and swept == 1) and rate_up == 1 and bull == 0 and news_any == 0 and smt_al == 1",
+   "outcome": "r_l"
+  },
+  {
+   "name": "H0188: yield rising, bear, no news, no SMT with the trade",
+   "source": "Mase 2026-12-03 04:32 UTC (cmsg_01FAHERC1Lsrg2bYtrKuRHmP4Q2PdqW11rZ3y8d7JyL8zZ): 'Did we do multiple layers at once on H0188?'. Coordinator 04:32: the four cycle 41 conditions stacked as all 16 combined states, every cell counted. Not an ICT rule except the news days and SMT.",
+   "parent": "",
+   "parent_query": "tf == '15m' and swept == 1",
+   "query": "(tf == '15m' and swept == 1) and rate_up == 1 and bull == 0 and news_any == 0 and smt_al != 1",
+   "outcome": "r_l"
+  },
+  {
+   "name": "H0188: yield falling, bull, news day, SMT with the trade",
+   "source": "Mase 2026-12-03 04:32 UTC (cmsg_01FAHERC1Lsrg2bYtrKuRHmP4Q2PdqW11rZ3y8d7JyL8zZ): 'Did we do multiple layers at once on H0188?'. Coordinator 04:32: the four cycle 41 conditions stacked as all 16 combined states, every cell counted. Not an ICT rule except the news days and SMT.",
+   "parent": "",
+   "parent_query": "tf == '15m' and swept == 1",
+   "query": "(tf == '15m' and swept == 1) and rate_up == 0 and bull == 1 and news_any == 1 and smt_al == 1",
+   "outcome": "r_l"
+  },
+  {
+   "name": "H0188: yield falling, bull, news day, no SMT with the trade",
+   "source": "Mase 2026-12-03 04:32 UTC (cmsg_01FAHERC1Lsrg2bYtrKuRHmP4Q2PdqW11rZ3y8d7JyL8zZ): 'Did we do multiple layers at once on H0188?'. Coordinator 04:32: the four cycle 41 conditions stacked as all 16 combined states, every cell counted. Not an ICT rule except the news days and SMT.",
+   "parent": "",
+   "parent_query": "tf == '15m' and swept == 1",
+   "query": "(tf == '15m' and swept == 1) and rate_up == 0 and bull == 1 and news_any == 1 and smt_al != 1",
+   "outcome": "r_l"
+  },
+  {
+   "name": "H0188: yield falling, bull, no news, SMT with the trade",
+   "source": "Mase 2026-12-03 04:32 UTC (cmsg_01FAHERC1Lsrg2bYtrKuRHmP4Q2PdqW11rZ3y8d7JyL8zZ): 'Did we do multiple layers at once on H0188?'. Coordinator 04:32: the four cycle 41 conditions stacked as all 16 combined states, every cell counted. Not an ICT rule except the news days and SMT.",
+   "parent": "",
+   "parent_query": "tf == '15m' and swept == 1",
+   "query": "(tf == '15m' and swept == 1) and rate_up == 0 and bull == 1 and news_any == 0 and smt_al == 1",
+   "outcome": "r_l"
+  },
+  {
+   "name": "H0188: yield falling, bull, no news, no SMT with the trade",
+   "source": "Mase 2026-12-03 04:32 UTC (cmsg_01FAHERC1Lsrg2bYtrKuRHmP4Q2PdqW11rZ3y8d7JyL8zZ): 'Did we do multiple layers at once on H0188?'. Coordinator 04:32: the four cycle 41 conditions stacked as all 16 combined states, every cell counted. Not an ICT rule except the news days and SMT.",
+   "parent": "",
+   "parent_query": "tf == '15m' and swept == 1",
+   "query": "(tf == '15m' and swept == 1) and rate_up == 0 and bull == 1 and news_any == 0 and smt_al != 1",
+   "outcome": "r_l"
+  },
+  {
+   "name": "H0188: yield falling, bear, news day, SMT with the trade",
+   "source": "Mase 2026-12-03 04:32 UTC (cmsg_01FAHERC1Lsrg2bYtrKuRHmP4Q2PdqW11rZ3y8d7JyL8zZ): 'Did we do multiple layers at once on H0188?'. Coordinator 04:32: the four cycle 41 conditions stacked as all 16 combined states, every cell counted. Not an ICT rule except the news days and SMT.",
+   "parent": "",
+   "parent_query": "tf == '15m' and swept == 1",
+   "query": "(tf == '15m' and swept == 1) and rate_up == 0 and bull == 0 and news_any == 1 and smt_al == 1",
+   "outcome": "r_l"
+  },
+  {
+   "name": "H0188: yield falling, bear, news day, no SMT with the trade",
+   "source": "Mase 2026-12-03 04:32 UTC (cmsg_01FAHERC1Lsrg2bYtrKuRHmP4Q2PdqW11rZ3y8d7JyL8zZ): 'Did we do multiple layers at once on H0188?'. Coordinator 04:32: the four cycle 41 conditions stacked as all 16 combined states, every cell counted. Not an ICT rule except the news days and SMT.",
+   "parent": "",
+   "parent_query": "tf == '15m' and swept == 1",
+   "query": "(tf == '15m' and swept == 1) and rate_up == 0 and bull == 0 and news_any == 1 and smt_al != 1",
+   "outcome": "r_l"
+  },
+  {
+   "name": "H0188: yield falling, bear, no news, SMT with the trade",
+   "source": "Mase 2026-12-03 04:32 UTC (cmsg_01FAHERC1Lsrg2bYtrKuRHmP4Q2PdqW11rZ3y8d7JyL8zZ): 'Did we do multiple layers at once on H0188?'. Coordinator 04:32: the four cycle 41 conditions stacked as all 16 combined states, every cell counted. Not an ICT rule except the news days and SMT.",
+   "parent": "",
+   "parent_query": "tf == '15m' and swept == 1",
+   "query": "(tf == '15m' and swept == 1) and rate_up == 0 and bull == 0 and news_any == 0 and smt_al == 1",
+   "outcome": "r_l"
+  },
+  {
+   "name": "H0188: yield falling, bear, no news, no SMT with the trade",
+   "source": "Mase 2026-12-03 04:32 UTC (cmsg_01FAHERC1Lsrg2bYtrKuRHmP4Q2PdqW11rZ3y8d7JyL8zZ): 'Did we do multiple layers at once on H0188?'. Coordinator 04:32: the four cycle 41 conditions stacked as all 16 combined states, every cell counted. Not an ICT rule except the news days and SMT.",
+   "parent": "",
+   "parent_query": "tf == '15m' and swept == 1",
+   "query": "(tf == '15m' and swept == 1) and rate_up == 0 and bull == 0 and news_any == 0 and smt_al != 1",
+   "outcome": "r_l"
+  }
+ ]
+}
