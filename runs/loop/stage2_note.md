@@ -1307,3 +1307,28 @@ Not modelled: carrying an on-grade gap to the next macro, NDOG / NWOG quadrants,
 Counts: `grade.py --power` printed 22,044 rows for the primary and the score shows 20,480. The difference is the 1,564
 rows with `pre` = 1 (price already at or inside the gap when it became known), which `gates.py` leaves out of every
 score; `--power` did not apply that filter. No row lacked an outcome.
+
+## Cycle 52 (D73 under D72, part 16): direction rules alone at the 09:30 open. Nothing
+
+ICT-concept rules, not ICT models, no fidelity count. Table `side` (`side.py`), batch `c52_side.json`, pre-registration
+6a0c8f2; reviewer part 6 cleared the builder (6,891 ES rows rebuilt, 0 differences; 25 days with every price from 09:30
+replaced, side unchanged). 8 run, 0 pass, 0 kept. N = 1,399, bar 4.13. D72 rules tried: 8.
+One trade a market-day and rule at the 09:30 open, stop 0.5%, no target, flat 15:59. 2019-22, $ at $1k risk.
+
+| id | side rule | trades | days | R after costs | t | vs coin flip | mk | yr | 2x costs | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| H1294 | PRIMARY: overnight ran one side of yesterday's range, toward the untaken side | 1,957 | 805 | +0.069 | 1.6 | 1.2 | 3/3 | 2/4 | +0.060 | +$135k | $83k |
+| H1295 | PLACEBO: the same on the range of the session before yesterday | 2,366 | 918 | +0.048 | 1.2 | 0.8 | 3/3 | 2/4 | +0.039 | +$114k | $83k |
+| H1296 | toward the nearer of yesterday's high / low | 977 | 476 | -0.015 | -0.3 | 0.8 | 1/3 | 2/4 | -0.025 | -$15k | $42k |
+| H1297 | London ran one side of Asia, toward the other | 2,351 | 900 | -0.001 | -0.0 | -0.8 | 1/3 | 3/4 | -0.010 | -$2k | $85k |
+| H1298 | toward yesterday's 16:14 close (gap fill) | 2,988 | 1,001 | +0.003 | 0.1 | 0.4 | 1/3 | 2/4 | -0.007 | +$8k | $67k |
+| H1299 | yesterday's close above the close three sessions before: long | 2,994 | 1,001 | -0.035 | -1.1 | -1.3 | 0/3 | 0/4 | -0.045 | -$106k | $128k |
+| H1300 | lower half of the 20-session range: long | 3,000 | 1,001 | +0.006 | 0.2 | 0.7 | 2/3 | 1/4 | -0.004 | +$17k | $75k |
+| H1301 | with yesterday's close in the top / bottom quarter of its range | 1,860 | 799 | -0.082 | -2.1 | -1.8 | 0/3 | 1/4 | -0.091 | -$152k | $201k |
+
+Against the rule written first: the primary is 'nothing' (t 1.6, 2 of 4 years, coin-flip t 1.2, only 0.02 R over its
+placebo: yesterday's range is no better than the day before's). No lead among rows 3 to 8.
+- H1301 at t -2.1 is reported as "the opposite side leads" (fade yesterday's close location). With eight side rules at
+  once, one near t 2 is expected by chance about one time in five. Its mirror is selected after the fact; it could only
+  be one new counted row tested on 2016-18 with the coordinator's approval. Not sliced.
+- None of the cheapest side rules gives a direction for the day at the open.
