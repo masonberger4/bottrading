@@ -1,0 +1,5 @@
+ledger N 1420 bar 4.14 rows 10090 real 5045
+gate 0 at plant share 0.1: planted found: no; random flat: yes
+gate 0 at plant share 0.25: planted found: no; random flat: yes
+gate 0 at plant share 0.5: planted found: no; random flat: yes
+gate 0 at plant share 0.75: planted found: no; random flat: yes

@@ -1,0 +1,6 @@
+org_half choose: n 3714 on 1504 dates, day-clustered se 0.0158 R = 0.79 bp of the traded price; t 2 needs 0.0315 R = 1.6 bp net; mean cost 0.0210 R = 1.05 bp; mean half gap 35.9 bp
+org_half early: n 1581 on 649 dates, day-clustered se 0.0208 R = 1.04 bp of the traded price; t 2 needs 0.0416 R = 2.1 bp net; mean cost 0.0337 R = 1.69 bp; mean half gap 30.4 bp
+org_half late: n 2133 on 855 dates, day-clustered se 0.0227 R = 1.14 bp of the traded price; t 2 needs 0.0454 R = 2.3 bp net; mean cost 0.0115 R = 0.58 bp; mean half gap 40.1 bp
+org_small choose: n 1331 on 794 dates, day-clustered se 0.0081 R = 0.41 bp of the traded price; t 2 needs 0.0163 R = 0.8 bp net; mean cost 0.0220 R = 1.10 bp; mean half gap 6.1 bp
+org_small early: n 685 on 396 dates, day-clustered se 0.0113 R = 0.56 bp of the traded price; t 2 needs 0.0225 R = 1.1 bp net; mean cost 0.0320 R = 1.60 bp; mean half gap 6.0 bp
+org_small late: n 646 on 398 dates, day-clustered se 0.0117 R = 0.59 bp of the traded price; t 2 needs 0.0234 R = 1.2 bp net; mean cost 0.0113 R = 0.56 bp; mean half gap 6.2 bp
