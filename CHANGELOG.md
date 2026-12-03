@@ -624,3 +624,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v618 | 2026-12-03 05:08:03Z | Run memory curator, part 9 | status.md | edit | loop cycles 44-46 (PRs #232, #229), cancelled look, SMT side rule, runner part 15, reviewer part 6 | PRs #232 #229 | 2406e02e97 -> 70be4c0c1f |
 | v619 | 2026-12-03 05:08:03Z | Run memory curator, part 9 | INDEX.md | edit | re-save INDEX.md from the live index mirror | coordinator mirror | 0456065323 -> 57d28897b8 |
 | v620 | 2026-12-03 05:08:04Z | Run memory curator, part 9 | proposals/dreamer__results.md | edit | mark merged (R37, R38 and R39 applied 2026-12-03) | curator pass 2026-12-03 part 9 | 0d7beed9fe -> a0dbd8c0d9 |
+| v621 | 2026-12-03 05:08:08Z | Run memory curator, part 9 | proposals/dreamer__lessons.md | edit | mark merged (L12 applied 2026-12-03) | curator pass 2026-12-03 part 9 | 21c95b606f -> f6871af156 |
