@@ -185,3 +185,10 @@ this lane, and only row counts are printed here.
   2021-07..2025-12, into `alpaca_sip/minute_spy_qqq/`. This IS intraday data dated inside this lane's sealed window
   for two tickers of its universe; it is the one exception to "not downloaded", it is written straight to that
   folder, and `sip_orb.py` cannot read it (its loaders stop at 2021-12-31).
+
+## Addendum 3 (2026-12-03 23:14 UTC, before any tick row was scored): a third download for another lane
+- Leveraged-ETF rebalancing lane (coordinator's instruction to that lane): for its 217 underlying stocks, 5-minute bars
+  of the last hour (15:00-15:55) and daily bars, split-adjusted, over that lane's own ranges (2022-08 on), written
+  straight to `letf_rebal/alpaca/`; and, if the queue allows, month-end quotes at 15:30 in 2024-25. Same exception as
+  addendum 2: intraday data inside this lane's sealed window for names of its universe, never read by this lane's
+  code (its loaders stop at 2021-12-31), only counts printed here.
