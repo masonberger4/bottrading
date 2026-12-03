@@ -18,7 +18,7 @@
   "2022-12-31"
  ],
  "split_year": 2020,
- "written": "2026-12-03 04:14 UTC, before any mean of any outcome on this table was seen (only ote_ny2.py --power: counts, costs, standard errors; the fidelity counts; and nothing else on these markets)",
+ "written": "2026-12-03 04:11 UTC, before any mean of any outcome on this table was seen (only ote_ny2.py --power: counts, costs, standard errors; the fidelity counts; and nothing else on these markets)",
  "fidelity": "FIDELITY (coordinator rule D-FIDELITY; runs/loop/fidelity_ote_ny2.py; same side and entry within 2 pips / 1 ES point; no outcome read): of ICT's 16 checkable OTE example entries, ote_ny as scored in cycles 35-36 takes 6, 'live' 7, 'noform' 8, 'nocap' 9. 'live' and 'live_w' (7 of 16, under half) are BLOCKED and not scored. The wide-stop rows have the same entries as their base (9); his stop was wider than the origin on 3 of 4 matched trades. The count is a GATE ONLY, not evidence: the variants were chosen because they match more of his examples, and the 13 example days (2020-05-07 to 2020-06-04) are inside 2019-22.",
  "what": "The cycle 39 rows on the markets where 15 of ICT's 20 OTE examples are (HistData.com free 1-minute bid bars: five FX pairs and WTI), same builder. One primary row decides; the rest are read beside it and cannot pass anything. Scored with xmkt_test.py as cycles 26 and 36 were (D48): no ledger row. Only 2019-22.",
  "costs": "Round trip in % of price from xmkt.py COST_PCT, fixed for cycle 26 before any score: FX majors 0.008-0.010, WTI 0.025. Median cost of the primary row 0.121 R. FX only: ICT's 15-pip minimum for the first partial.",
