@@ -1989,3 +1989,17 @@ mirror's result and the ticks beyond the target carried in spare columns and pri
 
 Counts: ledger N 1,420 -> 1,422 (ends H1325); off-ledger 17; FX 4; shared 1,441 -> 1,443; D72 rules tried +1; bar 4.14;
 0 passes; looks 3 of 5; confirmatory 2 of 5. Next cycle 68, next design id D93.
+
+ADDED after the score (part 24, 2026-12-03 about 09:55 UTC): an earlier look this cycle's batch did NOT state. The
+2019-22 hit rates of this claim were already counted by part 11 ("Cheap counts, no trades" above, `counts.py`,
+`counts_note.md` A; thresholds in fixed NQ-equivalent handles, not percent): ES / NQ / YM pooled, mid-gap by 10:00
+38% against 39% for the mirror level on 40-75 handles, 28 / 32% on 75-120, 14 / 17% over 120; NQ alone 55 / 49%,
+41 / 37%, 20 / 22%. That note concluded "the claim is not true as a number ... nothing on the three markets pooled"
+and moved the mid-gap table to the end of the queue. Neither the handoff (which listed the rule as "not in the ledger"
+with a stated number), nor the ruling, nor the batch's "family" and "written" fields mention it; I found it only after
+the score, when looking for what other ICT numbers had been counted. So for 2019-22 this row's hit rate was a known
+quantity inside the project, and the pre-registration's "before any ... hit rate ... was seen" is true of what the
+runner had read, not of what the project had seen. It does not change the verdict (the earlier count pointed the same
+way: nothing). What cycle 67 adds to that count: 2010-09..2013 (649 dates, never counted: 39.2% against 37.5%), the
+percent threshold, and the trade itself after costs. Lesson for the next runner: before proposing a rule from a number
+ICT states, grep `counts_note.md` and the "Cheap counts" section, not only the ledger.
