@@ -550,3 +550,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v544 | 2026-12-03 04:03:00Z | Run memory curator, part 8 | decisions.md | edit | digest item 25 D-FIDELITY: coordinator decision under autonomy (digest 22): fidelity gate before scoring any ICT model rule; ordered OTE and 2022 chain re-opened | coordinator relay 2026-12-03 04:01 UTC | 02d00d3ec8 -> 90dce9dcbd |
 | v545 | 2026-12-03 04:03:00Z | Run memory curator, part 8 | status.md | edit | fidelity check PR #218 and coordinator fidelity gate | PR #218 | 1c5d17126a -> 665291a82a |
 | v546 | 2026-12-03 04:03:01Z | Run memory curator, part 8 | INDEX.md | edit | re-save INDEX.md from the live index mirror | coordinator mirror | a0d673ff49 -> 8ac25e9de5 |
+| v547 | 2026-12-03 04:03:03Z | Run memory curator, part 8 | proposals/dreamer__results.md | edit | mark merged (R32 applied 2026-12-03) | curator pass 2026-12-03 part 8 | 3358776562 -> 1aaa250218 |
