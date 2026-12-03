@@ -13,7 +13,10 @@ Definitions (long side; shorts mirrored; "our interpretation" wherever ICT leave
 - entry (step e): the FIRST real row of the array table that day and side with a touch from 09:30 to 10:29, of a 5m,
   15m or 60m fair value gap, order block (the down-close candle) or breaker that was known before 09:30
   (age_min > minutes since 09:30) and not already traded into when it became known (`pre` False). Ties at one minute:
-  the higher timeframe, then fvg, ob, breaker. Entry price and bar are the table's (limit at the near edge).
+  the higher timeframe, then fvg, ob, breaker. That row only CHOOSES the array and its near edge. The fill (D46,
+  reviewer part 4): the first 1m bar from the touch bar on, before 10:30, that trades a tick THROUGH the near edge, at
+  the edge, or at that bar's open if it opens beyond it. No such bar = no row. `touch_ts` = the table's touch bar,
+  `fill_wait` = 1m bars from the touch to the fill. Every outcome is simulated from the fill bar.
 - divergence (step c), read at 09:30 from bars before it: for each of ES, NQ, YM, L0 = its lowest low from 18:00 the
   evening before to 04:59, and "took" = its lowest low from 05:00 to 09:29 is at least a tick under L0. Bullish
   divergence = one or two of the three took their low and the rest did not (a market with no bars in either window
@@ -24,9 +27,9 @@ Definitions (long side; shorts mirrored; "our interpretation" wherever ICT leave
   4-hour candle against the close of the 4-hour candle 24 hours earlier, times the side. `bias` = 1 when both are +1.
   This is a plain stand-in for his "daily, then 4h order flow"; the six day profiles are not modelled.
 - stop: ICT gives none. `r_c` / `r_d` / `r_b` use the loop's 0.20% of price. `r_a` uses one tick under this market's
-  session low so far (18:00 to the bar before the entry), no row when that is not below the entry.
+  session low so far (18:00 to the bar before the fill), no row when that is not below the entry.
 - exits (step i, "rely on time of day"): `r_c` = flat at the 10:59 close, no target. `r_d` = flat at the 10:29 close.
-  `r_a` = flat at the 10:59 close. `r_b` = the table's own 2R trade, flat 15:59 (kept so the loop's controls run).
+  `r_a` = flat at the 10:59 close. `r_b` = stop 0.20%, 2R, flat 15:59, from the same fill (kept so the loop's controls run).
   The entry bar can stop out.
 - costs: $5 a side as R of the trade's risk (cost_b for r_b / r_c / r_d, cost_a for r_a).
 - control (ctrl = 1): the mirrored trade (same entry, opposite side, same stop distance); this is also ICT-review
@@ -53,7 +56,7 @@ T0, T1, X_D, X_C = 570, 630, 629, 659
 YEARS = ("2018-12-01", "2022-12-31")
 COLS = ["zid", "ctrl", "type", "tf", "dir", "ts", "date", "mod", "top", "bottom", "entry", "height_pct", "age_min", "pre",
         "risk_a_pct", "r_a", "exit_a", "bars_a", "cost_a", "r_b", "exit_b", "bars_b", "cost_b", "f30", "f60", "f120",
-        "r_c", "r_d", "atype", "smt", "n_took", "held", "b_d", "b_4h", "bias"]
+        "r_c", "r_d", "atype", "smt", "n_took", "held", "b_d", "b_4h", "bias", "touch_ts", "fill_wait"]
 
 
 def frame(sym: str) -> pd.DataFrame:
@@ -118,11 +121,18 @@ def build(sym: str, frames: dict[str, pd.DataFrame], flags: dict[str, pd.DataFra
     rows, zid = [], 0
     for a in ar.itertuples():
         zid += 1
-        e = int(idx.searchsorted(a.ts))
-        d, entry = int(a.dir), float(a.entry)
+        e0 = int(idx.searchsorted(a.ts))
+        d = int(a.dir)
+        edge = float(a.top if d > 0 else a.bottom)
         day = np.datetime64(a.date, "D")
-        if idx[e] != a.ts or day not in f.index or flat_c[e] <= e:
+        if idx[e0] != a.ts or day not in f.index:
             continue
+        e = e0
+        while e < len(idx) and cal[e] == cal[e0] and mod[e] < T1 and not ((l[e] <= edge - tick) if d > 0 else (h[e] >= edge + tick)):
+            e += 1
+        if e >= len(idx) or cal[e] != cal[e0] or mod[e] >= T1 or flat_c[e] <= e:
+            continue
+        entry = min(edge, o[e]) if d > 0 else max(edge, o[e])
         fl = f.loc[day]
         n_took = int(fl["n_lo"] if d > 0 else fl["n_hi"])
         took = fl["took_lo"] if d > 0 else fl["took_hi"]
@@ -141,14 +151,11 @@ def build(sym: str, frames: dict[str, pd.DataFrame], flags: dict[str, pd.DataFra
                 cost_a = rt_pts / risk_a
             else:
                 r_a, x_a, n_a, cost_a = np.nan, np.nan, np.nan, np.nan
-            if ctrl:
-                r_b, x_b, n_b = E.simulate(h, l, c, e, int(pos_at_flat[e]), entry, entry - dd * risk_b, dd)
-            else:
-                r_b, x_b, n_b = a.r_b, a.exit_b, a.bars_b
+            r_b, x_b, n_b = E.simulate(h, l, c, e, int(pos_at_flat[e]), entry, entry - dd * risk_b, dd)
             fwd = [(c[min(e + m, fc)] - entry) * dd / entry * 100 for m in (30, 60, 120)]
-            rows.append((zid, ctrl, "am", a.tf, dd, a.ts, a.date, int(a.mod), a.top, a.bottom, entry, a.height_pct, a.age_min, False,
+            rows.append((zid, ctrl, "am", a.tf, dd, idx[e], a.date, int(mod[e]), a.top, a.bottom, entry, a.height_pct, a.age_min, False,
                          risk_a / entry * 100, r_a, x_a, n_a, cost_a, r_b, x_b, n_b, rt_pts / risk_b, *fwd, r_c, r_d, a.type,
-                         int(n_took in (1, 2)), n_took, int(took == 0) if took == took else 0, b_d, b_4h, int(b_d > 0 and b_4h > 0)))
+                         int(n_took in (1, 2)), n_took, int(took == 0) if took == took else 0, b_d, b_4h, int(b_d > 0 and b_4h > 0), a.ts, e - e0))
     ev = pd.DataFrame(rows, columns=COLS)
     ev.insert(0, "sym", sym)
     ev["date"] = pd.to_datetime(ev["date"])
