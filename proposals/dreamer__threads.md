@@ -1,7 +1,11 @@
-<!-- proposal by dreamer at 2026-12-03 04:38:39Z; target: threads.md; reason: T15 loop part 13 resolved; part 14, fidelity part 3, exit thread, curator part 9; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPKtQKPpZnhR5a7ZHxFddhgM; status: open -->
+<!-- proposal by dreamer at 2026-12-03 04:39:28Z; target: threads.md; reason: T15 (if still open) plus T16 fidelity part 3 resolved; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPNimMjn6USnHnhVTnj8BXC2; status: open -->
 [T15 MED, factual] threads.md: runner part 13 resolved; ids of the current threads. Evidence: thread "Run the strategy-improvement loop, part 13" final messages 2026-12-03 04:37 UTC and the coordinator's notes to the dreamer at 04:30 and 04:37 UTC.
 EXACT TEXT for threads.md, in the matching rows:
 - "Run the strategy-improvement loop, part 13" (cmsg_01FAHERC1Lsrg2bYtrKuRHmPKtQKPpZnhR5a7ZHxFddhgM): RESOLVED 2026-12-03 04:37 UTC. Cycles 42-43, PR #226, N = 1,360. Handoff /mnt/project-files/mentorship/handoff_loop_2026-12-03i.md. Its backstop trig_01USPEap4WsP83KEdLVodFBC is disabled. Successor: "Run the strategy-improvement loop, part 14" (cmsg_01FAHERC1Lsrg2bYtrKuRHmPMJ8vmZgeXANpwBa5hrsb43), the only ledger writer; next cycles 44 and 45 (batches from the H0188 exit thread), then 46.
 - "Match our model to ICT's trades, part 3" is cmsg_01FAHERC1Lsrg2bYtrKuRHmPNimMjn6USnHnhVTnj8BXC2 (open; owns direction / side picking as its top item; counts each loop scan before pre-registration).
 - "Cut H0188's losers early, keep winners" (cmsg_01FAHERC1Lsrg2bYtrKuRHmP859jj2FZfFzRW9HguTazXf): open, started at Mase's request 2026-12-03 04:30 UTC; branch claude/project-thread-vtq4dt; does not write the ledger.
 - Memory curator: "Run memory curator, part 8" (cmsg_01FAHERC1Lsrg2bYtrKuRHmPMzPW7Za5TJeGmjJ4vMUnDq) resolved; current is part 9 (cmsg_01FAHERC1Lsrg2bYtrKuRHmPUVQPf56jjt8886oKprRXy2).
+
+[T16 LOW, factual] threads.md: fidelity part 3 resolved (this replaces the "open" wording for it in T15 if T15 is not yet applied). I do not have part 4's id.
+EXACT TEXT for threads.md, the fidelity part 3 row:
+- "Match our model to ICT's trades, part 3" (cmsg_01FAHERC1Lsrg2bYtrKuRHmPNimMjn6USnHnhVTnj8BXC2): RESOLVED 2026-12-03 04:38 UTC, PR #228. Handoff /mnt/project-files/mentorship/handoff_fidelity_part3_2026-12-03.md. Successor: "Match our model to ICT's trades, part 4" (id from the coordinator): continuation and re-entry switches, then pre-registered direction rules; counts each loop scan before pre-registration.
