@@ -1,0 +1,200 @@
+{
+ "batch": "c55_wkdraw.json",
+ "rows": [
+  {
+   "name": "one side of last week's range run by Tuesday's close: toward the other side from Wednesday 02:00 to Friday [ICT-concept rule, not an ICT model, no fidelity count]",
+   "role": "primary",
+   "query": "type == 'wk_tue'",
+   "trades": 1444,
+   "r_net": 0.007,
+   "se": 0.0401,
+   "t": 0.17,
+   "r_gross": 0.0191,
+   "r_2x": -0.0051,
+   "r_ctl": -0.0041,
+   "diff": 0.0111,
+   "t_vs_ctl": 0.27,
+   "long": {
+    "trades": 675,
+    "r_net": 0.0178,
+    "t": 0.33
+   },
+   "short": {
+    "trades": 769,
+    "r_net": -0.0025,
+    "t": -0.06
+   },
+   "mkts_pos": "6/11",
+   "groups_pos": "2/3",
+   "yrs_pos": "2/4",
+   "usd_1k": 10094,
+   "win_share": 0.476,
+   "stop_pct_median": 0.986,
+   "cost_median": 0.0118,
+   "exits": {
+    "0": 795,
+    "-1": 477,
+    "1": 172
+   },
+   "by_market": {
+    "AUDUSD": -0.1066,
+    "BCOUSD": 0.0496,
+    "EURUSD": -0.0583,
+    "GBPUSD": -0.0067,
+    "NZDUSD": -0.0261,
+    "USDCAD": -0.021,
+    "USDCHF": 0.0091,
+    "USDJPY": 0.0785,
+    "WTIUSD": 0.0051,
+    "XAGUSD": 0.076,
+    "XAUUSD": 0.087
+   },
+   "by_group": {
+    "energy": 0.0271,
+    "fx": -0.0197,
+    "metal": 0.0816
+   },
+   "by_year": {
+    "2019": 0.1083,
+    "2020": 0.0156,
+    "2021": -0.0428,
+    "2022": -0.045
+   },
+   "weeks": 206,
+   "dd_1k_weekly": -64181
+  },
+  {
+   "name": "PLACEBO: the same with the levels of the week before last [ICT-concept rule, not an ICT model, no fidelity count]",
+   "role": "placebo",
+   "query": "type == 'wk_tue_pl'",
+   "trades": 1692,
+   "r_net": 0.014,
+   "se": 0.0402,
+   "t": 0.35,
+   "r_gross": 0.0262,
+   "r_2x": 0.0018,
+   "r_ctl": 0.0007,
+   "diff": 0.0133,
+   "t_vs_ctl": 0.3,
+   "long": {
+    "trades": 777,
+    "r_net": 0.0198,
+    "t": 0.39
+   },
+   "short": {
+    "trades": 915,
+    "r_net": 0.0091,
+    "t": 0.19
+   },
+   "mkts_pos": "7/11",
+   "groups_pos": "2/3",
+   "yrs_pos": "2/4",
+   "usd_1k": 23741,
+   "win_share": 0.47,
+   "stop_pct_median": 0.974,
+   "cost_median": 0.0119,
+   "exits": {
+    "0": 976,
+    "-1": 564,
+    "1": 152
+   },
+   "by_market": {
+    "AUDUSD": -0.0671,
+    "BCOUSD": -0.0552,
+    "EURUSD": 0.0352,
+    "GBPUSD": 0.0592,
+    "NZDUSD": 0.0105,
+    "USDCAD": -0.0546,
+    "USDCHF": 0.0503,
+    "USDJPY": 0.1355,
+    "WTIUSD": 0.0063,
+    "XAGUSD": 0.0544,
+    "XAUUSD": -0.0039
+   },
+   "by_group": {
+    "energy": -0.0237,
+    "fx": 0.0223,
+    "metal": 0.0255
+   },
+   "by_year": {
+    "2019": 0.0986,
+    "2020": 0.062,
+    "2021": -0.0279,
+    "2022": -0.0631
+   },
+   "weeks": 206,
+   "dd_1k_weekly": -82755
+  },
+  {
+   "name": "the same read at Monday's close, from Tuesday 02:00 to Friday [ICT-concept rule, not an ICT model, no fidelity count]",
+   "role": "secondary",
+   "query": "type == 'wk_mon'",
+   "trades": 1025,
+   "r_net": -0.0155,
+   "se": 0.0506,
+   "t": -0.31,
+   "r_gross": -0.0035,
+   "r_2x": -0.0275,
+   "r_ctl": -0.0281,
+   "diff": 0.0126,
+   "t_vs_ctl": 0.21,
+   "long": {
+    "trades": 472,
+    "r_net": -0.0046,
+    "t": -0.06
+   },
+   "short": {
+    "trades": 553,
+    "r_net": -0.0248,
+    "t": -0.42
+   },
+   "mkts_pos": "6/11",
+   "groups_pos": "1/3",
+   "yrs_pos": "1/4",
+   "usd_1k": -15885,
+   "win_share": 0.447,
+   "stop_pct_median": 0.997,
+   "cost_median": 0.0117,
+   "exits": {
+    "0": 474,
+    "-1": 424,
+    "1": 127
+   },
+   "by_market": {
+    "AUDUSD": -0.2012,
+    "BCOUSD": 0.0265,
+    "EURUSD": 0.0051,
+    "GBPUSD": 0.0968,
+    "NZDUSD": -0.1277,
+    "USDCAD": -0.0574,
+    "USDCHF": 0.0465,
+    "USDJPY": 0.0268,
+    "WTIUSD": 0.0627,
+    "XAGUSD": -0.0463,
+    "XAUUSD": -0.0216
+   },
+   "by_group": {
+    "energy": 0.0449,
+    "fx": -0.0297,
+    "metal": -0.0332
+   },
+   "by_year": {
+    "2019": 0.111,
+    "2020": -0.053,
+    "2021": -0.0366,
+    "2022": -0.0787
+   },
+   "weeks": 196,
+   "dd_1k_weekly": -51317
+  }
+ ],
+ "verdict": "nothing",
+ "checks": [
+  "NOT MET: net R above zero with a week-clustered t of at least 2.0",
+  "NOT MET: beats the coin-flip side at the same entries at t 2.0",
+  "NOT MET: positive at twice the costs",
+  "NOT MET: positive on at least 7 markets and 2 groups",
+  "NOT MET: positive in at least 3 of 4 years",
+  "NOT MET: at least 0.05 R better than its placebo"
+ ]
+}

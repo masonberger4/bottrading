@@ -1,0 +1,55 @@
+{
+ "cycle": 55,
+ "stage": 2,
+ "table": "wkdraw",
+ "design": "D76",
+ "hypotheses": [],
+ "markets": [
+  "EURUSD",
+  "GBPUSD",
+  "USDJPY",
+  "AUDUSD",
+  "USDCAD",
+  "USDCHF",
+  "NZDUSD",
+  "XAUUSD",
+  "XAGUSD",
+  "WTIUSD",
+  "BCOUSD"
+ ],
+ "period": [
+  "2019-01-01",
+  "2022-12-31"
+ ],
+ "plant_r": 0.15,
+ "label": "ICT-concept rule, not an ICT model, no fidelity count (coordinator D72, 2026-12-03 05:54 UTC).",
+ "written": "2026-12-03 06:14 UTC, before any mean or sign of any real row on this table was seen (seen: wkdraw.py build's row counts, `power`: counts, standard errors, and gate 0 on the coin-flip rows only: flat at t +0.31, planted +0.15 R found). POWER 2019-22, put first on the reviewer's line: primary 1,444 trades in 206 weeks on 11 markets, week-clustered se 0.040 R, so +0.080 R reaches t 2; se of the difference to the coin flip 0.042. Placebo 1,692 trades (se 0.040). wk_mon 1,025 trades (se 0.051, +0.10 R for t 2). Median stop 0.99% of price, median cost 0.012 R, median target 2.06 R away. The coin-flip rows' own se is smaller (random sides are less tied across markets), so the planted t of 6.1 overstates the power; the real rows' se above is the one to use.",
+ "what": "The weekly draw as a multi-day side rule (wkdraw.py docstring): by the end of Tuesday's session one side of the previous week's range has been run and the other has not; trade toward the untaken side from 02:00 Wednesday, target that side, stop one 20-session mean daily range, flat Friday 15:59. The side is fixed at Tuesday's last bar (16:59); the entry is the first bar at or after 02:00 of Wednesday's session, nine hours later, so that it is a liquid hour, and nothing between is read. ES / NQ / YM alone would have about 250 trades (edge for t 2 near 0.3 R), so on the reviewer's line the test is the 11 HistData markets from the start and the futures are not built. Holiday rule: a session with under half the market's usual bars is not usable; no trade when the entry session is missing or not usable; a previous week needs 4 usable sessions, else the last week that has them; with no Friday session the trade is flat at the week's last session. Control = the same entry, stop, target distance and exit with the side by coin flip. Placebo = the same rule with the week before last's levels.",
+ "costs": "xmkt.COST_PCT round trip in % of price. NOT modelled: overnight financing of a spot position held up to three nights; a 'small' result is reported as 'before financing'.",
+ "rule": {
+  "t_min": 2.0,
+  "t_ctl_min": 2.0,
+  "mkts_min": 7,
+  "groups_min": 2,
+  "yrs_min": 3,
+  "placebo_gap": 0.05
+ },
+ "pass_rule": "THREE counted rows, off the ledger (off-ledger rows 8 -> 11; D72 rules tried 18 -> 20). ONE primary: wk_tue. 'Small, a usable side rule' only if ALL hold: net R above zero with a t of at least 2.0 with one cluster per week over all 11 markets; beats the coin-flip side at the same entries at t 2.0 (paired, same clustering); positive at twice the costs; positive on at least 7 of 11 markets and 2 of 3 groups; positive in at least 3 of 4 years; at least 0.05 R better than its placebo. Otherwise 'nothing'. Not a gate 1 pass or a candidate from this run: if 'small', the runner reports to the coordinator, who decides on a check on 2016-18 of these markets (never read for this table) before anything on ES / NQ / YM. The placebo and wk_mon can pass nothing; wk_mon meeting the same conditions without the placebo clause is a LEAD with one pre-registered follow-up. A row with t at or below -2 that also loses to its coin flip at t -2 is reported as 'the opposite side leads'; its mirror may only be pre-registered as one new counted row tested on 2016-18 with the coordinator's approval. No slicing unless a row is 'small' or a lead, and then each slice is a counted try.",
+ "rows": [
+  {
+   "role": "primary",
+   "name": "one side of last week's range run by Tuesday's close: toward the other side from Wednesday 02:00 to Friday [ICT-concept rule, not an ICT model, no fidelity count]",
+   "query": "type == 'wk_tue'"
+  },
+  {
+   "role": "placebo",
+   "name": "PLACEBO: the same with the levels of the week before last [ICT-concept rule, not an ICT model, no fidelity count]",
+   "query": "type == 'wk_tue_pl'"
+  },
+  {
+   "role": "secondary",
+   "name": "the same read at Monday's close, from Tuesday 02:00 to Friday [ICT-concept rule, not an ICT model, no fidelity count]",
+   "query": "type == 'wk_mon'"
+  }
+ ]
+}
