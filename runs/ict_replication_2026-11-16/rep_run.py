@@ -54,7 +54,8 @@ if os.environ.get("ICT_ORACLE"):
         _ts = re.findall(r"\d\d:\d\d", _x.t_entry)
         _m = [int(v[:2]) * 60 + int(v[3:]) for v in _ts]
         _lo, _hi = (_m[0] - 45, _m[-1] + 15) if _m else {"AM": (525, 720), "PM": (720, 960)}.get(_x.t_entry, (480, 960))
-        _win.setdefault(_x.date, []).append((1 if _x.side == "long" else -1, _lo, _hi))
+        _sg = (1 if _x.side == "long" else -1) * (-1 if os.environ.get("ICT_MIRROR") else 1)      # ICT_MIRROR=1: the chance run, the engine is given the OTHER side in his minutes
+        _win.setdefault(_x.date, []).append((_sg, _lo, _hi))
     _scan0, _orders = ST._scan, []
 
     def _scan(ctx, sd, i, *a, **k):

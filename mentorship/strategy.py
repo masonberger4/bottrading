@@ -209,6 +209,13 @@ class Params:
                                        # Acts only with ob_entry "post_mss" / "both" (the default "pre_break" has no FVG entry after the break)
     session_trades: int = 1            # ICT video trades (2023-05-04: four shorts in a day; 2023-08-18: three AM trades inside 20 minutes): fills allowed per session slot. 1 = one trade
                                        # per session (the built behaviour: only the loss re-entry / reversal switches re-open it); N > 1 re-opens the slot after each close, either side, until N trades closed there
+    continuation_entry: bool = False   # fidelity part 3 section 1e #2 (fd1.py; ICT video trades E10, E13, E15-E20, E24, N02, L01): after a session's first shift on a side, each new FVG made in that
+                                       # direction arms a limit at its near edge with no new sweep, until the session's draw is met or the shift's low is traded through. Fills still follow the session slot (session_trades)
+    reentry_after_exit: int = 0        # fidelity part 3 section 1e #3 (fd1.py; E20, E24, the 2023-05-04 shorts): N = after a stop or target the slot re-opens up to N times and the same side arms on the next FVG
+                                       # completed after the exit bar, with no new sweep. 0 = off (the built behaviour)
+    release_entry: bool = False        # fidelity part 3 section 1e #4 (fd1.py; E25, N07, N04, N05; FIDELITY THIN): the release bar of a jobs / CPI / FOMC day that runs a 60-minute low and closes back above
+                                       # it arms an entry at its close, stop under its low. Needs a session window open at the release (am_from_0830 for 08:30)
+    release_entry_times: tuple = (510, 840)   # the release bars of release_entry: 08:30 and 14:00
     reentry_half: bool = True     # D18 test: one same-direction re-entry at half risk after a loss
     conf_min_n: int = 0            # min number of timeframes (1m..monthly) with a PD array at the
     conf_min_top: str = ""         # sweep extreme / highest such timeframe (confluence.py); 0/"" off
@@ -3665,6 +3672,8 @@ class Params:
             raise ValueError(f"unicorn_sides {self.unicorn_sides!r}")
         if int(self.session_trades) < 1:
             raise ValueError("session_trades >= 1")
+        if int(self.reentry_after_exit) < 0:
+            raise ValueError("reentry_after_exit >= 0")
         if self.breaker_zone not in L.BREAKER_MODES:
             raise ValueError(f"breaker_zone {self.breaker_zone!r}")
         if self.breaker_mt_mode not in ("range", "body"):
@@ -5971,6 +5980,8 @@ def _after_close(pos, trades, p, done, state, i=None, ctx=None):
         n_[key] = n_.get(key, 0) + 1
         if n_[key] < p.session_trades and not state.get("day_done") and not _MG.blocked_now(state, tr.session):
             done[key] = False
+    if p.reentry_after_exit and done is not None:
+        _FD1.after_close(ctx, tr, done, key, state, p, i)      # fidelity fd1: the slot re-opens for the same side's next gap
     return lost
 
 
@@ -8415,6 +8426,11 @@ def _scan(ctx, sd: Side, i, p: Params, session, w0, pctx, psides, ppos, risk_mul
         o_ = _ME3.re_order(ctx, sd, i, p, session, risk_mult)                  # caption-gap M12-ote-failure-turtle-soup: the turtle-soup buy at the low the stopped OTE entry ran
     if o_ is None and _SM7.any_re_orders(ctx, p):
         o_ = _SM7.re_order(ctx, sd, i, p, session, risk_mult)                # caption-gap X13 / X14 (setups_models #7/7): the trail-win IFVG CE / breaker retest, the reversal inversion / at-stop orders, the sibi return
+    if _FD1.any_on(p):                                                       # fidelity fd1 (part 3 section 1e): continuation / re-entry / release entries, no sweep needed
+        if o_ is not None:
+            _FD1.note_order(sd, session, o_)
+        else:
+            o_ = _FD1.extra(ctx, sd, i, p, session, risk_mult)
     if o_ is not None and p.entry_discipline != "any" and p.entry_discipline_only and not _SM6.discipline_ok(o_, p):
         _f("x_discipline")                                                   # caption-gap M12-setup-selection-order (review fix): the preset leaves ONLY the chosen discipline
         return None
@@ -8717,6 +8733,8 @@ def _scan_core(ctx, sd: Side, i, p: Params, session, w0, pctx, psides, ppos, ris
         if brk:
             sw["broke"] = brk_i
             _f("2_mss")
+            if p.continuation_entry or p.reentry_after_exit:
+                _FD1.note_shift(sd, sw, session, brk_i)      # fidelity fd1: the session's first shift on this side (continuation_entry)
             o2 = None                        # setups_models orders placed at the break
             if p.cc_swings in ("breaker", "both"):
                 o2 = _SM.cc_breaker_order(ctx, sd, sw, i, p, session, risk_mult, ref)
@@ -10863,3 +10881,4 @@ from . import bh4e as _BH4E  # noqa: E402  (caption-gap pass, bias_htf#4/7: engi
 from . import bh5e as _BH5E  # noqa: E402  (caption-gap pass, bias_htf#5/7: engine glue)
 from . import bh6e as _BH6E  # noqa: E402  (caption-gap pass, bias_htf#6/7: engine glue)
 from . import bh7e as _BH7E  # noqa: E402  (caption-gap pass, bias_htf#7/7: engine glue)
+from . import fd1 as _FD1  # noqa: E402  (fidelity part 3 section 1e: continuation / re-entry / release entries)
