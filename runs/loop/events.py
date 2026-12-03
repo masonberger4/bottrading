@@ -183,6 +183,10 @@ def build(sym: str, years=None, seed: int = 7) -> pd.DataFrame:
     idx = df1.index
     ts_ns = idx.values.astype("datetime64[ns]").astype("int64")
     o, h, l, c = (df1[k].to_numpy(float) for k in ("open", "high", "low", "close"))
+    # D89: when the frame carries `adj` (back-adjusted price minus traded price), every PERCENT quantity is taken of the
+    # traded price (price - adj): the fixed stop, the control's minimum shift, height_pct, risk_a_pct, f30 / f60 / f120.
+    # Levels, fills and point differences stay on the back-adjusted series. Without the column nothing changes.
+    adj = df1["adj"].to_numpy(float) if "adj" in df1.columns else np.zeros(len(df1))
     mod = (idx.hour * 60 + idx.minute).to_numpy()
     cal = idx.tz_localize(None).normalize().values.astype("datetime64[D]")
     tdate = trade_date(idx)
@@ -222,7 +226,7 @@ def build(sym: str, years=None, seed: int = 7) -> pd.DataFrame:
                 continue
         else:
             kind_ = kind
-        shift = max(height, 0.0002 * px0) * rng.uniform(1.5, 4.0) * rng.choice((-1.0, 1.0))
+        shift = max(height, 0.0002 * (px0 - adj[k0])) * rng.uniform(1.5, 4.0) * rng.choice((-1.0, 1.0))
         for ctrl in (0, 1):
             t_, b_ = top, bot
             if ctrl:
@@ -249,11 +253,12 @@ def build(sym: str, years=None, seed: int = 7) -> pd.DataFrame:
             r_a = x_a = n_a = np.nan
             if height > 0 and risk_a > 0:
                 r_a, x_a, n_a = simulate(h, l, c, e, fl, entry, stop_a, kind_)
-            risk_b = FIX_PCT * entry
+            tpe = entry - adj[e]                                            # the traded entry price
+            risk_b = FIX_PCT * tpe
             r_b, x_b, n_b = simulate(h, l, c, e, fl, entry, entry - kind_ * risk_b, kind_)
-            f = [(c[min(e + m, fl)] - entry) * kind_ / entry * 100 for m in (30, 60, 120)]
-            rows.append((zid, ctrl, typ, tf, kind_, idx[e], tdate[e], int(mod[e]), t_, b_, entry, height / entry * 100,
-                         e - k0, bool(pre), risk_a / entry * 100 if height > 0 else np.nan, r_a, x_a, n_a,
+            f = [(c[min(e + m, fl)] - entry) * kind_ / tpe * 100 for m in (30, 60, 120)]
+            rows.append((zid, ctrl, typ, tf, kind_, idx[e], tdate[e], int(mod[e]), t_, b_, entry, height / tpe * 100,
+                         e - k0, bool(pre), risk_a / tpe * 100 if height > 0 else np.nan, r_a, x_a, n_a,
                          rt_cost / risk_a if (height > 0 and risk_a > 0) else np.nan, r_b, x_b, n_b, rt_cost / risk_b, *f))
         if zid % 200000 == 0:
             print(f"{sym} events: array {zid}/{len(zones)}, {len(rows)} rows, {time.time() - t0:.0f}s", flush=True)

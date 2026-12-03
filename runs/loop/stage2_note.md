@@ -1809,3 +1809,12 @@ Order kept (reviewer part 8's conditions, reviewer part 9 took over at 08:40 UTC
 
 Counts: ledger N 1,418 (ends H1321), off-ledger 16, FX 4, shared 1,438, bar 4.14, looks 3 of 5, confirmatory 2 of 5: all
 unchanged. Nothing pre-registered: the bar goes to the coordinator first.
+
+Reviewer part 9 on the screen (08:57 UTC, with cycle 64's acceptance): the two best lines are weaker than printed. A web
+search finds Ko and Yang 2024 (Critical Finance Review, 1983-2019): the pre-holiday effect is left only in small firms
+and is not significant for large firms after 1990; and Maberly and Waggoner report the turn of the month gone after 1990
+for the S&P 500 spot and futures (abstract level, not read in full). So 30 bp and 50 bp are not supported for ES / NQ /
+YM; at half size the screen's own line gives 25% and 16%. NEITHER may be proposed as a confirmatory or D72 row on those
+sizes. Its caution for later rules: NQ and YM have 1,150-1,260 bars a session in 2010-13 against 1,365 in 2019-22 (empty
+overnight minutes); a rule built on 1-minute structure outside 09:30-16:14 must say how it treats them.
+PR #310 merged into mentorship as ac1b2e8 on the reviewer's confirmation.
