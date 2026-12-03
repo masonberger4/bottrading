@@ -1,0 +1,282 @@
+digest,num,scorecard,note
+te_charter,1,MSS-CLOSE,
+te_charter,2,,"Not scored: Charter 04:00/06:00 ""platform opens"" are most likely MT4 server-time clocks (00:00 NY shows as 04:00; times.md A). Check frames."
+te_charter,3,CONTRACT,
+te_charter,4,,Not scored: Model 1 trade-plan rules (flat by 10:00 and no Fridays) are internal to one Charter FX model.
+te_charter,5,,Not scored: Model 2 vs Model 3 on Mondays is internal to the Charter models.
+te_charter,6,,Not scored: COT look-back 6 vs 12 months applies to swing/position models only (engine is intraday; rulebook = 12 months).
+te_charter,7,,Not scored: Model 7's own MSS definition (highest reaccumulation low); single model.
+te_charter,8,BREAKER-ZONE,
+te_charter,9,,Not scored: Model 13 entry/stop edge is a slide-vs-audio question; needs the frames.
+te_charter,10,NFP-THU-FRI,
+te_charter,11,LUNCH-TRADE MACRO-GRID LAST-HOUR,
+te_charter,12,PREMARKET-ENTRY,
+te_charter,13,ASIA,
+te_charter,14,REENTRY,
+te_charter,15,PYRAMID-WHERE,
+te_charter,16,ORG-CE-WINDOW,
+m2024,1,GAP-LIFE,
+m2024,2,PREMARKET-RANGE,
+m2024,3,OPEN-RANGE-TRADE,
+m2024,4,LUNCH-WINDOW LUNCH-TARGET,
+m2024,5,LAST-HOUR,
+m2024,6,MIN-ROOM,
+m2024,7,TGIF-DEPTH TGIF-TIMING,
+m2024,8,SMT-USE,
+m2024,9,MONDAY,
+m2024,10,ASIA,
+m2024,11,PREMARKET-ENTRY,
+m2024,12,STOP-PLACE,
+m2024,13,BREAKER-ZONE,
+m2024,14,OB-CLOSE,
+m2024,15,ORG-SIZE,
+m2024,16,,Not scored: beginner risk rules (1% / one trade / stop after a loss); the standing rule is the experienced version (owner #12 risk 1.2%). Re-entry part is in REENTRY.
+m2024,17,NEWS-WAIT,
+m2024,18,PYRAMID-SIZES,
+m2024,19,,Not scored: stand aside until the 10:00 Silver Bullet; Silver Bullet is settled off.
+m2024,20,OPEN-RANGE-TRADE,
+m2024,21,OB-CLOSE,
+m2024,22,ORG-SIZE,
+m2024,23,GAP-LIFE,
+m2024,24,BREAKER-ZONE,
+m2024,25,PARTIAL-TRIGGER,
+m2024,26,LAST-HOUR,
+m2024,27,REENTRY,
+m2024,28,STOP-MGMT,
+m2024,29,SMT-USE,
+m2024,30,,"Not scored: pre-holiday Friday and post-holiday skip agree with filters.md 1.2 (L21 also skips the Tuesday after a Monday holiday, 2023 allows its PM)."
+m2024,31,AFTER-BIG-DAY,
+m2024,32,OVERNIGHT-HOLD,
+m2024,33,NEWS-WAIT,
+m2024,34,LUNCH-TARGET,
+m2024,35,OB-CANDLE,
+m2024,36,CPI-WEEK,
+m2024,37,ORG-CE-WINDOW,
+m2024,38,FPFVG-DEF,
+m2024,39,STOP-PLACE,
+m2024,40,,"Not scored (rechecked 2026-11-08, no opposing video): FVG wick tolerance of one standard deviation of the gap width is one source (L24)."
+m2024,41,,"Not scored (rechecked 2026-11-08, no opposing video): stop for the week once the weekly HTF objective is hit is one source (L24)."
+m2024,42,,"Not scored (rechecked 2026-11-08, no opposing video): pyramid windows (final hour 14:30-15:00 or after midnight) for an OSOK hold are one source (L23)."
+m2024,43,,"Not scored (rechecked 2026-11-08, no opposing video): light Jackson Hole week / skip the Monday after the Symposium is one source (L14)."
+m2025,1,ORG-SIZE,
+m2025,2,LONDON-MACRO,Midnight opening range 00:00-00:30 (L80) is a new range with no 2023 counterpart; not scored.
+m2025,3,OPEN-RANGE-TRADE FPFVG-DEF,
+m2025,4,LUNCH-WINDOW LUNCH-TRADE LUNCH-TARGET,
+m2025,5,FOMC-DAY NFP-THU-FRI,
+m2025,6,,Not scored: reclaimed FVG vs inversion FVG wording; 2026 (106) and 2023 (026/030/091) agree a reclaimed FVG holds after a break. IFVG confirmation is in IFVG-CONFIRM.
+m2025,7,MIN-ROOM,
+m2025,8,AFTER-BIG-DAY,
+m2025,9,PREMARKET-RANGE,
+m2025,10,ATH-RULE,
+m2026smc,1,ORG-CLOSE,
+m2026smc,2,MACRO-GRID,
+m2026smc,3,PYRAMID-WHERE,
+m2026smc,4,TGIF-DEPTH,
+m2026smc,5,NEWS-WAIT,
+m2026smc,6,,Not scored: session alternation (025/029: a trending session is followed by consolidation; rarely three trend in a row) has no opposing 2023 statement; it is a new rule.
+m2026smc,7,PREMARKET-RANGE,
+m2026smc,8,BREAKER-ZONE,"Breaker anchor ""lowest close down candle"" (053/067) matches 2023 candle choice (081 lowest close; pd_arrays 1.9); only body-vs-range is scored."
+m2026smc,9,IFVG-CONFIRM,
+m2026smc,10,BIAS-SOURCE,
+m2026smc,11,RANGE-ANCHOR,
+m2026smc,12,,Not scored: partial ladder at grade levels (050) refines the 2023 partial rules (scale out at each pool) rather than opposing them.
+m2026smc,13,FPFVG-DEF,
+m2026smc,14,NEWS-WAIT NEWS-HOLD,
+m2026smc,15,LUNCH-TRADE LUNCH-TARGET,
+m2026smc,16,OB-CANDLE OB-CLOSE,
+m2026smc,17,,Not scored: IOFED entry depth (partial short of CE vs 1 tick past candle 1) is internal to 2026 and has one source each.
+m2026smc,18,MONDAY CPI-WEEK,
+m2026smc,19,,"Not scored: HRLR/LRLR ""candles sharing a range"" needs a numeric threshold before it can be compared."
+m2026smc,20,,Not a conflict: the 15m bellwether is already the 2023 rule (bias.md B4: 013; 065B; 092).
+m2026smc,21,UNICORN,
+m2026smc,22,OB-CANDLE OB-CLOSE,
+m2026smc,23,IFVG-CONFIRM,
+m2026smc,24,MACRO-GRID LAST-HOUR,
+m2026smc,25,LUNCH-WINDOW LUNCH-TARGET,
+m2026smc,26,PREMARKET-RANGE,
+m2026smc,27,FVG-VALID,
+m2026smc,28,,Not scored: wick precedence over the OB (074) is one source; compare with 2023 PD-array priority in the full review.
+m2026smc,29,RANGE-ANCHOR,Projection multiples (1.25 open-to-low; fulcrum -2 SD) are single-source and not scored separately.
+m2026smc,30,,Not scored: previous-day range half rule (075) is one source with no opposing 2023 statement.
+m2026smc,31,OB-CANDLE,
+m2026smc,32,IFVG-CONFIRM,
+m2026smc,33,LUNCH-WINDOW LUNCH-TARGET,
+m2026smc,34,ORG-CE-WINDOW ORG-AFTER-CE,
+m2026smc,35,LIQ-LOCATION,
+m2026smc,36,REENTRY,
+m2026smc,37,FOMC-DAY,
+m2026smc,38,BIAS-SOURCE,
+m2026smc,39,WEEK-PROFILE,
+m2026smc,40,,"Not a conflict: ""strong 07:00 push = skip the AM"" (093) agrees with 029's alternation rule; nothing opposes it."
+m2026smc,41,CONTRACT,
+m2026smc,42,LUNCH-WINDOW,
+m2026smc,43,ORG-AFTER-CE,
+m2026smc,44,BIAS-SOURCE,
+m2026smc,45,FIXED-RR,
+m2026smc,46,TGIF-TIMING,
+m2026smc,47,SMT-USE,
+m2026smc,48,FPFVG-DEF,
+m2026smc,49,,Not scored yet: OB tolerance (wick may reach the OB quadrant while bodies hold the mean threshold; propulsion block bound) is one source (099).
+m2026smc,50,ORG-CE-WINDOW,
+m2026smc,51,SMT-SET SMT-USE,
+m2026smc,52,SMT-USE,
+m2026smc,53,STOP-MGMT,
+m2026smc,54,ORG-AFTER-CE,
+m2026smc,55,PYRAMID-WHERE,
+m2026smc,56,WICK-PRIORITY,
+m2026smc,57,STOP-MGMT,
+m2026smc,58,RANGE-ANCHOR,
+m2026smc,59,LUNCH-WINDOW LUNCH-TARGET,
+m2026smc,60,FVG-VALID,
+m2026smc,61,EXIT-DEPTH,
+m2026smc,62,SHORT-LOCATION,
+m2026smc,63,PARTIAL-TRIGGER,
+m2026smc,64,TWO-SIDED,
+m2026smc,65,TF-CHOP,
+m2026smc,66,PARTIAL-TRIGGER,
+m2026smc,67,,"Not scored yet: immediate rebalance timing (same or next day; day-2 failure = complex reversal) is one source (121, 122); no opposing statement found."
+m2026smc,68,OB-VALID,
+m2026smc,69,GAP-LIFE,
+m2026smc,70,FPFVG-DEF,
+m2026smc,71,NEWS-WAIT,
+m2026smc,72,,Not scored yet: the gap-fill target gate (last opposing FVG stays open = target taken; fills = not taken) is one source (124).
+m2026smc,73,PREMARKET-RANGE,
+m2026smc,74,EXIT-STYLE,
+m2026smc,75,TGIF-TIMING TGIF-DEPTH,
+m2026smc,76,NEWS-WAIT NFP-THU-FRI FOMC-DAY,
+m2026smc,77,STOP-MGMT,
+m2026smc,78,MACRO-GRID,
+m2026smc,79,INSIDE-DAY,Scored 2026-11-08 (other playlists found).
+m2026smc,80,FPFVG-DEF,
+m2026smc,81,NFP-THU-FRI MONDAY,
+m2026smc,82,,"Not scored yet: seasonal tilt (001, 019, 020) has no opposing lecture yet."
+m2026smc,83,,Not scored yet: nested ORGs widest (019) vs B4 last-three ORGs; no card for ORG nesting yet.
+m2026smc,84,ORG-SIZE,
+m2026smc,85,ORG-CE-WINDOW,
+m2026smc,86,ASIA,
+m2026smc,87,LUNCH-TARGET,
+m2026smc,88,LIQ-LOCATION,
+m2026smc,89,GAP-LIFE,
+m2024,44,STOP-MGMT,
+m2024,45,STOP-PLACE,
+m2024,46,ORG-SIZE,
+m2024,47,OPEN-RANGE-TRADE,
+m2024,48,ORG-CE-WINDOW,
+m2024,49,FPFVG-DEF,
+m2024,50,AFTER-BIG-DAY,
+m2024,51,FOMC-DAY,
+m2024,52,PREMARKET-ENTRY,
+m2024,53,NEWS-WAIT,
+m2024,54,MONDAY,
+m2024,55,NFP-THU-FRI,
+m2024,56,LUNCH-WINDOW,
+m2024,57,MIN-ROOM,
+m2024,58,REENTRY,
+m2024,59,PARTIAL-TRIGGER,
+m2024,60,EXIT-STYLE,
+m2024,61,OB-CLOSE,
+m2024,62,FVG-VALID,
+m2024,63,TGIF-DEPTH,
+m2024,64,SMT-USE,
+m2024,65,,"Not scored (rechecked 2026-11-08, no opposing video): opening inside the previous day's first presented FVG makes that gap the day's reference (L32); one source."
+m2024,66,FED-SPEECH,Scored 2026-11-08 (other playlists found).
+m2026smc,90,LAST-HOUR,
+m2026smc,91,RANGE-REGIME,
+m2026smc,92,,Not scored yet: tiny 'nub' bodies outside an FVG don't invalidate it (125); one source.
+m2026smc,93,OPEN-RANGE-TRADE,
+m2026smc,94,SMT-USE,
+m2026smc,95,CONTRACT,
+m2026smc,96,RESISTANCE-DAY,
+m2026smc,97,FPFVG-DEF,
+m2026smc,98,SEASON-ACTIVITY,
+m2026smc,99,STOP-PLACE,
+m2026smc,100,MIN-ROOM,
+m2026smc,101,,Not scored yet: rejection-block market/stop-order entry when price trades through the candle's open vs limit entries (131); one source.
+m2026smc,102,FVG-VALID,
+m2026smc,103,,"Not scored yet: position sizing (0.25-0.5% risk, +1 micro per $2,500) vs one micro only (125, 126, 134); sizing is outside the engine ($1k risk reporting)."
+m2024,67,NFP-THU-FRI,
+m2024,68,MONDAY,New position C (L49).
+m2024,69,NEWS-WAIT,"New position F (L46, L48)."
+m2024,70,ORG-SIZE,
+m2024,71,ORG-CE-WINDOW,New position C (L48).
+m2024,72,OPEN-RANGE-TRADE,
+m2024,73,FPFVG-DEF,New position F (L15).
+m2024,74,STOP-PLACE,
+m2024,75,STOP-MGMT,"New position H (L42, L48, L49)."
+m2024,76,SMT-USE,
+m2024,77,FVG-VALID,
+m2024,78,OB-VALID,
+m2024,79,OB-CANDLE,
+m2024,80,EXIT-STYLE,
+m2024,81,AFTER-BIG-DAY,
+m2024,82,PREMARKET-ENTRY,
+m2024,83,,"Not scored (rechecked 2026-11-08, no opposing video): clustered (overlapping) NWOGs/NDOGs as the day's draw, target the near extreme of the cluster (L49); one source."
+m2024,84,ASIA,
+m2024,85,MIN-ROOM,
+m2024,86,MACRO-GRID,
+m2024,87,RESISTANCE-DAY,"New card (L36, L43, L48, L49)."
+m2024,88,,"Not scored (rechecked 2026-11-08, no opposing video): overnight range 00:01-04:59 graded with quadrants, arrays just below levels when bullish, only on consolidating nights (L44); one source."
+m2024,89,,"Not scored (rechecked 2026-11-08, no opposing video): London 02:00-05:00 high/low as the AM session draw (L47); one source."
+m2024,90,,"Not scored (rechecked 2026-11-08, no opposing video): ORG turtle-soup buy stop at the open of the candle that pierced the low (L40); one source."
+m2024,91,,"Not scored (rechecked 2026-11-08, no opposing video): entries only in the premium/discount of the inception-to-terminus range (L40); one source."
+m2024,92,INSIDE-DAY,Scored 2026-11-08 (other playlists found).
+m2024,93,,"Not scored (rechecked 2026-11-08, no opposing video): no 15-minute opening range; first 30 and 60 minutes frame the day (L49); one source."
+m2024,94,NDOG-DEF,
+m2024,95,ORG-CLOSE,
+m2024,96,FVG-VALID,
+m2024,97,,"Not scored (rechecked 2026-11-08, no opposing video): 10:00 news, no trade ahead, a few minutes after the initial hit (L34); one source."
+m2024,98,,"Not scored (rechecked 2026-11-08, no opposing video): NWOG half-working sequence, back below the midpoint = sidelines until the PM (L34); one source."
+m2024,99,,"Not scored (rechecked 2026-11-08, no opposing video): range-break extension = 1/4 of the previous range (L50, L51); agreeing sources, no opposing position."
+m2024,100,ATH-RULE,
+m2024,101,NFP-THU-FRI,
+m2024,102,HOLIDAY-WEEK,Scored 2026-11-08 (other playlists found).
+m2024,103,,"Not scored (rechecked 2026-11-08, no opposing video): Monday soft-open preference into last week's NWOG (L50); one source."
+m2024,104,,"Not scored (rechecked 2026-11-08, no opposing video): 09:00 hour inside one candle = wait for 10:00 (L51); one source."
+m2024,105,EXIT-STYLE,
+m2024,106,STOP-PLACE,
+m2026smc,104,FVG-ENTRY,
+m2026smc,105,FPFVG-DEF,
+m2026smc,106,SEASON-ACTIVITY,
+m2026smc,107,FVG-CARRY,
+m2026smc,108,,Not scored yet: PM reference range 02:00-11:00 vs 2023 session pools (140); one source.
+m2026smc,109,PREMARKET-RANGE,
+m2026smc,110,EXIT-STYLE,
+m2026smc,111,NEWS-WAIT,
+m2026smc,112,OPEN-RANGE-TRADE,
+m2026smc,113,ORG-CE-WINDOW,
+m2026smc,114,LIQ-LOCATION,
+m2026smc,115,,Not scored yet: inefficiency on the buy side of the curve preferred over the right-side FVG (142); one source.
+m2026smc,116,,"Not scored yet: pre-market IFVG as a holding pattern, no fade (139, 140); no matching card."
+m2026smc,117,,Not scored yet: two SIBIs joined by a VI as one array (138); one source.
+m2026smc,118,STOP-MGMT,
+m2026smc,119,,"Not scored yet: morning done if a protective low goes before the AM target (139, 140); no matching card."
+m2025,11,WICK-SELECT,
+m2025,12,IFVG-CONFIRM,
+m2025,13,,"Not scored: suspension block definitions in L07/L09/L11 are compatible (VI at both ends, body range); new array, no counter-position."
+m2025,14,OVERNIGHT-HOLD,
+m2025,15,PREMARKET-RANGE,
+m2025,16,PDA-LOOKBACK,
+m2025,17,,"Not scored: IOFED depth was decided on SMC 17 (Mase 2026-11-08: 1 tick past candle 1; partial short of CE a switch). 2025 L04, L05, L16, L54 describe the partial fill short of CE; L46 adds the OB+SIBI-in-IFVG drill as a separate entry model."
+m2025,18,UNICORN,
+m2025,19,OB-CANDLE,
+m2025,20,ATH-RULE,
+m2025,21,FVG-CARRY,
+m2025,22,VENOM-STOP,
+m2025,23,,"Not scored: one-sided (L30, L28 ignore a doji middle candle when drawing an FVG); no video for the engine default."
+m2025,24,,Not scored: London close window 10:00-13:00 ET is one forex source (L14).
+m2025,25,PREMARKET-RANGE,
+m2025,26,MACRO-GRID,
+m2025,27,,"Not scored: ""ETH must be confirmed in RTH"" is one source (L52)."
+m2025,28,,"Not scored: unfilled limit near target (L54 pride in precision vs L60 move the stop to the near-touch) is compatible, not a disagreement."
+m2025,29,,Not scored: fading toward smooth highs after a one-way week is one source (L56).
+m2025,30,OPEN-RANGE-TRADE,
+m2025,31,STOP-MGMT,
+m2025,32,STOP-PLACE,
+m2025,33,BIAS-SOURCE,
+m2025,34,PYRAMID-WHERE,
+m2025,35,AFTER-BIG-DAY,
+m2025,36,NEWS-WAIT,
+m2025,37,GAP-LIFE,
+m2025,38,MIN-ROOM,
+m2025,39,LUNCH-WINDOW,
+m2025,40,FED-SPEECH,

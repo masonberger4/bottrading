@@ -1,0 +1,85 @@
+{
+ "cycle": 13,
+ "stage": 2,
+ "table": "pdrange",
+ "plant_share": 0.5,
+ "written": "2026-12-02, before any result was seen",
+ "pass_rule": "Written before the run (review thread): the event counts as confirmed in-sample only if the once-a-day version (first half hour or pullback) is positive after costs, its longs and shorts are each positive, it beats the mirrored trade at t >= 2 (t_vs_ctrl), and it beats its placebo (day-before-yesterday's levels) at t >= 2.",
+ "hypotheses": [
+  {
+   "name": "every half hour while the situation holds",
+   "source": "previous day's low / high taken, trade back to the other side of the previous day's range (H0188 without the array)",
+   "parent": "",
+   "query": "type == 'chk'",
+   "outcome": "r_l"
+  },
+  {
+   "name": "first half hour of the day the situation holds",
+   "source": "previous day's low / high taken, trade back to the other side of the previous day's range (H0188 without the array)",
+   "parent": "",
+   "query": "type == 'chk' and first == 1",
+   "outcome": "r_l"
+  },
+  {
+   "name": "pullback to halfway after the sweep",
+   "source": "previous day's low / high taken, trade back to the other side of the previous day's range (H0188 without the array)",
+   "parent": "",
+   "query": "type == 'pb'",
+   "outcome": "r_l"
+  },
+  {
+   "name": "first half hour, longs",
+   "source": "previous day's low / high taken, trade back to the other side of the previous day's range (H0188 without the array)",
+   "parent": "H0204",
+   "query": "type == 'chk' and first == 1 and dir == 1",
+   "outcome": "r_l",
+   "needs": "first half hour of the day the situation holds"
+  },
+  {
+   "name": "first half hour, shorts",
+   "source": "previous day's low / high taken, trade back to the other side of the previous day's range (H0188 without the array)",
+   "parent": "H0204",
+   "query": "type == 'chk' and first == 1 and dir == -1",
+   "outcome": "r_l",
+   "needs": "first half hour of the day the situation holds"
+  },
+  {
+   "name": "pullback, longs",
+   "source": "previous day's low / high taken, trade back to the other side of the previous day's range (H0188 without the array)",
+   "parent": "H0205",
+   "query": "type == 'pb' and dir == 1",
+   "outcome": "r_l",
+   "needs": "pullback to halfway after the sweep"
+  },
+  {
+   "name": "pullback, shorts",
+   "source": "previous day's low / high taken, trade back to the other side of the previous day's range (H0188 without the array)",
+   "parent": "H0205",
+   "query": "type == 'pb' and dir == -1",
+   "outcome": "r_l",
+   "needs": "pullback to halfway after the sweep"
+  },
+  {
+   "name": "placebo: first half hour, day-before-yesterday's levels",
+   "source": "placebo for previous day's low / high taken, trade back to the other side of the previous day's range (H0188 without the array)",
+   "parent": "",
+   "query": "type == 'chk_pl' and first == 1",
+   "outcome": "r_l"
+  },
+  {
+   "name": "placebo: pullback, day-before-yesterday's levels",
+   "source": "placebo for previous day's low / high taken, trade back to the other side of the previous day's range (H0188 without the array)",
+   "parent": "",
+   "query": "type == 'pb_pl'",
+   "outcome": "r_l"
+  },
+  {
+   "name": "first half hour, fixed 2R instead of the liquidity target",
+   "source": "previous day's low / high taken, trade back to the other side of the previous day's range (H0188 without the array)",
+   "parent": "H0204",
+   "query": "type == 'chk' and first == 1",
+   "outcome": "r_b",
+   "needs": "first half hour of the day the situation holds"
+  }
+ ]
+}

@@ -16,6 +16,12 @@ import pytest
 
 from mentorship import backtest as B, manage as MG, strategy as S, study
 from mentorship.strategy import Params
+from dataclasses import dataclass as _oa_dc
+
+
+@_oa_dc
+class Params(Params):   # OA1029 Q92: these tests exercise other rules; the order-block narrative gate (default on) leaves them no trades
+    ob_need_narrative: bool = False
 
 from test_review_fixes import A_LOCK, A_ROWS, BASE, D0, day, history, run  # noqa: E402
 from test_entries_stops import _no_look_ahead, _syn  # noqa: E402
@@ -995,7 +1001,8 @@ def test_sb_day_and_session_stops_block_orders_and_pm_consolidation(monkeypatch)
 MD_ES = Path("data/mentorship/ES_5min_db.csv").exists() and Path("data/mentorship/NQ_5min_db.csv").exists()
 
 
-def _md_run(flat=3746.65, hi_pad=0.2, upto="11:00", **kw):
+# the hand-set prices below are 23.00 lower since the fixed-roll price files (2026-11-10): the whole back-adjusted window moved by that
+def _md_run(flat=3723.65, hi_pad=0.2, upto="11:00", **kw):
     from test_setups_models import _es, ES_BASE
     df, pa, meta = _es("2020-02-03", "2020-03-04")
     d = df.copy()
@@ -1018,10 +1025,10 @@ def test_ma_deuce_time_stop_refs_bulk_meander_and_invalidations():
     assert list(_md_run(time_stop_min=10, time_stop_ref="leg_high").exit_reason) == ["time"]         # ... the leg high was not
     assert list(_md_run(time_stop_min=10, time_stop_extras=False).exit_reason) == ["am_exit"]
     assert list(_md_run(am_bulk_t=540).exit_reason) == ["am_bulk+am_exit"]                           # X10b in Ma Deuce
-    # X8g meander: closes INSIDE the inverted FVG (below its top 3746.25, above the stop) three bars in a row
-    assert list(_md_run(flat=3745.9, meander_bars=3).exit_reason) == ["meander"]
-    assert list(_md_run(flat=3745.9, meander_bars=3, invalidations_extras=False).exit_reason) == ["am_exit"]
-    assert list(_md_run(flat=3745.9).exit_reason) == ["am_exit"]
+    # X8g meander: closes INSIDE the inverted FVG (below its top 3723.25, above the stop) three bars in a row
+    assert list(_md_run(flat=3722.9, meander_bars=3).exit_reason) == ["meander"]
+    assert list(_md_run(flat=3722.9, meander_bars=3, invalidations_extras=False).exit_reason) == ["am_exit"]
+    assert list(_md_run(flat=3722.9).exit_reason) == ["am_exit"]
 
 
 # --- two-way day / session stops between the main engine and the Silver Bullet / Ma Deuce ------------------------------
@@ -1278,3 +1285,27 @@ def test_smt_exit_against_works_without_smt_bank():
     pos, tr = _tpos(fill_i=1), _TpTr()
     TP.manage(ctx, sd, pos, tr, 5, ctx.idx[5], p, SimpleNamespace(start=0), ps, ppos)
     assert [e[3] for e in tr.exits] == ["smt_bank2"] and pos["left"] == 0                # the WHOLE position is out
+
+
+# --- caption-gap pass 2, silver_bullet#1/1: T3-london-then-ny-reposition (cc12_004 ~00:07:52) ------------------------------------
+
+def test_london_reposition():
+    """A losing sb_london long (stopped at 03:40) is not an AM session loss / fail: the AM may re-enter, and only in the HTF direction (the
+    losing London trade's, or `want`): an AM long arms, an AM short does not. A winning London trade is untouched."""
+    from mentorship.strategy import Trade
+    ts = lambda h: pd.Timestamp(f"{D0} {h}", tz=NY)
+    lon = Trade(D0, "ES", "AM", "sb_london", "long", "none", False, None, ts("03:15"), ts("03:15"), 101.7, 98.95, 108.0, None, 100)
+    lon.exits = [(ts("03:40"), 98.95, 100, "stop")]
+    win = Trade(D0, "ES", "AM", "sb_london", "long", "none", False, None, ts("03:15"), ts("03:15"), 101.7, 98.95, 108.0, None, 100)
+    win.exits = [(ts("03:40"), 108.0, 100, "t1")]
+    off, on = Params(**BASE, loss_ends_morning=True), Params(**BASE, loss_ends_morning=True, london_reposition=True)
+    assert MG.stops_from(off, [lon])[1] == {"AM": "loss_ends_morning"} and MG.stops_from(on, [lon])[1] == {}
+    assert MG.extras_blocked(SimpleNamespace(day=D0, risk_view=None), off, "AM", ts("09:50"), [lon]) is True
+    assert MG.extras_blocked(SimpleNamespace(day=D0, risk_view=None), on, "AM", ts("09:50"), [lon]) is False
+    at = ts("09:50")
+    side = MG.london_rep_side([lon], at, 1, on)
+    assert side == 1                                                  # an AM long (sign +1) arms, an AM short (sign -1) does not
+    assert [s for s in (1, -1) if side in (0, s)] == [1]
+    assert MG.london_rep_side([win], at, 1, on) == 0                  # a winner: no restriction
+    assert MG.london_rep_side([lon], at, -1, on) == -1                # the bias, when known, is the direction
+    assert Params().london_reposition is False

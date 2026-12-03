@@ -27,7 +27,7 @@ from datetime import date, timedelta
 import numpy as np
 import pandas as pd
 
-from claude_hf.daytypes import events
+from mentorship.calendar import events
 from . import calendar as CAL
 from . import levels as L
 
@@ -65,7 +65,7 @@ def day_range(fr, eth: dict | None, p) -> float:
     """One session's range on the p.adr_basis ("rth" = the 09:30-16:00 frame; "eth" = the full session from the
     evening reopen when ctx.eth has it, else RTH)."""
     d = fr.index[0].date()
-    if p.adr_basis == "eth" and eth and d in eth:
+    if p.adr_basis == "eth" and eth and d in eth and p.n8_use_overnight:      # (caption-gap N8-overnight-not-precursor cc10_009 ~00:00:55: n8_use_overnight False = RTH ranges for the day classifications)
         return float(eth[d][1] - eth[d][2])
     return float(fr.high.max() - fr.low.min())
 
@@ -141,7 +141,9 @@ def candle_patterns(hist, p, eth: dict | None = None) -> dict:
     out = dict(inside_day=False, outside=None, nr3=False, nr7=False, inside_body=False, inside_week=False)
     if len(hist) >= 2:
         o, h, l, c = _ohlc(hist[-2:])
-        out["inside_day"] = bool(h[1] < h[0] and l[1] > l[0])
+        how = getattr(p, "inside_day_def", "wick")                 # INSIDE-DAY card (A wicks default; B bodies; C body inside the range)
+        b0_, b1_ = (min(o[0], c[0]), max(o[0], c[0])), (min(o[1], c[1]), max(o[1], c[1]))
+        out["inside_day"] = bool(b1_[0] > b0_[0] and b1_[1] < b0_[1]) if how == "body" else             bool(b1_[0] > l[0] and b1_[1] < h[0]) if how == "body_in_range" else bool(h[1] < h[0] and l[1] > l[0])
         if h[1] > h[0] and l[1] < l[0]:
             out["outside"] = "down" if c[1] < o[1] else "up"
             out["out_hi"], out["out_lo"] = float(h[1]), float(l[1])
@@ -252,6 +254,12 @@ def plan(ctx, hist, p, week: dict | None = None, eve: tuple | None = None, dt: s
     _consol_rules(P, ctx, d, p, hist, eth, a5)
     _regime_rules(P, d, p, hist, eth)
     _misc_rules(P, ctx, d, p, hist, eth, a5)
+    from . import dwc1 as _D1
+    _D1.plan_rules(P, ctx, d, p, hist, eth, a5, dt)          # caption-gap pass day_week_context#1/3
+    from . import dwc2 as _D2
+    _D2.plan_rules(P, ctx, d, p, hist, eth, a5, dt)          # caption-gap pass day_week_context#2/3
+    from . import dwc3 as _D3
+    _D3.plan_rules(P, ctx, d, p, hist, eth, a5, dt)          # caption-gap pass day_week_context#3/3
     return P
 
 
@@ -259,7 +267,7 @@ def plan(ctx, hist, p, week: dict | None = None, eve: tuple | None = None, dt: s
 
 def _calendar_tags(d: date, p, ctx=None) -> set:
     t = set()
-    if CAL.is_holiday_eve(d, p.holiday_eve_bank):
+    if CAL.holiday_eve(d, p.holiday_eve_cases, p.holiday_eve_bank):          # (caption-gap DS2-holiday-eve-friday-before-tue-holiday: holiday_eve_cases "ab" adds the Friday before a Mon / Tue holiday)
         t.add("holiday_eve")
     if CAL.is_post_holiday(d):
         t.add("post_holiday")
@@ -293,7 +301,7 @@ def _calendar_rules(P: DayPlan, d: date, p, hist, ctx, a5) -> None:
     tg = P.tags
     if p.skip_holiday_eve and "holiday_eve" in tg:                          # N7.1 (cc08_006 ~5:06; cc10_008 ~6:54)
         P.block(None, "holiday_eve")
-    if p.skip_post_holiday_am and "post_holiday" in tg:                     # N7.2 (090 ~8:00)
+    if p.skip_post_holiday_am and "post_holiday" in tg and p.post_holiday_am != "symmetry":      # N7.2 (090 ~8:00); caption-gap N7-post-holiday-am-symmetry: "symmetry" releases it once ES / NQ agree (dwc1.gate)
         P.block(NY_MORNING if p.post_holiday_pre_open else NY_AM, "post_holiday_am")   # [our interpretation] the NY AM family
                                                                             # only (post_holiday_pre_open adds the 07:00-08:30 pre-open
                                                                             # windows); London is not "the morning"
@@ -473,6 +481,8 @@ def _week_rules(P: DayPlan, ctx, d: date, p, hist, eth, a5, week: dict) -> None:
         P.info["week_left"] = left
         if left <= 0:
             P.block(None, "week_cap")
+    if p.late_week_flat and week.get("flat_done"):
+        P.block(None, "week_flat_done")                # caption-gap new-late-week-close-flat: the week was closed flat by a recovery re-entry
     # X15d: the weekly objective already delivered by the completed sessions -> done for the week
     if p.week_done_on_draw != "off":
         done = objective_delivered(ctx, hist, d, p, eth, None)
@@ -541,15 +551,17 @@ def _friday_rules(P: DayPlan, ctx, d: date, p, hist, eth, a5) -> None:
 
 # --- Monday family (N10.2, D20, B16) -----------------------------------------------------------------------------
 
-def _nfp_fomc_week(d: date) -> bool:
-    return CAL.nfp_date(d) is not None or any("fomc" in events(x) for x in CAL.week_dates(d))
+def _nfp_fomc_week(d: date, p=None) -> bool:
+    from . import dwc1 as _D1                        # (caption-gap D20-landmine-week-monday 064 ~00:10:18: landmine_min releases Tue-Fri exempt Monday too)
+    return (CAL.nfp_date(d) is not None or any("fomc" in events(x) for x in CAL.week_dates(d))
+            or (p is not None and _D1.landmine_exempt(d, p)))
 
 
 def _monday_rules(P: DayPlan, ctx, d: date, p, hist, eth, a5) -> None:
     tg = P.tags
     monday_like = CAL.is_week_start(d)                  # Monday, or Tuesday after a Monday holiday (cc09_008 ~55:24)
     if monday_like and p.monday_mode != "trade":
-        if _nfp_fomc_week(d):
+        if _nfp_fomc_week(d, p):
             tg.add("monday_exempt")                      # Monday of an NFP / FOMC week is always a trading day (100; 101)
         else:
             tg.add("monday_rule")
@@ -559,7 +571,8 @@ def _monday_rules(P: DayPlan, ctx, d: date, p, hist, eth, a5) -> None:
                 P.block(MORNING | {"LUNCH"}, "monday_pm_only")
             elif p.monday_mode == "obvious":
                 P.info["monday_obvious"] = True           # evaluated at 09:30 (the htf row): gate()
-    if monday_like and p.monday_small_range and not _nfp_fomc_week(d):
+            # monday_mode "big_into_array" (caption-gap N10-monday-weekly-extreme): decided in dwc2.plan_rules / gate
+    if monday_like and p.monday_small_range and not _nfp_fomc_week(d, p):
         P.info["monday_small"] = True
     # N10.2 / cc12_003: "let Monday go" - Tuesday off Monday's extreme, Wednesday off Tuesday's
     if (p.tue_off_monday != "off" and d.weekday() in (1, 2) and hist
@@ -860,7 +873,16 @@ def london_adr_hit(ctx, p, i: int) -> bool:
         return False
     w = p.london_adr_win
     r = _run(ctx, "london", i, w[0], w[1])
-    return bool(r is not None and (r[0] - r[1]) >= p.london_adr_skip * a)
+    hit_ = bool(r is not None and (r[0] - r[1]) >= p.london_adr_skip * a)
+    if hit_ and p.adr_news_exempt and any(x >= 600 for x in CAL.release_times(ctx.day)):     # caption-gap DS2-adr-filled-news-extends (cc09_007 ~00:18:32): a 10:00 / 14:00 release after the open extends the range - no ADR skip
+        P_ = getattr(ctx, "dplan", None)
+        if P_ is not None:
+            P_.info["adr_filled_news"] = True
+            P_.tags.add("adr_filled_news")
+        from . import dwc2 as _D2
+        _D2.hit("adr_news_exempt")
+        return False
+    return hit_
 
 
 def macro_failed(ctx, p, session: str, i: int, t: int) -> bool:
@@ -944,7 +966,8 @@ def gate(ctx, p, session: str, i: int, t: int, trades=()) -> str | None:
         if ed is not None and ed["done"]:
             return "x_dw_pre_draw"
     # N8.4 a large opening range gap: sacrifice the AM (033 ~13:27)
-    if p.big_day_am_skip and session in AM_SACRIFICE and t >= 570 and getattr(ctx, "org", None) and getattr(ctx, "org_today", False):
+    if (p.big_day_am_skip and session in AM_SACRIFICE and t >= 570 and not (p.big_day_am_resume and t >= p.big_day_am_resume)       # (caption-gap N8-large-org-day: big_day_am_resume)
+            and getattr(ctx, "org", None) and getattr(ctx, "org_today", False)):
         a = _adr(ctx, p)
         pc, op = ctx.org[-1]
         if a and abs(op - pc) >= p.big_day_org_frac * a:
@@ -966,7 +989,7 @@ def gate(ctx, p, session: str, i: int, t: int, trades=()) -> str | None:
         return "x_dw_macro_no_move"
     # N9.3 objective done before lunch / X10d the AM delivered the range: the PM is done
     if session in LATE:
-        if p.objective_done_skip and objective_done(ctx, i, trades):
+        if p.objective_done_skip and p.objective_done_pm == "off" and objective_done(ctx, i, trades):      # (caption-gap N9-objective-before-lunch: objective_done_pm "reversal_only" trades the counter direction instead)
             return "x_dw_objective_done"
         if p.am_range_skip_pm and am_range_done(ctx, p, i):
             return "x_dw_am_range"
@@ -974,6 +997,10 @@ def gate(ctx, p, session: str, i: int, t: int, trades=()) -> str | None:
     if p.week_done_on_draw == "skip":
         if objective_delivered(ctx, hist, d, p, getattr(ctx, "eth", None), i):
             return "x_dw_week_done"
+        if any(n.startswith("dxy_") for n in p.week_done_levels):      # coverage gap 3a (item 15, 038 ~3:57-6:08): the DXY weekly objective delivered
+            from . import cg2 as _CG2
+            if _CG2.dxy_week_delivered(ctx, d, i, p):
+                return "x_dw_week_done_dxy"
     # D20 Monday small range: the small range is made
     if P.info.get("monday_small") and p.monday_small_range:
         a = _adr(ctx, p)
@@ -1007,10 +1034,22 @@ def gate(ctx, p, session: str, i: int, t: int, trades=()) -> str | None:
         if not partners_in_step(ctx, i):
             return "x_dw_post_holiday_sync"
     # M14.3 TGIF timing windows
-    if "tgif" in str(getattr(ctx, "day_tags", "")) and p.tgif_timing and d.weekday() == 4:
+    if "tgif" in str(getattr(ctx, "day_tags", "")) and p.tgif_timing and d.weekday() == 4 and not _tgif_window_governs(p):      # (caption-gap M14-tgif-am-timing: an active tgif_window replaces the tgif_timing windows)
         if not any(a <= t < b for a, b in p.tgif_timing):
             return "x_dw_tgif_timing"
     # N8.1 / N8.6 consolidation / seek-and-destroy handled via scalp_now (no gate)
+    from . import dwc1 as _D1                        # caption-gap pass day_week_context#1/3
+    why_ = _D1.gate(ctx, p, session, i, t, trades)
+    if why_ is not None:
+        return why_
+    from . import dwc2 as _D2                        # caption-gap pass day_week_context#2/3
+    why_ = _D2.gate(ctx, p, session, i, t, trades)
+    if why_ is not None:
+        return why_
+    from . import dwc3 as _D3                        # caption-gap pass day_week_context#3/3
+    why_ = _D3.gate(ctx, p, session, i, t, trades)
+    if why_ is not None:
+        return why_
     from . import bias_day as _BD                    # bias_htf: objective met, neutral gates, chop, intermarket, NWOG regime ...
     return _BD.gate(ctx, p, session, i, t)
 
@@ -1242,7 +1281,12 @@ def side_ok(ctx, p, sign: int, session: str, i: int) -> str | None:
         up = bool(dh is not None and dh[0] > hh)
         dn = bool(dh is not None and dh[1] < ll)
         if up != dn and sign != (1 if up else -1):
-            return "x_dw_thu_fri_break"
+            from . import dwc2 as _D2                # caption-gap N10-mon-wed-range-break: mw_break_bias counts only the weekly-bias side's break
+            if not p.mw_break_bias or _D2.weekly_bias(ctx, getattr(ctx, "hist", []), d, p) == (1 if up else -1):
+                if p.mw_break_bias:
+                    _D2.hit("mw_break_bias")
+                return "x_dw_thu_fri_break"
+            _D2.hit("mw_break_against_bias")
     # T14 Tuesday of a bullish / bearish week: the week's extreme forms on Tuesday (switch built from study_week)
     if p.tue_week_extreme == "side" and d.weekday() == 1:
         row = getattr(ctx, "bias_row", None)
@@ -1254,6 +1298,46 @@ def side_ok(ctx, p, sign: int, session: str, i: int) -> str | None:
             if b and sign != b:
                 return "x_dw_tue_week_extreme"
     # N8.6 seek & destroy context required for no_hold is a scalp rule (see scalp_now); nothing here
+    from . import dwc1 as _D1                        # caption-gap pass day_week_context#1/3
+    why_ = _D1.side_ok(ctx, p, sign, session, i)
+    if why_ is not None:
+        return why_
+    from . import dwc2 as _D2                        # caption-gap pass day_week_context#2/3
+    why_ = _D2.side_ok(ctx, p, sign, session, i)
+    if why_ is not None:
+        return why_
+    from . import dwc3 as _D3                        # caption-gap pass day_week_context#3/3
+    why_ = _D3.side_ok(ctx, p, sign, session, i)
+    if why_ is not None:
+        return why_
+    from . import bh1e as _B1                        # caption-gap pass bias_htf#1/7
+    why_ = _B1.side_ok(ctx, p, sign, session, i)
+    if why_ is not None:
+        return why_
+    from . import bh2e as _B2                        # caption-gap pass bias_htf#2/7
+    why_ = _B2.side_ok(ctx, p, sign, session, i)
+    if why_ is not None:
+        return why_
+    from . import bh3e as _B3                        # caption-gap pass bias_htf#3/7
+    why_ = _B3.side_ok(ctx, p, sign, session, i)
+    if why_ is not None:
+        return why_
+    from . import bh4e as _B4                        # caption-gap pass bias_htf#4/7
+    why_ = _B4.side_ok(ctx, p, sign, session, i)
+    if why_ is not None:
+        return why_
+    from . import bh5e as _B5                        # caption-gap pass bias_htf#5/7
+    why_ = _B5.side_ok(ctx, p, sign, session, i)
+    if why_ is not None:
+        return why_
+    from . import bh6e as _B6                        # caption-gap pass bias_htf#6/7
+    why_ = _B6.side_ok(ctx, p, sign, session, i)
+    if why_ is not None:
+        return why_
+    from . import bh7e as _B7                        # caption-gap pass bias_htf#7/7
+    why_ = _B7.side_ok(ctx, p, sign, session, i)
+    if why_ is not None:
+        return why_
     from . import bias_day as _BD                    # bias_htf: the bias side (all engines), weekly open, judas, filters ...
     return _BD.side_ok(ctx, p, sign, session, i)
 
@@ -1279,11 +1363,51 @@ def order_ok(ctx, sd, o: dict, session: str, i: int, p) -> str | None:
             taken = bool(dh is not None and (dh[0] > hi if sd.sign < 0 else dh[1] < lo))
             if not taken:
                 return "x_dw_tgif_week_sweep"
+    from . import dwc1 as _D1                        # caption-gap pass day_week_context#1/3
+    why_ = _D1.order_ok(ctx, sd, o, session, i, p)
+    if why_ is not None:
+        return why_
+    from . import dwc2 as _D2                        # caption-gap pass day_week_context#2/3
+    why_ = _D2.order_ok(ctx, sd, o, session, i, p)
+    if why_ is not None:
+        return why_
+    from . import dwc3 as _D3                        # caption-gap pass day_week_context#3/3
+    why_ = _D3.order_ok(ctx, sd, o, session, i, p)
+    if why_ is not None:
+        return why_
+    from . import bh1e as _B1                        # caption-gap pass bias_htf#1/7
+    why_ = _B1.order_ok(ctx, sd, o, session, i, p)
+    if why_ is not None:
+        return why_
+    from . import bh2e as _B2                        # caption-gap pass bias_htf#2/7
+    why_ = _B2.order_ok(ctx, sd, o, session, i, p)
+    if why_ is not None:
+        return why_
+    from . import bh3e as _B3                        # caption-gap pass bias_htf#3/7
+    why_ = _B3.order_ok(ctx, sd, o, session, i, p)
+    if why_ is not None:
+        return why_
+    from . import bh4e as _B4                        # caption-gap pass bias_htf#4/7
+    why_ = _B4.order_ok(ctx, sd, o, session, i, p)
+    if why_ is not None:
+        return why_
+    from . import bh5e as _B5                        # caption-gap pass bias_htf#5/7
+    why_ = _B5.order_ok(ctx, sd, o, session, i, p)
+    if why_ is not None:
+        return why_
+    from . import bh6e as _B6                        # caption-gap pass bias_htf#6/7
+    why_ = _B6.order_ok(ctx, sd, o, session, i, p)
+    if why_ is not None:
+        return why_
+    from . import bh7e as _B7                        # caption-gap pass bias_htf#7/7
+    why_ = _B7.order_ok(ctx, sd, o, session, i, p)
+    if why_ is not None:
+        return why_
     from . import bias_day as _BD                    # bias_htf: mwd_nest, mmbm_zone, 50/50 and the order tags
     return _BD.order_ok(ctx, sd, o, session, i, p)
 
 
-def scalp_now(ctx, p, session: str, i: int | None = None) -> str:
+def scalp_now(ctx, p, session: str, i: int | None = None, sign: int = 0) -> str:
     """The day-context reason an order of `session` is a scalp (one exit min(+5, T1), no adds), else "": the
     DayPlan's static scalp flags (inside week, low-volatility day, consolidation day, Friday objective met) and
     the dynamic seek-and-destroy no-hold (N8.6: both sides of yesterday's range run today)."""
@@ -1297,6 +1421,30 @@ def scalp_now(ctx, p, session: str, i: int | None = None) -> str:
         if (not p.sd_context_required) or P.info.get("sd_week"):
             if seek_destroy(ctx, i):
                 return "sd_no_hold"
+    from . import dwc1 as _D1                        # caption-gap pass day_week_context#1/3
+    why_ = _D1.scalp_now(ctx, p, session, i)
+    if why_:
+        return why_
+    from . import bh1e as _B1                        # caption-gap pass bias_htf#1/7
+    why_ = _B1.scalp_now(ctx, p, session, i, sign)
+    if why_:
+        return why_
+    from . import bh2e as _B2                        # caption-gap pass bias_htf#2/7
+    why_ = _B2.scalp_now(ctx, p, session, i, sign)
+    if why_:
+        return why_
+    from . import bh3e as _B3                        # caption-gap pass bias_htf#3/7
+    why_ = _B3.scalp_now(ctx, p, session, i, sign)
+    if why_:
+        return why_
+    from . import bh4e as _B4                        # caption-gap pass bias_htf#4/7
+    why_ = _B4.scalp_now(ctx, p, session, i, sign)
+    if why_:
+        return why_
+    from . import cg2 as _CG2                        # coverage gap 2: the symmetrical-market gate (a crack = a scalp)
+    why_ = _CG2.scalp_now(ctx, p, session, i, sign)
+    if why_:
+        return why_
     from . import bias_day as _BD                    # bias_htf: neutral bias / no narrative / chop / consolidation-week scalps
     return _BD.scalp_now(ctx, p, session, i)
 
@@ -1346,6 +1494,12 @@ def day_risk(ctx, p, lvt: list | None = None) -> float:
         m *= p.roll_risk
         if lvt is not None:
             lvt.append("size_roll_week")
+    from . import dwc1 as _D1
+    m *= _D1.size_mult(ctx, p, lvt)                 # caption-gap pass day_week_context#1/3: August light, holiday weeks, season_quality "size"
+    from . import dwc2 as _D2
+    m *= _D2.size_mult(ctx, p, lvt)                 # caption-gap pass day_week_context#2/3: the Monday into an array is half size
+    from . import dwc3 as _D3
+    m *= _D3.size_mult(ctx, p, lvt)                 # caption-gap pass day_week_context#3/3: the low-magnitude months (May-October)
     return m
 
 
@@ -1353,20 +1507,29 @@ def day_risk(ctx, p, lvt: list | None = None) -> float:
 # targets and pools (N10.3 pool_mon_wed, N8.5 expansion_targets)
 # --------------------------------------------------------------------------------------------------------------
 
+def _mw_pool_on(ctx, p, P) -> bool:
+    """pool_mon_wed (N10.3), or (caption-gap new-consolidation-thursday-reversal) the Thursday false-break trade: the Mon-Wed extremes are pools on a flagged Thursday."""
+    if P is None or "mw" not in P.info:
+        return False
+    return bool(p.pool_mon_wed or (p.thu_reversal_trade and ctx.day.weekday() == 3 and P.info.get("thu_rev")))
+
+
 def target_pools(ctx, sd, i: int, p) -> list:
     """pool_mon_wed (N10.3): on Thursday / Friday the week's Mon-Wed high (low) is a buy-side (sell-side) pool and
     target, from the start of the day (completed sessions, full sessions when ctx.eth has them). [(level, created)]."""
     P = getattr(ctx, "dplan", None)
-    if not p.pool_mon_wed or P is None or "mw" not in P.info:
-        return []
+    from . import dwc3 as _D3                        # caption-gap pass day_week_context#3/3: the carried weekly draw, the PM narrative's gap, the noon-reversal PM draw
+    extra = _D3.target_pools(ctx, sd, i, p)
+    if not _mw_pool_on(ctx, p, P):
+        return extra
     hh, ll = P.info["mw"]
-    return [(sd.x(hh if sd.sign > 0 else ll), ctx.start)]
+    return [(sd.x(hh if sd.sign > 0 else ll), ctx.start)] + extra
 
 
 def sell_pools(ctx, sd, i: int, p) -> dict:
     """pool_mon_wed as the sell-side pool (side space) the sweep may take."""
     P = getattr(ctx, "dplan", None)
-    if not p.pool_mon_wed or P is None or "mw" not in P.info:
+    if not _mw_pool_on(ctx, p, P):
         return {}
     hh, ll = P.info["mw"]
     return {"mon_wed": sd.x(ll if sd.sign > 0 else hh)}
@@ -1377,6 +1540,9 @@ def expansion_levels(ctx, sd, i: int, p) -> list:
     ~23:33) the day's extreme so far plus each multiple of ADR5 is an array target (side space) [our interpretation:
     measured from today's extreme at the closed bar i, the sweep extreme of the setup]."""
     P = getattr(ctx, "dplan", None)
+    if p.expansion_targets and P is not None and p.expansion_strict and P.info.get("expansion_pending") and P.info.get("adr5_prev"):
+        from . import dwc2 as _D2                    # caption-gap N8-expansion-day-conditions: the strict day (bias + manipulation leg opposite) adds 1.5 x ADR5 from the manipulation extreme
+        return _D2.expansion_rungs(ctx, sd, i, p, P.info["adr5_prev"])
     if not p.expansion_targets or P is None or not P.info.get("expansion_due"):
         return []
     a = P.info.get("adr5_prev")
@@ -1406,6 +1572,16 @@ def _array_touch(conf, when: pd.Timestamp, price: float, want_kind: int, tfs, to
     return False
 
 
+def _tgif_array(p) -> bool:
+    from . import dwc3
+    return dwc3.tgif_array_needed(p)
+
+
+def _tgif_window_governs(p) -> bool:
+    from . import dwc3
+    return dwc3.tgif_window_governs(p)
+
+
 def tgif_context(hist, day: date, p, eth=None, conf=None) -> tuple:
     """M14 / M14.1: (side tag, blocked direction) for a Friday, else (None, None). The week's Mon-Thu range counts the
     full sessions (Sunday 18:00 on) when `eth` has them (tgif_htf_array); it must be >= 1.5 x the average of the
@@ -1423,7 +1599,7 @@ def tgif_context(hist, day: date, p, eth=None, conf=None) -> tuple:
             prior.setdefault(k, []).append(x)
     if not wk or len(prior) < 2:
         return None, None
-    use = bool(p.tgif_htf_array and eth)
+    use = bool(_tgif_array(p) and eth)
     hi, lo = _week_hl(wk, eth, use)
     avg = np.mean([(lambda a_: a_[0] - a_[1])(_week_hl(v, eth, use)) for v in prior.values()])
     c = float(wk[-1].close.iloc[-1])
@@ -1435,7 +1611,7 @@ def tgif_context(hist, day: date, p, eth=None, conf=None) -> tuple:
         tag, blk, ext, kind = "tgif_long", -1, lo, 1
     else:
         return None, None
-    if p.tgif_htf_array and conf is not None:
+    if _tgif_array(p) and conf is not None:
         # the session that made the extreme (full-session extremes when eth has them)
         best, bd = None, None
         for x in wk:
@@ -1510,7 +1686,17 @@ def stamp(ctx, trades, p) -> None:
             tr.eve_draw_px, tr.eve_draw_side, tr.eve_draw_done = ed["px"], ed["side"], ed["done"]
         if k >= 0:
             tags |= _entry_tags(ctx, p, P, d, s, k, tr)
+            from . import dwc1 as _D1
+            tags |= _D1.entry_tags(ctx, p, P, k)         # caption-gap pass day_week_context#1/3
+            from . import dwc2 as _D2
+            tags |= _D2.entry_tags(ctx, p, P, k)         # caption-gap pass day_week_context#2/3
+            from . import dwc3 as _D3
+            tags |= _D3.entry_tags(ctx, p, P, k)         # caption-gap pass day_week_context#3/3
+        if P.info.get("wk_profile"):
+            tr.wk_profile = P.info["wk_profile"]
         tr.dw_tags = "|".join(sorted(tags))
+    from . import dwc3 as _D3
+    _D3.stamp(ctx, trades, p)                        # caption-gap pass day_week_context#3/3: cl_fail
 
 
 def entry_array_tf(ctx, tr, p, k: int) -> str:

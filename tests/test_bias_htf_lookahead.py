@@ -14,6 +14,12 @@ import pytest
 
 from mentorship import backtest as B, study
 from mentorship.strategy import Params
+from dataclasses import dataclass as _oa_dc
+
+
+@_oa_dc
+class Params(Params):   # OA1029 Q92: these tests exercise other rules; the order-block narrative gate (default on) leaves them no trades
+    ob_need_narrative: bool = False
 
 from test_entries_stops import _no_look_ahead  # noqa: F401,E402  (shared helper; used through _check)
 
@@ -29,7 +35,8 @@ WIN = {
                                                        # of a scheduled release AND a full setup): 1 trade in the second, none in the common windows
 # Selective switches whose default-window run has no trade (the full-suite run after setups_models#7/7 found them): the test pins what it needs to
 # trade - PINS (extra Params the switch needs to be reachable at all; not a change of any default) and SEL_WIN (single months where the narrow switch fires).
-PINS = {"M12-setup-selection-order": dict(htf_bias="react"),                    # turtle_soup="cc_limit" needs a bias side (ctx.cur_bias); SM_POST has draw_lock off
+PINS = {"B6-iof-checklist-extended": dict(bias_neutral="both"),                  # caption-gap bias_htf#3/7: the score bias is neutral on most sessions; bias_neutral="skip" would leave no trade
+        "M12-setup-selection-order": dict(htf_bias="react"),                    # turtle_soup="cc_limit" needs a bias side (ctx.cur_bias); SM_POST has draw_lock off
         "OT-one-state-tool-pairing_expansion_ob": dict(htf_bias="react"),       # the expansion state needs the bias side
         "M13-pattern1-full-sequence-ote-fvg": dict(ote_need_s=False)}           # ote_need_s + the FVG overlap together leave no order in these windows; the overlap rule alone is checked
 SEL_WIN = {"OT-one-state-tool-pairing_expansion_ob": [("2023-09-01", "2023-10-01"), ("2024-10-01", "2024-10-16")],
@@ -39,7 +46,19 @@ SEL_WIN = {"OT-one-state-tool-pairing_expansion_ob": [("2023-09-01", "2023-10-01
 # No trade in 7 years of quarterly windows even with the enabling switches: the check runs on the surrogate (the same state / trigger code computed without the filter).
 ZERO_OK = {"OT-one-state-tool-pairing_retracement_void": dict(pairing="all", state_tag=True),
            "OT-one-state-tool-pairing_consolidation_eq": dict(pairing="all", state_tag=True),
-           "M13-ote-needs-bias-trigger-structure": dict(ote_need_trigger=False)}
+           "M13-ote-needs-bias-trigger-structure": dict(ote_need_trigger=False),
+           "DS2-monday-ideal-day_tue_wed": dict(days_mode="mon_wed"),     # (card defaults: no Tue / Wed trade in the windows; the sibling mode runs the same days_mode gate)
+           # caption-gap bias_htf#1/7: these gates leave no trade in the 2024 windows (the 15m / 60m order-flow state and the three-step minimum criteria reject nearly everything); the surrogate runs the
+           # sibling code on the same 60m / 15m bars without the filter (bellwether_tf: swing breaks of tf_bars; bisi60_draw: the 60m FVG helpers); tests/test_caption_gap_bh1g.py checks the real paths with junk future bars
+           # caption-gap bias_htf#2/7: a trade above the CE of the session's latest 15m FVG cancels nearly every lock on the 2023-24 windows; the surrogate keeps the 60m wick-CE cancel (tests/test_caption_gap_bh2c.py checks the 15m path)
+           "A23-intraday-close-line-in-sand_15m": dict(sibi15_ce_cancel=False, wick_ce_60m=True),
+           "BH-B6-intraday-iof_15": dict(iof_tf=0, bellwether_tf=15, htf_bias="combo"),
+           "BH-B6-intraday-iof_60": dict(iof_tf=0, bellwether_tf=60, htf_bias="combo"),
+           "BH-B4-HTF-bias-minimum-criteria": dict(min_criteria=False, bisi60_draw=True, htf_bias="combo"),
+           # coverage gap 3c: sick_sister trades only the index with the fewest broken references, in the deep discount: no trade in these windows; the surrogate runs the base engine (the sick count has its own
+           # cut test in tests/test_coverage_gap3.py: sick_refs_053 and the ES full-vs-truncated run)
+           "CG3c-sick_sister_old": dict(sick_sister=False), "CG3c-sick_sister_new": dict(sick_sister=False),
+           "CG3c-sick_sister_new_nwog_regime": dict(sick_sister=False), "CG3c-sick_sister_new_anyday": dict(sick_sister=False)}
 RARE = ("B9_objective_neutral", "T13-judas-news-driver_require")
 LONG_HISTORY = ("wpr", "qshift", "mwd", "B22", "B20.3", "B10")
 LA_COLS = ["entry_time", "entry", "stop", "t1", "side", "day_tags", "dw_tags"]
@@ -51,9 +70,10 @@ def _variants():
 
 
 def _params(name, **extra):
-    kw = dict(study.DECISIONS[name])
+    kw = dict(es_pt=1.0, lot=1, max_notional=1e12, cost_per_share=0.1, leg_pd=0, min_draw_pts=0)
+    kw.update(study.DECISIONS[name])          # (a variant may set one of the base keys, e.g. the MIN-ROOM card's min_draw_pts)
     kw.update(extra)
-    return Params(es_pt=1.0, lot=1, max_notional=1e12, cost_per_share=0.1, leg_pd=0, min_draw_pts=0, **kw)
+    return Params(**kw)
 
 
 _CACHE = {}

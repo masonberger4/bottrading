@@ -1,0 +1,1017 @@
+conflict,pos,lecture,quote,ts
+MONDAY,A,M2023:018,Mon Jan 30 2023 (no-news day) ES long 09:21-09:28 (his own fill),
+MONDAY,A,M2023:069,Monday opened below Friday's RTH close ... he shorted the 10:00-11:00 window,
+MONDAY,A,TE:te43,NQ Premarket Short Live Execution (Monday 2024-05-13),
+MONDAY,A,TE:te47,"June 24, 2024 NQ Turtle Soup Short (Monday, AM session)",
+MONDAY,A,L2025:L01,"live NQ, Mon 2025-11-24: maps the 09:30 run up through four stated targets",
+MONDAY,A,L2025:L82,"series intro + first worked trade, Mon 2025-01-06",
+MONDAY,A,SMC2026:050,"Monday short from a daily volume imbalance, partials on daily octants",
+MONDAY,B,M2023:065,New students don't trade Mondays; study them (filters.md),~4:12
+MONDAY,B,M2023:101,"Outside NFP and FOMC weeks he skips Monday (an accumulation day) unless the setup is obvious, or trades only the Monday PM (filters.md)",~30:53
+MONDAY,B,CC:cc12_003,"He usually ""lets Monday go"" (filters.md)",~15:40
+MONDAY,B,M2024:L06,"Mondays in general: ICT usually not interested, EXCEPT Mondays of NFP week (trades every one of those)",~24:00
+MONDAY,B,L2025:L31,"""Strive to look for setups on Monday of NFP week."" Beginners avoid Mondays otherwise",
+MONDAY,B,SMC2026:066,"new traders ""try not to trade on Mondays ... the manipulation and accumulation part of the week,"" except NFP week (""the cleanest price action tends to be on the Monday of non-farm payroll week"")",
+CPI-WEEK,A,M2023:028,"Day before CPI: don't trade ahead of it; quiet ""high resistance"" day: small risk, bread-and-butter only, then stop (filters.md)",~3:40
+CPI-WEEK,A,M2023:029,"Day before CPI: quiet ""high resistance"" day (filters.md)","~5:22, ~1:03:57"
+CPI-WEEK,A,M2024:L06,"NO-NEWS MONDAY BEFORE BIG NEWS (CPI/PPI Tue/Wed): ... give yourself ONE chance early; if stopped, don't re-enter",
+CPI-WEEK,A,SMC2026:066,"No-news Monday before big news: ""it's a 50/50 whether or not we're going to have a nice price run.""",
+CPI-WEEK,B,TE:te60,"High-impact news (CPI/PPI) on Wed/Thu -> Mon/Tue RTH reserved/range-bound, HRLR likely; ETH (London, premarket to 09:30) more likely to trend",~2:01-5:32
+CPI-WEEK,B,SMC2026:058,"""Monday, Tuesday, and Wednesday is going to be a little bit more difficult ... after Wednesday's PM session, things should get really easy, which means it's low resistance liquidity run conditions""",
+AFTER-BIG-DAY,A,M2023:033,Large ORG or a very large prior-day range: the first 30-45 min chop; a run often starts near 11:00; the PM (13:30-16:00) is better. Sacrifice the AM,~13:27
+AFTER-BIG-DAY,B,L2025:L57,"After a very large down day, ""I teach my students to avoid the morning session"": for index futures nothing from 9:30 to 10:30",
+AFTER-BIG-DAY,B,L2025:L58,After a large down day he avoids the next morning session,
+LUNCH-WINDOW,A,M2023:015,Lunch 12:00-13:00 is usually consolidation,~29:06
+LUNCH-WINDOW,A,M2023:025,Lunch (12:00-13:00) after a morning drop runs the buy stops above the AM session's most recent high,~1:00:20
+LUNCH-WINDOW,A,M2023:056,"New York lunch, 12:00-13:00: price builds relative equal lows (retail ""support"")",~0:13:09
+LUNCH-WINDOW,B,M2023:064,Lunch: between 12:00 and 13:30 price often runs stops below the low formed before 11:00/noon,~1:45:41
+LUNCH-WINDOW,B,M2023:067,"New York lunch 12:00-13:30 (""90 minutes"")",~0:40:40
+LUNCH-WINDOW,B,M2023:068,"NY lunch 12:00-13:30: if bias points to a HTF level, expect lunch to run the opposite liquidity",~00:12:42
+LUNCH-WINDOW,C,M2024:L10,LUNCH MACRO: lunch = 11:30-13:30 ET,~30:01
+LUNCH-WINDOW,C,M2024:L12,"at 11:30, look backward ... it can last until 13:30; after 13:30 price is free to resume the morning direction",~28:00-34:00
+LUNCH-WINDOW,C,L2025:L51,11:30-1:30 New York lunch period (2 hours),
+LUNCH-WINDOW,C,SMC2026:068,"lunch 11:30-13:30; ""The setup usually forms in the first hour""",
+LUNCH-WINDOW,C,SMC2026:081,"""11:30 a.m. to 1:30 p.m. ... The setup forms in the first hour. It can deliver to target in the first hour, but generally ... hold during 12:30 to 1:30.""",
+LUNCH-WINDOW,C,SMC2026:088,"""11:30 starts the New York lunch hour technically it's a 2-hour period ... it ends at 1:30.""",
+LUNCH-WINDOW,D,SMC2026:104,"""lunch time is 11:30 to 1:30 Eastern time. But I taught that the macro can start pulling back into the range earlier. And it can happen as early as 10:30.""",
+LUNCH-TRADE,A,M2023:015,"If the move to the daily objective completes before lunch, skip it (lion's share already delivered); lunch is usually consolidation","~16:22, ~29:06"
+LUNCH-TRADE,A,M2023:046,Lunch trading is possible only if you know its rules; otherwise it is a stop run against the AM,~0:32:02
+LUNCH-TRADE,B,M2023:075,"NY lunch macro (CPI day lunch macro long): after an AM run up, expect a run on the first post-news swing low",~1:10:00
+LUNCH-TRADE,B,TE:te46,NQ 2024-06-10 lunch macro short (live execution),~0:01-10:59
+LUNCH-TRADE,B,M2024:L12,the lunch macro seeks the stops under [the first low after 10:00],~28:00-34:00
+LUNCH-TRADE,B,L2025:L57,New York lunch macro rules: when a move runs one-directionally from the open with NO short-term high taken ... set up a retracement,
+LUNCH-TRADE,B,L2025:L58,"Trade: New York lunch macro ... ""a very strong setup for my lunch macro""",
+LUNCH-TRADE,B,L2025:L51,walks the lunch macro ... the market gravitates to [the target] from 11:30,
+LUNCH-TRADE,B,SMC2026:068,"buy side taken ""during the 11:50 a.m. to 12:10 macro. That's when the algorithm will start to do its work""",
+LUNCH-TRADE,B,SMC2026:088,He shorted the IFVG that formed there [8 SD inside the first lunch hour],
+LUNCH-TRADE,B,SMC2026:104,"Evening review of a lunch-macro short; on bullish days the lunch macro often ""create[s] a new buying opportunity""",
+LUNCH-TARGET,A,M2023:046,"Lunch macro 11:50-12:10: a run starts ... toward the liquidity that protected the AM move, i.e. against the morning's profitable side",~2:03:21
+LUNCH-TARGET,A,M2023:025,"runs the buy stops above the AM session's most recent high (where shorts trailed stops), not the highest high",~1:00:20
+LUNCH-TARGET,A,M2023:064,price often runs stops below the low formed before 11:00/noon. Trailed stops in the AM get hit there,~1:45:41
+LUNCH-TARGET,B,M2023:075,"after an AM run up, expect a run on the first post-news swing low (sell stops of the 8:30 longs)",~1:10:00
+LUNCH-TARGET,B,M2024:L12,"at 11:30, look backward for the FIRST low (bullish morning) that formed AFTER 10:00 (e.g., 11:17); the lunch macro seeks the stops under it",~28:00-34:00
+LUNCH-TARGET,B,L2025:L57,"draw a vertical line at 10:00, walk right candle by candle: the FIRST (highest immediate) high that forms after 10:00 is the target",
+LUNCH-TARGET,B,L2025:L58,the high that forms after 10:00 up to the first high is the target for the lunch macro,
+LUNCH-TARGET,B,L2025:L22,"""find 10:00 in the morning and walk forward until you see a prominent swing low ... lunch macro will seek sellside formed after 10:00 a.m.""",
+LUNCH-TARGET,B,L2025:L51,"""At 10 o'clock start walking forward, where's the high that forms when you're bearish"": that high is the lunch macro target",
+LUNCH-TARGET,B,SMC2026:088,"""if you at 11:30 go to the left from there, towards 10:00, where's the first low you come to? This one."" The deeper post-10:00 low is the ""best case"", not used",
+LUNCH-TARGET,B,SMC2026:104,"""It's defined by time going back to 10:00 ... start looking back for the lows."" Bull: ""one or two short-term lows that have been trailed up""",
+LUNCH-TARGET,C,SMC2026:060,"""pulling back down into ... a 10:00 low ... lunch macro is going to target this low.""",
+LUNCH-TARGET,C,SMC2026:068,target the 10:00 low,
+LUNCH-TARGET,C,SMC2026:081,"""lunch macro low as a draw on liquidity"": lows formed at the start of the 09:50-10:10 macro (and 10:01)",
+MACRO-GRID,A,M2023:073,"Two macros are named with exact times: 09:50-10:10 and 10:50-11:10 ET. A macro gives timing only, never direction","~19:41, ~27:57"
+MACRO-GRID,A,M2023:009,Macro 09:50-10:10 drives a run to liquidity or an inefficiency,~18:24
+MACRO-GRID,A,M2023:046,Lunch macro 11:50-12:10: a run starts in that 20-minute window,~2:03:21
+MACRO-GRID,A,M2023:014,Final hour macro 15:15-15:45 (box on chart),~05:19
+MACRO-GRID,A,SMC2026:087,"""the last hour we have a 3:15, 3:45 ... And we have 2:50 3:10."" Macros are fixed times; don't invent ones like 10:40",
+MACRO-GRID,B,SMC2026:021,"""the last 10 minutes of an hour and first 10 minutes of the new hour""; ""macro gives you no direction, only the time price should become active.""",
+MACRO-GRID,B,SMC2026:039,"Macro 07:50-08:10: price hit the IFVG ""in the last minute of the macro"" then sold off",
+MACRO-GRID,B,SMC2026:045,"SIBI touched in the 07:50-08:10 macro then dropped: ""You got the right price ... But it's just simply not time."" 08:50-09:10 macro low then breakaway gap",
+MACRO-GRID,B,SMC2026:084,"evening/Asia 21:50-22:10 short ""after the evening session settles"" (time ambiguous in caption)",
+LAST-HOUR,A,M2023:014,Final hour macro 15:15-15:45 ... bulk of volume is done by 16:00,~05:19-05:56
+LAST-HOUR,A,M2023:030,Last-hour macro 15:15-15:45 ... Flat by the 16:00 candle,~20:06
+LAST-HOUR,A,M2023:027,"""Before 10 minutes to 4"": hard cutoff 15:50 (the 15:45-15:50 macro can extend)",~40:10
+LAST-HOUR,B,M2023:022,"15:00-16:00 has three macros. Usually two occur, and at least one always does",~3:16:42
+LAST-HOUR,B,M2023:069,the 15:45 market-on-close run delivers the HTF target,~19:52
+LAST-HOUR,B,M2023:075,"chart label ""2:50 To 3:10 Macro""",~1:45:00
+LAST-HOUR,B,TE:te25,MOC macro: price spools higher/lower between ~15:50 and ~15:57; last minutes retrace,~0:57-2:35
+LAST-HOUR,B,M2024:L11,"hold till ~15:15, which starts the last-hour macros (four macros in 15:00-16:00)",~58:01
+LAST-HOUR,B,M2024:L12,"hold to at least 15:15 ... 15:15-15:45 macro; 15:45-16:00 = market on close (15 min, not 10)","~34:00, ~42:00"
+LAST-HOUR,B,SMC2026:023,"""the 2:50 to 3:10 macro for final hour"", then 3:15 through 3:45, then last 10 minutes = market on close (MOC) ""supercharge""",
+LAST-HOUR,B,SMC2026:087,"""Notice the time it's happening at 3:30. It's algorithmic. Sweet spot between 3:15 and 3:45's macro.""",
+LONDON-MACRO,A,L2025:L80,"London macro at 3:30 (forex sweet spot 3:30; he calls it ""exactly 3:30""; a 3:29 reaction is seen in GBPUSD)",
+PYRAMID-WHERE,A,M2023:022,stop adding once price passes the 25% line of the displacement leg (execution D5),~49:26
+PYRAMID-WHERE,A,M2023:025,no pyramiding past halfway of the discount half (execution D5),~47:56
+PYRAMID-WHERE,A,M2023:092,no adds below EQ of the implied dealing range (execution D5),~1:15:24
+PYRAMID-WHERE,A,M2023:045,no adds above EQ of the anticipated range near target (execution D5),~1:51:09
+PYRAMID-WHERE,A,M2023:058,adds only while not yet in premium (execution D5),~43:12
+PYRAMID-WHERE,A,M2023:060,shorts only above EQ of the leg (execution D5),~1:23:00
+PYRAMID-WHERE,A,M2023:006,No adds after partials have been taken (execution D4),~53:53
+PYRAMID-WHERE,A,SMC2026:023,"""if I'm long it needs to be at consequent encroachment or equilibrium of the range that you're trading in or lower ... once it goes beyond equilibrium, I'm not permitted to add more.""",
+PYRAMID-WHERE,B,SMC2026:043,pyramid in drawdown (to wick/VI low) (B1 digest #3),
+PYRAMID-WHERE,B,SMC2026:108,"""if we're going to get above it ... treat it as inversion. So, accumulated that, added to it, added to it.""",
+PYRAMID-WHERE,C,SMC2026:099,"""because I've already fortified a new long down here, I don't want to add to it here because then it would raise my average price""",
+PYRAMID-WHERE,C,SMC2026:098,"""If this would have been say another 20 to 30 handles lower and then we retrace ... I would have added them back.""",
+PYRAMID-SIZES,A,M2023:006,"Sizes decrease: largest first, smaller adds, never a larger add: 6,3,2,1 (execution D1)",~51:52
+PYRAMID-SIZES,A,M2023:021,"6,3,1, aggressive 6-4-2-1 (execution D1)",~20:03
+PYRAMID-SIZES,A,M2023:050,"6,3,1 (execution D1)",~50:05
+PYRAMID-SIZES,A,M2023:026,"6 at VI, 3 at next VI, 1 at wick CE (execution D1)",~1:44:04
+PYRAMID-SIZES,A,M2023:083,"5,4,3,2,1 (chart) (execution D1)",
+PYRAMID-SIZES,B,M2023:076,standard 6 + up to 4 = 10 (execution C6),~27:54
+PYRAMID-SIZES,B,M2024:L03,"SIX-AND-FOUR: 6 contracts first entry, 4 contracts pyramid",~1:50:30
+PYRAMID-SIZES,B,M2024:L07,"6 lots at IOFED, +4 at CE/upper quadrant, +5 one tick below CE",~2:28:00-2:30:00
+PYRAMID-SIZES,B,SMC2026:023,Position: 6 initial + 4 pyramid = 10,
+REENTRY,A,M2023:085,same size at the IFVG CE (execution K2),~27:21
+REENTRY,A,M2023:060,next sub-1m signal (execution K2),~1:22:30
+REENTRY,A,M2023:104,short again at the FVG bottom with stop above the high (execution K2),~45:41
+REENTRY,A,SMC2026:023,"If stopped, ""I would have went back in immediately ... the full position back on again.""",
+REENTRY,A,SMC2026:089,"""If I get stopped out and we take out that low, I'm going to look for this as an inversion fair value gap, the good long one, and then look for the same ideas""",
+REENTRY,B,M2023:070,Re-entry after a stop at half size (execution C7/K2),~38:41
+REENTRY,B,M2023:061,"After a loss: halve size, aim to win back ~50%, then step back up (execution C7)",~2:26:40
+REENTRY,B,CC:cc02_005,"2% -> 1% -> 0.5%, keep halving per loss (execution C7)",~5:20
+REENTRY,C,SMC2026:072,"""Even if this thing drops ... I can't reenter it. There has to be rules.""",
+REENTRY,C,M2024:L06,"give yourself ONE chance early; if stopped, don't re-enter",
+REENTRY,C,M2023:021,FOMC: don't re-enter if stopped (execution K2),~43:56
+MIN-ROOM,A,M2023:024,the setup needs ~10 handles of room to the draw while aiming to take 5 (execution G1),~25:26
+MIN-ROOM,A,M2023:046,10-handle filter (execution G1),~32:40
+MIN-ROOM,A,M2023:058,~10 handles room / 5 taken (execution G1),~37:16
+MIN-ROOM,A,M2023:059,~10 handles room / 5 taken (execution G1),~10:36
+MIN-ROOM,A,M2023:060,~10 handles room / 5 taken (execution G1),~50:00
+MIN-ROOM,A,M2023:065,trade only with ~10 handles of room (aim for 5) after a release,~04:07:00
+MIN-ROOM,B,M2024:L10,"MINIMUM MOVE: NQ 10 handles (ICT prefers 15, so the setup needs ~20 handles of room); ES 5 handles","~1:14:01, ~2:26:15"
+MIN-ROOM,B,M2024:L07,Minimum range: needs ~20 handles of obvious draw so you can take 10-15; otherwise no trade,~3:10:00
+MIN-ROOM,C,L2025:L27,"""if there is a setup that I can be getting short in I afford myself at least 15 handles in the NASDAQ. If I can't get comfortably 15 handles out of it with spread considered on both sides, then I'm not going to take the trade""",
+MIN-ROOM,C,SMC2026:103,"drill: ""10 minimum, no more than 15"" handles, one micro, 1:1",
+FIXED-RR,A,M2023:054,"""framework"" = best-case delivery, not entry-to-exit (execution G1)",~0:36
+FIXED-RR,B,SMC2026:101,"""someone that's more skilled ... a one to one will allow them to be profitable ... But you have to prevent yourself from overtrading.""",
+FIXED-RR,B,SMC2026:103,enter each FVG with a stop and a 1:1 target of 10-15 MNQ handles (drill),
+STOP-MGMT,A,M2023:064,a day trade keeps its initial stop (below the 08:30 open / 08:30 wick CE) untrailed and pays itself with partials (execution F5),~1:38:44
+STOP-MGMT,A,M2023:085,never trail into or just under an FVG created right after an MSS; trailing too soon is the main error (execution F4),"~19:59, ~26:46"
+STOP-MGMT,A,M2023:029,Don't trail early: a new FVG may be revisited (execution F4),~43:40
+STOP-MGMT,A,SMC2026:099,"""my stop will rest here"" fixed stop (B6 digest #53)",
+STOP-MGMT,B,SMC2026:110,"""bearishness should remain intact as long as we're below the midpoint ... of this wick ... A run into this and above would collapse my position. I would not let the stop loss at that high b[e challenged]""",
+STOP-MGMT,B,TE:te43,"stop just above the CE of the raid wick, later moved above the iFVG",
+STOP-MGMT,B,TE:te51,Rolls the stop above the CE of the raid wick,
+SMT-USE,A,M2023:031,"Index SMT: a qualifier only, useless without time of day and a draw (bias.md B51)",~0:44:53
+SMT-USE,A,M2023:065,"Index SMT qualifier: ""line on the chart"" (bias.md B51)","~03:08, ~05:04"
+SMT-USE,A,M2023:090,"SMT both ways at once with no bias = do not trade; with a bias, a crack at a key level is tradable (bias.md B52)",~41:00-43:00
+SMT-USE,A,SMC2026:081,"""short ... within the context and narrative of looking for lower prices because of SMT because we traded above Monday's old all-time high.""",
+SMT-USE,B,M2024:L05,"SMT: if long and NQ makes a higher high but ES doesn't, take a partial (more valid); Dow divergence alone, caution only, not a full close",~1:41:00-1:42:00
+SMT-USE,B,M2023:046,uses the Dow's refusal to break a low to justify 50% partials on ES/NQ shorts,
+SMT-USE,B,SMC2026:112,"""SMT divergence there. I don't want to put too much weight on that this morning because of the tone of the market.""",
+SMT-USE,C,SMC2026:098,"""ES is stronger relatively ... trust that NQ or MNQ is going to lead the market lower""; trade the weaker index",
+SMT-USE,C,SMC2026:105,"""you're looking for ideally shorting in the weakest one because ... it's going to have very little retracements against you""",
+SMT-USE,D,SMC2026:111,"""pound dollar is the sick sister. So, it's going to be lagging behind ... permit cable to find its way up and eventually get to this relative equal h[ighs]""",
+SMT-SET,A,M2023:031,Index SMT (ES/NQ/YM) (bias.md B51),~0:44:53
+SMT-SET,A,SMC2026:105,"Breadth check: all three averages confirming higher = ""still good""",
+SMT-SET,B,SMC2026:108,"""I don't like to place a whole lot of emphasis on the divergence between the Dow because there's only 30 stocks.""",
+SMT-SET,B,M2024:L05,"Dow divergence alone: caution only, not a full close; Dow not traded",~1:41:00
+ASIA,A,M2023:095,Asia moves too little to trade indices; the trading day starts at midnight NY (times.md),~20:23
+ASIA,A,CC:cc07_001,Asian scalps (20:00-00:00) are only for JPY/AUD/NZD (times.md),~30:15
+ASIA,B,M2023:052,NDOG Asian repricing scalp 18:00-21:00 toward the NDOG,~8:18
+ASIA,B,M2024:L05,"ASIA PROTOCOL (18:00 NDOG; key window 19:00-21:00 NY), ""for those who can only trade the evening"" (ICT's least favourite session)",~32:00-55:00
+ASIA,B,TE:te70,"Asian-session long from an iFVG anchored to an octant of Tuesday's RTH ORG; ""Asia: slow, subdued unless event-driven; look for easy nearby liquidity""","~0:08, ~7:44"
+ASIA,B,SMC2026:084,"Pre-open review of a short ICT took ""last night"" in the Asian session",
+BIAS-SOURCE,A,M2023:064,"weekly direction first, daily is where most analysis is done (bias.md B3)",~1:44:34
+BIAS-SOURCE,A,M2023:084,weekly direction first (bias.md B3),~0:18
+BIAS-SOURCE,A,M2023:095,intraday dips in a bullish week are buys (bias.md B3),~12:52
+BIAS-SOURCE,A,M2023:075,weekly direction first (bias.md B3),~31:00
+BIAS-SOURCE,A,M2023:065,weekend work: weekly then daily (bias.md B3),~46:30
+BIAS-SOURCE,B,SMC2026:101,"""If we open up higher at 9:30 than where we settled at 4:14 p.m. Eastern time previous day, that sets the bias bearish. We only want to look for shorts.""",
+BIAS-SOURCE,B,SMC2026:054,"Gap up above settlement = ""start the session off looking for shorts. It's just that simple."" It ""doesn't require a whole lot of thought process.""",
+BIAS-SOURCE,B,SMC2026:107,"Discount ORG (CE above the open) = look for buy-side; premium ORG = sell-side. ""Session bias.""",
+BIAS-SOURCE,C,SMC2026:096,"""You only need three of these. And you have all the information you'll ever need to do intraday trading""",
+BIAS-SOURCE,D,SMC2026:034,draw = nearest higher-timeframe pool (path of least resistance) in the primary trend,
+ATH-RULE,A,L2025:L23,"""try to avoid trying to pick the top. ... once you're seasoned ... you can look for shorts, but they have to be intraday""",
+ATH-RULE,A,L2025:L27,ATH rule (shorts only intraday) (2025 digest C10),
+ATH-RULE,A,L2025:L22,Rule of the week for all-time highs: grade every recent premium and discount wick,
+CONTRACT,A,CH:ch18,Futures contract choice: trade the contract with the largest open interest,~13:27-14:43
+CONTRACT,B,SMC2026:107,"""If you're looking for something prior to that low ... you have to look at a continuous contract""; back-adjust ONLY to reveal volume imbalances, ""not to find a fair value gap""",
+CONTRACT,B,SMC2026:098,"""When we toggle it on notice what happens. It brings price back down into a range where we can use it.""",
+CONTRACT,B,SMC2026:099,"""when prices are trading at all-time highs or if they're trading at contract highs, I'm always using the continuous contract to look at highs or lows that you may not be seeing reflected in the front month.""",
+CONTRACT,C,SMC2026:105,"""you're going to cycle through continuous contract and your delivery month contract. And if I'm teaching you low hanging fruit, which one are you going to side with?"" (the nearer one)",
+NEWS-WAIT,A,M2023:065,"""CPI: never trade before or at the release ... Any high/medium-impact release: wait at least 30 min, then trade if there is a range with ~10 handles of room""",~04:07:00
+NEWS-WAIT,B,M2024:L08,NEWS DAYS (CPI/PPI/FOMC/NFP): manually intervened ... don't trade at the release; trading 15-30 minutes after (even NFP) is fine; afternoon is fine,~3:12:00-3:16:00
+NEWS-WAIT,C,SMC2026:036,"""You can't participate in this candle ... If you see someone that got filled on an 8:30 candle for CPI/PPI, guaranteed it was a demo account."" Wait one or two candles (08:30, 08:31), then around 08:32-08:33 look",
+NEWS-WAIT,D,M2023:064,"After a release, bodies in the retracement stop at the 08:30 opening price; day-trade stop below the 08:30 open / CE of the 08:30 1m wick; post-release long ~08:35","~0:55:13, ~1:38:44"
+NEWS-WAIT,D,M2023:100,Long at the 08:30 wick CE (~08:35-09:00),
+NEWS-WAIT,D,M2023:105,NFP Judas long 45-60 s after 08:30 into a 4h FVG (as a demo for students),
+NEWS-WAIT,D,M2023:050,Short at a 5m VI under a 15m bearish OB ~08:45-09:05 (claims spike),
+NEWS-WAIT,D,TE:te09,"Live long on NQ after the 8:30 employment data: sell-side raid below a low at 8:30, then breaker",
+NEWS-WAIT,D,TE:te66,Short at the intraday high where price tapped the NWOG low after 08:30 employment data,~0:02
+NEWS-WAIT,D,SMC2026:062,08:30 release as a Judas swing into a premium array; relative equal low formed at the release = high-probability target,
+NEWS-WAIT,D,SMC2026:089,"""this 8:30 high is where the economic calendar was implemented to send price lower to build in a bearish narrative. So, I'm fading that""",
+NEWS-HOLD,A,M2023:065,"CPI: never trade before or at the release. Brokers pull liquidity, fills are worst case",~04:07:00
+NEWS-HOLD,A,SMC2026:065,"""squaring positions ahead of CPI is warranted ... managing risk impeccably does not entail trading CPI and PPI numbers."" Don't hold open profit through the release",
+NEWS-HOLD,B,M2023:032,"trade pre-market 07:00-08:30, let the 08:30 release run price into your target, then stop for the day",~5:46-7:05
+NEWS-HOLD,B,TE:te58,"long at the CE of a BISI before 8:30, partial just above halfway to the target (NFP day)",~1:35-3:21
+FOMC-DAY,A,SMC2026:091,"""We got FOMC today. So protocol is you want to be trading by 10:30 or sooner. And then let the rest of the day cook until ... 2:30."" ""I'm trading with no bias today""",
+FOMC-DAY,B,M2024:L11,"FOMC: two-stage delivery: the move into 14:00, then 14:00-14:30; ~70% of the time the 14:30 move goes the OPPOSITE way and is more exaggerated; hold till ~15:15",~58:01-1:00:00
+FOMC-DAY,B,L2025:L23,"""Price trades up into the first presented fair value gap post 2 p.m.""; second stage from 2:30: ""usually there's another wave of price action that begins at 2:30""",
+FOMC-DAY,B,M2023:065,He traded NQ from ~14:25 on FOMC day (filters.md Conflict 3),
+FOMC-DAY,C,M2023:021,"Don't trade the 14:00 release. 14:00-14:45 is observation only. The 14:00 move is usually fake and the real move starts 14:25-14:30; after 14:45 ""the normal routine kicks in""","~2:40-6:18, ~5:55"
+FOMC-DAY,C,M2023:003,Don't trade the 14:00 FOMC release (filters.md),~4:02
+NFP-THU-FRI,A,M2023:003,"NFP week: trade Mon, Tue and Wed up to 11:00. No trades Wed PM, Thu or Fri (training-wheels rule) (filters.md)",~2:44
+NFP-THU-FRI,A,M2023:038,NFP week: no trades Thu/Fri (filters.md),~8:05-9:15
+NFP-THU-FRI,A,M2023:050,NFP week: no trades Thu/Fri (filters.md),~20:35
+NFP-THU-FRI,A,M2023:006,NFP Friday: no live trading; nobody trades the first hour after 08:30 (filters.md),~8:35
+NFP-THU-FRI,A,M2023:061,NFP Friday: one of his two weakest days of the month (with NFP Thursday) (filters.md),~2:49:35
+NFP-THU-FRI,A,L2025:L29,"""try to avoid trading this week after Wednesday London session going into Wednesday New York session. You want to be basically done all your trading by 7 a.m. Eastern time"" (new trader)",
+NFP-THU-FRI,A,L2025:L31,"""Strive to look for setups on Monday of NFP week."" Wednesday afternoon/Thursday hit-or-miss",
+NFP-THU-FRI,B,M2023:101,Veterans may trade NFP Thu/Fri (filters.md),~25:12-39:39
+NFP-THU-FRI,B,M2023:041,He traded NFP Thursday (Mar 9 long) (filters.md),
+NFP-THU-FRI,B,M2023:050,"NFP Thursday May 4: four shorts, +$19.9k (filters.md)",
+NFP-THU-FRI,B,M2023:089,NFP Friday NQ short 09:33 (~$15.4k) (filters.md),
+NFP-THU-FRI,B,M2023:105,NFP Friday ES long 45-60 s after 08:30 (as a demo),
+NFP-THU-FRI,B,TE:te09,"NQ Employment Number Live Execution (Thursday of NFP week, 2023-12-07)",
+NFP-THU-FRI,B,TE:te57,"Premarket NQ long, Thursday of NFP week (2026-08-06)",
+NFP-THU-FRI,B,TE:te58,NFP-day case study: long at the CE of a BISI before 8:30,
+NFP-THU-FRI,B,TE:te66,NFP Thursday - High Resistance Liquidity Run (short after 08:30 employment data),
+NFP-THU-FRI,B,TE:te67,My Model on NQ NFP Friday,
+OPEN-RANGE-TRADE,A,M2023:031,Opening range = first 30 minutes after 09:30. Watch how price delivers there and do not trade it; it can be erratic,~0:04:52
+OPEN-RANGE-TRADE,A,M2023:092,"09:30-10:00 is ""amateur hour""; wait to see what liquidity/inefficiency the first 30 min leaves before choosing a side",~1:45:24
+OPEN-RANGE-TRADE,A,M2023:067,Opening range = 9:30-10:00. Wait it out; then expect the 10:00 displacement,~0:26:00
+OPEN-RANGE-TRADE,A,M2023:073,Opening range: first 30 min after 09:30 but can be useful after 20 min,~25:00
+OPEN-RANGE-TRADE,A,M2023:029,OR 09:30-10:00: do not trade it (times.md D),~11:44
+OPEN-RANGE-TRADE,A,M2023:036,OR 09:30-10:00: do not trade it (times.md D),~0:27:30
+OPEN-RANGE-TRADE,A,M2023:042,OR 09:30-10:00: do not trade it (times.md D),~4:29
+OPEN-RANGE-TRADE,A,M2023:044,OR 09:30-10:00: do not trade it (times.md D),~0:04:54
+OPEN-RANGE-TRADE,A,M2023:090,OR 09:30-10:00: do not trade it (times.md D),~49:00
+OPEN-RANGE-TRADE,A,L2025:L77,"If premarket is ""not paying any mind"" to the levels, sit out, let the opening range finish",
+OPEN-RANGE-TRADE,B,M2024:L13,"GAP-DOWN OPEN: the ORG CE is the highest-probability target; ICT often buys right at the open if there's room to the ORG CE (""you don't even need to be right on the bias"")","~38:01, ~48:00"
+OPEN-RANGE-TRADE,B,L2025:L34,"The FVG that forms on the 1-minute chart between 9:31 and 10:00 (first presented) ... ""model taught my son Caleb""",
+OPEN-RANGE-TRADE,B,SMC2026:054,"ICT shorted at the 09:30 open ... Gap up above settlement = ""start the session off looking for shorts. It's just that simple.""",
+OPEN-RANGE-TRADE,B,SMC2026:060,At 09:30 price ran up (Judas swing) exactly into the lower quadrant of a daily suspension block = high of the day; ICT would have shorted first touch,
+OPEN-RANGE-TRADE,B,SMC2026:101,"""I'm going to only look for shorts in premium gaps in the first 30 minutes of trading. I'm going to aim for the half gap""",
+OPEN-RANGE-TRADE,B,SMC2026:107,"""If you're trading at any time during that first hour of trading, if you do not know [the half-gap level] you are absolutely guessing.""",
+FPFVG-DEF,A,L2025:L34,"The FVG that forms on the 1-minute chart between 9:31 and 10:00 (first presented). Extend it right through the day and week; it is used ""over and over and over.""",
+FPFVG-DEF,A,L2025:L77,"In the 9:30-10:00 opening range, take the first FVG formed (not one formed on the 9:30 candle itself: ""can't be the gap if it forms on the 9:30 candle, you have to wait"")",
+FPFVG-DEF,A,SMC2026:025,FPFVG uses the 09:31 middle candle (B1 digest A3),
+FPFVG-DEF,A,SMC2026:049,FPFVG uses the 09:31 middle candle (B1 digest A3),
+FPFVG-DEF,A,SMC2026:053,Short from Tuesday's FPFVG (09:31 middle candle; B1 digest A3),
+FPFVG-DEF,B,SMC2026:054,"""He can't use the 9:30 candlestick if there's a gap there like this."" The first presented FVG is the first one formed by displacement through a swing low after the open",
+FPFVG-DEF,B,SMC2026:081,"""this one here is doing something that this one and this one doesn't do ... There's a displacement right there. So, first presented fair value gap within the context and narrative""",
+FPFVG-DEF,B,SMC2026:073,"09:35 gap preferred over an earlier one ""because look how much more prominent that run is.""",
+FPFVG-DEF,C,SMC2026:104,"""if there's a buy side imbalance sell side inefficiency, it's the gap that takes precedence ... Ideally, you want to see it trade to or just above consequent encroachment"" of the wick",
+FPFVG-DEF,C,SMC2026:107,CPI-day review: wick as first-presented FVG,
+ORG-CLOSE,A,M2023:044,the prior settlement (16:15 close) = gap low; he toggles ETH/RTH to read the settlement,"~0:07:12, ~0:08:20"
+ORG-CLOSE,A,M2023:033,ES close = 16:15 settlement (levels.md ORG),~0:11:36
+ORG-CLOSE,A,M2023:043,ES close = 16:15 settlement (levels.md ORG),~11:47
+ORG-CLOSE,A,M2023:059,ES close = 16:15 settlement (levels.md ORG),~0:13:46
+ORG-CLOSE,A,M2023:060,ES close = 16:15 settlement (levels.md ORG),~30:20
+ORG-CLOSE,A,M2023:069,ES close = 16:15 settlement (levels.md ORG),~10:06
+ORG-CLOSE,A,M2023:092,ES close = 16:15 settlement (levels.md ORG),~1:55:54
+ORG-CLOSE,A,M2024:L10,OPENING RANGE GAP (ORG) = prior RTH settlement (16:15) to the 09:30 first print,~8:04
+ORG-CLOSE,A,M2024:L13,ORG: prior RTH settlement (16:15) to the 09:30 first print,~0:30
+ORG-CLOSE,A,L2025:L78,"the previous day's RTH settlement (last 1-minute candle close, 4:14 p.m. ET)",
+ORG-CLOSE,A,L2025:L77,"anchor at the 4:14 RTH close, to the 9:30 open",
+ORG-CLOSE,A,SMC2026:049,"the 09:30 candle's open to ""the last print ... on regular trading hours"" (16:14 Friday)",
+ORG-CLOSE,A,SMC2026:088,"""we opened lower than where we settled at the previous day at quarter after 4:00.""",
+ORG-CLOSE,A,SMC2026:101,"""If we open up higher at 9:30 than where we settled at 4:14 p.m. Eastern time previous day""",
+ORG-CLOSE,B,M2023:068,"ORG = gap between the previous RTH settlement (16:00/16:15 close) and the next 09:30 open; he says the ""bell"" close",~00:08:31
+ORG-CE-WINDOW,A,TE:te64,OPENING GAP RULE: half of the RTH opening range gap (CE) is reached by 10:00 in ~70% of cases; full fill then possible,~95:42-101:59
+ORG-CE-WINDOW,A,SMC2026:045,"ORG CE ""70% likely"" by 10:00 hit",
+ORG-CE-WINDOW,A,SMC2026:066,"70% to the ORG CE ""about 10:00. That's usually the statistics.""",
+ORG-CE-WINDOW,A,SMC2026:101,"""70% of the time it makes an attempt to trade to half gap""; shorts only in the first 30 minutes",
+ORG-CE-WINDOW,A,L2025:L51,"consequent encroachment (normally ""generally a 70% likelihood"" within the first 30 minutes)",
+ORG-CE-WINDOW,B,SMC2026:107,"""70% of the time ... If you're trading at any time during that first hour of trading, if you do not know [the half-gap level] you are absolutely guessing.""",
+ORG-CE-WINDOW,B,SMC2026:054,Caleb's ORG model (first hour): gap above settlement = shorts for 09:30-10:30 toward ORG CE,
+ORG-AFTER-CE,A,SMC2026:106,"""if we get to that consequent encroachment level ... and go through it, full gap closure obviously would be the next expectation, but I would expect it to then go through all the way.""",
+ORG-AFTER-CE,A,SMC2026:101,"""what happens when it takes its retracement all the way to the low of the gap and then goes through it? ... toggle negative 0.5 ... it'll give you a projection outside of that gap""",
+ORG-AFTER-CE,A,SMC2026:100,"Thursday's ORG hit CE in the first minute, then explored below the ORG low to the -0.5 SD of the gap",
+ORG-AFTER-CE,A,SMC2026:088,"ORG standard deviations ... ""Watch what happens when we do eight. There we go."" (8 SD = the daily high)",
+ORG-AFTER-CE,A,TE:te64,CE by 10:00 ... full fill then possible,~95:42
+ORG-AFTER-CE,B,SMC2026:107,"After an instant ORG CE hit: ""Done ... relax"" (B6 digest #54)",
+ORG-AFTER-CE,B,SMC2026:112,"""one candlestick shoots up and goes to that 70% likelihood of half gap ... Goes a little bit above it but fails to get to the next octant level. So, is that bullish or bearish? It's not bullish.""",
+ORG-AFTER-CE,B,SMC2026:101,"Back at the ORG CE after the target = 50/50; contrarian: target just below the CE from below, then done for the session",
+ORG-SIZE,A,M2023:033,Large ORG or a very large prior-day range: the first 30-45 min chop; a run often starts near 11:00; the PM (13:30-16:00) is better,~13:27
+ORG-SIZE,A,M2023:044,Opening range gap ... mark 25/50/75% of it (25-handle gap),~0:07:12
+ORG-SIZE,A,M2023:022,09:30 volatility seeks to reprice to the prior close; expect price to trade back into the ORG unless it acts as a breakaway gap (levels.md),~1:25:02
+ORG-SIZE,A,M2023:055,Bullish + gap up: expect a fill then higher; bearish + gap up: fill is a false run (levels.md),~17:50
+ORG-SIZE,B,L2025:L78,Over ~120 handles (extreme gap): probably keeps going in the gap direction ... 20 to 75 handles: likes the odds of trading to mid-gap (CE) ... 75 to 120 handles: gray area,
+ORG-SIZE,B,L2025:L77,"ORG over 120 handles = not likely to fill (""go back to the logic"")",
+ORG-SIZE,B,L2025:L51,"after an extreme gap lower (here ~1,100 points) price likely will NOT even trade back to consequent encroachment",
+ORG-SIZE,B,SMC2026:091,"""When we see that extreme gap like that chances are it's going to open trade up to about a quarter which would be the lower quadrant of the gap ... And then ... gap and go.""",
+ORG-SIZE,C,M2024:L04,Quadrants (0.25/0.75) on an opening gap only when it's large; < ~20 handles just eyeball the CE. NWOG same,~14:00-18:00
+ORG-SIZE,C,M2024:L05,NDOG CE: annotate if the gap > 20 handles; < 20 eyeball,"~20:00, ~32:00"
+ORG-SIZE,C,M2024:L11,no CE marked [on the NWOG] because it is under 20 handles,
+GAP-LIFE,A,M2023:050,Keep at least 4-5 most recent; maximum = every NWOG in the last 60 days; never discard after a fill (levels.md),~16:01
+GAP-LIFE,A,M2023:051,Keep at least 4-5 most recent; maximum = every NWOG in the last 60 days (levels.md),~18:00
+GAP-LIFE,A,M2023:039,Never discard after a fill; old NWOGs stay magnets for weeks/months (levels.md),~5:26
+GAP-LIFE,A,M2023:037,old NWOGs stay magnets for weeks/months (levels.md),~22:17
+GAP-LIFE,A,M2024:L03,NWOG kept 5 weeks here ... ICT also says they work 6-9 months,
+GAP-LIFE,B,M2024:L03,NWOG kept 5 weeks here vs rulebook 60 trading days,
+GAP-LIFE,B,M2024:L08,keep NWOGs (5 weeks) and NDOGs (5 days) on the chart as the baseline,~2:22:00
+GAP-LIFE,B,M2024:L13,"NDOGs up to 5 days old, NWOGs up to 5 weeks",~6:00
+GAP-LIFE,B,L2025:L01,Keep it on the chart for the whole week and for about five weeks (older ones also usable),
+MSS-CLOSE,A,M2023:012,"a wick/1-tick pierce counts, no close needed (pd_arrays C3)",~30:30
+MSS-CLOSE,A,M2023:026,wick/1-tick break shown (pd_arrays C3),~1:31:22
+MSS-CLOSE,A,M2023:030,Last-hour macro: bullish MSS = one tick through the short-term high,~20:06
+MSS-CLOSE,A,M2023:035,wick/1-tick break (pd_arrays C3),~20:15
+MSS-CLOSE,A,M2023:075,wick/1-tick break (pd_arrays C3),~33:20
+MSS-CLOSE,A,CH:ch02,Model 1 amplified: wick break counts as MSS (TE digest C1),
+MSS-CLOSE,B,M2023:001,close/body break (rules) (pd_arrays C3),
+MSS-CLOSE,B,M2023:035,"""close below = breaker"" (pd_arrays C3)",~42:44
+OB-CANDLE,A,M2023:029,Series = one OB: consecutive same-colour candles blend into one block (pd_arrays 1.8),~29:28
+OB-CANDLE,A,M2023:032,Series = one OB; reference = open of the first candle (pd_arrays 1.8),"~23:06, ~52:45"
+OB-CANDLE,A,M2023:033,Series = one OB (pd_arrays 1.8),~1:03:02
+OB-CANDLE,A,M2023:071,Series = one OB (pd_arrays 1.8),~35:30
+OB-CANDLE,A,CC:cc03_004,Series = one OB (pd_arrays 1.8),~4:46
+OB-CANDLE,A,CC:cc04_003,Series = one OB (pd_arrays 1.8),~31:02
+OB-CANDLE,A,CC:cc04_008,Series = one OB (pd_arrays 1.8),~2:39
+OB-CANDLE,A,CC:cc05_015,"highest open, or last open for a tighter stop (pd_arrays 1.8)",~16:46
+OB-CANDLE,A,M2024:L08,the opening price of the first of consecutive up-close candles = change in state of delivery,~1:18:00
+OB-CANDLE,B,SMC2026:067,"""the last up close candle, if it's the largest one, consecutive candles make one order block.""",
+OB-CANDLE,B,SMC2026:073,the OB is the down-close candle with the largest body in the series (PM 14:06 example),
+OB-CANDLE,B,SMC2026:059,"consecutive up candles make one block, use the largest (B2 digest #16)",
+OB-CANDLE,C,SMC2026:097,"""If it's a series of candlesticks that are up close, if the last candlestick is the smallest, I'm going to use the opening price on that one. If it's the largest of the series, I'm going to use the opening price on that one.""",
+OB-CLOSE,A,M2023:032,first trade through the open of the first down-close candle = change in state of delivery (CISD) (pd_arrays 1.8),~52:45
+OB-CLOSE,A,M2023:075,CISD = trade through the open (pd_arrays 1.8),~1:16:40
+OB-CLOSE,A,M2023:078,CISD = trade through the open (pd_arrays 1.8),~53:53
+OB-CLOSE,A,M2024:L08,"crossing it is enough: ""I don't need to see it close below it""",~1:18:00
+OB-CLOSE,A,SMC2026:059,"""Once it passes through it right on that candle it need not ... close below it. ... they're saying it's got to get a close. No, it does not.""",
+OB-CLOSE,A,SMC2026:073,"""It trades above that opening price ... Once it trades above, it does not need to close above it.""",
+OB-CLOSE,A,SMC2026:082,"""Order block does not require close. Inversion fair value gap [does]""",
+OB-CLOSE,B,CC:cc04_003,Validation: a later candle trades above the bullish OB's high (pd_arrays 1.8),~0:35
+OB-CLOSE,B,CC:cc03_004,Validation: a later candle trades above the OB's high (pd_arrays 1.8),~14:13
+OB-CLOSE,B,CC:cc02_002,Validation: a later candle trades above the OB's high (pd_arrays 1.8),~6:13
+OB-CLOSE,B,CC:cc03_007,Validation: a later candle trades above the OB's high (pd_arrays 1.8),~22:13
+IFVG-CONFIRM,A,M2023:015,"IFVG = an FVG that price trades through and closes beyond, then acts in the opposite role (pd_arrays 1.2)",~21:00
+IFVG-CONFIRM,A,M2023:045,IFVG definition: close beyond (pd_arrays 1.2),~2:35:15
+IFVG-CONFIRM,A,M2023:059,IFVG definition: close beyond (pd_arrays 1.2),~3:47
+IFVG-CONFIRM,A,M2023:061,IFVG definition: close beyond (pd_arrays 1.2),~19:42
+IFVG-CONFIRM,A,M2023:067,IFVG definition: close beyond (pd_arrays 1.2),~1:18
+IFVG-CONFIRM,A,M2023:072,IFVG definition: close beyond (pd_arrays 1.2),~8:31
+IFVG-CONFIRM,A,M2023:078,IFVG definition: close beyond (pd_arrays 1.2),~53:07
+IFVG-CONFIRM,A,M2023:102,IFVG definition: close beyond (pd_arrays 1.2),~1:02:03
+IFVG-CONFIRM,A,M2023:048,IFVG protocol: one close + new-candle return (pd_arrays C15),
+IFVG-CONFIRM,A,SMC2026:082,"""a candlestick close outside of this buy side imbalance sell side inefficiency ... validates this becoming an inversion fair value gap. This is not validating it. It's just wicking down through it""",
+IFVG-CONFIRM,B,SMC2026:040,"""two qualifications ... before you anticipate utilizing it for entries"": close above it, then trades back into it and closes above again",
+IFVG-CONFIRM,B,SMC2026:078,"""It trades open here, trades above it, fails to leave a body up [there] and closes down below it. That validates this as an inversion fair value gap."" Next candle ""should give you immediate feedback""",
+IFVG-CONFIRM,B,SMC2026:088,IFVG confirmed when the next candle refuses the prior candle's high,
+IFVG-CONFIRM,B,SMC2026:097,"""It's got to go outside of it and then come back in ... It's got to leave a body outside of it.""",
+IFVG-CONFIRM,B,SMC2026:106,"""It's the wick. It's not the body. And then where's the body close? Above midpoint ... The next candle ... Can't even touch the consequent encroachment""",
+IFVG-CONFIRM,C,M2023:058,"IFVG = ""passed through twice"" (pd_arrays C15)",~4:51
+BREAKER-ZONE,A,M2023:001,breaker zone drawn on bodies (pd_arrays C2),~44:00
+BREAKER-ZONE,A,M2023:012,bodies (pd_arrays C2),~11:07
+BREAKER-ZONE,A,M2023:029,bodies (pd_arrays C2),~22:34
+BREAKER-ZONE,A,M2023:048,bodies (pd_arrays C2),~1:06:07
+BREAKER-ZONE,A,M2023:060,bodies (pd_arrays C2),~26:40
+BREAKER-ZONE,A,M2023:063,bodies (pd_arrays C2),~3:49
+BREAKER-ZONE,A,M2023:081,bodies (pd_arrays C2),~11:48
+BREAKER-ZONE,A,CC:cc09_008,bodies (pd_arrays C2),~9:59
+BREAKER-ZONE,A,SMC2026:067,"""why am I not using this one? Because it has a wick. And I want to use the body that goes the lowest.""",
+BREAKER-ZONE,A,SMC2026:053,"""high, low, higher high. Down close candle with the lowest close"" = the real breaker",
+BREAKER-ZONE,B,M2023:031,full candle incl. wicks (pd_arrays C2),~59:25
+BREAKER-ZONE,B,M2023:032,full candle incl. wicks (pd_arrays C2),~39:52
+BREAKER-ZONE,B,CC:cc04_005,full candle incl. wicks (pd_arrays C2),~9:16
+BREAKER-ZONE,B,M2023:070,box drawn to B's wick (pd_arrays C2),
+BREAKER-ZONE,B,M2024:L02,Breaker stop at the highest high (2024 digest C13),
+UNICORN,A,M2023:007,Unicorn = FVG forming inside the range of a bullish breaker's up-close candle,~22:39-23:24
+UNICORN,A,M2023:101,FVG inside breaker = unicorn (pd_arrays 1.9),~84:31
+UNICORN,A,SMC2026:065,"""it has a fair value gap at the same location that the breaker forms ... Super strong.""",
+UNICORN,A,SMC2026:067,Confluence stack: MMSM + macro + breaker + daily bearish OB + unicorn,
+UNICORN,B,M2023:104,Unicorn = 2nd-stage redistribution (pd_arrays C11),~41:02
+FVG-VALID,B,SMC2026:073,"""The fair value gaps are either first presentation, and if they're not first presented, then they are always anchored to a octant or a quadrant. Period.""",
+FVG-VALID,B,SMC2026:084,"""I'm going to look at a candlestick that just so happens to lay over top of one of these gradient levels""",
+FVG-VALID,B,SMC2026:049,every intraday FVG/IFVG whose candle 2 touches a grade level gave the shorts down to full gap closure,
+FVG-VALID,B,SMC2026:041,"""Every one of these ranges [FVGs] are qualified with the key levels that make up the individual range""",
+FVG-VALID,B,SMC2026:044,every PD array after 09:00 must be tethered to that range's levels,
+RANGE-ANCHOR,A,CC:cc01_004,equilibrium anchored on wicks (chart) (pd_arrays C16),
+RANGE-ANCHOR,A,M2023:014,wicks (pd_arrays C16): fib on the down-swing into each low,
+RANGE-ANCHOR,A,M2023:044,wicks (pd_arrays C16),
+RANGE-ANCHOR,B,CC:cc01_001,bodies (pd_arrays C16),~17:20
+RANGE-ANCHOR,B,CC:cc07_005,bodies (pd_arrays C16),
+RANGE-ANCHOR,B,M2023:058,bodies (pd_arrays C16),~41:54
+RANGE-ANCHOR,B,M2023:063,bodies (pd_arrays C16),~3:49
+RANGE-ANCHOR,B,SMC2026:051,"""I can't use the high of the wick because that's allowed to do the damage. The bodies tell you the real narrative.""",
+RANGE-ANCHOR,B,SMC2026:049,"use the *higher* of open/close when the array's edge is a body, ""the higher one is what it's going to reach down for.""",
+RANGE-ANCHOR,B,SMC2026:074,unrealized dealing range projection: 1.25 of the power-three open-to-low (body vs VI),
+LIQ-LOCATION,A,M2023:025,ICT shorted after a run on smooth relative equal highs (pools beyond the extremes),
+LIQ-LOCATION,A,M2024:L01,"Smooth (equal) side gets raided; jagged side has already been ""attacked""",~1:53:00
+LIQ-LOCATION,A,M2023:015,sell stops under lunch relative equal lows,~29:22
+LIQ-LOCATION,B,SMC2026:097,"""sell side is below this block of price action here because the body, see all those bodies? That's the real liquidity pool. It's not so much the wicks""",
+LIQ-LOCATION,B,SMC2026:096,where liquidity sits: below body clusters (B4 digest #35),
+PREMARKET-ENTRY,A,M2023:007,"""there really wasn't any news driver today so you have to wait until 9 30""",~11:14
+PREMARKET-ENTRY,A,M2023:019,"No 08:30 news, wait for 09:30 (soft-bias day)",~7:57
+PREMARKET-ENTRY,A,L2025:L26,"""I am not interested in doing anything until 9:30 open.""",
+PREMARKET-ENTRY,A,L2025:L77,"If premarket is ""not paying any mind"" to the levels, sit out, let the opening range finish",
+PREMARKET-ENTRY,B,M2023:032,"Choppy/range-bound day expected: trade pre-market 07:00-08:30, let the 08:30 release run price into your target, then stop for the day",~5:46-7:05
+PREMARKET-ENTRY,B,M2023:096,"Breaker/OB long ~07:47-08:01 (his own fill, pre-market)",~0:15
+PREMARKET-ENTRY,B,M2023:022,2022 model short ~07:20 (overnight),~0:56
+PREMARKET-ENTRY,B,TE:te43,"Premarket NQ short from a 15m SIBI (live, 2024-05-13 ~07:30-08:00)",~0:00-10:57
+PREMARKET-ENTRY,B,TE:te51,Premarket NQ short in a bearish OB ... target the NDOG in discount (live),~0:02-3:51
+PREMARKET-ENTRY,B,TE:te57,Premarket NQ long ... entry exactly at the CE of a 1m suspension block (window 07:00-09:00),~3:33-4:18
+PREMARKET-ENTRY,B,TE:te58,long at the CE of a BISI before 8:30 (NFP day),~1:35-3:21
+PREMARKET-ENTRY,B,M2024:L06,"With big news the next day, take trades EARLY (07:00-09:30 window) rather than at 09:30/10:00",~48:00
+PREMARKET-ENTRY,B,L2025:L22,short before 8:30 at a pre-market buy side raid inside a reclaimed bearish FVG,
+PREMARKET-ENTRY,B,SMC2026:027,"Live pre-market short 07:00-09:00, NQ",
+PREMARKET-ENTRY,B,SMC2026:044,"""You can make the entirety of your career just focus on that little time window of 2 hours [07:00-09:00] ... You don't need to do anything else.""",
+PREMARKET-ENTRY,B,SMC2026:082,"""Early bird"" 06:00-07:00 short on an NFP week (phone execution)",
+PREMARKET-RANGE,A,SMC2026:029,"The 07:00-09:00 ""pre-market session"" rule; ""When there is a report due at 8:30, you go up to 8:30, not 9:00""",
+PREMARKET-RANGE,A,SMC2026:044,"the 07:00-09:00 ""time-based range"" is the data set; its -0.5 projection gave the projected daily high",
+PREMARKET-RANGE,A,SMC2026:027,"London trended -> 07:00-09:00 ""likely to be boxy, not trending""",
+PREMARKET-RANGE,B,TE:te60,Premarket first 30 min 07:00-07:30 = dealing range ... On CPI/PPI-week days use the first 30 min; on normal days use the entire first hour 07:00-08:00,"~6:23-8:23, ~14:35"
+PREMARKET-RANGE,C,TE:te58,"On high-impact 8:30 news days, define the dealing range from 07:00 to 08:29 (highest high, lowest low) before the release",~1:35-3:21
+PREMARKET-RANGE,C,M2023:032,pre-market 07:00-08:30 window into the release,~5:46
+PREMARKET-RANGE,D,M2024:L01,"PRE-MARKET RANGE (ICT's definition): first 30 minutes of 07:00, 08:00 or 09:00 ... OPENING RANGE: the 30 minutes AFTER ... ""There is no 15-minute opening range""",~1:51:00-1:52:00
+PREMARKET-RANGE,D,M2024:L02,07:00 rule clarified: beginners don't look at anything before 07:00 (London),~49:00-54:00
+PREMARKET-RANGE,E,L2025:L51,"""8:00 to 9:30 ET, a ""very specific 90-minute window"" ... Where's the high and where's the low inside that range of time."" ""It's not ambiguous.""",
+PREMARKET-RANGE,F,SMC2026:082,"""At 5:00 a.m., we roll over into dead time between 5:00 a.m. and 6:00 a.m. ... 6:00 a.m. is the earliest that the ... higher probability price runs can be trusted.""",
+TGIF-DEPTH,A,M2023:066,"20-30% is the ""sweet spot""; 25% is the midpoint. A retrace to 40%+ belongs to reversal/market-top talk, outside this model","~0:18:04, ~0:25:34"
+TGIF-DEPTH,A,M2023:074,Friday retraces 20-30% of the weekly range (models.md 1.11),~24:04
+TGIF-DEPTH,A,M2023:084,retraces ~20-30% of the weekly range (high to lowest low),~15:45
+TGIF-DEPTH,A,M2023:075,TGIF 20-30% (filters.md),~1:40
+TGIF-DEPTH,A,M2023:089,TGIF 20-30% (filters.md),~0:41
+TGIF-DEPTH,A,M2024:L10,expect 20-30% retracement from the highest high formed at/after Thursday 13:00,~2:00:00
+TGIF-DEPTH,B,M2024:L05,"Friday tends to retrace 20-30% of the week's range (some rules allow 40%, not taught)",~1:36:30
+TGIF-DEPTH,B,SMC2026:034,"""usually the market trades off from the high intra-week and settles somewhere around the 20 to 30% of the weekly range""; ""in extremes it can go down to 40%""",
+TGIF-DEPTH,B,SMC2026:098,"""I look for measurements to 20 30% of the week range"" (up to 40% sometimes)",
+TGIF-DEPTH,B,SMC2026:105,"""Generally you'll get a retracement up to 20% to 30%. On extreme cases it can go to 40% ... look at that as an outlier.""",
+TGIF-TIMING,A,M2023:066,"TGIF: Friday only, PM-leaning (times.md Conflict 13)",~0:01:38
+TGIF-TIMING,A,M2023:074,"Context: Friday only, after a trending, one-sided week (models.md 1.11)",~24:04
+TGIF-TIMING,B,M2023:084,"in a down week, Thursday into Friday ... timing often London close 10:00-12:00, otherwise the PM session",~15:45-16:33
+TGIF-TIMING,B,M2024:L10,TGIF can form from 13:00 Thursday (after the noon-13:00 lunch hour) through Friday's close,~2:00:00
+TGIF-TIMING,B,SMC2026:098,measure from Thursday 13:00 and keep re-reading,
+TGIF-TIMING,B,SMC2026:105,"from Thursday 13:00, track the weekly high and the low so far",
+TGIF-TIMING,C,M2024:L06,"TGIF DEFERRED: if Friday did NOT retrace 20-30% of a one-sided week's range, expect that retracement on Monday",~1:06:30-1:09:00
+TGIF-TIMING,C,SMC2026:098,"""If it doesn't form on Friday ... I'm always looking for the potential for [it Monday]""",
+TGIF-TIMING,C,SMC2026:105,"TGIF deferred to Monday: if no 20-30% retrace by Friday close, target it Sun 18:00-Mon; drop after Tuesday",
+WEEK-PROFILE,A,M2023:048,Supercharge: align with the weekly profile (Tue/Wed low of week when bullish) (times.md E),~2:02:12
+WEEK-PROFILE,B,SMC2026:074,"""we're on hump day, Wednesday, and we could see a midweek retracement or reversal.""",
+WEEK-PROFILE,C,SMC2026:093,"""Thursdays tend to create a intermediate term high ... through ... weekly profiles.""",
+PREMARKET-RANGE,A,SMC2026:001,"07:00-09:00 range: ""treat this entire range just like an Asian range or flout or Central Bank Dealers range ... the dealing range is defined by time""; SD -0.5 short",
+PREMARKET-RANGE,A,SMC2026:004,"""When there's a high impact news driver at 8:30, we don't look at just the 9:00, we have to look at right at 8:30""; SD -2.5 met the event horizon",
+PREMARKET-RANGE,A,SMC2026:012,"Pillar 1: 07:00-09:00 high/low and relative equal highs/lows; ""the algorithm will absolutely refer back to that""",
+PREMARKET-RANGE,A,SMC2026:013,07:00-09:00 gradients and suspension block carried forward; pre-market octant stopped bodies dead,
+PREMARKET-RANGE,A,SMC2026:016,"Log 07:00-09:00 phase (trend vs consolidation) as ""a precursor"" of the post-09:30 phase, plus its relative equal highs/lows",
+EXIT-STYLE,A,SMC2026:001,"Counter-bias short: ""I want to get out at the low of the sell side plus a tick ... because I'm shorting a primarily bullish market"" (live)",
+EXIT-STYLE,A,SMC2026:013,"Day after Labor Day: one contract, exit at the first low-hanging-fruit level, ""a protocol to prevent you from being greedy""",
+EXIT-STYLE,B,SMC2026:004,"NFP: ""I always put an extreme target for my take profit, the final one ... you got to take partials along the way""",
+EXIT-STYLE,B,SMC2026:006,"""Double tap ... half the position comes off there [chest], and then if I can get up here and get a head shot, great"" (live)",
+EXIT-STYLE,B,SMC2026:014,"""Anytime it creates a new low and you haven't taken a partial yet ... pay yourself""",
+EXIT-STYLE,B,SMC2026:018,"Took two of three at the first low, ""lowest hanging fruit objective"", runner for the bonus (live)",
+EXIT-STYLE,B,SMC2026:020,"Staggered partials at each buy-side, last contract trailed to the FPFVG octant (paper)",
+TGIF-TIMING,C,SMC2026:002,"""if you don't get the TGIF formation ... after Friday's close, the very next week on Monday, if there's a holiday on Monday, then it'll happen on Tuesday""",
+TGIF-TIMING,B,SMC2026:015,"""it can form early as 1:00 p.m. on Thursday or towards the latter stages of Friday's trading""",
+TGIF-DEPTH,B,SMC2026:002,"""standard recipe ... 20 to 30% of the weekly range ... can go as much as 40%""; Monday topped at exactly 0.35",
+TGIF-DEPTH,A,SMC2026:015,20% and 30% levels of the one-directional week; both hit on NFP Friday,
+NEWS-WAIT,B,SMC2026:004,"""Wait about 15 minutes, 20 minutes into the session and then you'll see what liquidity ... will be left in its wake""",
+NEWS-WAIT,A,SMC2026:017,"""I have to wait for the first hour of trading on nonfarm payroll when we're on a holiday week"" (live)",
+NFP-THU-FRI,A,SMC2026:015,"""I don't get to have my way on non-farm payroll Thursday and Friday. I just simply abstain from trading those days"" (then shorts after the low breaks)",
+NFP-THU-FRI,B,SMC2026:004,"NFP Friday short at the event horizon after the first leg (~$25k, live)",
+NFP-THU-FRI,B,SMC2026:017,"NFP Friday market-maker sell model short after the first hour (~$6.5k, live)",
+NFP-THU-FRI,B,SMC2026:018,NFP Friday short from the NWOG low after the 8:30 rally (live),
+NFP-THU-FRI,A,SMC2026:005,NFP week: new or impulsive traders lock themselves out from Wednesday's morning session through Friday,
+NFP-THU-FRI,A,SMC2026:019,"""A brand new trader needs to be done by ... 11:00 a.m. Eastern time, Wednesdays of non-farm payroll weeks""",
+FOMC-DAY,B,SMC2026:011,"""FOMC is usually a two-stage delivery""; ""at 2:40 to 2:50 p.m. Eastern time that's usually when the sweet spot entry forms"" (short at 2:43, live)",
+FOMC-DAY,B,SMC2026:004,"""FOMC is many times treated the same way ... at 2:30, usually it'll retrace and go back against that. Not all the time""",
+STOP-MGMT,A,SMC2026:018,"Stop anchored to the first-stage distribution: ""I'm not in a hurry to trace it down lower. I'm allowing it to breathe"" (live)",
+STOP-MGMT,E,SMC2026:001,"Move stop to ""break even ... give yourself ... a pizza dinner"" once the next candle slides (live)",
+STOP-MGMT,E,SMC2026:006,"""Steak dinner"" stop after the first pool; trail under three defensive arrays (wick CE, Monday ORG low, BISI lower part) (live)",
+STOP-MGMT,E,SMC2026:017,"Stop lowered after each new low; ""no reason for me to give up more than 5,000 unrealized profit"" (live)",
+MACRO-GRID,B,SMC2026:008,"""it's the last 10 minutes of the hour and the first 10 minutes of the new hour"" (10:50-11:10); ""17 minutes after the hour ... They're not macros""",
+MACRO-GRID,B,SMC2026:019,"Previous week's low broken ""during the macro time at ... 6:50 a.m. 7:10 a.m.""",
+FPFVG-DEF,B,SMC2026:012,"""First presented fair value gap with displacement take greater command over price delivery than just a simple initial formation""",
+FPFVG-DEF,B,SMC2026:013,"""I'm going to focus more emphasis on one that has displacement, and it's the first one that does that after 9:30""; plus the reflection FVG",
+FPFVG-DEF,A,SMC2026:007,"""This is 9:33's first presented fair value gap"" (first gap after the open, by time)",
+FPFVG-DEF,A,SMC2026:019,"""We're simply looking for the first inefficiency that forms after 9:30"" (or the displacement one)",
+MONDAY,B,SMC2026:008,NFP-week Monday: engage; new students shy away from ordinary Mondays (consolidation),
+ORG-SIZE,A,SMC2026:020,"~400-handle discount ORG: AM consolidation, ""always got to at least give it an attempt to try to get into the gap"", favour longs (paper)",
+ORG-SIZE,B,SMC2026:008,"Discount ORG: rally ""fails to trade to the lowest quadrant level. Very, very, very indicative"" = gap and go to the daily pool (live)",
+ORG-CE-WINDOW,A,SMC2026:016,"""there's a 70% likelihood that it gets to it by 10:00 a.m. Don't hold me to that number""",
+ORG-CE-WINDOW,B,SMC2026:020,"CE not hit by 10:00 = ""deferred delivery""; at 10:30 ""it becomes much more likely that the gap stays open for a while""",
+ASIA,B,SMC2026:006,"""simply just an Asian session trade. Looking for a very easy pool of liquidity"" (live long, 12 contracts)",
+ASIA,B,SMC2026:014,"Asia trade inside Aug 28 FPFVG to smooth relative equal highs, ""to get in sync""",
+LUNCH-TARGET,B,SMC2026:015,"""11:30 ... the latest time ... go to the left until you get to a high. The very first high you come to in the 10:00 hour""",
+LUNCH-TARGET,C,SMC2026:012,"Lunch macro ""will seek a low that forms during the 10:00 hour"": the 10:00 FVG candle's low",
+LIQ-LOCATION,B,SMC2026:015,"""a run on liquidity ... doesn't necessarily need to take out the wicks. If we see the bodies here, they're significantly higher""",
+LIQ-LOCATION,B,SMC2026:018,"Target the flush body lows: ""they engineer that to make you trust that as support""",
+GAP-LIFE,B,SMC2026:019,"""have at least ... the past five weeks new week opening gaps""",
+GAP-LIFE,D,SMC2026:001,"NDOGs: ""keep them for at least 2 weeks rotating in your chart""; same for Friday NDOGs and Mon/Fri ORGs",
+WICK-PRIORITY,B,SMC2026:113,"""when the area in close proximity the wick is going to be the more salient PD array""; on YM ""that wick takes precedence over that fair value gap""",
+WICK-PRIORITY,B,SMC2026:115,"""the wicks are going to be the dominant PD array ... if it's next to or just to the left of a fair value gap""",
+WICK-PRIORITY,B,SMC2026:117,"DXY: ""there's a wick there. So this kind of takes precedence over the volume imbalance""",
+EXIT-DEPTH,B,SMC2026:115,"""borrow the 75 level ... anywhere in here is an ideal area to take a close and be content. Or ... be aggressive about trailing""",
+EXIT-DEPTH,B,SMC2026:116,"""By having a lower threshold of exit, not demanding perfection, that's what I'm finding is working right now""",
+SHORT-LOCATION,A,SMC2026:116,"""We're in a deep deep deep discount. And when you're short or trying to get short, you don't want to be getting short like this"" (Friday, one-sided)",
+SHORT-LOCATION,B,SMC2026:119,"""Because the range resets ... if we trade back to equilibrium, that's a short-term premium""; don't skip shorts as ""too far in a discount""",
+PARTIAL-TRIGGER,A,SMC2026:110,"half off by T2, ""one contract running and the majority of the position closed"" (B6 A7)",
+PARTIAL-TRIGGER,B,SMC2026:116,"2-lot long in the IFVG: ""Because it did that right there, I would have peeled off one""",
+PARTIAL-TRIGGER,C,SMC2026:119,"""take about 25% of the remaining portion off when you're at event horizon ... leave that remaining 20% ... running""",
+TWO-SIDED,A,SMC2026:118,"""the arm wrestling match between two PD arrays. So, right away, does this indicate high probability? No""",
+TWO-SIDED,A,SMC2026:120,"""If you can determine both sides of the marketplace at any given time, that's low probability""; rollover week ""let your volume be very, very light""",
+TWO-SIDED,B,SMC2026:124,"""It's a 50/50 this morning ... gun to my head ... take buy side""; small premium ORG; short scratched, then long",
+TF-CHOP,A,SMC2026:113,"""if you're seeing shared ranges in the candlesticks ... go up a time frame"" (5m IFVG)",
+TF-CHOP,A,SMC2026:118,"""Time distortion requires you to go up in time frame"" (1m -> 5m -> 15m, then 1h/4h)",
+TF-CHOP,B,SMC2026:118,"""Ranges that spend a lot of high resistance on the higher time frame, the way you can combat that is drop down to lower time frames""",
+TF-CHOP,B,SMC2026:123,"entry from ""a very small time frame model"" (sub-1m) inside the 1m IFVG",
+OB-VALID,B,SMC2026:122,"""everything has to be anchored to these gradient levels. Otherwise, you're guessing""; parent OB on the ORG 0.25 quadrant, propulsion block borrows it",
+STOP-MGMT,C,SMC2026:113,"""if three of them give up that strength ... you either reduce the trade significantly or close it. That's the protocol I teach""",
+STOP-MGMT,C,SMC2026:116,"""That's your third PD array ... If it loses this gap, then I would walk""",
+STOP-MGMT,D,SMC2026:115,"""Every three candles ... trail the stop loss down ... You're doing that when there's a condition like this""",
+STOP-MGMT,D,SMC2026:116,"""trail below. Just strangle it all the way up on a 15-second chart"" in the hard climate",
+STOP-MGMT,A,SMC2026:121,"stop above the OB at the base of the IFVG: ""If you're strangling it, you're not going to give the trade enough room to breathe""",
+FVG-VALID,C,SMC2026:115,"""First presented fair value gap after first hour's dealing range is broken ... that's the one ... you sell on""",
+FVG-VALID,D,SMC2026:116,"""Too many candlesticks inside a fair value gap. It needs to be one, maybe two at most, and leave""",
+FVG-VALID,B,SMC2026:122,"OB/FVG entries ""anchored to these gradient levels""",
+GAP-LIFE,C,SMC2026:124,"""Last five regular trading hours opening range gaps ... The algorithm's going to go right back to these levels""",
+NEWS-WAIT,E,SMC2026:123,"CPI: ""let it take off, and whatever it does ... we can then usually fade that ... because we're in a range-bound environment"" (traded after 10:00)",
+NEWS-WAIT,E,SMC2026:113,"CPI/PPI: ""after a few minutes, then I'll go in and ... start looking for setups ... left in its wake""",
+LUNCH-WINDOW,C,SMC2026:113,"""Lunch goes to 1:30 p.m. Eastern time ... 11:30 to 1:30. That's your two-hour window""",
+LUNCH-WINDOW,C,SMC2026:123,"""New York lunch is a 2-hour window ... into 1:31 New York lunch ends""; PM opening range 13:30-14:00",
+LUNCH-WINDOW,D,SMC2026:115,"""10:30 to 11:30, that little sweet spot ... it can start the lunch macro"" (London close bleed-over)",
+LUNCH-WINDOW,D,SMC2026:116,"""the time of day, 10:30 going to 11:00, that's usually the macro during lunch hour""",
+LUNCH-TARGET,B,SMC2026:115,"""after 10:00 what high forms? This. This is the high that the lunch macro will target""",
+LUNCH-TARGET,B,SMC2026:116,"""where is liquidity going back to 10:00? What's the first short-term high? ... retrace back to that. That's it""",
+RANGE-ANCHOR,B,SMC2026:114,"""swing highs and swing lows are not limited just to the wick high ... look at the bodies in the rotation""",
+RANGE-ANCHOR,B,SMC2026:121,"""Look at the bodies, not the wicks ... High. Higher high. Lower high. There's your swing high""",
+FPFVG-DEF,B,SMC2026:124,"not an FPFVG until it ""displaced below the opening price""; ""if I told you I'm bullish ... Displacement to the upside""",
+FPFVG-DEF,A,SMC2026:116,"""9:31 candlestick. So, this is your first presented fair value gap"" (with a VI)",
+ORG-CE-WINDOW,A,SMC2026:113,"""For the first 30 minutes of trading 9:30 to 10:00 ... a 70% chance by 10:00""",
+ORG-CE-WINDOW,A,SMC2026:114,"""watching until we get to 10:00 to see how they use that first 30 minutes""",
+ORG-CE-WINDOW,A,SMC2026:115,"""between 9:31 and 10:00 ... there's a 70% likelihood that it's going to try to get to the midpoint""",
+ORG-AFTER-CE,A,SMC2026:114,"""Any acceleration below [the CE] takes us to full gap closure""",
+CONTRACT,B,SMC2026:118,"""whenever you're looking at higher time frame analysis, you want to be using a continuous contract"" (23,999 low)",
+CONTRACT,C,SMC2026:116,"grade the daily wick on continuous and delivery: ""You want to do this on both""",
+SMT-USE,A,SMC2026:118,"""It's not the catalyst that's driving it down ... showing you that there isn't new buying"" (ES/NQ SMT = distribution)",
+PYRAMID-WHERE,B,SMC2026:122,"""Every time it gives me an opportunity to trade at the consequent [encroachment] ... I'm going to add one more"" (built 4 micros)",
+OPEN-RANGE-TRADE,B,M2024:L14,"Caleb's model: first FVG between 09:31 and 10:00 as the entry, partial at the ORG mid-gap (inside the opening range)",~
+OPEN-RANGE-TRADE,B,M2024:L22,"Model stated: first FVG (09:31-10:00) entry, partial at the mid-gap, terminus at the NDOG low",~33:00-37:00
+OPEN-RANGE-TRADE,A,M2024:L25,"""Sit still the first 30 minutes even if there is an ideal setup ... engage price after 10 o'clock"" (beginner exercise)",~18:00-19:00
+OB-CLOSE,A,M2024:L14,"OB activated by a one-tick breach of the lowest consecutive-candle open, no close required",
+ORG-SIZE,D,M2024:L17,"Small ORG (under ""30 to 40"" NQ handles): no ORG play, wait until 10:00",
+ORG-SIZE,D,M2024:L18,"Not a ""significant gap"" under ~20-30 handles: wait until 10:00",
+GAP-LIFE,A,M2024:L16,60-day NWOG lookback is the maximum; 5 weeks is the beginner baseline,
+GAP-LIFE,B,M2024:L16,5 weeks of NWOGs as the beginner baseline (60 days the maximum),
+GAP-LIFE,A,M2024:L18,PD array lookback 60 trading days (40 and 20 more sensitive),
+BREAKER-ZONE,A,M2024:L18,"Breaker: use the body, and its upper half for a bullish breaker",
+PARTIAL-TRIGGER,C,M2024:L19,"Below a previous-day low, take the partial after the next short-term low forms (not at the first break)",
+LAST-HOUR,B,M2024:L19,14:50-15:10 macro used in the PM session,
+REENTRY,A,M2024:L20,"Stopped out on an over-tight trail, idea still valid (market maker sell model): re-entered at the inversion FVG and pyramided","~5:30-6:00, ~10:00-11:00"
+STOP-MGMT,F,M2024:L20,"Decide the first partial before entry; when price is halfway to it, move the stop to cover costs (commission included), then sit still",~1:42-1:44
+SMT-USE,A,M2024:L20,"NQ higher high without ES = waning continuation, not a top by itself; combine with a technical break down",~34:00-35:00
+AFTER-BIG-DAY,B,M2024:L22,"After a large range day, beginners do not trade the AM session; trade the PM from 13:30","~7:00-8:00, ~19:00"
+OVERNIGHT-HOLD,B,M2024:L23,OSOK short from Thursday's high held overnight to the Aug 13 daily FVG CE; adds only in the final hour or after midnight (real execution),
+OVERNIGHT-HOLD,B,M2024:L24,Review of the same OSOK short: 14 contracts covered by limit near the daily FVG low in Friday's Asia session,~1:35-1:37
+NEWS-WAIT,B,M2024:L24,"NFP, FOMC, CPI, PPI are manual intervention: trade 20-30 minutes after, 15 if very skilled (NFP 08:45 earliest)",~8:00-9:30
+NEWS-WAIT,B,M2024:L25,"""Better for that report to come out and then give it a few minutes, 15 20 minutes, and then see what's left""",~35:00
+LUNCH-TARGET,B,M2024:L14,Lunch macro 11:30-13:30 target = the first high after 10:00 (as L10/L12),
+LUNCH-TARGET,A,M2024:L24,Lunch macro is always a retracement against the AM move (trailed stops),~1:44
+OB-CANDLE,A,M2024:L14,Bearish OB change of state = lowest opening price of the consecutive up-close candles,
+OB-CANDLE,A,M2024:L17,Bullish OB change of state = opening price of the highest down-close candle of the succession,
+OB-CANDLE,A,M2024:L20,Bearish OB change of state = the LOWEST opening price of the consecutive up-close candles,~8:30-9:00
+OB-CANDLE,A,M2024:L24,Bearish OB = the whole run of consecutive up-close candles; change of state at the opening price of the lowest one,"~2:06, ~2:25"
+CPI-WEEK,C,M2024:L25,"PPI/CPI Wed-Thu: ""you simply just trade on the Monday and Tuesday""; no-news days demand clean price","~11:00-12:00, ~28:00-31:00"
+ORG-CE-WINDOW,A,M2024:L14,"ORG mid-gap traded to ~70% of the time 09:30-10:00; after it, taking the next low = ~80% odds of a 3/4 fill",
+ORG-CE-WINDOW,A,M2024:L22,"70% case: move to the mid-gap between 09:30 and 10:00, ""back to 1987 using Globex numbers""",~15:00-17:00
+ORG-CE-WINDOW,A,M2024:L25,"""70% of the time that half gap price level gets traded to ... in the first 30 minutes""; this day it came after 10:00","~27:00, ~1:20"
+FPFVG-DEF,A,M2024:L16,First presentation FVG: middle candle at 09:31 or later,
+FPFVG-DEF,A,M2024:L21,Each day's first presentation FVG (09:31-10:00) carried for a 3-day life cycle,~6:00
+FPFVG-DEF,D,M2024:L24,First presentation is not limited to 09:30-10:00: any first FVG after a time anchor (e.g. the 13:30 PM session),"~1:44-1:46, ~2:27"
+STOP-PLACE,A,M2023:009,stop 4011.50 under the 09:40 candle body mean threshold (execution B1),~04:17
+STOP-PLACE,A,M2023:022,short stop 4132 just above the OB mean threshold 4131.50 (execution B1),~59:02
+STOP-PLACE,A,M2024:L06,OB entry with the stop at the OB mean threshold (2024 C12),
+STOP-PLACE,B,M2023:001,stop just beyond the FVG-forming candle (execution B2),~37:45
+STOP-PLACE,B,M2023:013,stop just beyond the FVG-forming candle (execution B2),~18:13
+STOP-PLACE,B,M2023:015,stop just beyond the FVG-forming candle (execution B2),~33:56
+STOP-PLACE,B,M2024:L20,stop below the FVG imbalance (middle) candle minus 1 tick (2024 C39),
+STOP-PLACE,B,M2024:L28,"""number two candle is where your stop loss is"" if using maximum leverage",~20:00
+STOP-PLACE,B,M2024:L37,"""your stop if it could be afforded to you is always above candlestick number two""",~46:00
+STOP-PLACE,C,M2024:L28,"""the conservative stop ... one contract trader ... the number one candle is where your stop loss is""",~20:00
+STOP-PLACE,C,M2024:L27,"scale-in stop ""at least two to three ticks below"" the hourly BISI (it can touch the low)",~1:02-1:03
+STOP-PLACE,D,M2024:L24,"OB full run, stop at the OB high + 1 tick (2024 C39)",
+STOP-PLACE,D,M2024:L26,"""your stop has to refer to that opening price ... one tick above"" the bearish OB inside the entry gap",~1:07-1:08
+STOP-PLACE,E,M2023:089,stop above the CE of the longest wick above the FVG (execution B2),~6:48
+STOP-PLACE,E,M2024:L28,after months of practice: one tick below the CE of the wick (two layers of gaps),~2:02
+STOP-PLACE,E,M2024:L36,"""on a low resistance liquidity run day ... one tick above"" consequent encroachment",~1:49
+STOP-PLACE,F,M2024:L36,"""on high resistance liquidity run days your stop has to factor that fair value gap's range ... two times this""",~1:47-1:48
+STOP-PLACE,G,M2023:025,"with two FVGs in the leg, stop beyond the higher one / its CE (execution B3)",~55:15
+STOP-PLACE,G,M2023:069,stop beyond the higher of two FVGs (execution B3),~13:46
+STOP-PLACE,G,M2023:082,stop beyond the higher of two FVGs (execution B3),~5:31
+STOP-PLACE,G,M2024:L38,"inversion FVG under a higher FVG: ""the stop would have to be above the midpoint"" of the higher gap",~2:43-2:44
+STOP-PLACE,G,M2024:L26,"stop must allow a wick to trade to the CE of the neighbouring higher-TF gap (""color outside the lines"")",~1:00-1:01
+STOP-MGMT,G,M2024:L26,"""once they get to 25% of what you think the profit target is then if you want to take it to break even""",~1:02
+STOP-MGMT,E,M2024:L29,"once price breaks a short-term low move the stop to cover costs, partial below that low",~57:00
+ORG-SIZE,D,M2024:L27,"ORG ~15 handles: ""you don't want to be having a whole lot of excitement around days that have a very small opening range gap""",~16:00
+ORG-SIZE,D,M2024:L32,"""I don't like really less than 40 handles ... I'll just opt out and wait till 10 o'clock""",~20:00
+ORG-SIZE,E,M2024:L29,"""a gap of 40 handles or more ... the larger above 40 handles the better""",~50:00
+ORG-SIZE,E,M2024:L36,"""less than 75 handles ... invites the likelihood of a lethargic slow morning ... under 40 definitely""",~1:32-1:33
+ORG-SIZE,B,M2024:L31,"several-hundred-handle ORG: let them make the initial high, then a deeper retracement; continuation likely","~9:00-11:00, ~56:00"
+OPEN-RANGE-TRADE,B,M2024:L29,"ORG model: first FVG 09:31-10:00 toward the mid-gap; ""you're done in 30 minutes""",~34:00-35:00
+OPEN-RANGE-TRADE,B,M2024:L36,"""you have built-in advantage 70% being short right from the opening bell""",~1:27
+ORG-CE-WINDOW,A,M2024:L28,"""70% of the time mid gap gets hit within the first 30 minutes""",~25:00
+ORG-CE-WINDOW,A,M2024:L29,"""70% chance that ... by 10 o'clock it trades to mid gap""",~6:00
+FPFVG-DEF,A,M2024:L28,"""it can't be on your 9:30 candle it can only appear at 9:31 or after""",~1:15
+FPFVG-DEF,A,M2024:L32,"first FVG at 09:34 ""meets the minimum criteria of at least the 9:31 candle""; extend it ~3 days","~12:00, ~16:00"
+FPFVG-DEF,A,M2024:L36,"1m FPFVG at 09:35 ""valid because ... it's not on 9:30 candle""",~39:00
+FPFVG-DEF,E,M2024:L35,aggressive sub-1m traders can use the first 15s gap outside the 09:30 1m candle,~6:00
+AFTER-BIG-DAY,A,M2024:L27,"""the protocol is you don't trade in the morning session if you're brand new""; PM from 13:30 is easiest","~21:00, ~1:31"
+AFTER-BIG-DAY,A,M2024:L32,small ORG + Friday + large range yesterday = AM session harder; stick to time,~13:00-15:00
+FOMC-DAY,D,M2024:L29,"FOMC day ""I would have my completely avoid trading inexperienced""; day before trade the morning","~4:00, ~11:00"
+PREMARKET-ENTRY,B,M2024:L37,"Fed chair testimony in the 09:00-10:00 hour: ""you want to be trading before 8:00 in the morning""",~6:00
+NEWS-WAIT,B,M2024:L37,"09:45 medium news: ""wait 15 minutes"" minimum after any high or medium impact driver",~7:00
+MONDAY,B,M2024:L37,"""I am always trading on the Monday of nonfarm payroll ... new student to just sit still on Mondays outside of nonfarm""",~1:12-1:13
+NFP-THU-FRI,B,M2024:L38,"new students skip Wed-Fri of NFP week; experienced ""absolutely can trade after non-farm payroll""",~12:00
+LUNCH-WINDOW,C,M2024:L37,"""the afternoon lunch hour which is technically 2 hours is 11:30 to 1:30""",~1:13
+MIN-ROOM,B,M2024:L28,"""it's got to be able to move 20 handles""; 10 handles is static noise in NQ","~1:39, ~1:47"
+MIN-ROOM,B,M2024:L29,"""it has to give me at least 20 handles ... if I can't frame that then I have to sit still""",~1:33
+MIN-ROOM,B,M2024:L31,"""you want to see a 20 handle run potential for the setup""; 18 handles = pass","~29:00, ~38:00"
+REENTRY,B,M2024:L28,"stopped out of an FVG = an inversion forming: ""trade with half the size you took a loss on""",~52:00
+REENTRY,C,M2024:L36,"high resistance day: after a stop-out ""really take a second chance of do I really want to get back in""; paper or tape read",~51:00
+PARTIAL-TRIGGER,C,M2024:L36,"""every time it takes out a low ... that's where a partial will be taken""",~1:50
+PARTIAL-TRIGGER,C,M2024:L38,drill: annotate a partial below each broken low and at every large wick CE,"~2:27-2:30, ~2:44"
+PARTIAL-TRIGGER,A,M2024:L29,"""take 75 to 80% off of the trade at the mid gap""",~58:00
+EXIT-STYLE,A,M2024:L37,decoupled market: take the large portion off at the first target (relative equal lows),~2:27-2:28
+EXIT-STYLE,B,M2024:L38,8-contract runner: one contract off each time price breaks a new swing high,~1:27
+OB-CLOSE,A,M2024:L38,"""soon as we crossed this candlestick open ... I don't need it to close there ... that validates this as a bullish order block""",~1:18
+FVG-VALID,D,M2024:L28,"bullish ideal: one candle, ""at most two"", enters the upper half; lower half stays open",~55:00
+FVG-VALID,D,M2024:L33,"CE hit a second time: ""it should have hit it once and then left""; likely to fail","~48:00, ~59:00"
+FVG-VALID,D,M2024:L36,price marking time inside FVGs = high resistance (FVG not behaving),"~1:44, ~2:16"
+TGIF-DEPTH,A,M2024:L32,"""TGIF ... likely to have a 20 to 30% retracement of what the total weekly range was""",~31:00
+TGIF-DEPTH,A,M2024:L36,"20% level = first partial, 30% = target, hit inside an FVG",~1:27-1:28
+SMT-USE,A,M2024:L37,decoupled indices: want all three to agree when in a trade; never use high risk when symmetry is broken,"~1:34, ~2:13"
+LAST-HOUR,B,SMC2026:125,"""the last hour of trading has the 250 to 310 macro. Then it has the 315 to 345 macro ... If it doesn't, it can begin at 3:30"" then MOC (crude 15:15-15:39 example)",
+RANGE-REGIME,A,SMC2026:125,"""if it does manage to trade below an old key low or above an old key high, it's more likely that it's going to be pulling itself back into the range ... a turtle soup environment""",
+RANGE-REGIME,A,SMC2026:132,"""when we're range-bound ... the market will more likely use those [inefficiencies] and keep price inside the existing range""; target the 15m BISI just above the old low",
+RESISTANCE-DAY,A,SMC2026:128,"""Treat it like a rattlesnake""; scale-in on a wick poke only in LRLR, ""In high resistance ... don't do that""",
+RESISTANCE-DAY,A,SMC2026:133,"""I know I can trade in high resistance liquidity run conditions ... I tend to not want to do it""; new traders can't navigate it",
+RESISTANCE-DAY,B,SMC2026:124,"""You can trade in high resistance liquidity run conditions ... I just did it today"" (B7)",
+SEASON-ACTIVITY,A,SMC2026:128,"""first month or two ... measuring risk by not participating""; LRLR ""last 2 weeks ... of August or ... September ... till ... the first week of December""",
+SEASON-ACTIVITY,A,SMC2026:131,"HRLR ""typical at the beginning of the year""; LRLR ""the last couple weeks of March, April, and May""",
+SEASON-ACTIVITY,A,SMC2026:132,"""weather this first month or two of 2026 ... April, May ... very clean ... September, October, November ... clean runs""",
+SEASON-ACTIVITY,A,SMC2026:135,"""end of March going in the beginning of April, the price action will be far more cleaner""",
+TGIF-DEPTH,C,SMC2026:128,"""What if ... it's a consolidation week? ... 40% ... That's the minimum ... the extreme? 60% of the range""",
+OPEN-RANGE-TRADE,B,SMC2026:125,"uncertain day: ""use first presented fair value gap and then ... till 10 o'clock and do a silver bullet ... wait till the PM session""",
+OPEN-RANGE-TRADE,C,SMC2026:136,"""at 10:30, go back to 9:30, mark out the highest high and lowest low ... grade it""; bullish = upper half",
+SMT-USE,A,SMC2026:135,"""divergence there which is a qualifier. It is not a selection tool. It is not a timing tool""",
+SMT-USE,E,SMC2026:131,"""If you're not using it at the opening range, the first 30 minutes, you're probably looking for SMT in the most inopportune times""",
+SMT-USE,C,SMC2026:127,"NQ ""the unwilling indices to go higher ... should ... travel probably more in magnitude lower"" (short the weakest)",
+CONTRACT,D,SMC2026:127,"""the next month out ... will build in by default more volume imbalances ... giving me targets that would otherwise be obscure ... all trading should be done on the March contract""",
+FPFVG-DEF,G,SMC2026:128,"""you can't take that as a long if these relative equal lows are there and we're in the first 30 minutes of trading""",
+FPFVG-DEF,B,SMC2026:131,"""9:31 to 10:00 ... The very first presented fair value gap that shows displacement""",
+FPFVG-DEF,B,SMC2026:133,"""9:31. Now we can anticipate any fair value gap from that point on, but it has to displace""",
+STOP-PLACE,H,SMC2026:129,"""If we were not seeing elevated volatility, you could place the stop loss one tick above this high ... go back to that 1-minute chart and use the high""",
+STOP-PLACE,H,SMC2026:136,"long stop below the low, ""a little wider than you're probably used to ... lots of back and forth sharing the previous candles ranges""",
+STOP-PLACE,C,SMC2026:134,"""the stop has to be above the high of candle number one ... One tick""; re-entry uses the same stop",
+MIN-ROOM,C,SMC2026:129,"""I want at least 15 handles or I won't take the trade""",
+MIN-ROOM,D,SMC2026:131,"""a small range like 20 handles, 15 handles, 30 handles, you don't even need a liquidity pool for that""",
+MIN-ROOM,D,SMC2026:134,"""If you can get 20 handles ... 20 pips"" cookie cutter; exit one tick before the pool",
+FVG-VALID,B,SMC2026:128,"ORG gradient levels: ""that's your order block ... your fair value gap""; BISI on the 0.375 ""validates that""",
+FVG-VALID,B,SMC2026:131,"""any PD array that's not laying on top of one of these levels, I'm not really jacked about""; a gap off-level is ""just a common gap""",
+FVG-VALID,B,SMC2026:133,"""high probability fair value gaps ... touching ... one of the levels that is a gradient level ... not all fair value gaps are created equal""",
+FVG-VALID,B,SMC2026:136,"first-hour range graded: ""all of your key PD arrays are going to form ... close proximity to one of these gradient levels""",
+PREMARKET-RANGE,G,SMC2026:134,"""Whichever one hits first, the opposing side is going to be traded to next ... before the opening bell at 9:30""",
+NEWS-WAIT,D,SMC2026:129,"PPI: ""sitting on our hands ... whatever the liquidity is left in the wake of that price run, that's what we focus on""",
+NEWS-WAIT,A,SMC2026:133,"NFP (Wednesday): ""waiting until the opening bell ... And if it doesn't, then ... wait until the afternoon session""",
+STOP-MGMT,E,SMC2026:126,"""If we take out this high, then I'll roll the stop loss up to just below this candlestick's low""; locks $50 then $100",
+STOP-MGMT,E,SMC2026:129,"one contract: after displacement below a key low ""move my stop loss just above that high ... the displacement candle""",
+MACRO-GRID,B,SMC2026:125,"""generally limited to the last 10 minutes of the top of the hour and the first 10 minutes of the new hour"" (crude 22:50-23:10)",
+ORG-CE-WINDOW,A,SMC2026:128,"""consequent encroachment, which is 70% likely that it's going to trade there between 9:30 and 10:00""",
+ORG-CE-WINDOW,A,SMC2026:133,"""70% of the time trade to it by 10:00""; hit at 09:58",
+ORG-SIZE,E,SMC2026:133,"""a sizable gap opening 100 handles or more is ideal cuz that means you got about 50 handles potential""",
+LUNCH-TARGET,B,SMC2026:128,"""If it was bullish prior to that, the lunch macro runs to the low that was formed at 10:00 or immediately after 10:00""; trending day = most prominent low",
+REENTRY,A,SMC2026:134,"""If it stops you out ... that's another re-entry. Stop loss goes right back to candlestick number one""",
+REENTRY,A,SMC2026:129,"London KZ: stopped on the first 2022-model short, ""No problem at all""; second entry at the SIBI",
+NFP-THU-FRI,A,M2024:L40,"""sit on the sidelines Wednesday Thursday and Friday of nonfarm payroll"" (new students; Wed only before 09:00)","~6:00-7:00, ~1:50"
+NFP-THU-FRI,A,M2024:L41,"""trade on Monday ... trade on Tuesday don't trade on Wednesday don't trade on Thursday don't trade on Friday"" (new students)",~2:00
+NFP-THU-FRI,B,M2024:L42,"""then you can go into nonfarm payroll after the release at 8:30 wait 15 minutes minimum and then the rest of the day you can trade it normally"" (experienced)",~10:00-11:00
+NFP-THU-FRI,A,M2024:L49,"""I want to be done trading by Wednesday morning am session"" in NFP week",~11:00
+MONDAY,B,M2024:L40,"""we always try to go in and try to trade on the Monday of that week"" (NFP week)",~6:00-7:00
+MONDAY,C,M2024:L49,"no-news Monday: ""I want to be trading on the pre-market session ... but I don't want to be in at 9:30 or afterwards""",~12:00
+NEWS-WAIT,B,M2024:L40,"""let some time minimum 15 minutes ... if you don't see [CE respected] on the one minute chart ... don't touch it yet""",~42:00-44:00
+NEWS-WAIT,B,M2024:L42,"""15 minutes minimum after non farm payroll hits so that means 8:45""",~6:00
+NEWS-WAIT,F,M2024:L46,"""because there's multiple reports at 8:30 give it a chance to take both sides of the marketplace""",~18:00-19:00
+NEWS-WAIT,F,M2024:L48,"split 08:30 and 10:00 news ""can create like a catapult ... kind of like a fomc where the first run is the fake run""",~28:00-29:00
+ORG-SIZE,E,M2024:L40,"""at least 40 handles or more ... that's like my minimum ... 75 handles opening range gap that's really good""",~1:26
+ORG-SIZE,E,M2024:L44,"""a gap of like 45 50 handles ... that's a minimum threshold for me but I prefer 75""",~40:00
+ORG-SIZE,D,M2024:L44,"small anemic ORG: ""sit still ... wait till 10 o'clock"" or trade lunch / PM / last hour",~42:00-43:00
+ORG-SIZE,E,M2024:L49,"low resistance recipe includes ""an opening range gap of more than 45 handles minimum but I'd like 75""",~2:29
+ORG-CE-WINDOW,A,M2024:L41,"""70% of the time the gap will get filled to halfway"" (40 years of data)",~4:40-5:40
+ORG-CE-WINDOW,A,M2024:L42,"mid-gap delivered before 10:00, ""a strike rate of 70% no matter what anybody else tells you by 10:00""",~1:51
+ORG-CE-WINDOW,A,M2024:L47,"discount gap: bullish 09:30-10:00 ""until 50% of that gap has closed""",~31:00-32:00
+ORG-CE-WINDOW,A,M2024:L49,"mid-gap traded ""in 19 minutes"" on a high resistance day",~1:33
+ORG-CE-WINDOW,C,M2024:L48,"""any opening range gap should not be expected to be traded to even though there's a 70% likelihood ... throw that to the sidelines""",~1:23
+OPEN-RANGE-TRADE,B,M2024:L43,"Caleb: FPFVG 09:31-10:00 traded above, held as inversion, displaced, then a 15s FVG entry to the mid-gap",~1:01-1:02
+OPEN-RANGE-TRADE,B,M2024:L44,"at 75+ handles ""I'm not even going to wait for the first fair value gap ... I'm going in there right away""",~40:00-41:00
+OPEN-RANGE-TRADE,B,M2024:L40,"ORG turtle soup: buy stop at the open of the down-close candle that pierced the low, out at the ORG mid-gap",~1:26-1:28
+FPFVG-DEF,A,M2024:L43,"""the first one minute presented fair value gap between 9:31 and 10 o'clock""",~1:01
+FPFVG-DEF,A,M2024:L45,"price returned to the first presented FVG after the SMT: ""that's what it's coded to do""",~1:00
+FPFVG-DEF,F,M2024:L15,"""this is the second fair value gap if you're using electronic trading hours but it's the first ... in regular trading hours""",~0:15
+STOP-PLACE,B,M2024:L49,"""the low-risk stop loss is using the high of a bearish fair value gap's number two candlestick plus one tick"" (low resistance)",~1:41
+STOP-PLACE,C,M2024:L49,"high resistance / near the range low: ""you have to use the maximum which is the candlestick number one ... high plus one tick""",~1:42
+STOP-PLACE,G,M2024:L40,"""you can do the entry here and then use a wider stop loss"" above the higher FVG, or wait for it to stab into it",~58:00
+STOP-PLACE,G,M2024:L48,"Model 2022: trade the lower FVG ""but your stop has to respect the second fair value gap""",~40:00
+STOP-PLACE,E,M2024:L48,"low resistance IOFED: ""your stop loss can be just below this candlestick's high because it's not going to go down the lower bottom"" of the FVG",~1:26
+STOP-MGMT,H,M2024:L42,"grinding inside an inefficiency: ""you should not be trying to chase or trail your stop loss up just lock in cover costs""",~1:02
+STOP-MGMT,H,M2024:L48,"""if you do that [trail] in high resistance liquidity runs you're getting stopped out if you relax ... in low resistance ... you're not""",~1:42-1:43
+STOP-MGMT,H,M2024:L49,"""trailing stop losses in high resistance liquidity run conditions is a death nail"" (cover costs + ~$100)",~1:54
+SMT-USE,A,M2024:L45,decoupled indices = lower probability; forecast the SMT (ES fails a lower low) that re-syncs them; Dow divergence is not SMT,"~38:00, ~1:06-1:08"
+FVG-VALID,B,M2024:L48,"""a portion of the order block or a portion of the fair value gap must ... be at or below the quadrant level"" of the dealing range",~1:12
+OB-VALID,B,M2024:L48,OB below the dealing range lower quadrant is the proper candidate when bullish,~1:14
+OB-CANDLE,A,M2024:L48,"""two consecutive down closed candles that's all one range""; use the lowest down-close body, not the wick","~1:14, ~1:28"
+EXIT-STYLE,B,M2024:L41,"short 6, added 4, partials at three levels, 2 runners below the weekly CE",~8:20-9:20
+EXIT-STYLE,A,M2024:L44,"holiday-shortened day: limit ""just above"" the sell-side, not riding the return into the range",~1:26
+EXIT-STYLE,B,M2024:L48,"low resistance: ""don't be in such a rush to take partials off manage those days by your stop loss ... have your limit orders in""",~1:39-1:40
+AFTER-BIG-DAY,B,M2024:L48,"""stay away from the morning session after a large range day"" (range larger than the last three days' average); ICT lost twice doing it",~7:00-9:00
+PREMARKET-ENTRY,B,M2024:L44,"""6:00 a.m ... to 9:30 ... there's so much opportunity inside of that range and you never need to trade the opening bell""",~35:00
+PREMARKET-ENTRY,B,M2024:L46,"""normally I would like to have something on in a position ahead of the 9:30 opening bell on a high impact or medium impact news driver day""",~27:00
+PREMARKET-ENTRY,B,M2024:L49,no-news Monday: trade 07:00 to the 09:30 bell,~12:00
+ASIA,B,M2024:L42,"trade Asia only when the next NY session has no high/medium news 08:30-10:00; 19:00-21:00, macros 18:50 and 19:50, 20-40 handles",~1:20-1:24
+MIN-ROOM,B,M2024:L47,"""five handles a day on S&P and 10 handles a day on NASDAQ as your first rung objective""",~15:00
+MIN-ROOM,B,M2024:L49,"""10 handles in the NASDAQ or 15 ... or 20 ... or five handles in the S&P or 10"" every day",~59:00
+MACRO-GRID,B,M2024:L44,"""every macro every 10 minute to the top of the hour to 10 minutes after the top of the hour"" (05:50-06:10, 06:50-07:10, 07:50-08:10)","~23:00, ~52:00"
+MACRO-GRID,B,M2024:L48,"""first 10 minutes to the top of the hour and the first 10 minutes after the top of the hour that's every hour macro""; 08:30 the only 30-minute one",~1:12
+RESISTANCE-DAY,A,M2024:L43,"""I'm teaching my son to look for low resistance liquidity run"" - stood aside on a high resistance morning",~52:00-53:00
+RESISTANCE-DAY,A,M2024:L49,"""I'm trying to steer them away from these environments"" (high resistance) for new traders",~2:45
+RESISTANCE-DAY,B,M2024:L43,"high resistance: no return to the FPFVG, frame the nearer volume imbalance instead",~1:02-1:03
+RESISTANCE-DAY,B,M2024:L49,"high resistance: one contract, candle-1 stop, no trailing; ""there is a way to trade high resistance""","~1:40-1:42, ~2:45"
+RESISTANCE-DAY,B,M2024:L36,high resistance: stop 2x the FVG range; low resistance CE + 1 tick,~1:47-1:49
+RESISTANCE-DAY,C,M2024:L48,"""90% of the time large range days are low resistance""",~1:39
+RESISTANCE-DAY,C,M2024:L49,"news + not Monday + clustered gaps + ORG 45/75 = ""recipe for just beautiful low resistance liquidity run conditions""",~2:29
+NDOG-DEF,A,M2023:052,NDOG = 17:00 close to 18:00 reopen (rulebook L6),~0:46-5:46
+NDOG-DEF,A,SMC2026:067,NDOG = Tuesday 17:00 settle to 18:00 restart,
+NDOG-DEF,B,M2024:L34,"""there are two times for my new day opening gap"" ... ""4.14 settlement price to 6 p.m. opening"" when the 4:59 close equals the 6 p.m. open",~1:31-1:42
+ORG-CLOSE,A,M2024:L34,"""Difference between yesterday's settlement price at 4.14 p.m. Eastern time to 9.30's opening bell""",~0:15
+ORG-CLOSE,A,M2024:L47,settlement = close of the 16:14 1m RTH candle; Monday uses Friday's,
+FVG-VALID,D,M2024:L34,"""Inefficiencies have to stay with one or two candles and leave it""; building multiple candles inside ""isn't gonna perform""",~0:58
+ATH-RULE,A,M2024:L50,"""I favor a run here cuz I'm trying to avoid picking a top""; stay bullish until proven wrong by a breakdown","~0:00, ~5:00"
+ATH-RULE,A,M2024:L51,"""we're trading with all-time highs ... you stick with going long until it proves otherwise""",~2:00
+NFP-THU-FRI,A,M2024:L50,"NFP week: ""focus on your setups on Monday and Tuesday and be done by New York session opening on Wednesday"" (new traders)",~8:00
+EXIT-STYLE,B,M2024:L51,"""several limit orders layered below that in the event that we didn't get down to"" the 21,490 target; two filled",~7:00
+STOP-PLACE,G,M2024:L51,"two inefficiencies: ""always give room for it to trade from the higher one""",~10:00
+FVG-ENTRY,A,SMC2026:139,"""You buy the fair value gap high or upper quadrant level when it's bullish ... many times it'll go down there and just touch one tick into the high of it""",
+FVG-ENTRY,B,SMC2026:142,"short entries: ""I'm trying to secure entries above the midpoint or consequent encroachment level"" of the bearish FVG",
+FVG-CARRY,A,SMC2026:143,"""The first fair value gap that forms after that, keep that on your chart. Project that forward ... 20 days""",
+FVG-CARRY,A,SMC2026:142,"turtle soup: ""the first presented fair value gap after that that is the one you want to carry forward""",
+FVG-CARRY,A,SMC2026:138,"""gravitating back to first [presented] fair value gap ... before the close of the week ... because they're a magnet""",
+FVG-CARRY,A,SMC2026:140,"FPFVG ""from January 2nd ... two Fridays ago"" graded in eighths, still respected on Jan 12",
+FPFVG-DEF,H,SMC2026:140,"""if it's less than 10 handles in NQ, chances are you're already 80% likely that that's not the first presented fair value gap""",
+FPFVG-DEF,H,SMC2026:138,"small first gap skipped: ""It displaced into that ... break away ... gap ... and it doesn't have that much of a range versus this one""",
+FPFVG-DEF,D,SMC2026:139,"""the first presented fair gap during pre-market session hours. That means 7:00 to 9:30""; the 07:01-07:02 gap ""is a common gap""",
+FPFVG-DEF,D,SMC2026:140,"07:00 FPFVG ""displaces above this high ... What's the time? 7:00 in the morning""",
+SEASON-ACTIVITY,C,SMC2026:138,"""I'm waiting for the first week to get through in February. And it's usually the first Tuesday of every February""",
+SEASON-ACTIVITY,C,SMC2026:140,"""first couple weeks ... like the Asian session or the accumulation phase of the yearly candle ... I wait until the first Tuesday""",
+SEASON-ACTIVITY,C,SMC2026:141,"""dad waits until the second week of February generally each year before I start putting anything into the marketplace""",
+SEASON-ACTIVITY,A,SMC2026:143,"""I stopped trading around the holidays because it gets very thin""; streams resume Feb 10",
+PREMARKET-RANGE,H,SMC2026:143,"""mark off midnight Eastern time to 7:00 in the morning. Whatever the lowest low there is, if it's relative equal lows, that's a loaded deal""",
+PREMARKET-RANGE,G,SMC2026:140,"""between 7:00 in the morning and 9:00 ... run for liquidity""; 07:00 FPFVG into the Asian session relative equal highs",
+PREMARKET-RANGE,G,SMC2026:138,"pre-session range from ""the lower of the relative equal highs"" to the pre-8:30 low; draw to the smooth side",
+EXIT-STYLE,C,SMC2026:139,"""If I'm getting long in the opening range at 9:30 to 10:00 or ... 7:00 ... I'm going to be looking for 10:00 to 11:00 to offboard something""",
+EXIT-STYLE,C,SMC2026:140,"London: ""the extreme of the range is usually defined by 10:00 to 11:00 in the morning. So, that's profit taking""",
+EXIT-STYLE,B,SMC2026:142,"""as soon as you feel that ... just simply take something off ... move your stop. Roll it""",
+NEWS-WAIT,G,SMC2026:139,"""I'm not going to trade the morning of PPI and CPI ... this morning at 9:00, I would go back in and start looking for trades""",
+OPEN-RANGE-TRADE,D,SMC2026:143,"""if I'm really dialed in ... in pre-market hours ... I'm going to destroy the opening range ... if I'm not ... I'm going to wait probably till 10:00""",
+OPEN-RANGE-TRADE,A,SMC2026:141,"""If it drops down and stops me out, then I'll wait until 10:00 to trade""",
+ORG-CE-WINDOW,D,SMC2026:142,"""Even though it went past 10 o'clock ... I still think it's a viable option ... because that daily suspension block ... is such a big elephant in the room""",
+ORG-CE-WINDOW,A,SMC2026:140,"""70% of the time you're going to see that deliver by 10:00""; CE tagged before 10:00",
+LIQ-LOCATION,C,SMC2026:140,"""If that low or high has a wick, you have to grade that ... it's only going to go down into upper quadrant, consequent encroachment or lower quadrant and then reject""",
+LIQ-LOCATION,A,SMC2026:143,"""The one to the right is slightly higher than the one to the left. So this is a strong candidate for a raid""",
+STOP-MGMT,E,SMC2026:142,"""Never let a stop loss go stale ... Every time it makes a new equity high, find a way to adjust your stop closer""",
+STOP-MGMT,A,SMC2026:139,"""you start moving the stop a little bit ... You don't jam it out to break even just because you want to get out of that condition of risk""",
+LONDON-MACRO,B,SMC2026:140,"""London kill zone ... 2:00 in the morning to 4:00 a.m. That's your sweet spot, but it goes all the way to 5:00 a.m.""; ""4:00 a.m. is the sweet spot""",
+OVERNIGHT-HOLD,A,SMC2026:139,"""because of all the things that's going on around the world ... overnight gap risk, I'm not interested in that""",
+STOP-PLACE,C,SMC2026:139,"""Candlestick number one's low is the stop ... bearish fair value gaps, the stop is above the high of candlestick number one""",
+GAP-LIFE,C,SMC2026:140,"""by having them on for at least 5 days ... whether they fill in or stay open, they're important""",
+ORG-AFTER-CE,B,SMC2026:138,"""If it went through here and sliced through that on a closing basis, then I would abandon this gap closure portion""",
+FED-SPEECH,A,M2023:037,"Fed chair testimony at 10:00 = treat like a rate announcement: no AM trading, no bias, not even demo trades",~3:09-9:17
+FED-SPEECH,A,M2023:038,"observation-only session because the Fed chair spoke at 10:00: ""observe only, do not trade""",~39:59-40:50
+FED-SPEECH,A,M2023:067,Fed chair testimony/speech at 10:00: no AM trade; trade only 13:30-16:00,"~0:34:00, ~0:57:30"
+FED-SPEECH,B,M2024:L37,"don't trade while he talks and for 15 minutes after; a speech in the 09:00-10:00 hour = ""you want to be trading before 8:00 in the morning""","~1:12, ~5:00-8:00"
+FED-SPEECH,B,SMC2026:022,"live long 07:00-09:30 on Fed-chair-speech day; partials before the 10:00 speech, ""fund the trade"", raise stop (= te63)",
+FED-SPEECH,C,SMC2026:064,"""Why don't you take a trade until 10:00? Because the Fed chair is talking at 10:00""; live short at 10:00 during the talk",
+FED-SPEECH,C,CH:ch27,"EURUSD Tue 2020-12-01, Fed chair 10:00 NY: NY-open OTE entry held and scaled out 10:39-14:57 (forex)",~10:39-14:57
+INSIDE-DAY,A,M2023:012,inside day (high below and low above previous day) -> expect a large range day next,~16:17
+INSIDE-DAY,A,M2023:001,low-volatility day: expect an inside day relative to the previous day's high/low,~17:01-19:02
+INSIDE-DAY,A,SMC2026:011,"back-to-back inside days: ""we had yet to trade above Tuesday's high or Monday's high, or below ... daily lows"" = large range expansion incoming",
+INSIDE-DAY,B,CC:cc06_007,"volatility contraction: an inside bar (lower high and higher low) judged on the bodies, not the wicks; or the smallest range of 3 or 7 days",
+INSIDE-DAY,B,SMC2026:129,"""the body was not able to go below the previous day's body. And this body was not able to go above previous day's body. So, this is an inside day despite ... the wick""",
+INSIDE-DAY,C,SMC2026:131,"ICT's version (vs the classic): ""The body of the candle for today's trading is inside Friday's range. So, yes, the wicks are allowed to do the damage.""",
+HOLIDAY-WEEK,A,M2024:L50,"Thanksgiving week = range bound, fewer large flows, sustained runs unlikely (trades still possible)",~2:00-3:00
+HOLIDAY-WEEK,B,SMC2026:117,"""We're going into a time when there's low volume ... Passion Week ... I'm not engaging price action. I'm not trading.""",
+HOLIDAY-WEEK,B,SMC2026:143,"""I stopped trading around the holidays because it gets very thin""",
+HOLIDAY-WEEK,C,M2023:072,holiday weeks: the low-volume holiday day distorts the week; expect cleaner delivery late in the week (Thu/Fri),~3:36-4:36
+HOLIDAY-WEEK,D,M2024:L21,Caleb: no trades on Fridays into holiday weekends; the higher-probability setups form early in the week (treat it like an NFP week),"~28:00-29:00, ~48:00-51:00"
+WICK-PRIORITY,B,L2025:L02,Gold daily: FVG formed on a wick; 'this wick is not the importance. This wick is the importance. So you want to grade that.' (quote),
+UNICORN,B,L2025:L02,'second stage reaccumulation or second stage redistribution which is the unicorn of the models' (quote),
+PARTIAL-TRIGGER,B,L2025:L02,'if it drops a body below consequent encroachment of the one of these PD arrays ... cut half the position' (quote),
+STOP-MGMT,A,L2025:L02,Hold stop under the SMR low; trail to just under the new swing low after it closes; no early exit (paraphrase),
+STOP-MGMT,A,L2025:L09,"'never, never, never' roll the stop under the IFVG until structure breaks; trail with intermediate swing points (quote)",
+SMT-SET,B,L2025:L02,"'the greater importance is placed on the S&P more than the NASDAQ'; Dow divergence: 'I don't care' (quote, Dow only 30 stocks)",
+SMT-USE,A,L2025:L02,SMT at the low (DXY vs USDJPY/USDCHF) 'could be indicative of a shift in internals' as a qualifier for a reversal (paraphrase),
+SMT-USE,C,L2025:L02,"Without SMT, short the weaker pair: the one with 'larger more prominent down close candles' (EURUSD vs GBPUSD) (quote)",
+OVERNIGHT-HOLD,A,L2025:L02,'Not that I'm holding overnight when I take trades anymore because ... gap risk' (quote),
+OVERNIGHT-HOLD,A,L2025:L07,'overnight gap risk should be your number one priority ... Don't hold overnight' (quote),
+EXIT-DEPTH,B,L2025:L02,Low-hanging fruit objective 70.5 / three-quarters of the move; 'does not have to go all the way back' (paraphrase),
+FIXED-RR,A,L2025:L02,"Targets are the draw: 70.5 of the dealing range, the three-days-back high (purge and revert), first swing high; not fixed multiples (paraphrase)",
+TF-CHOP,A,L2025:L02,Spotty daily META: 'you're going to have to come up ... weekly chart ... look how much cleaner price action gets' (quote),
+LIQ-LOCATION,A,L2025:L02,Sell stops rest below the old low; relative equal lows validated by a slightly higher later low (paraphrase),
+LIQ-LOCATION,C,L2025:L02,ES/Dow wick graded on relative equal lows; want a close below the wick CE to speed the run; shorts toward its lower quadrant (paraphrase),
+RANGE-ANCHOR,A,L2025:L02,Dealing range for 70.5 framed from the highest high before the drop to the SMR low (wick extremes) (paraphrase),
+IFVG-CONFIRM,A,L2025:L02,"'That close right there, above the inversion fair value gap ... Bang validates.' one close beyond the gap (quote)",
+FPFVG-DEF,B,L2025:L03,"Opening-range FPFVG is qualified by displacement/structure shift across the swing low after a raid, not just first in time (quote: 'there has to be some basis')",
+FPFVG-DEF,D,L2025:L03,"Same logic applied to London 01:30-02:00 and NY 07:00-07:30 opening ranges, not only 09:30 (paraphrase)",
+FPFVG-DEF,B,L2025:L09,'the first one that has the very clear distinction ... much more prominent ... versus small little tiny separations' (quote),
+FPFVG-DEF,H,L2025:L09,"A tick or handful-of-ticks gap is a common gap, not the FPFVG; the prominent displacement gap with a couple of handles is (paraphrase)",
+PREMARKET-RANGE,D,L2025:L03,"07:00-07:30 is itself the NY open kill-zone opening range (first 30 min of the kill zone, read 06:30 narrative); London OR 01:30-02:00 = 30 min before its kill zone",
+BIAS-SOURCE,E,L2025:L03,"Session-based: opening range FPFVG after a raid, 'not dependent on daily bias ... weekly bias ... anything except what's available ... based on time and price' (quote)",
+GAP-LIFE,E,L2025:L07,Keep today's ORG quadrants plus the last three RTH sessions (four sets); additionally carry indefinitely the ORG of the day whose BODY left above an old ATH (quote),
+GAP-LIFE,E,L2025:L10,"'the opening range gaps over the last three days, put them on your chart' (quote)",
+ATH-RULE,A,L2025:L07,"'you as an inexperienced individual, you should never ever ever entertain the idea of trying to pick a top ... a fool's errand' while explaining 3-stage staging (quote)",
+WEEK-PROFILE,C,L2025:L07,"'Here's Thursday creating the high' (Oct 9) and Thursday Oct 2 high, Friday fade (paraphrase)",
+WEEK-PROFILE,C,L2025:L09,'prepare for Thursday's effect ... it likes to create these false highs and it can start to pull back' (quote),
+ORG-CLOSE,A,L2025:L10,'4:14 p.m.' last RTH print on the 1-minute chart; RTH ORG high dropped on that close; 'it stops at 4:15' (quote),
+NDOG-DEF,A,L2025:L10,NDOG from the 17:00 close (last print 4:59) to the 18:00 restart on the ETH chart (quote),
+ORG-CE-WINDOW,A,L2025:L10,'70% likelihood that the market's going to go up to this level here before or by 10:00 a.m.' (quote),
+OPEN-RANGE-TRADE,B,L2025:L10,"Trades the open: soup long below the taken low, offset into the NDOG low, runner for the ORG high (paraphrase)",
+PARTIAL-TRIGGER,A,L2025:L10,"At the NDOG low: 'take something off ... Scale off', runner for next target (quote)",
+LIQ-LOCATION,A,L2025:L10,Relative equal highs with clean smooth edges / Asia highs as the draw; sell side only below the single low (paraphrase),
+ORG-CLOSE,A,L2025:L04,quote: 'where we settled at the previous day at 4:14 p.m. Eastern time' and the 9:30 open,
+ORG-CLOSE,A,L2025:L05,quote: 'the difference between where we settled yesterday at 4:14 p.m. Eastern time and then we opened up at 9:30',
+ORG-CLOSE,A,L2025:L08,quote: 'going into 4:14 p.m. Eastern time ... label that RTH closing price' (for the CFD ORG),
+ORG-CLOSE,A,L2025:L06,paraphrase: 'five o'clock PM and 4:14 PM Eastern time' as the reference times,
+NDOG-DEF,B,L2025:L06,"paraphrase, weak: both 17:00 and 16:14 plus the 18:00 reopen should be on the chart",
+RANGE-ANCHOR,A,L2025:L04,quote: 'the highest high and the lowest low' of the 20-day look back,
+FVG-VALID,B,L2025:L04,"quote: 'any portion of this candle that makes the actual gap ... needs to be laying on top of this line [quadrant] ... otherwise a common gap, 50/50'",
+FVG-VALID,B,L2025:L06,"quote: 'every high probability fair value gap, every one of them lays on top of a quadrant'",
+WICK-PRIORITY,B,L2025:L04,paraphrase: FVG is high probability only when it lies on the wick quadrant; wicks and inefficiencies are the first two things he lists,
+OB-CANDLE,A,L2025:L04,quote: 'All these consecutive candlesticks is one order block ... you have to consider the entire range' (lowest-candle only is the restrictive option),
+UNICORN,B,L2025:L04,"quote: 'second stage reaccumulation or second stage redistribution, the unicorn, they will always lay on one of these quadrants'",
+UNICORN,C,L2025:L16,unicorn = FVG touching a premium/discount wick quadrant during a macro time (quote: 'it's also during a macro time ... another unicorn in your repertoire'),
+MACRO-GRID,A,L2025:L04,paraphrase: a 14:20 FVG is 'not the right time ... I know there's a lot of people teaching weird times'; use 14:50-15:10,
+MACRO-GRID,B,L2025:L05,quote: 'during the macro 7:50 Eastern time to 8:10 that's my macro time',
+MACRO-GRID,B,L2025:L04,paraphrase: 06:50 candle on DXY 'entering a macro' into the 07:00-10:00 window,
+PREMARKET-ENTRY,B,L2025:L05,"quote: setup 'forms every single day ... between 7:00 in the morning, 10:00 in the morning Eastern time ... a 3-hour window'",
+PREMARKET-ENTRY,B,L2025:L06,quote: 'New York open kill zone 7 o'clock to 10 o'clock ... You can make your entire career just with this',
+PREMARKET-ENTRY,B,L2025:L04,paraphrase: DXY run off the quadrant at 06:50-07:00 'in the 7:00 to 10:00' window,
+BIAS-SOURCE,A,L2025:L04,"paraphrase: first grade the 20-day range and the premium/discount location, then DXY risk on/off, then intraday PD arrays",
+CONTRACT,A,L2025:L06,"quote: 'Z is the contract month, delivery December ... GC Z2025' (gold) and December NQ",
+CONTRACT,A,L2025:L08,quote: 'focusing on December mini NASDAQ futures',
+CONTRACT,A,L2025:L05,quote: 'the Christmas ... December contract for E-mini',
+ATH-RULE,A,L2025:L11,quote: 'we're part of a primary bullish market. So don't think top.',
+ATH-RULE,A,L2025:L12,quote: 'try to avoid going short ... if you don't have any experience ... avoid being short in these types of markets',
+ATH-RULE,A,L2025:L06,"paraphrase, gold: 'I'm not trying to pick a top in that market'",
+TWO-SIDED,A,L2025:L12,quote: 'it becomes a 50/50 higher or lower ... it's hands off to sit still',
+TWO-SIDED,A,L2025:L05,paraphrase: EURUSD 'could go either way ... that's why I stick with the NASDAQ',
+TWO-SIDED,A,L2025:L06,"paraphrase: DXY 'kind of neutral', two pools, if-then",
+RESISTANCE-DAY,A,L2025:L11,quote: 'the best skill set you can have as a trader is knowing when not to risk money' on a high resistance day,
+RESISTANCE-DAY,A,L2025:L08,"paraphrase: forex is 'high resistance, not low resistance liquidity runs ... very difficult for you to navigate' so he avoids it",
+RESISTANCE-DAY,C,L2025:L11,paraphrase: forecast before the open from decoupling (DXY/gold/NQ all down) and lack of smooth draws; 'problematic' day announced in advance,
+REENTRY,B,L2025:L06,quote: 'start building my position up with half the position I took as an initial loss',
+STOP-PLACE,E,L2025:L06,paraphrase: long with the stop 'at consequent encroachment or tick below' the FVG; leave if below the upper quadrant,
+STOP-MGMT,I,L2025:L04,"stop to break-even plus commissions after 40% of the way to target (hypothetical 40 of 100 handles with 10-handle risk), not a halfway or 25% rule",
+EXIT-STYLE,B,L2025:L04,"quote: 'take something off there to make sure you pay yourself, fund the trade, then let it rip' (first 30 minutes)",
+EXIT-STYLE,A,L2025:L04,quote: last hour is a 'cookie cutter shark' ... 'get that little bite of it. That's it. You're done.',
+PYRAMID-WHERE,D,L2025:L06,in a confirmed strong bull (FVGs left open) add on every short-term retracement; after a stop-out re-add at half size,
+RANGE-REGIME,A,L2025:L04,"inside a band created by a huge daily candle, trade PD arrays between its lower and upper quadrants and stand aside until its high or low is taken; do not trade breakouts (quote: 'I'm not teaching buy a breakout and sell a breakout')",
+IFVG-CONFIRM,A,L2025:L12,paraphrase: 'wait for it to break through it and then come right back up into it and then you can sell short there',
+FVG-CARRY,A,L2025:L08,"paraphrase, weak: first presented FVG 'carrying that forward and grading it'; prior day ORG reused next day",
+LIQ-LOCATION,C,L2025:L16,"paraphrase: premium wick above relative equal highs graded as the next PD array (wick high, upper quadrant, CE)",
+TGIF-DEPTH,B,L2025:L08,paraphrase: levels drawn at 20/30/40% of the weekly range; day 'almost went down to half the weekly range' still called TGIF delivered,
+MACRO-GRID,B,L2025:L47,ICT quote: 'trading up into the 6:50 to 7:10 a.m. Eastern time macro that supposedly never exists' (caption '650 to 610'),
+MACRO-GRID,B,L2025:L54,"ICT quote: 'every macro, every 20 minute interval ... the first 10 minutes after the top of the hour and the last 10 minutes prior to the top of the hour ... record in your one and five minute chart'; also names 12:50-1:10 and 2:50-3:10",
+MACRO-GRID,B,L2025:L55,paraphrase: names the '1:50 to 2:10 macro' and '2:50 to 3:10 macro' as breakaway/drop times,
+LUNCH-WINDOW,C,L2025:L54,ICT quote: 'the lunch macro is 11:30 ... as far as 1:30 p.m. ... a two-hour window collectively referred to by me as the New York lunch',
+LUNCH-TRADE,B,L2025:L54,"ICT quote: 'by hitting the upper quadrant of the opening range when it's bullish you can time an entry in here to go higher' (IFVG, turtle soup or the run back)",
+LUNCH-TARGET,A,L2025:L54,"paraphrase: at 11:30 'buy side resting above' the morning's lows, expect a retracement against the AM move",
+LAST-HOUR,B,L2025:L54,ICT quote: 'four macros inside that last hour'; 3:15-3:45 then the 3:50 market-on-close candle 'rocket fuel' to -2.5 SD,
+LAST-HOUR,B,L2025:L55,"paraphrase: 2:50-3:10 macro then 'market on close, which is the 3:50 to 4 o'clock, that last little flurry' driving price down",
+OPEN-RANGE-TRADE,B,L2025:L47,"ICT quote: 'for the morning session ... the pre-session or during the opening range or the first hour trading, that little area of opportunity I've been focusing on for this year's executions'",
+OPEN-RANGE-TRADE,B,L2025:L52,"paraphrase: shorts the first presented FVG at the ORG high after the open and ahead of the 10:00 data, then longs the ORG CE",
+OPEN-RANGE-TRADE,B,L2025:L54,ICT quote: 'the algorithm is going to leave something there for smart money' in the 9:30-10:00 range; trades the first presented FVG and the 10:00 Silver Bullet,
+FPFVG-DEF,A,L2025:L63,ICT quote: 'first presented fair value gap from the opening range ... that can't be 9:30 but can be as early as 9:31',
+FPFVG-DEF,A,L2025:L54,ICT quote: 'the range in time is here from 9:30 to 10:00 ... you're having to look inside that portion of time for the very first presented fair value gap',
+FPFVG-DEF,B,L2025:L54,ICT quote: 'wouldn't it be favorable to see a larger fair value gap than this one that's in an opposing direction ... within the context and narrative ... a larger displacement and much more significant',
+FPFVG-DEF,H,L2025:L54,"ICT quote: 'a very small fair value gap, it's minuscule and it really didn't do anything' so the next, larger one is the first presented",
+FPFVG-DEF,D,L2025:L54,paraphrase: first presented FVG inside the 13:30-14:00 afternoon opening range,
+FPFVG-DEF,D,L2025:L63,paraphrase: 'the first inefficiency after the PPI number' used as the point of interest,
+FPFVG-DEF,D,L2025:L55,ICT quote: 'the very first inefficiency that forms once the week starts ... along the same premise as the first presented fair value gap',
+FVG-CARRY,A,L2025:L56,ICT quote: 'return back to yesterday's first presented fair value gap and then maybe go up into those smooth highs',
+FVG-CARRY,A,L2025:L55,ICT quote: first inefficiency of the week 'you extend them throughout the entirety of the week and they're going to be utilized again',
+ORG-CLOSE,A,L2025:L52,ICT quote: 'the opening range gap high is the previous settlement price at 4:14 p.m. Eastern',
+ORG-CLOSE,A,L2025:L55,ICT quote: 'the regular trading hours previous settlement price' becomes the ORG high or low at 9:30,
+ORG-CLOSE,A,L2025:L61,paraphrase: previous regular trading hour settlement; 'you find that by going into regular trading hours',
+IFVG-CONFIRM,B,L2025:L53,ICT quote: 'once we leave the upper half and come outside on a closing basis ... watch does it return back inside of it and does the lower half maintain price and does it stay outside the upper half',
+IFVG-CONFIRM,B,L2025:L55,"ICT quote: 'come back and touch the high of it, we dropped outside of it, now it's validated. We want to see it respect the lower half and disregard the upper half'",
+IFVG-CONFIRM,B,L2025:L68,"ICT quote: 'break below it, close, and then start a new candle, trade up into it and avoid trading back in the upper half ... we don't ever want to see the bodies lay in the upper half'",
+OB-CANDLE,A,L2025:L48,"ICT quote: 'these two consecutive up close candles, which is a bearish order block'",
+OB-CANDLE,A,L2025:L54,"ICT quote: 'all of these candles here, the lowest opening price, that's change in the state of delivery ... the bearish order block'",
+PYRAMID-WHERE,B,L2025:L63,ICT quote: 'if I hadn't already accumulated the 15 contracts position ... I'd be looking to add one right there ... all that is is coloring outside the lines' (add at the CE),
+PYRAMID-WHERE,B,L2025:L60,ICT quote: 'if we can come back up and touch that one more time ... I'll add one more portion ... nothing wrong with taking a little bit of heat',
+REENTRY,C,L2025:L60,"ICT quote: 'never, never, never act on those impulsive thoughts ... if you get stopped out be content ... enough is enough' (no revenge re-entry)",
+REENTRY,A,L2025:L63,"paraphrase: stopped out in profit twice and re-entered the same draw (21,968); 'I'll be more inclined to re-enter' (note: those stops were at cost/in profit, size rebuilt from 3)",
+STOP-MGMT,A,L2025:L60,"ICT quote: 'I have to sit with that risk until I see a realized confirmation' (close below the wick CE), then 'move the stop to cover costs and that's it ... then you live in that trade'",
+STOP-MGMT,J,L2025:L63,"when price is in close proximity to the target and the prior high, move the stop to cost/CE so the trade cannot turn into a loss. ICT quote: 'I don't want to see a trade get close to my target and then come back and put me into a losing trade'",
+STOP-MGMT,K,L2025:L52,cost-cover triggered structurally by a close outside the ORG low and its failed retest. ICT quote: 'last chance ... that's when I move my stop to cover cost',
+STOP-PLACE,E,L2025:L60,ICT quote: 'put a stop just above consequent encroachment of this BISI. It's really modest risk',
+STOP-PLACE,E,L2025:L53,ICT quote: 'you place a stop just above consequent encroachment [of the IFVG]. That would be your underlying risk',
+STOP-PLACE,I,L2025:L63,"one tick beyond the previous candle's wick low. ICT quote: 'I would use that wick in the previous candle low, one tick below that, that would be my stop loss'",
+EXIT-DEPTH,B,L2025:L60,"ICT quote: limit set above the CE of the target BISI: 'if it comes down and just falls short of touching the consequent encroachment, that will still fill my limit order'",
+PARTIAL-TRIGGER,C,L2025:L52,"paraphrase: partials as price breaks below each intermediate low (one tick under the old daily low, then each lower low), stop lowered above the FVG high",
+PARTIAL-TRIGGER,A,L2025:L48,"ICT quote: 'a limit order for three of the four contracts' at the short-term buy side, last one trailed",
+EXIT-STYLE,B,L2025:L52,paraphrase: staggered partials with the last contract left to the limit near the low,
+EXIT-STYLE,B,L2025:L63,"paraphrase: banks costs at the open, second partial, 'take two off and keep one' to run to the 21,968 target",
+OVERNIGHT-HOLD,B,L2025:L53,ICT quote: 'right now I'm over the weekend holding short four contracts' with a limit at the low from Friday,
+CONTRACT,A,L2025:L47,ICT quote: 'five minute chart on NASDAQ June delivery contract for 2025',
+CONTRACT,A,L2025:L54,ICT quote: first presented FVG 'of NASDAQ June delivery contract',
+CONTRACT,B,L2025:L54,ICT quote: weekly analysis on the 'continuous chart ... contrast that with the actual contract month for delivery June 2025',
+RANGE-ANCHOR,B,L2025:L53,"ICT quote: 'a Fibonacci on the highest bodies and lowest body and had projections run' (stated inconsistently, see next)",
+RANGE-ANCHOR,A,L2025:L53,"ICT quote: 'the highest wick down to that lowest wick ... 0.5, then -1, then -1.5'",
+RANGE-REGIME,A,L2025:L54,ICT quote: 'inside of a large trading range ... use 75 to 80% of the trading range high and low and never trade outside the range ... ideal little intraday turtle soup formations',
+RANGE-REGIME,A,L2025:L55,paraphrase: holding pattern until one side (buy or sell side) is taken; inside day then release,
+FVG-VALID,B,L2025:L55,ICT quote: 'just because there's a three candle formation ... that doesn't mean it's an inefficiency I'm concerned about; it has to have something along the lines of time' (first displacement after the week starts),
+FVG-ENTRY,A,L2025:L60,paraphrase: waits for the touch of the low of the IFVG (near edge) and adds on re-touch,
+FVG-ENTRY,B,L2025:L63,paraphrase: adds at the CE of the opening-range FPFVG and builds longs between its low and the ORG high,
+BIAS-SOURCE,A,L2025:L55,ICT quote: 'the logic ... is many times rooted on higher time frame charts at the very minimum daily',
+RESISTANCE-DAY,A,L2025:L56,"paraphrase: 'if you've been apprehensive or reluctant to take a trade, great, that's exactly how you should feel right now' in hard, manipulated conditions",
+ATH-RULE,A,L2025:L24,quote: 'simply stay bullish until the market proves to you that it's completely and utterly broke down and reversed',
+ATH-RULE,A,L2025:L20,paraphrase: traded an intraday short against the bullish week and said take it only 'when you have a little bit more experience'; target the pre-market sell side a tick or two above in a bullish market,
+ATH-RULE,C,L2025:L24,"at ATHs take only buy signals until the market has completely collapsed; no counter-trend shorts at all (quote: 'Until the market completely collapses and shows you it's reversed, don't look for shorts'; same in L18 'continuous buy signals until they no longer work')",
+ATH-RULE,A,L2025:L17,"paraphrase: expects an intermediate-term high at ATH after a blowoff, but waits for relative equal lows to break (shift) before the short side",
+TGIF-DEPTH,B,L2025:L20,quote: 'you look for 20 to 30% as much as 40% retracement of the weekly range'; disregard TGIF at ATHs,
+CONTRACT,B,L2025:L33,quote: 'important to use [NQ1!] when you're using higher time frame charts ... front month or nearby contracts are always spotty',
+FPFVG-DEF,A,L2025:L39,quote: 'it has to be 9:31 ... Monday's first presented fair value gap of the week ... extend it ... used every time it gets to it until ... the last 30 minutes of trading on Friday',
+FPFVG-DEF,A,L2025:L42,paraphrase: first presented FVG of the 9:30-10:00 opening range (9:38 candle) called at 09:47 as an inversion FVG,
+FPFVG-DEF,A,L2025:L50,quote: 'first presented fair value gap ... 9:30 ... at the end of the opening range which is 30 minutes 9:30 to 10:00',
+FPFVG-DEF,B,L2025:L15,"quote: 'this first presented fair value gap is a BISI, not using 9:30. So this is the first one that formed'",
+FPFVG-DEF,B,L2025:L17,"quote: 'I like to use the more pronounced, the obvious displacement one ... it can be one tick, but I'm going to be more likely to pick an inefficiency that's much more protracted'",
+FPFVG-DEF,B,L2025:L49,quote: 'it's not a valid first presented fair value gap because ... this whole area here is a balanced price range ... that's not breaking away from anything',
+FPFVG-DEF,D,L2025:L36,"paraphrase: Asian-session FPFVG, PM-session first FVG and London-session first FVG all kept as separate workspace levels (last 5-10)",
+FPFVG-DEF,D,L2025:L50,quote: 'first presented fair value gap of the PM session opening range which is 1:30 to 2 p.m.',
+FPFVG-DEF,D,L2025:L44,"quote: 'the opening range for the afternoon ... begins at 1:30 to 2:00 ... the obvious displacement fair value gap, not these tiny cracks'",
+FPFVG-DEF,E,L2025:L40,paraphrase: executions made on a 15-second chart (every time he talks about executions); relative equal highs found at the open looking left,
+FPFVG-DEF,H,L2025:L50,quote: PM first FVG 'is too small and insignificant. Contrast that with this ... much more prominent. And there's a volume imbalance',
+FPFVG-DEF,H,L2025:L44,"quote: 'the obvious displacement fair value gap, not these little small tiny cracks between two candles'",
+FVG-CARRY,C,L2025:L39,"quote: Monday FPFVG should 'extend through the week and ... be used every time it gets to it until ... Friday' (horizon is one week, not 20 days)",
+FVG-CARRY,D,L2025:L36,quote: keep a workspace of 'only the PM session first [FVG] ... only populate the last five or last 10',
+FVG-CARRY,A,L2025:L38,paraphrase: Tuesday's FPFVG remains the next draw because it 'really didn't redeliver ... just an immediate delivery',
+FVG-CARRY,A,L2025:L44,"quote: 'We're not one and done ... We carry the PD array in the future ... 20, 40, and 60 days'",
+GAP-LIFE,A,L2025:L43,"quote: 'my stuff never gets stale, at least not for 60 days ... 20-day look back, 40-day look back, 60-day look back'",
+GAP-LIFE,C,L2025:L44,paraphrase: last Friday's ORG still acts as a draw/black hole under the NWOG; ORG of April 25 reused April 28-30 (L43),
+OPEN-RANGE-TRADE,B,L2025:L40,"paraphrase: entered long on the 09:30 candle after equal lows were stabbed and a bullish FVG reclaimed, stop 1 tick below, target the first equal highs",
+OPEN-RANGE-TRADE,B,L2025:L50,quote: 'during the 9:50 to 10:10 macro ... every one of these opportunities here get short',
+OPEN-RANGE-TRADE,D,L2025:L45,paraphrase: pre-market 15-second OB long taken; the open itself 'wasn't worth doing anything with long'; he skipped the morning,
+ORG-CE-WINDOW,A,L2025:L18,quote: opening range 'trades up to consequent encroachment which is 70% likelihood it's going to do that',
+ORG-AFTER-CE,A,L2025:L24,"paraphrase: at ATHs the market closes the gap and keeps going beyond the previous close, then reverses up; a bear trap",
+ORG-SIZE,B,L2025:L39,"paraphrase: large gap on good news, 'not see much of the gap closure'; big gaps slow setup frequency, be selective",
+WICK-PRIORITY,B,L2025:L13,"quote: reaction at 'the upper quadrant of the discount wick' (24,437) rather than the lower quadrant of the FVG it nearly reached: 'which one's going to be easier to get to? This one'",
+WICK-PRIORITY,B,L2025:L19,"quote: 'if I'm bullish, I want to see it trade into the upper quadrants. If I'm bearish ... resistance in the lower half of these discount wicks'",
+WICK-PRIORITY,B,L2025:L41,"quote: premium wick CE 'now acting as a discount array is 19,980 even'",
+WICK-PRIORITY,B,L2025:L43,quote: 'CE of this wick. It's a discount wick when price goes above it ... Boom. There's your entry',
+RANGE-ANCHOR,B,L2025:L36,quote: 'The bodies are telling you the narrative behind price ... the bodies went lower on this swing low than ... that constitutes a bullish breaker',
+RANGE-ANCHOR,B,L2025:L14,quote: gradient on wicks 'from the candlestick open to the high',
+RANGE-ANCHOR,B,L2025:L49,paraphrase: the only portion that counts as a gap is body to body; wick overlap without a body gap is not an inefficiency,
+IFVG-CONFIRM,B,L2025:L42,quote: 'it validates it by not going into the lower half or even ... the consequent encroachment and then rallies ... That was to me confirmation',
+IFVG-CONFIRM,C,L2025:L42,"paraphrase: first return goes in and right back out; 'You have to wait'; goes below once more, rallies above, back down into it, then runs: 'That's validating it'",
+IFVG-CONFIRM,A,L2025:L30,quote: 'it has to eat up all of these levels decisively and trade with a close below them',
+MSS-CLOSE,B,L2025:L20,paraphrase: break lower on a wick inside a BISI is 'not a market structure shift ... two PD arrays that are going to conflict'; small touches without bodies 'was not meaningful. Didn't close.',
+OB-CANDLE,A,L2025:L13,quote: 'an order block which is these two consecutive closed candles' (treated as one OB),
+OB-CANDLE,A,L2025:L19,"quote: 'the order block, which is the two consecutive down close candles'",
+OB-CLOSE,A,L2025:L17,quote: 'Consecutive closed candles is your bearish order block and changes the delivery at that candle's open',
+OB-CLOSE,A,L2025:L28,"quote: 'this down close candle's opening price which is the change in the state of delivery, my order block'",
+SMT-USE,E,L2025:L49,paraphrase: NQ lower low vs ES higher low in Asia Sunday night (liquidity event after extreme gap) marked the weekly low area; 'SMT divergence that never got cancelled out',
+SMT-USE,A,L2025:L49,"paraphrase: divergence used as a qualifier ('probably did enough for at least the beginning of the week'), not a standalone signal; 'not ... the capitulation'",
+STOP-PLACE,E,L2025:L37,quote: 'the initial stop loss was half of this wick' (wick CE),
+STOP-PLACE,E,L2025:L36,quote: 'My stop loss was consequent encroachment of this BISI',
+STOP-PLACE,E,L2025:L43,"quote: Venom stop 'consequent encroachment of [the SIBI/BISI pair] has to be just below that ... if it goes there, it's not a Venom'",
+STOP-PLACE,D,L2025:L40,paraphrase: stop 'immediately right below this by one tick' under the 09:30 candle low,
+STOP-MGMT,E,L2025:L45,"quote: 'I guarantee myself 300 bucks, 400 bucks, and then let's see how far we can milk this thing'",
+PYRAMID-WHERE,B,L2025:L17,quote: 'smart money would accumulate new shorts in there adding ... pyramiding adding' at each bearish OB/FVG on the way down,
+PYRAMID-WHERE,B,L2025:L36,paraphrase: added at the CE of the bullish gap and again just below the CE of the Asian FPFVG; stop raised after the rally,
+PYRAMID-WHERE,B,L2025:L45,"quote: entered above the CE, 'a little bit of heat on that, but ... the money collected funds the open position drawdown'",
+EXIT-STYLE,A,L2025:L49,"quote: 'I wanted something very easy low hanging for a target, relative equal highs ... I did not get any of that extra run and it's okay'",
+EXIT-STYLE,A,L2025:L20,paraphrase: counter-trend short: take the target a tick or two beyond the pre-market sell side; overzealous target forced two contracts off at worse price,
+TF-CHOP,A,L2025:L39,quote: 'whenever you see price going sideways ... you're going to have to toggle up. Go up a time frame or two ... 15 ... 30 minute ... hourly ... 4 hour then daily',
+TF-CHOP,B,L2025:L40,paraphrase: entry refined on a 15-second chart inside the macro window once HTF bias and narrative are known,
+TWO-SIDED,A,L2025:L28,quote: 'professionals don't like to push the edge in those kinds of environments because the only thing it does is dulls your edge'; sat on hands,
+TWO-SIDED,B,L2025:L39,quote: 'you have to submit to something and stick to it. So this candlestick's low is risk and this candlestick's close or less is an entry',
+NEWS-HOLD,A,L2025:L28,quote: 'if I was in there actively holding a position ... I'd be content with moving to the sidelines' on the CPI number; 'should not be trying to trade aggressively',
+NEWS-HOLD,A,L2025:L36,"quote: 'I don't want to stand in front of Powell, the Fed chair' (manual close before the speech)",
+NEWS-WAIT,D,L2025:L38,paraphrase: measured the CPI candle open-to-low wick; its upper quadrant overlapped the first presented FVG; wanted CPI to take sell side first,
+NEWS-WAIT,H,L2025:L42,"a 10:00 release (ISM) is treated like 08:30: quote 'you have to wait for that news to deliver', then validate the IFVG afterward",
+NFP-THU-FRI,A,L2025:L43,"quote: new students 'trade frequency falls off precipitously ... be content with Monday and Tuesday and maybe London or Asia Tuesday night into Wednesday ... paper trade or tape read on Wednesdays, Thursdays, and certainly non-farm payroll Friday'",
+NFP-THU-FRI,B,L2025:L43,"quote: 'Friday of non-farm payroll, absolutely, absolutely, I love doing that' (experienced); no last-hour trading Wed/Thu of NFP week",
+NFP-THU-FRI,B,L2025:L42,"quote: 'if you're not a seasoned veteran ... you probably shouldn't be trading on Thursday and Friday, non-farm payroll at all'",
+MONDAY,A,L2025:L44,"paraphrase: Monday execution (36 handles) in the AM and PM runs with NWOG, macros and FVGs; no Monday exclusion",
+MONDAY,A,L2025:L41,"paraphrase: Monday AM long taken at the FPFVG/VI; Monday 10:00 news noted, not skipped",
+LUNCH-TARGET,C,L2025:L18,quote: no lunch retracement on a parabolic day: 'No retracement back to here's 10 a.m. Find a low ... and noon ... neither one was even traded to',
+MACRO-GRID,A,L2025:L44,"quote: 'stop listening to these people that tell you there's a 20-minute after the hour macro, a 40 minutes after ... they're making up stuff'",
+MACRO-GRID,A,L2025:L38,quote: Silver Bullet at 10:00 'overlapping with the 9:50-10:10 macro',
+MACRO-GRID,B,L2025:L50,"paraphrase: 'comes all the way into the 1:50 to 2:10 macro' (caption '150 to 210', read as 13:50-14:10); other macros 09:50-10:10 and 10:50-11:10 cited",
+LAST-HOUR,A,L2025:L44,quote: 'the 3:15 to 3:45 Eastern Time macro. That last hour trading has this very sensitive 30-minute window',
+LAST-HOUR,A,L2025:L38,quote: 'a 3:15 p.m. to 3:45 p.m. ... macro' short break below the first FVG,
+LAST-HOUR,A,L2025:L50,quote: 'Going into the 3:15 to 3:45 macro ... that 30 minute interval',
+LONDON-MACRO,B,L2025:L20,"quote: 'when I trade forex, I'm looking at 1:00 a.m. to 5:00 a.m. That's my entire universe of London trading'",
+LONDON-MACRO,B,L2025:L39,"quote: 'at London open exactly at 3:00 in the morning, we get this huge run up' (3:00, not 3:30)",
+PREMARKET-RANGE,G,L2025:L40,"the 07:00-09:30 pre-market window's pools (relative equal highs/lows, London/Asia lows) are the day's targets; no NWOG/NDOG needed (quote: 'you don't need anything else in ICT's repertoire')",
+PREMARKET-ENTRY,B,L2025:L45,"paraphrase: pre-market 15-second order block long entered above the hourly FVG CE, then managed through the open",
+PREMARKET-RANGE,E,L2025:L41,quote: 'watch 8:00's low ... as long as the 8:00 low is intact ... I'm bullish' (08:00 reference level),
+BIAS-SOURCE,A,L2025:L17,"quote: 'we're using the daily chart for bias and direction and key sensitive levels, but the structure is inside of the intraday chart'",
+BIAS-SOURCE,A,L2025:L43,"quote: day trading higher time frame is the daily, short-term the weekly, swing the monthly",
+FVG-ENTRY,B,L2025:L49,paraphrase: entered 'right [at] the consequent encroachment' of the real first presented gap,
+FVG-ENTRY,B,L2025:L45,paraphrase: entered just above the CE of the hourly FVG with drawdown,
+FVG-VALID,B,L2025:L43,paraphrase: only the FVG inside the daily volume imbalance (told students to draw it on Monday evening) mattered on Tuesday,
+PARTIAL-TRIGGER,C,L2025:L30,quote: 'half of that [range between two levels] is event horizon. That is every PD array' (definition only),
+MIN-ROOM,D,L2025:L42,"practice targets of 30 handles AM and 20 handles PM per run (quote 'mission possible 30 handles in the morning, 20 handles in the afternoon'; also L44, L43); first pool 20-30 handles = 'low hanging fruit'",
+AFTER-BIG-DAY,C,L2025:L13,after a significant (large) Thursday range keep expectations very low for Friday (quote: 'it's already done enough'),
+ATH-RULE,C,L2025:L18,paraphrase: at ATHs focus on taking continuous buy signals until they no longer work,
+WICK-SELECT,A,L2025:L02,"quote: 'this wick is not the importance. This wick is the importance'; grade the lowest-reaching wick, ""not simply the length of the wick""",
+WICK-SELECT,A,L2025:L07,paraphrase: grades the highest-reaching premium wick among neighbours,
+WICK-SELECT,A,L2025:L16,paraphrase: uses the tallest / higher-reaching premium wick when trading up toward it,
+WICK-SELECT,A,L2025:L12,paraphrase: higher-reaching premium wick graded on the way up,
+WICK-SELECT,B,L2025:L09,"paraphrase: the longest, most elongated wick that also reaches the FVG low",
+WICK-SELECT,C,L2025:L06,"paraphrase: with price above all the premium wicks, grade the lowest one (the first on the path down)",
+WICK-SELECT,C,L2025:L04,paraphrase: only wicks on the path of the draw count; ignore wicks price has already passed,
+WICK-SELECT,D,L2025:L15,"paraphrase: grade both, plot them, watch which one price respects; ""not a hard and fast rule""",
+WICK-SELECT,D,L2025:L05,paraphrase: skip a wick whose edge shares a value with another PD array and use the next one,
+IFVG-CONFIRM,D,L2025:L03,"paraphrase: bearish FPFVG after a buy-side raid acts as an inversion FVG ""90% of the time"" (anticipated)",
+IFVG-CONFIRM,D,L2025:L09,"paraphrase: a lower low with an imbalance in the leg has a ""huge probability"" of becoming an IFVG (anticipate)",
+IFVG-CONFIRM,D,L2025:L02,"paraphrase: called the IFVG before it formed (""anticipate, do not react""), then ""Bang validates"" on the close",
+PDA-LOOKBACK,A,L2025:L04,"paraphrase: 20-day lookback is ""all I ever need""; 40/60 days only in a runaway (parabolic) market",
+PDA-LOOKBACK,B,L2025:L46,"quote: '20 day, 40 day, 60-day look back. You can look back further than 40 days ... a whole lot more experience'",
+PDA-LOOKBACK,B,L2025:L43,"quote: 'my stuff never gets stale, at least not for 60 days ... 20-day look back, 40-day look back, 60-day look back'",
+PDA-LOOKBACK,B,L2025:L44,"quote: 'We carry the PD array in the future ... 20, 40, and 60 days'",
+PDA-LOOKBACK,B,SMC2026:140,"quote: 'a look-back period of 20, 40, and 60 days, your highest probability ... setups are going to form in the last 20 days'",
+VENOM-STOP,A,L2025:L39,paraphrase: stop below the candle that pierces back above the sell-side low; entry at the second candle's close or less,
+VENOM-STOP,B,L2025:L43,"quote: stop at 'consequent encroachment of [the SIBI/BISI pair] has to be just below that ... if it goes there, it's not a Venom'",
+FED-SPEECH,B,L2025:L36,"quote: 'I don't want to stand in front of Powell, the Fed chair' (closed the trade before the speech)",

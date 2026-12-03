@@ -20,7 +20,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from claude_hf.daytypes import events
+from mentorship.calendar import events
 from . import levels as L
 from . import strategy as S
 
@@ -378,9 +378,15 @@ def ifvg_filter(ctx, sd, sw, gaps, i, p):
     return out
 
 
-def ifvg_stop(sd, g, entry: float, stop: float, p, i: int | None = None):
+def ifvg_stop(sd, g, entry: float, stop: float, p, i: int | None = None, tf: int | None = None):
     """M10 / A8 entry and stop for an inversion FVG: ifvg_entry "ce"; ifvg_depth (no prior pass ->
-    the far edge, else the CE); ifvg_stop_pts beyond the CE."""
+    the far edge, else the CE); ifvg_stop_pts beyond the CE. `tf` = the IFVG's timeframe in minutes (ifvg_stop="by_tf")."""
+    mode, pts = p.ifvg_stop, p.ifvg_stop_pts
+    if mode == "by_tf":                      # OA1029 Q98: daily+ -> CE + pts (3.0 when unset); under 1h -> the whole IFVG; 1h-4h -> CE as built [our interpretation]
+        if tf is not None and tf >= 1440:
+            mode, pts = "ce", (pts or 3.0)
+        else:
+            mode = "far" if tf is None or tf < 60 else "ce"
     ce = (g.top + g.bottom) / 2
     if p.ifvg_entry == "ce":
         entry = ce
@@ -396,9 +402,9 @@ def ifvg_stop(sd, g, entry: float, stop: float, p, i: int | None = None):
         orig = g.src + 1                     # the original gap's third candle
         ps = L.ifvg_passes(sd.h, sd.l, g.top, g.bottom, orig, g.i)
         stop = (g.bottom if ps == "none" else ce) - p.pad
-    if p.ifvg_stop_pts:
-        stop = ce - p.ifvg_stop_pts * p.es_pt - p.pad
-    if p.ifvg_stop == "far":                 # caption-gap M10-ifvg-stop-below-whole-ifvg (067 ~01:19:07): "my stop loss is below the inversion fair value gap" - the whole IFVG, never tightened inside it
+    if pts:
+        stop = ce - pts * p.es_pt - p.pad
+    if mode == "far":                 # caption-gap M10-ifvg-stop-below-whole-ifvg (067 ~01:19:07): "my stop loss is below the inversion fair value gap" - the whole IFVG, never tightened inside it
         stop = g.bottom - p.pad
         S._ES2.hit("ifvg_stop_far")
     if stop >= entry:
@@ -584,6 +590,9 @@ def array_order(ctx, sd, sw, i, p, session, risk_mult, fvg_entry, bz):
                 mitigation=False, propulsion=False)
     if kind == "ob" and p.ob_grade_mult != (1.0, 1.0) and sw.get("_es2_ob") is not None:
         S._ES2.tag(tags, **S._ES2.ob_grade_tags(sw["_es2_ob"]))     # caption-gap A12-mt-grading
+    if kind == "ob" and p.ob_mt_two_sided and sw.get("_es2_ob") is not None and S._ES2.ob_mt_dead(sd, int(sw["_es2_ob"]["k"]), float(sw["_es2_ob"]["mt"]), i):
+        stop = min(stop, float(sw["_es2_ob"]["lo"]) - p.pad)    # caption-gap A12-mt-worked-both-sides (cc09_008 ~14:37), review fix: the array OB's MT has worked on both sides - the stop falls back to the OB (wick) low [our interpretation: the array stop sits at the body low, the dead MT widens it]
+        S._ES2.hit("ob_mt_dead")
     S._SM6.array_tags(sw, kind, tags)                  # caption-gap A12-secondary-ob / A16-propulsion-entries: a body close under the candle's MT cancels
     if kind == "ob_post" and sw.get("_ob_post_mt") is not None:
         tags["cancel_close"] = float(sw["_ob_post_mt"])           # a body close under the candle's MT invalidates (A12)
@@ -868,6 +877,10 @@ def _cisd_ob(ctx, sd, sw, i, p, session, risk_mult):
         return None                                 # arm on the CISD bar itself, once (open mode: or on a later bar while the wait below holds)
     rng_hi = float(h[e:i + 1].max())
     entry = top if open_mode else min((sw["ext"] + rng_hi) / 2, ob.top)
+    if open_mode and p.cisd_open_discount and entry > (sw["ext"] + rng_hi) / 2 + 1e-9:
+        sw["cisd_open_wait"] = fl                   # OA1029 Q90: open_ref is still in premium of the post-CISD range - not armed yet (the CISD is not consumed; a later bar arms it once the range puts it in discount)
+        S._ES1.hit("cisd_open_premium")
+        return None
     if open_mode and entry >= c[i]:
         sw["cisd_open_wait"] = fl                   # review fix (A12-cisd-open-buy-level): the CISD bar closed back at / under the open - the buy limit would sit above the market; the CISD is NOT consumed, the order is armed on the first later bar that closes above the open (a body close under the run low voids it, floor)
         S._ES1.hit("cisd_open_wait")
@@ -1266,7 +1279,7 @@ CC_PROFILES = {1: ("two_session_up", "am_rally_pm_reversal", "cons_am_rally_pm_d
                -1: ("two_session_down", "am_decline_pm_reversal", "cons_am_decline_pm_rally")}
 
 
-def cc_profile(ctx, i, p):
+def cc_profile(ctx, i, p, at: int = 810):
     """T13 [CC] six index day profiles (cc10_013 ~1:21-15:43; cc10_014) classified at 13:30 from
     bars closed by then [our interpretation of the classification - the source reads them off an
     HTF array map]: the AM leg (09:30-12:00) = +1 when its low came before its high and it closed
@@ -1277,25 +1290,26 @@ def cc_profile(ctx, i, p):
       - else the two-session trend profile (1 / 2);
       - NFP days: "seek_destroy" (the exception).
     Returns (name, PM direction: +1 / -1 / 0) or None before 13:30; cached on ctx."""
-    k810 = S._idx_at(ctx, 810)
-    if i < k810 or k810 >= len(ctx.t):
+    k810 = S._idx_at(ctx, at)                                # (caption-gap D16-big-range-day-runner-past-noon: at=720 classifies the profile at the 12:00 AM exit from the same AM leg - the bars closed by 12:00)
+    if i < (k810 if at == 810 else k810 - 1) or k810 >= len(ctx.t):
         return None
-    if getattr(ctx, "_cc_prof", None) is not None:
-        return ctx._cc_prof
+    ck = "_cc_prof" if at == 810 else "_cc_prof_%d" % at
+    if getattr(ctx, ck, None) is not None:
+        return getattr(ctx, ck)
     if "jobs" in events(ctx.day):
-        ctx._cc_prof = ("seek_destroy", 0)
-        return ctx._cc_prof
+        setattr(ctx, ck, ("seek_destroy", 0))
+        return getattr(ctx, ck)
     a, b = S._idx_at(ctx, 570), S._idx_at(ctx, 720)
     b = min(b, k810)
     if b - a < 2:
-        ctx._cc_prof = ("unclear", 0)
-        return ctx._cc_prof
+        setattr(ctx, ck, ("unclear", 0))
+        return getattr(ctx, ck)
     h, l, o, c = ctx.h[a:b], ctx.l[a:b], ctx.o[a:b], ctx.c[a:b]
     ih, il = int(np.argmax(h)), int(np.argmin(l))
     d = 1 if (il < ih and c[-1] > o[0]) else -1 if (ih < il and c[-1] < o[0]) else 0
     if d == 0:
-        ctx._cc_prof = ("unclear", 0)
-        return ctx._cc_prof
+        setattr(ctx, ck, ("unclear", 0))
+        return getattr(ctx, ck)
     from .calendar import release_times
     adr = S.adr5(getattr(ctx, "hist", [])[-5:])
     cons = (not any(R >= 600 for R in release_times(ctx.day)) and adr is not None
@@ -1307,8 +1321,8 @@ def cc_profile(ctx, i, p):
         x = float(h.max()) if d > 0 else float(l.min())
         at_arr = any(tf_ in ("4h", "D") for tf_ in conf.at(now, x, -d))   # the opposing array (real price)
     name = CC_PROFILES[d][2 if cons else 1 if at_arr else 0]
-    ctx._cc_prof = (name, d if name.startswith("two_session") else -d)
-    return ctx._cc_prof
+    setattr(ctx, ck, (name, d if name.startswith("two_session") else -d))
+    return getattr(ctx, ck)
 
 
 def finish_gates(ctx, sd, sw, i, p, session, entry, tags: dict, lvt: list, lvx: dict) -> bool:
@@ -1441,13 +1455,18 @@ def sick_sister(ctx, sd, i, p, session, entry):
         sisters.append((ctx.partner2[0], ctx.partner2[1][sd.sign]))
     if not sisters:
         return None
-    m0 = 810 if session == "PM" else 570
+    m0 = 810 if session == "PM" else p.sick_count_at
+    if p.sick_consol_only and not S._CG1.consol_day(ctx, session, i):
+        S._f("x_sick_not_consol")
+        return None
 
     def refs(c_, s_):
         k = S._idx_at(c_, m0)
         if k <= c_.start or k > len(c_.t):
             return None
         tk = S._tick(p)
+        if p.sick_refs == "053":
+            return S._CG1.sick_refs_053(c_, s_, k, tk)
         hk = "pdh" if s_.sign > 0 else "pdl"
         lv = [s_.x(v) for kk, v in c_.pd.items() if kk.startswith(hk)]
         ok = "pmh" if s_.sign > 0 else "pml"

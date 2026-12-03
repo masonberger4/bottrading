@@ -52,7 +52,7 @@ import warnings
 import numpy as np
 import pandas as pd
 
-from claude_hf.daytypes import JOBS, day_type, events
+from mentorship.calendar import JOBS_SET as JOBS, day_type, events
 from . import calendar as _calendar  # noqa: F401  (loads 2019-2025 event dates)
 from .calendar import next_trading_day, release_times
 from . import levels as L
@@ -102,11 +102,12 @@ class Params:
     eq_tol_pts: float = 0.5        # relative equal highs/lows tolerance, ES points
     exit_before_pts: float = 0.5   # exit this far in front of a liquidity target
     min_risk_pts: float = 1.0
+    fill_stop_guard: bool = True   # stop-side guard (Mase 2026-11-17): an order whose fill price is at or beyond its own stop is cancelled, not filled (False = the old behaviour, kept for comparison only)
     max_risk_pts: float = 15.0
     min_rr: float = 1.0
     partial: float = 0.5
-    entry: str = "edge"            # "edge" (top of a BISI) or "ce" (50% of the gap)
-    stop_mode: str = "ob_mt"       # "ob_mt" or "fvg"
+    entry: str = "ce"            # "edge" (top of a BISI) or "ce" (50% of the gap)
+    stop_mode: str = "wick_ce"       # STOP-PLACE card E (8 videos): E6 wick CE stop; "ob_mt" (A) / "fvg_candle" (B) / "fvg_c1_low" (C) / "ce2" (G) / "fvg" (beyond the gap)
     stop_buffer: float = 0.01
     fvg_wait: int = 2              # bars after the structure break to wait for an FVG
     entry_tf: str = "1m"           # run on 1m bars, enter in: "1m" a 1m FVG; "5m" a 5m FVG (or the
@@ -171,7 +172,7 @@ class Params:
                                    # beyond its CE (wicks may poke) exits the trade before T1
     skip_news: bool = False        # no trades at all on 08:30 / 10:00 release days
     # decisions in mentorship_rules.md section 3 (D#); defaults are the recommended ones
-    mss_mode: str = "close"        # D3: structure shift on a candle "close" or a "wick" through
+    mss_mode: str = "wick"        # D3: structure shift on a candle "close" or a "wick" through
     mt_mode: str = "body"          # D4: order-block mean threshold of the "body" or full "range"; caption-gap D4-mt-source-tally (entries_stops_sizing #1/3): "sensitive" = (high + open) / 2 (cc04_013 ~07:02), "body_single_range_blended" = the body mean of a single candle, the range mid of a multi-candle block (065A)
     exit_mode: str = "split"       # D5: "split" = before arrays, just beyond pools; "before" = all
     pool_beyond_pts: float = 0.25  # ES pts beyond a liquidity pool (one tick)
@@ -182,8 +183,8 @@ class Params:
     leg_pd_at: str = "fill"        # check it when the order is armed ("arm") or, as ICT waits for
                                    # the retrace, against the leg high reached before the fill ("fill")
     am_exit: int = 720             # D16: AM leftovers out at 12:00 (minutes); 0 = hold to flatten
-    pm_done_by: int = 0            # D16 test: PM out at this time once T1 filled (900 = 15:00)
-    breaker_zone: str = "range"    # owner #14 (D6): Ep 02/05 (and Ep 07 OB, [our interpretation]) use the
+    pm_done_by: int = 0            # D16 test: PM out at this time once T1 filled (900 = 15:00) - the 15:00 DEADLINE variant, not ICT's 006 rule (that is last_hour_target_done: a target hit from 15:00 closes everything at the target)
+    breaker_zone: str = "body"    # owner #14 (D6): Ep 02/05 (and Ep 07 OB, [our interpretation]) use the
                                    # breaker candle's full high-low range; "body" = Ep 01 switch;
                                    # "leg" = the A->B leg (070), "last" = the last up-close candle
                                    # (cc05_014) - see levels.breaker_zone
@@ -197,13 +198,18 @@ class Params:
     nfp_day: bool = True           # experienced (101, 105, 071): trade NFP Friday (entries from 09:30)
     nfp_week_block: bool = False   # beginner rule: no NFP-week Wed PM / Thu / Fri
     reverse_after_loss: bool = True    # experienced (001 ~47:32): may reverse after a losing trade
-    fomc_pm_from: int = 885          # D8 test: FOMC-day PM entries allowed from this time (885)
+    fomc_pm_from: int = 840          # D8 test: FOMC-day PM entries allowed from this time (885)
     nfp_thu: bool = True           # D8 test: trade the Thursday of NFP week
     skip_cpi: bool = False         # D9 test
     skip_monday: bool = False      # D20 test (NFP / FOMC weeks still traded)
     no_pm_after_am_win: bool = False   # D19 test
     max_trades_week: int = 0           # D19 test (0 = no cap)
-    reentry_half: bool = False     # D18 test: one same-direction re-entry at half risk after a loss
+    mss_on_fvg: bool = False           # ICT video entries (mt23-009 2023-01-17 09:44; 057 2023-05-22 10:05; 085 2023-08-18): he is filled on the FIRST return into the first 1m FVG the displacement leaves off the
+                                       # sweep extreme, before the swing high (mss_ref) is broken. True = a gap completed at this bar, wholly after the sweep extreme, counts as the shift, so the FVG order arms at once.
+                                       # Acts only with ob_entry "post_mss" / "both" (the default "pre_break" has no FVG entry after the break)
+    session_trades: int = 1            # ICT video trades (2023-05-04: four shorts in a day; 2023-08-18: three AM trades inside 20 minutes): fills allowed per session slot. 1 = one trade
+                                       # per session (the built behaviour: only the loss re-entry / reversal switches re-open it); N > 1 re-opens the slot after each close, either side, until N trades closed there
+    reentry_half: bool = True     # D18 test: one same-direction re-entry at half risk after a loss
     conf_min_n: int = 0            # min number of timeframes (1m..monthly) with a PD array at the
     conf_min_top: str = ""         # sweep extreme / highest such timeframe (confluence.py); 0/"" off
     gap_mode: str = "ict"          # opening-gap targets: "ict" = NWOG (Fri close -> Sun 18:00, last
@@ -213,7 +219,7 @@ class Params:
     nwog_keep: int = 5             # used when nwog_days = 0: the last N NWOGs (039: "4, preferably 5")
     org_days: int = 5              # opening range gaps (prior 16:00 close -> 09:30 open) kept as
                                    # targets (high / 75% / CE / 25% / low); 0 = off (L7, D21)
-    org_close: int = 0             # ORG uses the last price before this minute: 975 = 16:15 ES
+    org_close: int = 975             # ORG uses the last price before this minute: 975 = 16:15 ES
                                    # settlement (7 videos), 960 = 16:00 (3 videos; SPY's close);
                                    # 0 = per symbol (L7 levels_detectors): the resolved session close
     or_minutes: int = 30           # opening range 09:30-10:00 (2023 videos); 60 = CC's 09:30-10:30;
@@ -229,7 +235,7 @@ class Params:
     topdown: tuple = ()            # e.g. ("D", "4h", "1h", "15m"): structure on these timeframes
     topdown_min: int = 0           # must agree with the trade on at least this many (0 = all)
     # pre-09:30 setups (test-only switches; mentorship/digests/pre_open_entries.md)
-    pre_0700: bool = False         # 07:00-08:30 window (022, 032, 099), same model; flat before an
+    pre_0700: bool = True         # 07:00-08:30 window (022, 032, 099), same model; flat before an
                                    # 08:30 release (pre_flat_0830)
     pre_flat_0830: bool = True
     pre_0900: bool = False         # 09:00-09:29 entries, any day (018, 056, 100); not with am_from_0830 (the AM covers it)
@@ -241,7 +247,8 @@ class Params:
     sb_room_pts: float = 5.0       # minimum room to the draw's exit price; 10 = new-trader switch (046)
     sb_target_pts: float = 5.0     # fixed-mode target only (sb_target_mode="fixed")
     sb_mgmt: str = "fixed"         # "fixed": all off at the first target (80% with sb_runner); "ladder":
-                                   # scale out through the draw levels with the ladder rules
+                                   # scale out through the draw levels with the ladder rules; "day_trade" (gap M3-sb-simple-vs-day-trade,
+                                   # 069 ~15:57): the managed mode - no 12:00 close, the next FVG adds (E12 fractions), the deeper NWOG CE target
     sb_runner: bool = False        # keep 20% for the next draw, stop to breakeven
     sb_min_rr: float = 0.0         # optional reward:risk floor on t1 (x min_rr)
     sb_london: bool = False        # 03:00-04:00 window (futures only; SPY can't trade it)
@@ -255,7 +262,7 @@ class Params:
     flip_triggers: tuple = ("ob_mt", "wk_dc")   # B8 triggers of the htf "flip" column: ob_mt (B8a),
                                    # wk_dc (B8c), flip_pd3 (B8b), flip_close_above (B8d), flip_thu_wopen
                                    # (B8e); B8f is the engine switch stop_flip
-    bias_neutral: str = "skip"     # with a bias filter, a 0 day: "skip" it, trade "both" sides, or (Ep02.6) "scalp" them
+    bias_neutral: str = "skip"     # with a bias filter, a 0 day: "skip" it, trade "both" sides, or (Ep02.6) "scalp" them, or ("scalp_week", B17-neutral-htf-monday-close) scalp them at scalp_week_risk x the size
     lot: int = 1                   # units per contract: 1 for shares; 5 for MES, 2 for MNQ
                                    # (a unit is $1 per point, so P&L = points x units)
 
@@ -298,7 +305,7 @@ class Params:
     conf_breakers: bool = False          # confluence: breaker zones with inv = MT (slow on 1m data)
     # #7 opposing HTF FVG = resistance cap (Ep02.10, L9, X3f)
     htf_resist_cap: bool = True
-    htf_resist_tfs: tuple = ("15m", "30m", "1h", "4h", "D")
+    htf_resist_tfs: tuple = ("5m", "15m", "30m", "1h", "4h", "D")   # OA1029 D4 / Q131: 5m added (speed bumps under the default htf_resist_mode="bump"; with "cap" it caps too); old ("15m", "30m", "1h", "4h", "D")
     htf_resist_src: tuple = ("fvg",)     # "ob" / "gap" / "vi" / "breaker" as switches
     htf_resist_buffer_pts: float = 0.5   # exit this many ES pts before its near edge
     htf_resist_min_room: float = 0.0     # ES pts; 5 = owner #2's minimum room to the cap
@@ -340,7 +347,7 @@ class Params:
     # #11 Ep 07 advanced entry at the order-block bodies before the break (M1.4, D10, Ep07.2/5)
     ob_entry: str = "pre_break"          # "post_mss" = FVG after the MSS (old); "both"
     ob_entry_px: str = "body_top"        # "mt" (body midpoint) / "range_top"
-    ob_arm: str = "leave"                # [our interpretation] armed once a close leaves the bodies;
+    ob_arm: str = "intrabar_htf"         # OB-CLOSE A (scorecard default, Mase 2026-11-08): armed once price trades through the OB open (old "leave": a close leaves the bodies; "high" = B, a later candle trades above the OB high);
                                          # "touch" = the bar after the block
     ob_stop: str = "mt"                  # body MT - buffer, else the sweep extreme ("ext")
     ob_entry_cancel_on_mss: bool = False # "both": an FVG order after the MSS replaces the OB order
@@ -412,7 +419,7 @@ class Params:
     # B21 / L3 IPDA data ranges [CC] (015 ~4:25; cc05_004 ~1:56; cc09_008 ~6:03): the high/low of the
     # last 20/40/60 trading sessions, rolling from yesterday (= day 1). Needs >= 61 prior sessions
     # (backtest.HIST_DAYS); shorter histories give only the ranges they cover.
-    ipda_pools: bool = False             # the 20/40/60-day highs/lows as sweep pools and targets
+    ipda_pools: bool = True             # the 20/40/60-day highs/lows as sweep pools and targets
     ipda_next: bool = False              # cc05_003 ~28:38: as targets only the NEXT in sequence - the 40-day
                                          # once today traded through the 20-day, then the 60-day
     ipda_eq_day: str = "off"             # cc05_003 ~1:18:26 "range day until news": price near EQ of all
@@ -551,7 +558,7 @@ class Params:
     # D6
     unicorn_pref: bool = True            # the unicorn FVG is preferred over plain FVGs (A14); False = no preference
     # L3 higher pools
-    or_extra: bool = False               # the other opening range (OR60 with or_minutes=30) as pools too
+    or_extra: bool = True               # the other opening range (OR60 with or_minutes=30) as pools too
     pw_pm_full_session: bool = False     # previous week / month H/L from full (ETH) sessions
     # L8 vacuum block (cc04_009)
     vacuum_blocks: bool = False          # release gaps (08:30: near / MT / far; 09:45 / 10:00+: near / MT) as
@@ -918,7 +925,7 @@ class Params:
                                          # "covered" = no adds once (1 - add_cutoff) of the range is covered
                                          # (0.25 -> 75%); "progress" = no adds once add_cutoff of the range
                                          # is covered, measured up from the sweep low (0.25 -> 25%)
-    add_cut: str = ""                    # E12e: "eq" = no adds past EQ of the range; "leg75" = past 75% of the leg
+    add_cut: str = "eq"                    # E12e: "eq" = no adds past EQ of the range; "leg75" = past 75% of the leg
     add_cut_ref: str = "range"           # range = sweep extreme .. the locked draw; "leg" = .. the leg high
     nfp_no_adds: bool = True             # E12f (105 ~9:13): no pyramiding on a jobs (NFP) day
     no_adds_nfp: bool = False            # E12 (same rule, restated)
@@ -970,7 +977,7 @@ class Params:
     smt_bank_against_frac: float = 0.0   # X3g (037 ~32:56 "80% off"): the sister index BREAKS against the trade (prints a new low
                                          # since the fill) while our bar holds its low -> bank this share of what is left (once;
                                          # 0 = off, 0.8 = the lesson's 80%); same min-R gate [our interpretation]
-    resistance_mode: str = "off"         # X3f (089 ~8:46; 092 ~1:28:54; 102 ~2:15:30): "low_full" = a low-resistance run
+    resistance_mode: str = "high_run"         # X3f (089 ~8:46; 092 ~1:28:54; 102 ~2:15:30): "low_full" = a low-resistance run
                                          # (<= res_low_max obstacles) is one full pull at the draw; "high_run" = a
                                          # high-resistance run (>= res_high_min obstacles) runs down equity; "both"
     res_low_max: int = 1                 # [our interpretation] obstacles (opposing FVGs, untaken swing highs) allowed
@@ -1040,7 +1047,7 @@ class Params:
     tgif_zone_levels: tuple = (0.20, 0.225, 0.25, 0.30)    # from the extreme (week low incl. Sunday 18:00 to the high)
     tgif_cap: float = 0.30               # no target beyond 30%
     tgif_stand_down: float = 0.40        # 40%+ is reversal talk: no trade
-    tgif_exits: bool | str = False       # M14.4: 25/25/50 at the first three zone levels; caption-gap M14-tgif-management (066): "066" = L20 / L22.5 / L25 / L27.5 / L30 with 15/15/50/10/10 (targets_partials #4/4)
+    tgif_exits: bool | str = "066"       # M14.4: 25/25/50 at the first three zone levels; caption-gap M14-tgif-management (066): "066" = L20 / L22.5 / L25 / L27.5 / L30 with 15/15/50/10/10 (targets_partials #4/4)
     tgif_exit_fracs: tuple = (0.25, 0.25, 0.5)
     # Ep04.x / Ep07.1 / Ep03.19 / X3b -------------------------------------------------------------------------
     target_order: tuple = ()             # Ep04.12 (Ep 04): kinds in the order they are taken, e.g. ("eq", "daily", "vi"); the
@@ -1146,7 +1153,7 @@ class Params:
     loss_ends_morning: bool = False      # X13a: an AM-family loss ends the morning (AM, SB, pre-open, Ma Deuce); the PM is open
     reentry_gate: bool = False           # X13b (070 ~38:41; 085 ~27:21): reentry_half only when the idea is intact - same side, the
                                          # draw not delivered, a RESTORED sweep and an FVG formed after the stop, not on FOMC
-    reentry_fomc_ok: bool = False        # X13b (021 ~43:56): a re-entry on an FOMC day (default: none)
+    reentry_fomc_ok: bool = False        # X13b: a re-entry on an FOMC day (default: none; the 021 citation was wrong - see fomc_no_reentry)
     reentry_risk: str = "budget"         # D18: the re-entry risks half of the standard budget ("budget") or half of the losing trade's
                                          # own risk ("loss")
     reentry_lock_r: float = 0.0          # D18 (cc02_005 ~11:33): at this R the re-entry's stop moves to the level that keeps the
@@ -1207,7 +1214,7 @@ class Params:
     skip_pre_fomc: bool = False          # filters.md: the day before FOMC is skipped
     fomc_after_am_block: bool = False    # N3 (095 ~51:27): the day after FOMC sit still in the AM
     skip_post_fomc_am: bool = False      # N3.4 / D8: the same switch in the D8 spelling (either blocks)
-    fomc_no_reentry: bool = True         # N3 / N3.5 (021 ~43:56): a loss on an FOMC day ends the day for every session and model
+    fomc_no_reentry: bool = True         # N3 / N3.5: a loss on an FOMC day ends the day for every session and model - a design choice resting on N3's 14:00-14:45 observation-only rule and the FOMC PM block, NO source (caption-gap N3-021-citation-misread: 021 ~43:56 shows an AM trade that day)
     fomc_observe: str = "off"            # N3.1 (021 ~2:40-6:18): "defer" = scan 14:00 .. fomc_pm_from but hold the order until
                                          # then ("judas" = defer + the M9.2 side rule); "off" = the PM stays blocked
     fomc_pm_block_from: int = 0          # N3.1: the FOMC PM is open before this minute (default 0: blocked from the PM start,
@@ -1221,7 +1228,7 @@ class Params:
     fomc_judas_end: int = 870            # M9.2 correction: 14:30 (no source for 14:25 was found)
     fomc_stage2_cont: bool = False       # M9.2 (065B): the real-move side holds through the whole PM, not only to fomc_pm_from
     # N4 / D9 CPI
-    pre_cpi: str = "off"                 # N4 / D9 (028; 029 ~5:22): the day before CPI: "off", "small" (pre_cpi_risk), "skip"
+    pre_cpi: str = "small"                 # N4 / D9 (028; 029 ~5:22): the day before CPI: "off", "small" (pre_cpi_risk), "skip"
     pre_cpi_risk: float = 0.5
     skip_pre_cpi: bool = False           # D9: the same as pre_cpi="skip"
     flat_0830_extras: bool = True        # N4 (030 ~7:22; 047 ~5:26): with pre_flat_0830, the 08:29 flat also covers Ma Deuce and the
@@ -1229,11 +1236,11 @@ class Params:
     # N5.4 / N5.5 / N5.6
     skip_two_drivers: bool = False       # N5.4 (100 ~50:59-1:40:56): stand aside the AM when 08:30 and 09:45 / 10:00 both release
     two_driver_gate: bool = True         # N5.4 minimal rule: no entry window ends before the day's last morning release
-    fed_chair_skip_am: bool = False      # N5.5 (default OFF: the calendar is unverified and incomplete - owner to verify / complete FED_CHAIR incl. 2026 and speeches, then switch on) (037 ~3:09; 038 ~39:59): no AM trade on a Fed chair 10:00 testimony day (calendar.FED_CHAIR, unverified)
+    fed_chair_skip_am: bool = True       # N5.5 FED-SPEECH A: no entry before 13:30 (any session) on the day (Mase's tie pick 2026-11-08 21:34 UTC; calendar.FED_CHAIR is unverified and incomplete - owner to verify / complete it incl. 2026 and speeches) (037 ~3:09; 038 ~39:59): no AM trade on a Fed chair 10:00 testimony day (calendar.FED_CHAIR, unverified)
     skip_auction_am: bool = False        # N5.6 (cc10_008 ~7:29): avoid the AM on Treasury auction days (calendar.is_auction_day, approximate)
     # M9 / M9.1 news Judas. NOTE (main engine only): the news / FOMC Judas, side filters (or_bias, or_wide, pm_continue_am), or_no_entry / or_deep,
     # macro gates and fomc_observe / fomc_only_am act in the main engine's scan loop; the Silver Bullet and Ma Deuce ignore them.
-    news_judas: str = "off"              # M9 / M9.1 (064 ~52:12; 073 ~10:42): the first run of a pre-release pool after the release is
+    news_judas: str = "block"              # M9 / M9.1 (064 ~52:12; 073 ~10:42): the first run of a pre-release pool after the release is
                                          # the losing side: "block" = that direction is closed, "wait" = also no entry before a run
     news_judas_ref_min: int = 60         # [our interpretation] the pre-release reference pools = the high / low of this many minutes
     # T4 / D1 opening range
@@ -1324,7 +1331,7 @@ class Params:
     sunday_no_gap_trade: bool = False    # [our interpretation] "filter": a Sunday without a gap has no scenario to wait for - False (the
                                          # default) treats it like "neither" (no Monday trade), True trades it as an ordinary Monday
     # N7 holidays and calendar (cc08_006 ~5:06; 090 ~8:00; 072 ~3:36; 079 ~8:54; 093 ~0:32)
-    skip_holiday_eve: bool = False       # N7.1: no trading the day before a long weekend / market holiday
+    skip_holiday_eve: bool = True       # N7.1: no trading the day before a long weekend / market holiday
     holiday_eve_bank: bool = False       # N7.1 "and bank holidays": Columbus / Veterans Day count as holidays
     early_close_flat: bool = True        # N7.1 EARLY_CLOSE: flat before a shortened day's close (those days are not loaded by
                                          # backtest.days(); matters for live / custom frames)
@@ -1370,7 +1377,7 @@ class Params:
     consol_pm_rule: bool = True
     consol_pm_pools: tuple = ("pd", "london", "draw")   # N8.3 "the AM ran a stop pool": the prior day's high / low, London's, the AM lock's own
                                          # draw; "on" (the overnight range: nearly always run) is opt-in [our interpretation]
-    big_day_am_skip: bool = False        # N8.4 (033 ~13:27): a very large prior range or a large ORG gap -> the first 30-45 min chop:
+    big_day_am_skip: bool = True        # N8.4 (033 ~13:27): a very large prior range or a large ORG gap -> the first 30-45 min chop:
                                          # sacrifice the AM (everything before 13:30), keep the PM
     big_day_range_mult: float = 1.5      # [our interpretation] very large = prior range > this x the ADR5 before it
     big_day_org_frac: float = 0.5        # [our interpretation] large ORG = |open - prior close| >= this x ADR5
@@ -1437,7 +1444,7 @@ class Params:
     tgif_week_sweep: bool = False        # M14.3: Friday has swept the Mon-Thu extreme before the order (all three engines)
     # X10d / X15 / X15d / D19
     am_range_skip_pm: float = 0.0        # X10d: AM (09:30-12:00) range >= this x ADR5 -> no PM / lunch entries (0 = off)
-    week_done_on_draw: str = "off"       # X15d (038 ~6:33; 101 ~34:21): the weekly objective (all-hours prior-week high / low, this week's
+    week_done_on_draw: str = "skip"       # X15d (038 ~6:33; 101 ~34:21): the weekly objective (all-hours prior-week high / low, this week's
                                          # NWOG CE) delivered -> "tag" / "skip": done for the week
     week_done_levels: tuple = ("pwh", "pwl", "nwog_ce")
     week_done_pick: str = "any"          # "any" delivered objective, or "nearest" to the week's first open
@@ -1503,11 +1510,11 @@ class Params:
                                          # this many ES pts of the previous one = converging (or three gaps in a row each closer, within 2x this)
     nwog_converge_mode: str = "near"     # B14.2 [our interpretation]: "near" (the default above) / "shrink" (only: the CE distances fall across three gaps in a row)
     nwog_bias: str = "off"               # B14.3 (036 ~16:00; 058 ~53:46): "tag" / "filter" - bullish while above the NWOG, bearish while below
-    nwog_bias_reclaim: str = "low"       # which level ends a state: "low" (literal: bearish until back above the low, bullish until back below the high), "ce", "high"
+    nwog_bias_reclaim: str = ""          # which level ends a state: "" (follow nwog_flip_edge), or an explicit override "low" (bearish until back above the low, bullish until back below the high), "ce", "high"
     # B17 neutral / no-bias conditions
     neutral_gate: tuple = ()             # B17: tests from fifty_fifty, premium_chop, draw_delivered, range_market, decoupled
     neutral_gate_mode: str = "tag"       # "tag" / "skip" / "scalp" for the tests above (premium_chop: before 09:30 only)
-    neutral_5050: str = "off"            # B17.1 (025 ~11:18; 095 ~27:33): "armed" (both sides armed in one window: stand aside) / "react" (both sides' reaction weights alike)
+    neutral_5050: str = "armed"  # TWO-SIDED A (scorecard default 2026-11-08);          # B17.1 (025 ~11:18; 095 ~27:33): "armed" (both sides armed in one window: stand aside) / "react" (both sides' reaction weights alike)
     fifty_react_ratio: float = 0.5       # "react": the smaller side's weight at least this share of the larger
     chop_mode: str = "off"               # Ep08.2 (Ep 08): "skip" (wait for 09:30) / "skip_day" / "scalp" when stuck inside an HTF array or the overnight range is narrow
     chop_on_adr: float = 0.35            # [our interpretation] narrow = overnight range < this x ADR5
@@ -1527,6 +1534,10 @@ class Params:
     # B19 intermarket and B20 COT / OI / sentiment
     intermarket_model: bool = False      # B19 umbrella: dxy_gate "block", bond_range "scalp", bond_dir "filter", decoupled_mode "scalp" (intermarket_model_skip leaves parts alone)
     intermarket_model_skip: tuple = ()   # from ("dxy_gate", "bond_range", "bond_dir", "decoupled_mode")
+    im_source: str = "databento"         # intermarket data (dxy_gate, bond_range, bond_dir, dxy_filter and the INTERMARKET columns): "databento" = DX futures
+                                         # (1d, 2019 onward) and ZN / ZB futures (1d, 2016 onward) from data/databento_extra (databento_extra.py; bond prices
+                                         # inverted to a yield direction), "yahoo" = the free daily DXY / ^TNX files (data/mentorship/yahoo), the old path
+    im_bond: str = "ZN"                  # the bond behind the yield rules with im_source="databento": "ZN" 10-year note (the ^TNX analogue), "ZB" 30-year bond
     dxy_gate: str = "off"                # B19.1 (031 ~7:54; 045 ~42:05): "tag" / "block" - the dollar's prior close above its 20-day high and rising: no longs
     dxy_gate_days: int = 20
     bond_range: str = "off"              # B19.3 (061 ~1:05:42; cc10_008 ~8:47): "tag" / "scalp" / "skip" - the 10-year yield in a range: markets consolidate
@@ -1541,7 +1552,7 @@ class Params:
     oi_days: int = 10
     oi_pct: float = 0.125
     wpr_tag: str = "off"                 # B20.3 (cc12_002 ~12:17): "tag" / "filter" - weekly Williams %R: <= -80 long, >= -20 short
-    wpr_len: int = 14
+    wpr_len: int = 14                    # B20-williams-r (cc12_002 ~13:41; cc06_007 ~25:49): the WEEKLY Williams %R period (10 / 14 / 20; spec name wpr_period)
     # B22 quarterly shift
     qshift_tag: bool = False             # B22 (cc05_001 ~5:05; cc12_001 ~18:43): tags qs_turn / qs_cons / qs_due from the 60-session turn or consolidation
     qshift_size: float = 1.0             # risk multiplier against the 252-session trend while a shift is due (1 = off)
@@ -1651,8 +1662,29 @@ class Params:
     # exits (M3.11, gap 8)
     sb_runner_if_weekly: bool = False    # M3.11 (048 ~2:02:12): the runner only when the weekly profile is aligned
     sb_supercharge: bool = False         # gap 8: Mon-Wed, daily not ranging, week extreme not yet in -> 1 lot runner
-    sb_supercharge_seasonal: bool = False  # needs the B23 seasonal column (not built): reserved, no effect
+    sb_supercharge_seasonal: bool = False  # gap 8 (048 ~2:02:20; caption-gap pass 2): the seasonal tendency of the coming weeks (bh2e.season_side, B23) must agree with the side for the supercharge [our interpretation]
     sb_gap424_fracs: tuple = (0.4, 0.2, 0.4)   # M3.11 / 057: 4 / 2 / 4 of 10 at the NWOG high / 75% / CE
+    # --- caption-gap pass 2, silver_bullet#1/1 (rulebook_gaps/*.md; every switch cites its gap id + source video/time) ---
+    # M3-sb-extended-htf-target (047_441vklRYYR4 ~00:08:26 "if you want to be over zealous with your objectives")
+    sb_t2: str = "off"                   # "htf_fvg": the optional over-zealous T2 = the near edge of the nearest unfilled HTF opposing FVG beyond T1 (runner; held until the AM close, owner #8)
+    sb_t2_tf: int = 60                   # ... its timeframe in minutes (15 / 30 / 60 / 240 / 1440) [our interpretation: 1h, exit 0.5 pt (exit_before_pts) in front of the near edge]
+    # X5-trailed-stops-run-after-sb-target (055_qiv8pkcNvGk ~00:14:35)
+    sb_runner_trail: str = "fvg"         # "fvg" = the runner is managed as before (breakeven at the first target; the main engine's FVG trails apply when their own switches are on) / "none" = it keeps its initial stop until the target or am_exit
+    sb_flush_tag: bool = False           # study tag post_sb_flush (POST-HOC, read after the trade): price traded back to the 75% line of the daily discount FVG within 60 min of the target fill
+    # M3-sb-reversal-variant (060_ZtLMTXv-Dr0 ~00:46:43 "it isn't always going to be a continuation")
+    sb_reversal: bool = False            # a pool on the far side swept just before / inside the window + MSS + FVG: the leg starts sb_rev_pre minutes before the window, the draw is the far side of the swept range
+    sb_rev_pre: int = 10                 # minutes before the window start the sweep may have run
+    sb_rev_room_pts: float = 0.0         # review fix (models_setups_entries#61): > 0 = a reversal order needs this many points to the far-side draw (the spec's 10 handles; 0 = the normal sb_room_pts check only)
+    # X15-one-am-trade-is-sb-priority (047_441vklRYYR4 ~00:08:02 "if I was only going to trade one time a day in the morning")
+    one_am_trade_mode: str = "off"       # "sb_only": limited to one AM trade, the 10:00-11:00 Silver Bullet is the only eligible AM setup (the main AM scan is skipped)
+    # E12-sb-as-add (058_hcSGlyfgKgA ~00:43:10 "this becomes that's a pyramid")
+    sb_as_add: bool = False              # a same-side SB fill during an open main-engine trade is a pyramid add (below the EQ of the sweep..draw range, before any partial), not a new trade
+    # E2-sb-split-limits (057_DkOuO0eNwUA ~00:01:46 "build my typical 10 contracts into this morning limit entry"); named *_limits: sb_split is the X3b scale-out switch
+    sb_split_limits: bool = False        # the SB size is two resting limits in the FVG: sb_split_frac one tick inside the near edge, the rest sb_split_ticks shallower (fills first); one stop
+    sb_split_frac: float = 0.6
+    sb_split_ticks: int = 2              # [our interpretation of "a few ticks"]
+    # T3-london-then-ny-reposition (cc12_004_Oec_0NM_OeY ~00:07:52 "if I fail in London I look for a New York open setup to reposition")
+    london_reposition: bool = False      # a losing sb_london trade does not end the AM (no session loss / fail count); the AM re-enters in the HTF direction only
 
     # --- caption-gap pass, levels_detectors #1/3 (digests/rulebook_gaps/*.md; every switch cites its gap id + source video/time) ---
     # X3-l8-vb-exhaustion-gap (cc04_009 ~2:48)
@@ -1678,7 +1710,7 @@ class Params:
     two_pass_state: bool = False         # A5: a gap band crossed both ways (efficient) is not a target; a band crossed several times shields the arrays beyond
     shield_passes: int = 3               # A5 [our interpretation]: >= this many two-way crossings = a shield (078 uses >= 2 opposite LTF candles)
     # A12-ob-candle-selection (012 ~14:06; cc04_003 ~1:00; cc03_004 ~10:30; cc06_005 ~19:10; 065 ~1:21:02; 032 ~53:04)
-    ob_pick: str = "blend"               # A12: "blend" / "original" (first / highest candle) / "largest_body" / "blend_in_htf"
+    ob_pick: str = "original"               # A12: "blend" / "original" (first / highest candle) / "largest_body" / "blend_in_htf"
     ob_skip_encapsulated: bool = False   # A12 (cc06_005): skip a last candle whose body sits inside the previous same-colour body and is clearly smaller
     # A12-consolidation-ob-open-level (008 ~4:09)
     cons_ob_open: bool = False           # A12: the open of the last down-close 1h candle before a consolidation is support (up-close: resistance)
@@ -1702,7 +1734,7 @@ class Params:
     # N-initial-fvg-reference (048 ~5:40; 082 ~5:13)
     initial_fvg: tuple = ()              # subset of "day" / "week" / "mon10": reference FVGs tagged respected / disrespected on the trade
     # A9-vi-definition-no-wick-condition (009 ~7:18; 036 ~22:55; 027 ~22:24)
-    vi_wick_overlap: bool = True         # A9: True = the old rule (the two candles' wicks must overlap); False = ICT (bodies only; a wick gap too = also a void)
+    vi_wick_overlap: bool = False        # A9: True = the old rule (the two candles' wicks must overlap); False = ICT (bodies only; a wick gap too = also a void)
     vi_multi: bool = False               # A9: a VI may span a run of up to 3 candles (an earlier body in the run occupies its band)
     # A9-vi-delivery-state (035 ~21:01; 046 ~28:33; 050 ~33:20; 077 ~3:23; 090 ~14:07)
     vi_dead_rule: str = "full_span"      # A9: "full_span" (a body lays over the whole VI = vi_body_death, 046 / 090) / "overlap" (any overlapping body, 035)
@@ -1760,9 +1792,9 @@ class Params:
     # A12-tf-relative-ob (079 ~15:06)
     htf_ob_ltf_drill: bool = False       # A12: a wrong-coloured HTF swing-extreme candle takes its OB from the last opposite-colour 1h bar inside it
     # A6-breakaway-depth-qualification (062 ~37:12 / ~39:01; 065 ~4:39:02; 075 ~1:39:36; 084 ~29:16; cc04_009 ~13:37)
-    bk_depth: str = "ce"                 # A6: how deep a retrace may go and still be a breakaway gap - "ce" (A6: at most 50%) / "any_open" (062, cc04_009: any portion left open)
+    bk_depth: str = "any_open"                 # A6: how deep a retrace may go and still be a breakaway gap - "ce" (A6: at most 50%) / "any_open" (062, cc04_009: any portion left open)
     bk_state: bool = False               # A6: the candidate -> retraced -> QUALIFIED state machine; the breakaway trail (trail_breakaway / ladder_trail "breakaway") and the entry tag use only qualified gaps
-    bk_bpr_ce: bool = False              # A6 (065): a BPR directly beyond the gap's far edge limits the retrace to the near side of the CE even under any_open
+    bk_bpr_ce: bool = True              # A6 (065): a BPR directly beyond the gap's far edge limits the retrace to the near side of the CE even under any_open
     # A9-vi-breakaway (079 ~14:20; 103 ~25:18)
     vi_breakaway: bool = False           # A9: a VI on the candles leaving a consolidation / right after the MSS / inside the displacement leg beyond the retrace limit is a breakaway VI - not an entry zone
     # A6-gap-hierarchy-common (062 ~39:41 / ~43:58; cc04_010 ~12:25)
@@ -1931,6 +1963,7 @@ class Params:
     judas_depth_tag: bool = False        # B12-judas-depth-adr: tag Trade.judas_depth at every fill with an open (no gate; judas_max_adr gates)
     # T3-london-close-multiday-reversal (cc09_005 ~32:44)
     lc_tag: bool = False                 # T3: tag lc_reversal (a 10:00-12:00 fill whose sweep was at an HTF array against the morning)
+    lc_retry_until: int = 720            # OA1029 Q23: the London-close retry (lc_reentry / lc_second_swipe) has its own window to this minute (12:00, T3 10:00-12:00); other AM setups keep am[1]; 0 = am[1] (as built)
     lc_reentry: bool = False             # T3: after a stopped-out lc_reversal one more try in the same direction when the new sweep runs beyond the first extreme at the same HTF array
     # B18-pm-smt-reference-points (cc10_014 ~2:18)
     smt_pm_points: bool = False          # B18.2: the PM SMT compares the lunch-hour (12:00-13:00) extreme with the first pivot formed after 13:00
@@ -1941,7 +1974,7 @@ class Params:
     # N5-entry-at-release (040 ~1:28; 049 ~2:27)
     post_news_continuation: bool = False # N5 (a): after the 08:30 run-out in the daily bias direction, the first 1m OB retrace in that direction
     post_news_run_pts: float = 5.0       # [our interpretation] the run-out leg is at least this many ES pts
-    release_ob_entry: bool = False       # N5 (b): 10:00 high-impact day, price at 10:00 inside a 5m OB in the bias direction: a market entry at the 10:00 open
+    release_ob_entry: bool = True       # N5 (b): 10:00 high-impact day, price at 10:00 inside a 5m OB in the bias direction: a market entry at the 10:00 open
     # T13-judas-news-driver (cc01_002 ~15:16)
     require_judas_news: bool = False     # T13: with require_judas only a Judas sweep within judas_news_min of a scheduled release counts
     judas_news_min: int = 30             # [our interpretation] the window around the release (minutes)
@@ -2155,7 +2188,7 @@ class Params:
     # --- caption-gap pass, setups_models #4/7 (every switch defaults off / to the built behaviour; the gap id is the comment's first word) ---
     # new-falling-dagger-upper-half-buy (012 ~00:20:06; experienced-only, conflicts with E1 / M0)
     dagger_entry: bool = False           # new: bias + a bullish daily FVG price is trading back into, in its UPPER half: a pre-MSS buy limit into the falling move (stop under the daily CE); skipped once a lower-half 60m / 15m FVG was filled today
-    dagger_level: str = "ce"             # ... the limit: "ce" (the daily FVG CE) / "ltf" (the highest 15m / 60m FVG low between the CE and the daily FVG top)
+    dagger_level: str = "ltf"             # ... the limit: "ce" (the daily FVG CE) / "ltf" (the highest 15m / 60m FVG low between the CE and the daily FVG top)
     # M12-0930-htf-fvg-stab-no-mss (015 ~00:16:57; 038 ~00:21:57)
     stab_tfs: tuple = (15, 60)           # M12 turtle_soup="htf_stab": the HTF FVG timeframes (minutes) a pool run may stab into with no MSS / SMT
     # B12-po3-low-after-0830-into-old-low (013 ~00:04:52)
@@ -2224,6 +2257,7 @@ class Params:
     lunch_nwog_entry: str = "ce"         # T7 (review fix): "ce" = a limit at the NWOG CE; "ob" = at the body top of a down-close OB inside the zone (else the CE)
     lunch_nwog_long: bool = False        # T7: 11:40-12:10 inside [the NWOG low, the NWOG CE] after a down AM, nothing under the NWOG low: a limit at the CE (bypasses the lunch block)
     # A8-symmetry-skip-ifvg-confirmation (048 ~00:38:07)
+    ifvg_sym_ym: bool = True             # OA1029 Q55: ifvg_symmetry_skip also needs YM to agree when the YM book is loaded (False = ES / NQ only, the first build)
     ifvg_symmetry_skip: bool = False     # A8: ES and NQ agree (the same higher high in the window): an opposing FVG is bought inside directly, the inversion steps are skipped
     ifvg_sym_bars: int = 30              # [our interpretation] the agreement window (bars)
     # A8-ifvg-5m-to-1m-handoff (048 ~00:21:30)
@@ -2231,8 +2265,8 @@ class Params:
     # new-short-top-of-htf-discount-fvg (050 ~00:51:08)
     htf_fvg_top_short: bool = False      # new: the top of a daily discount FVG already hit, a 5m bearish breaker there: sell it, target just beyond the nearest swing inside the FVG, out by 12:00
     # new-ndog-asian-scalp (052 ~00:08:18)
-    ndog_scalp: bool = False             # new: Asian session (18:00-24:00) gap-down NDOG, price at / consolidating at its low: a long to the NDOG high
-    asia_session: bool = False           # ... adds the 18:00-24:00 window to the day (backtest passes the evening bars)
+    ndog_scalp: bool = True             # new: Asian session (18:00-24:00) gap-down NDOG, price at / consolidating at its low: a long to the NDOG high
+    asia_session: bool = True           # ... adds the 18:00-24:00 window to the day (backtest passes the evening bars)
     # M16-trending-divergence-continuation (053 ~00:08:20)
     smt_trend_ignore: bool = False       # M16 / B18: on a trending day an SMT against the trend blocks nothing and the sick sister needs no deep discount
     # M2-three-drives-conditions (056 ~00:08:47; 074; 076)
@@ -2280,6 +2314,7 @@ class Params:
     cisd_rearm: bool = False             # M11b: after a trade under the OB low the setup is void; re-arm only on a NEW CISD after it
     max_stop_pts: float = 0.0            # E5 (item 44, built here for M11b): a structural stop farther than this many ES pts drops the order but keeps the sweep alive (0 = off)
     # M10-ifvg-footholds-buy-program (075 ~01:29:33)
+    ifvg_targets_after: str = "cisd"     # OA1029 Q71: ifvg_targets start after the real A12 CISD ("cisd") or the MSS stand-in ("mss", the first build)
     ifvg_targets: bool = False           # M10: after the CISD the open bearish FVGs of the prior down leg are buy-side targets (near edge, CE)
     ifvg_need_hunt: bool = False         # M10: an IFVG entry arms only after a short-term low was run while no body closed under the IFVG CE
     # A4-bodies-hold-prev-day-50 (076 ~00:22:29)
@@ -2459,7 +2494,7 @@ class Params:
     trail_reentry_entry: str = "ifvg_ce"    # "ifvg_ce" (085) / "breaker" (022)
     trail_reentry_max: int = 2
     reentry_trigger: str = "new_array"   # X13b: the loss re-entry trigger - "new_array" (a PD array formed after the stop, limit only) / "sibi_return" (104: beyond the entry array's far edge, then the return)
-    reentry_risk_mult: float = 0.5       # X13b: the re-entry risk (half per X13; 060 / 104 give no cut: test 1.0) - replaces the hard 0.5
+    reentry_risk_mult: float = 1.0       # X13b: the re-entry risk (half per X13; 060 / 104 give no cut: test 1.0) - replaces the hard 0.5
     reentry_stop: str = "array"          # "array" (the order's own stop) / "wick_ce" (104: the CE of the new wick)
     reentry_idea_gate: bool = False      # X13b: replace the restored-sweep trigger with the three idea-intact conditions (draw untouched, no opposing MSS / close beyond the leg origin, a NEW array after the stop)
     # X13-reverse-after-failure-switch (045; 094; 102; cc04_008) / X14-opposite-second-trade-after-win (093; cc10_007)
@@ -2484,7 +2519,7 @@ class Params:
     lh_after_target: bool = False        # T7: the objective is done before noon, a PM MSS against the AM move formed, an opposite ORG / FVG unfilled: the last hour trades the reversal toward it
     moc_range_dir: bool = False          # T10: a range day tested one boundary 2+ times without a sustained break: only the other direction in 15:00-16:00
     moc_no_chase_hod: bool = False       # T10: a big bull day (range >= ADR5, close in the top quarter) whose HOD printed before 15:00 and which is not a trend day: no new longs from 15:00 (bear mirror)
-    lunch_macro_entry: bool = False      # T8: the 11:50-12:30 lunch-macro entry - a retrace into a 5m / 15m same-side FVG against the AM move; the first rung only
+    lunch_macro_entry: bool = True      # T8: the 11:50-12:30 lunch-macro entry - a retrace into a 5m / 15m same-side FVG against the AM move; the first rung only
     lunch_macro_win: tuple = (710, 750)
     lunch_first_rung_only: bool = True
     lunch_htf_program: bool = False      # T7: the lunch macro runs the buy-side (REH) above the late-AM pullback: with the HTF program that way the first rung = REH + exit_before_pts, the runner the HTF draw; against it no entry
@@ -2508,7 +2543,8 @@ class Params:
     no_origin_retest: bool = False       # NEW-no-return-to-origin-ob (cc03_003 ~00:21:37): after >= 2 tests of a daily low and a daily close above the last daily pivot high, the origin low / OB is no entry array of the HTF-array entries (turtle-soup cc_limit / external / ts arrays); the swing's 25-50% arrays stay
     entry_pd_frame: str = "leg"          # B5-prior-day-ny-range-retracement (cc08_007 ~00:00:40): the leg_pd frame - "leg" (the displacement leg, built) / "prev_day" (previous RTH day H-L) / "prev_ny" (previous NY session 08:30-16:00 [our interpretation]) / "any" (either one in discount passes)
     ob_need_fvg: bool = False            # A12-ob-requires-signatures (022 ~13:12, ~1:37:52): an OB order arms only once an FVG with c1 on the OB candle (or the next one) has printed (c3 closed) - until then it is a potential OB
-    cisd_ob_px: str = "eq"               # A12-cisd-open-buy-level (032 ~53:04, ~55:30): "eq" (M11b: the post-CISD range EQ, built) / "open" (the first candle's open of the down-close run; CISD = high >= open + 1 tick; valid while no body closes under the run low)
+    cisd_open_discount: bool = True      # OA1029 Q90: with cisd_ob_px="open" the buy limit at open_ref is armed only while open_ref sits at / below the EQ of the post-CISD range (mirror shorts); False = the first "open" build
+    cisd_ob_px: str = "open"             # OA1029 Q90 default "open" (was "eq"). A12-cisd-open-buy-level (032 ~53:04, ~55:30): "eq" (M11b: the post-CISD range EQ, built) / "open" (the first candle's open of the down-close run; CISD = high >= open + 1 tick; valid while no body closes under the run low)
     cisd_adds: bool = False              # ... every later down-close run with its own CISD before the draw gives a new open as an add (E12 sizes; none after a partial)
     ob_vi_overshoot: bool = False        # A12-ob-overshoot-to-vi (050 ~33:56): an adjacent VI under the bullish OB (above a bearish one) extends the zone to the VI's far edge: stop = far edge - 1 tick, a body close beyond it exits
     mt_break: str = "off"                # D4-mt-source-tally: "off" (the built stop_mode / mt_close_stop behaviour) / "close" (a body close under the OB MT is the failure; the hard stop sits at the OB far edge) / "trade" (any trade under the MT stops) / "warn" (a trade under the MT is a tag only; the far-edge stop)
@@ -2529,12 +2565,12 @@ class Params:
     fvg_edge: str = "original"           # A5-partial-reprice-shrink (056 ~16:13): "original" / "remaining" (the part of the entry FVG not yet traded through - a wick into the gap from above shrinks its top)
     ob_ce_confluence: bool = False       # A12-ob-edge-at-fvg-ce (058 ~32:02): a 15m OB edge within ob_ce_tol_pts of the entry FVG's CE is the entry level
     ob_ce_tol_pts: float = 1.0
-    leg_fib: str = "wick"                # A21-intraday-fib-bodies (058 ~41:48): the leg / EQ anchors - "wick" (built) / "body" (lowest min(o,c) .. highest max(o,c))
+    leg_fib: str = "body"                # RANGE-ANCHOR B (scorecard default, Mase 2026-11-08; was "wick"). A21-intraday-fib-bodies (058 ~41:48): the leg / EQ anchors - "wick" (built) / "body" (lowest min(o,c) .. highest max(o,c))
     htf_depth_mult: tuple = (1.0, 1.0, 1.0)   # A8-htf-gap-resistance-grade (065 ~1:27:00): risk multiplier by how deep an HTF gap entry reacted: (near / ce / far); tag lv_tags htf_depth_*
     ob_need_narrative: bool = False      # A12-ob-requires-narrative (059 ~19:00; 064 ~51:56; 065 ~1:28:02): an OB qualifies only with the bias this way, a transitional event (a pool swept, or an array traded into) before or by it, and (ob_need_htf_array) lying inside an HTF array
     ob_need_htf_array: bool = True       # ... (2) the OB lies inside a same-side HTF array [our interpretation: the array contains the OB bodies, tolerance eq_tol_pts]
     ob_wick_ltf_entry: bool = False      # A12-ob-open-anchor-ltf-wick (061 ~26:10): an HTF OB with a stubby wick (< 25% of its range) - the entry is an LTF FVG / OB inside [open, low] of it; the wick area does not invalidate
-    htf_ob_anchor: str = "extreme"       # A12-ob-anchor-level (default kept at the built "extreme" until the owner confirms "open", see build_log owner questions) (cc03_001 ~28:18; cc06_004; cc10_005; 072): the HTF OB level - "open" (A12 2023) / "extreme" (CC swing: the OB candle's high / highest high of the series)
+    htf_ob_anchor: str = "open"          # A12-ob-anchor-level (default "open" = the 2023 Mentorship level; "extreme" is the Core Content swing level and sits in study.PRE_OWNER) (cc03_001 ~28:18; cc06_004; cc10_005; 072): the HTF OB level - "open" (A12 2023) / "extreme" (CC swing: the OB candle's high / highest high of the series)
     scan_tfs: tuple = (1,)               # new-multi-tf-scan (070 ~30:37; 072 ~11:09): minutes of the extra bar sizes whose FVGs join the entry gaps ((1, 2, 3, 4, 5) = 1m..5m; 120 = 2h); 1 = the base bars only
     two_min_ce: bool = False             # new-2m-fvg-ce (062 ~40:09): a 1m FVG whose displacement is two same-direction 1m candles enters at the CE of the 2m FVG
     fvg_skip_below_pool_short: bool = False   # A5-skip-fvg-near-stop-pool (060 ~1:11:00): skip an entry FVG within fvg_pool_gap_pts of an untaken short-term extreme that lies between it and the protective extreme (side-space mirror: covers both directions)
@@ -2575,8 +2611,11 @@ class Params:
     fvg_then_ob: bool = False            # E2-fvg-first-then-ob-open (032 ~00:23:46): entry #1 in the FVG, entry #2 (an add) at the OB candle's open when the OB lies beyond the FVG; one stop beyond the OB
     breakaway_chase: bool = False        # E5-breakaway-gap-chase (049 ~00:05:01): after a closed winner (the X14 win re-entry state) the next breakaway-tagged FVG gets a near-edge limit; unfilled after breakaway_chase_bars -> market at the next open
     breakaway_chase_bars: int = 3
+    mot_dead_mult: float = 1.0           # E1-market-on-touch (089 ~00:04:20) / E5-breakaway-gap-chase: a converted market order is dead when the next open lies farther over the entry than this many times the planned risk (entry - stop) [our interpretation: 1 = total risk at most 2x]
+    fri_shallow_edge: str = "fvg"         # new-friday-near-draw-shallow-entry (070 ~00:47:11): the shallow entry - "fvg" the first FVG of the leg at its near edge / "breaker" the breaker's upper edge (the FVG when there is no breaker under the market)
     breaker_iofed: bool = False          # E2-iofed-breaker-exact-match (043 ~00:16:21): the breaker limit sits 1 tick inside (market side of) the breaker extreme, so an exact match fills under E3
-    ifvg_stop: str = "ce"                # M10-ifvg-stop-below-whole-ifvg (067 ~01:19:07): the IFVG stop - "ce" (built: CE + pts) / "far" (beyond the whole IFVG: the far edge - pad)
+    ifvg_stop: str = "by_tf"             # M10-ifvg-stop-below-whole-ifvg (067 ~01:19:07): the IFVG stop - "ce" (built: CE + pts) / "far" (beyond the whole IFVG: the far edge - pad) /
+                                         # "by_tf" (OA1029 Q98, the default): daily+ IFVGs "ce" with ifvg_stop_pts (3.0 when unset), under 1h "far" [our interpretation: 1h-4h keep "ce"]
     ifvg_ob_add: bool = False            # ... an add where the IFVG overlaps a reclaimed OB (levels.reclaimed_obs)
     iofed_gap_bars: int = 5              # E2-iofed-depth-second-gap (074 ~00:36:02): entry="auto2" - the near edge (IOFED) when another same-side gap lies within this many bars ...
     iofed_gap_pts: float = 3.0           # ... and this many points beyond the picked gap, else the CE
@@ -2587,7 +2626,7 @@ class Params:
     add_far_edge: bool = False           # ... add location: a limit at the entry FVG's far edge while no body closed under it (001)
     add_wick_retouch: bool = False       # ... add location: a limit at the prior retrace's wick extreme (096)
     add_htf_fvg_edge: bool = False       # ... add location: the near edge of the nearest 30m FVG under the price (002)
-    add_ladder: str = ""                 # E12-ladder-631 / E12-067-citation-wrong (021, 026, 060, 070, 067): "" (adds) / "631" / "6421" / "6321" / "067" (8, then 5/5/2/5/5 at reclaimed OB / IFVG retests)
+    add_ladder: str = "631"                 # E12-ladder-631 / E12-067-citation-wrong (021, 026, 060, 070, 067): "" (adds) / "631" / "6421" / "6321" / "067" (8, then 5/5/2/5/5 at reclaimed OB / IFVG retests)
     add_on_ifvg: bool = False            # ... an IFVG formed after the fill, a limit at its near edge (067)
     add_stop_under_array: bool = False   # ... each add raises the stop to the add array's bottom - pad when that is higher and leaves >= min_risk_pts (never lowers)
     in_zone_ladder: bool = False         # E12-in-zone-larger-second (103 ~00:34:22): a breaker entry rests as two limits - 1/3 at the near edge and 2/3 at the breaker MT; later adds are sized from the first leg
@@ -2618,6 +2657,7 @@ class Params:
     htf_near_pts: float = 30.0
     htf_near_any: bool = False           # E8-E9-5pct-near-htf review fix: True = ANY 4h/D/W/M level within htf_near_pts beyond the entry triggers the 5 % risk (the broader reading); False = only when the DRAW is such a level
     htf_near_cap_pct: float = 0.20       # ... and the total-risk cap of such a trade
+    htf_near_add_literal: bool = False   # E8-E9-5pct-near-htf review fix (102 ~01:24:11): True = the spec's literal reading - the first unit AND each add are sized at htf_near_risk_pct (the add = that budget / its stop distance), the total at htf_near_cap_pct; False = adds stay proportional to the 5 % first unit [owner question]
     class_risk: dict = field(default_factory=dict)   # E8-risk-by-trade-class (cc09_006 ~00:05:42; cc06_006; cc05_018): {"scalp": 0.005, "day": 0.012, "swing": 0.015, "position": 0.01} per-unit risk by trade class (scalp = a single fixed exit at <= 1.5R); empty = off
     max_lev: float = 0.0                 # E8-leverage-cap-3x (cc06_006 ~00:15:32): > 0 = position notional (first unit + adds) <= max_lev x equity
     stop_fixed_pts: float = 0.0          # E8-new-trader-drill (042 ~00:32:11; 001 ~00:55:20): stop_mode="fixed" - the stop this many ES pts under the entry
@@ -2721,7 +2761,7 @@ class Params:
     org_beyond: bool = False             # L7-org-overshoot-discount (043 ~00:12:22): with the ORG far edge as the draw the ladder goes on to the first pool / HTF array beyond it within org_beyond_adr x ADR5
     org_beyond_adr: float = 0.5
     org_ce_if_flow: bool = False         # L7-org-partial-close-orderflow (068 ~00:11:50): opposing arrays (FVG / OB) inside the ORG make its CE the final rung; the far edge stays as a runner slice (htf_runner_frac)
-    htf_gap_final: str = "ce"            # L9-htf-fvg-target-ladder (010 ~00:58:40; 029 ~00:32:25; 098 ~01:01:48; 102 ~02:12:22): with htf_gap_gate the 75 % and the far edge of an HTF FVG appear only after a bar closed beyond its CE ("ce"); "far_edge" keeps them while the bias table's flip is not against the order
+    htf_gap_final: str = "far_edge"            # L9-htf-fvg-target-ladder (010 ~00:58:40; 029 ~00:32:25; 098 ~01:01:48; 102 ~02:12:22): with htf_gap_gate the 75 % and the far edge of an HTF FVG appear only after a bar closed beyond its CE ("ce"); "far_edge" keeps them while the bias table's flip is not against the order
     htf_gap_gate: bool = False           # ... the switch that turns the CE-first gating on (the spec's default "ce" would otherwise change the built ladder)
     weekly_bisi_ts_block: bool = False   # L9 (102 ~02:12:22) [our interpretation]: no turtle-soup long at a pool within ts_max_pts above an unfilled weekly BISI (the draw is the BISI)
     keep_traded_wfvg: bool = False       # L9 (098 ~01:01:48): the edges of weekly FVGs price traded through stay "array" levels
@@ -2870,11 +2910,761 @@ class Params:
     pm_carry_erase: bool = False         # T8-pm-carry-condition (029 ~01:30:37): the AM draw carries into the PM only while price has not traded back (a tick through) to the AM leg's origin after the AM extreme
     skip_balanced: bool = False          # ... a candidate level the day's closes crossed both ways is no target [our interpretation]
 
+    # --- caption-gap pass: management_exits #1/3 (digests/rulebook_gaps/bias_htf_intermarket.md 13 / 68 / 79 / 209, day_selection_news_calendar.md 11 / 58, definitions_pd_arrays_structure.md 2 .. 196, levels_liquidity_targets.md 3 / 47 / 57 / 84, management_partials_trailing_exits.md 5 .. 19; me1.py; every new switch off unless noted; the gap id is the comment's first word) ---------------
+    nwog_traverse_hold: bool = False     # BH-B14-NWOG-traverse-large-range (026 ~01:32:09): price traded from one NWOG edge to the other this session = an expansion day: no T1 partial (the whole position runs to the final rung), the final rung moves to the next pool beyond (not under a locked draw, owner #9); tag nwog_traverse
+    tick_match_hold: bool = False        # BH-micro-BPR-tick-match-LOD (055 ~00:15:51): AM 3m chart, inside a BPR a later candle's low equals an earlier candle's high to the tick, then a 3m close above the retrace high = the low of the day is in: hold (the X9 time stop is skipped); tag lod_in [our interpretation]
+    heavy_gauge: bool = False            # B6-untouched-premium-arrays-heavy (078 ~00:57:07; 098 ~01:06:52): the opposing arrays between the entry and the stop; a print past one's CE = a partial of heavy_scale (once); none touched by T1 = tag 'heavy' and the T1 share is held (moved to the next rung)
+    heavy_scale: float = 0.33
+    no_lunch_retrace_hold: bool = False  # T9-strong-am-no-lunch-retrace (cc10_012 ~00:11:54): a strong AM rally from the day's low whose 12:00-13:00 low retraces < lunch_retr_max of the AM leg keeps the AM position past the 12:00 close (stop to the lunch low, out at 15:50 or the target); else it closes at 13:00. The PM-entry extension to the last hour is NOT built
+    lunch_retr_max: float = 0.3          # ... [our interpretation] 25-30 %
+    hold_through_0830: bool = False      # N5-hold-through-0830 (032 ~00:06:56; 091 ~00:22:26): the experienced version - a pre-09:30 position (incl. Ma Deuce / SB London) is held through the 08:30 release, the exit being a resting limit at the pool; jobs / CPI days stay excluded. PRE8 orders still never fill on or after the 08:30 bar. Default OFF (flat at 08:29, pre_flat_0830) because owner directive "No 08:30 entries; pre-09:30 setups are test-only switches" (owner_directives.md line 16) wins over the experienced-version rule; listed under the owner questions
+    no_entry_0825: bool = True           # ... no pre-09:30 order fills 08:25-08:30 on a day with a 08:30 release (main engine; the experienced hold_through_0830 lifts it) [spec default on: the existing intent of pre_flat_0830]
+    thu_cap: bool = True                # N10-thursday-caps-week (cc08_001 ~00:21:59): a Thursday position entered before 09:30 is closed at 10:00; a Thursday 09:30-12:00 new weekly extreme into a daily array blocks entries in its direction that day (x_thu_week_ext) [our interpretation]
+    bpr_limit: str = "mt_body_close_abort"   # A11-bpr-retrace-allowance (001 ~20:43; 012 ~22:34; 024 ~6:18; 026 ~1:05:53; 065 ~4:28): how deep a return into the BPR under the entry may go (needs bpr_abort or bpr_rule): "mt_body_close_abort" (the built rule, 065) / "no_reentry" (001) / "ce_touch" (012) / "mt_warn_far_exit" (026) / "far_edge" (024: a trade-through of the far edge)
+    breaker_mt_test: str = "close"       # A13-breaker-mt-trade-test (018 ~1:56): "close" (a body close below the breaker MT, the built rule) / "trade" (a print below MT - mohawk_ticks)
+    far_half_no_adds: bool = False       # A5-partial-fill-strength-read (007 ~10:00 ...): no adds once price traded into the far half (past the CE) of the newest gap formed after the entry; tag strength_read
+    ce_exit: str = "close"               # A5-quadrants-any-gap-ladder (030 ~58:34; X8): "close" (the built ce_hold exit: a body close under the CE) / "trade" (any print under the CE after the fill)
+    fvg_bpr_backstop: bool = False       # A5-reclaimed-fvg-full-revisit (026 ~1:08:48): an entry FVG with a BPR behind it (overlapping or abutting its far edge within a tick) does not exit on the FVG far-edge rules (X6 abort, X9c); the BPR midpoint body close (A11) is the invalidation
+    vi_mid_exit: bool = False            # A9-broken-vi-retrace-midpoint (027 ~16:40): after a VI entry, a touch of the midpoint of the retraced leg must reject: no close back beyond it within vi_mid_bars bars = exit
+    vi_mid_bars: int = 2                 # ... [our interpretation] immediately = 2 one-minute bars
+    rip_through: bool = False            # A8-rip-through-ce-signature (031 ~51:52): a bar through the CE of the opposing gap ahead that continues through the far edge = 'rip'; >= 3 bars within 1 pt of the CE = 'stall': no adds, a partial of stall_partial
+    stall_partial: float = 0.5
+    fvg_full_fill_void: bool = False     # X9-entry-fvg-immediate-rejection (013 ~17:55): a trade through the entry FVG's far edge voids the idea: the pending order is cancelled / the position exits at once (the stop-1-tick-beyond-the-forming-candle part is not built)
+    resistance_def: str = "swings"       # L4-resistance-is-delivery-speed (036 ~1:21:17): "swings" (the 1st-pass proxy: old highs / lows in the path) / "speed" (2023: the first rung reached within resist_speed_bars bars of the fill = low resistance); tags Trade.resist_speed; with resistance_mode low_full / both a fast run is pulled in full
+    resist_speed_bars: int = 3           # ... [our interpretation] 2-3 bars (named so: speed_bars is the M1.3 sweep speed check)
+    ifvg_fail_tf: int = 0                # A8-ifvg-15m-body-failure (084 ~12:08): the IFVG entry fails on a body close back through the FVG on this timeframe (15 = ICT; 0 = the engine's own bars, the built lvx rule)
+    refusal_breakaway: bool = False      # A6-breakaway-by-refusal (090 ~2:03:43): two armed adds that expired unfilled = the newest FVG is a breakaway gap: no ladder_trail FVG trailing, hold the runner
+    iof_intraday_exit: bool = False      # B6-intraday-iof (075 ~1:21:58): the open of the newest down-close candle after the fill is the support; a body close below it exits
+    iof_strict: bool = False             # B6-intraday-iof (075 ~1:21:58) [our interpretation of the Rule]: with iof_intraday_exit - each down-close support must lead to a new short-term high within iof_tol_bars bars, and a low taken under the support candle must reverse (close back above it) within iof_tol_bars bars, else the IOF is no longer bullish: exit
+    iof_tol_bars: int = 3                # ... the 1-3 bar reversal tolerance [our interpretation]
+    iof_min_body_ticks: int = 0          # ... a down-close candle counts as a support only with a body of this many ticks (0 = any)
+    rip_wick_mult: float = 0.0           # A8-rip-through-ce-signature (031 ~51:52): > 0 = a large upper wick (>= this x the median range of the 20 bars before it) in the path is a rip / stall object like an opposing FVG [our interpretation of 'old FVG or large wick in the path']
+    pos_switch_frac: float = 0.5         # new-position-trade-grading-fib (cc05_018 ~16:20): SPEC ONLY - the switch from the 40-day to the 20-day extreme trail (me1.pos_trail); no multi-day position engine exists yet
+    run_through_bars: int = 0            # A2-quick-run-through (033 ~00:51:37): a rung that does not run > run_through_ticks beyond within this many bars of its touch (the touch bar counts) is 'stalled' (tag rt_stall, stall_at); a later body close back through it exits the rest (0 = off, test 1 / 2 / 3)
+    run_through_ticks: float = 2.0
+    sd_time_roll: bool = False           # L12-sd-step-to-time-window (008 ~00:06:53): SD rungs before sd_window[0] are not exits (reaching one rolls to the next SD level); inside the window the first SD level closed beyond is the final exit
+    sd_window: tuple = (600, 720)        # ... [our interpretation] the index window = AM 10:00-12:00 (T12)
+    hold_reached: bool = False           # L14-hold-above-reached-objective (015 ~00:28:03): after a rung is taken the next draw holds only while price holds it - a hold_tf-minute body close back through it exits the rest and the session slot is done
+    hold_tf: int = 5
+    sd_body_hold: bool = False           # L12-bodies-hold-sd-continuation (070 ~00:52:10): the partial of a reached SD rung is deferred while the 5m bodies stay beyond it; a 5m body close back through it takes the partial and arms the body trail
+    best_case_limit: bool = False        # X2-best-case-resting-limit (009 ~00:01:06; cc10_008 ~00:14:20): the last rung O is not an exit: best_case_bulk of the units go at market once price prints beyond O; with momentum the rest rests at O + best_case_mult x (O - avg), else it goes at the bar's close
+    best_case_mult: float = 1.0
+    best_case_bulk: float = 0.65
+    exit_fill: str = "touch"             # E1-manual-touch-exits (026 ~22:05; 037 ~54:03): when a rung/target counts as hit: "touch" (the built rule), "limit_through" (a resting limit: 1 tick through), "touch_1tick" (a manual exit at market within a tick, filled at the level minus exit_slip_ticks)
+    exit_slip_ticks: int = 1
+    be_mode: str = "partial"             # X4-be-vi-then-new-ssl / X4-be-without-partials / D14-be-after-adr-fraction: "partial" (be_on, the built rule) / "vi_then_new_ssl" (042 ~52:21) / "through_opposing_fvg" (089 ~8:35) / "adr_frac" (cc08_007 ~14:14); any other mode switches be_on off
+    be_adr: float = 0.4                  # ... adr_frac: open profit >= be_adr x ADR5 (grid 0.4 / 0.5)
+    be_cap_htf: bool = False             # X4-be-plus-cap-htf (105 ~00:10:50): partial 1 = BE + pad capped under the HTF entry array's top (no FVG trailing); partial 2 = 1 tick under the CE of the highest wick; partial 3 = the HTF array's top
+    runner_stop: str = ""                # X5-runner-stop-half-open-profit (036 ~01:01:33; 065 ~02:56:01): after the bulk partial the runner's stop, once, no trailing: "leg_eq" (max(entry, EQ of sweep-low..best - 1 tick)) / "half_profit" (entry + half the open profit)
+    runner_eq_after: float = 0.75        # ... the closed ladder fraction that counts as 'the bulk'
+    day_mode_auto: bool = False          # X5-day-trade-stop-no-trail (064 ~01:45:14): day mode (the 08:30 open / wick-CE stop, no trail) picked per order: the bias agrees, today's range < 0.5 x ADR5 and the HTF draw >= 0.75 x ADR5 away [our interpretation]
+    day_mode_size: float = 0.5           # ... the size multiplier of a day-mode order
+    event_eve_lock: bool = False         # X5-event-tight-lock-020 (020 ~00:09:40): the day before FOMC / CPI / jobs, bulk off: the stop goes just over the newest fresh same-direction gap under price, no trailing
+    trail_confirm: bool = False          # X5-trail-after-protected-gap-confirmed (003 ~00:41:35; 062 ~00:39:12): the stop stays initial until a new gap beyond the entry gap P forms or a new extreme past the post-gap swing prints with P partly unfilled; then it goes under P. A trade through P first voids it
+
+    # --- caption-gap pass: management_exits #2/3 (digests/rulebook_gaps/management_partials_trailing_exits.md 20 .. 108; me2.py; every new switch off unless noted; the gap id is the comment's first word) ---------------
+    pool_lock_after: float = 0.8         # X5-tight-stop-under-swept-pool-near-target (003 ~01:09:14; 021 ~00:44:11): the closed share (about 80-90 %) after which the last pool run before the final rung locks the stop
+    pool_lock_pts: float = 1.5           # ... the stop sits this many ES pts under the swept pool (spec default 1.5; 0 = off; review fix: the default follows the spec) and the idea gets no re-entry after a stop
+    pool_lock_day_done: bool = False     # ... a final-rung fill ends the day (X12)
+    trail_after_pool: bool = False       # X5-no-trail-into-new-inefficiency (022 ~01:12:22; 067 ~01:19:24): after the add cutoff (price past the leg's 50 % line) no FVG / swing trail until the targeted pool has run
+    raise_on_vi: bool = False            # X5-raise-stop-conditional-structure (009 ~00:07:10): a bar that retests the nearest VI under the entry and closes above its top lifts the stop to the VI low - 1 tick
+    raise_on_sth_break: bool = False     # ... (018 ~00:01:38): the short-term high above the entry breaks: the stop to the breaker zone's low - 1 tick (the entry array's bottom with no breaker [our interpretation])
+    raise_need_5m_fvg: bool = False      # ... the break must leave a 5m gap
+    trail_swing_at_array: bool = False   # X5-trail-swing-low-at-intermediate-level (060 ~00:54:30): a non-final array rung fills (incl. NDOG / ORG gap levels): the stop under the latest 1m swing low, the last unit held
+    ob_retests: int = 0                  # X5-ob-open-after-retests (085 ~00:17:52): this many retests of the entry OB's open (each followed by a higher bar) lift the stop to the open - 1 tick and freeze it (0 = off; test 3)
+    trail_wick_gate: str = ""            # X5-roll-after-wick-ce-cleared (085 ~00:26:11, ~00:31:34): "" / "trade" / "close" - no trail (BE excepted) until a bar's high (close) is above the CE of the nearest overhead upper wick (a wick >= 25 % of the bar's range [our interpretation])
+    ob_stop_to_mt_after_run: bool = False  # X5-stop-to-ob-mt-after-run (cc04_003 ~00:02:00): after an OB entry has run away (best - avg >= 2 x the OB body, or a pivot high over the validating candle) the stop goes to the OB MT (mt_mode) - the pad
+    htf_bank: float = 0.0                # X3-htf-target-bank-partial (050 ~00:09:50; 099 ~00:22:50): the share banked when price trades into the HTF (daily / weekly) draw array, stop to BE + pad, no adds, no counter entries inside that array (0 = off; test 0.5)
+    rde_partials: bool = False           # X3-running-down-equity-trigger (063 ~00:26:23; 064 ~01:03:42): once progress >= rde_arm of the way to the final rung, a tranche of rde_frac at each short-term high that a later bar exceeds
+    rde_arm: float = 0.75
+    rde_frac: float = 0.2
+    ath_rule: str = "no_top_pick"        # ATH-RULE A (scorecard default, Mase 2026-11-08): near the all-time high no top picking - no turtle-soup / three-drive / reversal shorts (cards_rules.ath_block); "longs_only" (C) = no shorts at all; "off" (B) = follow the draw both ways
+    ath_near_frac: float = 0.02          # [our interpretation] "near" = the short's entry within 2 % under the highest high of the loaded history (or above it)
+    depth_trail: float = 0.75            # EXIT-DEPTH B (scorecard default, Mase 2026-11-08): from this share of the way to the final rung the stop trails one tick under each closed engine bar's low (me2._depth_trail); 0 = hold for the full target (A)
+    fpfvg_def: str = "time"              # FPFVG-DEF A (scorecard default, Mase 2026-11-08): the FPFVG = the first engine-bar FVG whose middle candle opens 09:31-09:59, a PD array for the rest of its week ("off" = none; cards_rules.card_map)
+    fvg_carry_days: int = 20             # FVG-CARRY A (scorecard default): an unfilled FPFVG stays a PD array for up to this many trading days (0 = its week only); the turtle-soup first-FVG part is queued
+    fvg_valid: str = "first_or_grade"    # FVG-VALID B (scorecard default): an FVG entry needs the first FVG of the leg after the sweep, an active FPFVG, or a middle candle touching a grade line ("any" = A; cards_rules.array_gate)
+    ob_valid: str = "grade"              # OB-VALID B (scorecard default): an OB entry needs its body on a grade line ("any" = A)
+    grade_min_pts: float = 2.0           # [our interpretation] the grade lines: ORG octants (k = -16..24) when the ORG is at least this tall (ES pts), plus each active FPFVG's octants
+    wick_priority: bool = True           # WICK-PRIORITY B (scorecard default): a candle-1 wick at least as tall as the FVG takes precedence - entry at its CE, stop beyond the wick
+    wick_pick: str = "reach"             # WICK-SELECT A (scorecard default; acts with wick_partials): of two wicks in the path the farthest-reaching one ("longest" = the old pick)
+    range_regime: str = "fade"           # RANGE-REGIME A (scorecard default): in a range-bound market no breakout entries beyond the PDH / PDL or the multi-week range ("off" = B; cards_rules.range_gate); the FVG target is queued
+    range_regime_days: int = 20          # [our interpretation] the multi-week range = the prior 20 RTH days; range-bound = no new 20-day extreme in the last 5 days and the prior close in its 20-80 % band
+    pm_window: tuple | None = (420, 540) # PREMARKET-RANGE A (scorecard default, Mase 2026-11-08): the pre-market pools (pmh / pml) = the high / low of today's bars in [start, end) minutes (07:00-09:00); None = the whole overnight to 09:30 (cards_rules.premarket_range)
+    pm_news_cut: bool = True             # PREMARKET-RANGE A: on an 08:30-release day the window ends at 08:30
+    org_size: str = "buckets"            # ORG-SIZE B (scorecard default): today's ORG is the AM draw by its size in NQ handles - < 20 none, 20-75 the ORG play, 75-120 none (gray), > 120 the near quadrant only ("gap and go"); "same" (A) every gap, "q20" (C) < 20 the CE only, "min30" (D) / "min40" (E) none under 30 / 40; "off" = no ORG play (cards_rules.org_play)
+    org_after_ce: str = "continue"       # ORG-AFTER-CE A (scorecard default): the ORG play's draw is the far edge (full gap closure); "done" (B) = the CE; the -0.5 SD / 6.5-8 SD extension is queued
+    org_ce_by: int = 600                 # ORG-CE-WINDOW A (scorecard default): the ORG play's CE (or its near-quadrant draw) must trade by this minute (10:00) or the draw is dropped (B: 630); 0 = no limit
+    overnight_hold: str = "osok"         # OVERNIGHT-HOLD B (scorecard default, Mase 2026-11-08): a trade the session close flattened is held past it to the nearest untraded daily FVG CE ahead (backtest.run, cards_rules.osok_hold); "off" (A) = flat by the close
+    osok_days: int = 5                   # [our interpretation] OSOK: at most this many later sessions, then out at that session's last close
+    venom_model: bool = True             # the Venom model (venom.py; 2025 L22 / L39 / L43 / L51): its own AM book, built with the VENOM-STOP card (Mase 2026-11-09); False = the old engine
+    venom_stop: str = "bpr_ce"           # VENOM-STOP B (L43): just below the CE of the SIBI + BISI balanced price range; "pierce" (A, L39): below the candle that pierces back above the low
+    venom_entry: str = "open"            # VENOM-STOP B: limit at the open of the candle that completes the BISI, or less; "close" (A, L39): the displacement candle's close or less
+    venom_window: tuple = (480, 570)     # the 08:00-09:30 range (L51): its high = buy side, its low = sell side
+    venom_until: int = 630               # [our interpretation] signals and entries until 10:30 (L51: the move into 10:00-10:30)
+    venom_flat: int = 720                # [our interpretation] out by 12:00
+    venom_min_under: int = 0             # candles between the SIBI and the BISI under the low (L43 "a few candles"; L39 "one singular pass" allows none)
+    org_handle: float = 0.25             # [our interpretation] ES points per NQ handle (the ORG-SIZE thresholds are NQ handles; ES ~ NQ / 4), x es_pt for the instrument
+    peel_singles: bool = False           # X3-020-runner-peel-singles (020 ~00:10:25 ..): after >= 75 % is closed and above the target NWOG's CE: one lot per bar at an REH poke / a higher high / halfway to the gap top; the last unit gets a pivot-low stop
+    pm_macro_runner: bool = True        # X3-027-pm-runner-macro (027 ~00:40:28): a PM trade's first partial lifts the stop to +1 pt, the last unit is held to 15:50 (the 15:45-15:50 macro, newscal.macro_wins)
+    hh_low_hold: bool = False            # X3-runner-swing-low-must-hold (027 ~00:43:52): after the first partial, the swing low between a pivot high and the new high that takes it out must hold; a trade under it closes hh_low_frac of the rest
+    hh_low_frac: float = 1.0
+    marginal_ext_warn: bool = False      # X3-marginal-lower-lows-warning (046 ~01:00:39): bars that make a new session extreme by < marginal_pts and close back inside it, marginal_n times before the final rung = no adds
+    marginal_pts: float = 1.0
+    marginal_n: int = 2                  # ... [our interpretation]
+    marginal_exit: bool = False          # ... and the rest closed
+    stall_exits: bool = False            # X3-runner-stall-exits (003 ~01:17:52): >= 75 % closed and stall_bars bars without a new high: a trade into the last down-close body = 1 unit off; a poke over a relative equal high that closes back under it = the rest
+    stall_bars: int = 10                 # ... [our interpretation of 'lethargic']; evaluated on every bar (a new extreme switches the exits off again)
+    stall_reh_against: bool = False      # ... (b) read 'against the trade' literally: a poke under a relative equal LOW (side space) that closes back above it closes the rest ("stall_rel"); off = a poke over a relative equal high that closes back under it (the spec's test text)
+    wick_ce_close_test: bool = False     # X3-nfp-wick-ce-ladder-close-test (105 ~00:09:03, ~00:23:32): a wick-CE first rung is a 10 % rung, BE + pad after it; a 5m close above W then a 5m close at or under it takes 30 % to fund the trade
+    adr_closed_min: float = 0.0          # L16-adr5-60-80-closed (cc08_007 ~00:17:25): at the ADR5 projection from the day's low at least this share must be closed (any time of day; 0 = off; test 0.7)
+    ote_leave_bars: int = 0              # M13-ote-leave-discount-fast (cc01_004 ~00:50:18): an OTE entry with no close over the band's 62 % line after this many bars loses half (0 = off; test 3)
+    three_array_mode: str = ""           # X7-three-array-exit-trigger (026 ~00:28:00; 045 ~01:57:01; 078 ~01:03:02; 105 ~01:24:00): "" / "trade" (a low under A3's far edge = all) / "close" (a close under the A3 level = pd3_close_frac) / "into" (a low into A3's body = all)
+    pd3_close_frac: float = 0.5
+    pd3_near_pts: float = 0.0            # ... A3 within this many ES pts of A2: the trigger moves to A2 (078; 0 = off)
+    held_hi_action: str = ""             # X8-hold-above-broken-session-highs (009 ~00:17:38): "" / "tighten" (stop under the bar's low) / "partial" (half the rest) when a 1m close falls back under the 09:30 high / the swing high it broke
+    gap_q_hold: bool = False             # X8-nwog-ce-pullback-hold (020 ~00:09:23): after the NWOG CE rung, a trade under the gap's lower quarter closes the rest
+    ref_speed_check: bool = False        # X8-fast-through-next-reference (006 ~00:53:30; 022 ~01:40:24): speed check at each reference (rung / VI): a slow break pares speed_pare before T1, closes the rest after T1
+    speed_k: float = 1.5                 # ... 'ok' when the breaking bar's range >= speed_k x the median of the last 20 ranges, or a gap is left over the reference
+    ref_speed_bars: int = 3              # ... a close back under the reference within this many bars = slow (named so: speed_bars is the M1.3 sweep speed check)
+    speed_pare: float = 0.5
+    opp_tear_check: bool = False         # X8-opposing-array-torn-through (027 ~00:31:40): an opposing gap touched must be torn through to its CE within the touch bar or the next, else no adds and a warn count
+    edge_bump_add: bool = False          # X8-broken-fvg-edge-bump-once (071 ~00:30:16): the first retrace to the broken gap's edge may arm an add
+    edge_bump_guard: bool = False        # ... the second bump = no more adds and the ladder levels frozen
+    late_fvg_flip: bool = False          # X8-late-day-fvg-lost-hod-in (027 ~00:57:44): from 15:00 the small bearish gap after the session high: reclaimed = support, then lost = the runner is out; no entries in the direction while price is under it
+    sister_breaker_hold: bool = False    # X8-sister-index-breaker-hold (085 ~00:19:11): a sister-index close under its breaker of the same leg adds 1 to the position's warn count (feeds three_array_mode 'trade')
+    stall_at_htf: bool = False           # X8-profitable-stall-exit (cc07_007 ~00:22:33): Mon / Tue week range >= 1.5 x ADR5, a profitable trade inside a daily-or-higher array with no new extreme for stall_at_htf_bars bars closes; no same-direction trade next session = reversal_watch
+    stall_at_htf_bars: int = 30          # ... [our interpretation]
+    chop_close: bool = False             # X9-lethargic-or-choppy-trade (022 ~01:52:48; cc03_003 ~00:13:49): the intraday Chop detector turning on while a position is open closes it
+    after_chop_exit: str = "end_session"  # ... "end_session" (022: the session is done) / "reentry_allowed" (cc03_003: a re-entry at the half risk of X13b)
+    upclose_pair_guard: bool = False     # X9-071-move-away-from-up-close-pair (071 ~00:33:10): after a bar trades through the last same-colour candle pair's open, neither the break bar nor the next two making a new extreme = no adds
+    fulcrum_speed_bars: int = 0          # X9-speed-after-fulcrum-break (090 ~01:31:35): sd_anchor 'fulcrum' - -0.5 SD must print within this many bars of the fulcrum pool break (no close back under it), else the first rung's share closes and the stop goes under the break bar (0 = off; test 5)
+    breaker_far_partial: float = 0.0     # A13-breaker-far-edge-partial (078 ~00:55:36): the first trade through the breaker's far edge (BH of a bearish breaker) takes this share (0.5 / 0.25), no adds, the stop stays
+    small_fvg_linger: int = 0            # new-small-fvg-last-line (105 ~00:37:35): after T1 more than this many 5m bars inside the latest 5m gap (or a 5m close under it) = no adds and a stop cap at the HTF entry array's high (0 = off; test 2)
+    urgency_runner: bool = False         # new-no-down-close-urgency (021 ~00:43:53): T1 with no down-close candle since the fill: most of the position off (runner_frac, 0.2 if 0, stays), the stop urgency_stop_pts under the close, the farther target kept
+    urgency_stop_pts: float = 1.0
+    urgency_bulk: bool = False           # new-no-down-close-urgency review fix: with only two rungs (no rung between T1 and the last to shrink) the T1 fill also closes everything above the runner share at once (the first build's behaviour; the spec has no such exit - owner question)
+
+    # --- caption-gap pass: management_exits #3/3 (digests/rulebook_gaps/management_partials_trailing_exits.md 109 .. 132, models_setups_entries.md 57 / 65 / 118 / 128 / 199, session_day_week_stops_frequency.md 1 .. 30, stops_sizing_scaling_in.md 41 / 42, times_sessions_macros.md 8 / 16 / 25; me3.py; every new switch off unless noted; the gap id is the comment's first word) ---------------
+    implied_range: bool = False          # new-implied-range-behaviour (045 ~03:02:00): the range sweep extreme .. final level: no X9 time stop between its 25 % and 75 % lines; a trade under the latest pivot low formed above 75 % / under the last bullish OB body halves the position (ir_top_raid)
+    laggard_mult: float = 1.0            # new-laggard-slow-delivery (090 ~01:49:28): a trade taken in the index moving in sympathy after the leader reached its draw runs time_stop_min / meander_bars x this (test 2.0); tag laggard
+    vol_div_exit: bool = False           # new-volume-divergence-exit (cc10_006 ~00:06:00; BOND futures volume, a test switch - not for SPY / ES without validation): a new session extreme on less than vol_div_ratio x the volume of the bar behind the prior extreme = half off
+    vol_div_ratio: float = 1.0
+    day_mode_no_am_exit: bool = True     # D16-am-trade-held-into-pm (064 ~01:40:54; 026 ~01:32:26): a day-mode position (trade_type "day" / day_mode_auto) is exempt from am_exit (and the pending noon guard); flat by the session flat time. DEFAULT ON (the spec: day mode itself is the exemption); False restores the old 12:00 close of a day-mode trade
+    am_runner_hold_to: int = 0           # ... after >= 85 % off at 12:00 at most 2 lots stay on the current stop and close at this minute (900 = 15:00; 085 ~00:32:13; 0 = off)
+    explosive_runner: bool = False       # D16-big-range-day-runner-past-noon (cc09_006 ~00:12:51; cc10_014 ~00:03:28): an explosive day (range >= ADR5 by 10:00 or >= explosive_frac x ADR5 by 11:00, the extreme made within the last 15 bars) keeps its runner past 12:00 to explosive_until
+    explosive_frac: float = 1.25         # [our threshold]
+    explosive_until: int = 900
+    last_hour_target_done: bool = False  # X11-last-hour-target-hit-done (006 ~00:41:27): from 15:00 a fill of any rung closes everything left at that rung (lh_target); pm_done_by stays the 15:00-deadline variant (NOT ICT's 006 rule)
+    pm_two_stage: bool = False           # X11-two-stage-pm-delivery (cc10_014 ~00:04:52): a PM trade on a two-session day keeps its time stop and stall exits suspended until 15:00 while the far (non-pool) rung is unhit and the close holds above the entry array's far edge
+    cc_day_exit: int = 0                 # X10-cc-day-trade-exit-1400 (cc03_001 ~00:17:22): a Core Content model trade (cc_* tags) is closed at the first bar close at or after this minute and no cc order is armed from then on (840 = 14:00; 0 = off)
+    london_tod_partials: bool = False    # X10-london-time-of-day-scaleouts (cc08_001 ~00:18:01; cc08_007 ~00:18:59): a London position takes london_tod_frac at 04:55, again at 06:55 and on the first new extreme in 10:00-11:00
+    london_tod_frac: float = 0.25
+    scalp_mode: str = ""                 # new-scalp-fixed-1to1-2h (cc09_003 ~00:04:51; cc09_006 ~00:03:58): "fixed_1to1" - a scalp order (sloppy_mode "scalp" / N8 scalp day) has ONE rung at the entry + its risk, no BE / trail / adds, and a time exit scalp_max_min after the fill
+    scalp_max_min: int = 120
+    abort_blocks_side: bool = False      # new-no-close-to-reenter (085 ~00:13:50): an abort-set exit (abort, ce_close, breaker_mt, pd3*, chop_close, htf_stall, time, slow_ref, lost_hi, hh_low, stall_reh) abandons the direction for the leg: no same-direction order until a new MSS forms after the close; no reentry_half
+    stop_ack_sec: int = 0                # new-no-working-stop-close-exit (093 ~00:14:12; live / paper only): no stop acknowledgement within this many seconds of the entry fill = the position is unprotected (the ladder collapses to one 100 % rung at rung 1; an adverse close exits at market; 0 = off, test 10)
+    recovery_exit: str = ""              # new-drawdown-recovery-exit (cc02_005 ~00:11:33): a re-entry after a loss: "new" = close everything once the open profit covers the unrecovered loss and stand aside; "experienced" = stop to +2R - 1 tick at +2R, one rung at +3R
+    open_reclaim_runner: bool = False    # T13-reclaim-0930-open-expansion (055 ~00:21:00): a close over the 09:30 open after the session low formed under it = the day is expanding: the ladder's last fraction is kept as a runner, the breakeven waits for the next rung
+    reentry_breakaway: bool = False      # new-reentry-after-breakaway-fill (062 ~00:38:24): a loss whose breakaway entry gap filled completely re-enters only after price reached the HTF level / prior FVG, then a new MSS + FVG (half risk)
+    ote_fail_ts: bool = False            # M12-ote-failure-turtle-soup (cc01_004 ~00:45:27): an OTE entry stopped under a prior low arms a turtle-soup buy at that low (a close back above within ts_back_bars), half risk
+    reentry_mode: str = ""               # X13-reentry-mechanics (cc02_005 ~00:04:02): "cc_ob" - the loss re-entry order is the next CC-validated down-close candle: a limit at its high (reentry_cc_entry "high") or open, the stop under its whole low, half risk
+    reentry_cc_entry: str = "high"
+    lc_second_swipe: bool = False        # new-london-close-second-swipe-reentry (cc09_005 ~00:34:08): a stopped AM trade whose sweep extreme sat in an HTF array: a second sweep of it inside the same array in 10:00-12:00 arms one more try (T3 lc_reentry machinery), half risk
+    lost_side_scope: str = "day"         # X13-am-fail-no-reverse-pm-reset (001 ~00:48:43): with reverse_after_loss off, "session" lets the lost-side block lapse at the PM reset (pm_reset_t) instead of lasting the day
+    am_idea_fail: bool = False           # ... the AM idea also fails when price runs the opposite session / pre-market pool with displacement before any fill: the AM is done, a pending AM order is cancelled
+    pm_reset_t: int = 810                # ... the PM reset minute (13:30; 001 says 14:00 = 840)
+    reentry_count_max: int = 1           # D18-reentry-count-max-2 (cc02_005 ~00:13:41): same-direction loss re-entries per session, each at reentry_risk_mult ** n (the spec's name reentry_max is the turtle-soup re-entry cap since setups_models #7/7); test 2
+    reentry_ob_stop: str = "mt"          # ... "full" = the re-entry stop below the whole OB (the built reentry_stop "ob_low" order)
+    runner_stop_no_reentry: bool = False  # N3-021-citation-misread (021 ~00:44:08): a runner stopped after >= runner_frac_done of the units were banked ends the move (no win / trail-win re-entry); the final rung ends the session and its Silver Bullet key
+    runner_frac_done: float = 0.75
+    chop_scalp_pts: float = 0.0          # L15-chop-micro-scalps (010 ~01:15:51): with sloppy_mode "scalp" the scalp's only exit is the nearest pool within this many pts, which is also its minimum room (test 2.5)
+    chop_scalp_max: int = 2
+    chop_scalp_day_pts: float = 5.0
+    session_fail_flatten: bool = False   # X7-three-failures-flatten-open-trade (044 ~01:54:41): the third failed array of the session closes the open position at the bar close (pd3_session), cancels orders, ends the family and its SB key
+    pd3_pm_window: bool = False          # ... after that the PM window is 13:45-14:30
+    new_day_stops: bool = True           # X14-new-trader-stop-when-day-positive (065 ~04:16; 102 ~01:51:30): trader_mode "new" implies it (default ON; False = the old meaning of "new"): stop once the day is net positive; AM or PM, not both; a losing AM is not recovered in the PM (recovery is experienced-only: with trader_mode "experienced" nothing blocks the PM, so there is no separate switch)
+    pm_after_am_win: str = "off"         # ... experienced: "draw_open" = a PM entry after an AM win only while the day's HTF draw is untouched (056 ~08:19)
+    beginner_template: bool = False      # X14-beginner-template-numbers (095 ~00:47:08): preset - 1 contract, one setup, a single exit at beginner_target_pts, the stop at most 12 handles (max_stop_pts), trader_mode "new" with new_day_stops
+    beginner_target_pts: float = 12.5
+    conflicted_mode: str = "off"         # X14-conflicted-htf-one-entry (091 ~00:10:44): a conflicted HTF day (both sides valid / inside a daily BISI-SIBI): "skip" / "one" (one entry then done) / "one_win" (done after the first win)
+    late_week_flat: bool = False         # new-late-week-close-flat (cc02_005 ~00:08:05): a recovery re-entry that brings the week back to >= 0 on Thu / Fri or from late_flat_t is closed there and the week is done
+    late_flat_t: int = 900               # [our interpretation: 15:00]
+    recover_trail: bool = False          # ... otherwise the stop trails to the price where the week's P&L is 0
+    abort_mode: str = "full"             # E7-reduce-size (046 ~01:33:39): "half" - the confirmed X6 abort closes abort_frac of the units, the stop stays, no adds; a second confirmation closes the rest
+    abort_frac: float = 0.5
+    offside_flip: bool = False           # X8-offside-flip (085 ~00:14:05): an X8e offside close reverses at the next open with the same units (stop under the reaction bodies / the defending wick CE, nearest pool), overriding the no-reversal lock once
+    lh_pool_timing: bool = False         # T10-1550-pool-timing (027 ~00:49:36; 056 ~00:19:28): last-hour pool rung before 15:50 = all but lh_keep_frac off + BE; from 15:50 the runner (lh_keep_frac) goes lh_late_ext_pts beyond the pool; the MOC target before 15:45 ends the LH slot
+    lh_keep_frac: float = 0.1
+    lh_late_ext_pts: float = 3.0         # [027 example]
+    am_exit_trend_hold: bool = False     # T8-lunch-trending-days (cc10_013 ~00:16:58): on a trend day an open position in the trend direction skips the 12:00 am_exit and keeps its ladder / trail to the session close
+    pre_hold_open: bool = False          # new-hold-pre0930-through-open (105 ~00:39:20): a pre-09:30 position held through 09:30: funded = held (tag risk_0930_sweep on a drift into the open), unfunded and flagged = closed at 09:29
+    # --- Caption-gap pass, package news_calendar_times#1/1 (digests/rulebook_gaps; nct2.py) ------------------------------------------------------------------------------------------------
+    pre_news_coil: bool = False          # BH-consolidation-near-highs-before-news (075 ~01:37:16): weekly bias up + a tight overnight range (< 0.5 x ADR5) with its high within 0.25 x ADR5 of the week high on an 08:30 day: no shorts before the release nor until a bearish MSS after it (longs for a bearish week) [our interpretation of "tight"]
+    nfp_both_sides: bool = False         # N1-nfp-both-sides-macro (073 ~00:13:15): jobs day - entries only after both post-release news-range pools were traded through by a tick, then only toward the side off the second pool; nothing after 11:10 unless both were taken by then
+    nfp_macro_only: bool = False         # ... with this the entries also have to fall in 09:50-10:10 / 10:00-11:00 / 10:50-11:10 (use with nfp_day_from=590) [our interpretation: the macro gating as a hard rule]
+    pre_0900_no_news: bool = False       # N5-soft-bias-pre-open (007 ~00:11:21; 019 ~00:07:57): pre_0900 (09:00-09:29) only on days without an 08:30 release
+    pre_open_bnb: bool = False           # N5-soft-bias-pre-open (experienced; 007 ~14:35): 08:00-09:00 sweep of a pre-market REL into an HTF discount array, buy a 1m bullish OB that holds, target the nearest short-term high, flat by 09:30 [our interpretation]
+    cpi_from: int = 0                    # N4-cpi-day-new-traders (030 ~00:07:13; ~42:21): CPI day - no entry before this minute (0 = off; test 600)
+    two_driver_mode: str = "off"         # N5-two-driver-session (100 ~01:10:53): 08:30 + 10:00 releases in the NY AM: "tag" / "wait2" (nothing before the 10:00 dealing range is made) / "skip" (the AM family)
+    multi_release: str = "off"           # N5-multi-release-count (cc08_006 ~00:07:04): releases in 08:30-11:00: tags rel0_wildcard / rel1 / rel2plus; "skip" the AM on rel2plus, "half" halves its risk
+    news_seq_study: bool = False         # N6-both-pools-news (064 ~00:30:16): study / tag only - the pools marked before the release and the order they are taken in
+    news_trend_side: bool = False        # N6-news-runs-trailed-stops (065 ~04:11:02): a release day with a daily bias: after the news range only the bias side, and only when the range's counter-trend extreme swept a pool
+    kz_release_tag: bool = False         # DS2-killzone-news-manipulation-time (cc09_008 ~00:01:46): tag kz_release_extreme - the day's counter-bias extreme formed within 60 minutes after a release in the kill zone
+    fomc_stage_study: bool = False       # N3-fomc-two-stage (021 ~00:39:02): label an FOMC (and jobs) day's second stage A (reversal through the first leg's origin) / B (retrace into the first-leg FVG, then a new first-leg extreme)
+    fomc_minutes_mode: str = "allow"     # N3-fomc-minutes (082 ~00:04:18; cc10_008): FOMC minutes day (14:00): "allow" (normal day) / "block" (the PM is blocked like an FOMC day) / "pm_only" (no AM)
+    fomc_end: int = 0                    # N3-fomc-move-ends-1500 (cc08_002 ~00:09:56): 0 = off (test 900) - from this minute no entry in the direction of the 14:00-15:00 FOMC move
+    fomc_end_min_pts: float = 5.0        # ... [our interpretation] the move must be at least this many points
+    pre_fomc_week_light: bool = False    # N3-fomc-week-mon-wed (094 ~00:01:48): Monday of FOMC week until Wednesday 14:00 - reduced size and no pyramiding
+    pre_fomc_week_mult: float = 0.5
+    pre_fomc_week_smt: bool = False      # ... optional: the partner index must have swept the same side (needs a partner)
+    post_fomc_am: str = "open"           # N3-post-fomc-thu-fri (094 ~00:07:09 vs 095 ~51:27): the AM after FOMC: "open" / "skip" / "symmetry" (the partner index must break the same side of the 09:30-09:45 range)
+    fomc_whipsaw_skip: str = "off"       # N3-fomc-whipsaw-skip-london (cc08_006 ~00:04:37): the day after an FOMC whipsaw (both sides of the 14:00 price by fomc_whip_frac x ADR5, or a range > 2 x ADR5): "london" skips the London windows, "am" the NY AM too
+    fomc_whip_frac: float = 0.5          # [our interpretation]
+    nfp_wed_cutoff: int = 660            # N2-nfp-wed-after-11 (101 ~01:29:18): NFP week Wednesday - no entry from this minute (the PM stays blocked); test 720
+    event_eve_noon: bool = False         # X10-pre-nfp-noon-exit (050 ~00:52:31): the eve of NFP / CPI / FOMC, at 11:50 with >= 2 targets hit and price near the far edge of the daily FVG: close half of what is left
+    news_sweep_min: int = 0              # B4-prefer-calendar-driven-manipulation (cc12_003 ~00:25:39): 0 = off; tag news_sweep when the sweep extreme fell within this many minutes after a release
+    am_search_minutes: int = 0           # new-am-search-timebox-60min (042 ~00:05:55): 0 = off (test 60 / 90) - no AM fill within this many minutes of 09:30: cancel and stop the AM
+    am_search_sb: str = "exempt"         # ... "exempt": the Silver Bullet window stays open / "include": it ends with the box
+    macro_fail_windows: str = "am"       # N9-macro-failure-any-macro (073 ~00:35:33): "am" (the two AM macros) / "all" (also 11:50, 13:30, 14:50, 15:15)
+    macro_fail_scope: str = "session"    # ... "session" / "day" (maybe even that trading day)
+    macro_gate_set: tuple = ()           # T7-macro-start-only-all (044 ~00:56:58; 046): the macro windows ("0950", "1050", "1150", "1330", "1450", "1515") the macro_gate / macro_only tests use; () = every window as before
+    macro_trend_off: bool = False        # T7-no-macro-trending (025 ~00:59:10): on a one-sided trending day (no retrace to the running session EQ after 10:00) the macro gate is waived
+    lunch_raid: str = "after_1000"              # T8-lunch-raid-target (025 ~01:01:51; 064 ~01:46:02; 075): the lunch pool L - "recent" (last swing against the AM move before noon) / "am_low" (the AM extreme before 11:00) / "post_news" (the first swing after the 08:30 release) / "first_of"
+    inside_day_def: str = "wick"         # INSIDE-DAY card A (by wicks); "body" (B) / "body_in_range" (C) - the day tag inside_day and daycontext.candle_patterns
+    holiday_week_skip: bool = True       # HOLIDAY-WEEK card B (2 videos): stand aside in a holiday week (dwc1.calendar_block); A trade it / C holiday_week_thu_fri
+    smt_ym: bool = False                 # SMT-SET card B: the Dow (YM) is left out of SMT (NQ vs ES only); True = A (ES, NQ and YM all count)
+    lunch_range: tuple = (690, 810)      # LUNCH-WINDOW card C (9 videos): the lunch range 11:30-13:30; its high / low are PM pools from its end (A 12:00-13:00, B 12:00-13:30, D from 10:30 [our interpretation])
+    macro_grid: str = "hourly"           # MACRO-GRID card B (9 videos): macros every hour :50-:10 (07:50 .. 15:10) plus the named windows; "fixed" = the 2023 named list only (newscal.MACROS_T7)
+    lunch_raid_wait: bool = False        # ... no PM entry until L traded a tick through or lunch_raid_by
+    lunch_raid_by: int = 825             # 13:45
+    lunch_trail_guard: bool = False      # ... an AM trade's trailed stop may not sit just beyond L
+    lunch_by_speed: bool = False         # T8-lunch-length-am-speed (cc10_012 ~00:02:56): fast AM -> PM from lunch_fast_pm; lethargic AM -> no AM entries after 11:00 and PM from lunch_slow_pm
+    am_fast_k: float = 0.6               # [our interpretation] 09:30-11:00 range >= 0.6 x ADR5
+    am_slow_k: float = 0.3               # < 0.3 x ADR5
+    lunch_fast_pm: int = 780
+    lunch_slow_pm: int = 840
+    pm_array_from: int = 0               # T9-pm-start-time (019 ~00:20:37): 0 = off (test 800 / 810 / 840) - the PM entry array must have formed at or after this minute
+    pm_1400_disp: bool = False           # ... PM setups between 13:30 and 14:00 are skipped; from 14:00 the MSS leg must show displacement
+    am_session: str = "default"          # T5-am-session-to-noon (044 ~00:55:47; 073): "0830_1200" = the AM from 08:30 to 12:00
+    am_trend_end: int = 0                # ... 0 = off (test 630 / 660): no new AM entries after this minute (positions run to am_exit)
+    post_news_fade: bool = False         # N5-pre0930-entries (050 ~00:34:08): after an 08:30 release the spike into an HTF OB with a VI that stalls 3+ bars: fade it from the VI
+    pre_draw_done_am: bool = False       # ... a pre-09:30 trade that reaches the session draw ends the AM (the PM is untouched)
+    pre_0700_hard_days: bool = False     # new-premarket-difficult-days (032 ~00:06:00): 07:00-08:30 window on an 08:30 day with FOMC today or a high-impact event tomorrow, held through the release
+    hard_day_one_trade: bool = False     # ... the target fill ends the day
+    pre_entry_guard: bool = False        # T4-no-early-entry-conditions (100 ~01:26:48): no pre-open entry when a 10:00+ release is pending or an untaken pool lies within one risk distance beyond the stop
+    chop_wait_bars: int = 0              # new-10min-wait-choppy (027 ~00:25:03): 0 = off (test 10) - after the chop detector turns on wait this many bars, then require displacement
+    # --- Caption-gap pass, package day_week_context#1/3 (digests/rulebook_gaps; dwc1.py). Everything defaults off. ---------------------------------------------------------------------
+    pre_cpi_mon: str = "off"             # day_selection N4-pre-cpi-monday-gap (028 ~00:34:21): Monday before a Tuesday CPI: "tag" (pre_cpi_mon_small / pre_cpi_mon_gap) / "gap" (a large NWOG: only the side that reprices into the gap) / "skip_small" (skip a small-NWOG Monday)
+    pre_cpi_gap_adr: float = 0.5         # ... [our interpretation] large = |Sunday open - Friday close| > this x ADR5
+    landmine_min: int = 0                # D20-landmine-week-monday (064 ~00:10:18): 0 = off (test 2) - a week with this many high-impact release days Tue-Fri exempts Monday from skip_monday
+    post_holiday_am: str = "off"         # N7-post-holiday-am-symmetry (090 ~02:07:38): "skip" = the AM after a holiday / abbreviated session / large-range day is blocked; "symmetry" = ... until ES and NQ break the same side of the 09:30-09:45 range (lifts skip_post_holiday_am); "off" = skip_post_holiday_am alone
+    holiday_nfp_override: bool = False   # N7-holiday-week (072 ~00:04:19): a holiday on Mon-Wed of NFP week: the Thursday is not blocked by nfp_week_block (clean Thu / Fri)
+    holiday_week_mult: float = 1.0       # N7-holiday-week (045 ~00:44:04): holiday weeks (wonky delivery): risk multiplier (test 0.5); != 1 also means no pyramiding on holiday_week days
+    august_mode: str = "off"             # N7-august (079 ~00:10:14; 081; 084; 087): the whole month - "skip" or "light" (experienced: risk x0.5, no adds, a single exit at the first target)
+    summer_off: bool = False             # N7-august (084 ~00:28:06; 087 ~00:01:56): no trading Jun-Aug
+    season_quality: str = "size"          # B23-seasonal-quality (079 ~00:24:47; 100; 102; cc10_015): "tag" (season_prime / season_poor / season_off / season_may_overlap) or "size" (risk x 1.0 / 0.5 / 0.75 [our interpretation])
+    season_autumn_start: int = 9         # ... the autumn prime window starts Sep 1 (079) or 10 = Oct 1 (cc10_015)
+    season_march_mult: float = 1.0       # ... March risk multiplier in "size" mode (B23 flags March low probability; test 0.5)
+    skip_election: str = "off"           # N7-election (cc04_002 ~00:26:40): "two_weeks" (Nov 1 to election day + 9) / "narrow" (election day and the next trading day) - ICT's personal practice
+    holiday_eve_cases: str = "a"         # DS2-holiday-eve-friday-before-tue-holiday (cc10_019 ~00:23:45): "a" = the day before a holiday, "ab" = also the Friday before a Monday / Tuesday holiday (skip_holiday_eve)
+    objective_frac_gate: float = 0.0     # N9-objective-before-lunch (015 ~00:16:22): 0 = off (test 0.5) - once the move to the session's locked draw is past this share, no continuation entry toward it [our interpretation: the 'more than about half' threshold]
+    objective_done_pm: str = "reversal_only"       # ... "reversal_only": after the AM draw traded before 12:00 the PM trades only the counter direction (not the whole PM skipped as objective_done_skip does)
+    sd_intraday: str = "off"             # N8-intraday-seek-destroy (015 ~00:21:31; 024 ~00:19:27): "tag" or "rules" (single exit, no entry before the range breaks, none after the locked HTF level traded)
+    sd_intraday_until: int = 630         # ... [our interpretation] the detector window 09:30-10:30
+    sd_intraday_frac: float = 0.35       # ... [our interpretation] the session range < this x ADR5
+    sd_fvg_hold: bool = True             # N8-intraday-seek-destroy (015 ~00:21:31) rule (b), only with sd_intraday="rules": after the close beyond the flagged range wait for an FVG in the break direction and a retrace into it that closes without a body through it
+    sd_week_detect: bool = False         # N8-seek-destroy-week (cc07_002 ~00:07:57): the S&D week needs the Mon-Wed/Thu shallow two-sided run (sd_shallow_frac x ADR5, no daily close beyond) on top of the FOMC / NFP / July-August calendar condition
+    sd_shallow_frac: float = 0.25        # ... [our interpretation]
+    sd_after_array: bool = False         # ... the week is released again once its extreme touched a D / W array (a new setup is then allowed)
+    big_day_am_resume: int = 630           # N8-large-org-day (033 ~00:13:51): 0 = off (test 645) - big_day_am_skip lets the AM resume from this minute
+    nwog_templates: str = "off"          # BH-NWOG-week-open-scenarios (084; 028; 029; 103; 101): "tag" / "gate" the Monday templates (nwog_up_bull, nwog_dn_bear, nwog_flat_bear, nwog_below_wick_bull + fill status)
+    thu_strict: bool = False             # BH-N10-thursday-not-top-call (044 ~00:16:07): Thursday after a one-sided week: a counter-trend entry needs an HTF array at the sweep, a displaced MSS (x1.5) and a 10:00-11:00 fill
+    fri_one_sided: str = "off"           # BH-B17-friday-after-one-sided-week (045 ~00:11:00): "tag" / "raid_first" (longs need the sweep below the 09:30 open; T1 capped at fri_t1_pts)
+    fri_t1_pts: float = 5.0
+    season_windows: str = "off"          # BH-B23-index-seasonal-windows / B23-intramonth-detail / seasonal-failure / X3-seasonal-*: "tag" = the regime / window / intramonth / result / prime-minor tags (reported by dw_tags)
+    season_gate: bool = False            # ... the gate: intramonth season_dir, the window only when strength / regime / weekly tone / macro agree, no shorts after a failed-up result
+    season_move_adr: float = 1.0         # BH-B23-seasonal-failure [our interpretation]: the counter / consolidation yardstick = this x ADR5 x window sessions / 5
+    season_min_rank: float = 0.0         # X3-seasonal-strength-grading (cc05_010): 0 = off (test 0.67) - windows whose composite swing ranks below it (prior years only) give no tag / gate
+    macro_risk_dates: object = ""        # BH-mixed-HTF-intraday-only (068 ~04:27) / X3-seasonal-macro-override (cc05_011 ~00:22:19): a CSV path (columns week, direction) or a tuple of "YYYY-MM-DD[:dir]" flagged weeks; "" = off
+    tgif_strict: bool = False            # BH-M14-TGIF-preconditions (066 ~00:15:52): the tgif tags need a weekly / monthly array reached, tgif_weeks strong prior weeks and Mon-Thu each closing up
+    tgif_weeks: int = 2                  # ... [our interpretation] "several weeks" = at least 2
+    mo_overdue: bool = False             # B11-monthly-five-up-closes (078 ~00:16:48): tag mo_overdue_dn / mo_overdue_up for the month after 5+ same-way monthly closes into a monthly array
+    mon_how: str = "off"                 # NEW-monday-high-of-week-profile (078 ~01:07:29): "tag" / "gate" (Tue-Thu shorts need an entry under Monday's high; mirror for bullish)
+    mon_how_edge: str = "low"            # ... Monday closed below the array's "low" (default) or its "ce"
+    wk_push_range: bool = False          # NEW-failed-weekly-push-range (102 ~00:11:29): last week pushed to a prior weekly wick's CE and failed: this week is a range (orders scalp) until a daily close beyond the wick's 75 % level
+    wk_profile: str = "off"              # M17-weekly-profiles-selection (cc07_002 ~00:00:50): "tag" - classic_tue_low / wed_low / consol_thu_reversal / mon_how (mirrored for a bearish week), Trade.wk_profile
+    iw_reversal_watch: bool = False      # B17-intraweek-reversal-profile (cc07_007 ~00:20:55): tag iw_reversal_watch on Wed / Thu after a Mon / Tue range > iw_k x ADR5 closing at an HTF array
+    iw_k: float = 1.5                    # ... [our interpretation] ICT gives no multiple
+    iw_no_measured: bool = False         # ... drop the measured-move (equal-leg) targets on those days
+    three_day_small: bool = False        # B11-three-closes-day4 (cc08_006 ~00:02:07): day 4 after three same-way closes: tag day4, every order a scalp (single target, no runners)
+    day_profile: str = "off"             # T13-day-profile-selection (cc10_013 ~00:04:22): "tag" profile_day two_session / am_pm_reversal
+    day_profile_gate: bool = False       # ... on am_pm_reversal days the PM lock side is the opposite of the AM's once the array traded; on two_session days the PM goes with the AM side only
+    n8_use_overnight: bool = True        # N8-overnight-not-precursor (cc10_009 ~00:00:55): False = the consolidation / trending classification ignores the overnight range (premium_chop on_range); the N9 narrow-overnight skip is its own switch
+    # --- Caption-gap pass, package day_week_context#2/3 (digests/rulebook_gaps; dwc2.py). Everything defaults off. ---------------------------------------------------------------------
+    consolidation_mode: str = "skip"     # day_selection N8-consolidation-tradeable (053 ~00:01:13; cc01_005; cc04_012; cc09_004; cc10_008): "skip" (today: stand_aside), "range_trade" (only turtle-soup / OTE / sick-sister entries, targets inside the range), "fade_with_htf" (turtle soup on the HTF-bias side only), "scalp" (AM scalps, flat by 11:00)
+    consol_range_days: int = 3           # ... [our interpretation] range_trade: the consolidation range = the high / low of the last N sessions
+    expansion_strict: bool = False       # N8-expansion-day-conditions (cc08_006 ~00:24:37): expansion_due also needs a bias, no sloppy / big_prev / three-close day and the manipulation leg against the bias; expansion_targets then adds 1.5 x ADR5 from the manipulation extreme
+    expansion_judas_adr: float = 0.1     # ... [our interpretation] the manipulation leg must reach this x ADR5 beyond the midnight open (noise around the open is no manipulation)
+    expansion_mode: str = "off"          # DS2-contraction-precedes-expansion (cc10_008 ~00:17:40): "tag" expansion_candidate (a sub-ADR5 / consolidation day, then a 08:30-10:00 release), "full" = also no slow-day (80/20) ladder and the po3 runner on it
+    trend_side_rule: bool = False        # DS2-trending-day-direction (cc10_009 ~00:04:15): replaces the trend_recipe side: the smallest range of 5 (or 3 contracting), a daily FVG discount (premium) array touched below (above) the 60-day EQ, high / medium 08:30 news, and the table draw agreeing
+    fri_delivered_stop: bool = False     # N10-friday-preopen-delivered (035 ~00:39:24): Friday, the locked draw delivered before 09:30 with an SMT at the extreme: no continuation entries after 11:00 and none in the PM
+    fri_pool_choice: bool = False        # N10-friday-pool-choice (096 ~00:06:54; cc04_011 ~00:18:05): on Fridays a sell-side pool already run and an unrun buy-side pool above lock the buy-side (mirror), targets capped at the week's extreme; a TGIF Friday takes a single exit
+    mon_big_frac: float = 0.5            # N10-monday-weekly-extreme (cc07_008 ~00:29:09): monday_mode "big_into_array" - the 00:00-09:30 range must reach this x ADR5 [our interpretation]
+    mw_break_bias: bool = False          # N10-mon-wed-range-break (cc07_001 ~00:44:15): thu_fri_break counts only a break on the weekly-bias side
+    mw_carry: bool = False               # ... a weekly target not reached by Friday keeps the bias for the next week
+    thu_reversal_tag: bool = False       # new-consolidation-thursday-reversal (cc07_002 ~00:04:51): precise tag thu_reversal / thu_reversal_bear (Mon-Wed <= 1.5 x ADR5, Thursday under the Mon-Wed low then closing above it)
+    thu_reversal_trade: bool = False     # ... the turtle-soup variant with the Mon-Wed low as the pool, bias side only (implies the tag)
+    wed_week_extreme: bool = False       # new-wednesday-weekly-extreme (cc07_002 ~00:03:01): Wednesday of a bullish week whose Monday / Tuesday did not reach the nearest daily discount array: longs only (mirror)
+    days_mode: str = "all"               # DS2-monday-ideal-day (cc08_007 ~00:07:17; cc12_004 ~00:06:30): "mon_wed" (block Thursday / Friday) or "tue_wed" (also Monday)
+    late_week_fallback: bool = False     # DS2-mon-wed-fallback-thu-fri (cc12_004 ~00:06:30): with days_mode, Thursday / Friday open only if the Mon-Wed move (>= 1 x ADR5 with the weekly bias) did not deliver
+    no_long_after_thu_noon: bool = False # DS2-weekly-template-sequence (cc09_008 ~00:41:53): weekly-direction entries stop after Thursday 12:00 and on a Friday after a Thursday that closed with the bias
+    ny_cont_gate: bool = False           # DS2-ny-continuation-adr-pending (cc09_003 ~00:12:11): bias-side entries before 10:00 need the day's counter extreme in 0-300, no 4h / D array touched on the bias side and the range under ADR5; adds the LOD + ADR5 target
+    adr_news_exempt: bool = False        # DS2-adr-filled-news-extends (cc09_007 ~00:18:32): the London ADR skip (london_adr_skip) does not fire on a day with a release at or after 10:00
+    london_low_guard: bool = False       # new-london-low-violated (092 ~02:29:00): bias set, NY trades through the London low (high): no entries that day; bias side only; entries from 10:00
+    london_filters: bool = False         # N8-london-filters-gate-london (cc08_006 ~00:13:20): the FOMC whipsaw / multi-release filters gate the London windows only
+    po3_adr_invalid: bool = False        # T13-po3-small-open-wick (cc08_008 ~9:13): after a daily discount (premium) reaction a low below midnight open - ADR5 (high above + ADR5) clears the long (short) bias
+    tgif_reversal_pct: float | None = None  # M14-reversal-threshold (066 ~25:34 / ~18:12): the Friday retrace share of the weekly range that flags a reversal (0.30 | 0.40); None = tgif_stand_down (0.40, unchanged); when set it IS the effective TGIF stand-down; tag wk_reversal_flag next week
+    tgif_fvg_cap: bool = False           # M14-tgif-daily-fvg-ce-cap (089 ~00:02:57): TGIF short entry at or below the CE of the nearest daily SIBI above, stop above max(CE, longest-wick CE), PDL / FVG-low rungs, cancelled after two 5m closes above the CE
+    adr_close_runner: bool = False       # LLT3-adr-fib-close-zone (cc09_006 ~00:26:59): the runner leaves at H - 0.20 x ADR5 once price traded H = L + ADR5 and turned
+    fri_trail_from: int = 0              # X5-friday-tight-trail (103 ~00:30:33): 0 = off (test 900) - from this minute on a Friday the stop ratchets under each new 1-bar pivot low
+    adr_met_runner: bool = False         # L16-adr-contraction-runner (cc09_008 ~00:47:45): ADR5 covered by 09:30 in the trade direction: the last runner share leaves at adr_runner_until, not at am_exit
+    adr_runner_until: int = 840
+    adr_contracted_tag: bool = False     # ... (a) the context tag adr_contracted: ADR5 in the bottom tercile of the last 60 sessions
+    # --- Caption-gap pass, package day_week_context#3/3 (digests/rulebook_gaps; dwc3.py). Everything defaults off unless a comment says otherwise. ---------------------------------------------
+    consol_pm_need_sweep: bool = False   # T13-consolidation-pm-fizzle (cc10_013 ~00:13:57): on a consolidation day the PM trades only after a bar traded beyond the lunch (12:00-13:30) or session high / low (else the PM fizzles: no trade)
+    choppy_week_tag: bool = False        # N8-choppy-week-no-hold (079 ~00:21:40): after choppy_week_days consecutive days that each swept the prior day's high (bearish week; low if bullish) before the bias-direction extreme: tag choppy_week; the day takes the slow ladder and no runner
+    choppy_week_days: int = 2            # ... [our interpretation] "consecutive days" = 2
+    tgif_week_high_exit: bool = True     # M14-tgif-invalidation-timing (075 ~01:40:30): with tgif on, a TGIF order is void (pending cancelled, stop at the level) beyond the week high (low) that preceded it
+    tgif_window: str = "off"              # M14-tgif-am-timing (085 ~00:17:32; 089 ~00:01:29; spec default "pm"): with tgif on, TGIF entries only in "am" (09:30-12:00) | "london_close" (10:00-12:00) | "pm" (13:30-15:00); "off" = no window. Under tgif_model the M14.3 tgif_timing windows stay in force (unless tgif_model_skip has "tgif_timing")
+    tgif_min_adr: float = 3.0            # M14-tgif-am-timing (spec default 3.0): with tgif on, the Mon-Thu range must exceed this x ADR5 for a TGIF tag (0 = off)
+    tgif_need_htf_array: bool = True     # M14-tgif-am-timing (spec default True): with tgif on, the Friday sweep must be at a same-side HTF array (tgif_htf_array behaviour); tgif_precond="loose" waives it
+    inside_bisi_redelivered: bool = False  # B17-M15-madeuce-inside-bisi (091 ~00:15:17): the sloppy "inside_bisi" fires only when yesterday already traded through the daily FVG's CE and today opens within bisi_ce_band of it (in the not-yet-re-delivered premium-half state it does not fire, so Ma Deuce is free there)
+    bisi_ce_band: float = 0.15           # ... [our interpretation] the band = this share of the FVG's height around its CE
+    weekly_po3: bool = False             # M17-weekly-judas-po3 (cc07_008 ~00:31:31): weekly bias set: Mon-Wed entries in its direction only while price is beyond the weekly open (above for bearish), the other side blocked; tag weekly_judas
+    journal_timing: bool = False         # OT-X16-time-to-move-journal (042 ~00:51:03): Trade.min_to_fav / min_to_exit / first_exit_kind / mfe_pts / mae_pts and the day tags pre_fomc / news_day (reporting only)
+    fav_pts: float = 2.0                 # ... [our interpretation] a "favourable move" = this many ES pts from the fill
+    checklist: str = "off"               # OT-pre-session-checklist-order (cc12_004 ~00:22:21): "tag" (Trade.cl_fail = the failing steps) / "gate" (also skip the session's entries when a step fails)
+    cl_days: tuple = (0, 1, 2)           # ... the preferred weekdays (Mon-Wed); Thu / Fri pass when the week had no target hit yet
+    cl_pm_ok: bool = True                # ... [our interpretation] the PM passes the IPDA true-day step
+    stock_intraday: bool = False         # OT-stocks-swing-only (cc10_018 ~00:33:36): False = run_day returns nothing for an individual stock symbol (index futures / ETF proxies are unaffected)
+    pm_narrative: bool = False           # N9-pm-narrative-from-am-chop (022 ~02:26:36): a chop AM + an unfilled opening gap + SMT at the AM extreme + repeated AM runs -> the PM trades toward the gap only, one attempt
+    pm_narr_gap_pts: float = 5.0         # ... [our interpretation] "large" gap = at least this many ES pts
+    max_trades_month: int = 0            # X15-monthly-cap (095 ~00:49:31): 0 = off (test 3 / 10)
+    skip_months: tuple = ()              # X15-monthly-cap: month numbers with no trading (our mapping, e.g. (8,))
+    htf_quality_only: bool = False       # X15-three-per-week-htf-quality (099 ~00:47:36): the final target must be a daily / weekly array, PDH / PDL, PWH / PWL or NWOG level and the setup must sit on a 1h / 4h swing / array (combine with max_trades_week=3)
+    weekly_target_pct: float = 0.0       # X15-weekly-goal-stop (cc02_001 ~00:22:57): no new trades for the rest of the week once the week's closed P&L reaches this % of the start-of-week account (test 1.5)
+    weekly_cap_pts: float = 0.0          # ... or this many ES points (test 10-15 [our interpretation])
+    carry_weekly_draw: bool = False      # N10-unmet-target-carries-to-monday (061 ~02:32:51): a weekly draw not reached keeps its side (and the level as a target) on Monday / Tuesday of the next week
+    carry_neutral_after: bool = True     # ... once the carried level traded the rest of that week is neutral (bias 0)
+    thu_targets_met_block: bool = False  # N10-thursday-reversal-after-targets-met (099 ~01:02:20): the week's HTF draw hit Mon-Wed -> Thu / Fri block the with-trend side; the counter-trend side exits fully at the nearest pool
+    skip_fri_if_week_up: bool = False    # N10-friday-skip-profitable-week (100 ~00:07:18): no Friday trading when the week's closed P&L is above 0
+    mw_extreme_need_array: bool = False  # N10-mon-wed-extreme-trending-week (cc07_006 ~00:21:27): in a trending week Mon-Wed with-trend entries need the sweep inside a D / W array (or at the 20 / 40 / 60-day extreme)
+    trend_k: float = 0.8                 # ... [our interpretation] trending = the previous week's range >= 5 x ADR5 x trend_k and a close in its outer quarter
+    missed_week_mode: str = "off"        # N10-missed-mon-wed-no-chase (cc07_006 ~00:24:29): Thu / Fri after a visibly started Mon-Wed move the bot did not trade: "nearest" (with-trend orders exit fully at the nearest pool) | "skip" (no trade)
+    tgif_precond: str = "strict"         # M14-tgif-timing-and-precondition (084 ~00:15:56): "strict" = tgif_htf_array decides (an HTF array reached); "loose" = the large one-way week alone (no array needed)
+    tgif_thu: bool = True    # TGIF-TIMING B (scorecard default 2026-11-08; acts with tgif, off);             # ... Thursday holding the week's low (high) after 10:00 with Wednesday's taken earlier: the TGIF side block applies Thursday PM
+    tgif_seq: bool = False               # ... Friday sequencing: a new weekly extreme in the AM -> entries 10:00-12:00, or 13:30-15:00 when 10:00-12:00 consolidates
+    tgif_consol_frac: float = 0.25       # ... [our interpretation] consolidation = the 10:00-12:00 range under this x ADR5
+    tgif_no_rel: bool = False            # ... on a TGIF Friday the with-trend side does not target the relative equal highs / lows
+    consol_pm_pool_exit: bool = False    # N8-consolidation-pm-full-exit-at-pool (cc10_008 ~00:10:24): a consolidation-day PM is one scalp to the nearest untapped pool (ONH / ONL, AM H/L, PDH / PDL), 100 % out there; none when the AM ran a pool
+    aug_dd_stop_pct: float = 0.0         # N7-august-drawdown-restart (079 ~00:25:46): in August a drawdown of this % (from the August peak, or the month's net) stops trading until September (test 2-3)
+    low_mag_months: tuple = (5, 6, 7, 8, 9, 10)   # E9-may-october (cc10_015 ~00:03:49): the low-magnitude months
+    low_mag_mult: float = 1.0            # ... the risk multiplier there (test 0.5); August keeps its own row (the smaller wins)
+    low_mag_week_cap: int = 0            # ... optional weekly trade cap there (0 = off)
+    lunch_kind_tag: bool = True          # T8-lunch-three-behaviours-reversal (073 ~00:29:35): tag lunch_consol / lunch_run / lunch_open / lunch_reversal on PM trades (no behaviour change)
+    noon_rev_flat: bool = False          # ... the lunch reversal (MSS against the morning after the noon extreme at a 1h FVG's far edge) flattens the open AM-direction position (exit "noon_rev")
+    noon_rev_pm: bool = False            # ... and the PM trades the opposite side toward the AM range's opposite extreme / the ORG
+    pm_mm_target: bool = False           # T9-pm-faster-measured-move (067 ~39:22): a PM continuation order adds a rung at the AM extreme + the AM leg's size
+    london_ext_consol: bool = False      # T3-london-extreme-consolidation (010 ~00:39:18): on a consol_overnight day the London high / low is not the protected extreme (tag consol_overnight)
+    tgif_branch: bool = False            # M14-tgif-timing (066 ~00:46:41): TGIF Friday: a 09:30 Judas -> entries from 10:00 after the MSS; else no AM entry and entries from tgif_pm_from after an MSS of a high formed 11:30-14:00
+    tgif_pm_from: int = 810
+    consol_pm_news_skip_am: bool = False  # N8-consolidation-pm-news (cc10_008 ~00:16:34): a consolidation day with a PM release (at / after 12:00) has no AM trade
+    # --- Caption-gap pass, package bias_htf#1/7 (digests/rulebook_gaps/bias_htf_intermarket.md; bh1.py table side, bh1e.py engine side). Everything defaults off. -----------------------------------
+    drange_scalp: bool = False           # BH-B17-daily-range-scalp-regime (002 ~00:06:57; 043 ~00:06:55; ~00:13:48): in a multi-day daily consolidation every order is a scalp (one target, no adds, T1 capped at drange_t1_pts), after one side's pool ran only the opposite side trades, the day stops after drange_day_pts or two wins; after the range breaks only the breakout side trades, runners allowed
+    drange_n: int = 5                    # ... [our interpretation] the range = the last N daily closes inside the first of those days' high-low
+    drange_break: str = "close"          # ... a breakout = a daily "close" beyond the range or a "wick" beyond it (undefined by the source: test both)
+    drange_t1_pts: float = 5.0           # ... scalp target distance, ES points (~5 handles)
+    drange_day_pts: float = 10.0         # ... stop for the day after about 10 handles
+    b7_fresh_break: bool = False         # BH-B7-last-daily-OB-guard (review round 1): True = only a FRESH break counts for wk_high_in (the previous close was still on the guard's side; first-pass reading), False (the spec) = any daily close below the guard MT sets it from the next day
+    b7_mode: str = "mt_close"            # BH-B7-last-daily-OB-guard (058 ~00:06:43; 072 ~00:17:12; 101 ~00:33:35): what breaks the last daily OB's guard - "mt_close" (a daily close below its MT; wicks allowed), "mt_trade" (any trade below the MT), "ob_close" (a close below the OB's low); also the ob_mt flip trigger's level
+    wk_high_in_gate: bool = False        # ... after a daily close below the guard MT the week's high is in: longs lose every target above the week's high (a long that needs a new weekly high is no trade); not a short signal. Mirror
+    bisi60_draw: bool = False            # BH-A8-60m-BISI-loss-draw (007 ~00:06:46, single source): a 60m close below the nearest discount 60m BISI (under the swing's 50 %) before the lock leans the lock to the sell-side below; tag bisi60_lost. Mirror
+    neutral_lean: bool = False           # BH-B17-neutral-lean (010 ~00:36:36): with htf_bias on and a neutral bias, the gun-to-head lean at a daily premium (discount) array probed repeatedly without a close through it becomes the bias - scalp-tagged unless the prior (Tuesday) high / low was raided before the entry
+    lean_n: int = 2                      # ... [our interpretation] repeated failed attempts = the last N daily highs (lows) probed the array
+    lean_tol_pts: float = 5.0            # ... [our interpretation] "at the array" = within this many ES pts
+    wk_bisi_ce_neutral: bool = False     # BH-weekly-BISI-CE-and-full-close (011 ~00:05:06; 047 ~00:02:05): with the flip trigger "wk_bisi" a weekly close below the weekly BISI's CE (but not its low) turns a bullish state neutral [our interpretation of "in doubt"]
+    ceiling_ladder: bool = False         # BH-B1-imbalance-ceiling-ladder (011 ~00:00:24): while no daily body closes above the nearest overhead daily VI / FVG the lower arrays are drawn in order: the session lock is the sell-side (buy-side under a floor); suspended once price traded above it and held it as support
+    bpr_lean: bool = False               # BH-A11-BPR-lean (011 ~00:01:51, opinion): a 1h down-up-down BPR formed in the last 24 h with a bearish state leans the lock to the nearest pool below (mirror); tag bpr_lean
+    nwog_ref: str = "current"            # BH-B14-NWOG-flip-edge (030 ~1:19:54; 046 ~26:00; 060 ~35:36; 058): "current" = this week's NWOG holds the bias state, "previous" = last week's (030); the reclaim edge is nwog_flip_edge
+    nwog_flip_edge: str = "high"         # BH-B14-NWOG-flip-edge (the spec default, review round 1): a bearish state holds until price is back above the NWOG HIGH ("high" = 030 / 046 / 060) or LOW ("low" = 058); mirror. nwog_bias_reclaim, when set, overrides it ("ce" lives there)
+    nwog_bias_basis: str = "close"       # ... a reclaim is a daily CLOSE beyond the edge ("close", the spec default [our interpretation]) or the row's 09:30 price ("px", the first-pass build)
+    raid_gap_guard: bool = False         # BH-B14-protective-gap-and-low (061 ~02:28:31): after a sell-side raid below the prior session's range the lock is long toward the current NWOG's near edge until the raid low is taken while the small bear gap left after the raid is still open (then the lock flips to the sell-side). Mirror
+    inval_src: str = "off"               # BH-B8-pre-stated-invalidation-price (012 ~00:27:58): "array" (the far edge of the nearest opposing daily array beyond the lock price) / "manual" (data/mentorship/inval_levels.csv: date, session, price) - a TOUCH flips the session's lock side and cancels the old side's pending order
+    bellwether_tf: int = 0               # BH-B5-bellwether (013 ~2:46; cc01_003 ~19:10; cc03_001 ~20:13): 0 off, 15 or 60 - an order needs the last swing break (3-candle pivots) of the 15m / 60m chart to be in its direction; 15 needs a known bias / weekly expansion side, else the 60m chart is used
+    org_gap_filter: bool = False         # BH-B15-gap-down-ORG-no-shorts (059 ~00:14:52; 018 ~00:03:09): a gap down at 09:30 blocks shorts (gap up: longs) unless the flip state agrees and the dollar is on its side (INTERMARKET dxy), or the B15 tell fired (no attempt by 10:00)
+    org_tell_seq: bool = False           # BH-B15-ORG-tell-details (030 ~01:29:44): the sequence tell - no meaningful attempt back toward the prior close 09:33-10:00, then a displacement close through the CE and the low of yesterday's FVG: the bias for the AM rest (org_tell is the older attempt-only tell)
+    org_attempt_frac: float = 0.25       # ... [our interpretation] "meaningful attempt" = a retrace of at least this share of the gap
+    org_tell_skip_min: int = 3           # ... the first minutes after 09:30 are ignored
+    org_tell_end: int = 600              # ... the tell is judged at this minute (10:00)
+    org_consol_case: bool = False        # BH-B15-ORG-consolidation-case (055 ~00:18:18): objective met / a consolidating market (daily range or NWOG regime) and the ORG filled: the day ranges inside the gap - every later order a scalp capped at the opposite ORG edge or CE; tag org_consol
+    dxy_filter: str = "tag"              # OA1029 Q226a: "tag" is the default now (DXY from Databento; "off" = the first build). BH-B19-DXY-soft-filter-for-indices (063 ~00:10:53; 046 ~02:13:40; 028 ~00:22:53): "tag" counter_dxy / dxy_ok, "soft" (a counter-dollar index order trades at dxy_soft_risk x risk as a scalp, tagged counter_dxy), "hard" (block longs with the dollar rising, shorts with it falling); prior-day dollar vs its 20-day mean
+    dxy_soft_risk: float = 0.5           # ... [our interpretation] the reduced size of a counter-dollar index trade
+    low_in_relock: bool = False          # BH-failed-sweeps-low-in (022 ~02:01:51): after the AM sell-side draw is delivered, repeated short-term highs taken against few new lows = the morning low is in: re-lock the session buy-side (a second trade); tag low_in. Mirror
+    low_in_min_highs: int = 3            # ... [our interpretation] at least this many short-term highs taken
+    low_in_ratio: float = 2.0            # ... and at least this many times the new lows made since the delivery
+    fifty_rel: bool = False              # BH-B17-REL-REH-both-intact (025 ~00:10:58): the 50/50 test - price inside a daily FVG with the nearest REL below and the buy-side above both untaken: the session lock is neutral; a sweep of the REL then an MSS up re-locks long (mirror: REH). (neutral_gate "fifty_fifty" is the older reaction-weight test)
+    iof_tf: int = 0                      # BH-B6-intraday-iof (028 ~00:21:27; 085 ~00:10:28; 099 ~00:15:03): 0 off, else the bar size (e.g. 15 / 60) of the intraday order-flow state - bearish while up-close candles hold as resistance and down-close candles are closed through; orders against it are rejected
+    allow_counter_trend: bool = False    # BH-B3-counter-bias-modes (095 ~11:56; 030 ~25:11): after the session's locked draw was taken and a MSS the other way formed, one counter-bias trade to the nearest pool on the other side (single target, scalp, no adds); tag counter_trend
+    draw_order: str = "nearest"          # BH-B2-draw-by-proximity (067 ~1:30:55; cc02_008 ~13:11; 054 ~6:38; 065A ~50:00): "nearest" (built), "nearest_tb" (near-ties within eq_tol_pts go to the candidate with fewer arrays between, then the newer) or "inefficiency_first" (the table's draw column = the ordered B2 pick)
+    wick_ce_draw: bool = False           # BH-B2-wick-CE-draw (065A ~39:00; review round 1: acts as a lock candidate / the ordered draw columns - the table's plain draw column is unchanged): with no inefficiency left the draw is the nearest untaken weekly (else daily) wick's CE (first objective), its extreme the full one (draw_ext_lvl)
+    stack_far: bool = False              # BH-B2-two-HTF-FVGs-farther (069 ~1:59): two stacked daily FVGs in the bias direction: the draw is the farther gap's near edge, the nearer one's near edge a partial rung (draw_mid_lvl)
+    no_htf_top_pick: bool = False        # BH-no-HTF-top-picking (061 ~01:40:32; 074 ~00:37:14; 076 ~00:05:21; cc06_001 ~00:06:55; 104 ~00:44:07): while the flip state is up and the HTF draw unmet, no turtle-soup / three-drive / reversal shorts (mirror)
+    min_criteria: bool = False           # BH-B4-HTF-bias-minimum-criteria (075 ~00:34:50): the long lock needs (1) price at a daily bull array, (2) a swept 60m REL, (3) a later 60m high above the last 60m pivot high - else the lock is neutral. Mirror
+    wk_po3: bool = False                 # BH-B13-weekly-PO3 (066 ~00:08:51; 072 ~00:07:07; cc07_006 ~00:08:30): after the week traded below the weekly open into a daily array and closed back above it (mirror above/below), the opposing side is blocked for the rest of the week and the lock is long toward the weekly draw; an NFP week stays 0 until Friday
+    run_extreme_lean: bool = False       # BH-consolidation-takes-run-high (046 ~00:09:16): with a neutral lock, lock toward the high (low) of a >= 2 x ADR5 run followed by >= 2 inside days until it is taken
+    pwh_giveback_draw: bool = False      # BH-PWH-run-giveback-weekly-gap (047 ~00:01:31): the week ran above the previous week's high and gave back giveback_frac of its range: the nearest weekly BISI's CE is a sell-side lock candidate (tag pwh_giveback)
+    giveback_frac: float = 0.5           # ... [our interpretation] "much of"
+    htf_monthly: bool = False            # BH-A5-HTF-FVG-own-timeframe (068 ~3:02): alias of htf_monthly_arrays (monthly FVGs on monthly bars, usable the session after the month closes); weekly arrays are already built on weekly bars
+    bisi60_hold: str = "off"             # BH-B8-1h-BISI-CE-hold (072 ~00:13:53, ~00:15:19): "trade" / "close" - with a +1 lock the latest 60m BISI: a trade (60m close) below its CE tags bias_weak, below its low sets the lock to neutral for the session and cancels the pending order. Mirror
+    wk_dc_joint: bool = False            # B8-weekly-ith-both-indices-close (077 ~00:09:44): the wk_dc -1 flip applies only when ES and NQ BOTH closed the week below their own last down-close week's low (backtest.run with a partner; persists until a +1 on either)
+    b9_persist: bool = False             # B9-retrace-above-swing-low (077 ~00:11:02): a flip to the opposite state is suppressed while the daily low (high) holds the last daily pivot low (high) and the lower (upper) breakaway FVG stays partly open
+    # --- Caption-gap pass, package bias_htf#2/7 (digests/rulebook_gaps/bias_htf_intermarket.md items 82-88, 90, 91, 93-96, 104-109, 114, 116, 117, 119, 121, 122, 130-136, 138, 139, 143; bh2.py table side, bh2e.py engine side).
+    # Everything defaults off; thresholds the sources never give are [our interpretation]. -----------------------------------------------------------------------------------------------------------------------------
+    scalp_week_risk: float = 0.5         # B17-neutral-htf-monday-close (084 ~1:26): bias_neutral="scalp_week" - a week without an HTF draw trades both sides as scalps (one target, no runners) at this multiple of the risk [our interpretation: 0.5]
+    q_days_tag: bool = False             # B22-timing-tool (cc05_001 ~35:25-37:51; cc05_003 ~29:20): the table columns q_days (sessions since the last daily MSS) and q_window (q_window_lo <= q_days <= q_window_hi); tag q_window on the orders. Report only
+    q_window_lo: int = 40                # ... [our interpretation] "the last third" of the 60-session cast: S+40 ..
+    q_window_hi: int = 60                # ... .. S+60
+    q_window_gate: bool = False          # B22-timing-tool: the daily-SMT bias (dsmt_bias) counts only inside the q_window (a time filter, not a direction source)
+    q_window_size: float = 1.0           # B22-timing-tool: risk multiplier (> 1 sizes up) when the q_window, the bias side and the seasonal direction (calendar window, else the intramonth map) all agree with the order; 1 = off
+    shift_due_tag: bool = False          # X3-shift-due-six-months (cc05_001 ~48:36): column shift_due = q_days >= 126 with the 126-session net move in one direction; tag only
+    qshift_broken: str = "leg"           # OA1029 Q236 / Q242: the quarterly shift's broken swing - "leg" (the low / high that started the leg to the new 60-session extreme) / "literal" (the latest daily STL / STH, the first build)
+    qshift_bias: bool = False            # X3-b22-shift-trigger-quarter-bias (cc05_001 ~32:36; cc05_004 ~16:53; cc05_003 ~16:01): the concrete quarterly shift (column qshift): a new 60-session high within the last 10 sessions and then a daily low under the last daily STL -> -1 for 63 sessions (or until a new 60-session high); mirror. With the switch the bias defaults to qshift when otherwise 0
+    q_obj_lean: bool = False             # B22-quarterly-shift (084 ~22:18 ...): column q_obj = the nearest weekly array in the shift's direction beyond the 60-session range (quarterly_objective), kept until traded or q_obj_days sessions; with the switch a neutral lock leans to it
+    q_obj_days: int = 84                 # B22-quarterly-shift (084 ~22:18): the quarterly objective stays valid 84 sessions (4 months) unless traded earlier [our interpretation of "until the objective is reached"]
+    qshift_strong_consol: bool = False   # X3-b22-shift-form-strong-trend (cc05_001 ~7:35): a shift against a strong primary trend (price > qshift_strong_pct beyond its 252-session mean) is a consolidation, not a retracement: qshift does not change the bias and the next 20 sessions are scalps (tag qshift_form)
+    qshift_strong_pct: float = 0.10      # ... [our interpretation] "strong" = price more than this far beyond the 252-session mean
+    iof_weekly_weight: bool = False      # B6-weekly-iof (cc12_002 ~16:34): the B6 candle-respect score on WEEKLY bars (column iof_w, usable the session after the week closes); orders agreeing with it trade at full size, against it at iof_w_risk x (tag iof_w_agree / iof_w_oppose) [our interpretation of "favoured"]
+    iof_w_risk: float = 0.5              # B6-weekly-iof (cc12_002 ~16:34): risk multiple of an order against the weekly order flow [our interpretation: 0.5]
+    iof_w_weeks: int = 10                # ... the weekly bars scored (the daily iof_days is in sessions)
+    sibi_gate: bool = False              # NEW-daily-sibi-bias-gate (086 ~2:22, ~12:30): after a daily sell-side sweep the nearest daily bear FVG formed after it repels price: a close under its CE = only shorts; inside it above the CE = longs as scalps; above its high with a bar holding above = longs toward the buy-side pool. Mirror for a BISI after a buy-side sweep
+    wick_ce_60m: bool = False            # A23-intraday-close-line-in-sand (090 ~19:57): a completed 60m bar closing above the prior day's upper-wick CE cancels the session's short lock (mirror: below the lower-wick CE cancels a long lock)
+    sibi15_ce_cancel: bool = False       # ... (092 ~2:10:25, softer): a trade above the CE of the session's latest 15m bear FVG does the same (no close type given)
+    allow_reversal_after_target: bool = False  # B3-reversal-after-target (086 ~10:26): once the session's draw is reached a wick into an opposite-colour breaker with the next 3 bars' bodies holding the wick extreme re-locks the other side; the PM Silver Bullet in the new direction may trade after a winning AM trade
+    soft_carry: bool = False             # B17-unreached-draw-soft-bias (087 ~0:30): the previous day's last lock, not delivered, carries as a SOFT bias when today's own lock is neutral: soft_carry_risk x size, no adds (tag soft_carry); dropped when the opposing pool was taken overnight or the flip state changed
+    soft_carry_risk: float = 0.5         # B17-unreached-draw-soft-bias (087 ~0:30): risk multiple of the carried soft bias ("a softer bias") [our interpretation: 0.5]
+    inside_bisi_release: bool = False    # B17-inside-daily-range-no-trade (091 ~6:20): an inside_bisi stand-aside day is released from the first bar that trades release_pts beyond the daily FVG's high or low - and only that side trades
+    release_pts: float = 1.0             # ... [our interpretation of "definitively"]
+    fast_draw_extend: bool = False       # NEW-speed-into-weekly-draw (095 ~8:01): a weekly draw reached at >= fast_draw_mult x the speed of the prior leg is NOT neutral (objective_neutral): the next weekly array beyond is the new draw
+    fast_draw_mult: float = 1.5          # ... [our interpretation]
+    dxy_needs_rates: bool = False        # NEW-rates-dxy-fx-direction (095 ~14:49; cc03_006 ~5:35): INTERMARKET tnx_slow / rates_dxy_agree; the dxy_filter acts only when the 60-session yield slope agrees with the dollar's side (tag rates_agree / rates_diverge)
+    pd3_result: str = "neutral"             # B8-three-pd-array-abort (098 ~1:08:36 ...): the flip_pd3 trigger's result - "flip" (the opposite state, the built behaviour) or "neutral" (abandon the bias; the opposite state only after a displacement day)
+    pd3_disp_adr: float = 1.5            # ... [our interpretation] a displacement day = range >= this x ADR5 closing in the top (bottom) quarter
+    pd3_first_caution: bool = False      # ... while the first adverse array is closed through (and the third not yet) orders in the bias direction are scalps
+    wk_q75_confirm: bool = False         # B8-weekly-wick-quadrant-gate (102 ~2:11:40; 103 ~0:02:32): the bias counts only after a daily close beyond the prior week's wick 75 % quadrant in its direction (this week); otherwise 0
+    consol_dir: str = "off"              # N8-consolidation-breakout-direction (cc01_001 ~9:50; cc01_006 ~18:37): "first_expansion" (no trades inside the daily range; after the breakout only its side, entries at / under EQ + 25 % of the range) / "prior_strongest" (inside the range the side is the direction of the strongest day since the previous range, entries in the discount) - needs the drange table columns
+    consol_chase_frac: float = 0.25      # ... [our interpretation] "no chase"
+    htf_after_draw: str = "neutral"      # B17-after-draw-retrace-or-reverse (cc01_002 ~18:49; cc07_007 ~23:55; cc10_013 ~6:27; cc03_002 ~10:14): "neutral" (built) or "reverse" - at a daily/weekly array draw hit the bias is the OPPOSITE side (tag after_draw_case); a PM lock may reverse an AM draw hit at a 4h/daily array
+    pd_two_level: bool = False           # A21-two-level-discount (cc01_004 ~30:18): a long needs the entry at / below the EQ of the 20-session BODY range as well as the leg discount (tag htf_discount); mirror
+    range_no_bias: bool = False          # B3-range-trading-without-bias (cc01_005 ~18:51): with no bias a short needs the entry >= 62 % of the last 60m swing range (long <= 38 %), single target just beyond the opposite swing extreme
+    range_no_bias_pct: float = 0.62      # B3-range-trading-without-bias (cc01_005 ~18:51): the premium (discount) threshold of the 60m swing range, 62 % (Fibonacci) for a short, the mirror 38 % for a long
+    eq_tiebreak: bool = False            # B3-eq-recent-structure-break (cc01_006 ~7:29; cc05_015 ~5:09): bias 0 with the prior close within eq_tie_frac of the 20-session range EQ (monthly: 12-month range) takes the direction of the most recent daily (monthly) pivot broken by a close
+    eq_tie_frac: float = 0.10
+    tier_regime_gate: bool = False       # B6-hrlr-lrlr-structure-regime (cc01_007 ~19:48): column tier_regime -1 = intact LTH, lower ITH, last two STLs broken (mirror +1): longs whose target is above the defended ITH are rejected, a neutral lock goes short
+    tug_required: bool = False           # X3-b6-tug-of-war-new-ground (cc05_002 ~16:12): the tier regime counts only with the tug-of-war reading too (column tug, post_raid)
+    raid_profile_bias: bool = False      # B6-consolidation-raid-profile (cc02_008 ~14:28): the last raid_profile_n daily ranges each raided the low first and then exited up -> +1 (mirror -1) when the bias is 0
+    raid_profile_n: int = 2              # B6-consolidation-raid-profile (cc02_008 ~14:28): "the last two" daily ranges
+    htf_bias_tf: str = "D"               # B5-monthly-first-hierarchy (cc04_003 ~14:07; cc04_002 ~29:38): "D" (built) / "W" (weekly draw) / "M" (monthly draw, else weekly, else none - monthly arrays are built)
+    htf_bias_pools: bool = True         # ... [our interpretation, owner question] the monthly / weekly bias reading also counts the previous month's / week's high and low as draws (like htf.table's PWH / PWL); off = the literal spec (FVGs of that timeframe only)
+    tug_mode: str = "spec"               # X3-b6-tug-of-war-new-ground (review Q260): the tug reading tug_required uses - "spec" (column tug_spec = no new ground AND the same-side tier regime) / "post_raid" (the older post_raid column tug, no new ground AND lower ITHs)
+    tier_stl_mode: str = "last2"         # B6-hrlr-lrlr-structure-regime (cc01_007 ~19:48): the short-term lows (highs) being run - "last2" (the spec: each of the last two was broken) / "two_of_four" [our interpretation, owner question]
+    htf_rank_tf: bool = False            # ... array rungs at the same level are labelled with the highest timeframe and ranked M > W > D (table columns rk_<tf>_up / _dn; bh2e.rung_tf)
+    flip_terminus: bool = False          # B17-hold-bias-most-recent-htf-setup (cc03_001 ~21:17; cc05_002 ~22:06): the flip state ends (0) when the draw it was set with trades, or after flip_max_days sessions
+    flip_max_days: int = 126             # B17-hold-bias-most-recent-htf-setup (cc05_002 ~22:06): the held state lapses after about six months (126 sessions) [our interpretation: the six-month shift cycle of X3-shift-due-six-months]
+    dsmt_bias: bool = False              # B18-htf-daily-smt (cc03_005 ~19:41; cc11_003 ~23:40): the daily ES / NQ SMT (one makes a lower low in the last dsmt_days sessions, the other does not) is the bias when it is 0 (backtest.run with a partner); tag dsmt_trend / dsmt_short by the season
+    dsmt_days: int = 18                  # B18-htf-daily-smt (cc03_005 ~19:41): the 15-18 day lookback of the daily SMT (optional extrapolation per the spec)
+    im_regime_tag: bool = False          # B19-bond-stock-dxy-sign (cc10_019 ~2:37; cc10_009 ~14:33; cc05_009 ~8:31): tag the orders with the 20-session bond / dollar vs stock correlation signs (INTERMARKET); no gate
+    oneway_n: int = 0                    # E4-daily-one-way-delivery-rebalance (cc03_007 ~23:41): >= this many consecutive down-close days after an up-close day U make U's range a draw (mirror); 0 off
+    raid_side_gate: bool = False         # X3-iof-60day-framing-raids (cc05_001 ~26:08; cc05_004 ~23:59): column raid_side60 - buy stops taken (20-day highs) over the last 60 sessions raid_ratio x more often than sell stops = bullish: no shorts (mirror)
+    raid_ratio: float = 2.0              # ... [our interpretation]
+    ipda_draw_side: bool = False         # X3-b21-draw-side-and-flip (cc05_003 ~1:24:00): the lock draws the next 20 / 40 / 60 day extreme on the side of the last daily MSS; a bullish MSS after a 20-day-low raid short of the 40-day low is a quarterly shift +1
+    first_clue_neutral: bool = False     # X3-one-sided-delivery-first-clue (cc05_002 ~13:28): the first daily STL break after the HTF buy-side pool was raided (table first_clue) turns the opposing state neutral until the tug of war confirms
+    ipda_extreme_pause: bool = False     # X3-60day-low-deep-discount-bounce (cc05_004 ~24:29): a prior low within 0.25 x ADR5 of the 60-day low (or under it) blocks shorts for the session (mirror: highs block longs)
+    decoupled_scalp: bool = False        # B19-four-asset-risk-map (cc10_019 ~6:41; cc05_009 ~15:12): the instrument's 20-session trend against the dollar (and commodities when loaded): not in harmony = decoupled (tag), orders are scalps
+    # --- Caption-gap pass, package bias_htf#3/7 (digests/rulebook_gaps/bias_htf_intermarket.md items 147, 148, 152, 154, 164, 167, 168, 172-174, 177, 179, 180, 184-190, 195, 197, 198, 200-203, 215, 216, 221, 222, 224-227
+    # and day_selection_news_calendar.md item 45; cot.py, bh3.py table side, bh3e.py engine side). Everything defaults off; thresholds the sources never give are [our interpretation]. ------------------------------------
+    cot_two_states: bool = False         # B20-cot-zero-line-vs-hedging (cc10_001 ~8:48): tag the two separate COT states, cot_program (sign of the commercial net: the zero line) and cot_hedge (net vs the MID of its 12-month range, MID26 when the range is narrow)
+    cot_gate: str = "off"                # ... "hedge_iof": an order is allowed when cot_hedge agrees with its side and the daily iof agrees, whatever cot_program says (no COT data = no gate)
+    tandem_scalp: bool = False           # X3-notes-dollar-regime (cc05_006 ~10:16, ~15:57, ~7:11): INTERMARKET notes_dxy = 'tandem' (the 10Y note price and the dollar move the same way over 20 sessions: a large consolidation regime) / 'opposed'; orders on tandem days are scalps
+    notes_dxy_tag: bool = False          # ... tag the orders with the notes / dollar regime (tandem_scalp tags it too)
+    season_qualified: bool = False       # X3-seasonal-quarterly-qualifier (cc05_007 ~8:04, ~8:22, ~9:04): a seasonal window is QUALIFIED when the daily index SMT (dsmt) agrees with its direction or the notes / dollar regime is 'opposed' (any ONE of the three qualifiers; only the index-relevant ones exist); trades against a qualified window are blocked (needs season_windows)
+    stack_tag: bool = False              # X3-full-confluence-stack (cc05_011 ~30:51): tag the orders with the count of agreeing factors (season window, flip state, kill-zone timing, rates, dollar), stack_<n>
+    stack_min: int = 0                   # ... 0 = off; skip orders whose stack is below it (position-trade quality: accept few trades)
+    swing_gate_runners: bool = False     # X3-swing-two-group-trending-gate (cc06_007 ~9:14; cc06_008 ~5:31): when trend_ok is False (no trending market in {rates, dollar} AND the instrument itself not trending) the orders drop their runners (single target)
+    trend_slope_min: float = 0.5         # ... [our interpretation] a market trends when |20-session regression slope| / its mean absolute daily change exceeds this
+    bond_lt_tag: bool = False            # X3-bonds-lead-stocks (cc05_009 ~13:48, ~5:14, ~14:18): INTERMARKET bond_lt = -sign(126-session change of the 10Y yield) (the bond price proxy; bonds lead stocks by 6-12 months); tag only
+    wpr_daily_tag: bool = False          # B20-williams-r (cc12_002 ~13:41; cc06_007 ~25:49): tag the daily Williams %R(15) reading (0..100 scale, below 50 = oversold / buy area); inside a +-5 band the side most recently left holds. The weekly period is wpr_len (10 / 14 / 20)
+    hallmarks_tag: bool = False          # X3-swing-checklist-pipeline (cc06_002 ~0:45; cc06_008 ~30:27): tag hallmarks_<n> = trend_ok, daily iof, rates, season window, an opposing array (draw) in agreement; report_decisions 'M17_hallmarks'. No gate
+    profile_gate: bool = False           # X3-htf-market-profile (cc06_001 ~2:43, ~5:34, ~3:52): table column profile (consol / trend / retrace on 52 weekly bars): consol -> scalps without runners; trend -> counter-trend orders blocked; retrace -> with-trend orders need the entry inside a weekly / monthly array
+    mwd_tf_test: bool = False            # X3-b10-tf-test (cc06_004 ~3:13; cc06_005 ~1:15): the per-timeframe M / W / D state = a displacement bar (range >= 1.5 x the 10-bar mean, close in the top third) after the last array touch; case A needs HH/HL and the timeframe's iof to agree (otherwise it is B)
+    mwd_cancel_case: bool = False        # X3-b10-cancel-condition (cc06_004 ~5:51; cc06_005 ~2:52): case B is cancelled (mwd 0) by a daily bearish breaker formed after a new daily high (case C: weekly); the mirror for a bearish sequential
+    mwd_upgrade: bool = False            # X3-b10-case-c-to-b-upgrade (cc06_004 ~17:29): case C becomes B when price is inside a monthly array holding a weekly OB that reacted (a weekly up-close); in case B the open and high of every daily down-close candle since the correction began are exported (mwd_levels)
+    mwd_levels_entries: bool = False     # ... the mwd_levels as entry arrays for the HTF-array entries (_ts_arrays; levels, not zones)
+    retire_arrays: bool = False          # B17-no-active-array (cc07_001 ~10:33): a daily / weekly array traded through to its far edge is expired and no longer a draw candidate (with skip_no_draw the day is skipped when none remain)
+    pause_on_hold: bool = False          # B9-ltf-arrays-break-in-succession (cc07_001 ~14:48): table column held_arrays; when an opposing array touched in the state's run produced a daily close back on the bias-opposing side, want = 0 for the next session [our interpretation of 'a holding array is a reason to pause']
+    mw_bookkeeping: bool = False         # B5-monthly-weekly-range-bookkeeping (cc07_001 ~34:13, ~35:56): table columns mo_pd / wk_pd / wk_expand; tags only
+    pd60_only_consol: bool = False       # A21-trend-vs-consolidation-first (cc07_005 ~2:14): the pd_day_range (60) body-range premium / discount (pd20 / pd columns) is used only when the range is consolidating (pd60_consol), else 0
+    consol_ratio: float = 0.25           # ... [our interpretation of range-bound] |net move| < consol_ratio x the body range
+    in_play_gate: bool = False           # B5-htf-arrays-respected-and-in-play (cc09_001 ~3:30; cc08_006 ~21:14): orders need table in_play == side (a daily / 4h array traded into within in_play_days sessions, then a daily close beyond it, daily iof not against) and the room to the opposing array
+    in_play_days: int = 3
+    in_play_room_pts: float = 5.0        # ... owner #2's 5-point minimum room to the opposing array
+    iof_mode: str = "basic"              # B6-iof-checklist-extended (cc08_007 ~6:10; cc10_002 ~5:58): "score" - the bias is the sign of iof_sum (iof_ob_bounce + iof_gap_fill_rally + iof_premium_broken, each +1/-1/0 over the last 10 sessions) when |sum| >= 2
+    bias_dh: str = "off"                 # B5-daily-and-4h-bias (cc09_001 ~2:12; cc09_004 ~0:57): "tag" (bias_dh_both / daily_only / 4h_only / conflict) / "both" (daily iof and 4h iof agree with the side) / "either" (one agrees, none opposes)
+    ny_continue_london: bool = False     # N9-ny-continues-london (cc09_007 ~7:58): London (02:00-05:00) made the day's high with bearish daily iof and no daily / 4h bull array was touched: the AM lock goes short toward the ADR5 low (high - ADR5, rung adr5); mirror
+    pd_needs_iof: bool = False           # A21-discount-not-buy-signal (cc09_008 ~13:20): the 'pd' range-position bias (and the P/D part of combo modes) counts only when the daily iof agrees, else 0
+    counter_range_extreme: bool = False  # B3-countertrend-from-range-extreme (cc09_008 ~16:57): against the bias, a counter-trend day trade only at a 20-day range extreme (bottom / top 25 %) after the sweep took a daily pivot low (high): single target at the nearest opposing array inside the range, half risk
+    iof_premium_wait: bool = False       # B6-bullish-iof-at-premium-wait (cc09_008 ~23:43): daily iof +1 with the prior close above 75 % of the 20-day range: a long needs its sweep low inside a daily / 4h bull array (mirror)
+    fall_low_bias: bool = False          # B23-fall-seasonal-low-setup (cc10_018 ~34:58): the daily ES / NQ SMT in a bullish seasonal window (fall low / spring) with the price below the 60-day EQ = bias +1 until the 60-day high is taken (mirror); used when the bias is 0
+    season_poised: bool = False          # B23-market-poised-first (cc10_016 ~1:51; cc11_003 ~4:37): a seasonal window acts only when the market is poised (both indices' 20-session slopes agree, or the daily SMT with the price on the discount side of the 60-day EQ)
+    mo_bias_gate: bool = False           # MB-monthly-bias-routine (cc12_001 ~11:22, ~12:08, ~27:01, ~52:52): table column mo_bias (the monthly draw side, held 63 sessions, 84 max); when season window, quarterly objective, rates and SMT / structure all equal it (mo_aligned) every order against it is blocked, scalps included
+    q_dir_tag: bool = False              # B22-quarterly-shift-direction (cc12_001 ~20:16): table column q_dir (12 trending monthly closes: the trend sign; else the opposite of the last 4 months); tag, with q_obj_lean the side of an unset quarterly objective
+    wk_struct_weight: bool = False       # B10-weekly-structure-control (cc12_002 ~17:43): table column wk_control (the controlling weekly swing tier); an order that does not agree with wk_control and mo_bias trades at half risk (tag wk_struct_agree)
+    iof_sponsor_gate: str = "off"        # B6-daily-iof-htf-relative (cc12_003 ~6:01): "tag" / "skip" - orders on days with a non-zero weekly bias need the daily iof to equal it (iof_sponsor)
+    chop_lean: bool = False              # B17-chop-revert-middle (031 ~19:39): on a chop / range day only the side toward the pool on the far side of the post-08:30 baseline (the midpoint of the range since 08:30) from price trades (above = longs); a lean, not an entry signal
+    chop_target_baseline: bool = False   # ... the baseline is a target rung for counter-moves (a single exit back to the middle; no runners, no extensions)
+
+    # --- Caption-gap pass, package bias_htf#4/7 (digests/rulebook_gaps/day_selection_news_calendar.md items 46, 51, 74, 75 and definitions_pd_arrays_structure.md items 27, 28, 29, 61, 80, 110, 113, 119, 139, 143,
+    # 145, 147, 148, 150, 160, 162, 168-170, 172, 173, 176-185; bh4.py table side, bh4e.py engine side). Everything defaults off (the spec defaults are the "off" value); thresholds the sources never give are [our interpretation]. -----
+    range_day_mode: str = "off"          # B17-range-day-sit-out-am (031 ~25:16, ~35:13; 032 ~28:53): on a range-bound day (the last range_day_n daily closes inside the high-low of the day before them, table draw 0) "pm_only" = no AM / pre-open entries, the AM draw is carried into the PM (pm_carry_draw); "scalp" = every order is a scalp
+    range_day_n: int = 5                 # ... [our interpretation] the N closes of the range tag
+    ipda_mid_skip: bool = False          # N8-middle-of-range (cc07_005 ~00:23:47): the prior close in the middle band (ipda_mid_lo .. ipda_mid_hi of the 60-session range) skips the day unless the bias and a locked draw are defined; outside the band only longs trade in the lower region, only shorts in the upper
+    ipda_mid_lo: float = 0.375           # ... [our interpretation] 3/8 of the 60-session range
+    ipda_mid_hi: float = 0.625           # ... 5/8
+    htf_checklist: bool = False          # DS2-buy-day-checklist (cc08_007 ~00:06:40): a long needs (a) the quarter bullish (q_dir, else price over the quarter open), (b) a daily react up within 3 sessions, (c) no live opposing daily array between price and the draw (shorts mirror)
+    bias_cadence: str = "daily"          # new-perspective-cadence (cc02_006 ~00:48:38): "weekly" = the weekly-timeframe columns (weekly bias, W / M draws, ...) are frozen at the Monday open; "weekly_midweek" = one refresh at the Wednesday open if the daily flip column changed
+    dbisi_lower_half: bool = False       # A5-ltf-fvgs-inside-daily-bisi (012 ~19:16): price inside a daily BISI (SIBI): a 1h / 15m FVG in the lower (upper) half of it filled by a body close = no longs (shorts) off the daily FVG that session; upper-half fills are fine
+    dbisi_upper_and_discount: bool = False  # A21-htf-fvg-upper-half-and-discount (012 ~18:29, ~21:04): a long off an active daily BISI must sit at or above its CE AND below the 50 % EQ of the multi-day range (mirror); both must hold
+    array_age_tiers: bool = False        # A5-pd-array-lookback-priority (015 ~4:35; cc07_004 ~3:50): the table's draws come from the arrays and pools of the last 20 sessions first, then 21-40, then 41-60 - only when a side has none in the nearer tier
+    ce_line_bias: bool = False           # A8-ce-line-bearish-read (030 ~1:38:43): price traded under the CE of a recent daily bullish FVG and came back into it: bearish (no longs) while below the CE; two 15m closes above the CE that hold lift it (shorts blocked); bearish gaps mirror
+    ifvg_bias: bool = False              # A8-ifvg-bias-without-retest (072 ~9:18): a daily (weekly) close beyond an FVG's far side marks an IFVG for bias at once (table ifvg_bias, kept ifvg_bias_days sessions): the bias when the htf bias is neutral; no retest needed (an entry AT the zone still needs A8's retest)
+    ifvg_edge_add: bool = False          # ... later bodies holding at or beyond the IFVG's edge = an add point: with a position open one add is armed at the edge (wicks may poke)
+    ifvg_bias_days: int = 20             # ... [our interpretation] how long an inversion keeps the bias
+    salient_pd: tuple = ()               # A21-salient-dealing-ranges (061 ~1:38:11): timeframes (minutes: 15 / 60 / 240 / 1440 = D) whose latest intermediate-term run EQ must agree with a trade: a long below, a short above the EQ of each
+    htf_lifetime_wm: int = -1            # A5-A10-htf-lifetime (077 ~3:59; 099 ~4:14; cc04_010 ~2:19; cc03_001 ~28:41): -1 = the weekly / monthly arrays live as long as the daily ones (the old 60 sessions); 0 = no cap; N = sessions. With it set a weekly / monthly OB is valid until first traded back into
+    htf_history_months: int = 0          # B5-htf-lookback-9-18-months (cc06_008 ~12:21; cc12_001 ~32:31): > 0 loads that many months of daily history and keeps the weekly / monthly arrays (monthly arrays on) that long (test 18); 0 = off
+    trapped_bpr_bias: bool = False       # A11-trapped-trader-bpr (104 ~26:09): a large-range down candle's SIBI and, within bpr_max_gap_bars (8 when 0), a large-range up candle's overlapping BISI = a BPR with trapped shorts below: a neutral bias takes its side (15m)
+    event_wick_ignore: bool = False      # A4-event-wick-ignore (cc05_007 ~4:42): a daily wick beyond the body longer than event_wick_mult x the 20-session mean range is an event wick: the daily pivots and the daily SMT use the body extreme
+    event_wick_mult: float = 2.0         # ... [our interpretation]
+    htf_ob_mitigation: bool = False      # A15-htf-ob-as-mitigation (cc03_002 ~25:51): a weekly / monthly order block broken by a daily body close is a daily mitigation block (resistance for a broken bullish one) until a close beyond its MT
+    origin_ob: bool = False              # A12-sponsorship-origin-ob (cc03_003 ~12:43): the BODY (open to close, no wick) of the last opposite-close daily candle before a displacement is a daily order-block array
+    monthly_range: bool = False          # new-monthly-dealing-range (cc03_004 ~8:15): table m_rng_dir / m_rng_lo / m_rng_hi - the most recent monthly down (up) candle D to the nearest older up (down) candle U beyond it; tag on the orders
+    monthly_flow_gate: bool = False      # A12-bearish-activation (cc03_004 ~14:23): table m_flow = the side most recently activated on the monthly bars (a down candle's high violated = +1; an up candle's low violated = -1); orders against it are rejected
+    ob_ladder: bool = False              # A12-stepping-ob (cc04_003 ~28:30; cc05_003 ~1:06:00): with the B10 sequential (else the weekly / monthly bias, the flip state) up, the daily down-close candles above the HTF swing low followed by a higher high form a ladder; the highest is an HTF entry level (the opposite for the bearish side)
+    ob_ladder_px: str = "open"           # ... the entry level of a ladder candle: "open" (cc04_003) or "high" (cc05_003; the low for a bearish ladder)
+    program_tag: bool = False            # new-buy-program (cc05_001 ~9:01): table program = +1 / -1 after program_days consecutive up (down) closes with higher highs (lower lows); tag on the orders
+    program_days: int = 3                # ... [our interpretation]
+    matrix_tfs: tuple = ("D",)           # A22-matrix-range-tf (cc05_014 ~6:31, ~17:49): timeframes the PD-array matrix is built on - add "W" and "M" for the weekly / monthly dealing range, its EQ and the arrays split at it (table mx_<tf>_*; tag on the orders)
+    htf_range_arrays: bool = False       # A21-htf-range-anchored-at-arrays (cc05_015 ~9:05; cc06_008 ~24:56): table htf_rng_lo / hi / dir / eq - the weekly / monthly range from the body-based reference of the newest origin order block to the nearest premium array / swing high (bearish mirror); tag on the orders
+    swing_extreme_block: bool = False    # A21-swing-no-new-longs-80-90 (cc06_004 ~34:43): no new long at or above swing_block_long of the htf range, no new short at or below swing_block_short
+    swing_block_long: float = 0.8
+    swing_block_short: float = 0.3
+    swing_ignore_eq: bool = False        # A21-swing-discount-exception (cc05_017 ~10:19; cc06_003 ~17:18): with the htf range direction intact the leg_pd premium test is waived for a long below the last down-close daily candle's close or inside a bullish array between the origin low and the intermediate high (the 0.8 cap stays)
+    htf_ob_to_mt: bool = False           # A12-htf-ob-trade-through-to-mt (cc06_005 ~30:28): a weekly / monthly order block fails only on a close of its OWN timeframe beyond the MT, not on a trade through its open
+    htf_reach_tol_pts: float = 0.0       # new-layered-orders-before-level (cc06_006 ~10:17): an HTF level counts as reached (the table's react, the HTF-array tags) when price turns this many points short of it
+    pd_grid: bool = False                # A21-quadrant-grid (cc07_005 ~12:10): the 60-session body range in eighths: table grid_k / grid_q / grid_half at the price; tags on the orders (a long in a quadrant's discount is allowed inside the overall premium)
+    pd_grid_days: int = 60               # ... the range length (sessions)
+    grade_confluence: bool = False       # new-pd-array-at-quadrant-level (cc07_006 ~6:03): tag an order whose entry lies within 10 % of a grid spacing of a k/8 line on the discount side (premium for shorts) as grade_confluence
+    pd_need_array: bool = False          # A21-range-position-needs-array (cc07_005 ~14:52): a long needs the entry in the discount of its grid quadrant AND inside a bullish HTF array (the confluence table / htf zones) - range position alone is no signal (mirror)
+    pd_range_break: str = "off"          # A21-range-excursion-tolerance (cc07_005 ~15:37): "two_close" = the 60-session range ignores a one-day poke (a close beyond that the next day closed back inside); broken only when the next day does not close back inside
+    failed_consol_break: bool = False    # new-monthly-failed-consolidation-break (cc12_001 ~45:46): a run beyond a consolidation's extreme, back inside and through its midpoint = failed_break -1 (+1): a neutral bias takes it; the target is the lowest (highest) body of the range
+    failed_consol_tfs: tuple = ("D",)    # new-monthly-failed-consolidation-break (cc12_001 ~45:46), review fix: the timeframes whose consolidations are tested - add "W" / "M" for the weekly / monthly ones (the merged failed_break takes the highest timeframe that has one)
+    nested_pd_bias: bool = False         # A21-nested-ranges (cc07_007 ~16:59): the daily swing range's discount (premium) array held while the price stays in the 60-session range's premium (discount): a neutral bias takes that side
+    htf_eq_invalid: bool = False         # A21-htf-eq-not-violated (cc12_002 ~26:38): a weekly close beyond the htf range's EQ against its direction (below it for a bullish range) turns that direction's bias neutral
+    breaker_regime: bool = False         # A13-daily-breaker-regime (cc12_003 ~22:54): trade only in the direction of the most recent daily breaker until the opposite one forms (training wheels): the other side is rejected
+
+    # --- Caption-gap pass, package bias_htf#5/7 (digests/rulebook_gaps/definitions_pd_arrays_structure.md items 191, 192, 193, 199, 201, 204 and levels_liquidity_targets.md items 22, 23, 29, 30, 35, 38, 55, 58, 59, 69,
+    # 75, 78, 80, 93, 102, 103, 115, 133, 135, 136, 138, 142, 143, 147, 149, 164, 176, 179, 180; bh5.py table side, bh5e.py engine side). Everything defaults off; thresholds the sources never give are [our interpretation]. -----
+    dfvg_upclose_anchor: bool = False    # A5-htf-fvg-last-upclose-anchor (cc09_008 ~12:27): a daily bearish FVG whose first candle closed down takes its upper reference from the low of the last up-close candle before the down move (walk back; a bullish gap mirrors with the high of the last down-close candle)
+    h4_ob_flip: bool = False             # A12-4h-ob-mt-invalidation-flip (cc09_008 ~26:44): with the daily IOF bullish a trade above the MT of the latest 4h bearish OB cancels the 4h shorts, and the down-close 4h candles before that whole up candle become a bullish OB array (mirror: daily IOF bearish)
+    iof_follow: bool = False             # B6-broken-highs-follow-through (cc06_002 ~5:05): the daily IOF needs (b) broken swing highs followed by higher highs (bearish: lows by lower lows): a broken high with no new high within iof_follow_days drops the IOF to 0
+    iof_follow_days: int = 5             # ... [our interpretation] the time limit on the follow-through
+    swing_min_days: int = 10             # M17-swing-trade-definition (cc06_001 ~0:50): a swing trade lasts about two weeks or more (>= ~10 trading days); a documentation constant for the future swing engine (htf.mw_side is the M/W side gate)
+    monthly_ctrl: bool = False           # new-monthly-structure-control (cc12_001 ~23:53): table m_ctrl - two successive lower monthly pivot highs = a long-term high is in control (-1), two successive higher lows = a long-term low (+1); a neutral bias takes it (the SMT confirmation is monthly_ctrl_smt)
+    monthly_ctrl_smt: bool = False       # new-monthly-structure-control (cc12_001 ~23:53, 'confirm with SMT'): the monthly_ctrl fallback needs the monthly SMT of the two index frames (backtest.run partner; bh5.monthly_smt_map) to agree with it: a long-term high (-1) needs one index failing the higher monthly high, a long-term low (+1) one failing the lower monthly low [our interpretation of the index mapping]; without a partner the gate is inert
+    mega_min_days: int = 126             # new-mega-trade-definition (cc11_003 ~0:37; cc11_004 ~43:02): a position held this many trading days (stocks: 6-9+ months) or a bond move of >= 10 ZB handles is a mega trade (htf.mega_tag; a classifier only)
+    nwog_fill_rule: bool = False         # L5-friday-close-location-fill (028 ~1:09:54): table nwog_fill - +1 = Friday's close expected to fill fully, 0 = a partial fill is fine (Friday closed near the range EQ after a one-sided week and the gap runs toward the less explored side); a 0 drops the NWOG far edge from the draws
+    nwog_eq_band: float = 0.10           # ... [our interpretation] near EQ = within +-10 % of the 20-session body range
+    nwog_below_return: bool = False      # L5-below-nwog-low (033 ~08:19, ~32:30): price trades below the current NWOG low without displacement = accumulation then a return into the gap: want +1 with the NWOG CE then its high as the draw (acceleration down keeps the bias; the gap above price mirrors)
+    nwog_draw_confl: bool = False        # L5-nwog-not-standalone (051 ~13:55): an NWOG level is a locked draw only with a pool or an HTF array level within confl_pts, or in the bias direction; otherwise a ladder rung only
+    confl_pts: float = 2.0               # ... [our interpretation]
+    org_with_bias: bool = True          # L7-breakaway-test (070 ~27:06): the ORG in the bias direction with an untaken daily pivot / PDH / PWH beyond the open = trade the gap direction only (no fill trades) and the ORG levels leave the AM lock
+    org_pm_draw: bool = False            # L7-org-fill-delayed-pm (067 ~31:06, ~1:07:42): a gap down not touched since 09:30 with today's low under the previous AM low = PM want +1 and the ORG near edge (then CE, far edge) is the PM draw; the gap up mirrors
+    dce_proj_study: bool = False         # L13-old-high-to-daily-ce-projection (019 ~2:35): table dce_proj - the A-B midpoint, B and B + k(B-A), k = .25/.5/.75/1, from an untaken daily pivot A and the nearest higher daily body CE B; a research column (study.dce_proj_hits)
+    range_alternate: bool = False        # L14-consolidation-alternation (022 ~3:04:38; 031 ~1:02:53): inside an intraday range the next draw is the pool on the side swept fewer times since 08:30 (a tie: opposite the last sweep): want follows it
+    range_block_probed: int = 0          # ... [our interpretation] > 0: no entry toward the side already swept that many times
+    pm_flip_draw: bool = False           # L14-conditional-pm-draw-up (024 ~8:36): the AM draw was delivered and the AM extreme beyond it is under pm_flip_adr x ADR5 = the PM draw is the nearest unfilled opposing 5m / 15m FVG of the last pm_flip_days sessions (want opposite the AM draw)
+    pm_flip_adr: float = 0.25            # ... [our interpretation] "much lower"
+    pm_flip_days: int = 5
+    pm_range_break: bool = False         # new-range-edge-break-retest (044 ~1:58:07): the PM range (AM high / gap edge above, AM low / FVG below): want +1 only after a trade above the upper edge, a pivot low holding it (within a tick) and a new high; want -1 after a trade below the lower edge; neither by 14:30 = no PM / last-hour trade
+    stack_draw: bool = False             # B2-stacked-unrun-highs (055 ~4:19): stack_n untaken daily pivot highs above with the price in / above an unfilled W / D BISI that no daily close broke below its CE = want +1 and the nearest stacked high is the draw (lows mirror)
+    stack_n: int = 3
+    program_gate: bool = False           # B2-buy-program-eq-draw (061 ~45:42): after a daily close above the last daily short-term high inside a bearish weekly leg the buy program runs to the first unmitigated W / D array at or above the leg's 50 %: want +1, no shorts, the array is the draw (mirror: sell program)
+    gap_theory_bias: bool = False        # new-gap-theory (065 ~4:53:00): the nearest active gap (ETH gaps, today's ORG) read by 5m closes - above its high after trading in = +1 (support), below its low = -1, inside = the CE side; sets want only when the daily bias is neutral
+    wk_ssl_draw: bool = False            # L14-consolidation-above-ssl (077 ~14:58): at the week's open the 15m chart consolidates directly above a relative-equal-low cluster after a rejection at a daily array: Tuesday on want -1 and the cluster low is the draw until 15m acceptance above the latest 15m short-term high (Monday: tag only; bullish mirror)
+    wk_two_draw: bool = False            # L14-weekly-two-sided-map (099 ~34:25): from Wednesday an order is kept only when its locked draw or final target is within 1 pt of the weekly premium draw or discount draw set at Tuesday's close
+    b7_spike_floor: bool = False         # B7-spike-floor-1h-ob-fvg (101 ~38:37): with the daily bullish OB guard and price trading below its MT intraday the nearest 1h bullish OB below with an FVG right after it is the floor: above its low want stays +1 (its open is an entry level), a trade below it sets want 0 (skipped on NFP days)
+    shift_origin_pool: bool = False      # new-shift-origin-pool (cc05_002 ~7:58): the swing high a bearish daily MSS started from is a buy-side pool until traded (the swing low after a bullish MSS), and the draw after the opposite MSS (a neutral bias takes it)
+    target_tf: str = "off"               # L14-target-timeframe (cc06_006 ~3:24; cc07_003 ~2:50; cc07_004 ~14:37): "one_lower" = the draw is the nearest opposing array one timeframe below the one price reacted from (M -> W / D / 4h, W -> D / 4h, D -> 4h / 1h); "same" = the react timeframe's own opposing arrays
+    wk_ref_friday: bool = False          # new-weekly-market-price-friday-close (cc07_004 ~8:49): the weekly premium / discount split of the whole week uses Friday's close (the week's first table row) as the market price
+    fast_week_rev: bool = False          # B7-fast-week-htf-reversal-level (cc07_007 ~13:57): Mon + Tue range >= fast_week_adr x ADR5 into a D / W array = from Wednesday want opposite the move while no daily close goes through that array's MT; the draw is the nearest opposing 4h+ array
+    fast_week_adr: float = 1.5           # ... [our interpretation]
+    eq_breakout_draw: bool = False       # B1-eq-consolidation-breakout (cc06_002 ~7:55): a daily consolidation breakout (drange) draws to the nearest untraded W / M imbalance in the breakout direction (want = its sign); at the range's EQ (within 10 %) inside the range want is 0
+    wk_range: bool = False               # LLT3-weekly-dealing-range (cc07_008 ~32:10): the week's range = the week's high so far (low) to the weekly draw (the nearest 4h+ array on the other side); bearish-week shorts only at or above its EQ (bullish-week longs at or below), the weekly draw is their final target
+    d_draw_carry: bool = False           # LLT3-daily-draw-multiday (cc08_006 ~22:03): a daily draw set by a daily react stays the draw (want = its direction when the bias is neutral) on the following days until traded or the flip state changes
+    pdh_raid_rev: bool = False           # LLT3-pdh-raid-after-multiday-run (cc08_007 ~5:05): raid_run_days up closes into a daily premium array, then a trade above the previous day's high = shorts only for the day (mirror: down closes, PDL)
+    raid_run_days: int = 3               # ... [our interpretation]
+    or60_bias: bool = False              # LLT3-or-forms-day-extreme (cc10_006 ~3:50; cc10_010 ~3:18): at 10:30 the OR60 (09:30-10:30) low formed by a stop run on a known pool or inside a bullish 5m / 15m array (and the high not) = the probable low of the day: want +1 from 10:30 when the daily bias is neutral or agrees (mirror: the high)
+    stock_old_high_max_pct: float = 0.10  # LLT3-stock-low-resistance-distance (cc10_016 ~12:49): the stock screen (study.stock_lrlr) keeps a weekly candidate only with a clean old high within this fraction above price
+    range_rollover: bool = False         # LLT3-dealing-range-rollover (cc12_002 ~22:26): price trading beyond the range high retires the range: the new high is the next unmitigated premium array / pool above, the old high and EQ stay as discount levels, the EQ is recomputed for the pd_zone gates (mirror below)
+    weekly_open_array: bool = False      # LLT3-weekly-open-pd-array (cc12_003 ~20:57): with the weekly_open filter on, the entry must also sit in a premium (shorts) / discount (longs) array; the order is tagged wo_both beyond both opens
+
+    # --- Caption-gap pass, package bias_htf#6/7 (digests/rulebook_gaps/management_partials_trailing_exits.md items 97, 133, 134 and models_setups_entries.md items 129, 133; bh6.py table side, bh6e.py engine side; the study-only
+    # items 13, 15, 31-33, 135-142 and 96, 100, 155-162, 164-170 live in bh6s.py with their study configuration, not in Params). Everything defaults off; thresholds the sources never give are [our interpretation]. -----
+    both_pools_gate: bool = False        # X8-061-continuation-after-both-pools (061 ~01:46:40): after a leg that took both the prior high and the prior low, a short is valid only while price stays below the last up-close daily OB's open AND below the CE of the daily FVG containing it (table cont_cap; longs mirror); above it = no new shorts (a filter, not a trigger)
+    bp_leg_days: int = 2                 # ... [our interpretation] "that day or the leg": the day itself, or the last bp_leg_days sessions together, took both the prior high and the prior low
+    scenario_check: bool = False         # new-live-vs-analysis-mismatch (cc01_003 ~00:24:16): the session scenario is (bias side, draw, raid side = the other side's previous-day pool); the draw-side pool run first with a close beyond it and a same-direction gap before the raid and before any fill cancels the pending orders and ends the session
+    scenario_flip: bool = False          # ... instead of ending the session the bias of the rest of the session flips to the other side (new setups only)
+    weekly_persist: bool = False         # new-weekly-idea-persistence (cc07_008 ~00:33:56): a Tue / Wed daily close beyond Monday's extreme against the weekly bias is not a flip - the week's first nonzero reading is kept (table wk_bias; the columns derived from wk_bias earlier in the table keep the plain reading) until a flip trigger changes the table's stateful bias
+    factor_tag: bool = False             # new-seven-factor-context (cc02_006 ~00:54:23): orders are tagged f7_b<big>m<mid>s<short> (+ f7_high with >= 2 big-picture, >= 2 intermediate and 1 of each of the 3 short-term factors, all agreeing); context only - no order is gated by it
+
+    # --- Caption-gap pass, package bias_htf#7/7 (digests/rulebook_gaps/models_setups_entries.md items 177-179, 190, 205, 215; other.md item 5; times_sessions_macros.md items 32, 42, 53, 64, 65; bh7.py table side,
+    # bh7e.py engine side; the study-only items - OSOK, swing / position studies, the stock watch lists - live in bh7s.py / stocks.py / stocks_watch.py, not in Params except stocks_mode and its stock_* knobs).
+    # Everything defaults off; thresholds the sources never give are [our interpretation]. -----
+    weekly_flip_follow: bool = False     # new-after-of-shift-sell-any-premium-array (cc07_004 ~00:12:50): once the table's stateful bias (flip) turned to a side this week, the 4h arrays of that side are accepted as the sweep array (premise_sweep, 240 added to premise_tfs for that side) although they sit below the week high; needs flip_triggers (table `flip`) and the premise path
+    pd_subrange: bool = False            # A21-longs-above-eq-subrange-discount (cc07_005 ~00:11:58): a long above the 60-day body-range EQ (quadrants 3-4) is allowed when the entry sits in the lower half of its quadrant at an HTF array with a target left (relaxes pd_two_level); the short mirror (quadrants 2-1, upper half)
+    pd_top_skip: bool = True             # ... with pd_subrange: the upper half of quadrant 4 (a short: the lower half of quadrant 1) is skipped ("buy setups fall off sharply" near the top of the overall range)
+    wr15_tag: bool = False               # B20-15m-williams-r-entry (cc09_001 ~00:05:55): tag wr15_extreme when the 15m Williams %R(10) is the lowest (a short: highest) of its last wr_lookback 15m readings at the order; report only
+    wr_lookback: int = 20
+    array_lost_flip: bool = False        # new-stopout-at-planned-array-next-day-flip (cc09_008 ~00:54:35): the table day after a close through the planned daily support (resistance) array flips the day's side against the daily bias, the next lower (higher) daily array is the target; longs (shorts) again once that array traded
+    london_breaker_bias: bool = False    # new-london-breaker-precursor (cc10_011 ~00:06:34): a bullish (bearish) breaker formed 02:00-05:00 after a London sweep sets the AM side when the daily bias is neutral (it never overrides an opposing bias)
+    london_confirm: str = "off"          # new-london-confirm-after-daily-signal (081 ~00:09:24): after a down-close outside day into a daily BISI, London must trade below the BISI low and a 5m close must come back under it after a retrace into it: not confirmed = AM shorts "block" / "half" size; the outside day's high traded = shorts blocked
+    true_day: str = "session"            # new-ipda-true-day (cc08_002 ~00:05:19): "ipda" = the table's daily candle is built from the 00:00-15:00 bars (open = first bar at / after 00:00, close = last bar ending at / before 15:00)
+    late_obj_k: float = 1.0              # new-ipda-true-day (cc12_004 ~00:07:25): < 1 keeps, for an entry after 09:30, only the rungs within late_obj_k x ADR5 of the entry (1.0 = off)
+    cc_daytrade: bool = False            # new-ipda-true-day (cc08_001 ~00:16:11): the CC day-trade preset - AM leftovers out at 12:00 (am_exit), the PM session off, FOMC days PM 14:00-15:00 only
+    london_dir_gate: bool = False        # new-ny-continues-london (cc09_005 ~00:30:13; taught on FX): NY continues London - with no unmet HTF array at the 07:00-09:30 high / low an AM setup against London's direction is blocked; at an array both sides are allowed
+    london_dir_tag: bool = False         # ... the tag nyl_cont / nyl_rev on AM orders (the spec writes it always; kept a switch so default trade files stay unchanged)
+    htf_series: str = "raw"              # CONTRACT card B (Mase 2026-11-08; "adjusted" = the old default). OT-htf-array-data-series (056 ~00:01:13; 078 ~00:35:43): the series the table's daily / weekly arrays are drawn on: "adjusted" (the back-adjusted engine frame), "raw" (the unadjusted front-month series, mapped back per day by the adj before the session), "contract" (056 exact - needs per-contract raw data: NotImplementedError)
+    htf_monthly_series: str = "raw"  # ... with htf_monthly: the series of the monthly arrays: "adjusted" (as built) / "raw" (078: the continuous unadjusted chart; the spec's default - kept off here so the built htf_monthly behaviour does not change)
+    stocks_mode: bool = False            # M17 (parked): the stock watch-list modules (stocks.py / stocks_watch.py) raise unless this is on
+    stock_piv_n: int = 2                 # OT-stocks-smt-weekly-screen (cc10_016 ~00:02:01): the daily pivot size of the Dow-vs-stock screen
+    stock_match_days: int = 5            # ... the +/- window (days) matching the stock's low to the index's pivot low [our interpretation]
+    stock_excl_2017: bool = False        # OT-stocks-exclusions-selection (cc10_016 ~00:03:01): also drop MSFT and INTC
+    stock_near_high_pct: float = 0.05    # ... a pick sits within this fraction under the highest weekly high of the last 52 weeks [our interpretation]
+    stock_ext_atr: float = 3.0           # ... extended = the close more than this x the 20-day ATR above the last weekly pivot low [our interpretation]
+    stock_rs_min: float = 80.0           # OT-stocks-rs-leadership (cc11_003 ~00:14:23): the relative-strength percentile a leader needs [our interpretation]
+    stock_top_sectors: int = 2           # ... the sectors kept when sector_of() answers [our interpretation]
+    # coverage gap 1 (coverage_build_2026-10-31 package 1): the news calendar source
+    news_cal: str = "csv"                # "csv" = data/mentorship/macro_risk_dates.csv (CPI / NFP / FOMC / PPI / PCE / GDP / retail / JOLTS 2016 on, each release at its own time) / "legacy" = the built 2019-2025 lists + claude_hf 2026
+    news_cal_path: str = "data/mentorship/macro_risk_dates.csv"   # (relative paths: from the repository root; a missing file falls back to "legacy" with a warning)
+    gdp_tags: tuple = ("gdp_adv",)       # the GDP releases that count as "gdp" with news_cal="csv": advance only (as built); ("gdp_adv", "gdp_2nd", "gdp_3rd", "gdp_other") = every estimate
+    # coverage gap 3b (coverage_build_2026-10-31 package 3b): NDOG details (cg1.py)
+    ndog_min_pts: float = 1.0            # 031 ~13:32 vs 052: the smallest NDOG (ES points) that counts - 1.0 = only gaps over about one handle (052, as built); 0 = every NDOG, a one-tick gap uses the single price as its level (031)
+    ndog_life: str = "friday"            # 025 ~24:41: how long an NDOG is live - "friday" = through the end of its week (as built) / "16h" = overnight and the next NY AM only (the one formed the evening before) / "5d" = five trading days [our interpretation of "a few days"]
+    ndog_ce_filter: bool = False         # 092 ~45:52: a short's entry sits at / above the current NDOG's CE (premium half), a long's at / below it; no NDOG in force = no filter [our interpretation: the entry price stands for the retrace candle]
+    # coverage gap 2 (package 2): the symmetrical-market gate (cg2.py; DXY bars from dxy.py)
+    sym_gate: str = "off"                # B17.5 (031 ~50:02; 045 ~2:50:01; 048 ~13:02, ~41:01; 095 ~27:01; 098 ~55:06): ES, NQ and YM post the same swing extreme and DXY the opposite one. "tag" = sym_ok / sym_crack tags; "hold" = a crack is T1 only, no adds (a symmetrical market holds for the draw); "scalp" = a crack is T1 only at sym_scalp_risk size (the experienced version, 095); "skip" = a crack takes no order (048 ~13:02 for new students)
+    sym_scalp_risk: float = 0.5          # [our interpretation] ICT gives no size
+    sym_tf: int = 15                     # [our interpretation] the timeframe of the compared 3-candle swings (5 and 60 are switches; the DXY spec uses 5)
+    sym_lookback: int = 2                # how many of the latest swing extremes on the order's side all three indices must confirm
+    sym_win: int = 2                     # [our interpretation] the bars around an ES swing in which a partner / DXY extreme counts as the same one
+    sym_dxy: str = "1h"                  # "1h" = DXY 1h bars (spot-built 2019-2025, Databento DX after; the hour around each swing) / "tf" = DXY bars of sym_tf from the spot file / "off" = indices only; no DXY data for the date = off, tag sym_no_dxy
+    sym_crack_block_reversal: bool = False   # 032 ~34:51: while all three indices (and DXY) confirm the trend, a counter-trend entry is dropped (the run beyond the short-term swing is a stop raid) [our interpretation: any order against a confirmed trend]
+    # coverage gap 3a (package 3a): DXY daily / hourly rules (cg2.py; dxy.py) - all read closed DXY bars only, Databento DX 1h by default so 2026 is covered; before 2019 they do nothing
+    dxy_htf_src: str = "dx"              # the DXY series of the 3a rules: "dx" (Databento DX 1h, back-adjusted, 2019-2026) / "spot" (the 1-minute spot file, 2019-2025); one series per comparison
+    dxy_ts_raid: str = "off"             # 030 ~39:00, ~1:37:28: DXY pierces an old daily low and closes back above it within dxy_ts_back 1h bars (a DXY turtle soup) = an ES buy-side run is a raid. "tag" / "filter" (no ES longs for the rest of the session) / "prefer" (= filter, tag dxy_ts_*). The mirror at an old daily high. Single example
+    dxy_ts_back: int = 3                 # [our interpretation] 1h bars the close back has
+    dxy_ts_lookback: int = 20            # [our interpretation; Feb 9 was 3 sessions back] sessions an old daily swing low / high is searched in
+    dxy_daily_mt: str = "off"            # 031 ~11:20-12:30: DXY trading into an old daily OB candle: through its mean threshold = fast ES expansion ("expand"), inside and on the wrong side of it = choppy ES ("chop"): "tag" / "scalp" (ES orders are scalps while chop) / "skip". Single example
+    dxy_mt_lookback: int = 60            # [our interpretation] sessions the old daily candle is searched in
+    dxy_mt_mode: str = "body"            # the candle's mean threshold: "body" (open / close midpoint, the engine's mt_mode default) / "range"
+    dxy_end_day: str = "off"             # 059 ~23:01: ES hit its final target and, at the same time, DXY reached the first level of its HTF ladder = the day's move is done. "tag" / "block" (no same-direction orders until 15:00; the last hour is left alone) / "block_day"
+    dxy_end_win: int = 3                 # [our interpretation of "at the same time"] 5-minute bars of margin around the DXY 1h bar
+    dxy_obj_levels: tuple = ("rb", "rb_ce", "wick", "fvg")   # the ladder of 035 ~24:19: rejection-block close, wick CE, wick extreme, the next daily FVG; the weekly OB open of 059 is not built (needs weekly dollar arrays)
+    # DXY intraday entry rules (cg3.py; dxy_intraday_spec_2026-10-31.md items 1, 4, 5, 6, 11) - need the 1-minute spot file (2019-2025), otherwise no information; all off
+    dxy_states: str = "off"              # 048 ~23:44; 022 ~4:25: the dollar's 5m state - a rally = no ES longs, consolidating = small scalps, falling = full size (shorts mirror). "tag" / "filter" (D2: hard block) / "soft" (a rally = a half-risk scalp)
+    dxy_state_from: str = "07:00"        # [our interpretation] the DXY swings of the state are counted from here
+    dxy_session_gate: str = "off"        # 031 ~7:54, ~15:17: at 09:30 DXY's key support and the bullish 15m FVG beneath it: held = ES bearish (no longs), a 15m body close below the FVG cancels, through the support = ES decisively bullish (no shorts); the mirror. "tag" / "filter" / "bias" (= filter; the day-bias feed is not wired)
+    dxy_eq_gate: str = "off"             # 045 ~42:00: a DXY 5m close above the EQ of its down-leg range = no ES longs (the up-leg mirror: below the EQ = no shorts). "tag" / "block" / "block_short_model" (= block; the arming of the ES short model is not built)
+    dxy_range_from: str = "swings"       # "swings" (the latest 5m swing high / low pair) / "0830" / "0930" (the range from that time to now)
+    dxy_range_trigger: str = "off"       # 042 ~19:00, ~23:30, ~41:41: an AM ES short waits for DXY to trade above its 09:15-09:30 range high and to hold its nearest bullish 1m FVG after 09:30 (a 1m body close under it cancels); the long mirrors. "tag" / "gate" / "break_only" (no FVG hold)
+    dxy_range_win: tuple = ("09:15", "09:30")
+    sym_swing_dxy: bool = False          # 032 ~34:51 (extends sym_swing_ts): the counter trade is dropped only when DXY also made the opposite session extreme (5m, within sym_win bars)
+    # DXY intraday management and SMT rules (cg4.py; dxy_intraday_spec_2026-10-31.md items 2, 3, 7, 8, 9, 10) - need the 1-minute spot file (2019-2025), otherwise no information; all off
+    dxy_pool_run: str = "off"            # 036 ~59:42; 045 ~13:01, ~22:01: the nearest DXY 5m pool at the ES fill must be run (>= dxy_expand_min through, no 5m close back within dxy_expand_bars); a failed run ends the ladder at its next rung (no runner). "tag" / "cap" / "hold_gate" (= cap; the un-trim on a later confirmed run is not built)
+    dxy_expand_min: float = 0.05         # [our interpretation: 045 calls 0.01 "very small" and wants 0.10-0.15] DXY points
+    dxy_expand_bars: int = 3             # [our interpretation of "no interest in going back above it"] 5m bars
+    dxy_smt: str = "off"                 # 031 ~48:51, ~58:28; 032 ~34:21; 035 ~1:06:35: ES makes a new extreme the dollar does not confirm (its twin extreme around the ES swing is not beyond the one at the previous ES swing). "tag" / "qualify" (counts as one more SMT) / "need" (the entry needs it); "no_press" is not built
+    dxy_smt_tf: str = "1m"               # "1m" / "5m" DXY bars
+    dxy_smt_win: int = 2                 # [our interpretation] ES bars around each ES swing bar in which the DXY twin extreme is taken
+    dxy_intrade: str = "off"             # 037 ~32:37: after the fill ES makes a new extreme and the dollar has not confirmed on dxy_intrade_tfs = bank part (D3: before the first partial; after it dxy_nonconf_exit closes the rest). "tag" / "bank"
+    dxy_intrade_frac: float = 0.5        # [our interpretation; ICT gives no size]
+    dxy_intrade_sister_frac: float = 0.8 # [our interpretation, the 80 % of smt_bank_against_frac from 037 ~32:56] when a sister index also diverges (makes the new extreme where ES has not)
+    dxy_intrade_tfs: tuple = ("5m", "15m", "1h")
+    dxy_intrade_long: bool = False       # the long mirror is inferred only (037 shows a short)
+    dxy_unicorn: str = "off"             # 037 ~44:40-47:41: the DXY 1m bearish breaker with a bearish FVG inside it, price retracing up into the overlap = the dollar's last line of defence (ES long qualified; the short mirrors). "tag" / "qualify" / "need"
+    dxy_unicorn_exit: bool = True        # a DXY 1m close above the FVG high closes the filled long (037 ~49:48)
+    dxy_unicorn_kill: str = "fvg_high"   # "fvg_high" (built) / "breaker_high" (not built: reads as fvg_high)
+    dxy_target_partial: str = "off"      # 035 ~24:19: each time the dollar trades into the next level of its daily HTF ladder (dxy_ladder) take dxy_target_frac of an ES short. "tag" / "partial"
+    dxy_target_frac: float = 0.5         # [our interpretation; ICT gives no size]
+    dxy_ladder: tuple = ("rb", "rb_ce", "wick", "fvg")
+    dxy_nonconf_exit: str = "off"        # 036 ~1:27:18; 045 ~1:12:00: after the first partial ES makes a new extreme and the dollar's 5m has not confirmed = close the rest. "tag" / "after_partial" (D3) / "any" (also before any partial). fx_nonconf_exit (EURUSD / GBPUSD) is not built: no pair data
+    # coverage gap 3c (package 3c): sick sister, ICT's exact version (acts only with sick_sister=True; setups.sick_sister / cg1.py)
+    sick_count_at: int = 480             # 053 ~3:47 ("you have the high broken here at 8 am"): the minute of day of the AM count; 570 = the built 09:30 count (the PM count stays 13:30)
+    sick_refs: str = "053"               # 053 ~3:47: "053" = only the prior session's afternoon high (the prior PM range's high) and the most recent overnight swing high (the latest 3-candle swing high confirmed before the count, broken = a later bar traded above it) [our interpretation of "overnight swing high"]; "built" = PDH 1-3, the overnight high, London, prior PM
+    sick_consol_only: bool = True        # 053 ~3:47: the sick sister applies only on an expected consolidation day - no medium / high impact news today (calendar) and a consolidation NWOG regime (table column nwog_regime == "cons"; absent column = unknown = allowed, tag sick_cons_unknown)
+    # coverage gap 3d (package 3d): SMT partials with YM (cg1.smt_partial; replaces smt_bank / smt_bank_against_frac while on)
+    smt_partial: str = "off"             # 037 ~33:44 / 046 ~1:09:15: "a" = a sister (NQ or YM) makes a new extreme in the trade's direction while ES and the other sister fail -> bank smt_partial_a_frac and trail the rest under the latest short-term swing; "b" = as the trade nears its target a sister that already made its extreme since the fill fails to break it again within smt_partial_b_bars bars -> bank smt_partial_b_frac, keep the rest for the target; "both"; "off". Neither case is a reversal entry
+    smt_partial_a_frac: float = 0.8      # 037 "most of my position"; 0.5 (X3) is the switch
+    smt_partial_b_frac: float = 0.5      # 046
+    smt_partial_b_bars: int = 5          # [our interpretation] the bars the sister gets to break its earlier extreme once the trade is near the target
+    smt_partial_b_near: float = 0.25     # [our interpretation] "near the target": within this share of the entry-to-T1 distance
+
+    # narrow morning engine (PR #82 option D, Mase 2026-11-16; narrow.py). With narrow="am" run_day runs ONLY this model: sweep -> shift -> gap -> entry on the reaction, in the morning window
+    narrow: str = "off"                  # "am" = the narrow morning engine replaces every rulebook setup; "off" = the engine as before
+    nar_win: tuple = (570, 690)          # entries 09:30-11:30 (no lunch)
+    nar_flat: int = 720                  # flat at 12:00
+    nar_pools: tuple = ("pd", "on", "lon")   # pools whose run starts the setup: pd (prior RTH day), on (00:00-09:30), lon (02:00-05:00), pre (08:30-09:30), sw (short-term swings since 08:30)
+    nar_sw_n: int = 3                    # candles each side of a "sw" pool swing
+    nar_shift_n: int = 2                 # candles each side of the swing the shift must close through
+    nar_swing_lookback: int = 30         # that swing is at most this many bars before the sweep extreme
+    nar_shift_within: int = 20           # bars from the sweep to the shift
+    nar_entry_within: int = 15           # bars from the shift to the entry
+    nar_gap_min: float = 1.0             # smallest entry gap, ES points
+    nar_entry: str = "react"             # "react" = market on the next open after price returns to the gap and closes back out of it; "limit" = resting limit at the gap (edge, or CE with entry="ce")
+    nar_stop: str = "ext"                # "ext" = beyond the sweep extreme; "gap" = beyond the gap's first candle
+    nar_target: object = 2.0             # R multiple, or "pool" = the nearest untouched opposing pool at least nar_min_rr away
+    nar_min_rr: float = 1.0
+    nar_be_at: float = 0.0               # > 0: stop to the entry once the trade has been this many R in front
+    nar_min_risk_pts: float = 1.0        # ES points
+    nar_max_risk_pts: float = 25.0       # ES points
+    nar_max_trades: int = 1              # trades a day
+    nar_bias: str = "none"               # direction filter: none / midnight / open830 (long below, short above that open) / prevday / anti_prevday / read (PR #101: only with the coded ICT direction read, ict_read.py)
+    nar_on_block: float = 0.0            # > 0 (0.67): no long with price above that share of the range since 18:00, no short below 1 - that share (a trade toward the overnight extreme price sits at); 0 = off
+    nar_open_stop_pct: float = 0.25      # nar_entry="open" (PR #103 option C: the read's side at the first open of nar_win): the stop, % of price
+    nar_day_skip: tuple = ()             # days ICT passes on (PR #103 option C): any of news / holiday_eve / prev_big / small_gap / friday; () = off
+    nar_skip_news: tuple = ("jobs", "cpi", "fomc", "ppi")   # the events of nar_day_skip "news"
+    nar_prev_big: float = 1.5            # "prev_big": yesterday's 09:30-16:00 range over this x the 20-day average
+    nar_small_gap: float = 0.10          # "small_gap": the 09:30 open within this x the average range of yesterday's settlement
+
     def __post_init__(self):
         from .sb_model import check_params as _sb_check   # SB package
         _sb_check(self)
+        from .narrow import check_params as _nar_check    # narrow morning engine
+        _nar_check(self)
         if self.unicorn_sides not in ("both", "long", "short"):
             raise ValueError(f"unicorn_sides {self.unicorn_sides!r}")
+        if int(self.session_trades) < 1:
+            raise ValueError("session_trades >= 1")
         if self.breaker_zone not in L.BREAKER_MODES:
             raise ValueError(f"breaker_zone {self.breaker_zone!r}")
         if self.breaker_mt_mode not in ("range", "body"):
@@ -2974,6 +3764,8 @@ class Params:
                 or not 0 < self.mm_oc_frac <= 1 or self.reclaim_bounce_bars < 1 or self.mm_lowrisk_reentry not in ("", "extreme", "wick_ce")):
             raise ValueError("setups_models #5/7: flag_min_bars >= 2, 0 < flag_max_frac <= 1, po3_15m_n / pd50_tf / reclaim_bounce_bars >= 1, distances >= 0, all_pools_names a subset of "
                              "(london, prev_ny, lunch, prev_pm), unicorn_tf in (1, 5, 15, 60), 0 <= max_retrace < 1, mm_accum_frac > 0, 0 < mm_oc_frac <= 1")
+        if not (0 <= self.lunch_range[0] < self.lunch_range[1] <= 810):
+            raise ValueError("lunch_range: start < end <= 810 (the lunch pools are read from 13:30)")
         if self.ndog_scalp and not self.asia_session:
             self.asia_session = True           # new-ndog-asian-scalp: the scalp needs the evening window
         if self.mm_plan:                       # M1-three-entry-plans: the umbrella forces the paths it names (ONE-WAY: ob_entry / mmxm_ctx / add_on_vi stay forced after replace(p, mm_plan=""); set them back explicitly)
@@ -3009,7 +3801,7 @@ class Params:
                          ("draw_lock_neutral", ("skip", "both")), ("draw_lock_levels", ("frozen", "live")),
                          ("draw_lock_pick", ("nearest", "ordered", "largest")),
                          ("ob_entry", ("pre_break", "post_mss", "both")),
-                         ("ob_entry_px", ("body_top", "mt", "range_top", "open", "high")), ("ob_arm", ("leave", "touch", "intrabar_htf")),
+                         ("ob_entry_px", ("body_top", "mt", "range_top", "open", "high")), ("ob_arm", ("leave", "touch", "high", "intrabar_htf")),
                          ("ob_stop", ("mt", "ext")), ("risk_basis", ("fixed", "equity")),
                          ("price_frame", ("front_month", "back_adjusted", "raw")),
                          ("sloppy_mode", ("off", "stand_aside", "scalp")),
@@ -3047,9 +3839,52 @@ class Params:
                          ("fomc_observe", ("off", "defer", "judas")), ("pre_cpi", ("off", "small", "skip")),
                          ("news_judas", ("off", "block", "wait")), ("or_bias", ("off", "judas", "close")),
                          ("pm_continue_am", ("off", "tag", "filter")), ("pm_ob_entry", ("off", "tag", "require")),
-                         ("macro_only", ("off", "0950", "all")), ("macro_by", ("arm", "start"))):   # news_calendar_times
+                         ("macro_only", ("off", "0950", "all")), ("macro_by", ("arm", "start")),   # news_calendar_times
+                         ("two_driver_mode", ("off", "tag", "wait2", "skip")), ("multi_release", ("off", "tag", "skip", "half")),
+                         ("fomc_minutes_mode", ("allow", "block", "pm_only")), ("post_fomc_am", ("open", "skip", "symmetry")),
+                         ("fomc_whipsaw_skip", ("off", "london", "am")), ("am_search_sb", ("exempt", "include")),
+                         ("macro_fail_windows", ("am", "all")), ("macro_fail_scope", ("session", "day")),
+                         ("lunch_raid", ("off", "recent", "am_low", "post_news", "after_1000", "macro_0950", "first_of")),
+                         ("macro_grid", ("fixed", "hourly")), ("inside_day_def", ("wick", "body", "body_in_range")),
+                         ("am_session", ("default", "0830_1200"))):                      # caption-gap pass news_calendar_times#1/1
             if getattr(self, name) not in ok:
                 raise ValueError(f"{name} {getattr(self, name)!r}: expected one of {ok}")
+        if self.am_session == "0830_1200":                   # caption-gap T5-am-session-to-noon (044 ~00:55:47; 073 ~00:14:36): the AM from 08:30 (the Ep01.10 snapshot) to 12:00
+            self.am_from_0830 = True
+            self.am = (self.am[0], 720)
+        if any(k not in ("0950", "1050", "1150", "1330", "1450", "1515") for k in self.macro_gate_set):
+            raise ValueError(f"macro_gate_set {self.macro_gate_set!r}: entries must be keys of nct2.MACRO_SET")
+        if self.fomc_whip_frac < 0 or self.pre_fomc_week_mult <= 0 or self.am_search_minutes < 0 or self.chop_wait_bars < 0:
+            raise ValueError("news_calendar_times#1/1: fomc_whip_frac >= 0, pre_fomc_week_mult > 0, am_search_minutes >= 0, chop_wait_bars >= 0")
+        for name, ok in (("pre_cpi_mon", ("off", "tag", "gap", "skip_small")), ("post_holiday_am", ("off", "skip", "symmetry")),
+                         ("august_mode", ("off", "skip", "light")), ("season_quality", ("off", "tag", "size")),
+                         ("skip_election", ("off", "two_weeks", "narrow")), ("holiday_eve_cases", ("a", "ab")),
+                         ("objective_done_pm", ("off", "reversal_only")), ("sd_intraday", ("off", "tag", "rules")),
+                         ("nwog_templates", ("off", "tag", "gate")), ("fri_one_sided", ("off", "tag", "raid_first")),
+                         ("season_windows", ("off", "tag")), ("mon_how", ("off", "tag", "gate")), ("mon_how_edge", ("low", "ce")),
+                         ("wk_profile", ("off", "tag")), ("day_profile", ("off", "tag"))):          # caption-gap pass day_week_context#1/3
+            if getattr(self, name) not in ok:
+                raise ValueError(f"{name} {getattr(self, name)!r}: expected one of {ok}")
+        if (self.pre_cpi_gap_adr < 0 or self.landmine_min < 0 or self.holiday_week_mult <= 0 or self.season_march_mult <= 0 or not 0 <= self.season_min_rank <= 1
+                or self.objective_frac_gate < 0 or self.sd_intraday_frac < 0 or self.sd_shallow_frac < 0 or self.big_day_am_resume < 0 or self.tgif_weeks < 1
+                or self.iw_k <= 0 or self.fri_t1_pts <= 0 or self.season_move_adr <= 0 or self.season_autumn_start not in (9, 10)):
+            raise ValueError("day_week_context#1/3: fractions / multiples >= 0 (holiday_week_mult, season_march_mult > 0), season_min_rank in [0, 1], tgif_weeks >= 1, season_autumn_start 9 or 10")
+        # caption-gap pass (day_week_context#2/3)
+        for name, ok in (("consolidation_mode", ("skip", "range_trade", "fade_with_htf", "scalp")), ("expansion_mode", ("off", "tag", "full")), ("days_mode", ("all", "mon_wed", "tue_wed"))):
+            if getattr(self, name) not in ok:
+                raise ValueError(f"{name} {getattr(self, name)!r}: expected one of {ok}")
+        if (self.consol_range_days < 1 or self.mon_big_frac < 0 or self.expansion_judas_adr < 0 or (self.tgif_reversal_pct is not None and not 0 < self.tgif_reversal_pct < 1) or self.fri_trail_from < 0 or self.adr_runner_until <= 0
+                or self.adr_runner_until > 1440 or (self.tgif_zone and self.tgif_reversal_pct is not None and self.tgif_reversal_pct < self.tgif_cap)):
+            raise ValueError("day_week_context#2/3: consol_range_days >= 1, mon_big_frac >= 0, 0 < tgif_reversal_pct < 1 (and >= tgif_cap with tgif_zone), fri_trail_from >= 0, 0 < adr_runner_until <= 1440")
+        # caption-gap pass (day_week_context#3/3)
+        for name, ok in (("tgif_window", ("off", "am", "london_close", "pm")), ("tgif_precond", ("strict", "loose")), ("missed_week_mode", ("off", "nearest", "skip")),
+                         ("checklist", ("off", "tag", "gate"))):
+            if getattr(self, name) not in ok:
+                raise ValueError(f"{name} {getattr(self, name)!r}: expected one of {ok}")
+        if (self.choppy_week_days < 1 or self.tgif_min_adr < 0 or self.bisi_ce_band < 0 or self.fav_pts <= 0 or self.pm_narr_gap_pts < 0 or self.max_trades_month < 0 or self.weekly_target_pct < 0
+                or self.weekly_cap_pts < 0 or self.trend_k <= 0 or self.tgif_consol_frac < 0 or self.aug_dd_stop_pct < 0 or self.low_mag_mult <= 0 or self.low_mag_week_cap < 0
+                or not 0 <= self.tgif_pm_from <= 1440 or any(not 1 <= m_ <= 12 for m_ in tuple(self.skip_months) + tuple(self.low_mag_months)) or set(self.cl_days) - {0, 1, 2, 3, 4}):
+            raise ValueError("day_week_context#3/3: choppy_week_days >= 1, fractions / caps / percentages >= 0, fav_pts > 0, trend_k > 0, low_mag_mult > 0, 0 <= tgif_pm_from <= 1440, months 1-12, cl_days weekdays 0-4")
         if (self.fomc_eve_risk <= 0 or self.pre_fomc_risk <= 0 or self.pre_cpi_risk <= 0 or self.or_deep_pd < 0
                 or self.run_done_adr < 0 or self.or_wide_adr < 0 or self.news_judas_ref_min < 1):
             raise ValueError("news_calendar_times: risk multipliers > 0, fractions / ADR multiples >= 0, news_judas_ref_min >= 1")
@@ -3152,6 +3987,15 @@ class Params:
         from . import tp4 as _tp4_check                  # caption-gap pass (targets_partials #4/4)
         _tp4_check.derive(self)
         _tp4_check.check_params(self)
+        from . import me1 as _me1_check                  # caption-gap pass (management_exits #1/3)
+        _me1_check.check_params(self)
+        from . import me2 as _me2_check                  # caption-gap pass (management_exits #2/3)
+        _me2_check.check_params(self)
+        from . import cards_rules as _cr_check          # scorecard cards: the new engine concepts
+        _cr_check.check_params(self)
+        from . import me3 as _me3_check                  # caption-gap pass (management_exits #3/3)
+        _me3_check.check_params(self)
+        _me3_check.apply_presets(self)
         if self.e4_color and self.retrace_candle == "off":
             self.retrace_candle = "intrabar"          # E4 candle colour = the built retrace_candle "intrabar" (a short fills on an up-close bar: the fill bar opens beyond the limit and trades into it)
         if self.vi_ob_entry and "vi_ob" not in self.entry_arrays:
@@ -3238,7 +4082,7 @@ class Params:
             self.smt_bank_against_frac = 1.0
         for name, ok in (("be_on", ("expansion", "t1", "after_mss", "stall", "pool", "off")),
                          ("extras_be_on", ("t1", "follow")),
-                         ("ladder_trail", ("fvg", "hit", "prior", "off", "measuring", "breakaway")),
+                         ("ladder_trail", ("fvg", "hit", "prior", "off", "measuring", "breakaway", "candle_mt", "eq_pause", "rej_block", "071", "structure", "rolling_bpr")),
                          ("trade_type", ("session", "day")), ("day_stop", ("open", "wick_ce")),
                          ("fvg_abort_mode", ("rule", "legacy")), ("session_fail_mode", ("trades", "arrays")),
                          ("offside_level", ("open", "wick_ce")), ("time_stop_ref", ("pts", "leg_high", "array_far")),
@@ -3266,7 +4110,7 @@ class Params:
                          ("adr_basis", ("rth", "eth")), ("trend_recipe", ("off", "tag", "only", "side")),
                          ("consol_day_rules", ("off", "tag", "apply")), ("sd_week_skip", ("off", "tag", "skip")),
                          ("raid_ref", ("pd", "london")), ("on_range_from", ("midnight", "globex")),
-                         ("monday_mode", ("trade", "skip", "pm_only", "obvious")), ("tue_off_monday", ("off", "tag", "filter")),
+                         ("monday_mode", ("trade", "skip", "pm_only", "obvious", "big_into_array")), ("tue_off_monday", ("off", "tag", "filter", "ote")),
                          ("mon_wed_extreme", ("off", "tag")), ("thu_fri_break", ("off", "tag", "side")),
                          ("friday_objective", ("off", "tag", "scalp", "skip")), ("friday_week_done", ("off", "draw", "trades")),
                          ("tue_week_extreme", ("off", "tag", "side")), ("daily_range_regime", ("off", "tag", "scalp", "skip")), ("week_done_on_draw", ("off", "tag", "skip")),
@@ -3278,7 +4122,7 @@ class Params:
                 or set(self.consol_pm_pools) - {"pd", "london", "on", "draw"}
                 or set(self.tgif_model_skip) - {"tgif", "tgif_zone", "tgif_htf_array", "tgif_week_sweep", "tgif_timing"}
                 or set(self.drr_tests) - {"range", "inside_bisi", "premium_run"}
-                or set(self.week_done_levels) - {"pwh", "pwl", "nwog_ce"} or set(self.tgif_htf_tfs) - set(CF_TFS)):
+                or set(self.week_done_levels) - {"pwh", "pwl", "nwog_ce", "dxy_obj", "dxy_pwh", "dxy_pwl"} or set(self.tgif_htf_tfs) - set(CF_TFS)):
             raise ValueError("day_week_context: nr_tags / trend_news / consol_predictors / week_done_levels / tgif_htf_tfs name an unknown item")
         if len(self.seasonal_map) != 12 or (self.seasonal_map_b and len(self.seasonal_map_b) != 12):
             raise ValueError("seasonal_map / seasonal_map_b: expected 12 entries, January first")
@@ -3303,15 +4147,15 @@ class Params:
                 self.tgif_timing = ((600, 720), (810, 900))     # 10:00-12:00 (London close) and 13:30-15:00 (PM)
         # package bias_htf: validation and the umbrellas (replace() re-runs this)
         for name, ok in (("htf_bias", ("off", "react", "draw", "pd", "combo", "flip", "ordered", "iof", "combo2", "ob_mt", "mwd",
-                                       "nwog", "candle", "draw_pd", "wk", "pd20")),
-                         ("bias_neutral", ("skip", "both", "scalp")), ("judas_required", ("off", "tag", "filter")),
+                                       "nwog", "candle", "draw_pd", "wk", "pd20", "week_pre", "week_check", "wd_check", "mob", "h1_sponsor", "breaker")),
+                         ("bias_neutral", ("skip", "both", "scalp", "scalp_week")), ("judas_required", ("off", "tag", "filter")),
                          ("draw_first", ("off", "session")), ("day_pd", ("swing", "20d")),
                          ("pd_zone", ("half", "third", "deep", "ote")), ("weekly_gate", ("off", "tag", "filter")),
                          ("news_topdown", ("off", "tag", "side")), ("bellwether_15m", ("off", "tag", "filter")),
                          ("how_rule", ("off", "tag", "no_long", "no_short", "both")), ("objective_neutral", ("off", "day", "week", "both")),
                          ("objective_met_stop", ("off", "day", "week", "both")), ("mwd_nest", ("off", "tag", "filter")),
                          ("weekly_open", ("off", "sun18", "mon00", "either")), ("nwog_regime", ("off", "tag", "scalp", "skip")),
-                         ("nwog_bias", ("off", "tag", "filter")), ("nwog_bias_reclaim", ("low", "ce", "high")),
+                         ("nwog_bias", ("off", "tag", "filter")), ("nwog_bias_reclaim", ("", "low", "ce", "high")), ("nwog_flip_edge", ("high", "low")),
                          ("neutral_gate_mode", ("tag", "skip", "scalp")), ("neutral_5050", ("off", "armed", "react")), ("nwog_converge_mode", ("near", "shrink")),
                          ("chop_mode", ("off", "skip", "skip_day", "scalp")), ("decoupled_mode", ("off", "tag", "scalp", "skip")),
                          ("smt_both", ("off", "tag", "skip")), ("bias_candle", ("D", "W")), ("bias_candle_open", ("session", "midnight")),
@@ -3353,7 +4197,142 @@ class Params:
             for nm_ in ("cot_tag", "oi_tag", "wpr_tag"):
                 if nm_ not in self.cot_oi_model_skip:
                     setattr(self, nm_, "tag")
+        # caption-gap pass bias_htf#1/7 (bh1.py / bh1e.py)
+        for name, ok in (("drange_break", ("close", "wick")), ("b7_mode", ("mt_close", "mt_trade", "ob_close")), ("nwog_ref", ("current", "previous")),
+                         ("nwog_bias_basis", ("px", "close")), ("inval_src", ("off", "array", "manual")), ("dxy_filter", ("off", "tag", "soft", "hard")),
+                         ("draw_order", ("nearest", "nearest_tb", "inefficiency_first")), ("bisi60_hold", ("off", "trade", "close"))):
+            if getattr(self, name) not in ok:
+                raise ValueError(f"{name} {getattr(self, name)!r}: expected one of {ok}")
+        if self.bellwether_tf not in (0, 15, 60) or self.iof_tf not in (0, 5, 15, 30, 60, 240):
+            raise ValueError("bellwether_tf: 0 / 15 / 60; iof_tf: 0 or a bar size of 5 / 15 / 30 / 60 / 240 minutes")
+        if (self.drange_n < 3 or self.drange_t1_pts <= 0 or self.drange_day_pts <= 0 or self.lean_n < 1 or self.lean_tol_pts < 0 or not 0 < self.org_attempt_frac <= 1
+                or self.org_tell_skip_min < 0 or not 570 < self.org_tell_end <= 720 or not 0 < self.dxy_soft_risk <= 1 or self.low_in_min_highs < 1 or self.low_in_ratio <= 0
+                or not 0 < self.giveback_frac < 1):
+            raise ValueError("bias_htf#1/7: drange_n >= 3, drange_t1_pts / drange_day_pts > 0, lean_n >= 1, lean_tol_pts >= 0, org_attempt_frac in (0, 1], org_tell_skip_min >= 0, "
+                             "org_tell_end in (570, 720], dxy_soft_risk in (0, 1], low_in_min_highs >= 1, low_in_ratio > 0, giveback_frac in (0, 1)")
+        if self.htf_monthly:
+            self.htf_monthly_arrays = True        # BH-A5-HTF-FVG-own-timeframe: the named alias of the built monthly arrays
+        # caption-gap pass bias_htf#2/7 (bh2.py / bh2e.py)
+        if (self.smt_partial not in ("off", "a", "b", "both") or not 0 <= self.smt_partial_a_frac <= 1 or not 0 <= self.smt_partial_b_frac <= 1
+                or self.smt_partial_b_bars < 1 or not 0 < self.smt_partial_b_near <= 1):
+            raise ValueError("coverage gap 3d: smt_partial 'off' / 'a' / 'b' / 'both', fracs in [0, 1], smt_partial_b_bars >= 1, 0 < smt_partial_b_near <= 1")
+        if (self.sym_gate not in ("off", "tag", "hold", "scalp", "skip") or self.sym_dxy not in ("off", "1h", "tf") or self.sym_tf not in (5, 15, 60)
+                or not 0 < self.sym_scalp_risk <= 1 or self.sym_lookback < 1 or self.sym_win < 0):
+            raise ValueError("coverage gap 2: sym_gate off / tag / hold / scalp / skip, sym_dxy off / 1h / tf, sym_tf 5 / 15 / 60, 0 < sym_scalp_risk <= 1, sym_lookback >= 1, sym_win >= 0")
+        if (self.dxy_htf_src not in ("dx", "spot") or self.dxy_ts_raid not in ("off", "tag", "filter", "prefer") or self.dxy_daily_mt not in ("off", "tag", "scalp", "skip")
+                or self.dxy_mt_mode not in ("body", "range") or self.dxy_end_day not in ("off", "tag", "block", "block_day") or self.dxy_ts_back < 1 or self.dxy_ts_lookback < 3
+                or self.dxy_mt_lookback < 3 or self.dxy_end_win < 0 or set(self.dxy_obj_levels) - {"rb", "rb_ce", "wick", "fvg"}):
+            raise ValueError("coverage gap 3a: dxy_htf_src dx / spot, dxy_ts_raid off / tag / filter / prefer, dxy_daily_mt off / tag / scalp / skip, dxy_mt_mode body / range, dxy_end_day off / tag / block / block_day, "
+                             "dxy_ts_back >= 1, dxy_ts_lookback / dxy_mt_lookback >= 3, dxy_end_win >= 0, dxy_obj_levels a subset of (rb, rb_ce, wick, fvg)")
+        if (self.dxy_states not in ("off", "tag", "filter", "soft") or self.dxy_session_gate not in ("off", "tag", "filter", "bias") or self.dxy_eq_gate not in ("off", "tag", "block", "block_short_model")
+                or self.dxy_range_from not in ("swings", "0830", "0930") or self.dxy_range_trigger not in ("off", "tag", "gate", "break_only") or len(self.dxy_range_win) != 2):
+            raise ValueError("DXY intraday: dxy_states off / tag / filter / soft, dxy_session_gate off / tag / filter / bias, dxy_eq_gate off / tag / block / block_short_model, dxy_range_from swings / 0830 / 0930, "
+                             "dxy_range_trigger off / tag / gate / break_only, dxy_range_win (start, end)")
+        if (self.dxy_pool_run not in ("off", "tag", "cap", "hold_gate") or self.dxy_smt not in ("off", "tag", "qualify", "need") or self.dxy_smt_tf not in ("1m", "5m")
+                or self.dxy_intrade not in ("off", "tag", "bank") or self.dxy_unicorn not in ("off", "tag", "qualify", "need") or self.dxy_unicorn_kill not in ("fvg_high", "breaker_high")
+                or self.dxy_target_partial not in ("off", "tag", "partial") or self.dxy_nonconf_exit not in ("off", "tag", "after_partial", "any")
+                or set(self.dxy_intrade_tfs) - {"1m", "5m", "15m", "1h"} or not self.dxy_intrade_tfs or set(self.dxy_ladder) - {"rb", "rb_ce", "wick", "fvg"}
+                or self.dxy_expand_min < 0 or self.dxy_expand_bars < 1 or self.dxy_smt_win < 0 or not 0 <= self.dxy_intrade_frac <= 1 or not 0 <= self.dxy_intrade_sister_frac <= 1
+                or not 0 <= self.dxy_target_frac <= 1):
+            raise ValueError("DXY management: dxy_pool_run off / tag / cap / hold_gate, dxy_smt off / tag / qualify / need, dxy_smt_tf 1m / 5m, dxy_intrade off / tag / bank, dxy_unicorn off / tag / qualify / need, "
+                             "dxy_target_partial off / tag / partial, dxy_nonconf_exit off / tag / after_partial / any, tfs a subset of (1m, 5m, 15m, 1h), fractions in [0, 1]")
+        if self.sick_refs not in ("053", "built") or not 0 <= self.sick_count_at < 1440:
+            raise ValueError("coverage gap 3c: sick_refs '053' / 'built', 0 <= sick_count_at < 1440")
+        if self.ndog_life not in ("friday", "16h", "5d") or self.ndog_min_pts < 0:
+            raise ValueError("coverage gap 3b: ndog_life 'friday' / '16h' / '5d', ndog_min_pts >= 0")
+        if self.news_cal not in ("csv", "legacy") or not set(self.gdp_tags) <= {"gdp_adv", "gdp_2nd", "gdp_3rd", "gdp_other"}:
+            raise ValueError("news_cal: 'csv' / 'legacy'; gdp_tags a subset of ('gdp_adv', 'gdp_2nd', 'gdp_3rd', 'gdp_other')")
+        for name, ok in (("pd3_result", ("flip", "neutral")), ("ifvg_targets_after", ("cisd", "mss")), ("qshift_broken", ("leg", "literal")), ("consol_dir", ("off", "first_expansion", "prior_strongest")), ("htf_after_draw", ("neutral", "reverse")),
+                         ("htf_bias_tf", ("D", "W", "M")), ("tier_stl_mode", ("last2", "two_of_four")), ("tug_mode", ("spec", "post_raid"))):
+            if getattr(self, name) not in ok:
+                raise ValueError(f"{name} {getattr(self, name)!r}: expected one of {ok}")
+        if (not 0 < self.scalp_week_risk <= 1 or self.q_window_size <= 0 or not 0 < self.soft_carry_risk <= 1 or not 0 < self.iof_w_risk <= 1 or self.q_window_lo < 0 or self.q_window_hi < self.q_window_lo
+                or self.q_obj_days < 1 or self.iof_w_weeks < 3 or self.release_pts < 0 or self.fast_draw_mult <= 0 or self.pd3_disp_adr <= 0 or not 0 < self.consol_chase_frac <= 0.5
+                or not 0.5 < self.range_no_bias_pct < 1 or not 0 <= self.eq_tie_frac < 0.5 or self.raid_profile_n < 1 or self.flip_max_days < 1 or self.dsmt_days < 2
+                or self.oneway_n < 0 or self.raid_ratio <= 0 or not 0 <= self.qshift_strong_pct < 1):
+            raise ValueError("bias_htf#2/7: scalp_week_risk / soft_carry_risk / iof_w_risk in (0, 1], q_window_size > 0, 0 <= q_window_lo <= q_window_hi, q_obj_days >= 1, iof_w_weeks >= 3, release_pts >= 0, fast_draw_mult > 0, "
+                             "pd3_disp_adr > 0, consol_chase_frac in (0, 0.5], range_no_bias_pct in (0.5, 1), eq_tie_frac in [0, 0.5), raid_profile_n >= 1, flip_max_days >= 1, dsmt_days >= 2, oneway_n >= 0, "
+                             "raid_ratio > 0, qshift_strong_pct in [0, 1)")
+        # caption-gap pass bias_htf#3/7 (bh3.py / bh3e.py / cot.py)
+        for name, ok in (("cot_gate", ("off", "hedge_iof")), ("iof_mode", ("basic", "score")), ("bias_dh", ("off", "tag", "both", "either")), ("iof_sponsor_gate", ("off", "tag", "skip"))):
+            if getattr(self, name) not in ok:
+                raise ValueError(f"{name} {getattr(self, name)!r}: expected one of {ok}")
+        if self.stack_min < 0 or self.stack_min > 5 or self.trend_slope_min <= 0 or self.in_play_days < 1 or self.in_play_room_pts < 0 or not 0 < self.consol_ratio <= 1:
+            raise ValueError("bias_htf#3/7: 0 <= stack_min <= 5, trend_slope_min > 0, in_play_days >= 1, in_play_room_pts >= 0, consol_ratio in (0, 1]")
+        if self.htf_bias_tf == "M":
+            self.htf_monthly_arrays = True        # B5-monthly-first-hierarchy: the monthly draw needs the monthly arrays
+        # caption-gap pass bias_htf#4/7 (bh4.py / bh4e.py)
+        for name, ok in (("range_day_mode", ("off", "pm_only", "scalp")), ("bias_cadence", ("daily", "weekly", "weekly_midweek")), ("ob_ladder_px", ("open", "high")), ("pd_range_break", ("off", "two_close"))):
+            if getattr(self, name) not in ok:
+                raise ValueError(f"{name} {getattr(self, name)!r}: expected one of {ok}")
+        if not set(self.failed_consol_tfs) <= {"D", "W", "M"} or not self.failed_consol_tfs:
+            raise ValueError("failed_consol_tfs: a non-empty subset of ('D', 'W', 'M')")
+        if not set(self.matrix_tfs) <= {"D", "W", "M"} or not set(self.salient_pd) <= {15, 60, 240, 1440}:
+            raise ValueError("matrix_tfs: a subset of ('D', 'W', 'M'); salient_pd: a subset of (15, 60, 240, 1440) minutes")
+        if (self.range_day_n < 2 or not 0 < self.ipda_mid_lo < self.ipda_mid_hi < 1 or self.ifvg_bias_days < 1 or self.htf_lifetime_wm < -1 or self.htf_history_months < 0 or self.event_wick_mult <= 0
+                or self.program_days < 2 or not 0 < self.swing_block_short < self.swing_block_long <= 1 or self.htf_reach_tol_pts < 0 or self.pd_grid_days < 8):
+            raise ValueError("bias_htf#4/7: range_day_n >= 2, 0 < ipda_mid_lo < ipda_mid_hi < 1, ifvg_bias_days >= 1, htf_lifetime_wm >= -1, htf_history_months >= 0, event_wick_mult > 0, program_days >= 2, "
+                             "0 < swing_block_short < swing_block_long <= 1, htf_reach_tol_pts >= 0, pd_grid_days >= 8")
+        if self.htf_history_months > 0:
+            self.htf_monthly_arrays = True        # B5-htf-lookback-9-18-months: the monthly arrays exist from that far back
+        if self.htf_ob_to_mt and not self.htf_monthly_arrays:
+            pass                                  # (a monthly block is judged on monthly closes only when the monthly arrays are built; the weekly one always)
+        # caption-gap pass bias_htf#5/7 (bh5.py / bh5e.py)
+        if self.target_tf not in ("off", "one_lower", "same"):
+            raise ValueError(f"target_tf {self.target_tf!r}: expected one of ('off', 'one_lower', 'same')")
+        if (self.iof_follow_days < 1 or self.swing_min_days < 1 or self.mega_min_days < 1 or not 0 < self.nwog_eq_band < 0.5 or self.confl_pts < 0 or self.range_block_probed < 0 or self.pm_flip_adr < 0
+                or self.pm_flip_days < 1 or self.stack_n < 1 or self.fast_week_adr <= 0 or self.raid_run_days < 2 or self.stock_old_high_max_pct <= 0):
+            raise ValueError("bias_htf#5/7: iof_follow_days / swing_min_days / mega_min_days >= 1, 0 < nwog_eq_band < 0.5, confl_pts >= 0, range_block_probed >= 0, pm_flip_adr >= 0, pm_flip_days >= 1, stack_n >= 1, "
+                             "fast_week_adr > 0, raid_run_days >= 2, stock_old_high_max_pct > 0")
+        # caption-gap pass bias_htf#6/7 (bh6.py / bh6e.py)
+        if self.bp_leg_days < 1 or self.bp_leg_days > 5:
+            raise ValueError("bias_htf#6/7: bp_leg_days in 1..5")
+        # caption-gap pass bias_htf#7/7 (bh7.py / bh7e.py)
+        for name, ok in (("london_confirm", ("off", "block", "half")), ("true_day", ("session", "ipda")), ("htf_series", ("adjusted", "raw", "contract")),
+                         ("htf_monthly_series", ("adjusted", "raw")), ("venom_stop", ("bpr_ce", "pierce")), ("venom_entry", ("open", "close"))):
+            if getattr(self, name) not in ok:
+                raise ValueError(f"{name} {getattr(self, name)!r}: expected one of {ok}")
+        if not 0 < self.late_obj_k <= 1.0 or self.wr_lookback < 2 or self.stock_piv_n < 1 or self.stock_match_days < 0 or self.stock_near_high_pct < 0 or self.stock_ext_atr <= 0 or not 0 <= self.stock_rs_min <= 100 or self.stock_top_sectors < 1:
+            raise ValueError("bias_htf#7/7: 0 < late_obj_k <= 1, wr_lookback >= 2, stock_piv_n >= 1, stock_match_days >= 0, stock_near_high_pct >= 0, stock_ext_atr > 0, 0 <= stock_rs_min <= 100, stock_top_sectors >= 1")
         inert = []                                  # switches the current draw_lock / vi_arrays make inert
+        # OA1029 defaults that only act under a parent switch: warn only when set away from the default
+        nd = lambda n: getattr(self, n) != type(self).__dataclass_fields__[n].default
+        if self.htf_bias == "off" and (self.monthly_ctrl or self.monthly_ctrl_smt or self.shift_origin_pool or self.stack_draw or self.program_gate or self.fast_week_rev or self.eq_breakout_draw or self.d_draw_carry or self.wk_ssl_draw
+                                       or self.gap_theory_bias or self.nwog_below_return or self.org_pm_draw or self.pm_flip_draw or self.pm_range_break or self.or60_bias or self.b7_spike_floor
+                                       or self.range_alternate or nd("org_with_bias") or self.pdh_raid_rev):
+            inert.append("monthly_ctrl / shift_origin_pool / stack_draw / program_gate / fast_week_rev / eq_breakout_draw / d_draw_carry / wk_ssl_draw / gap_theory_bias / nwog_below_return / org_pm_draw / pm_flip_draw / "
+                         "pm_range_break / or60_bias / b7_spike_floor / range_alternate / org_with_bias / pdh_raid_rev set or gate the htf_bias side: inert with htf_bias='off'")
+        if self.htf_bias == "off" and (self.both_pools_gate or self.weekly_persist or self.factor_tag):
+            inert.append("both_pools_gate / weekly_persist / factor_tag read the htf table: inert with htf_bias='off'")
+        if self.htf_bias == "off" and (self.pd_subrange or self.array_lost_flip or self.london_breaker_bias or self.london_dir_gate or self.weekly_flip_follow):
+            inert.append("pd_subrange / array_lost_flip / london_breaker_bias / london_dir_gate / weekly_flip_follow read the htf table or its bias side: inert with htf_bias='off'")
+        if self.pd_subrange and not self.pd_two_level:
+            inert.append("pd_subrange relaxes the pd_two_level gate; without it only pd_top_skip acts")
+        if self.weekly_flip_follow and not self.flip_triggers:
+            inert.append("weekly_flip_follow needs the table's stateful bias: flip_triggers is empty")
+        if nd("htf_monthly_series") and not (self.htf_monthly or self.htf_monthly_arrays):
+            inert.append("htf_monthly_series picks the series of the monthly arrays: it needs htf_monthly (the monthly arrays)")
+        if self.scenario_check and self.draw_lock != "session":
+            inert.append("scenario_check re-locks the session draw: it acts only in the #9 lock (draw_lock='session')")
+        if self.scenario_flip and not self.scenario_check:
+            inert.append("scenario_flip changes what scenario_check does: it needs scenario_check")
+        if self.monthly_ctrl_smt and not self.monthly_ctrl:
+            inert.append("monthly_ctrl_smt confirms the monthly_ctrl fallback: it needs monthly_ctrl")
+        if (self.range_alternate or self.range_block_probed) and "chop" not in self.sloppy_tests:
+            inert.append("range_alternate / range_block_probed read the intraday chop state (the sloppy-day 'chop' test): add 'chop' to sloppy_tests")
+        if self.weekly_open_array and self.weekly_open == "off":
+            inert.append("weekly_open_array needs the weekly_open filter (weekly_open != 'off')")
+        if self.iof_follow and self.htf_bias not in ("iof", "combo2") and not (self.iof_mode == "score" or self.iof_sponsor_gate != "off"):
+            inert.append("iof_follow reshapes the daily iof column: it matters only where something reads it (htf_bias 'iof' / 'combo2', iof_sponsor_gate, ...)")
+        if self.htf_bias == "off" and (self.trapped_bpr_bias or self.failed_consol_break or self.nested_pd_bias or self.ifvg_bias or self.htf_eq_invalid):     # the neutral-bias fallbacks read the htf_bias value
+            inert.append("trapped_bpr_bias / failed_consol_break / nested_pd_bias / ifvg_bias / htf_eq_invalid reshape the htf_bias reading: inert with htf_bias='off'")
+        if self.matrix_tfs != ("D",) and not self.matrix_targets:
+            inert.append("matrix_tfs with W / M only tags the orders until matrix_targets is set (the weekly / monthly premium arrays join the matrix target list)")
+        if self.failed_consol_tfs != ("D",) and not self.failed_consol_break:
+            inert.append("failed_consol_tfs needs failed_consol_break")
+        if self.range_day_mode == "pm_only" and self.draw_lock != "session":
+            inert.append("range_day_mode='pm_only' carries the AM draw into the PM through the draw lock (draw_lock='session')")
+
         if (self.draw_lock_pick != "nearest" or self.draw_ext_target or self.cond_draw) and self.draw_lock != "session":
             inert.append("draw_lock_pick / draw_ext_target / cond_draw act only in the #9 lock (draw_lock='session')")
         if self.htf_bias == "off" and (self.bias_persist or self.next_array_on_fail or self.objective_neutral != "off"):
@@ -3381,11 +4360,61 @@ class Params:
             inert.append("ir_def acts through ir_entries (M11a) or imm_rebalance_disp")
         if self.vi_breakaway and not (self.vi_entries or self.vi_targets or "vi" in self.entry_arrays):
             inert.append("vi_breakaway acts on the VI entry zones / entry_arrays 'vi' / vi_targets")
-        if (self.bk_state or self.bk_depth != "ce" or self.bk_bpr_ce) and not (self.breakaway != "off" or self.trail_breakaway
+        if (self.bk_state or nd("bk_depth") or nd("bk_bpr_ce")) and not (self.breakaway != "off" or self.trail_breakaway
                                                                                or self.ladder_trail == "breakaway"):
             inert.append("bk_depth / bk_state / bk_bpr_ce act on the breakaway tag, trail_breakaway and ladder_trail='breakaway'")
         if self.nwog_rebalanced and self.gap_mode != "ict":
             inert.append("nwog_rebalanced needs gap_mode='ict' (the NWOG table)")
+        if self.ceiling_ladder and not self.vi_arrays:     # caption-gap pass bias_htf#1/7 (review round 1): the documented couplings
+            inert.append("ceiling_ladder: the VI ceilings need vi_arrays=True (the ladder otherwise reads FVGs only)")
+        if self.bellwether_15m != "off" and self.bellwether_tf:
+            inert.append("bellwether_15m (the original midpoint test) and bellwether_tf (the swing-break test) are two readings of B5: both apply when both are set")
+        if self.htf_bias == "off" and (self.qshift_bias or self.dsmt_bias or self.raid_profile_bias or self.eq_tiebreak or self.htf_bias_tf != "D" or self.wk_q75_confirm       # caption-gap pass bias_htf#2/7: the documented couplings
+                                       or self.htf_after_draw == "reverse" or self.fast_draw_extend):
+            inert.append("qshift_bias / dsmt_bias / raid_profile_bias / eq_tiebreak / htf_bias_tf / wk_q75_confirm / htf_after_draw / fast_draw_extend reshape the htf_bias reading: inert with htf_bias='off'")
+        if (nd("pd3_result") or self.pd3_first_caution) and "flip_pd3" not in self.flip_triggers:
+            inert.append("pd3_result / pd3_first_caution act on the flip_pd3 trigger: add it to flip_triggers")
+        if (self.flip_terminus or self.first_clue_neutral or nd("pd3_result")) and self.htf_bias != "flip":
+            inert.append("flip_terminus / first_clue_neutral / pd3_result change the stateful `flip` column: read with htf_bias='flip' (or the flip-based sessions rules)")
+        if self.inside_bisi_release and "inside_bisi" not in self.sloppy_tests:
+            inert.append("inside_bisi_release lifts the inside_bisi sloppy test: add it to sloppy_tests")
+        if (self.soft_carry or self.q_obj_lean or self.ipda_draw_side or self.wick_ce_60m or self.sibi15_ce_cancel or self.allow_reversal_after_target) and self.draw_lock != "session":
+            inert.append("soft_carry / q_obj_lean / ipda_draw_side / wick_ce_60m / sibi15_ce_cancel / allow_reversal_after_target act on the draw lock (draw_lock='session')")
+        if self.tug_required and not self.tier_regime_gate:      # caption-gap pass bias_htf#2/7 review round 2
+            inert.append("tug_required narrows tier_regime_gate: inert without it")
+        if self.ipda_draw_side and not (self.ipda_pools or self.ipda_next):
+            inert.append("ipda_draw_side picks among the IPDA pools: add ipda_next (or ipda_pools)")
+        # (review Q260: htf_after_draw='reverse' is NOT inert without objective_neutral - it still rewrites the flip column and reverses the PM lock - no warning)
+        if nd("htf_bias_pools") and self.htf_bias_tf == "D":
+            inert.append("htf_bias_pools shapes the monthly / weekly bias reading: set htf_bias_tf to 'W' or 'M'")
+        if self.tug_mode != "spec" and not self.tug_required:
+            inert.append("tug_mode picks the reading tug_required uses: set tug_required")
+        if self.tier_stl_mode != "last2" and not self.tier_regime_gate:
+            inert.append("tier_stl_mode acts on the tier regime: set tier_regime_gate")
+        if (self.pause_on_hold or self.pd_needs_iof or self.fall_low_bias or self.htf_bias in ("week_pre", "week_check", "wd_check")) and self.htf_bias == "off":     # caption-gap pass bias_htf#3/7: the documented couplings
+            inert.append("pause_on_hold / pd_needs_iof / fall_low_bias reshape the htf_bias reading: inert with htf_bias='off'")
+        if self.pause_on_hold and self.htf_bias != "flip":
+            inert.append("pause_on_hold counts held arrays inside the flip state's run: read it with htf_bias='flip' (the table's flip column)")
+        if (self.season_qualified or self.season_poised) and self.season_windows == "off":
+            inert.append("season_qualified / season_poised act on the seasonal windows: set season_windows")
+        if self.pd60_only_consol and (self.pd_day_range != 60 or not self.pd_body_multiday):
+            inert.append("pd60_only_consol is the 60-session body-range rule: set pd_day_range=60 and pd_body_multiday")
+        if self.counter_range_extreme and self.counter_scalp:
+            inert.append("counter_range_extreme (kind 'ctr') is ignored while counter_scalp is on: the counter scalp is not limited to the range extreme")
+        if self.ny_continue_london and self.draw_lock != "session":
+            inert.append("ny_continue_london acts on the AM draw lock (draw_lock='session')")
+        if self.q_dir_tag and self.q_obj_lean and self.draw_lock != "session":
+            inert.append("q_dir_tag with q_obj_lean leans the draw lock (draw_lock='session')")
+        if self.chop_lean and not (self.sloppy_tests or "range_market" in self.neutral_gate):
+            inert.append("chop_lean / chop_target_baseline act on chop days: set sloppy_tests (chop) or neutral_gate 'range_market'")
+        if self.mwd_levels_entries and not self.mwd_upgrade:
+            inert.append("mwd_levels_entries needs mwd_upgrade (the table's mwd_levels)")
+        if self.iof_mode == "score" and not (self.htf_bias in ("iof", "combo2") or self.needs_iof_col):
+            inert.append("iof_mode='score' rewrites the daily iof column: read it with htf_bias 'iof' / 'combo2' or a switch that reads iof")
+        if self.one_am_trade_mode == "sb_only" and not self.sb_model:      # caption-gap X15-one-am-trade-is-sb-priority (review fix): the main AM scan is skipped and no SB engine runs
+            inert.append("one_am_trade_mode='sb_only' skips the main AM scan: without sb_model there is no AM trade at all")
+        if self.london_reposition and self.sb_day_dir == "first_trade":
+            inert.append("london_reposition with sb_day_dir='first_trade': the failed London trade fixes the day's direction, so the AM may not reposition against it")
         if inert:
             warnings.warn("inert switches: " + "; ".join(inert), stacklevel=3)
 
@@ -3395,7 +4424,7 @@ class Params:
         """The day_week_context switches that read full (all-hours) sessions: backtest.prepare then builds the eth dict."""
         return bool(self.tgif_htf_array or self.week_done_on_draw != "off" or self.friday_week_done == "draw"
                     or self.friday_objective != "off" or self.adr_basis == "eth" or self.pool_mon_wed
-                    or self.mon_wed_extreme != "off" or self.thu_fri_break != "off")
+                    or self.mon_wed_extreme != "off" or self.thu_fri_break != "off" or self.thu_reversal_tag or self.thu_reversal_trade)
 
     @property
     def dw_needs_eve(self) -> bool:
@@ -3404,15 +4433,31 @@ class Params:
                     or self.week_pools)       # (caption-gap new-intra-week-extreme-raid: the Sunday evening is part of the week so far)
 
     @property
+    def needs_iof_col(self) -> bool:
+        """caption-gap bias_htf#3/7: a switch beyond htf_bias reads the daily iof column."""
+        from . import bh3
+        return bh3.needs_iof(self)
+
+    @property
     def bx(self) -> str:
         """package bias_htf: the htf.table configuration these switches need (bias_htf.bx_string)."""
         from . import bias_htf
         return bias_htf.bx_string(self)
 
     @property
+    def dw1_hist(self) -> int:
+        """Sessions of history the day_week_context#1/3 switches need (the seasonal windows and the 252-session trend, five monthly closes): 0 = the default."""
+        return 270 if (self.season_windows != "off" or self.mo_overdue) else 0
+
+    @property
+    def dw2_hist(self) -> int:
+        """Sessions of history the day_week_context#2/3 switches need (the 60-session ADR5 tercile and the 60-day EQ): 0 = the default."""
+        return 66 if (self.adr_contracted_tag or self.trend_side_rule) else 0
+
+    @property
     def dw_needs_week(self) -> bool:
         """The switches that read the week's trade state (backtest.week_state)."""
-        return bool(self.max_trades_week or self.friday_week_done == "trades")
+        return bool(self.max_trades_week or self.friday_week_done == "trades" or self.stall_at_htf or self.late_week_flat or _DWC3.needs_week(self))
 
     # --- package entries_stops_sizing helpers --------------------------------------------------
     @property
@@ -3525,10 +4570,11 @@ def blocked(d: date, session: str, p: "Params | None" = None, t: int = 0) -> str
         w = d.weekday() + sh                         # the day's place as if the NFP were on a Friday
         if w >= 3 and not (p is not None and p.nfp_thu and w == 3):
             if not (p is not None and p.holiday_week_thu_fri == "trade" and d.weekday() in (3, 4)
-                    and _calendar.holiday_in_week(d)):          # N7.3: holiday weeks deliver cleaner Thu / Fri
+                    and _calendar.holiday_in_week(d)) \
+                    and not (p is not None and p.holiday_nfp_override and w == 3 and _calendar.holiday_mon_wed(d)):          # N7.3: holiday weeks deliver cleaner Thu / Fri (caption-gap N7-holiday-week 072 ~00:04:19: holiday_nfp_override - a holiday on Mon-Wed of NFP week frees the Thursday)
                 return "nfp_week_thu_fri"
-        if w == 2 and session == "PM":
-            return "nfp_week_wed_pm"
+        if w == 2 and (session == "PM" or (p is not None and p.nfp_wed_cutoff and t >= p.nfp_wed_cutoff)):
+            return "nfp_week_wed_pm"                 # caption-gap N2-nfp-wed-after-11 (101 ~01:29:18): the Wednesday cutoff minute (11:00; test 12:00) - AM-family entries from it are blocked too
     if "fomc" in tags and session == "PM":
         frm = p.fomc_pm_from if p is not None else 885
         if p is not None and p.fomc_judas:
@@ -3542,10 +4588,13 @@ def blocked(d: date, session: str, p: "Params | None" = None, t: int = 0) -> str
     if p is not None and p.skip_monday and d.weekday() == 0:
         mon = d - timedelta(days=d.weekday())
         week = [mon + timedelta(days=k) for k in range(5)]
-        if not _calendar.nfp_date(d) and not any("fomc" in events(x) for x in week):
+        if not _calendar.nfp_date(d) and not any("fomc" in events(x) for x in week) and not _DWC.landmine_exempt(d, p):      # (caption-gap D20-landmine-week-monday 064 ~00:10:18: landmine_min releases Tue-Fri)
             return "monday"
     if p is not None:
-        return _NC.calendar_block(d, session, p, t)
+        why = _NC.calendar_block(d, session, p, t)
+        why = why if why is not None else _DWC.calendar_block(d, session, p, t)         # caption-gap pass day_week_context#1/3: skip_election, summer_off
+        why = why if why is not None else _DWC2.calendar_block(d, session, p, t)        # caption-gap pass day_week_context#2/3: days_mode
+        return why if why is not None else _DWC3.calendar_block(d, session, p, t)       # caption-gap pass day_week_context#3/3: skip_months
     return None
 
 
@@ -3662,6 +4711,8 @@ class Trade:
     stop_day: str = ""             # what ended the day when this trade closed (obj_stop / done_target / chop_win / win)
     # package news_calendar_times
     macro_wins: str = ""           # T7: every ICT macro window the order was armed in, "HHMM|..." (macro_win keeps the first)
+    # package day_week_context#1/3
+    wk_profile: str = ""           # M17-weekly-profiles-selection: the week's profile at the entry (classic_tue_low / wed_low / consol_thu_reversal / mon_how / none)
     news_tags: str = ""            # the day's news tags: nfp, nfp_week, fomc, fomc_only, fomc_eve, fomc_after, cpi, pre_cpi,
                                    # two_driver, fed_chair, auction, claims, minutes (newscal.day_tags)
 
@@ -3684,6 +4735,7 @@ class Trade:
     sb_n: int = 0                  # nth Silver Bullet entry of its window (1 = first)
     sb_sweep_depth: float | None = None   # M3.5: ES pts the leg low ran beyond the swept level (None: no sweep)
     sb_pre_run_ticks: float | None = None  # gap 17: ticks the market ran beyond the draw before the fill
+    post_sb_flush: bool | None = None      # X5 sb_flush_tag (POST-HOC study tag, 055 ~14:35): the SB hit its target and price traded back to the daily discount FVG's 75% line within 60 min (None: no target / no daily FVG)
     # package setups_models #1/7 (caption-gap pass; every tag stays empty / None while its switch is off)
     open_grade: str = ""           # B12 open_tol_pts: "best" (beyond every reference open) / "allowed" (inside the wrong-side tolerance)
     po3_seq: bool = False          # B12 po3_seq: the Judas -> close back across the open -> MSS order held
@@ -3702,6 +4754,7 @@ class Trade:
     gap_count: int | None = None   # D15 smt_pick "clean" (setups_models #4/7): the number of same-side FVGs of the leg between its EQ and its extreme (1 = one clean obvious gap)
     obj_met_t: object = None       # D15 smt_pick "laggard_objective": when this instrument's OWN htf.table draw was first traded (end of that bar); None = not met / not asked
     # package setups_models #5/7 (caption-gap pass)
+    laggard: bool = False          # management_exits #3/3 new-laggard-slow-delivery (laggard_mult): the leader index had already reached its draw before this fill (set at the fill)
     entry_style: str = ""          # M12-new-trader-no-turtle-soup: "raid" (a turtle-soup / pre-break entry at the run of a pool) / "confirmed" (displacement, swing taken and FVG first)
     # package setups_models #7/7 (caption-gap pass)
     cc09: str = ""                 # OT-M17-cc09_001-checklist: "|"-joined names of the failing checklist items (iof / react / room / open / depart; m15 / wpr15 are tag-only); "" = all held
@@ -3716,8 +4769,18 @@ class Trade:
     half_range_ok: bool | None = None   # X3-half-range-runner-success: the runner's exit reached half the range to the final level (set when any targets_partials #4/4 ladder state exists)
     capture_b: float | None = None      # X3-best-case-80-85-capture (capture_zone): realised average exit distance / the distance to the zone's best case B
     strength: str = ""            # new-strength-no-return-discount-array (strength_hold): "strong" (a new high without a return into OB1) / "normal"
+    # package management_exits #1/3 (caption-gap pass)
+    mgmt_tags: str = ""           # management_exits #1/3: the "|"-joined tags set DURING the trade (nwog_traverse, lod_in, heavy, heavy_scale, lunch_hold, thu_cap, rt_stall, hold_lost, bpr_warn, strength_read, rip, stall, breakaway_refusal, best_case, sd_window, event_lock) - not an entry column
+    resist_speed: str = ""        # L4-resistance-is-delivery-speed (resistance_def "speed"): "low" (the first rung came within resist_speed_bars bars of the fill) / "high" (later or never)
     # package entries_stops_sizing #1/3 (caption-gap pass)
     mt_warn: bool = False         # D4-mt-source-tally mt_break "warn": price traded under the OB MT after the fill (a warning, not the failure) - set during the trade, so it is no entry column
+    # package day_week_context#3/3 (caption-gap pass; None / "" while the switch is off)
+    min_to_fav: float | None = None    # OT-X16-time-to-move-journal (journal_timing): minutes fill -> the first bar whose favourable excursion reached fav_pts
+    min_to_exit: float | None = None   # ... minutes fill -> the final exit
+    first_exit_kind: str = ""          # ... "stop" / "target" / "other" (the first exit)
+    mfe_pts: float | None = None       # ... maximum favourable excursion after the fill (ES pts)
+    mae_pts: float | None = None       # ... maximum adverse excursion (ES pts, <= 0)
+    cl_fail: str = ""                  # OT-pre-session-checklist-order (checklist): the failing step names of the trade's session, "" = all green
 
     REAL_FIELDS = ("entry", "stop", "t1", "t2", "draw_px", "bz_top", "bz_bottom", "bz_mt",
                    "resist_lo", "resist_hi", "ext_px", "leg_hi_px", "eve_draw_px")
@@ -3916,7 +4979,8 @@ class DayCtx:
 
     def __init__(self, df: pd.DataFrame, day: date, hist: list[pd.DataFrame], tf: int,
                  htf: tuple = (), closes: dict | None = None, or_minutes: int = 30,
-                 evening: pd.DataFrame | None = None, tf_lookback: dict | None = None):
+                 evening: pd.DataFrame | None = None, tf_lookback: dict | None = None,
+                 lunch_range: tuple = (690, 810)):
         prev = hist[-1]
         self.day, self.tf = day, tf
         frame = pd.concat([prev, df])
@@ -3924,6 +4988,7 @@ class DayCtx:
         self.t = (self.idx.hour * 60 + self.idx.minute).values
         self.o, self.h, self.l, self.c = (frame[k].values.astype(float) for k in ("open", "high", "low", "close"))
         self.start = len(prev)
+        self.v = frame["volume"].values.astype(float) if "volume" in frame.columns else None      # caption-gap new-volume-divergence-exit (cc10_006): the bars' volume (None without it)
         self.opens = L.opens(df.index, df.open.values)
         self.pd = {}
         last3 = hist[-3:]
@@ -3972,9 +5037,10 @@ class DayCtx:
         ppm = prev[(pt >= 810) & (pt < 960)]
         if len(ppm):
             self.sess["prev_pm"] = (float(ppm.high.max()), float(ppm.low.min()), 0)
-        lun = df[(tt >= 720) & (tt < 810)]
+        self.lunch_end = int(lunch_range[1])   # LUNCH-WINDOW card: the lunch range (pools known from its end)
+        lun = df[(tt >= lunch_range[0]) & (tt < lunch_range[1])]
         if len(lun):
-            self.sess["lunch"] = (float(lun.high.max()), float(lun.low.min()), 810)
+            self.sess["lunch"] = (float(lun.high.max()), float(lun.low.min()), self.lunch_end)
         self.nwog = []
         self.nwog_today = False                # review fix: True when the last NWOG is today's (known at 09:30)
         for a, b in zip(hist[-21:], hist[-20:] + [df]):
@@ -4007,6 +5073,18 @@ class DayCtx:
         o20 = df[(tt >= 570) & (tt < 590)]         # caption-gap T4-or-length: OR20 (09:30-09:50) is always built (the macro branch reads it whatever or_minutes is)
         self.or20 = (float(o20.high.max()), float(o20.low.min())) if len(o20) else None
         self.wbias = weekly_bias(hist, day)
+        # caption-gap definitions_pd_arrays_structure #206 (cc08_002 ~9:32): "New York" = the IPDA true day 00:00-15:00 - its close is the close of the bar that ends at 15:00 (not the 16:00 session close);
+        # known only once that bar has closed (index `ny_close_i`; read it through dwc2.true_day(ctx, i))
+        self.ny_close_1500 = None
+        self.ny_close_i = None
+        self.true_day_hl = None
+        td_ = np.flatnonzero((tt >= 0) & (tt < 900))
+        k_ = np.flatnonzero(tt == 900 - tf)
+        if len(td_):
+            self.true_day_hl = (float(df.high.values[td_].max()), float(df.low.values[td_].min()))
+        if len(k_):
+            self.ny_close_1500 = float(df.close.values[k_[0]])
+            self.ny_close_i = len(prev) + int(k_[0])
         # higher-timeframe FVGs over the last 5 sessions, in real prices, with the time known
         self.hzones = []
         if htf:
@@ -4032,6 +5110,7 @@ def _htf_tag(ctx: DayCtx, sd: Side, i: int, price: float, tol: float) -> bool | 
     direction known by the close of bar i."""
     if not ctx.hzones:
         return None
+    reach = float(getattr(ctx, "htf_reach_tol", 0.0))          # caption-gap new-layered-orders-before-level (bias_htf#4/7): a turn short of the level counts - widened on the APPROACH side (the zone top in side space) only (review fix)
     now = ctx.idx[i] + pd.Timedelta(minutes=ctx.tf)
     j = ctx.full_off + i
     for z, known, m in ctx.hzones:
@@ -4042,7 +5121,7 @@ def _htf_tag(ctx: DayCtx, sd: Side, i: int, price: float, tol: float) -> bool | 
         closes = sd.sign * ctx.full_c[k:j + 1]
         if len(closes) and closes.min() < bot:
             continue                                  # closed through: no longer open
-        if bot - tol <= price <= top + tol:
+        if bot - tol <= price <= top + tol + reach:
             return True
     return False
 
@@ -4137,6 +5216,8 @@ def _targets(ctx: DayCtx, sd: Side, i: int, above: float, eq: list[float], p: Pa
     at = lambda m: _idx_at(ctx, m)
     _LD4._c(ctx)["tgt_ext"] = (ext_i, None if leg is None else leg[0])      # caption-gap new-trendline-trap-target: the sweep this call prices
     pdk = ("pdh1", "pdh2", "pdh3") if sd.sign > 0 else ("pdl1", "pdl2", "pdl3")
+    if p.tgif and p.tgif_no_rel and sd.sign in getattr(ctx, "block_side", {}).get("tgif", ()):
+        eq = []                             # caption-gap M14-tgif-timing-and-precondition (084 ~00:18:42): the with-trend side of a TGIF Friday does not target the remaining relative equal highs / lows
     if p.matrix_days == "ict":              # Ep08.10: today (pool_today_hl) + yesterday + the day before
         pdk = pdk[:2]
     pools = [(sd.x(ctx.pd[k]), ctx.start) for k in pdk if k in ctx.pd] + [(v, None) for v in eq]
@@ -4259,6 +5340,16 @@ def _targets(ctx: DayCtx, sd: Side, i: int, above: float, eq: list[float], p: Pa
         lv = _TP1.targets_post(ctx, sd, i, p, lv)                     # caption-gap A3-reh-under-older-high / A23-stubby-wick-first-approach (targets_partials #1/4)
     if _TP2.targets_on(p):
         lv = _TP2.targets_post(ctx, sd, i, p, above, lv, eq, ext_i)    # caption-gap targets_partials #2/4: session-pool filter, defended pools, break gate, swept pools, event horizon, NWOG magnet, overnight FVGs, HTF OB open
+    if _BH2E.targets_on(p):
+        lv = _BH2E.targets_post(ctx, sd, i, p, above, lv)              # caption-gap bias_htf#2/7: the tier-regime trim, the weekly / monthly rungs
+    if _BH1E.targets_on(p):
+        lv = _BH1E.targets_post(ctx, sd, i, p, above, lv)              # caption-gap bias_htf#1/7: no long target above a week whose high is in (wk_high_in_gate), the stacked-gap partial rung
+    if _BH3E.targets_on(p):
+        lv = _BH3E.targets_post(ctx, sd, i, p, above, lv)              # caption-gap bias_htf#3/7: the chop-day baseline rung
+    if _BH5E.targets_on(p):
+        lv = _BH5E.targets_post(ctx, sd, i, p, above, lv)              # caption-gap bias_htf#5/7: the dropped NWOG far edge, the weekly range's draw, the PM ORG ladder, the shift-origin pool
+    if _BH7E.targets_on(p):
+        lv = _BH7E.targets_post(ctx, sd, i, p, above, lv)              # caption-gap bias_htf#7/7: late_obj_k (entries after the NY open get the nearer rungs)
     out = []
     for v, kind in sorted(x for x in set(lv) if x[0] > above):   # merge levels within ~1 ES point
         if not out or v - out[-1][0] > p.es_pt:
@@ -4756,12 +5847,18 @@ def _draw_prefs(ctx, sd, i: int, entry: float, p, session: str, keep: list) -> l
                 out.append((st["pcx"], "array", "org_far"))
             if p.org_half_draw and st["half"]:
                 out.append((st["pcx"], "array", "org_half"))
+    if session == "AM":
+        r_ = _CR.org_play(ctx, p, i)                       # ORG-SIZE / ORG-AFTER-CE / ORG-CE-WINDOW (scorecard cards): the ORG play, when the gap lies ahead
+        if r_ is not None and sd.x(ctx.org[-1][0]) > sd.x(ctx.org[-1][1]):
+            out.append((sd.x(r_[0]), "array", r_[1]))
     out += _LD4.draw_prefs(ctx, sd, i, entry, p)       # caption-gap levels_detectors #3/3 (reactionary high, parent pool, two-window IPDA pools)
     return out
 
 
 def _close(pos, trades, p):
     tr = pos["trade"]
+    if p.journal_timing:
+        _DWC3.journal_close(pos, tr, p)                   # caption-gap OT-X16-time-to-move-journal: minutes to the first favourable move / to the exit, MFE / MAE
     tr.capture = _TP.capture_ratio(pos, tr)           # X3h: how much of the best-case run the exits took
     if pos.get("tp4"):
         _TP4.close_note(pos, tr, p)                   # caption-gap targets_partials #4/4: half_range_ok, capture_b, strength
@@ -4774,6 +5871,8 @@ def _after_close(pos, trades, p, done, state, i=None, ctx=None):
     """Record the trade; apply the session rules that depend on how it ended."""
     lost = _close(pos, trades, p)
     tr = pos["trade"]
+    if (p.pre_draw_done_am or p.hard_day_one_trade) and done is not None:
+        _NCT.after_close(ctx, tr, done, p, tr.date)          # caption-gap N5-pre0930-entries / new-premarket-difficult-days
     if p.proj_kind and pos.get("level_kinds"):
         _TP3.near_miss(pos, tr, p)                       # caption-gap X2-projection-target-1tick-before: the stops just short of a projection rung
     if pos.get("sm4") and done is not None:
@@ -4805,8 +5904,11 @@ def _after_close(pos, trades, p, done, state, i=None, ctx=None):
     state["day_net"] = state.get("day_net", 0.0) + net_            # caption-gap E11-funded-account-caps: the day's realized P&L
     tight_ = lost is not None and _ES3.tight_loss(tr, p, pos)           # caption-gap E6-new-trader-wide-stops: no immediate re-entry after a tight-stop loss (trader_mode "new")
     key = pos.get("done_key", tr.session)
+    _ME1.after_close(pos, tr, done, key)              # caption-gap management_exits #1/3: the hold_reached session slot, the delivery-speed tag
+    _ME2.after_close(pos, tr, done, key, state, p)    # caption-gap management_exits #2/3: the pool lock's re-entry block / day done, the chop-close session rule
+    blocked3_ = _ME3.pre_close(pos, tr, state, p, i) if (p.abort_blocks_side or _ME3.runner_stop_on(p)) else False      # caption-gap management_exits #3/3: an abort-set exit abandons the leg's direction (no re-entry), a runner stop after the bulk was banked ends the move
     reopened = False
-    if (lost is not None and p.reentry_half and not tight_ and not state["reentered"].get(tr.session)
+    if (lost is not None and p.reentry_half and not tight_ and not blocked3_ and (not state["reentered"].get(tr.session) or _ME3.more_reentries(state, tr.session, p))      # (caption-gap D18-reentry-count-max-2: reentry_count_max attempts)
             and not (p.fomc_day_stop and "fomc" in events(tr.date))):            # N3.5: none on an FOMC day
         # X13b / D18: one more try, same direction, half risk (reentry_gate: only while the idea is intact); the flag of
         # the trade's OWN done key is re-opened (an SB_AM loss no longer re-opens the plain AM slot)
@@ -4817,7 +5919,7 @@ def _after_close(pos, trades, p, done, state, i=None, ctx=None):
             rc["fill_i"] = pos["fill_i"]
         if rc is not None:
             done[key] = False
-            state["reentered"][tr.session] = True
+            _ME3.count_reentry(state, tr.session, p)
             state.setdefault("re_ctx", {})[tr.session] = rc
             reopened = True
     if (lost is not None and not reopened and p.reverse_in_session
@@ -4831,13 +5933,16 @@ def _after_close(pos, trades, p, done, state, i=None, ctx=None):
         _TP4.after_close(ctx, pos, tr, lost, done, key, state, p)      # caption-gap new-sellstop-run-before-void-fill: a stopped-out void_draw trade re-arms its session once
     if ctx is not None and _SM7.any_after7(p):
         reopened = _SM7.after_close(ctx, pos, tr, lost, net_, done, key, state, i, p, reopened, no_same=tight_) or reopened     # caption-gap setups_models #7/7: win / trail-win re-entries, reversals, the turtle-soup re-entry, the lod reopen
+    state.pop("no_win_reentry", None)
     if p.prop_fail_flip:
         _ES1.after_close(ctx, pos, tr, done, key, state, p)         # caption-gap A16-propulsion-block-full: a failed propulsion block ends the longs of the session
-    if p.lc_reentry and ctx is not None and tr.session == (getattr(ctx, "lc_retry", None) or {}).get("session"):
+    if (p.lc_reentry or p.lc_second_swipe) and ctx is not None and tr.session == (getattr(ctx, "lc_retry", None) or {}).get("session"):
         _SM2.lc_clear(ctx)                              # the re-opened slot's trade closed: the retry gate ends
     if (p.lc_reentry and ctx is not None and lost is not None and not reopened and not state.get("lc_done") and "lc_reversal" in (tr.lv_tags or "")
             and tr.exits and tr.exits[-1][3] in ("stop", "stop_gap") and 600 <= tr.exits[-1][0].hour * 60 + tr.exits[-1][0].minute < 720):
         _SM2.lc_reopen(ctx, tr, done, key, state)       # caption-gap T3 lc_reentry: one more try after a stopped-out London-close reversal
+    if ctx is not None and _ME3.any_on(p):
+        reopened = _ME3.after_close(ctx, pos, tr, done, key, state, p, i, lost, net_, reopened) or reopened       # caption-gap management_exits #3/3: the day / session stops, the re-entry arms, the second swipe
     if net_ < 0:
         state["day_loss"] = True                      # Ep08.12 after_loss_mult / after_loss_adds
     if lost is not None:
@@ -4851,6 +5956,8 @@ def _after_close(pos, trades, p, done, state, i=None, ctx=None):
             done[k] = True
         state["day_done"] = True
         _TP1.hit("eve_bnb_day_done")
+    if p.drange_scalp and ctx is not None:
+        _BH1E.after_close(ctx, tr, done, state, p, net_)              # caption-gap BH-B17-daily-range-scalp-regime: the day's points / wins on a range day
     if p.day_target_pts:                              # X14a test (owner #2): N net ES pts -> done
         gross, costs = tr.pnl(p.cost_per_share)
         units = tr.shares + sum(q for *_, q in tr.adds)
@@ -4859,6 +5966,11 @@ def _after_close(pos, trades, p, done, state, i=None, ctx=None):
             for k in list(done):
                 done[k] = True
             state["day_done"] = True
+    if p.session_trades > 1:                          # session_trades: the slot stays open until N trades closed in it (not past a day stop / a stopped session)
+        n_ = state.setdefault("ses_n", {})
+        n_[key] = n_.get(key, 0) + 1
+        if n_[key] < p.session_trades and not state.get("day_done") and not _MG.blocked_now(state, tr.session):
+            done[key] = False
     return lost
 
 
@@ -4868,6 +5980,7 @@ def _risk_mult(state, session, p) -> float:
     m = p.reentry_risk_mult if state["reentered"].get(session) else 1.0
     if state["reentered"].get(session) and p.reentry_risk == "loss":          # D18: half of the LOSING trade's own risk (caption-gap X13b: reentry_risk_mult, 0.5 by default)
         m = p.reentry_risk_mult * state.get("re_ctx", {}).get(session, {}).get("ratio", 1.0)
+    m = _ME3.risk_count(state, session, p, m)         # caption-gap D18-reentry-count-max-2: the n-th re-entry at reentry_risk_mult ** n
     if p.loss_halving and state.get("rs") is not None:
         m *= state["rs"]["m"]
     if state.get("day_loss"):
@@ -4895,6 +6008,18 @@ def december_dir(hist: list[pd.DataFrame], day, flat_frac: float = 0.25) -> int:
     return int(np.sign(c - o))
 
 
+def _inside_day(prev: pd.DataFrame, cur: pd.DataFrame, how: str = "wick") -> bool:
+    """INSIDE-DAY card: "wick" = cur's high / low inside prev's (A, default); "body" = cur's body inside prev's body (B);
+    "body_in_range" = cur's body inside prev's high-low range, wicks may poke out (C). Bodies = the session open / last close."""
+    ph, pl, ch, cl_ = float(prev.high.max()), float(prev.low.min()), float(cur.high.max()), float(cur.low.min())
+    po, pc, co, cc = float(prev.open.iloc[0]), float(prev.close.iloc[-1]), float(cur.open.iloc[0]), float(cur.close.iloc[-1])
+    if how == "body":
+        return min(co, cc) > min(po, pc) and max(co, cc) < max(po, pc)
+    if how == "body_in_range":
+        return min(co, cc) > pl and max(co, cc) < ph
+    return ch < ph and cl_ > pl
+
+
 def day_context(hist: list[pd.DataFrame], day, p: "Params | None" = None, eth: dict | None = None,
                 conf=None) -> tuple[set, dict]:
     """Daily-candle context from the prior regular sessions (B11, B17, N8, M14, N7.4):
@@ -4919,19 +6044,21 @@ def day_context(hist: list[pd.DataFrame], day, p: "Params | None" = None, eth: d
             tags.add("year_end_long" if side > 0 else "year_end_short")
             if p.year_end != "tag":
                 block["year_end"] = (-side,)
+    if p is not None and p.journal_timing:
+        tags |= _DWC3.journal_day_tags(day)                   # caption-gap OT-X16-time-to-move-journal: pre_fomc / news_day
     if len(hist) < 7:
         return tags, block
     rng = [float(x.high.max() - x.low.min()) for x in hist]
     cl = [float(x.close.iloc[-1]) for x in hist]
     if rng[-1] > 2 * np.mean(rng[-6:-1]):
         tags.add("big_prev")
-    if hist[-1].high.max() < hist[-2].high.max() and hist[-1].low.min() > hist[-2].low.min():
+    if _inside_day(hist[-2], hist[-1], getattr(p, "inside_day_def", "wick") if p is not None else "wick"):
         tags.add("inside_day")
     d = np.sign(np.diff(cl[-4:]))
     if len(d) == 3 and abs(d.sum()) == 3:
         tags.add("three_up" if d[0] > 0 else "three_down")
         block["three"] = (int(d[0]),)
-    if day.weekday() == 4 and p is not None and p.tgif_htf_array:
+    if day.weekday() == 4 and p is not None and _DWC3.tgif_array_needed(p) and p.tgif_precond == "strict":      # (caption-gap M14-tgif-timing-and-precondition: "loose" = the large one-way week alone, the elif branch)
         tag_, blk_ = _DW.tgif_context(hist, day, p, eth, conf)        # M14.1: full-session week + the HTF array check
         if tag_:
             tags.add(tag_)
@@ -4954,6 +6081,13 @@ def day_context(hist: list[pd.DataFrame], day, p: "Params | None" = None, eth: d
                     tags.add("tgif_short"); block["tgif"] = (1,)
                 elif c <= lo + 0.25 * (hi - lo):
                     tags.add("tgif_long"); block["tgif"] = (-1,)
+    if p is not None and p.tgif and p.tgif_min_adr and ("tgif_short" in tags or "tgif_long" in tags) and not _DWC3.tgif_adr_ok(hist, day, p):
+        tags -= {"tgif_short", "tgif_long"}                    # caption-gap M14-tgif-am-timing: the trending week must exceed tgif_min_adr x ADR5
+        block.pop("tgif", None)
+    if p is not None and p.tgif_strict and ("tgif_short" in tags or "tgif_long" in tags):
+        if not _DWC.tgif_strict_ok(hist, day, p, eth, conf, "tgif_short" in tags):      # caption-gap BH-M14-TGIF-preconditions (066 ~00:15:52)
+            tags -= {"tgif_short", "tgif_long"}
+            block.pop("tgif", None)
     return tags, block
 
 
@@ -4963,7 +6097,7 @@ def day_context(hist: list[pd.DataFrame], day, p: "Params | None" = None, eth: d
 # 00:18:23-00:18:49 FOMC + NFP week tends to sloppy delivery. ICT never defines "sloppy"; the
 # day-level reasons and the intraday chop test below are our reading.
 
-def sloppy_day(hist: list[pd.DataFrame], day, p: "Params") -> set:
+def sloppy_day(hist: list[pd.DataFrame], day, p: "Params", open_px: float | None = None) -> set:
     """Day-level sloppy reasons known before the session: "big_prev" (yesterday's range >
     sloppy_big_mult x ADR5 of the 5 days before it), "nfp_week" / "nfp_week:PM" (the beginner
     NFP-week blocks via blocked() with nfp_week_block forced on; nfp_thu is kept - OWNER
@@ -4988,7 +6122,8 @@ def sloppy_day(hist: list[pd.DataFrame], day, p: "Params") -> set:
         if fomc and (not p.sloppy_fomc_nfp or any(x in JOBS for x in wk)):
             out.add("fomc_week")
     if "inside_bisi" in p.sloppy_tests and _inside_daily_fvg(hist):
-        out.add("inside_bisi")
+        if not p.inside_bisi_redelivered or _DWC3.bisi_two_sided(hist, open_px, p):        # caption-gap B17-M15-madeuce-inside-bisi: only when both sides are arguable
+            out.add("inside_bisi")
     return out
 
 
@@ -5020,12 +6155,10 @@ def _premium_run(hist: list[pd.DataFrame], p: "Params") -> bool:
     return False
 
 
-def _inside_daily_fvg(hist: list[pd.DataFrame]) -> bool:
-    """#10 / B17 (091 ~6:12 "price inside one daily BISI range = don't trade that index") [our
-    interpretation]: yesterday's whole range sat inside one daily FVG (either direction) formed
-    before it and not closed through since."""
+def _inside_daily_fvg_zone(hist: list[pd.DataFrame]):
+    """The daily FVG (top, bottom) yesterday's whole range sat inside (formed before it and not closed through since; the first one found), None when there is none."""
     if len(hist) < 4:
-        return False
+        return None
     o, h, l, c = _daily(hist)
     k = len(h) - 1
     for z in L.fvgs(h[:k], l[:k]):
@@ -5035,8 +6168,15 @@ def _inside_daily_fvg(hist: list[pd.DataFrame]) -> bool:
         if z.kind == "bear" and len(after) and after.max() > z.top:
             continue
         if z.bottom <= l[k] and h[k] <= z.top:
-            return True
-    return False
+            return float(z.top), float(z.bottom)
+    return None
+
+
+def _inside_daily_fvg(hist: list[pd.DataFrame]) -> bool:
+    """#10 / B17 (091 ~6:12 "price inside one daily BISI range = don't trade that index") [our
+    interpretation]: yesterday's whole range sat inside one daily FVG (either direction) formed
+    before it and not closed through since (`_inside_daily_fvg_zone`)."""
+    return _inside_daily_fvg_zone(hist) is not None
 
 
 class Chop:
@@ -5301,8 +6441,8 @@ def mark_levels(ctx, row: dict | None, t_lock: int, session: str, p, spent=(), o
         if ctx.am_hl:
             cands += [(ctx.am_hl[0], "pool", "am_high", 1, at(810)), (ctx.am_hl[1], "pool", "am_low", -1, at(810))]
         if "lunch" in ctx.sess:
-            cands += [(ctx.sess["lunch"][0], "pool", "lunch_high", 1, at(810)),
-                      (ctx.sess["lunch"][1], "pool", "lunch_low", -1, at(810))]
+            cands += [(ctx.sess["lunch"][0], "pool", "lunch_high", 1, at(ctx.sess["lunch"][2])),
+                      (ctx.sess["lunch"][1], "pool", "lunch_low", -1, at(ctx.sess["lunch"][2]))]
     st = getattr(ctx, "round_step", 0.0)
     if st and getattr(ctx, "adj", None) is not None and kl - 1 >= 0:
         adj = float(ctx.adj[kl - 1])
@@ -5335,6 +6475,8 @@ def mark_levels(ctx, row: dict | None, t_lock: int, session: str, p, spent=(), o
     cands += _LD4.lock_cands(ctx, p, t_lock, kl)           # caption-gap levels_detectors #3/3 (week pools, previous London, rejection-block closes)
     cands += _TP2.lock_cands(ctx, p, t_lock, kl)           # caption-gap X1-london-0300-fvg-draw (018 ~00:03:49): the overnight 5m FVGs
     cands += _TP3.lock_cands(ctx, p, t_lock, kl)           # caption-gap LLT3-session-targets-15m-60m (cc10_014 ~00:04:18): the opposing 15m / 1h arrays as session objectives
+    cands += _BH1E.lock_cands(ctx, p, row, t_lock, S)      # caption-gap pass bias_htf#1/7: the weekly BISI CE after a PWH give-back, the wick CE draw
+    cands += _BH2E.lock_cands(ctx, p, row, t_lock, S)      # caption-gap pass bias_htf#2/7: the next weekly array beyond a fast weekly draw
     mw_ = getattr(getattr(ctx, "dplan", None), "info", {}).get("mw")
     if p.pool_mon_wed and mw_ is not None:             # day_week_context N10.3: the Mon-Wed extremes on Thu / Fri
         cands += [(mw_[0], "pool", "mon_wed_high", 1, S), (mw_[1], "pool", "mon_wed_low", -1, S)]
@@ -5361,6 +6503,10 @@ def mark_levels(ctx, row: dict | None, t_lock: int, session: str, p, spent=(), o
             sg = 1 if up_ else -1
             if hh >= sg * (pc_ + op_) / 2 and hh < sg * pc_:
                 prefs.append((pc_, "array", "org_half", 0, k570))
+    if org_pref and session == "AM" and t_lock >= 570 and k570 < len(t) and kl < len(t):
+        r_ = _CR.org_play(ctx, p, kl)                                      # ORG-SIZE / ORG-AFTER-CE / ORG-CE-WINDOW (scorecard cards): the ORG play
+        if r_ is not None:
+            prefs.append((r_[0], "array", r_[1], 0, k570))
     if p.nwog_halfway and kl - 1 >= S:                                     # L5 halfway rule
         if getattr(ctx, "gaps", None) is not None:
             zs = [(hi_, lo_) for kind, hi_, lo_, _ in ctx.gaps if kind in ("nwog", "nwog_rth")]
@@ -5394,14 +6540,24 @@ def mark_levels(ctx, row: dict | None, t_lock: int, session: str, p, spent=(), o
                 r = ctx.conf.opposing(now, px, sgn, ("1h", "4h", "D", "W"), (3,))
             if r:
                 prefs.append((r[0][0], "array", "htf_vi", 0, S))
-    if p.matrix_tf_lower:                          # L14c: the opposing array one timeframe below the one price reacted from
+    if p.matrix_tf_lower and p.target_tf == "off":  # L14c: the opposing array one timeframe below the one price reacted from (caption-gap L14-target-timeframe: target_tf, when on, replaces this preference - one rule picks the timeframe)
         r_ = _BD.tf_lower_pref(ctx, row, px, pd.Timestamp(ctx.day, tz=ctx.idx.tz) + pd.Timedelta(minutes=t_lock), S)
         if r_ is not None:
             prefs.append(r_)
+    if p.target_tf != "off":                       # caption-gap L14-target-timeframe (bias_htf#5/7; cc06_006 ~3:24, cc07_003 ~2:50): the nearest opposing array on the timeframes one lower / the same as the reaction's
+        r_ = _BH5E.target_pref(ctx, row, px, pd.Timestamp(ctx.day, tz=ctx.idx.tz) + pd.Timedelta(minutes=t_lock), S, p.target_tf)
+        if r_ is not None:
+            prefs.append(r_)
+    if _BH5E.prefs_on(p):                          # caption-gap pass bias_htf#5/7: the program / stack / EQ-breakout / fast-week / carried / shift-origin / SSL / PM draws as preferred candidates, then the NWOG / ORG filters
+        prefs += _BH5E.lock_prefs(ctx, p, row, t_lock, session, S, px, kl)
+        cands, prefs = _BH5E.lock_filter(ctx, p, row, cands, prefs, t_lock, session, kl, px)
+    if _BH7E.prefs_on(p):                          # caption-gap new-stopout-at-planned-array-next-day-flip (bias_htf#7/7): the next lower / higher daily array as the preferred draw of the flipped day
+        prefs += _BH7E.lock_prefs(ctx, p, row, t_lock, session, S, px, kl)
     if p.round_pool_mode != "pool":                # caption-gap A2-round-number-pool: a round handle is a lock candidate only with a pool at it
         keep_ = set(_LD3.round_filter([c_[0] for c_ in cands if c_[2] == "round"], [c_[0] for c_ in cands if c_[2] != "round" and c_[1] == "pool"], p))
         cands = [c_ for c_ in cands if c_[2] != "round" or c_[0] in keep_]
     cands = prefs + cands                          # review fix: a preferred draw keeps its own name
+    cands = _DWC.lock_filter(ctx, cands)           # caption-gap BH-mixed-HTF-intraday-only (068 ~04:27): a macro-risk week inside a fresh weekly FVG - session pools only
     pref_keys = {(round(v, 9), k) for v, k, *_ in prefs}
     near = lambda v: any(abs(v - s) <= p.es_pt for s in spent)
 
@@ -5453,8 +6609,14 @@ def mark_levels(ctx, row: dict | None, t_lock: int, session: str, p, spent=(), o
     if p.hrlr_news_only:                           # caption-gap L4-hrlr-news-exception (cc01_007 ~00:08:34): a high-resistance run is a draw only on a jobs / FOMC day after the release
         up, dn = _TP1.hrlr_filter(ctx, p, up, dn, kl, t_lock)
     side = 0
-    if p.draw_lock_pick != "nearest" and not pf and not (p.pool_rank or p.draw_below_eq or p.session_obj_tf):
+    fp_ = _DWC2.fri_pool_pick(ctx, p, up, dn, px, kl, t_lock, getattr(ctx, "hist", [])) if p.fri_pool_choice else None       # caption-gap N10-friday-pool-choice (096 ~00:06:54)
+    if fp_ is not None:
+        side, up, dn = fp_
+    elif p.draw_lock_pick != "nearest" and not pf and not (p.pool_rank or p.draw_below_eq or p.session_obj_tf):
         side, up, dn = _BD.ordered_side(up, dn, row, p)   # B2 / B3: inefficiency first, then liquidity by P/D ("largest": the bigger move)
+    elif up and dn and p.draw_order == "nearest_tb" and abs(up[0][0] - dn[0][0]) <= p.eq_tol_pts * p.es_pt:
+        now_tb = pd.Timestamp(ctx.day, tz=ctx.idx.tz) + pd.Timedelta(minutes=t_lock)
+        side = _BH1E.tiebreak(up, dn, mk, cands, lambda sg_, it_: _BH1E.arrays_between(ctx, p, now_tb, px, sg_, it_[1]))       # caption-gap BH-B2-draw-by-proximity: near-ties go to the side with fewer opposing arrays in between, then the newer
     elif up and (not dn or up[0][0] < dn[0][0]):
         side = 1
     elif dn and (not up or dn[0][0] < up[0][0]):
@@ -5479,7 +6641,9 @@ def mark_levels(ctx, row: dict | None, t_lock: int, session: str, p, spent=(), o
                     [(w[s_], "array", "wick_ce", 0) for w in getattr(ctx, "wicks", [ctx.wick])
                      for s_ in ("upper", "lower")] if p.wick_partial else []),
                 delivered=False, delivered_t=None, delivered_i=None, traded=False)
-    return lock
+    lock = _BH1E.lock_post(ctx, p, row, t_lock, session, kl, px, lock, mk)
+    lock = _BH2E.lock_post(ctx, p, row, t_lock, session, kl, px, lock)       # caption-gap pass bias_htf#2/7: ipda side, PM reversal, tier regime, quarterly objective, soft carry      # caption-gap pass bias_htf#1/7: ceiling ladder, weekly PO3, 60m BISI loss, BPR lean, raid gap, minimum criteria, 50/50, run extreme, invalidation
+    return _BH3E.lock_post(ctx, p, row, t_lock, session, kl, px, lock)       # caption-gap pass bias_htf#3/7: ny_continue_london, the q_obj_dir fallback
 
 
 # --- owner #11: Ep 07 order block at the sweep low ----------------------------------------
@@ -5510,7 +6674,7 @@ def _ob_at_low(sd, sw, i, p=None, ctx=None):
         _ES3.hit("ob_anchor_last_open")
     d_ = dict(k=k, j=j, body_top=top, body_low=low, mt=(top + low) / 2 if mt_ is None else mt_,
               hi=float(sd.h[j:k + 1].max()), lo=float(sd.l[j:k + 1].min()))
-    if p is not None and mt_ is None and p.mt_mode in ("sensitive", "body_single_range_blended"):
+    if p is not None and mt_ is None and p.mt_mode in ("range", "sensitive", "body_single_range_blended"):    # review fix: "range" now reaches dict_mt too
         d_["mt"] = _ES1.dict_mt(p, sd, d_, d_["mt"])          # caption-gap D4-mt-source-tally: the sensitive / blended MT of the OB
     return d_
 
@@ -5607,6 +6771,14 @@ def _extra_sig(trs) -> tuple:
                                                                  for e in t.exits)) for t in trs))
 
 
+def _lc_retry_end(ctx, p, am_hi: int) -> int:
+    """OA1029 Q23: the AM window end - `lc_retry_until` while the re-opened London-close slot (an AM retry) is live, else am[1]."""
+    ry = getattr(ctx, "lc_retry", None)
+    if p.lc_retry_until and ry and ry.get("session") == "AM":
+        return max(am_hi, int(p.lc_retry_until))
+    return am_hi
+
+
 def run_day(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Params, tf: int,
             partner=None, log: list | None = None, live: bool = False, bias: dict | None = None,
             conf=None, gaps: list | None = None, closes: dict | None = None, evening=None, partner2=None,
@@ -5614,18 +6786,29 @@ def run_day(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Params, 
             bias_by_cut: dict | None = None, meta=None, locks: list | None = None, skips: list | None = None,
             eth: dict | None = None, risk_state: dict | None = None, week: dict | None = None,
             eve: tuple | None = None, prev_full: pd.DataFrame | None = None, objective: list | None = None,
-            post_eve: pd.DataFrame | None = None) -> list[Trade]:
-    """Trades for one day (see `_run_day_once` for the arguments). The main loop runs BEFORE the Silver Bullet / Ma Deuce
+            post_eve: pd.DataFrame | None = None, daily_all: dict | None = None, ath: float | None = None,
+            cards: dict | None = None, nar_past: pd.DataFrame | None = None) -> list[Trade]:
+    """Trades for one day (see `_run_day_once` for the arguments; nar_past: the bars before today for the narrow engine's
+    direction read, ict_read.past_bars). The main loop runs BEFORE the Silver Bullet / Ma Deuce
     (they read its trades), so the session / day stops (X7c / X12 / X13a / X14b / X14d) would be one-way. With a stop
     switch on and an extra engine on, this wrapper makes them two-way by a fixed point: pass 1 as usual; its Silver Bullet
     / Ma Deuce trades are fed back to a second pass (the main loop reads them as of their exit time, Ma Deuce reads the
     SB's), until the extras' trades stop changing (at most `stops_passes` passes). Every decision only uses trades closed
     by its own bar, so there is no look-ahead; the side effects (locks, skips, log, the E10 risk state) come from the last
     pass only."""
+    _calendar.use(p.news_cal, p.news_cal_path, p.gdp_tags)         # coverage gap 1: the event calendar of this run
+    if not p.stock_intraday and str(symbol).upper() not in _DWC3.INDEX_SYMBOLS:
+        if skips is not None:                    # caption-gap OT-stocks-swing-only (cc10_018 ~00:33:36): individual stocks are swing-only - no intraday setups
+            skips.append((df.index[0].date(), symbol, "stock", "swing_only"))
+        return []
+    if p.narrow != "off":                       # PR #82 option D: the narrow morning engine runs alone (narrow.py)
+        from . import narrow as _NAR
+        return _NAR.run_day(df, hist, symbol, p, tf, equity=equity, skips=skips, live=live, past=nar_past)
     if p.entry_discipline != "any":
         p = _SM6.apply_discipline(p)             # caption-gap M12-setup-selection-order: the discipline preset of the path switches
     if _ES2.sizing_on(p):
         p = _ES2.apply_sizing(p)                 # caption-gap entries_stops_sizing #2/3 (E12-equal-size-adds / E12-ladder-631 / E12-067-citation-wrong): the add fractions of the day
+    p = _ME1.eff_params(p)                       # caption-gap management_exits #1/3: be_mode / be_cap_htf replace the first-partial breakeven (be_on off)
     if p.nq_overshoot_mult != 1.0:
         p = _SM7.nq_params(p, symbol)            # caption-gap OT-D15-default-instrument: NQ / NDX / QQQ get a wider overshoot tolerance (sweep_ticks, mohawk_ticks)
     if p.pool_exit_fomc_before and p.pool_exit != "before" and "fomc" in events(df.index[0].date()):
@@ -5633,8 +6816,8 @@ def run_day(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Params, 
         _TP3.hit("pool_exit_fomc")
     kw = dict(partner=partner, live=live, bias=bias, conf=conf, gaps=gaps, closes=closes, evening=evening,
               partner2=partner2, intermarket=intermarket, equity=equity, bias_by_cut=bias_by_cut, meta=meta, eth=eth,
-              week=week, eve=eve, prev_full=prev_full, post_eve=post_eve)
-    if not ((_MG.any_stop_switch(p, df.index[0].date()) or p.max_trades_week) and (p.ma_deuce or p.sb_model)
+              week=week, eve=eve, prev_full=prev_full, post_eve=post_eve, daily_all=daily_all, ath=ath, cards=cards)
+    if not ((_MG.any_stop_switch(p, df.index[0].date()) or p.max_trades_week or (p.london_reposition and p.sb_london)) and (p.ma_deuce or p.sb_model)
             and p.stops_passes > 1):                       # (the D19 / X15 week budget is two-way across the engines the same way)
         return _run_day_once(df, hist, symbol, p, tf, log=log, locks=locks, skips=skips, risk_state=risk_state, objective=objective, **kw)
     import copy
@@ -5670,7 +6853,8 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
             locks: list | None = None, skips: list | None = None, eth: dict | None = None,
             risk_state: dict | None = None, week: dict | None = None, eve: tuple | None = None,
             prev_full: pd.DataFrame | None = None, _ext: list | None = None, _out: dict | None = None,
-            objective: list | None = None, post_eve: pd.DataFrame | None = None) -> list[Trade]:
+            objective: list | None = None, post_eve: pd.DataFrame | None = None, daily_all: dict | None = None,
+            ath: float | None = None, cards: dict | None = None) -> list[Trade]:
     """Trades for one day. With `live`, a position still open at the last bar is returned
     with no exit (exit_reason "open") instead of being closed at the last price.
     equity     (#12) start-of-day equity for risk_basis="equity"
@@ -5688,11 +6872,13 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
     flat = _DW.flat_for(day, p, _eff_flat(p))                # N7.1 EARLY_CLOSE
     ff = _NC.fomc_flat_min(day, p)                        # N3 / N3.2: an FOMC day is flat at the release (0 = n/a)
     am_lo, am_hi = p.am_win                               # Ep01.10 am_from_0830
-    ctx = DayCtx(df, day, hist, tf, p.htf, closes, p.or_minutes, evening if p.globex_pool else None, tf_lookback=p.tf_lookback)
+    ctx = DayCtx(df, day, hist, tf, p.htf, closes, p.or_minutes, evening if p.globex_pool else None, tf_lookback=p.tf_lookback,
+                 lunch_range=p.lunch_range)
     ctx.conf = conf
     ctx.gaps = gaps if (p.gap_mode == "ict" and gaps is not None) else None
     ctx.equity = float(equity) if (equity is not None and p.risk_basis == "equity") else p.account_equity
     ctx.symbol = symbol
+    ctx.skips_ref = skips                                 # caption-gap OT-filters-before-bias: session_veto logs every veto here
     ctx.hist = hist
     ctx.no_origin = 4 * p.eq_tol_pts * p.es_pt if p.no_origin_retest else None     # caption-gap NEW-no-return-to-origin-ob: the "same daily low" tolerance (eq_tol_pts x 4)
     ctx.am_lunch_end = p.am[1]
@@ -5701,13 +6887,18 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
     ctx.bias_row = bias                                   # setups_models: htf table row (draws)
     _BD.apply_open_src(ctx, p, intermarket)               # bias_htf D22: bias_open_src "spy" / "es_map"
     ctx.eth = eth
+    _CR.premarket_range(ctx, df, p, events(day))          # PREMARKET-RANGE A (scorecard card): the pre-market pools from the 07:00-09:00 window
+    ctx.cards = cards                                     # FPFVG-DEF / FVG-CARRY / RANGE-REGIME (scorecard cards): the day's row of backtest.Prepared.cards (cards_rules.card_map)
+    ctx.ath = ath                                         # ATH-RULE (scorecard card): the highest high before today (backtest.Prepared.ath)
+    ctx.daily_all = daily_all                             # caption-gap pass day_week_context#1/3: {date: close} of every completed session (season_min_rank composite; prior years only are read)
     ctx.eve = eve                                         # caption-gap new-intra-week-extreme-raid: the evening before today (Sunday's for a Monday)
     ctx.prev_full = prev_full
     _attach_meta(ctx, meta, p, symbol)
     _setup_news(ctx, day, p)
     _extra_levels(ctx, df, hist, p, eth, closes)           # levels_detectors
-    pctx = DayCtx(partner[0], day, partner[1], tf) if partner is not None else None
+    pctx = DayCtx(partner[0], day, partner[1], tf, lunch_range=p.lunch_range) if partner is not None else None
     if pctx is not None:
+        _CR.premarket_range(pctx, partner[0], p, events(day))
         _setup_news(pctx, day, p)
         _extra_levels(pctx, partner[0], partner[1], p)
     mg = p.min_fvg_pts * p.es_pt
@@ -5731,8 +6922,9 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
     ctx.sides_map = {1: sides[0], -1: sides[1]}            # caption-gap setups_models #1/7: the live Sides (the other Side of the day: stop-run re-arm, pool runs, compressed highs)
     ctx.pside = (pctx, psides, ppos)                      # setups_models M16.2 sick sister
     ctx.partner2 = None
-    if partner2 is not None:
-        c2 = DayCtx(partner2[0], day, partner2[1], tf)
+    if partner2 is not None and p.smt_ym:              # SMT-SET card: B (default) = NQ vs ES only, the Dow left out
+        c2 = DayCtx(partner2[0], day, partner2[1], tf, lunch_range=p.lunch_range)
+        _CR.premarket_range(c2, partner2[0], p, events(day))
         _setup_news(c2, day, p)
         _extra_levels(c2, partner2[0], partner2[1], p)
         ctx.partner2 = (c2, {1: Side(1, c2.o, c2.h, c2.l, c2.c, p.pivot_n, mg, **sk),
@@ -5747,16 +6939,36 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
             skips.append((day, symbol, "sloppy", "big_prev"))
         return []
     # owner #10: sloppy days ("off" = tag only; neutral_skip above is the old alias)
-    sl_day = sloppy_day(hist, day, p) if p.sloppy_tests else set()
+    sl_day = sloppy_day(hist, day, p, ctx.opens.get("midnight")) if p.sloppy_tests else set()
     sl_all_day = {r for r in sl_day if not r.endswith(":PM")}
-    if p.sloppy_mode == "stand_aside" and sl_all_day:
+    ctx.inside_zone, ctx.inside_side = None, 0
+    if p.inside_bisi_release and "inside_bisi" in sl_all_day:
+        ctx.inside_zone = _BH2E.inside_zone(hist)                  # caption-gap B17-inside-daily-range-no-trade (091 ~6:20): the stand-aside is released by a trade beyond the daily FVG
+    rel_ = {"inside_bisi"} if ctx.inside_zone is not None else set()
+    if p.sloppy_mode == "stand_aside" and (sl_all_day - rel_):
         if skips is not None:
             skips.append((day, symbol, "sloppy", "|".join(sorted(sl_all_day))))
         return []
     ctx.sl_day = sl_day
+    if p.conflicted_mode != "off":                       # caption-gap X14-conflicted-htf-one-entry (091 ~00:10:44): both sides valid / inside a daily BISI-SIBI
+        ctx.conflicted = _ME3.conflicted_day(hist, bias, p)
+        if ctx.conflicted and p.conflicted_mode == "skip":
+            if skips is not None:
+                skips.append((day, symbol, "conflicted", "htf"))
+            return []
     ctx.day_tags = "|".join(sorted(dt))
     ctx.bias_by_cut = bias_by_cut or {}                   # (bias_htf rows known before 09:30 come from these cuts)
+    ctx.intermarket = intermarket or {}                   # (caption-gap bias_htf#3/7: the seasonal qualifiers of the DayPlan read the day's intermarket values)
+    ctx.bh3_mwdl = bool(p.mwd_levels_entries)
+    ctx.bh4_obl = bool(p.ob_ladder)                      # caption-gap A12-stepping-ob (bias_htf#4/7): the ladder's active level is an HTF entry array
+    ctx.bh5_rows = _BH5E.rows_on(p)                      # caption-gap B7-spike-floor-1h-ob-fvg / A12-4h-ob-mt-invalidation-flip (bias_htf#5/7): the 1h OB open / the 4h bullish OB are HTF entry arrays
+    ctx.bh5_p = p if ctx.bh5_rows else None
+    ctx.htf_reach_tol = float(p.htf_reach_tol_pts) * float(p.es_pt)      # caption-gap new-layered-orders-before-level: the HTF-array tag tolerance
     dw = _DW.plan(ctx, hist, p, week, eve, dt)            # day_week_context: the day's blocks / flags / tags
+    p = _DWC.day_params(p, dw)                            # caption-gap pass day_week_context#1/3: iw_no_measured
+    p = _DWC2.day_params(p, dw)                           # caption-gap pass day_week_context#2/3: expansion_mode "full", the Friday single exit, the consolidation scalp outs
+    p = _DWC3.day_params(p, dw)                           # caption-gap pass day_week_context#3/3: choppy week - slow ladder, no runner
+    p = _BH7E.day_params(p, tags)                         # caption-gap new-ipda-true-day (bias_htf#7/7): the CC day-trade preset
     _BD.plan(dw, ctx, hist, p, dt)                        # bias_htf: day tags, range_market reading, ctx.bh_on
     wl = dw.info.get("week_left")                         # D19 / X15: trades left in the week's budget (None = no cap)
     why_dw = next((r_ for ss_, r_ in dw.blocks if ss_ is None), None)
@@ -5769,7 +6981,7 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
     ctx.or60 = (float(o60.high.max()), float(o60.low.min())) if len(o60) else None
     ctx.bias_by_cut = bias_by_cut or {}
     chop = Chop(ctx, hist, p)
-    if not p.consol_skip or (dw.expansion and (("inside_day" in dw.expansion and p.b11_inside_expansion == "no_chop_skip")
+    if not p.consol_skip or dw.info.get("consol_nochop") or (dw.expansion and (("inside_day" in dw.expansion and p.b11_inside_expansion == "no_chop_skip")
                                                or ("nr" in dw.expansion and p.nr_expansion == "no_chop_skip"))):
         chop.inert = True                                 # N8.1 consol_skip off / B11 expansion due: no chop stand-aside
     ctx.chop = chop
@@ -5786,16 +6998,19 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
         ew = [w_ for w_ in ew if w_[0] != "PRE8"]          # (PRE8 ends by 09:30 at the latest: it is all inside the first hour)
         am_lo = max(am_lo, 570)
         am_start = max(am_start, am_lo)
+    cpi_off = bool(p.cpi_from and "cpi" in tags)          # caption-gap N4-cpi-day-new-traders (030): a CPI day's entries start at cpi_from - no 09:00 windows, the AM opens there
+    if cpi_off:
+        am_start = max(am_start, p.cpi_from)
     pre8 = any(n_ == "PRE8" for n_, *_ in ew)
     pre_windows += [w_ for w_ in ew if w_[0] == "LON"]
-    if p.pre_0700:
+    if p.pre_0700 or (p.pre_0700_hard_days and _NCT.hard_day(day)):       # (caption-gap new-premarket-difficult-days: the 07:00-08:30 window on a hard 08:30 day)
         pre_windows.append(("PRE7", 420, 500 if pre8 else 510))
     pre_windows += [w_ for w_ in ew if w_[0] == "PRE8"]
-    if p.post_news and news(day) == "0830" and not nfp_hour and not am0830:
+    if p.post_news and news(day) == "0830" and not nfp_hour and not am0830 and not cpi_off:
         pre_windows.append(("NEWS", 540, 570))
-    if p.pre_0900 and not nfp_hour and not am0830:
+    if p.pre_0900 and not nfp_hour and not am0830 and not cpi_off and not (p.pre_0900_no_news and 510 in _NC.releases(day, p)):    # caption-gap N5-soft-bias-pre-open (007 ~00:11:21): pre_0900_no_news - 09:00-09:29 only on a day without an 08:30 release
         pre_windows.append(("PRE9", 540, 570))
-    state = {"day": day, "reentered": {}, "re_ctx": {}, "re7": {}, "only_side": {}, "reversed": {}, "day_pts": 0.0, "day_loss": False, "day_net": 0.0,
+    state = {"day": day, "reentered": {}, "re_ctx": {}, "re7": {}, "re3": {}, "only_side": {}, "reversed": {}, "day_pts": 0.0, "day_loss": False, "day_net": 0.0,
              "rs": (risk_state if risk_state is not None else _EN.new_risk_state()) if p.loss_halving else None,
              "ext": list(_ext or ())}              # run_day fixed point: the extras' trades of the previous pass
     ctx.ext_other = [t_ for t_ in (_ext or ()) if t_.setup.startswith("sb_")]   # Ma Deuce reads the SB's (it runs first)
@@ -5814,13 +7029,19 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
     lock_t = _lock_times(p, day, pre_windows) if p.draw_lock == "session" else {}
     ctx.lock_t = lock_t                                   # bias_htf: the session start minutes (judas, row cuts)
     ctx.lock, all_locks, spent = {}, [], []
+    ctx.prior_locks = locks if locks is not None else []        # caption-gap B17-unreached-draw-soft-bias (bias_htf#2/7): the earlier days' lock reports (the soft carry reads the last one)
     ctx.state7 = state                                    # caption-gap setups_models #7/7: the gates read the re-entry / split state, the trades of the day
     ctx.pend_now = None
     for i in range(ctx.start, len(ctx.t)):
         t = ctx.t[i]
         ts = ctx.idx[i]
         ctx.pend_now = pending
+        if p.lunch_by_speed:
+            _NCT.speed_adjust(ctx, p, lock_t, state, int(t), i)      # caption-gap T8-lunch-length-am-speed (cc10_012 ~00:02:56): the PM start follows the AM speed
         chop_before = chop.active_before(i) and p.sloppy_mode == "stand_aside"
+        if p.am_idea_fail or p.reentry_breakaway:
+            if _ME3.bar(ctx, i, p, state, done, trades, pos, (_BD.want_at(ctx, p, "AM", i) if (want is not None and p.am_idea_fail) else 0)) == "cancel_am" and pending is not None and pending["session"] == "AM":
+                pending = None                       # caption-gap X13-am-fail-no-reverse-pm-reset: the AM idea failed (the opposite pool ran before any fill)
         if state["ext"]:
             _MG.sync_ext(trades, p, done, state, ts)       # X7c / X12 / X13a / X14b / X14d: the extras' closed trades count too
         # --- 1. manage the open position on this bar
@@ -5828,6 +7049,8 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
             tr, sd = pos["trade"], pos["side"]
             o, h, l, c = sd.o[i], sd.h[i], sd.l[i], sd.c[i]
             pos["best"] = max(pos["best"], h)         # X3h capture metric: the best-case run includes this bar
+            if p.journal_timing:
+                _DWC3.journal_bar(pos, sd, i, ts, p)  # caption-gap OT-X16-time-to-move-journal: MFE / MAE and the first favourable bar (read-only)
             if pos.get("rungs"):                      # E2 / D11 entry ladder: the deeper rungs rest as limits
                 if pos["t1_done"]:
                     pos["rungs"] = []
@@ -5847,11 +7070,15 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
                     pos["rungs"] = keep_r
             a = pos["add"]
             if a is not None:                         # pending pyramid add
-                if ((pos["t1_done"] and not a.get("post_partial")) or i - a["i"] > max(1, p.pending_minutes // tf) or chop_before
-                        or (a.get("hold") is not None and i - 1 > a["i"] and sd.c[i - 1] < a["hold"])   # E12b add_hold
-                        or (a.get("hold_es2") is not None and i - 1 > a["i"] and sd.c[i - 1] < a["hold_es2"])   # caption-gap E12-second-stage-ob-at-MT: a body close under the VI cancels the OB add
-                        or _EN.add_cut_passed(sd, pos, i - 1, p)      # E12e: the cut passed on a closed bar
-                        or (p.late_cutoff and t >= p.late_cutoff)):    # T11: no adds in the last 15 minutes
+                a_time_ = i - a["i"] > max(1, p.pending_minutes // tf)
+                a_oth_ = bool((pos["t1_done"] and not a.get("post_partial")) or chop_before
+                              or (a.get("hold") is not None and i - 1 > a["i"] and sd.c[i - 1] < a["hold"])   # E12b add_hold
+                              or (a.get("hold_es2") is not None and i - 1 > a["i"] and sd.c[i - 1] < a["hold_es2"])   # caption-gap E12-second-stage-ob-at-MT: a body close under the VI cancels the OB add
+                              or _EN.add_cut_passed(sd, pos, i - 1, p)      # E12e: the cut passed on a closed bar
+                              or (p.late_cutoff and t >= p.late_cutoff))    # T11: no adds in the last 15 minutes
+                if a_time_ or a_oth_:
+                    if p.refusal_breakaway and a_time_ and not a_oth_:
+                        _ME1.add_missed(pos, p, a)                    # caption-gap A6-breakaway-by-refusal: an armed add that only TIMED OUT while price ran away (hold-break / chop / partial / cut cancels are no refusal)
                     pos["add"] = None
                 elif a.get("now"):                    # caption-gap E12-single-add-variants (020 ~00:01:40): the momentum add - a market buy at the open after the arming close
                     px = float(o)
@@ -5915,17 +7142,38 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
                         continue
                     if not hit_:
                         break
+                    if pos.get("me1"):
+                        rh_ = _ME1.rung_hook(ctx, sd, pos, tr, k, lv_, h, c, i, ts, p, t, tf)      # caption-gap management_exits #1/3: best-case limit, SD time roll / body hold, the heavy T1
+                        if rh_ == "skip":
+                            fr = pos["fracs"]
+                            pos["k"] += 1
+                            continue
+                        if rh_ == "break":
+                            break
+                    if pos.get("me3") and _ME3.rung_pre(ctx, sd, pos, tr, k, lv_, i, p, t) == "reload":      # caption-gap T10-1550-pool-timing: from 15:50 the pool rung leaves a runner past the pool
+                        fr = pos["fracs"]
+                        lv_ = _ME1.lv(pos)
                     if sp_ is None and pos.get("tp3") and _TP3.speed_hold(pos, k, i, sd, p):    # the touch bar: the pool is pending until the next bar closes
                         break
                     last = (k == len(lv_) - 1 and not pos.get("runner")) or _TP2.close_here(pos, k, tr, t, tf, p, ctx, sd, i, pctx, psides, ppos)   # Ep04.3 po3_runner; caption-gap L12-prior-session-swing-htf-extreme: a proj_htf rung with an SMT after 11:00 closes the trade
+                    lh3_ = bool(not last and _ME3.lh_all(pos, t, p))   # caption-gap X11-last-hour-target-hit-done: from 15:00 any rung fill closes everything left (lh_target)
                     if last:
                         tr.final_hit = True                           # Ep04.13: every rung taken
-                    q = pos["left"] if last else min(pos["left"], max(p.lot, _lots(pos["n"] * fr[k], p.lot)))
-                    tr.exits.append((ts, sd.x(px_), q, f"t{k + 1}")); pos["left"] -= q
+                    q = pos["left"] if (last or lh3_) else min(pos["left"], max(p.lot, _lots(pos["n"] * fr[k], p.lot)))
+                    tr.exits.append((ts, sd.x(px_), q, "lh_target" if lh3_ else f"t{k + 1}")); pos["left"] -= q
                     if (p.wick_read == "exit" and pos["left"] and pos.get("level_kinds")
                             and k < len(pos["level_kinds"]) and pos["level_kinds"][k] in ("wick", "wick_ce")):
                         pos["wick_chk"] = (i, lv_[k] + p.exit_before_pts * p.es_pt)      # A23: read the next close
                     pos["k"] += 1
+                    if pos.get("me1"):
+                        _ME1.rung_taken(ctx, sd, pos, tr, k, lv_[k], i, p)           # caption-gap management_exits #1/3: the run-through watch, the reached level, the delivery-speed tag
+                        fr = pos["fracs"]
+                        lv_ = _ME1.lv(pos)
+                    if pos.get("me2"):
+                        _ME2.rung_taken(ctx, sd, pos, tr, k, lv_[k], i, p)           # caption-gap management_exits #2/3: the pool lock, the swing trail at an array, the PM runner, the NWOG quarter, the urgency runner
+                        fr = pos["fracs"]
+                    if pos.get("me3"):
+                        _ME3.rung_taken(ctx, sd, pos, tr, k, lv_[k], i, p)           # caption-gap management_exits #3/3: the last-hour early take, the reclaim runner's breakeven wait
                     if pos["left"] and k < len(pos.get("level_kinds") or ()) and pos["level_kinds"][k] == "speed":
                         _TP1.hit("speed_rung")           # caption-gap L10-A17-old-high-target-ladder: a speed-bump rung is a small partial only - no done flag, breakeven or trail
                         continue
@@ -5934,42 +7182,42 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
                         pos["t1_done"] = True
                         if p.be_on == "t1":
                             _MG.be_move(pos, p)                        # X4: + be_pad_pts / cost pad
-                    if p.ladder_trail == "prior" and k >= 1 and not pos.get("day_trade"):
-                        pos["stop"] = max(pos["stop"], lv_[k - 1] - p.trail_pad)
+                    if p.ladder_trail == "prior" and k >= 1 and not pos.get("day_trade") and _ME1.trail_ok(pos):
+                        pos["stop"] = max(pos["stop"], _ME2.capv(pos, lv_[k - 1] - p.trail_pad))
                     pos["away"] = lv_[k]
                 if (pos["t1_done"] and not pos.get("be_done") and p.be_on == "expansion"
                         and pos["last_partial_i"] < i and c > lv_[0]):
                     _MG.be_move(pos, p)                                       # breakeven after expansion
                     pos["be_done"] = True
             else:
-                if not pos["t1_done"] and h >= pos["t1"] + p.exit_fill_through * p.tick:
+                if not pos["t1_done"] and h >= pos["t1"] + p.exit_fill_through * p.tick + _ME1.rung_hit_off(p):      # (caption-gap E1-manual-touch-exits: exit_fill)
                     q = pos["left"] if pos["t2"] is None else max(p.lot, _lots(pos["left"] * p.partial, p.lot))
                     q = min(q, pos["left"])
-                    tr.exits.append((ts, sd.x(pos["t1"]), q, "t1")); pos["left"] -= q
+                    tr.exits.append((ts, sd.x(_ME1.rung_px(pos["t1"], p)), q, "t1")); pos["left"] -= q
                     pos["t1_done"] = True
                     if p.be_on != "off":
                         _MG.be_move(pos, p)
-                if pos["left"] and pos["t2"] is not None and pos["t1_done"] and h >= pos["t2"] + p.exit_fill_through * p.tick:
-                    tr.exits.append((ts, sd.x(pos["t2"]), pos["left"], "t2")); pos["left"] = 0
+                if pos["left"] and pos["t2"] is not None and pos["t1_done"] and h >= pos["t2"] + p.exit_fill_through * p.tick + _ME1.rung_hit_off(p):
+                    tr.exits.append((ts, sd.x(_ME1.rung_px(pos["t2"], p)), pos["left"], "t2")); pos["left"] = 0
             if (pos["left"] and p.mgmt in ("ladder", "unit") and p.ladder_trail == "hit" and pos.get("away") is not None
-                    and not pos.get("day_trade")
+                    and not pos.get("day_trade") and _ME1.trail_ok(pos)
                     and c >= pos["away"] + p.away_pts * p.es_pt):
-                pos["stop"] = max(pos["stop"], pos["away"] - p.trail_pad)   # price left the array
+                pos["stop"] = max(pos["stop"], _ME2.capv(pos, pos["away"] - p.trail_pad))   # price left the array
                 pos["away"] = None
             if pos["left"] and p.ep07_body_exit and l < pos["body_low"]:
                 px = min(o, pos["body_low"])           # traded below the swing low's lowest body
                 tr.exits.append((ts, sd.x(px), pos["left"], "body_low")); pos["left"] = 0
             if pos["left"] and pos.get("be_at") is not None and h >= pos["be_at"]:
                 _MG.be_move(pos, p)                                       # M12.3 cc_1h_ob: BE after 2R
-            if pos["left"] and p.ep07_trail and not pos.get("trailed") and not pos.get("day_trade") and not (pos.get("tp1") or {}).get("eve_bnb") and h > pos["swing_body"]:
+            if pos["left"] and p.ep07_trail and not pos.get("trailed") and not pos.get("day_trade") and _ME1.trail_ok(pos) and not (pos.get("tp1") or {}).get("eve_bnb") and h > pos["swing_body"]:
                 pos["stop"] = max(pos["stop"], pos["retr_low"] - p.trail_pad)
                 pos["trailed"] = True
-            if (pos["left"] and (p.ce_hold or pos.get("ce_hold")) and i > pos["fill_i"] and c < pos["fvg_ce"]
+            if (pos["left"] and (p.ce_hold or pos.get("ce_hold")) and i > pos["fill_i"] and p.ce_exit == "close" and c < pos["fvg_ce"]
                     and not pos["t1_done"]):
                 tr.exits.append((ts, sd.x(c), pos["left"], "ce_close")); pos["left"] = 0
             if (pos["left"] and pos.get("bz_mt") is not None and i > pos["fill_i"]
-                    and (not pos["t1_done"] or p.breaker_mt_exit_after_t1) and c < pos["bz_mt"]):
-                tr.exits.append((ts, sd.x(c), pos["left"], "breaker_mt")); pos["left"] = 0   # #6 (d)
+                    and (not pos["t1_done"] or p.breaker_mt_exit_after_t1) and (bx_ := _ME1.mt_exit_px(p, pos, o, l, c)) is not None):      # (caption-gap A13-breaker-mt-trade-test: breaker_mt_test)
+                tr.exits.append((ts, sd.x(bx_), pos["left"], "breaker_mt")); pos["left"] = 0   # #6 (d)
             if pos["left"] and pos.get("lvx") and i > pos["fill_i"]:
                 for nm_, (lvl_, pre_t1) in pos["lvx"].items():     # levels_detectors exits: A5 q_close,
                     if (not pre_t1 or not pos["t1_done"]) and c < lvl_:   # Ep01.5 breakaway_ce, L10
@@ -5998,6 +7246,10 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
                 tr.exits.append((ts, sd.x(c), pos["left"], "htf_heavy")); pos["left"] = 0   # #7 Ep02 30m
             if pos["left"] and (p.smt_bank or p.smt_bank_against_frac or p.adr_early or p.wick_read != "off" or p.trail_breakaway):
                 _TP.manage(ctx, sd, pos, tr, i, ts, p, pctx, psides, ppos)      # X3g / L16 / A23 / A6 partials
+            if pos["left"] and _CG4.active(p):
+                _CG4.manage(ctx, sd, pos, tr, i, ts, p)                          # DXY intraday rules items 2, 7, 8 (exit), 9, 10
+            if pos["left"] and _CG1.partial_active(ctx, p):
+                _CG1.smt_partial(ctx, sd, pos, tr, i, ts, p)                    # coverage gap 3d: the SMT partials with YM / NQ (smt_bank is skipped while this is on)
             if pos["left"] and p.second_break_partial:
                 _SM2.second_break_partial(ctx, sd, pos, tr, ts, i, p)            # caption-gap M12-second-takeout-turtle-soup: a failed shallow second break of a swept pool = a partial
             if pos["left"] and pos.get("sm3"):
@@ -6016,21 +7268,38 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
                 _TP2.manage(ctx, sd, pos, tr, i, p)                              # caption-gap targets_partials #2/4: the lingering tag, the entry-low projection rung
             if pos["left"] and pos.get("tp4"):
                 _TP4.manage(ctx, sd, pos, tr, i, ts, p)                          # caption-gap targets_partials #4/4: the runner stop, the strength read of OB1, the TGIF 066 roll / cover
+            if pos["left"] and pos.get("me1"):
+                _ME1.manage(ctx, sd, pos, tr, i, ts, p)                          # caption-gap management_exits #1/3: breakeven modes, stop locks, BPR / VI / IFVG / IOF exits, holds and tags
+            if pos["left"] and pos.get("me2"):
+                _ME2.manage(ctx, sd, pos, tr, i, ts, p, pctx, psides, ppos)       # caption-gap management_exits #2/3: the exits, partials and stop moves of the 34 trailing / partial specs
+                if pos["left"] and p.chop_close:
+                    _ME2.chop_close(pos, tr, sd, ts, c, chop, p, pos["fill_i"])   # caption-gap X9-lethargic-or-choppy-trade: the intraday chop turned on while the position was open
+            if pos["left"] and pos.get("me3"):
+                _ME3.manage(ctx, sd, pos, tr, i, ts, p, state, done, trades)      # caption-gap management_exits #3/3: the exits, partials and stop moves of the 33 specs
             if pos["left"]:
                 pos["best"] = max(pos["best"], h)
-                _MG.exits(ctx, sd, pos, tr, i, ts, p, state)       # management_exits: X6-X12, X9 time stops, D18, Ep07.5
+                _MG.exits(ctx, sd, pos, tr, i, ts, _ME3.eff_p(pos, p), state)       # management_exits: X6-X12, X9 time stops, D18, Ep07.5 (caption-gap new-laggard-slow-delivery: the laggard's longer windows)
                 if pos["left"] and not (pos.get("tp1") or {}).get("eve_bnb"):        # (caption-gap N4-eve-of-high-impact: the eve scalp keeps its initial stop - no trailing)
                     _MG.be_modes(sd, pos, tr, i, p)                # D14 / Ep03.15 after_mss / stall / pool breakeven
                     _MG.trail_extra(sd, pos, i, p)                 # Ep03.10 first-FVG and Ep03.20 measuring-gap trails
-                    if p.bpr2_trail or p.wick_bias_line:
+                    if (p.bpr2_trail or p.wick_bias_line) and _ME1.trail_ok(pos):      # (caption-gap stop locks: no BPR / wick-line stop raise inside a blocked or locked phase)
                         _LD.manage(ctx, sd, pos, tr, i, p)         # caption-gap A11 bpr2_trail / A23 wick_bias_line
-            if (pos["left"] and tr.session in ("PRE7", "PRE8", "LON") and p.pre_flat_0830 and news(day) == "0830"
+            if (pos["left"] and tr.session in ("PRE7", "PRE8", "LON") and _ME1.flat_0830(day, p) and not (p.pre_0700_hard_days and tr.session == "PRE7" and _NCT.hard_day(day))     # (caption-gap new-premarket-difficult-days: a PRE7 position on a hard day is held through the release)
+                         # (caption-gap N5-hold-through-0830: pre_flat_0830 unless the experienced hold_through_0830)
                     and t + tf >= 510):
                 tr.exits.append((ts, sd.x(c), pos["left"], "pre_0830")); pos["left"] = 0     # N4: no position into the release
             if pos["left"] and tr.session == "LUNCH" and t + tf >= p.lunch_exit:
                 tr.exits.append((ts, sd.x(c), pos["left"], "lunch_exit")); pos["left"] = 0   # T8: never held into the PM
+            if pos["left"] and p.event_eve_noon:
+                _NCT.event_eve_noon(ctx, sd, pos, tr, i, ts, p, day, int(t), tf, float(c))     # caption-gap X10-pre-nfp-noon-exit (050 ~00:52:31): the event-eve noon half-close
+            if pos["left"] and p.lunch_trail_guard and t >= 710:
+                _NCT.set_guard(ctx, p, pos, tr, sd, i)                 # caption-gap T8-lunch-raid-target: the AM trade's trail may not sit just beyond the lunch pool
             am_x_ = (min(p.am_exit, p.nfp_flat_by) if p.am_exit else p.nfp_flat_by) if (p.nfp_flat_by and "jobs" in tags) else p.am_exit     # caption-gap N1-nfp-no-htf-hold [our interpretation]: flat by nfp_flat_by on a jobs day
-            if pos["left"] and tr.session not in ("PM", "LUNCH") and am_x_ and t + tf >= am_x_:
+            if p.adr_met_runner and pos["left"] and am_x_ and tr.session not in ("PM", "LUNCH"):
+                am_x_ = _DWC2.am_exit_for(ctx, sd, pos, tr, i, ts, p, am_x_, float(c))      # caption-gap L16-adr-contraction-runner (cc09_008 ~00:47:45): ADR5 covered by 09:30 - the runner share leaves at adr_runner_until
+            if (pos["left"] and tr.session not in ("PM", "LUNCH") and am_x_ and t + tf >= am_x_
+                    and not (p.no_lunch_retrace_hold and _ME1.am_exit_hold(ctx, sd, pos, tr, i, ts, p, am_x_, ev_flat=bool(p.nfp_flat_by and "jobs" in tags)))      # (caption-gap T9-strong-am-no-lunch-retrace: a held AM position skips the close)
+                    and not (_ME3.am_on(p) and _ME3.am_skip(ctx, sd, pos, tr, i, ts, p, am_x_))):      # (caption-gap management_exits #3/3: day mode, the 85 % runner, the explosive-day runner, the trend-day hold)
                 # Ep 03 / owner #8: CLOSE (not tighten) all remaining AM-family units at the close
                 # of the bar ending 12:00; "tighten" is a test-only switch [our interpretation]
                 if p.am_exit_mode == "close":
@@ -6042,12 +7311,18 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
                         tr.exits.append((ts, sd.x(c), pos["left"], "am_exit")); pos["left"] = 0
                     else:
                         _MG.raise_stop(pos, new)               # X5c: a day trade keeps its stop
-            if pos["left"] and tr.session == "PM" and p.pm_done_by and pos["t1_done"] and t + tf >= p.pm_done_by and not _SM7.held(pos) and not (pos.get("tp3") or {}).get("hold_obj"):
+            if pos["left"] and tr.session == "PM" and p.pm_done_by and pos["t1_done"] and t + tf >= p.pm_done_by and not _SM7.held(pos) and not (pos.get("tp3") or {}).get("hold_obj") and not (pos.get("me1") or {}).get("lunch_ext"):      # (caption-gap T9-strong-am-no-lunch-retrace: a PM entry after the lunch-high break keeps the last-hour window)
                 tr.exits.append((ts, sd.x(c), pos["left"], "pm_done")); pos["left"] = 0
             if pos["left"] and ff and pos["fill_t"] < ff and t + tf >= ff:
                 tr.exits.append((ts, sd.x(c), pos["left"], "fomc_flat")); pos["left"] = 0   # N3.2: never hold into the release
             if pos["left"] and _DW.day_exit(ctx, p, tr.session, t + tf):
                 tr.exits.append((ts, sd.x(c), pos["left"], "consol_out")); pos["left"] = 0   # N8.3: consolidation-day AM out by 11:00
+            if pos["left"] and p.adr_close_runner:
+                _DWC2.adr_close_exit(ctx, sd, pos, tr, i, ts, p)         # caption-gap LLT3-adr-fib-close-zone (cc09_006 ~00:26:59): the runner leaves at H - 0.20 x ADR5 after the turn
+            if pos["left"] and p.fri_trail_from:
+                _DWC2.fri_trail(ctx, sd, pos, tr, i, p)                  # caption-gap X5-friday-tight-trail (103 ~00:30:33): the Friday stop ratchets under each new pivot low
+            if pos["left"] and p.noon_rev_flat:
+                _DWC3.noon_rev_exit(ctx, sd, pos, tr, i, ts, p, float(c))   # caption-gap T8-lunch-three-behaviours-reversal (059 ~00:15:28): the lunch reversal flattens the AM-direction position
             if pos["left"] and t + tf >= flat:
                 tr.exits.append((ts, sd.x(c), pos["left"], "eod")); pos["left"] = 0
             if pos["left"] and p.daily_loss_pct > 0 and _ES3.daily_loss_hit(ctx, state, pos, tr, sd, i, ts, p):
@@ -6062,7 +7337,7 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
                 lost_side = _after_close(pos, trades, p, done, state, i=i, ctx=ctx) or lost_side
                 pos = None
             else:                                      # new FVG after the fill: trail / add
-                if p.htf_resist_live and ctx.conf is not None and p.htf_resist_cap and _TP.resist_cfg(p)[0]:
+                if p.htf_resist_live and ctx.conf is not None and p.htf_resist_cap and _TP.resist_cfg(p)[0] and not pos.get("levels_frozen"):
                     _resist_live(ctx, sd, pos, i, p)
                 new = [g for g in sd.gaps if g.i == i and g.i - 2 > pos["fill_i"]]
                 if p.ob_grade_mult != (1.0, 1.0) and (pos.get("es2") or {}).get("ob_mt") is not None:
@@ -6071,7 +7346,7 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
                     _ES2.far_raise_update(sd, pos, i, p)                # caption-gap E2-far-edge-fvg-over-breaker (018 ~00:00:09): the short-term high broke - the stop rises to the breaker bottom (under its MT)
                 if p.add_day_mode == "trend_day":
                     _ES2.trend_day_update(ctx, sd, pos, i, p)           # caption-gap E12-trend-day-adds (038 ~1:15:27): pos["td_ok"] / ["td_block"]
-                if p.trail_wick_ce and not pos.get("day_trade"):
+                if p.trail_wick_ce and not pos.get("day_trade") and _ME1.trail_ok(pos):
                     _ES3.trail_wick(sd, pos, i, p)                      # caption-gap E6-wick-ce-stop (022 ~01:14:11): the managed variant - each new defending wick raises the stop
                 pos["dl_room"] = _ES3.dl_room(ctx, state, p, pos, tr, sd, i, ts) if p.daily_loss_pct > 0 else None     # caption-gap E11-funded-account-caps: an add's risk stays inside the day's loss limit
                 can_add0 = (p.adds and pos["add"] is None and not pos.get("no_adds")
@@ -6095,15 +7370,15 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
                     ov_ = _ES1.ob_in_vi_add(sd, pos, i, p)           # caption-gap A5-ob-in-vi-over-newer-fvg (009 ~12:07): the OB that traded into a VI is the add, not the newer small FVG
                 if new:
                     g = new[-1]
-                    if not pos.get("day_trade") and _LD3.trail_ok(sd, pos, g, i, p) and (    # X5c: a day trade keeps its initial stop (A6: never behind a common gap)
+                    if not pos.get("day_trade") and _ME1.trail_ok(pos) and _LD3.trail_ok(sd, pos, g, i, p) and (    # X5c: a day trade keeps its initial stop (A6: never behind a common gap)
                             p.trail or pos.get("trail_now") or (p.mgmt in ("ladder", "unit") and p.ladder_trail == "fvg" and pos["t1_done"]
                                         and pos["k"] >= p.trail_after            # Ep03.20: after N rounds of partials
                                         and g.i - 2 > pos["last_partial_i"])):   # formed since the partial
-                        ref_ = (g.bottom if p.trail_ref == "gap" else
+                        ref_ = (g.bottom if (p.trail_ref == "gap" and not (pos.get("me1") or {}).get("trail_body")) else
                                 float(min(min(sd.o[k_], sd.c[k_]) for k_ in range(g.i - 2, g.i + 1))))   # Ep01.20 body
                         if ref_ - p.trail_pad > pos["stop"]:
                             pos["trail_ref"] = (float(g.bottom), float(g.top), int(g.i))      # caption-gap X13-reentry-after-trail-stop-in-profit: the structure the stop was trailed under (recorded only when the stop rose)
-                        pos["stop"] = max(pos["stop"], ref_ - p.trail_pad)
+                        pos["stop"] = max(pos["stop"], _ME2.capv(pos, ref_ - p.trail_pad))      # (caption-gap new-small-fvg-last-line: a stop_cap refuses the level)
                     apx = _EN.add_px(g, p)                         # E12 add_points
                     if ov_ is not None and can_add and _SM.add_ok(sd, pos, ov_[0], i, p, form=ov_[2]):
                         _arm_add(pos, tr, ov_[0], i, p, ctx.equity, floor=ov_[1])
@@ -6167,11 +7442,13 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
         if pending is not None and _MG.blocked_now(state, pending["session"]):
             pending = None                           # management_exits: the session / day was stopped meanwhile
         if (pending is not None and pending["session"] not in ("PM", "LUNCH") and p.am_exit
-                and t + tf >= p.am_exit):
+                and t + tf >= p.am_exit and not _ME3.noon_exempt(pending, p)):
             pending = None                           # #8 guard: no AM-family fills into 12:00
+        if pending is not None and p.fvg_full_fill_void and _ME1.void_pending(pending, pending["side"], i):
+            pending = None                           # caption-gap X9-entry-fvg-immediate-rejection: a print through the entry FVG's far edge voids the resting order
         if pending is not None:
             sd = pending["side"]
-            cut = {"AM": am_hi, "PM": p.pm[1], "PRE7": 510, "PRE8": 510 if (p.am_from_0830 or (p.pre_flat_0830 and news(day) == "0830")) else 570, "PRE9": 570,
+            cut = {"AM": _lc_retry_end(ctx, p, am_hi), "PM": p.pm[1], "PRE7": 510, "PRE8": _ME1.pre8_cut(day, p), "PRE9": 570,
                    "NEWS": 570, "LON": 300, "LUNCH": p.lunch_win[1], "PO3R": p.am_exit or 720}[pending["session"]]
             if pending.get("done_key", "").startswith("SB_"):
                 cut = p.sb_windows[0][1] if pending["session"] == "AM" else p.sb_windows[1][1]
@@ -6181,11 +7458,14 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
                 cut = int(pending["cut_at"])
             if pending.get("cut"):                      # setups_models: M5 / M5.1 15:45
                 cut = min(cut, pending["cut"])
+            c0825_ = _ME1.entry_cut_0825(day, p, pending["session"])      # caption-gap N5-hold-through-0830: no new entries 08:25-08:30 on a release day
+            if c0825_ is not None:
+                cut = min(cut, c0825_)
             if p.ote_reanchor and (pending.get("es1") or {}).get("ote_leg") and i - 1 > pending["i"]:
                 np_ = _ES1.ote_reprice(sd, pending, i - 1, p)       # caption-gap M13-reanchor-parent: a new swing high above H (no trade under L) moves the band
                 if np_ is not None:
                     pending = np_
-            pending = _ES2.convert_pending(pending, sd, i)           # caption-gap E1-market-on-touch / E5-breakaway-gap-chase: a touched / N-bar-old order becomes a market order at this bar's open
+            pending = _ES2.convert_pending(pending, sd, i, p)           # caption-gap E1-market-on-touch / E5-breakaway-gap-chase: a touched / N-bar-old order becomes a market order at this bar's open
             ob_pre = pending.get("ob_pre", False)
             mkt = pending.get("market") or pending.get("stop_entry")
             if pending.get("es2_dead") or t >= cut or (i - max(pending["i"], pending.get("anchor_i", -1)) > max(1, p.pending_minutes // tf) and not pending.get("no_expire")):
@@ -6226,7 +7506,7 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
                 pending = None                       # ran to target without us (D11 run_cancel loosens it)
             elif p.sb_only and t < sb_a:
                 pass                                 # armed before the window: wait for it
-            elif (not ob_pre and not pending.get("no_leg_wait") and p.leg_pd and p.leg_pd_at == "fill" and pending["entry"] >
+            elif (not ob_pre and not pending.get("no_leg_wait") and p.leg_pd and p.leg_pd_at == "fill" and not (p.swing_ignore_eq and _BH4E.leg_pd_exempt(ctx, sd, pending["entry"], i, p)) and pending["entry"] >
                   (_ES1.pd_line(ctx, sd, p, pending, i) if (_ES1.pd_active(p) or pending.get("pd_top") is not None) else
                    pending.get("leg_lo", pending["ext"]) + p.leg_pd * ((pending["leg_hi0"] if pending.get("no_new_extreme") else
                                                 sd.h[pending["ext_i"]:i].max()) - pending.get("leg_lo", pending["ext"])))):
@@ -6234,6 +7514,12 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
             elif p.daily_loss_pct > 0 and pos is None and _ES3.dl_blocks_order(pending, ctx, state, p):
                 pending = None                       # caption-gap E11-funded-account-caps: the closed losses of the day + this order's risk would reach the day's loss limit
                 _f("x_daily_loss")
+            elif pending.get("mtf_gap") is not None and i - 1 > pending["i"] and _ES1.mtf_pending_dead(ctx, sd, pending, i - 1, p):
+                pending = None                       # review fix A5-multitf-hold-test (064 ~1:32:01): two or more 1-4m closes inside the 5m entry gap while the limit rests cancel it
+            elif (pos is None and p.fill_stop_guard and _NC.fill_ok(pending, t, tf) and _fill_at(sd, pending, i) is not None
+                  and _fill_at(sd, pending, i) <= pending["stop"] + 1e-12):
+                pending = None                       # stop-side guard (2026-11-17, PR #95 finding): the fill price is at or beyond the order's stop (the market had already traded
+                _f("x_fill_past_stop")               # through the stop when the limit filled) - not a trade; without it the "stop" is hit at once at a profit
             elif (pos is None and _NC.fill_ok(pending, t, tf) and _fill_at(sd, pending, i) is not None
                   and _retrace_ok(sd, pending, i, p)):
                 o = pending
@@ -6287,12 +7573,20 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
                     _TP3.on_fill(ctx, sd, pos, tr, o, i, p)               # caption-gap targets_partials #3/4: the pay_first speed exception
                 if o.get("tp4"):
                     _TP4.on_fill(ctx, sd, pos, tr, o, i, p, fill)         # caption-gap targets_partials #4/4: the runner stop, OB1, the TGIF 066 levels, the trail from the fill
+                if o.get("me1") or _ME1.any_on(p):
+                    _ME1.on_fill(ctx, sd, pos, tr, o, i, p, fill)         # caption-gap management_exits #1/3: the breakeven / lock / hold state, the best-case limit, the BPR / IFVG exits
+                if o.get("me2") or _ME2.any_on(p):
+                    _ME2.on_fill(ctx, sd, pos, tr, o, i, p, fill)         # caption-gap management_exits #2/3: the trail / partial / exit state of the 34 specs
+                if o.get("me3") or _ME3.any_on(p):
+                    _ME3.on_fill(ctx, sd, pos, tr, o, i, p, fill, state, done)       # caption-gap management_exits #3/3: the implied range, the laggard, the scalp rung, the recovery state
                 if o.get("es2"):
                     _ES2.on_fill(ctx, sd, pos, tr, o, i, p, fill)      # caption-gap entries_stops_sizing #2/3: the OB grade, the FVG-then-OB add, the zone-ladder add base
                 _SM7.fill_note(state, o)                              # caption-gap setups_models #7/7: the re-entry / reversal context is no longer pending
                 if p.mss_on_side == "tag" and _SM.on_side_since(sd, o, i):   # A19.4
                     tr.lv_tags = "|".join(x for x in (tr.lv_tags, "on_side") if x)
                 done[o.get("done_key", o["session"])] = True
+                if p.one_am_trade_mode == "sb_only" and o["session"] == "AM":
+                    done["AM"] = done["SB_AM"] = True        # caption-gap X15-one-am-trade-is-sb-priority: after any AM fill the AM is done
                 lk = ctx.lock.get("LH" if o.get("done_key") == "LH" and "LH" in ctx.lock else o["session"])
                 if lk is not None:
                     lk["traded"] = True
@@ -6309,6 +7603,10 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
                     tr.exits.append((ts, sd.x(o["body_low"]), pos["left"], "body_low")); pos["left"] = 0
                     lost_side = _after_close(pos, trades, p, done, state, i=i, ctx=ctx) or lost_side
                     pos = None
+                elif p.fvg_full_fill_void and (vx_ := _ME1.void_fill_bar(pos, sd, i, fill)) is not None:
+                    tr.exits.append((ts, sd.x(vx_), pos["left"], "fvg_void")); pos["left"] = 0     # caption-gap X9-entry-fvg-immediate-rejection: the fill bar traded on through the far edge
+                    lost_side = _after_close(pos, trades, p, done, state, i=i, ctx=ctx) or lost_side
+                    pos = None
                 elif (pos["bz_mt"] is not None and sd.c[i] < pos["bz_mt"]
                       and not sd.h[i] >= pos["t1"]):  # #6 (c): filled, then closed below the MT
                     tr.exits.append((ts, sd.x(sd.c[i]), pos["left"], "breaker_mt")); pos["left"] = 0
@@ -6318,14 +7616,14 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
                     and sd.c[i] < pending["bz_mt"]):
                 pending = None                       # #6 (c): bar i closed below the breaker MT
         # --- 3. setup detection on the closed bar
-        if p.sloppy_tests:
+        if p.sloppy_tests or p.chop_wait_bars:
             chop.update(i)
         if (p.nfp_release_fvg or p.post_news_continuation or p.release_ob_entry) and pending is None and pos is None:
             o_x = _SM2.release_setups(ctx, sides, i, p, state, pos, pending, _risk_mult(state, "NEWS", p), done)     # caption-gap N1 / N5: the release setups (bypass the news windows for themselves)
             if o_x is not None:
                 pending = o_x
         if lock_t:
-            pending = _lock_step(ctx, p, lock_t, i, t, bias_by_cut, done, spent, all_locks, pending)
+            pending = _lock_step(ctx, p, lock_t, i, t, bias_by_cut, done, spent, all_locks, pending, state)
         if _SM4.any_special4(p) and pending is None and pos is None:
             o_x = _SM4.special4(ctx, sides, i, p, state, pos, pending, _risk_mult(state, "AM", p), done)     # caption-gap setups_models #4/7: the 00:00 resting PO3 order, the lunch-macro NWOG long (outside the session windows)
             if o_x is not None:
@@ -6338,6 +7636,12 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
             o_x = _SM7.special7(ctx, sides, i, p, state, pos, pending, _risk_mult(state, "AM", p), done)     # caption-gap setups_models #7/7: the London-close scalp, the 10:50 macro, the lunch macro, the NY expansion turtle soup
             if o_x is not None:
                 pending = o_x
+        if _NCT.any_special(p) and pending is None and pos is None:
+            o_x = _NCT.special(ctx, sides, i, p, state, pos, pending, _risk_mult(state, "AM", p), done)     # caption-gap news_calendar_times#1/1: the post-news fade (08:30-09:30) and the pre-open buy (08:00-09:00)
+            if o_x is not None:
+                pending = o_x
+        if state.get("flip_req") and pending is None and pos is None:
+            pending = _ME3.flip_order(ctx, state, i, p, 1.0) or pending       # caption-gap X8-offside-flip: the market reversal at the next open (it overrides the no-reversal lock once)
         if p.probe_mult > 0 and want is not None and pending is None and pos is None and am_lo <= t < am_hi and not _MG.blocked_now(state, "AM"):
             o_x = _ES3.probe_order(ctx, sides, i, p, state, trades, done, _BD.want_at(ctx, p, "AM", i), ctx.lock.get("AM"))     # caption-gap new-probe-position (026 ~00:16:16): a small market probe on an indecisive session
             if o_x is not None:
@@ -6348,14 +7652,16 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
                 session, w0, wa, wb = name, a_, a_, b_
                 break
         if session is None:
-            if am_lo <= t < am_hi:
-                session, w0, wa, wb = "AM", am_start, am_lo, am_hi
+            am_hi_ = _lc_retry_end(ctx, p, am_hi)        # OA1029 Q23: a live London-close retry slot keeps the AM open to 12:00
+            if am_lo <= t < am_hi_:
+                session, w0, wa, wb = "AM", am_start, am_lo, am_hi_
             elif p.lunch and p.lunch_win[0] <= t < p.lunch_win[1]:
                 session, w0, wa, wb = "LUNCH", p.lunch_win[0], p.lunch_win[0], p.lunch_win[1]    # T8
             elif p.lunch_htf_program and p.lunch_macro_win[0] <= t < p.lunch_macro_win[1]:
                 session, w0, wa, wb = "LUNCH", p.lunch_macro_win[0], p.lunch_macro_win[0], p.lunch_macro_win[1]    # caption-gap T7-lunch-macro-htf-program: the normal model inside the lunch macro (the bias-against short after the REH raid)
-            elif p.pm[0] <= t < p.pm[1]:
-                session, w0, wa, wb = "PM", p.pm[0], p.pm[0], p.pm[1]
+            elif state.get("pm0", p.pm[0]) <= t < p.pm[1]:
+                pm0_ = state.get("pm0", p.pm[0])               # (caption-gap T8-lunch-length-am-speed: lunch_by_speed moves the PM start)
+                session, w0, wa, wb = "PM", pm0_, pm0_, p.pm[1]
             else:
                 continue
         ctx.cur_session = session
@@ -6378,6 +7684,12 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
         if why_ is not None:                                  # N3.2 / N5.4 / T8 / T9 per-bar gates
             _f(why_)
             continue
+        why_, cx_ = _NCT.gate2(ctx, p, day, session, int(t), i, wb, trades, done, state, pos, pending)     # caption-gap news_calendar_times#1/1 per-bar gates
+        if cx_ and pending is not None and pending.get("session") == session:
+            pending = None                                    # (an order armed earlier does not fill into a rule that has switched on since)
+        if why_ is not None:
+            _f(why_)
+            continue
         jb_side, jb_wait = _NC.judas_gate(ctx, p, day, drv, i, t)    # M9 / M9.1 / M9.2
         if jb_wait:
             _f("x_news_judas_wait")
@@ -6395,7 +7707,9 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
             done_key = "LH"
             done.setdefault("LH", False)
         skip_main = (t < w0 or done[done_key] or pos is not None
-                     or (wl is not None and _DW.budget_full(ctx, ts, trades, state["ext"])))   # D19 / X15 week budget, all engines
+                     or (wl is not None and _DW.budget_full(ctx, ts, trades, state["ext"]))     # D19 / X15 week budget, all engines
+                     or (p.one_am_trade_mode == "sb_only" and session == "AM"
+                         and not (p.sb_setup and _in_sb(t, p))))     # caption-gap X15-one-am-trade-is-sb-priority (047 ~00:08:02): limited to one AM trade, only the Silver Bullet is eligible in the AM
         if _MG.blocked_now(state, session):
             continue                                  # X7c / X12 / X13a / X14b / X14d: the session or the day is stopped
         if (session == "PM" and p.pm_consol_exit and t >= p.pm_consol_exit and pos is None
@@ -6405,17 +7719,25 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
                and not done.get("PMR"))
         if skip_main and not pmr:
             continue
-        if (p.day_filter and blocked(day, session, p, t)) or (p.skip_news and news(day) != "none"):
-            continue
+        if _DWC3.session_veto(ctx, p, day, session, int(t), blocked, news) is not None:
+            continue                                  # caption-gap OT-filters-before-bias: the explicit veto order (blocked() then skip_news), before any bias is read
         why_ = _DW.gate(ctx, p, session, i, t, trades)        # day_week_context: the day / week rules (N7-N10, X10d, X15d ...)
         if why_ is not None:
             _f(why_)
             pending = None                            # an order armed earlier does not fill into a day / week rule that has
             continue                                  # switched on since (the Silver Bullet drops its order the same way)
+        if pending is not None and (p.dxy_states != "off" or p.dxy_session_gate != "off" or p.dxy_eq_gate != "off" or p.dxy_range_trigger != "off"):
+            why_ = _CG3.order_ok(ctx, pending["side"], {"entry": pending["entry"], "lv_tags": ""}, session, i, p)       # DXY intraday gates: an order armed earlier does not fill into one that has switched on since
+            if why_ is not None:
+                _f(why_)
+                pending = None
         sl_now = set(sl_day if session == "PM" else sl_all_day)
+        if ctx.inside_zone is not None:
+            sl_now = _BH2E.sloppy_release(ctx, p, sl_now, i)       # caption-gap B17-inside-daily-range-no-trade: from the first bar beyond the FVG's high / low, that side only
         if chop.on:
             sl_now.add("chop")
         if p.sloppy_mode == "stand_aside" and sl_now:
+            _DWC3.log_veto(ctx, day, session, "sloppy:" + "|".join(sorted(sl_now)))     # caption-gap OT-filters-before-bias: the sloppy stand-aside is a logged veto too
             continue                                  # #10: no new entries while sloppy
         ctx.cur_sloppy = "|".join(sorted(sl_now))
         if pmr:                                       # setups_models M6: after the objective
@@ -6439,8 +7761,8 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
         if lk is not None and lk["delivered"]:
             org_ok_ = lh_slot and p.lh_org_fill and _SM4.lh_org_open(ctx, i, p)      # caption-gap M5-lasthour-reversal-into-org: the last hour may still trade toward an unfilled ORG
             org_ok_ = bool(org_ok_ or (lh_slot and _SM7.lh_after_open(ctx, i, p)))   # caption-gap T7-lasthour-after-target: ... or the reversal after a noon-delivered objective
-            if not org_ok_ and not flip_ and not (lh_slot and p.lh_no_lock and not _SM.lh_on(p, "lh_htf_done_skip") and not p.pm_last_hour_model):
-                continue                              # #9: the session's draw delivered - done
+            if not org_ok_ and not flip_ and not lk.get("ct_open") and not (lh_slot and p.lh_no_lock and not _SM.lh_on(p, "lh_htf_done_skip") and not p.pm_last_hour_model):
+                continue                              # #9: the session's draw delivered - done (caption-gap BH-B3-counter-bias-modes: allow_counter_trend reopens it for the counter-bias trade)
             lk = None                                 # lh_no_lock (the first build, a switch): the LH
                                                       # slot trades on without a locked draw
         if p.ipda_eq_day == "skip":                   # B21: range day until the first release
@@ -6459,13 +7781,15 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
         for sd in sides:
             sname = "long" if sd.sign > 0 else "short"
             if (not p.reverse_after_loss and lost_side is not None and sname != lost_side
-                    and (not p.lost_side_session or state.get("lost_fam") == _MG.fam(session))
+                    and (not (p.lost_side_session or p.lost_side_scope == "session") or _ME3.lost_side_holds(state, session, t, p))      # (caption-gap X13-am-fail-no-reverse-pm-reset: lost_side_scope "session" lapses at pm_reset_t)
                     and not state["only_side"].get(session)):
                 continue                              # no reversals after a loss (X13a: lost_side_session = this session only;
                                                       # reverse_in_session is the one reversal the lock lets through)
             os_ = state["only_side"].get(session)
             if os_ and sd.sign != os_:
                 continue                              # X13a reverse_in_session: the opposite side only
+            if p.london_reposition and session == "AM" and state["ext"] and _MG.london_rep_side(state["ext"], ts, want, p) not in (0, sd.sign):
+                continue                              # caption-gap T3-london-then-ny-reposition (cc12_004 ~00:07:52): after a failed London SB the AM repositions in the HTF direction only
             rc_ = state["re_ctx"].get(session)
             if rc_ is not None and rc_.get("pending") and p.reentry_gate and sname != rc_["side"]:
                 continue                              # X13b: a re-entry is the same direction only
@@ -6473,6 +7797,7 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
             if r7_ is not None and r7_.get("pending") and r7_["kind"] in ("win", "trail_win", "ts_re") and sname != r7_["side"]:
                 continue                              # caption-gap X14 / X13 re-entries (setups_models #7/7): the same direction only
             ctx.re7, ctx.re_ctx_now, ctx.pend_now = r7_, rc_, pending
+            ctx.re3_now = state["re3"].get(session)          # caption-gap management_exits #3/3: the OTE-failure turtle soup / breakaway re-entry context
             ctx.pb_flip = state.get("pb_flip", {}).get(session)          # caption-gap A16-propulsion-block-full: the failed propulsion block (an entry array of the flipped side)
             if p.weekly_bias and ctx.wbias == -sd.sign:
                 continue
@@ -6480,6 +7805,9 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
             if flip_ and state["only_side"].get(session) == sd.sign:
                 w_ = sd.sign                                  # caption-gap M1-one-segment: the flipped leg trades its own side (the bias read the first leg)
             counter_, curve_ = False, ""
+            ct_ = _BH1E.counter_kind(ctx, sd, i, p, w_ if want is not None else 0, session) if p.allow_counter_trend else ""      # caption-gap BH-B3-counter-bias-modes (095 ~11:56): the counter-bias trade after the delivered draw
+            if not ct_ and p.counter_range_extreme and want is not None:
+                ct_ = _BH3E.counter_kind(ctx, sd, i, p, w_, session)             # caption-gap B3-countertrend-from-range-extreme (bias_htf#3/7): the counter-trend day trade at a 20-day range extreme
             if want is not None:
                 if w_ and w_ != sd.sign:
                     if p.stoprun_rearm:
@@ -6488,12 +7816,16 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
                         curve_ = _SM6.counter_kind(ctx, sd, i, p, w_) if (p.curve_short or p.pmh_contrarian) else ""     # caption-gap M1-short-sell-side-of-buy-curve / M12-contrarian-pmh (setups_models #6/7)
                         if not curve_ and (p.m0950_branch in ("rev", "both") or p.allow_opposite_after_target in ("lod", "both")):
                             curve_ = _SM7.counter_kind7(ctx, sd, i, p, w_)       # caption-gap T7-0950-reversal-or-continuation / X14-opposite-second-trade-after-win (setups_models #7/7)
+                        if not curve_ and ct_:
+                            curve_ = ct_
                         if not curve_:
                             continue
                     else:
                         counter_ = True                   # caption-gap new-counter-bias-scalp-exit (013 ~15:07): an opt-in scalp against the bias
                 if not w_ and p.bias_neutral == "skip":
                     continue
+            if ct_ and not curve_ and not counter_:
+                curve_ = ct_                                  # (with no bias filter, or a bias that agrees / is neutral, the reopened session still trades its counter side as the single-exit counter-trend order)
             if p.three_day_rule and sd.sign in block_side.get("three", ()):
                 continue
             if p.tgif and sd.sign in block_side.get("tgif", ()):
@@ -6511,6 +7843,10 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
             if why_ is not None:
                 _f(why_)
                 continue                              # T4 or_bias / or_wide, T9 pm_continue_am
+            why_ = _NCT.side2(ctx, p, day, session, sd.sign, i, int(t))
+            if why_ is not None:
+                _f(why_)
+                continue                              # caption-gap news_calendar_times#1/1 side filters
             if lk is not None and lk["side"] and sd.sign != lk["side"] and not counter_ and not curve_:
                 continue                              # #9: trade only toward the locked draw
             if state.get("flip") and sd.sign != state["flip"]:
@@ -6556,6 +7892,21 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
                     if why_ == "x_bh_fifty_fifty" and pending is not None and pending["session"] == session:
                         pending = None                # B17.1: 50/50 - the first side's armed order is cancelled too
             if o_ is not None:
+                why_ = _CG1.order_ok(ctx, sd, o_, session, i, p, trades)         # coverage gaps (cg1.py): per-order filters
+                if why_ is not None:
+                    _f(why_)
+                    o_ = None
+            if o_ is not None and p.range_regime != "off":
+                why_ = _CR.range_gate(ctx, sd, o_, p)                    # RANGE-REGIME A (scorecard card): no breakout entries on a range-bound day
+                if why_ is not None:
+                    _f(why_)
+                    o_ = None
+            if o_ is not None and p.ath_rule != "off":
+                why_ = _CR.ath_block(ctx, sd, o_, p)                     # ATH-RULE (scorecard card): no top picking / no shorts near the all-time high
+                if why_ is not None:
+                    _f(why_)
+                    o_ = None
+            if o_ is not None:
                 if done_key.startswith("SB_"):
                     o_.update(done_key=done_key, setup="sb_" + session.lower())
                 elif done_key == "LH" and "done_key" not in o_:
@@ -6579,9 +7930,20 @@ def _run_day_once(df: pd.DataFrame, hist: list[pd.DataFrame], symbol: str, p: Pa
         trades += run_ma_deuce(ctx, hist, p, day, symbol, btag, sides)
     if p.sb_model:
         from .sb_model import run_sb
-        trades += run_sb(ctx, sides, p, day, symbol, blocked, btag)
+        sb_new = run_sb(ctx, sides, p, day, symbol, blocked, btag)
+        if p.sb_as_add and sb_new:
+            from .sb_model import as_add
+            sb_new = as_add(ctx, p, trades[:n_main], sb_new)     # caption-gap E12-sb-as-add (058 ~00:43:10): a same-side SB fill during an open trade is a pyramid add
+        trades += sb_new
+    if p.venom_model:
+        from .venom import run_venom
+        trades += run_venom(ctx, p, day, symbol, btag)                     # the Venom model (VENOM-STOP card): its own AM book
     if p.ndog_scalp and post_eve is not None and len(post_eve):
         trades += _SM4.ndog_scalp(ctx, post_eve, p, day, symbol, btag)       # caption-gap new-ndog-asian-scalp: the Asian-evening NDOG scalp (its own window, after the day's frame)
+    if p.journal_timing and len(trades) > n_main:
+        _DWC3.journal_extras(ctx, trades[n_main:], p)      # caption-gap OT-X16-time-to-move-journal: the Silver Bullet / Ma Deuce / NDOG rows
+    if p.daily_loss_pct > 0 and len(trades) > n_main:
+        trades = _ES3.extras_loss_gate(trades, n_main, ctx, p)      # caption-gap E11-funded-account-caps (review fix): the Ma Deuce / Silver Bullet / NDOG rows obey the day's loss limit too
     if _out is not None:
         _out["extras"] = list(trades[n_main:])
     if pos is not None:   # data ended early
@@ -6648,6 +8010,11 @@ def _arm_add(pos, tr, px, i, p, eq, floor=None, g=None, pos_g=False, size=None, 
         _f("x_add_not_in_pd")                          # M2.6 add_in_pd: every add path, not only add_ok
         return
     room = _total_cap(p, eq) + (extra_room + pos.get("es3_room", 0.0)) * eq - at_risk
+    if p.htf_near_add_literal and p.htf_near_risk_pct > 0 and pos.get("es3_room") and size is None and not pos.get("no_adds"):
+        q = _lots(p.htf_near_risk_pct * eq / d, p.lot)         # caption-gap E8-E9-5pct-near-htf (literal): this add risks htf_near_risk_pct itself; the room above still caps the total
+        if d * q > room:
+            q = _lots(max(room, 0.0) / d, p.lot)
+        _ES2.hit("htf_near_add_literal")
     if d * q > room:
         q = _lots(max(room, 0.0) / d, p.lot)
     if pos.get("dl_room") is not None and d * q > pos["dl_room"]:
@@ -6718,7 +8085,7 @@ def _resist_live(ctx, sd, pos, i, p):
         pos["t1"] = capx
 
 
-def _lock_step(ctx, p, lock_t, i, t, bias_by_cut, done, spent, all_locks, pending):
+def _lock_step(ctx, p, lock_t, i, t, bias_by_cut, done, spent, all_locks, pending, state=None):
     """#9 per bar: lock each session's draw at its lock time (bars closed by then only), then
     mark a lock delivered when this closed bar reached its target (before or after an entry):
     that session (and its SB window) is done for the day."""
@@ -6736,9 +8103,28 @@ def _lock_step(ctx, p, lock_t, i, t, bias_by_cut, done, spent, all_locks, pendin
             if lk["side"] == 0 and p.draw_lock_neutral == "skip":
                 done[s_] = True
     for s_, lk in list(ctx.lock.items()):
+        if _BH1E.lock_on(p) or _BH2E.lock_on(p) or _BH5E.lock_on(p) or _BH6E.lock_on(p):       # caption-gap pass bias_htf#1/7: invalidation touch, 60m BISI hold, raid gap guard, 50/50 and low-in re-locks, the counter-trend reopen; bias_htf#2/7: the wick CE 60m cancel, the reversal after the target
+            r_ = _BH1E.lock_bar(ctx, p, s_, lk, i, done, spent, state) if _BH1E.lock_on(p) else None
+            if r_ is None and _BH2E.lock_on(p):
+                r_ = _BH2E.lock_bar(ctx, p, s_, lk, i, done, spent, state)
+            if r_ is None and _BH5E.lock_on(p):
+                r_ = _BH5E.lock_bar(ctx, p, s_, lk, i, done, spent, state)       # caption-gap L5-below-nwog-low (bias_htf#5/7): the return into the NWOG
+            if r_ is None and _BH6E.lock_on(p):
+                r_ = _BH6E.lock_bar(ctx, p, s_, lk, i, done, spent, state)       # caption-gap new-live-vs-analysis-mismatch (bias_htf#6/7): the draw-side pool run before the raid
+            if r_ is not None:
+                nl_, cancel_ = r_
+                all_locks.append(dict(lk, failed=True))
+                ctx.lock_hist.setdefault(s_, []).append((i + 1, lk))
+                ctx.lock[s_] = lk = nl_
+                _f("x_bh1_relock")
+                if nl_["side"] == 0 and p.draw_lock_neutral == "skip":
+                    done[s_] = True
+                if cancel_ and pending is not None and ("LH" if pending.get("done_key") == "LH" else pending["session"]) == s_ and pending["side"].sign != nl_["side"]:
+                    pending = None
+                continue
         if not lk["side"] or lk["delivered"]:
             continue
-        if lk["name"] == "org_far" and _org_break(ctx, p, i):
+        if (lk["name"] == "org_far" and _org_break(ctx, p, i)) or (str(lk["name"]).startswith("org_play") and _CR.org_play(ctx, p, i) is None):
             # L7 (review fix): the ORG acted as a breakaway (no attempt by 09:30 + org_break_min) -
             # its far edge is no longer the draw: the lock as marked at its time without it
             nl = mark_levels(ctx, (bias_by_cut or {}).get(lk["t_lock"]), lk["t_lock"], "PM" if s_ == "LH" else s_, p,
@@ -6979,7 +8365,7 @@ def _level_created(ctx, k: str, session: str) -> int:
         a = ctx.news_dr[510]["made"]
     else:
         created = ctx.start if session in ("AM", "LUNCH") else at(810)
-        a = {"am_session": created, "lunch": created, "opening_range": at(ctx.or_end),
+        a = {"am_session": created, "lunch": created if session in ("AM", "LUNCH") else at(max(810, getattr(ctx, "lunch_end", 810))), "opening_range": at(ctx.or_end),
              "london": at(300), "or60": at(630),
              "news_range": getattr(ctx, "news_made", at(540))}.get(k, ctx.start)
     return a
@@ -7021,10 +8407,12 @@ def _scan(ctx, sd: Side, i, p: Params, session, w0, pctx, psides, ppos, risk_mul
         o_ = _SM6.extra6(ctx, sd, i, p, session, risk_mult)                  # caption-gap setups_models #6/7: consolidation EQ, void trades, failed-turtle continuation, rejection block, range fades, vacuum block
     if o_ is None and sd.sweep is None and _SM7.any_extra7(p):
         o_ = _SM7.extra7(ctx, sd, i, p, session, risk_mult)                  # caption-gap setups_models #7/7: or_ref, am_array_open, lh_ob_pullback, the 09:50 continuation, missed_5m
-    if p.reentry_stop == "ob_low" and (getattr(ctx, "re_ctx_now", None) or {}).get("pending"):
+    if (p.reentry_stop == "ob_low" or p.reentry_ob_stop == "full" or p.reentry_mode == "cc_ob") and (getattr(ctx, "re_ctx_now", None) or {}).get("pending"):
         o2_ = _ES3.ob_low_order(ctx, sd, i, p, session, risk_mult)             # caption-gap E6-attempt-based-stop (cc02_005 ~00:01:47): the re-entry is the first new OB after the stop-out
         if o2_ is not None:
             o_ = o2_
+    if o_ is None and _ME3.any_re_orders(ctx, p):
+        o_ = _ME3.re_order(ctx, sd, i, p, session, risk_mult)                  # caption-gap M12-ote-failure-turtle-soup: the turtle-soup buy at the low the stopped OTE entry ran
     if o_ is None and _SM7.any_re_orders(ctx, p):
         o_ = _SM7.re_order(ctx, sd, i, p, session, risk_mult)                # caption-gap X13 / X14 (setups_models #7/7): the trail-win IFVG CE / breaker retest, the reversal inversion / at-stop orders, the sibi return
     if o_ is not None and p.entry_discipline != "any" and p.entry_discipline_only and not _SM6.discipline_ok(o_, p):
@@ -7221,7 +8609,7 @@ def _scan_core(ctx, sd: Side, i, p: Params, session, w0, pctx, psides, ppos, ris
             if _SM3.sweep_init(ctx, sd, sw, i, p, session) == "drop":      # caption-gap setups_models #3/7: A23 wick CE, M3 shallow run, eq_hunt / age tags
                 sd.sweep = None
                 return None
-    if sw is None and p.allow_htf_array_premise and not hit and not _LD4.td_masked(ctx, p, i):
+    if sw is None and (p.allow_htf_array_premise or p.weekly_flip_follow) and not hit and not _LD4.td_masked(ctx, p, i):
         sw = sd.sweep = _SM3.premise_sweep(ctx, sd, i, p, session)      # caption-gap M1M2-htf-array-replaces-sweep: an HTF array reached with the bodies holding is the premise
         if sw is not None:
             _f("1_sweep")
@@ -7294,6 +8682,9 @@ def _scan_core(ctx, sd: Side, i, p: Params, session, w0, pctx, psides, ppos, ris
         else:
             gate_fail = fi is not None   # the follow-through failed
             raw = i > sw["ext_i"] and (h[i] if wick_mss else c[i]) > ref
+            if not raw and p.mss_on_fvg and i > sw["ext_i"] and any(g.i == i and g.i - 2 >= sw["ext_i"] for g in sd.gaps):
+                raw = True                   # mss_on_fvg: the displacement off the sweep extreme left a fair value gap at this bar - that is the shift (the FVG path arms now, not at the later break of the swing high)
+                _f("2_mss_on_fvg")
             brk = raw
             if brk and p.displacement_mult:  # M1.2 option: the breaking candle must displace
                 body = abs(c[i] - sd.o[i])
@@ -7595,7 +8986,7 @@ def _scan_core(ctx, sd: Side, i, p: Params, session, w0, pctx, psides, ppos, ris
         if p.close_proximity:
             g2_, k2_ = _ES2.close_prox_pick(ctx, sd, sw, fresh, i, p, session), "close_prox"
         if g2_ is None and p.fri_shallow:
-            g2_, k2_ = _ES2.fri_shallow_pick(ctx, sd, sw, fresh, i, p), "fri_shallow"
+            g2_, k2_ = _ES2.fri_shallow_pick(ctx, sd, sw, fresh, i, p, bz), "fri_shallow"
         if g2_ is None and p.vi_first:
             g2_, k2_ = _ES2.vi_first_pick(ctx, sd, sw, i, p), "vi_first"      # E2-vi-primary-entry-array: the VI of the leg first, the FVG pick is the fallback
         if g2_ is not None:
@@ -7620,6 +9011,7 @@ def _scan_core(ctx, sd: Side, i, p: Params, session, w0, pctx, psides, ppos, ris
         return None
     top, bottom = g.top, g.bottom
     es_x, es_lvx, wick_tb = {}, {}, None
+    ote_fill_ = False
     if g.mt == g.mt and (round(float(g.top), 9), round(float(g.bottom), 9), g.i) in htf_keys:     # caption-gap A12-ob-anchor-level / A12-ob-open-anchor-ltf-wick: an HTF OB zone
         wick_tb = _ES1.wick_ltf_entry(ctx, sd, g, sw, i, p) if p.ob_wick_ltf_entry else None
         if wick_tb is not None:
@@ -7670,7 +9062,7 @@ def _scan_core(ctx, sd: Side, i, p: Params, session, w0, pctx, psides, ppos, ris
             entry = top                                             # caption-gap A15-mitigation-definition-and-iofed (012 ~11:39): after a mitigation block the IOFED enters at the FVG's near edge, never the CE
             sm_tags.append("mit_iofed_edge")
             _ES1.hit("mit_iofed_edge")
-        if p.two_min_ce:
+        if p.two_min_ce and any(g is z_ for z_ in gaps):        # review fix: only a base-bar gap (g.src is its middle candle)
             ce2_ = _ES1.two_min_ce(ctx, sd, g, i, p)               # caption-gap new-2m-fvg-ce (062 ~40:09)
             if ce2_ is not None and bottom - 1e-9 <= ce2_ < c[i]:
                 entry = ce2_
@@ -7756,7 +9148,7 @@ def _scan_core(ctx, sd: Side, i, p: Params, session, w0, pctx, psides, ppos, ris
     stop = bottom - p.pad
     mt = None if ob is None else _ES1.mt_of(p, sd, ob)          # (caption-gap D4-mt-source-tally: body / range / sensitive / blended)
     mt_bind = None
-    if (p.stop_mode == "ob_mt" or p.mt_break != "off") and mt is not None and mt < entry - p.min_risk_pts * p.es_pt:
+    if (p.stop_mode in ("ob_mt", "wick_ce") or p.mt_break != "off") and mt is not None and mt < entry - p.min_risk_pts * p.es_pt:
         if p.ob_mt_two_sided and _ES2.ob_mt_dead(sd, _ES1.zone_dict(sd, ob)["k"], float(mt), i):
             stop = min(stop, float(ob.bottom) - p.pad)  # caption-gap A12-mt-worked-both-sides (cc09_008 ~14:37): the MT has worked on both sides - the stop falls back to the OB low
             _ES2.hit("ob_mt_dead")
@@ -7827,8 +9219,8 @@ def _scan_core(ctx, sd: Side, i, p: Params, session, w0, pctx, psides, ppos, ris
         if ob_d_["body_top"] < entry - p.tick + 1e-9:       # the OB open lies beyond (deeper than) the FVG entry
             es2_t["then_ob"] = (float(ob_d_["body_top"]), float(ob.bottom))
             stop = min(stop, float(ob.bottom) - p.pad)
-    if is_ifvg and (p.ifvg_entry != "edge" or p.ifvg_depth or p.ifvg_stop_pts or p.ifvg_stop == "far"):   # M10 / A8
-        r_ = _SM.ifvg_stop(sd, g, entry, stop, p, i)
+    if is_ifvg and (p.ifvg_entry != "edge" or p.ifvg_depth or p.ifvg_stop_pts or p.ifvg_stop != "ce"):   # M10 / A8
+        r_ = _SM.ifvg_stop(sd, g, entry, stop, p, i, tf=ctx.tf)
         if r_ is None:
             _f("x_ifvg_depth")
             return None                           # caption-gap A8-ifvg-depth-tolerances: the retrace reached past the cap / the CE
@@ -7845,6 +9237,8 @@ def _scan_core(ctx, sd: Side, i, p: Params, session, w0, pctx, psides, ppos, ris
         entry, stop = r_
         if p.ote == "limit" and p.ote_reanchor:
             es_x["ote_leg"] = True                     # caption-gap M13-reanchor-parent: the pending OTE limit follows a new swing high above H
+        if p.ote == "limit" and p.ote_leave_bars:
+            ote_fill_ = True                           # caption-gap M13-ote-leave-discount-fast (review fix): the OTE limit on the FVG path is an OTE entry for me2's leave check
     uni_t = {}
     if bz is not None and uni and g in uni and (p.bz_higher_array or (p.in_zone_ladder and ladder is None)):
         stop = _ES2.breaker_tail(ctx, sd, i, p, bz, entry, stop, uni_t)     # caption-gap A13-breaker-close-beyond-higher-array / E12-in-zone-larger-second: the unicorn is a breaker entry too (review fix)
@@ -7862,7 +9256,7 @@ def _scan_core(ctx, sd: Side, i, p: Params, session, w0, pctx, psides, ppos, ris
         lvx["vi_hold"] = (float(vi_z.bottom), False)   # Ep07.4: a body close below the VI exits
     if p.ob_cisd != "off" and ob is not None and _EN.ob_cisd_ok(sd, ob, i, p):
         lvt.append("ob_cisd")                          # A12 validation tag
-    if is_ifvg and p.ifvg_hold:
+    if is_ifvg and p.ifvg_hold and not p.ifvg_fail_tf:
         lvx["ifvg_fail"] = (g.bottom, True)    # A8: a body close back below the IFVG
     ce_hold_ = bool(p.mmxm_ctx)                # Ep05.8: fails to hold the imbalance's CE = the ce_hold
                                                # rule (review fix: reused, no new exit)
@@ -7893,6 +9287,8 @@ def _scan_core(ctx, sd: Side, i, p: Params, session, w0, pctx, psides, ppos, ris
                 bz_bottom=None if bz is None else float(min(sd.x(bz.top), sd.x(bz.bottom))),
                 bz_mt=bz_mt, fvg_state=st, imm_rebal=ir, lv_tags=lvt, lvx=lvx,
                 bz_side=None if bz is None else (bz.top, bz.bottom))
+    if is_ifvg and p.ifvg_hold and p.ifvg_fail_tf:
+        _ME1.mark_tags(tags, "ifvg15", float(g.bottom))      # caption-gap A8-ifvg-15m-body-failure: the failure is a body close on the ifvg_fail_tf bars (me1.manage)
     if mt_bind is not None:
         tags["mt_close"] = mt_bind
     if uni_t:
@@ -7900,8 +9296,12 @@ def _scan_core(ctx, sd: Side, i, p: Params, session, w0, pctx, psides, ppos, ris
         if lv_u:
             tags["lvx"] = dict(tags.get("lvx") or {}, **lv_u)
         tags.update(uni_t)
+    if p.ob_grade_mult != (1.0, 1.0) and ob is not None:
+        es2_t = dict(es2_t, **_ES2.ob_grade_tags(_ES1.zone_dict(sd, ob)))      # caption-gap A12-mt-grading (cc04_003), review fix: the FVG-path OB (ob_blend) is graded at the fill too [our interpretation: the retest depth of the OB's MT during the retrace to the gap]
     if es2_t:
         tags["es2"] = es2_t
+    if p.mtf_hold and ctx.tf < 5 and not any(g is z for z in sd.gaps):
+        tags["mtf_gap"] = (float(g.bottom), float(g.top), int(g.i))      # review fix A5-multitf-hold-test: the resting order is re-judged on the 1-4m closes each bar (es1.mtf_pending_dead)
     if p.vi_ladder_exit and mt is not None:
         tags["es3"] = dict(tags.get("es3") or {}, ob_mt=float(mt))       # caption-gap E12-631-vi-wickce-invalidation: the OB MT whose trade (before the displacement) voids the idea
     if p.ifvg_mohawk_add and is_ifvg and not (sd.l[g.i + 1:i] <= g.top).any():
@@ -7915,6 +9315,8 @@ def _scan_core(ctx, sd: Side, i, p: Params, session, w0, pctx, psides, ppos, ris
             tags["es1_prop_depth"] = es_x.pop("es1_prop_depth")
         if es_x:
             tags["es1"] = es_x
+    if ote_fill_:
+        tags["me2"] = dict(tags.get("me2") or {}, ote_fill=True)
     if m2_live:
         tags["m2_live"] = True                         # caption-gap M2-leg-eq-after-low-prints: the pending order is cancelled when the leg re-anchors above its gap
     if imp_eq is not None and imp_eq != "wait":
@@ -8026,6 +9428,8 @@ def _ob_pre(ctx, sd, sw, i, p, session, risk_mult):
         return None
     if p.ob_arm == "leave" and not sd.c[i] > ob["body_top"]:
         return None
+    if p.ob_arm == "high" and not sd.h[i] > ob["hi"]:
+        return None                                # OB-CLOSE B (scorecard card): a later candle must trade above the OB's high
     if p.ob_arm == "intrabar_htf":
         if not sd.h[i] > ob["body_top"]:
             return None                            # caption-gap A12-same-candle-retrace (cc04_003 ~00:04:04): the trade-through of the OB high validates it - armed at once, not at a candle close
@@ -8039,6 +9443,8 @@ def _ob_pre(ctx, sd, sw, i, p, session, risk_mult):
         entry = sw_e
     if entry >= sd.c[i]:
         entry = ob["body_top"]                     # [our interpretation] never a limit above the market
+        if p.ob_arm in ("intrabar_htf", "high") and entry >= sd.c[i]:
+            entry = sd.c[i] - p.tick               # (S2 review, OB-CLOSE A / B) armed by a trade-through on a bar that closed back under the OB open: just under the close
     mt_stop_ = p.ob_stop == "mt" or p.mt_break != "off"          # review fix (D4-mt-source-tally): mt_break also governs the pre-break OB (trade = the stop at the MT, close / warn = the far-edge stop + the MT close / warning)
     stop = ob["mt"] - p.pad if mt_stop_ else sw["ext"] - p.pad
     mt_close = (float(ob["mt"]), float(ob["lo"])) if mt_stop_ else None
@@ -8143,7 +9549,17 @@ def _ts_arrays0(ctx, sd, i, known_by, tfs=TS_TFS, src=(0, 1, 3)) -> list:
         for top, bot, tf_, sc, kn in ctx.conf.valid(now, sd.sign, tfs, src, known_by):
             a, b = sd.x(top), sd.x(bot)
             out.append((max(a, b), min(a, b), pd.Timestamp(int(kn), tz="UTC").tz_convert(ctx.idx.tz)))
+        if getattr(ctx, "bh3_mwdl", False):
+            out += _BH3E.dcandle_rows(ctx, sd, i)             # caption-gap X3-b10-case-c-to-b-upgrade (bias_htf#3/7): the case-B daily down-candle levels as entry arrays
+        if getattr(ctx, "bh4_obl", False):
+            out += _BH4E.ladder_rows(ctx, sd, i)              # caption-gap A12-stepping-ob (bias_htf#4/7): the active ladder level as an HTF entry array
+        if getattr(ctx, "bh5_rows", False):
+            out += _BH5E.entry_rows(ctx, sd, i, ctx.bh5_p)    # caption-gap bias_htf#5/7: the 1h OB open of the spike floor, the 4h bullish OB after the flip
         return out
+    if getattr(ctx, "bh4_obl", False):
+        out += _BH4E.ladder_rows(ctx, sd, i)                  # (review fix, A12-stepping-ob: the no-confluence branch gets the ladder level too)
+    if getattr(ctx, "bh5_rows", False):
+        out += _BH5E.entry_rows(ctx, sd, i, ctx.bh5_p)
     if not getattr(ctx, "hzones", None):
         return out
     j = ctx.full_off + i
@@ -8442,9 +9858,16 @@ def _finish_order(ctx, sd, i, p, session, sw, entry, stop, risk_mult, leg_hi, ta
     space [(level, kind)]): the setup's own targets (turtle-soup or60 / cc_1h_ob) instead of the
     liquidity list; the #7 cap still trims them, the #9 lock gates the side only."""
     l, h, c = sd.l, sd.h, sd.c
+    if p.chop_scalp_pts > 0 and p.sloppy_mode == "scalp" and getattr(ctx, "cur_sloppy", ""):
+        p = replace(p, min_draw_pts=p.chop_scalp_pts)      # caption-gap L15-chop-micro-scalps (010 ~01:15:51): the minimum room of a chop scalp is chop_scalp_pts, not min_draw_pts
     tol = p.eq_tol_pts * p.es_pt
     sw.pop("_wide_stop", None)                       # caption-gap item 44 review fix: a stale too-wide-stop flag of an earlier call must not restore the sweep after an unrelated None return
     tags = dict(tags)
+    if p.fvg_valid != "any" or p.ob_valid != "any" or p.wick_priority:
+        entry, stop, why_ = _CR.array_gate(ctx, sd, sw, i, p, entry, stop, tags)    # FVG-VALID B / OB-VALID B / WICK-PRIORITY B (scorecard cards)
+        if why_ is not None:
+            _f(why_)
+            return None
     lvt = list(tags.pop("lv_tags", []) or [])        # levels_detectors tags (Trade.lv_tags)
     lvx = dict(tags.pop("lvx", {}) or {})            # levels_detectors exit levels (side space)
     if getattr(ctx, "counter_now", False):           # caption-gap new-counter-bias-scalp-exit (013 ~15:07): half risk, one exit at the nearest pool, flat at the midnight open
@@ -8458,6 +9881,7 @@ def _finish_order(ctx, sd, i, p, session, sw, entry, stop, risk_mult, leg_hi, ta
             return None
         _SM2.hit("counter_scalp")
     cn6_ = getattr(ctx, "curve_now", "")
+    ct_pool_ = False
     if cn6_ == "curve":                  # caption-gap M1-short-sell-side-of-buy-curve: the counter-bias short's single target = the HTF array's near edge
         tg6_ = _SM6.curve_target(ctx, sd, i, p, -sd.sign)
         if tg6_ is None or fixed is not None:
@@ -8476,6 +9900,23 @@ def _finish_order(ctx, sd, i, p, session, sw, entry, stop, risk_mult, leg_hi, ta
         _SM7.hit("lod_short")
     elif cn6_ == "m0950":                # caption-gap T7-0950-reversal-or-continuation (073 ~00:25:56): the NFP reversal profile after the pool run in 09:50-10:10
         lvt.append("m0950_rev_counter")
+    elif cn6_ == "ct":                   # caption-gap BH-B3-counter-bias-modes (095 ~11:56; 030 ~25:11): a counter-bias trade after the delivered draw - the nearest pool only, one exit, no adds
+        tags["single_exit"] = True
+        tags["no_adds"] = True
+        ct_pool_ = True                              # (review round 1) the single exit is the nearest opposing POOL - no pool, no trade (checked where the draw is picked)
+        lvt.append("counter_trend")
+        _BH1E.hit("counter_trend")
+    elif cn6_ == "ctr":                  # caption-gap B3-countertrend-from-range-extreme (bias_htf#3/7; cc09_008 ~16:57): single target at the nearest opposing array inside the range, no adds, half risk
+        tg3_ = _BH3E.ctr_target(ctx, sd, i, p)
+        if tg3_ is None or fixed is not None:
+            _f("x_ctr_no_array")
+            return None
+        fixed = [(float(_exit_px(tg3_, "array", p)), "array")]
+        tags["single_exit"] = True
+        tags["no_adds"] = True
+        risk_mult *= 0.5
+        lvt.append("counter_range")
+        _BH3E.hit("counter_range")
     elif cn6_ == "pmh":                  # caption-gap M12-contrarian-pmh: only the previous month's extreme, one exit at the nearest pool
         if str(sw.get("key", "")) != "pml_month":
             _f("x_pmh_key")
@@ -8516,18 +9957,24 @@ def _finish_order(ctx, sd, i, p, session, sw, entry, stop, risk_mult, leg_hi, ta
                 lvl = o830 if p.release_open_stop == "open" else b830 - (b830 - l[k830]) / 2
                 if lvl < entry and entry - (lvl - p.pad) >= p.min_risk_pts * p.es_pt:
                     stop = lvl - p.pad
-    if p.trade_type == "day":            # X5c (064 ~1:38:44): a day trade's stop sits below the 08:30 open / its wick CE
+    if p.trade_type == "day" or (p.day_mode_auto and _ME1.day_pick(ctx, sd, i, p, entry)):      # X5c (064 ~1:38:44): a day trade's stop sits below the 08:30 open / its wick CE
+        auto_ = p.trade_type != "day"    # caption-gap X5-day-trade-stop-no-trail: day_mode_auto picks it per order (lower of the open and the wick CE, beyond a swept pre-release low, a smaller size)
         k830 = _idx_at(ctx, 510)         # and is never moved (no trail, no breakeven): partials pay for it
         day_ok = False
         if k830 < i and k830 < len(ctx.t) and ctx.t[k830] == 510:
             b830 = min(sd.o[k830], c[k830])
             lvl = float(sd.o[k830]) if p.day_stop == "open" else float(b830 - (b830 - l[k830]) / 2)
+            if auto_:
+                lvl = _ME1.day_level(ctx, sd, k830, i, p)
             if lvl < entry and entry - (lvl - p.pad) >= p.min_risk_pts * p.es_pt:
                 stop = lvl - p.pad
                 tags["day_trade"] = True
                 lvt.append("day_trade")
+                if auto_:
+                    tags["day_auto"] = True
+                    lvt.append("day_auto")
                 day_ok = True
-        if not day_ok:
+        if not day_ok and not auto_:
             _f("x_day_trade_unavailable")   # no 08:30 candle yet / its level is not below the entry / too small:
                                             # the order stays an ordinary session trade (stop unchanged)
     stop = _SM3.stop_adjust(ctx, sd, sw, i, p, entry, stop, tags)            # caption-gap setups_models #3/7: the A23 wick CE / eq_hunt stops
@@ -8545,6 +9992,8 @@ def _finish_order(ctx, sd, i, p, session, sw, entry, stop, risk_mult, leg_hi, ta
         stop = st_g
     if p.protect_macro_ext or p.london_ext_guard:
         stop = _SM7.stop_adjust7(ctx, sd, sw, i, p, entry, stop, tags, session)      # caption-gap setups_models #7/7: the protected macro extreme, the London-extreme stop cap
+    if tags.get("wick_first") is not None:
+        stop = tags.pop("wick_first")                # WICK-PRIORITY B (S2 review): the stop stays beyond the wick
     risk = entry - stop
     if not (p.min_risk_pts * p.es_pt <= risk <= p.max_risk_pts * p.es_pt):
         _f("x_risk_too_small" if risk < p.min_risk_pts * p.es_pt else "x_risk_too_big")
@@ -8598,7 +10047,8 @@ def _finish_order(ctx, sd, i, p, session, sw, entry, stop, risk_mult, leg_hi, ta
     pd_line_ = leg_lo + p.leg_pd * (pd_hi - leg_lo)
     if pd_act:
         pd_line_ = _ES1.frame_line(ctx, sd, p, pd_line_)
-    if not skip_leg_pd and p.leg_pd and p.leg_pd_at == "arm" and p.leg_pd_anchor != "target" and entry > pd_line_:
+    if (not skip_leg_pd and p.leg_pd and p.leg_pd_at == "arm" and p.leg_pd_anchor != "target" and entry > pd_line_
+            and not (p.swing_ignore_eq and _BH4E.leg_pd_exempt(ctx, sd, entry, i, p))):          # (caption-gap A21-swing-discount-exception, bias_htf#4/7: the waiver)
         _f("x_leg_premium")
         return None                                   # entry FVG not in the leg's discount
     if not skip_leg_pd and p.leg_pd_min and entry < leg_lo + p.leg_pd_min * (pd_hi - leg_lo) - 1e-9:
@@ -8746,7 +10196,10 @@ def _finish_order(ctx, sd, i, p, session, sw, entry, stop, risk_mult, leg_hi, ta
         sup = [z for z in sd.bprs(p.bpr_max_gap_bars) if z.i <= i and z.bottom <= entry and z.top >= sw["ext"]]
         if sup:                          # midpoint under the entry = abort [our interpretation]
             z = max(sup, key=lambda z: z.top)
-            lvx["bpr_abort"] = (z.mid, False)
+            if p.bpr_limit == "mt_body_close_abort":
+                lvx["bpr_abort"] = (z.mid, False)
+            else:                        # caption-gap A11-bpr-retrace-allowance: the other tolerances (no re-entry / CE touch / MT warning, far-edge exit / far-edge trade-through)
+                _ME1.mark_tags(tags, "bpr", (float(z.bottom), float(z.top), float(z.mid)))
     td = None
     if getattr(ctx, "conf", None) is not None:
         now = ctx.idx[i] + pd.Timedelta(minutes=ctx.tf)
@@ -8765,6 +10218,23 @@ def _finish_order(ctx, sd, i, p, session, sw, entry, stop, risk_mult, leg_hi, ta
         news_wait = float(ctx.t[drv["made"]] + ctx.tf - drv["R"])
         if p.news_range_pd and not news_pd:
             _f("x_news_range_premium")
+            return None
+    if p.no_lunch_retrace_hold and session == "PM" and _ME1.lunch_ext(ctx, sd, i, p):
+        _ME1.mark_tags(tags, "lunch_ext")                  # caption-gap T9-strong-am-no-lunch-retrace: a PM entry in the AM direction after the lunch-high break keeps the last-hour window
+    if p.thu_cap:
+        why_thu = _ME1.thu_block(ctx, sd, i, p, session)      # caption-gap N10-thursday-caps-week: a Thursday NY-morning weekly extreme into a daily array
+        if why_thu:
+            _f(why_thu)
+            return None
+    if _ME3.order_on(p):
+        why_me3 = _ME3.order_block(ctx, sd, sw, i, p, session, entry, tags)      # caption-gap management_exits #3/3: the abort's blocked side, the breakaway re-entry wait, the CC cut-off, the PM window
+        if why_me3:
+            _f(why_me3)
+            return None
+    if p.htf_bank or p.stall_at_htf or p.late_fvg_flip:
+        why_me2 = _ME2.order_block(ctx, sd, i, p, session, entry)      # caption-gap management_exits #2/3: no counter entry inside a banked HTF array, the weekly reversal watch, no entry under the late-day gap
+        if why_me2:
+            _f(why_me2)
             return None
     above = max(leg_hi, entry)
     tp1 = {} if _TP1.any_on(p) else None             # caption-gap targets_partials #1/4: what the later stages of this order need
@@ -9002,6 +10472,9 @@ def _finish_order(ctx, sd, i, p, session, sw, entry, stop, risk_mult, leg_hi, ta
         if not keep:
             _f("x_no_target_1R")
             return None
+        if ct_pool_ and not pools:       # caption-gap BH-B3-counter-bias-modes: the counter-bias scalp aims at the nearest sell-side pool only
+            _f("x_bh1_ct_no_pool")
+            return None
         draw = pools[0] if (pools and fixed is None) else keep[-1][0]   # the draw: the nearest pool
         if fixed is None and p.pm_off_lunch and session == "PM" and "lunch" in ctx.sess and ctx.t[i] >= ctx.sess["lunch"][2]:
             lu = sd.x(ctx.sess["lunch"][0] if sd.sign > 0 else ctx.sess["lunch"][1])
@@ -9078,19 +10551,36 @@ def _finish_order(ctx, sd, i, p, session, sw, entry, stop, risk_mult, leg_hi, ta
             lv, kinds = [f] + lv, ["fixed"] + kinds
     scalp = False
     sl = getattr(ctx, "cur_sloppy", "")
-    dws = _DW.scalp_now(ctx, p, session, i)                    # day_week_context: inside week, low-vol day, S&D, ...
+    dws = _DW.scalp_now(ctx, p, session, i, sd.sign)           # day_week_context: inside week, low-vol day, S&D, ... (caption-gap bias_htf#1/7: the side for the dxy / lean reasons)
     if dws:
         lvt.append("scalp_" + dws)
     if (sl and p.sloppy_mode == "scalp") or _NC.scalp_now(ctx, p, session) or dws:   # #10 scalp mode (N3.3: the FOMC-only AM):
                                           # one exit at min(+5, T1), no adds
-        lv, kinds, scalp, final_T = [min(entry + p.sloppy_scalp_pts * p.es_pt, lv[0])], [kinds[0]], True, False
+        _dsc = getattr(getattr(ctx, "dplan", None), "scalp", {})
+        if "august_light" in _dsc and not (sl and p.sloppy_mode == "scalp"):       # N7-august "light": a single exit AT the first target (no +5 cap)
+            _cap = lv[0]
+        elif dws.startswith("bh1_") and _BH1E.scalp_cap(ctx, sd, i, p, dws, entry, lv[0]) is not None:
+            _cap = _BH1E.scalp_cap(ctx, sd, i, p, dws, entry, lv[0])      # caption-gap bias_htf#1/7: drange_t1_pts / the opposite ORG edge
+        elif dws.startswith("bh2_") and _BH2E.scalp_cap(ctx, sd, i, p, dws, entry, lv[0]) is not None:
+            _cap = _BH2E.scalp_cap(ctx, sd, i, p, dws, entry, lv[0])      # caption-gap bias_htf#2/7: the single range target (range_no_bias)
+        else:
+            _cap = min(entry + (p.chop_scalp_pts if (p.chop_scalp_pts > 0 and sl and p.sloppy_mode == "scalp") else (p.fri_t1_pts if (dws == "fri_one_sided" or "fri_one_sided" in _dsc) else p.sloppy_scalp_pts)) * p.es_pt, lv[0])
+        lv, kinds, scalp, final_T = [_cap], [kinds[0]], True, False
     smt_n = int(sw["smt"] is True) + int(sw.get("smt2") is True)
+    if p.dxy_smt != "off" or p.dxy_unicorn != "off":
+        extra_, key_ = _CG4.entry_extra(ctx, sd, sw, i, p, lvt)          # DXY intraday rules items 3 and 8: the dollar's SMT / unicorn
+        if key_:
+            _f(key_)
+            return None
+        smt_n += extra_
     if smt_n < p.smt_min:
         _f("x_no_smt")
         return None
     risk_mult *= _EN.size_mult(ctx, sd, sw, i, p, session, entry, htf, getattr(ctx, "cur_sloppy", ""), lvt)   # E9
     risk_mult *= float(tags.pop("es1_mult", 1.0))        # caption-gap entries_stops_sizing #1/3: HTF gap reaction depth / deep propulsion block
     risk_mult *= float(tags.pop("es2_mult", 1.0))        # caption-gap entries_stops_sizing #2/3: rejection-block context
+    if tags.get("day_auto"):
+        risk_mult *= p.day_mode_size                      # caption-gap X5-day-trade-stop-no-trail: a day-mode order is smaller than the session size
     x3_ = 0.0
     if p.class_risk or p.htf_near_risk_pct > 0 or p.deep_run_mult != 1.0 or p.freq_ref > 0:
         m3_, x3_ = _ES3.order_risk(ctx, sd, sw, i, p, entry, risk, scalp, draw, tags, lvt)        # caption-gap E8-risk-by-trade-class / E8-E9-5pct-near-htf / E9-deep-discount-reduced / E9-frequency-small-size
@@ -9153,7 +10643,7 @@ def _finish_order(ctx, sd, i, p, session, sw, entry, stop, risk_mult, leg_hi, ta
     order = dict(side=sd, session=session, setup=setup, swept=sw["name"],
                  smt=sw["smt"], smt2=sw.get("smt2"), smt_n=smt_n,
                  i=i, entry=entry, stop=stop, t1=lv[0],
-                 ext=sw["ext"], ext_i=sw["ext_i"],
+                 ext=sw["ext"], ext_i=sw["ext_i"], broke=sw.get("broke"),     # (caption-gap BH-N10-thursday-not-top-call: the MSS bar, read by dwc1.order_ok)
                  body_low=float(min(min(sd.o[k], c[k]) for k in range(max(0, sw["ext_i"] - 1), min(i, sw["ext_i"] + 1) + 1))),
                  t2=None if (scalp or p.t1_fixed_all) else
                  (lv[-1] if final_T and len(lv) > 1 else lv[1] if len(lv) > 1 else None),
@@ -9200,7 +10690,7 @@ def _finish_order(ctx, sd, i, p, session, sw, entry, stop, risk_mult, leg_hi, ta
         t_pd = float(draw) if (order.get("single_exit") and draw is not None) else float(order["t1"])      # caption-gap A21-implied-range-to-target (025 ~41:59): the implied range = the sweep extreme .. the stated draw (the first ladder target; review fix: the draw when a single_exit replaces t1)
         if t_pd > leg_lo + 1e-9:
             ln_pd = _ES1.frame_line(ctx, sd, p, leg_lo + p.leg_pd * (t_pd - leg_lo))
-            if not skip_leg_pd and p.leg_pd_at == "arm" and entry > ln_pd:
+            if not skip_leg_pd and p.leg_pd_at == "arm" and entry > ln_pd and not (p.swing_ignore_eq and _BH4E.leg_pd_exempt(ctx, sd, entry, i, p)):      # (review fix, A21-swing-discount-exception: the waiver covers the anchor='target' test too)
                 _f("x_leg_premium")
                 return None
             order["pd_top"] = t_pd
@@ -9285,7 +10775,7 @@ def _smt(ctx, sd, i, key, level, session, pctx, psides, ppos, p=None):
     if p is not None and p.smt_ref_window and not _SM2.smt_ref_ok(pctx, ps, j, key, plv, p):
         return None                                      # (the partner's twin extreme too)
     at = lambda m: pctx.start + int(np.searchsorted(pctx.t[pctx.start:], m))
-    created = {"am_session": at(810), "lunch": at(810), "opening_range": at(pctx.or_end),
+    created = {"am_session": at(810), "lunch": at(max(810, getattr(pctx, "lunch_end", 810))), "opening_range": at(pctx.or_end),
                "london": at(300)}.get(key)
     if created is None:
         created = _level_created(pctx, key, session)
@@ -9334,6 +10824,14 @@ def _smt_rel_eq(ctx, sd, i, level, pctx, ps, j, p):
 
 
 from . import newscal as _NC  # noqa: E402  (news_calendar_times package; imports this module back)
+from . import nct2 as _NCT  # noqa: E402  (caption-gap pass, news_calendar_times#1/1: engine glue)
+from . import dwc1 as _DWC  # noqa: E402  (caption-gap pass, day_week_context#1/3: engine glue)
+from . import dwc2 as _DWC2  # noqa: E402  (caption-gap pass, day_week_context#2/3: engine glue)
+from . import dwc3 as _DWC3  # noqa: E402  (caption-gap pass, day_week_context#3/3: engine glue)
+from . import cg1 as _CG1  # noqa: E402  (coverage gaps 3b-3d: engine glue)
+from . import cg3 as _CG3  # noqa: E402  (DXY intraday entry rules)
+from . import cg4 as _CG4  # noqa: E402  (DXY intraday management / SMT rules)
+INDEX_SYMBOLS = _DWC3.INDEX_SYMBOLS   # OT-stocks-swing-only: the labels that are not individual stocks (the spec lists eight; the set is wider - owner question)
 from . import setups as _SM   # noqa: E402  (setups_models package; imports this module back)
 from . import entries as _EN  # noqa: E402  (entries_stops_sizing package; imports this module back)
 from . import targets as _TP  # noqa: E402  (targets_partials package: speed bump, rung plan, partials)
@@ -9353,4 +10851,15 @@ from . import es3 as _ES3  # noqa: E402  (caption-gap pass, entries_stops_sizing
 from . import tp1 as _TP1  # noqa: E402  (caption-gap pass, targets_partials #1/4: engine glue)
 from . import tp2 as _TP2  # noqa: E402  (caption-gap pass, targets_partials #2/4: engine glue)
 from . import tp3 as _TP3  # noqa: E402  (caption-gap pass, targets_partials #3/4: engine glue)
+from . import me1 as _ME1  # noqa: E402  (caption-gap pass, management_exits #1/3: engine glue)
+from . import cards_rules as _CR  # noqa: E402  (scorecard cards: the new engine concepts)
+from . import me2 as _ME2  # noqa: E402  (caption-gap pass, management_exits #2/3: engine glue)
+from . import me3 as _ME3  # noqa: E402  (caption-gap pass, management_exits #3/3: engine glue)
 from . import tp4 as _TP4  # noqa: E402  (caption-gap pass, targets_partials #4/4: engine glue)
+from . import bh1e as _BH1E  # noqa: E402  (caption-gap pass, bias_htf#1/7: engine glue)
+from . import bh2e as _BH2E  # noqa: E402  (caption-gap pass, bias_htf#2/7: engine glue)
+from . import bh3e as _BH3E  # noqa: E402  (caption-gap pass, bias_htf#3/7: engine glue)
+from . import bh4e as _BH4E  # noqa: E402  (caption-gap pass, bias_htf#4/7: engine glue)
+from . import bh5e as _BH5E  # noqa: E402  (caption-gap pass, bias_htf#5/7: engine glue)
+from . import bh6e as _BH6E  # noqa: E402  (caption-gap pass, bias_htf#6/7: engine glue)
+from . import bh7e as _BH7E  # noqa: E402  (caption-gap pass, bias_htf#7/7: engine glue)

@@ -75,7 +75,7 @@ def weeks(d: pd.DataFrame) -> pd.DataFrame:
 
 def _arrays(o, h, l, c, tf: str, known_of, vi: bool = False, c2_dir: bool = False,
             vi_min_gap: float = 0.0, vi_wick_overlap: bool = True, vi_multi: bool = False,
-            drill=None, spr: bool = False, void_rt: bool = False, rb: bool = False, rb_level: str = "close") -> list[Arr]:
+            drill=None, spr: bool = False, void_rt: bool = False, rb: bool = False, rb_level: str = "close", upclose: bool = False) -> list[Arr]:
     """Daily / weekly arrays. levels_detectors: `c2_dir` (A5 fvg_c2_dir) keeps only FVGs whose
     middle candle closes their way; `vi_min_gap` (A9) drops narrower VIs; caption-gap A9 `vi_wick_overlap` /
     `vi_multi` (see levels.volume_imbalances).
@@ -101,7 +101,16 @@ def _arrays(o, h, l, c, tf: str, known_of, vi: bool = False, c2_dir: bool = Fals
             a.src_i = z.i                                     # its own-TF bar (A9 body death)
             out.append(a)
     for z in L.fvgs(h, l, o, c, c2_dir):
-        out.append(Arr(z.kind, "fvg", tf, z.top, z.bottom, z.mid, known_of(z.i)))
+        if upclose and tf == "D":                           # caption-gap A5-htf-fvg-last-upclose-anchor (bias_htf#5/7; cc09_008 ~12:27): the last up-close candle's low is the upper reference of a bearish gap whose first candle closed down
+            from . import bh5 as _bh5
+            t5_, b5_ = _bh5.upclose_edges(o, h, l, c, z)
+            if (t5_, b5_) != (z.top, z.bottom):
+                _bh5.sw("dfvg_upclose_anchor")
+                out.append(Arr(z.kind, "fvg", tf, t5_, b5_, (t5_ + b5_) / 2, known_of(z.i)))
+            else:
+                out.append(Arr(z.kind, "fvg", tf, z.top, z.bottom, z.mid, known_of(z.i)))
+        else:
+            out.append(Arr(z.kind, "fvg", tf, z.top, z.bottom, z.mid, known_of(z.i)))
         # order block: last opposite-close candle before the displacement candle
         kind = "bull" if z.kind == "bull" else "bear"
         ob = None
@@ -164,7 +173,7 @@ def bar_minutes(df: pd.DataFrame) -> int:
 
 
 def _arr_alive(a: Arr, k: int, o, h, l, c, wo, wc, wl, vi_body_death: bool, vi_rule: str = "full_span",
-               ol: float = 0.0, oh: float = 0.0, open_only: bool = False, bal: str = "legacy", lcl=None) -> bool:
+               ol: float = 0.0, oh: float = 0.0, open_only: bool = False, bal: str = "legacy", lcl=None, to_mt: bool = False, mon=None) -> bool:
     """Is array `a` still valid on day k (the table's inline test): a VI under `vi_body_death` dies once a later own-TF body spans
     it (rule "full_span") or overlaps it ("overlap"); other arrays die on a close through the far side / the OB mean threshold;
     opening gaps are never retired by a fill (039). open_only (caption-gap B21 window pick): also not fully rebalanced - the draw
@@ -181,6 +190,11 @@ def _arr_alive(a: Arr, k: int, o, h, l, c, wo, wc, wl, vi_body_death: bool, vi_r
     elif a.tf == "D" and bal == "next_lower" and lcl is not None:
         parts = [lcl[j] for j in range(s, k) if j < len(lcl) and len(lcl[j])]
         cl = np.concatenate(parts) if parts else np.array([])
+    if to_mt and a.typ == "ob" and a.tf in ("W", "M"):       # caption-gap A12-htf-ob-trade-through-to-mt (bias_htf#4/7; cc06_005 ~30:28): a weekly / monthly block dies only on a close of ITS OWN timeframe beyond the MT
+        if a.tf == "W":
+            cl = wc[[j for j in range(len(wl)) if a.known < wl[j] <= k]]
+        elif mon is not None:
+            cl = mon[1][[j for j in range(len(mon[0])) if a.known < mon[0][j] <= k]]
     gap = a.typ in ("ndog", "nwog")
     if a.typ == "vi" and vi_body_death:
         if a.tf == "D":
@@ -262,7 +276,8 @@ def table(df: pd.DataFrame, es_pt: float = 1.0, react_days: int = 2, lookback: i
           vi_dead_rule: str = "full_span", vi_two_sided: bool = False, ipda_first20: bool = False,
           nwog_cfd_src: str = "auto", single_pass_draw: bool = False, void_rt_ob: bool = False, htf_ob_ltf_drill: bool = False,
           balance_tf: str = "own", tf_lookback: dict | None = None, monthly_arrays: bool = False, rb_closes: bool = False,
-          ipda_window: str | None = None, ob_reach: str = "wick") -> pd.DataFrame:
+          ipda_window: str | None = None, ob_reach: str = "wick", wk_joint: dict | None = None,
+          raw: pd.DataFrame | None = None, adj: pd.Series | None = None) -> pd.DataFrame:
     """One row per trading day: react / draw / pd / combo bias and the draw levels.
     Caption-gap A12-ob-reached-body (cc03_002 ~8:33; `ob_reach`): "body" = an order block counts as reached only when a BODY of the last `react_days` COMPLETED sessions enters it
     (min(open, close) <= its top; max(open, close) >= its bottom for a bearish block) - a wick through the whole block does not; "wick" (built) uses the lows / highs and tonight's range.
@@ -289,16 +304,38 @@ def table(df: pd.DataFrame, es_pt: float = 1.0, react_days: int = 2, lookback: i
     `rb_closes` (A17: the untaken rejection-block closes of the daily swing candles as the columns rb_up / rb_dn - the nearest above / below the
     price; they never enter the bias), `ipda_window` (B21-reference-points-in-windows, Params.ipda_arrays: the IPDA anchor - "rolling" / "month" /
     "current_month" / "swing" - whose 60-session window limits the daily arrays and swing draws of each row to those formed inside the 60 sessions
-    ending at the anchor, `levels.ipda_end_index`; None = the lookback alone)."""
+    ending at the anchor, `levels.ipda_end_index`; None = the lookback alone).
+    Caption-gap pass (bias_htf#1/7): `wk_joint` (B8-weekly-ith-both-indices-close; bh1.wk_joint_map) = {date of a week's last session: the joint ES + NQ weekly-ITH state}: the wk_dc -1 flip applies only while it is True."""
+    _kw7 = {k_: v_ for k_, v_ in locals().items() if k_ not in ("df", "bx", "raw", "adj")}          # (caption-gap bias_htf#7/7: the call's own keywords, for the raw-series table)
     from . import bias_htf as BH
     X = BH.parse(bx)
-    d = sessions(df)
+    b7 = X.get("b7") or {}
+    if b7.get("hs") == "contract":
+        raise NotImplementedError("htf_series='contract' (056 exact: the delivery month's own prints) needs per-contract raw data")
+    if b7.get("hs") == "raw" and raw is not None and adj is not None:
+        from . import bh7
+        return bh7.raw_table(table, df, raw, adj, _kw7, bx, X)                # caption-gap OT-htf-array-data-series (bias_htf#7/7): the table on the unadjusted front-month series, mapped back per day
+    from . import bh4 as BH4                         # caption-gap pass bias_htf#4/7 (bh4.py): table-time rules (age tiers, reach tolerance, weekly / monthly life, origin OB, mitigation, OB to MT, event wicks)
+    tc = BH4.table_cfg(X)
+    from . import bh5 as BH5                         # caption-gap pass bias_htf#5/7 (bh5.py): the up-close FVG anchor at table time, the columns after bh4.finish4
+    tc5 = BH5.table_cfg(X)
+    if b7.get("td"):
+        from . import bh7 as _bh7
+        d = _bh7.sessions_true_day(df)                # caption-gap new-ipda-true-day (bias_htf#7/7): the daily candle is the 00:00-15:00 bars
+        _bh7.sw("true_day")
+    else:
+        d = sessions(df)
     D = len(d)
     o, h, l, c = (d[k].values.astype(float) for k in ("open", "high", "low", "close"))
+    h_pv, l_pv = BH4.event_wick_adjust(o, h, l, c, float(tc["ew"])) if tc["ew"] else (h, l)       # A4-event-wick-ignore: the swing pivots (and 'untaken' tests) use the body extreme of an event candle
+    if tc["ew"]:
+        BH4.sw("event_wick_ignore")
+    if tc["hm"]:
+        BH4.sw("htf_history_months")
     drill = _ltf_provider(df, d, 60) if htf_ob_ltf_drill else None
     lcl = _ltf_closes(df, d, 240) if balance_tf == "next_lower" else None
     arrs = _arrays(o, h, l, c, "D", lambda i: i + 1, vi, c2_dir, vi_min_gap, vi_wick_overlap, vi_multi,
-                   drill=drill, spr=single_pass_draw, void_rt=void_rt_ob, rb=rb_closes)
+                   drill=drill, spr=single_pass_draw, void_rt=void_rt_ob, rb=rb_closes, upclose=tc5["upc"])
     # weekly arrays become usable the day after the week's last session
     w = weeks(d)
     pos = {t: k for k, t in enumerate(d.index)}
@@ -307,11 +344,26 @@ def table(df: pd.DataFrame, es_pt: float = 1.0, react_days: int = 2, lookback: i
     wh_, wlow_ = w.high.values.astype(float), w.low.values.astype(float)
     arrs += _arrays(*(w[k].values.astype(float) for k in ("open", "high", "low", "close")), "W",
                     lambda i: wl[i], vi, c2_dir, vi_min_gap, vi_wick_overlap, vi_multi, void_rt=void_rt_ob)
-    if monthly_arrays:
+    raw_m = False
+    if monthly_arrays and b7.get("ms") == "raw" and raw is not None and adj is not None:
+        from . import bh7 as _bh7
+        mth_arrs = _bh7.monthly_raw_arrays(raw, d, pos, lambda *a_: _arrays(*a_, vi, c2_dir, vi_min_gap, vi_wick_overlap, vi_multi, void_rt=void_rt_ob), ())
+        if mth_arrs:                                  # caption-gap OT-htf-array-data-series (htf_monthly_series 'raw', 078 ~35:43): the monthly arrays on the continuous unadjusted series
+            arrs += mth_arrs
+            raw_m = True
+            _bh7.sw("htf_monthly_series_raw")
+    if monthly_arrays and not raw_m:
         mth = months(d)
         ml_ = [pos[t] + 1 for t in mth["last"]]
         arrs += _arrays(*(mth[k].values.astype(float) for k in ("open", "high", "low", "close")), "M",
                         lambda i: ml_[i], vi, c2_dir, vi_min_gap, vi_wick_overlap, vi_multi, void_rt=void_rt_ob)
+    mon_ = None
+    if tc["tomt"]:                                   # A12-htf-ob-trade-through-to-mt: the monthly completions and closes (an own-timeframe close test for a monthly block)
+        mth_ = months(d)
+        mon_ = ([pos[t] + 1 for t in mth_["last"]], mth_["close"].values.astype(float))
+    if tc["oob"]:                                    # A12-sponsorship-origin-ob (cc03_003 ~12:43): the body zone of the origin candle of each daily displacement
+        arrs += BH4.origin_arrays(o, h, l, c, "D", lambda i: i + 1, existing=arrs)
+        BH4.sw("origin_ob")
     # opening gaps (ICT 039/051/052): NWOG Fri close -> Sun 18:00, NDOG 17:00 -> 18:00 Mon-Thu
     pos_of = {t: k for k, t in enumerate(d.index)}
     og_df = opening_gaps(df, es_pt, min_gap_pts, nwog_cfd_src)
@@ -321,8 +373,17 @@ def table(df: pd.DataFrame, es_pt: float = 1.0, react_days: int = 2, lookback: i
             continue
         arrs.append(Arr("bull" if r.up else "bear", r.kind, "W" if r.kind == "nwog" else "D",
                         r.high, r.low, r.ce, k))
+    b2 = X.get("b2") or {}
+    b3 = X.get("b3") or {}                           # caption-gap pass bias_htf#3/7 (bh3.py)
+    retire = bool(b3.get("ret"))                     # caption-gap B17-no-active-array: arrays traded to their far edge by any wick are expired draws
+    if b2.get("ow"):                                 # caption-gap E4-daily-one-way-delivery-rebalance (bias_htf#2/7): the one-way-delivery range as a draw
+        from . import bh2
+        arrs += bh2.oneway_arrays(o, h, l, c, int(b2["ow"]))
+    if tc["mit"]:                                    # A15-htf-ob-as-mitigation (cc03_002 ~25:51): a broken weekly / monthly block is a daily mitigation block afterwards
+        arrs += BH4.mitigation_arrays(arrs, c, D)
+        BH4.sw("htf_ob_mitigation")
     arrs.sort(key=lambda a: a.known)
-    piv_h, piv_l = L.pivots(h, l, 1)
+    piv_h, piv_l = L.pivots(h_pv, l_pv, 1)
 
     # overnight (reopen to 09:29) of each trading day
     lab = pd.to_datetime((df.index + pd.Timedelta(hours=7)).date)
@@ -351,16 +412,23 @@ def table(df: pd.DataFrame, es_pt: float = 1.0, react_days: int = 2, lookback: i
         lo_k = max(0, k - lb_d)
         if ipda_window:                                  # B21 ipda_arrays: only arrays / swings formed inside the 60-session window ending at the anchor
             lo_k = max(lo_k, L.ipda_end_index(dates_[:k], dates_[k], ipda_window, h[:k], l[:k], c[:k]) - 60)
-        live = [a for a in arrs if lo_k <= a.known - 1 and a.known <= k and a.typ != "nwog"]
+        wm_ = tc["wm"]                               # A5-A10-htf-lifetime / B5-htf-lookback-9-18-months: the weekly / monthly arrays live wm_ sessions (0 = no cap) instead of the daily look-back
+        lo_wm = (0 if not wm_ else max(0, k - int(wm_))) if wm_ is not None else lo_k
+        live = [a for a in arrs if (lo_wm if (wm_ is not None and a.tf in ("W", "M")) else lo_k) <= a.known - 1 and a.known <= k and a.typ != "nwog"]
         live += [a for a in arrs if a.typ == "nwog" and k - lookback <= a.known <= k]   # 60 days (051)
         # NDOGs live through the week they form in (Mon-Fri)
         wk = day.to_period("W-FRI")
         live = [a for a in live if a.typ != "ndog" or d.index[a.known].to_period("W-FRI") == wk]
+        if raw_m:                                    # the raw monthly arrays are mapped into the engine frame by the adj before this session (no look-ahead)
+            from . import bh7 as _bh7
+            adk_ = _bh7.adj_before(adj, day, df.index.tz, cut_min, bar_minutes(df))
+            live = [_bh7.shifted(a, adk_) if getattr(a, "rawk", False) else a for a in live]
         rb_live = [a for a in live if a.typ == "rb"]             # A17 rejection-block closes: levels only (columns rb_up / rb_dn), never the bias
         live = [a for a in live if a.typ != "rb"]
         react = 0.0
         ru = rd = rw_up = rw_dn = 0.0
         draws_up, draws_dn = [], []
+        au_, ad_, prev_age = [], [], None      # A5-pd-array-lookback-priority: the age (sessions) of every draw, parallel to the lists
         win = 60
         if ipda_first20:                                 # B21: the first window that still has an open daily array
             for cand_ in (20, 40, 60):
@@ -369,17 +437,29 @@ def table(df: pd.DataFrame, es_pt: float = 1.0, react_days: int = 2, lookback: i
                     win = cand_
                     break
         for a in live:
+            if tc["tiers"]:
+                au_ += [prev_age] * (len(draws_up) - len(au_))
+                ad_ += [prev_age] * (len(draws_dn) - len(ad_))
             s = a.known
             age_ = k - a.known + 1
+            prev_age = min(age_, 60) if (a.tf in ("W", "M") and wm_ is not None) else age_      # item 113: a weekly / monthly array past the daily window keeps tier 3
+            if wm_ is not None and a.tf in ("W", "M") and a.typ == "ob" and s < k and not tc["tomt"]:        # (review fix: with htf_ob_to_mt a trade through the open is not a failure - the own-timeframe MT close test decides) A5-A10-htf-lifetime (cc03_001 ~28:41): a weekly / monthly block is valid until first traded back into (its reaction window is kept)
+                tch = np.flatnonzero((l[s:k] <= a.top) if a.kind == "bull" else (h[s:k] >= a.bottom))
+                if len(tch) and k > s + int(tch[0]) + react_days:
+                    BH4.sw("htf_lifetime_wm")
+                    continue
             a.ipda_w = 20 if age_ <= 20 else 40 if age_ <= 40 else 60 if age_ <= 60 else 0
             if ipda_first20 and a.tf == "D" and a.typ in ("fvg", "ob", "vi") and (a.ipda_w == 0 or a.ipda_w > win):
                 continue
             cl, hi_after, lo_after = c[s:k], h[s:k], l[s:k]
             lo_after = np.append(lo_after, ol); hi_after = np.append(hi_after, oh)
-            if balance_tf == "own" and a.tf == "W":      # A11-htf-gap-own-tf: only completed weekly bars balance a weekly gap
+            if balance_tf == "own" and a.tf == "W" and not retire:      # A11-htf-gap-own-tf: only completed weekly bars balance a weekly gap (caption-gap B17-no-active-array retire_arrays: any daily wick that traded to the far edge expires it)
                 dw_ = [j for j in range(len(wl)) if a.known < wl[j] <= k]
                 hi_after = wh_[dw_] if dw_ else np.array([-np.inf])
                 lo_after = wlow_[dw_] if dw_ else np.array([np.inf])
+            elif retire and a.tf == "W" and ((a.kind == "bull" and lo_after.min() <= a.bottom) or (a.kind == "bear" and hi_after.max() >= a.top)):
+                from . import bh3 as _bh3
+                _bh3.sw("retire_arrays")
             gap = a.typ in ("ndog", "nwog")              # gaps are never retired by a fill (039)
             if a.typ == "spr":                           # 091: a single-pass range is a draw until a later low / high trades through it
                 seen = np.append(l[s:k], ol).min() if a.kind == "bull" else np.append(h[s:k], oh).max()
@@ -387,26 +467,51 @@ def table(df: pd.DataFrame, es_pt: float = 1.0, react_days: int = 2, lookback: i
                 if t_ is not None:
                     (draws_dn if a.kind == "bull" else draws_up).append((abs(px - t_), f"{a.tf}_spr", t_))
                 continue
-            if not _arr_alive(a, k, o, h, l, c, wo, wc, wl, vi_body_death, vi_dead_rule, bal=balance_tf, lcl=lcl):
+            if not _arr_alive(a, k, o, h, l, c, wo, wc, wl, vi_body_death, vi_dead_rule, bal=balance_tf, lcl=lcl, to_mt=tc["tomt"], mon=mon_):
                 continue
+            if tc["tomt"] and a.typ == "ob" and a.tf in ("W", "M"):
+                BH4.sw("htf_ob_to_mt")
             wt = 2.0 if a.tf == "W" else 3.0 if a.tf == "M" else 1.0
+            if a.typ == "oneway":                        # caption-gap E4-daily-one-way-delivery-rebalance: a draw only, no reaction weight
+                if a.kind == "bear":
+                    hs_ = hi_after.max()
+                    if hs_ < a.top:
+                        near = max(a.bottom, hs_)
+                        if near > px:
+                            draws_up.append((near - px, f"{a.tf}_{a.typ}", near))
+                else:
+                    ls_ = lo_after.min()
+                    if ls_ > a.bottom:
+                        near = min(a.top, ls_)
+                        if near < px:
+                            draws_dn.append((px - near, f"{a.tf}_{a.typ}", near))
+                continue
             # reaction in the last react_days completed days or tonight
             rl = np.append(l[max(s, k - react_days):k], ol)
             rh = np.append(h[max(s, k - react_days):k], oh)
             if ob_reach == "body" and a.typ == "ob":
                 bl_, bh_ = np.minimum(o, c)[max(s, k - react_days):k], np.maximum(o, c)[max(s, k - react_days):k]
                 rl, rh = (bl_ if len(bl_) else np.array([np.inf])), (bh_ if len(bh_) else np.array([-np.inf]))
-            if a.kind == "bull" and rl.min() <= a.top and px > a.ce:
+            tol_ = tc["tol"]                             # caption-gap new-layered-orders-before-level (cc06_006 ~10:17): a reversal within tol_ short of an HTF level counts as the touch
+            if tol_ and a.kind == "bull" and a.top < rl.min() <= a.top + tol_ and px > a.ce:
+                BH4.sw("htf_reach_tol_pts")
+            if tol_ and a.kind == "bear" and a.bottom > rh.max() >= a.bottom - tol_ and px < a.ce:
+                BH4.sw("htf_reach_tol_pts")
+            if a.kind == "bull" and rl.min() <= a.top + tol_ and px > a.ce:
                 react += wt
                 ru += wt
                 rw_up += a.tf == "W"
-            if a.kind == "bear" and rh.max() >= a.bottom and px < a.ce:
+            if a.kind == "bear" and rh.max() >= a.bottom - tol_ and px < a.ce:
                 react -= wt
                 rd += wt
                 rw_dn += a.tf == "W"
             # draw: the unrebalanced part of the inefficiency (FVGs and gaps only)
             if a.typ in ("fvg", "ndog", "nwog", "vi"):
                 if a.typ == "vi" and vi_two_sided:           # caption-gap A9: open until a body kills it; wicks never retire it (077)
+                    if retire and ((a.top < px and lo_after.min() <= a.bottom) or (a.bottom > px and hi_after.max() >= a.top)):
+                        from . import bh3 as _bh3
+                        _bh3.sw("retire_arrays")
+                        continue                             # caption-gap B17-no-active-array (retire_arrays): traded to its far edge = expired
                     if a.top < px:
                         draws_dn.append((px - a.top, f"{a.tf}_{a.typ}", a.top))
                     elif a.bottom > px:
@@ -428,30 +533,47 @@ def table(df: pd.DataFrame, es_pt: float = 1.0, react_days: int = 2, lookback: i
                         elif a.top < px:
                             draws_dn.append((px - a.top, f"{a.tf}_{a.typ}", a.top))
         # liquidity: untaken daily swing highs/lows, previous day and week extremes
-        hh = np.append(h[:k], oh); ll = np.append(l[:k], ol)
+        if tc["tiers"]:
+            au_ += [prev_age] * (len(draws_up) - len(au_))
+            ad_ += [prev_age] * (len(draws_dn) - len(ad_))
+        hh = np.append(h_pv[:k], oh); ll = np.append(l_pv[:k], ol)
         up_sw = [p for p in piv_h if p.known < k and p.i >= lo_k and hh[p.i + 1:].max() < p.price]
         dn_sw = [p for p in piv_l if p.known < k and p.i >= lo_k and ll[p.i + 1:].min() > p.price]
         for p in up_sw:
             draws_up.append((p.price - px, "D_swing_high", p.price))
+            au_.append(k - p.i)
         for p in dn_sw:
             draws_dn.append((px - p.price, "D_swing_low", p.price))
+            ad_.append(k - p.i)
+        if tc["tiers"]:                              # review fix (A5-pd-array-lookback-priority): only the arrays and the swing pools are tiered by their own age; PDH / PDL / PWH / PWL sit outside the tier test
+            draws_up = BH4.tier_filter(draws_up, au_)
+            draws_dn = BH4.tier_filter(draws_dn, ad_)
         if h[k - 1] > max(px, oh):
             draws_up.append((h[k - 1] - px, "PDH", h[k - 1]))
+            au_.append(1)
         if l[k - 1] < min(px, ol):
             draws_dn.append((px - l[k - 1], "PDL", l[k - 1]))
+            ad_.append(1)
         pw = [t for t in w.index if w.at[t, "last"] < day][-1:] if len(w) else []
         if pw:
             pwh, pwl = float(w.at[pw[0], "high"]), float(w.at[pw[0], "low"])
             if pwh > max(px, oh):
                 draws_up.append((pwh - px, "PWH", pwh))
+                au_.append(5)
             if pwl < min(px, ol):
                 draws_dn.append((px - pwl, "PWL", pwl))
+                ad_.append(5)
         up = min(draws_up) if draws_up else None
         dn = min(draws_dn) if draws_dn else None
         vu = min((x for x in draws_up if x[1].endswith("_vi")), default=None)   # vi_news_draw
         vd = min((x for x in draws_dn if x[1].endswith("_vi")), default=None)
         if up and dn:
             draw = 1 if up[0] < dn[0] else -1
+            if "tb" in X and abs(up[0] - dn[0]) <= X["tb"] * es_pt:       # caption-gap BH-B2-draw-by-proximity (draw_order 'nearest_tb'): a near-tie goes to the draw with fewer opposing arrays in its path
+                nu = sum(1 for a in live if a.typ in ("fvg", "ob", "vi") and a.kind == "bear" and px < a.bottom < up[2])
+                nd = sum(1 for a in live if a.typ in ("fvg", "ob", "vi") and a.kind == "bull" and dn[2] < a.top < px)
+                if nu != nd:
+                    draw = 1 if nu < nd else -1
         else:
             draw = 1 if up else (-1 if dn else 0)
         # premium / discount of the dealing range between the nearest untaken swings
@@ -493,18 +615,69 @@ def table(df: pd.DataFrame, es_pt: float = 1.0, react_days: int = 2, lookback: i
     if X:
         cols += [k_ for k_ in (rows[0] if rows else {}) if k_ not in cols]
     out = pd.DataFrame(rows, columns=cols or None).set_index("date")
-    if flip_triggers and len(out):
-        fl = _flip(d, w, arrs, flip_triggers)
+    if raw_m:                                        # review fix (other#5): the flip / column finish functions compare array levels with engine-scale prices, so the raw monthly arrays enter them mapped by the adj
+        from . import bh7 as _bh7m                   # of the array's first usable session [our interpretation: one fixed mapping per array; the per-day mapping above stays exact for the draw / react rows]
+        arrs = [_bh7m.shifted(a, _bh7m.adj_before(adj, d.index[min(int(a.known), D - 1)], df.index.tz, cut_min, bar_minutes(df))) if getattr(a, "rawk", False) else a for a in arrs]
+    b1 = X.get("b1") or {}
+    pd3_log = None
+    fl_b2 = {}
+    if b2:
+        from . import bh2
+        fl_b2 = bh2.flip_cfg(b2)                     # caption-gap bias_htf#2/7: flip_pd3 neutral result / first-array caution log
+        pd3_log = fl_b2.get("pd3_log")
+    fl_b3 = {}
+    if b3:
+        from . import bh3
+        fl_b3 = bh3.flip_cfg(b3, es_pt)              # caption-gap bias_htf#3/7: the tue_fail tolerance
+    defer = bool(flip_triggers and "ob_low_touch" in flip_triggers and X)          # caption-gap BH-B9-HTF-OB-low-trade-through: the objective-met columns come from add_columns
+    if flip_triggers and len(out) and not defer:
+        fl = _flip(d, w, arrs, flip_triggers, dict(b1.get("fl") or {}, **fl_b2, **fl_b3, **({"wk_joint": wk_joint} if wk_joint is not None else {})))
         out["flip"] = [fl.get(pd.Timestamp(x), 0) for x in out.index]
     if X and len(out):
         out = BH.add_columns(out, X, d, w, arrs, og_df, on, df, es_pt, vi)
+    if defer and len(out):
+        cfg_ = dict(b1.get("fl") or {}, **fl_b2, **fl_b3)
+        if wk_joint is not None:
+            cfg_["wk_joint"] = wk_joint
+        if "obj_day" in out or "obj_week" in out:
+            pos_k = {t_.date(): q for q, t_ in enumerate(d.index)}
+            om = np.zeros(len(d), int)
+            for x_, a_, b_ in zip(out.index, out.obj_day.values if "obj_day" in out else np.zeros(len(out), int), out.obj_week.values if "obj_week" in out else np.zeros(len(out), int)):
+                om[pos_k[x_]] = int(bool(a_) or bool(b_))
+            cfg_["obj"] = om
+        fl = _flip(d, w, arrs, flip_triggers, cfg_)
+        out["flip"] = [fl.get(pd.Timestamp(x), 0) for x in out.index]
+    if b2 and len(out):
+        from . import bh2
+        out = bh2.finish(out, b2, d, w, arrs, es_pt, b1.get("dr"), pd3_log)       # caption-gap bias_htf#2/7 (bh2.py): the columns after the flip
+    if b3 and len(out):
+        from . import bh3
+        out = bh3.finish3(out, b3, d, w, arrs, es_pt, df)                           # caption-gap bias_htf#3/7 (bh3.py): the columns after bh2.finish
+    b4 = dict(X.get("b4") or {})
+    if b4 and len(out):
+        b4["_cut"] = int(cut_min)
+        out = BH4.finish4(out, b4, d, w, arrs, es_pt, df)                            # caption-gap bias_htf#4/7 (bh4.py): the columns after bh3.finish3
+    b5 = dict(X.get("b5") or {})
+    if b5 and len(out):
+        if X.get("pd20"):
+            b5["_pd20"] = X["pd20"]
+        out = BH5.finish5(out, b5, d, w, arrs, es_pt, df)                            # caption-gap bias_htf#5/7 (bh5.py): the columns after bh4.finish4
+    b6 = dict(X.get("b6") or {})
+    if b6 and len(out):
+        from . import bh6
+        out = bh6.finish6(out, b6, d, w, arrs, es_pt, df)                            # caption-gap bias_htf#6/7 (bh6.py): the columns after bh5.finish5
+    if b7 and len(out):
+        from . import bh7
+        out = bh7.finish7(out, b7, d, w, arrs, es_pt, df)                            # caption-gap bias_htf#7/7 (bh7.py): the columns after bh6.finish6
     return out
 
 
-FLIP_TRIGGERS = ("ob_mt", "wk_dc", "flip_pd3", "flip_close_above", "flip_thu_wopen")
+FLIP_TRIGGERS = ("ob_mt", "wk_dc", "flip_pd3", "flip_close_above", "flip_thu_wopen",
+                 "wk_bisi", "inv3", "ob_low_touch", "wk_rb", "d_breaker", "inv3_lit",       # (caption-gap bias_htf#1/7, bh1.py: the five before the last)
+                 "tue_fail")                                                                 # (caption-gap bias_htf#3/7, bh3.TueFail: B8-tuesday-failure-swing-flip)
 
 
-def _flip(d: pd.DataFrame, w: pd.DataFrame, arrs: list, triggers: tuple) -> dict:
+def _flip(d: pd.DataFrame, w: pd.DataFrame, arrs: list, triggers: tuple, cfg: dict | None = None) -> dict:
     """Stateful bias column (B8; shared helper for B8a-f, B9, B13, B17.3). The state persists
     from day to day and changes only on a trigger, evaluated at each completed session's close
     and applied from the NEXT session (no look-ahead). Triggers:
@@ -521,6 +694,19 @@ def _flip(d: pd.DataFrame, w: pd.DataFrame, arrs: list, triggers: tuple) -> dict
               result is set to neutral); mirrored for a bullish state [our interpretation: any one]
       flip_thu_wopen  (B8e; cc08_001 ~24:20) a Thursday body close back across the week's
               opening price against the state -> the other side
+    Caption-gap pass (bias_htf#1/7, bh1.FlipState; `cfg` = the "fl" block of Params.bx plus an optional "obj" array of the B17.3 objective-met flags per session):
+      wk_bisi       (BH-weekly-BISI-CE-and-full-close, 011 ~5:06; 047 ~2:05) a weekly close below the low of the nearest weekly bull FVG under the previous weekly close -> -1 (above the
+                    top of the nearest weekly bear FVG above it -> +1); with cfg "ce" a weekly close below its CE (above, for the bear one) turns a bullish (bearish) state neutral
+      inv3_lit      the same sequence with the spec's literal inefficiency: the nearest daily BEAR FVG below a bullish state (BULL FVG above a bearish one) instead of the supporting FVG
+      inv3          (BH-B8-draw-flip-via-inversion, 011 ~0:49; 063 ~2:57) bias -> neutral when the guarding daily swing low is taken and price trades into the nearest daily bull FVG under it
+                    (the opposing inefficiency) -> the opposite bias after a daily close through that FVG and a later day that trades back into it and closes below it again
+      ob_low_touch  (BH-B9-HTF-OB-low-trade-through, 062 ~22:39) objective met: a daily trade (no close needed) below the last bullish daily OB candle's low -> neutral (not bearish)
+      wk_rb         (BH-weekly-rejection-block-range-proof, 070 ~1:01) an indecisive weekly candle (body < 30 % of its range) that traded into a weekly FVG -> neutral until a daily high above its
+                    body top (+1) or a daily low below its low (-1)
+      d_breaker     (BH-B8-daily-breaker-bias, 035 ~51:30) a daily bearish (bullish) breaker, once a later day trades into it and closes below (above) it -> -1 (+1); a close above its top
+                    (below its bottom) -> neutral
+    cfg "persist" (BH-B9-retrace-above-swing-low, 077 ~11:02) suppresses a flip to the opposite state while the daily low (high) stays above (below) the last daily pivot low (high) and the
+    nearest bull (bear) daily FVG is still partly open; cfg "b7" ('mt_trade' / 'ob_close') changes the level the ob_mt trigger tests (BH-B7-last-daily-OB-guard).
     stop_flip (B8f) is intraday and lives in the engine (Params.stop_flip), not in this column.
     Returns {session date: state known before that session}."""
     if "stop_flip" in triggers:
@@ -545,16 +731,44 @@ def _flip(d: pd.DataFrame, w: pd.DataFrame, arrs: list, triggers: tuple) -> dict
     last_week = None                               # the last COMPLETED week's row
     last_fri = None                                # index of the last completed Friday session
     broken: set = set()                            # flip_pd3: arrays closed through in this state
+    cfg = cfg or {}
+    joint = cfg.get("wk_joint")
+    b7 = cfg.get("b7", "mt_close")
+    new_tr = bool(set(triggers) & {"wk_bisi", "inv3", "inv3_lit", "ob_low_touch", "wk_rb", "d_breaker"}) or bool(cfg.get("persist"))
+    fs = None
+    if new_tr:
+        from . import bh1
+        fs = bh1.FlipState(d, w, arrs, triggers, cfg)
+    tf_obj, tf_hold = None, None                   # caption-gap B8-tuesday-failure-swing-flip
+    if "tue_fail" in triggers and cfg.get("tue_tol") is not None:
+        from . import bh3
+        tf_obj = bh3.TueFail(d, w, cfg["tue_tol"])
+    pd3n = cfg.get("pd3n")                         # caption-gap B8-three-pd-array-abort: the displacement multiple (None = flip_pd3 flips as built)
+    pd3_log = cfg.get("pd3_log")                   # {date: arrays closed through in the state, known before the session} (the first-array caution)
+    pd3_pend, pd3_set = 0, -1
     for k in range(len(d)):
         out[d.index[k]] = state                     # known before session k
+        if pd3_log is not None:
+            pd3_log[d.index[k]] = len(broken)
         prev = state
         if "ob_mt" in triggers and k >= 1:
             bull = [a for a in obs if a.kind == "bull" and a.known <= k]
             bear = [a for a in obs if a.kind == "bear" and a.known <= k]
-            if bull and c[k] < bull[-1].ce <= c[k - 1]:
-                state = -1
-            if bear and c[k] > bear[-1].ce >= c[k - 1]:
-                state = 1
+            if b7 == "mt_trade":                    # caption-gap BH-B7-last-daily-OB-guard: any trade through the MT (a wick) counts
+                if bull and l[k] < bull[-1].ce <= c[k - 1]:
+                    state = -1
+                if bear and h[k] > bear[-1].ce >= c[k - 1]:
+                    state = 1
+            elif b7 == "ob_close":                  # ... or a close through the OB's far side
+                if bull and c[k] < bull[-1].bottom <= c[k - 1]:
+                    state = -1
+                if bear and c[k] > bear[-1].top >= c[k - 1]:
+                    state = 1
+            else:
+                if bull and c[k] < bull[-1].ce <= c[k - 1]:
+                    state = -1
+                if bear and c[k] > bear[-1].ce >= c[k - 1]:
+                    state = 1
         if "flip_pd3" in triggers and state != 0 and k >= 1:
             for j, a in enumerate(pd_arrs):
                 if j in broken or a.known > k or a.kind != ("bull" if state > 0 else "bear"):
@@ -565,7 +779,13 @@ def _flip(d: pd.DataFrame, w: pd.DataFrame, arrs: list, triggers: tuple) -> dict
                 if intact and (c[k] < lvl if state > 0 else c[k] > lvl):
                     broken.add(j)
             if len(broken) >= 3:
-                state = -state
+                if pd3n:                           # caption-gap B8-three-pd-array-abort (bias_htf#2/7): abandon the bias (neutral); the opposite state only after a displacement day
+                    pd3_pend, pd3_set = -state, k
+                    state = 0
+                    from . import bh2 as _bh2
+                    _bh2.sw("pd3_result")
+                else:
+                    state = -state
         if "flip_close_above" in triggers and state != 0 and k >= 1:
             ub = max(o[k - 1], c[k - 1])
             lb = min(o[k - 1], c[k - 1])
@@ -593,16 +813,40 @@ def _flip(d: pd.DataFrame, w: pd.DataFrame, arrs: list, triggers: tuple) -> dict
                 state = -1
             elif state < 0 and c[k] > wo > o[k]:
                 state = 1
+        if tf_obj is not None:                       # caption-gap B8-tuesday-failure-swing-flip (bias_htf#3/7): the failure swing at Tuesday's close flips the state for Wed-Fri
+            if d.index[k].weekday() == 1 and k >= 1 and d.index[k - 1].weekday() == 0 and wk_of[k - 1] == wk_of[k]:
+                v_ = tf_obj.step(k)
+                if v_ and v_ != state:
+                    tf_hold = (state, v_, wk_of[k])
+                    state = v_
+                    from . import bh3 as _bh3
+                    _bh3.sw("tue_fail")
+            if tf_hold is not None and (k + 1 >= len(d) or wk_of[k + 1] != tf_hold[2]):
+                if state == tf_hold[1]:
+                    state = tf_hold[0]               # the week is over: the state before the failure swing returns [our interpretation of 'for the rest of the week']
+                tf_hold = None
         if "wk_dc" in triggers and k in wk_last:
             r = wk_last[k]
             if last_dn_week is not None and r.close > last_dn_week:
                 state = 1
             elif last_up_week is not None and r.close < last_up_week:
-                state = -1
+                if joint is None or joint.get(d.index[k].date(), False):
+                    state = -1                       # (caption-gap B8-weekly-ith-both-indices-close: with wk_dc_joint only while ES and NQ both closed below)
             if r.close < r.open:
                 last_dn_week = r.high
             elif r.close > r.open:
                 last_up_week = r.low
+        if pd3_pend and k > pd3_set:                 # B8-three-pd-array-abort: a displacement day in the new direction ends the neutral wait
+            if state != 0:
+                pd3_pend = 0
+            elif k >= 5:
+                adr_ = float((h[k - 5:k] - l[k - 5:k]).mean())
+                rng_ = float(h[k] - l[k])
+                if adr_ > 0 and rng_ >= float(pd3n) * adr_ and ((pd3_pend > 0 and c[k] >= l[k] + 0.75 * rng_) or (pd3_pend < 0 and c[k] <= l[k] + 0.25 * rng_)):
+                    state = pd3_pend
+                    pd3_pend = 0
+        if fs is not None:
+            state = fs.step(k, state, last_week, prev)       # caption-gap bias_htf#1/7: the five new triggers and the B9 persistence
         if k in wk_last:
             last_week = wk_last[k]
         if d.index[k].weekday() == 4:
@@ -667,8 +911,8 @@ def opening_gaps(df: pd.DataFrame, es_pt: float = 1.0, ndog_min_pts: float = 1.0
         weekend = (t[k] - t[k - 1]) > pd.Timedelta(hours=30)
         if weekend and src not in ("sunday_bars", "sunday_else_monday"):
             continue
-        if not weekend and abs(b - a) <= ndog_min_pts * es_pt:
-            continue
+        if not weekend and (abs(b - a) <= ndog_min_pts * es_pt if ndog_min_pts > 0 else False):
+            continue                                  # (ndog_min_pts 0 = every NDOG, a zero-size gap included: coverage gap 3b)
         pm = t[k - 1].hour * 60 + t[k - 1].minute
         if not weekend and not (960 <= pm < 1020):
             continue                                  # holiday early close: not a 17:00 close
@@ -759,7 +1003,7 @@ class GapList(list):
 
 def gaps_for_day(g: pd.DataFrame, day, nwog_keep: int = 5, nwog_days: int = 0, skip_holiday: bool = False,
                  trading_days: bool = False, with_dir: bool = False, reb: dict | None = None,
-                 holiday_pick: str = "all", ref_px: float | None = None) -> list[tuple]:
+                 holiday_pick: str = "all", ref_px: float | None = None, ndog_life: str = "friday") -> list[tuple]:
     """Gaps in force at 09:30 of `day`: NWOGs (the last `nwog_keep`, or with `nwog_days` > 0
     every NWOG from the last that many trading days - ICT's 60-day maximum, 051 ~18:02,
     "60 market days", 065) and this week's NDOGs. Returns (kind, high, low, ce).
@@ -813,7 +1057,16 @@ def gaps_for_day(g: pd.DataFrame, day, nwog_keep: int = 5, nwog_days: int = 0, s
         if len(both):
             best = min(both.itertuples(), key=dist)
             nw, nr = nw[(nw.week.values == best.week)], nr[(nr.week.values == best.week)]
-    nd = k[(k.kind == "ndog") & (k.week == wk)]
+    if ndog_life == "friday":
+        nd = k[(k.kind == "ndog") & (k.week == wk)]
+    elif ndog_life == "16h":                          # coverage gap 3b (025 ~24:41): only the NDOG formed the evening before (18:00 to the NY AM)
+        nd = k[(k.kind == "ndog") & (k.known >= cut - pd.Timedelta(hours=16))]
+    else:                                             # "5d": the NDOGs of the last five trading days
+        from .calendar import prev_trading_day
+        d0 = day
+        for _ in range(5):
+            d0 = prev_trading_day(d0)
+        nd = k[(k.kind == "ndog") & (k.known >= pd.Timestamp(d0, tz=NY_TZ) + pd.Timedelta(hours=17))]
     sel = pd.concat([nw, nr, nd])
     if with_dir:                      # caption-gap L5: (kind, high, low, ce, dir) - the labels as a tag, "up" / "down"
         return [(r.kind, r.high, r.low, r.ce, r.dir) for r in sel.itertuples()]
@@ -826,3 +1079,65 @@ def gaps_for_day(g: pd.DataFrame, day, nwog_keep: int = 5, nwog_days: int = 0, s
 
 
 NY_TZ = "America/New_York"
+
+
+# --- Caption-gap pass bias_htf#5/7 helpers (no table effect) -----------------------------------------------------------------------------------------
+
+def mw_side(m: int, w: int) -> int:
+    """M17-swing-trade-definition (cc06_001 ~0:50: 'trade durations of two weeks or longer in time'): the M/W side gate of the future swing engine - +1 only when the monthly AND the weekly bias are both bullish,
+    -1 only when both are bearish, else 0 (no swing trade). The table's `bias_m` / `bias_w` columns are the inputs (`mw_side_row`)."""
+    m, w = int(m or 0), int(w or 0)
+    return 1 if (m > 0 and w > 0) else (-1 if (m < 0 and w < 0) else 0)
+
+
+def mw_side_row(row) -> int:
+    def g(k):
+        try:
+            v = row.get(k)
+            return 0 if v is None or v != v else int(v)
+        except Exception:
+            return 0
+    return mw_side(g("bias_m"), g("bias_w"))
+
+
+def mega_tag(entry_day, exit_day, symbol: str = "", min_days: int = 126, zb_handles: float | None = None) -> str:
+    """new-mega-trade-definition (cc11_003 ~0:37, cc11_004 ~43:02: 'six to nine months or more in the stock market'): "mega" when a position entered at a quarterly-shift / seasonal low was held at least
+    `min_days` trading days (Params.mega_min_days; stocks: 6-9+ months) - or, for the bonds (ZB), when the move is at least 10 handles (about $10,000 per contract; `zb_handles`, a tag only) - else "".
+    The hold counts the weekdays from entry to exit (holidays are not removed) [our interpretation]; a classifier for a future stock / position engine."""
+    if str(symbol).upper().startswith("ZB") and zb_handles is not None:
+        return "mega" if abs(float(zb_handles)) >= 10.0 else ""
+    a, b = pd.Timestamp(entry_day).normalize(), pd.Timestamp(exit_day).normalize()
+    n = int(np.busday_count(a.date(), b.date()))
+    return "mega" if n >= int(min_days) else ""
+
+
+def swing_stop(daily: pd.DataFrame, i: int, side: int, mode: str = "daily_swing", h4: pd.DataFrame | None = None, entry: float | None = None, pad: float = 0.0, asof=None) -> float:
+    """E6-swing-stops (cc05_016 ~00:10:14; cc06_004 ~00:21:17), research helper: the stop of a swing trade entered on daily bar `i` (only the bars BEFORE i are read). A long's stop sits under
+      "daily_swing"  the latest 3-bar daily pivot low confirmed by bar i-1 (the swing low most recently created on the daily chart), less `pad`;
+      "ssl_behind"   the nearest 4h swing low under `entry` (the short-term sell-side liquidity behind the entry level; 3-bar 4h pivots of the bars that ended by `asof`, default the start of daily bar i),
+                     less `pad`.
+    A short mirrors it (the pivot high, plus pad). NaN when no pivot exists. [our interpretation: the swing-low definition is the 3-candle pivot.]"""
+    from . import levels as _L
+    s = 1 if side >= 0 else -1
+    if mode == "daily_swing":
+        h = daily.high.values[:i].astype(float)
+        l = daily.low.values[:i].astype(float)
+        ph, pl = _L.pivots(h, l, 1)
+        if s > 0:
+            return float(pl[-1].price) - pad if pl else float("nan")
+        return float(ph[-1].price) + pad if ph else float("nan")
+    if mode == "ssl_behind":
+        if h4 is None or entry is None:
+            return float("nan")
+        t0 = pd.Timestamp(asof if asof is not None else daily.index[i])
+        t0 = t0.tz_localize(None) if t0.tzinfo is not None else t0
+        idx = pd.DatetimeIndex(h4.index)
+        end = (idx.tz_localize(None) if idx.tz is not None else idx) + pd.Timedelta(hours=4)
+        x = h4[end <= t0]
+        ph, pl = _L.pivots(x.high.values.astype(float), x.low.values.astype(float), 1)
+        if s > 0:
+            c = [q.price for q in pl if q.price < entry]
+            return float(max(c)) - pad if c else float("nan")
+        c = [q.price for q in ph if q.price > entry]
+        return float(min(c)) + pad if c else float("nan")
+    raise ValueError(f"swing_stop mode {mode!r}: expected 'daily_swing' or 'ssl_behind'")

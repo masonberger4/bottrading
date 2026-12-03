@@ -14,6 +14,13 @@ import pytest
 from claude_hf import daytypes as DT
 from mentorship import backtest as B, calendar as C, manage as MG, newscal as NC, strategy as S, study
 from mentorship.strategy import Params
+from dataclasses import dataclass as _oa_dc
+
+
+@_oa_dc
+class Params(Params):   # OA1029: these tests were written for the pre-build engine and exercise other rules - every OA1029 default back at its old value
+    __annotations__ = {k: object for k in __import__('mentorship.study', fromlist=['OA1029_OLD']).OA1029_OLD}
+    locals().update(__import__('mentorship.study', fromlist=['OA1029_OLD']).OA1029_OLD)
 
 from test_review_fixes import A_LOCK, A_ROWS, BASE, D0, day, history  # noqa: E402  (shared scenario builders)
 from test_entries_stops import _no_look_ahead  # noqa: E402
@@ -195,9 +202,9 @@ def test_calendar_block_rules():
     assert S.blocked(CPI_EVE, "AM", P(pre_cpi="skip")) == "pre_cpi" and S.blocked(CPI_EVE, "AM", P(skip_pre_cpi=True)) == "pre_cpi"
     assert S.blocked(CPI_EVE, "AM", P(pre_cpi="small")) is None and S.blocked(CPI_EVE, "AM", P()) is None
     ch = date(2025, 2, 11)
-    assert S.blocked(ch, "AM", P(fed_chair_skip_am=True)) == "fed_chair" and S.blocked(ch, "PM", P(fed_chair_skip_am=True)) is None
+    assert S.blocked(ch, "AM", P(fed_chair_skip_am=True)) == "fed_chair" and S.blocked(ch, "PM", P(fed_chair_skip_am=True), 810) is None      # (FED-SPEECH A: no entry before 13:30 in any session, so the PM check names its time)
     assert S.blocked(ch, "AM", P()) is None                            # default OFF (unverified calendar)
-    assert S.blocked(ch, "LON", P(fed_chair_skip_am=True)) is None     # the day rules cover the NY AM family only
+    assert S.blocked(ch, "LON", P(fed_chair_skip_am=True)) == "fed_chair"     # (cards S1 review: FED-SPEECH A blocks London too - every entry before 13:30)
     au = date(2026, 4, 8)
     assert S.blocked(au, "AM", P()) is None and S.blocked(au, "AM", P(skip_auction_am=True)) == "auction_am"
     assert S.blocked(au, "PM", P(skip_auction_am=True)) is None
@@ -340,8 +347,8 @@ def test_pre_open_windows_pre8_lon_and_am_from_0830():
 def test_window_helpers():
     ctx = ctx_for(A_ROWS)
     assert NC.extra_windows(Params(), ctx, NORMAL, "ES") == []
-    assert NC.extra_windows(Params(pre_0820=True), ctx, NORMAL, "ES") == [("PRE8", 500, 570)]
-    assert NC.extra_windows(Params(pre_0820=True, am_from_0830=True), ctx, NORMAL, "ES") == [("PRE8", 500, 510)]
+    assert NC.extra_windows(Params(pre_0820=True, pre_0900=False), ctx, NORMAL, "ES") == [("PRE8", 500, 570)]     # (PREMARKET-ENTRY card: pre_0900 is on by default)
+    assert NC.extra_windows(Params(pre_0820=True, pre_0900=False, am_from_0830=True), ctx, NORMAL, "ES") == [("PRE8", 500, 510)]
     assert NC.extra_windows(Params(pre_0820=True, pre_0900=True), ctx, NORMAL, "ES") == [("PRE8", 500, 540)]
     assert NC.extra_windows(Params(pre_0820=True), ctx, date(2026, 4, 14), "ES") == []
     assert NC.extra_windows(Params(ny_kz_futures=True), ctx, date(2026, 4, 14), "ES") == [("PRE8", 500, 570)]
@@ -677,7 +684,7 @@ def test_pm_carry_draw_in_the_engine():
 
 def test_trade_news_tags_and_funnel_keys():
     t = go(EVE)[0]
-    assert t.news_tags == "fomc_eve"
+    assert t.news_tags == "fomc_eve|pre_fomc_only"      # (caption-gap news_calendar_times#1/1: the lone-release FOMC eve is tagged pre_fomc_only)
     assert go(NORMAL)[0].news_tags == ""
     S.FUNNEL = __import__("collections").Counter()
     try:

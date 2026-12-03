@@ -1,0 +1,225 @@
+conflict,pos,position
+MONDAY,A,Trade Mondays like any other day (he shows many Monday trades)
+MONDAY,B,"Skip Mondays (accumulation/manipulation), except NFP-week Mondays or an obvious setup"
+CPI-WEEK,A,"Day before CPI: quiet, small risk, bread-and-butter only, then stop"
+CPI-WEEK,B,"Mon-Wed are difficult/range-bound in RTH (ETH trends); after Wednesday's PM it gets easy, expansion Thu/Fri"
+CPI-WEEK,C,Trade Monday and Tuesday before a midweek CPI/PPI; a no-news day must show clean price
+AFTER-BIG-DAY,A,"Large ORG / large prior range: chop for 30-45 min, run near 11:00, prefer the PM"
+AFTER-BIG-DAY,B,After a very large down day avoid the whole morning session (no trades 09:30-10:30)
+LUNCH-WINDOW,A,12:00-13:00
+LUNCH-WINDOW,B,12:00-13:30 (90 minutes)
+LUNCH-WINDOW,C,11:30-13:30 (2 hours); setup forms in the first hour
+LUNCH-WINDOW,D,The lunch retracement can start as early as 10:30
+LUNCH-TRADE,A,Avoid / consolidation: lunch is a stop run against the AM; trade only if you know its rules
+LUNCH-TRADE,B,Trade it: lunch macro is a setup with its own target (short or long against the morning)
+LUNCH-TARGET,A,The liquidity protecting the AM move (AM winners' trailed stops; most recent AM high/low)
+LUNCH-TARGET,B,"The FIRST swing low (bull day) / high (bear day) that formed after 10:00, looking left from 11:30"
+LUNCH-TARGET,C,The low (high) made in the 09:50-10:10 macro / the 10:00 low
+MACRO-GRID,A,"Fixed named macros only (09:50-10:10, 10:50-11:10, lunch, 14:50-15:10, 15:15-15:45); don't invent others"
+MACRO-GRID,B,"Every hour: the last 10 minutes of an hour and the first 10 of the next (:50-:10), incl. 07:50-08:10, 08:50-09:10, 13:50-14:10"
+LAST-HOUR,A,"One final-hour macro 15:15-15:45; after the HTF target is hit 15:45-16:00 only ""sputters""; flat by 15:50-16:00"
+LAST-HOUR,B,"Several last-hour macros (14:50-15:10, 15:15-15:45, then MOC 15:45/15:50-16:00 ""supercharge""); hold runners into them"
+LONDON-MACRO,A,London macro is exactly 03:30
+LONDON-MACRO,B,"No single London macro time (2023: London kill zone; :50-:10 grid in 2026 would give 02:50-03:10, 03:50-04:10)"
+PYRAMID-WHERE,A,Only on the favourable side of equilibrium of the leg/range; no adds past EQ or after partials
+PYRAMID-WHERE,B,Add in drawdown (toward the wick/VI low) or keep adding into an IFVG
+PYRAMID-WHERE,C,Don't add above your average; re-add partials only after a retrace far (~20-30 handles) from the exit
+PYRAMID-SIZES,A,"Decreasing: largest first (6,3,1 / 6,3,2,1 / 5,4,3,2,1)"
+PYRAMID-SIZES,B,"6 then 4 (= 10), or 6/4/5 by levels"
+REENTRY,A,"Yes, same narrative and same (full) size"
+REENTRY,B,"Yes, but at half size (halve after a loss)"
+REENTRY,C,"No re-entry on the same leg (""There has to be rules""); one chance, then stop"
+MIN-ROOM,A,~10 handles of room to take 5 (ES); experienced may take 5-handle moves
+MIN-ROOM,B,NQ 10 / ES 5 minimum move; setup needs ~20 NQ handles of room
+MIN-ROOM,C,"At least 15 NQ handles net of spread, or no trade"
+FIXED-RR,A,"Targets at liquidity / PD arrays (the draw), not a fixed multiple"
+FIXED-RR,B,A fixed 1:1 can be profitable for a skilled trader (and is the beginner drill)
+STOP-MGMT,A,"Keep the initial stop (day trade) and pay yourself with partials; trail only to structure, not early"
+STOP-MGMT,B,Protect/exit at the CE of the last opposing wick before the stop is challenged
+SMT-USE,A,Qualifier only: confirms a turn at a PD array with time and draw
+SMT-USE,B,Act on it: take a partial when NQ makes a higher high and ES doesn't; down-weight on headline days
+SMT-USE,C,Use relative strength to choose the market: short the weakest index / the one nearest its old ATH
+SMT-USE,D,"Use it to pick the lagging market's target: the ""sick sister"" still has clean highs to run (long the lagger)"
+SMT-SET,A,"ES, NQ and YM all count"
+SMT-SET,B,"NQ vs ES only; the Dow is down-weighted (""only 30 stocks"")"
+ASIA,A,No: Asia moves too little to trade indices
+ASIA,B,Yes: Asia protocol around the 18:00 NDOG / bread-and-butter liquidity
+BIAS-SOURCE,A,"Top-down: weekly, then daily draw; intraday trades follow it"
+BIAS-SOURCE,B,"The ORG alone: premium ORG = shorts only, discount ORG = longs (first 30-60 min)"
+BIAS-SOURCE,C,"The last three RTH ORGs graded, ""without a hard line higher time frame bias"""
+BIAS-SOURCE,D,Weekly draw = the nearest higher-timeframe pool (path of least resistance) in the primary trend
+ATH-RULE,A,"Near all-time highs, don't pick the top: daily bias stays long; shorts only intraday and only when seasoned"
+ATH-RULE,B,No special rule: follow the draw both ways
+CONTRACT,A,Front month / delivery contract (or the largest open interest contract)
+CONTRACT,B,"Back-adjusted continuous contract: for old highs/lows at ATHs, and (107) only to reveal volume imbalances"
+CONTRACT,C,Compute targets on both delivery and continuous; take the one closest to market price
+NEWS-WAIT,A,Wait at least 30 minutes after a high/medium-impact release
+NEWS-WAIT,B,15-30 minutes after the release is fine (even NFP)
+NEWS-WAIT,C,Only skip the 08:30/08:31 news candles; enter from ~08:32 if there is a setup
+NEWS-WAIT,D,"Trade off the release itself: 08:30 open/wick CE, the 08:30 candle's extreme as the draw, the release as the Judas"
+NEWS-HOLD,A,No: square positions ahead of CPI/PPI; don't trade the numbers
+NEWS-HOLD,B,Yes: a pre-market trade can let the 08:30 release run into its target
+FOMC-DAY,A,"Trade only to 10:30 with no hard bias, then sit until after 14:00/14:30"
+FOMC-DAY,B,"Trade the afternoon two-stage delivery: first FVG after 14:00, second wave from 14:30 (often the opposite way)"
+FOMC-DAY,C,Don't trade the 14:00 release; 14:00-14:45 observation only; normal routine after 14:45
+NFP-THU-FRI,A,No: NFP week = trade Mon-Wed to 11:00 (new traders done by 07:00 Wed); NFP Friday no live trading
+NFP-THU-FRI,B,Yes: experienced traders trade NFP Thursday and Friday (after the initial volatility)
+OPEN-RANGE-TRADE,A,"No: 09:30-10:00 is erratic ""amateur hour""; wait, then trade from 10:00"
+OPEN-RANGE-TRADE,B,"Yes: trade at or right after the open toward the ORG CE, or the first presented FVG"
+FPFVG-DEF,A,"By time: the first FVG on the 1m between 09:31 and 10:00 (09:31 middle candle), used all week"
+FPFVG-DEF,B,"By context: the first FVG made by displacement through a swing; not the 09:30 candle on gap days; can be a later, more prominent one"
+FPFVG-DEF,C,The wick to the left of an FVG (low to CE) takes precedence as the first presented array
+FPFVG-DEF,D,Any time anchor: the first FVG after any session or macro start (e.g. 13:30)
+ORG-CLOSE,A,16:14 last RTH 1m print / 16:15 settlement
+ORG-CLOSE,B,"16:00 close (the ""bell"")"
+ORG-CE-WINDOW,A,"By 10:00 (first 30 minutes), ~70% of the time"
+ORG-CE-WINDOW,B,Valid through the first hour (to 10:30)
+ORG-AFTER-CE,A,"Continue: through CE to full gap closure, then beyond (-0.5 SD; 6.5-8 SD on one-sided days)"
+ORG-AFTER-CE,B,"Done or fade: CE hit = ""done ... relax""; if the next octant fails it is not bullish; back at CE after target = 50/50"
+ORG-SIZE,A,"Every gap the same: grade CE and quarters, expect a reprice into it (large gap = chop, prefer PM)"
+ORG-SIZE,B,"Size buckets: 20-75 handles likes CE; 75-120 gray; extreme (>120) gaps only reach the near quadrant, then ""gap and go"""
+ORG-SIZE,C,Quadrants only on gaps of 20+ handles; smaller ones just eyeball the CE
+ORG-SIZE,D,"Small ORG (under ~20-40 NQ handles): no ORG play, wait for 10:00"
+GAP-LIFE,A,Keep NWOGs for months (every NWOG in the last 60 days; they work 6-9 months)
+GAP-LIFE,B,"NWOGs 5 weeks, NDOGs 5 days"
+MSS-CLOSE,A,Wick / 1-tick trade-through is enough
+MSS-CLOSE,B,A close/body beyond the swing is required
+OB-CANDLE,A,The series is one block; use the open of the first (highest/lowest) candle
+OB-CANDLE,B,The candle with the largest body in the series
+OB-CANDLE,C,"""Book definition"": the last candle if it is the largest or the smallest; the first if uniform"
+OB-CLOSE,A,No close needed: trading through the OB open is the change in state
+OB-CLOSE,B,A later candle must trade above the OB's high (Core Content validation)
+IFVG-CONFIRM,A,"One candle close beyond the gap, then a new candle returns to it"
+IFVG-CONFIRM,B,Close beyond plus a second confirmation (retest close / body outside then return / next candle refuses / body past CE)
+IFVG-CONFIRM,C,Price must pass through the gap twice
+BREAKER-ZONE,A,Body of the breaker candle
+BREAKER-ZONE,B,Full candle range incl. wicks
+UNICORN,A,An FVG inside a breaker (same location)
+UNICORN,B,Second-stage redistribution of a market maker model
+FVG-VALID,A,Any FVG in the draw's direction (with quality filters)
+FVG-VALID,B,"Only first-presented FVGs, or FVGs anchored to (touching) an octant/quadrant grade level"
+RANGE-ANCHOR,A,Wicks (swing extremes)
+RANGE-ANCHOR,B,"Bodies (""the bodies tell you the real narrative"")"
+LIQ-LOCATION,A,"Beyond wick extremes: old highs/lows, relative equal highs/lows"
+LIQ-LOCATION,B,Below/above clusters of candle bodies
+PREMARKET-ENTRY,A,Wait for 09:30 (no 08:30 news = wait for the open; act on bias only after 09:30)
+PREMARKET-ENTRY,B,"Trade pre-market (07:00-09:00, or 07:00-08:30 into a release) when the setup is there"
+PREMARKET-RANGE,A,07:00-09:00 pre-market session as one range (ends 08:30 on 08:30-news days)
+PREMARKET-RANGE,B,First 30 minutes (07:00-07:30) on news weeks; the whole first hour 07:00-08:00 otherwise
+PREMARKET-RANGE,C,"07:00-08:29/08:30 pre-release range on 08:30 news days (graded, SD-projected)"
+PREMARKET-RANGE,D,"First 30 min of 07:00, 08:00 or 09:00 (07:00-07:30 / 08:00-08:30 / 09:00-09:30); opening range = the next 30 min"
+PREMARKET-RANGE,E,"08:00-09:30 ETH 90-minute window (Venom): its high = buy side, low = sell side"
+PREMARKET-RANGE,F,Runs are trustworthy from 06:00 (05:00-06:00 dead time); 06:00-09:00 on NFP weeks
+TGIF-DEPTH,A,20-30% (25% the midpoint); 40%+ is reversal talk outside the model
+TGIF-DEPTH,B,"20-30% usually, up to 40% in extreme/rare cases (still TGIF)"
+TGIF-TIMING,A,Friday only (PM-leaning or London close)
+TGIF-TIMING,B,From Thursday 13:00 through Friday's close (measure from the high formed after Thursday 13:00)
+TGIF-TIMING,C,"If Friday doesn't deliver it, expect it Sunday 18:00/Monday; drop it after Tuesday"
+WEEK-PROFILE,A,Tuesday/Wednesday forms the low (high) of the week
+WEEK-PROFILE,B,"Wednesday (""hump day"") midweek retracement or reversal"
+WEEK-PROFILE,C,Thursday tends to create an intermediate-term high
+EXIT-STYLE,A,"One full exit at the first pool (+1 tick), e.g. counter-bias or post-holiday trades"
+EXIT-STYLE,B,"Staggered partials (chest/head, each new low) with a runner to the terminus or an extreme limit"
+STOP-MGMT,E,"Lock a small profit early (""steak dinner"") after the first target, then trail stepwise beyond defensive arrays / new lows"
+GAP-LIFE,D,NDOGs (Mon 18:00 and Friday) and Mon/Fri ORGs kept for the last two weeks
+WICK-PRIORITY,A,The FVG/VI itself; the adjacent wick is not graded
+WICK-PRIORITY,B,"The wick takes precedence: grade it (CE, quadrants) and set the stop beyond the wick"
+EXIT-DEPTH,A,Hold for the full target at the draw (with partials)
+EXIT-DEPTH,B,Lower exit threshold: close or trail tight from 75% of the projection; don't demand the exact target
+SHORT-LOCATION,A,"No: one-sided day already deep in the RTH range (esp. Friday, near lunch) is a poor short"
+SHORT-LOCATION,B,Yes if a swing low of the larger run broke: the range resets and its new EQ is a short-term premium
+PARTIAL-TRIGGER,A,"At targets/liquidity only: half off by T2, one runner"
+PARTIAL-TRIGGER,B,"On a warning candle: a body closes in the wrong half of the entry array, peel one of two"
+PARTIAL-TRIGGER,C,"Ladder: below each intermediate low, 25% at the event horizon of two pools, leave a 20% runner"
+TWO-SIDED,A,Stand aside (low probability); in rollover week trade very light and expect to be wrong
+TWO-SIDED,B,"Pick a side (gun to head), small size, scratch fast if wrong"
+TF-CHOP,A,"Go up (5m, 15m, then 1h/4h) to find the array the chop is working toward"
+TF-CHOP,B,Drop to a lower timeframe (15s/sub-1m) for the entry inside the higher-timeframe array
+OB-VALID,A,Any OB in the draw's direction after displacement
+OB-VALID,B,Only an OB sitting on an ORG gradient level (quadrant/octant); a propulsion block inherits from that parent
+STOP-MGMT,C,Cut or close when three supporting PD arrays are lost (the third gone = walk away)
+STOP-MGMT,D,Trail above the last three candles' extreme (or strangle on 15s) once the target looks unlikely
+STOP-MGMT,F,Move the stop to cover costs once price is halfway to the first partial
+FVG-VALID,C,"On a trending day, only the first FVG after the first-hour dealing range breaks"
+FVG-VALID,D,An FVG that holds more than 1-2 candles inside it is not valid
+GAP-LIFE,C,RTH opening range gaps: carry the last five
+NEWS-WAIT,E,"Fade the release's first leg once the range forms (after ~10:00), only on range-bound days"
+OVERNIGHT-HOLD,A,Flat by 16:00: day trades are never held overnight
+OVERNIGHT-HOLD,B,OSOK: hold a day-of-entry position overnight to a daily FVG CE (adds after midnight)
+STOP-MGMT,G,Break even / cover costs only after price has run 25% of the way to the profit target
+ORG-SIZE,E,"Bigger is better: need 40+ handles, ~75+ preferred; under 75 expect a lethargic high-resistance morning"
+FPFVG-DEF,E,On sub-1m charts the first gap after the 09:30 1m candle (from 09:31 on 15s) also counts
+FOMC-DAY,D,Inexperienced: avoid FOMC day entirely; the day before trade the morning only (careless price)
+STOP-PLACE,A,Below the mean threshold of the order block (nearest the sweep low)
+STOP-PLACE,B,"Just beyond the FVG-forming (middle) candle, 1 tick"
+STOP-PLACE,C,"Beyond candle 1 / the whole gap (conservative one-contract stop), 2-3 ticks past the far boundary"
+STOP-PLACE,D,One tick beyond the order block open/high inside the entry leg
+STOP-PLACE,E,"Tight: one tick past a wick CE or the gap CE (low resistance days, small ranges)"
+STOP-PLACE,F,Condition-based wide: entry gap range added again beyond the gap (2x) on high resistance days
+STOP-PLACE,G,"Beyond every nearby inefficiency: with two stacked FVGs, beyond the higher one / its CE"
+RANGE-REGIME,A,Fade: a run beyond the prior day's high/low is turtle soup back into the range; target the FVG just inside the old extreme
+RANGE-REGIME,B,Trade the break as continuation toward the next external pool (engine default)
+SEASON-ACTIVITY,A,"Yes: measure risk Jan-Feb, start dabbling in Feb, clean late Mar-May, choppy summer, best late Aug/Sep to mid Dec"
+SEASON-ACTIVITY,B,No calendar (engine default)
+TGIF-DEPTH,C,"Consolidation week: 40% minimum, 60% extreme (back to the middle of the weekly range)"
+OPEN-RANGE-TRADE,C,"Unclear-bias day: wait for the first hour (09:30-10:30), grade its range, trade PDAs on its gradients in the bias half"
+SMT-USE,E,"Only at liquidity events: the 09:30-10:00 opening range, news injections, a pool raid"
+CONTRACT,D,"Rollover week: trade the front month, but add the next contract's VIs/FVGs (15m/5m) as targets"
+FPFVG-DEF,G,Not a valid entry while relative equal highs/lows against it remain unswept in the first 30 minutes
+STOP-PLACE,H,"Volatility-based: in high volatility use the setup-timeframe (1m) swing, not the sub-minute swing"
+MIN-ROOM,D,Fixed cookie-cutter 15-30 handle target; no liquidity pool needed
+PREMARKET-RANGE,G,"07:00-09:30: mark the smoothest overnight REQ high and low; the first one raided = false break, the other is the draw"
+MONDAY,C,"Trade Mondays with rules: NFP-week Monday always; a no-news Monday only in pre-market (07:00-09:30), not after the open"
+NEWS-WAIT,F,Several 08:30 reports or split 08:30 + 10:00 news: wait for both sides to be taken; the first run can be fake (like FOMC)
+ORG-CE-WINDOW,C,Drop the 70% expectation on low resistance run days with unfinished liquidity beyond: expect a dash to the draw instead
+FPFVG-DEF,F,On RTH charts the first RTH FVG may be the second on ETH: watch the gap that bridges both sessions
+STOP-MGMT,H,"By condition: high resistance = no trailing, cover costs only; low resistance = relaxed stop, limits at targets, walk away"
+RESISTANCE-DAY,A,Beginner: stand aside on high resistance days; trade only low resistance runs
+RESISTANCE-DAY,B,"Trade both, but in high resistance frame nearer arrays, use wider stops, one contract, no trailing"
+RESISTANCE-DAY,C,Forecast it before the open: news at 08:30/first hour + not Monday + clear draws + ORG 45/75 = low resistance; large range days ~90% low resistance
+NDOG-DEF,A,ETH only: the 17:00 settlement (16:59 close) to the 18:00 reopen
+NDOG-DEF,B,Two NDOGs: also the RTH 16:14 settlement to the 18:00 open; use it when the 17:00 -> 18:00 gap is empty
+FVG-ENTRY,A,"Near edge or first quadrant (""buy the fair value gap high or upper quadrant""); a CE limit may never fill"
+FVG-ENTRY,B,"At or beyond the CE (far half), accepting missed fills"
+FVG-CARRY,A,Yes: carry the first FVG after a turtle soup / unfilled FPFVG forward up to 20 trading days as a draw or PD array
+FVG-CARRY,B,No: use FVGs only in the session they form (engine default)
+FPFVG-DEF,H,"Size/displacement filter: under 10 NQ handles, or a small breakaway into an RTH inefficiency, is not the FPFVG; wait for the next"
+SEASON-ACTIVITY,C,Fixed start: nothing in January; start the first Tuesday (or second week) of February
+PREMARKET-RANGE,H,00:00-07:00 overnight low (relative equal lows preferred) is the session's sell-side draw
+EXIT-STYLE,C,"Time-based offload: take part off 10:00-11:00 (London close) on 07:00-10:00 entries, hold the rest toward the daily close in bias"
+NEWS-WAIT,G,CPI/PPI 08:30: no position into the release; look for entries again from 09:00
+OPEN-RANGE-TRADE,D,Conditional: trade 09:30-10:00 only if the pre-market (07:00-09:30) read was clean; otherwise wait for 10:00
+ORG-CE-WINDOW,D,The half-gap target stays valid after 10:00 when the daily PD array points to it
+LIQ-LOCATION,C,"Graded wick: when the anchor of relative equal highs/lows has a wick, the turn can come at its lower quadrant/CE; partial there"
+FED-SPEECH,A,No AM trades on a 10:00 Fed chair speech/testimony day (observe only); trade the PM 13:30-16:00
+FED-SPEECH,B,Trade before the speech (before 08:00 if it is in the 09:00 hour) and be flat/funded by it; no trading while he talks and 15 min after
+FED-SPEECH,C,"Trade the speech itself: wait for 10:00, then enter while he talks"
+INSIDE-DAY,A,By wicks: today's high below and low above the prior day's high/low
+INSIDE-DAY,B,By bodies: today's body inside the prior day's body (wicks ignored)
+INSIDE-DAY,C,Body in range: today's body inside the prior day's high-low range (wicks may poke out)
+HOLIDAY-WEEK,A,"Trade it, but expect a range-bound week: fewer large flows, no sustained runs, modest targets"
+HOLIDAY-WEEK,B,Stand aside in low-volume holiday weeks (or only the very best setups)
+HOLIDAY-WEEK,C,The holiday distorts the week: expect cleaner delivery late in the week (Thu/Fri)
+HOLIDAY-WEEK,D,Treat it like an NFP week: the higher-probability setups form early in the week; no pre-holiday Friday
+GAP-LIFE,E,RTH opening range gaps: today plus the last three sessions (four sets); a gap whose day closed a body above an old ATH is carried on
+BIAS-SOURCE,E,"Session time and price alone (opening-range FPFVG after a raid), independent of daily/weekly bias"
+UNICORN,C,An FVG lying on a premium/discount wick quadrant during a macro time
+STOP-MGMT,I,Cover costs once price has run about 40% of the way to the target
+STOP-MGMT,J,"Move the stop to cost/CE once price is in close proximity to the target, so a trade near target never becomes a loss"
+STOP-MGMT,K,Cover costs on a structural trigger: a close outside the key level (ORG low) and its failed retest
+PYRAMID-WHERE,D,"In a confirmed strong trend (FVGs left open), add on every short-term retracement"
+STOP-PLACE,I,One tick beyond the previous candle's wick low/high
+ATH-RULE,C,At all-time highs take only buy signals until the market has completely collapsed; no shorts at all
+NEWS-WAIT,H,"Treat a 10:00 release (e.g. ISM) like 08:30: wait for it to deliver, then validate the entry array"
+AFTER-BIG-DAY,C,"After a large range day (e.g. a big Thursday), keep expectations low for the next day"
+FVG-CARRY,C,Carry for the week only: Monday's FPFVG is used until the last 30 minutes of Friday
+FVG-CARRY,D,"Keep only the last 5-10 first FVGs per session type (NY AM, PM, Asia, London) as workspaces"
+IFVG-CONFIRM,D,"Anticipate from structure (lower low with an imbalance in the leg, or bearish FPFVG after a buy-side raid), then validate on the close"
+WICK-SELECT,A,"The lowest-reaching (for lows) or highest-reaching (for highs) wick, not simply the longest"
+WICK-SELECT,B,"The longest (most elongated) wick that also meets a criterion, e.g. reaching the FVG low"
+WICK-SELECT,C,The wick on the path of the draw (the first one price will meet); wicks already passed are ignored
+WICK-SELECT,D,Judgment: grade the candidates and use the one price respects; skip a wick that shares a value with another PD array
+PDA-LOOKBACK,A,20 trading days is enough; 40/60 days only in a runaway (parabolic) market
+PDA-LOOKBACK,B,"Use 20, 40 and 60 trading days; beyond 40 days needs more experience"
+VENOM-STOP,A,Stop below the candle that pierces back above the swept low; entry at the second candle's close or less
+VENOM-STOP,B,Stop just below the CE of the SIBI+BISI balanced price range; entry buy stop at the BISI high or limit at its open or less

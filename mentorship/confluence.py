@@ -147,7 +147,8 @@ class Confluence:
                  breakers: bool = False, c2_dir: bool = False, vi_min_gap: float = 0.0,
                  vi_body_death: bool = False, vi_wick_overlap: bool = True, vi_multi: bool = False,
                  vi_dead_rule: str = "full_span", ipda_first20: bool = False, nwog_cfd_src: str = "auto",
-                 void_rt_ob: bool = False, tf_lookback: dict | None = None, ob_anchor: str = "extreme"):
+                 void_rt_ob: bool = False, tf_lookback: dict | None = None, ob_anchor: str = "extreme",
+                 ndog_min_pts: float = 1.0, ndog_life: str = "friday"):
         self.ob_anchor = ob_anchor            # caption-gap A12-ob-anchor-level (cc03_001 ~28:18; 072): the level of an HTF order block as a TARGET - its candle extreme (built) or its open (A12 2023)
         # caption-gap new-lookback-per-tf-topdown: tf_lookback {tf: trading days} replaces the array LIFE of that timeframe (calendar days = x 7 / 5)
         life = dict(LIFE)
@@ -207,7 +208,7 @@ class Confluence:
         # opening gaps as ICT defines them (htf.opening_gaps): NDOGs count on the daily
         # timeframe through the end of their week; NWOGs on the weekly for 60 trading days.
         # Neither is retired by a fill.
-        og = htf.opening_gaps(df, es_pt, 1.0, nwog_cfd_src)
+        og = htf.opening_gaps(df, es_pt, ndog_min_pts, nwog_cfd_src)         # (coverage gap 3b: ndog_min_pts)
         if len(og):
             known = pd.DatetimeIndex(og.known).as_unit("ns").asi8.astype(float)
             nd = (og.kind == "ndog").values
@@ -215,6 +216,10 @@ class Confluence:
                                          for w in og.week]).as_unit("ns").asi8.astype(float)
             # NWOGs stay in force for 60 trading days (~86 calendar days; 051 ~18:02, 065)
             nw_dead = known + float(pd.Timedelta(days=86).value)
+            if ndog_life == "16h":                 # coverage gap 3b: the NDOG's daily-array life (ndog_life) - the evening to the next morning / five trading days (7 calendar days)
+                week_end = np.where(nd, known + float(pd.Timedelta(hours=16).value), week_end)
+            elif ndog_life == "5d":
+                week_end = np.where(nd, known + float(pd.Timedelta(days=7).value), week_end)
             for tf, m, dead in (("D", nd, week_end), ("W", ~nd, nw_dead)):
                 if not m.any():
                     continue
@@ -312,6 +317,25 @@ def _targets_impl(self, t: pd.Timestamp, beyond: float, side: int, tfs, far_edge
 
 
 Confluence.targets = _targets_impl
+
+
+def _arrays_any_impl(self, t: pd.Timestamp, side: int, tfs) -> list[tuple[float, float]]:
+    """Caption-gap X10-pre-nfp-noon-exit: the opposing arrays valid at t on `tfs` WITHOUT the beyond-price cut (an array the price is inside or next to stays in).
+    Returns (near_edge, far_edge) in real prices: long = bearish arrays (bottom, top); short = bullish arrays (top, bottom)."""
+    now = float(t.value)
+    out = []
+    for tf in tfs:
+        z = self.z.get(tf)
+        if z is None:
+            continue
+        m = ((z["kind"] == -side) & (z["known"] <= now) & (z["dead"] > now) & (now - z["known"] <= z["life"]))
+        m &= self._ipda_mask(tf, z, now)
+        lo, hi = z["bottom"][m], z["top"][m]
+        out += list(zip(lo, hi)) if side > 0 else list(zip(hi, lo))
+    return [(float(a), float(b)) for a, b in out]
+
+
+Confluence.arrays_any = _arrays_any_impl
 
 
 def _trend_impl(self, t: pd.Timestamp, tf: str) -> int:

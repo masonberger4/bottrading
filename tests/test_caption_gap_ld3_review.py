@@ -17,6 +17,12 @@ import pytest
 from mentorship import (backtest as B, bias_day as BD, calendar as C, confluence as CF, htf, ld2 as LD, ld3 as L3, ld4 as L4, levels as L, sb_model,
                         strategy as S, study)
 from mentorship.strategy import Params
+from dataclasses import dataclass as _oa_dc
+
+
+@_oa_dc
+class Params(Params):   # OA1029 Q92: these tests exercise other rules; the order-block narrative gate (default on) leaves them no trades
+    ob_need_narrative: bool = False
 
 from test_levels_detectors import BASE, D0, ES, FUT, NY, day, frame, history, prior_days, rth_day
 from test_caption_gap_ld3 import ctx3, k_at, mk, side, FLAT
@@ -898,7 +904,7 @@ def test_review_switch_defaults_and_validation():
     assert (d.flip_retest_entry, d.tl_trap_entries, d.tl_tol_adr, d.hs_rearm, d.htf_monthly_arrays, d.tf_pools, d.ipda_window_arrays, d.ipda_frame,
             d.ipda_converge, d.ipda_recompute, d.monthly_frame, d.ny_hl_frame, d.tue_open_time, d.org_revisit_gate, d.reactionary_precond) == \
         (False, (), 0.0, False, False, False, False, False, False, False, False, False, "0930", False, False)
-    assert B.htf_kw(d) == {"c2_dir": True} and B.table_kw(d) == {"c2_dir": True, "balance_tf": "own"}              # the cache keys of the old settings are unchanged
+    assert B.htf_kw(d) == {"c2_dir": True, "vi_wick_overlap": False} and B.table_kw(d) == {"c2_dir": True, "vi_wick_overlap": False, "balance_tf": "own"}  # the cache keys follow the bodies-only VI default (owner decision)
     assert B.hist_days(d) == 61
     # the Silver Bullet stays off by default; its bias switches are not touched by this package
     assert d.sb_model is False and d.sb_use_bias is False

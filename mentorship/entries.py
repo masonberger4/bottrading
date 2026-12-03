@@ -22,7 +22,7 @@ from datetime import timedelta
 import numpy as np
 import pandas as pd
 
-from claude_hf.daytypes import events
+from mentorship.calendar import events
 from . import levels as L
 from . import strategy as S
 
@@ -364,10 +364,14 @@ def size_mult(ctx, sd, sw, i, p, session, entry, htf_tag, sloppy: str, lvt: list
             lvt.append("size_" + r)
     from . import newscal as _NC
     m *= _NC.day_risk(day, p, lvt)               # news_calendar_times: the eve of FOMC / CPI (N3, N3.4, N4, D9)
+    from . import nct2 as _N2
+    m *= _N2.size_mult(ctx, sd, i, p, session, lvt)      # caption-gap pass news_calendar_times#1/1: multi_release "half", pre_fomc_week_light
     from . import daycontext as _DW
     m *= _DW.day_risk(ctx, p, lvt)               # day_week_context: August (N7.6) and roll-week (N7.5) risk
     from . import bias_day as _BD
     m *= _BD.size_mult(ctx, sd, i, p, lvt)       # bias_htf B22: qshift_size against the 252-session trend while a shift is due
+    from . import cg2 as _CG2
+    m *= _CG2.size_mult(ctx, sd, i, p, lvt)      # coverage gap 2: sym_gate "scalp" - a crack is a small scalp
     for r in p.size_up_rules:
         on = False
         if r == "bpr":
@@ -442,6 +446,10 @@ def adds_blocked(ctx, sd, pos, i, p) -> bool:
     no_max_after_loss)."""
     if (p.nfp_no_adds or p.no_adds_nfp) and "jobs" in events(ctx.day):
         return True
+    if p.pre_fomc_week_light and S._NCT.adds_off(ctx, p, i):      # caption-gap N3-fomc-week-mon-wed (094): no pyramiding in FOMC week before the statement
+        return True
+    if (p.august_mode == "light" or p.holiday_week_mult != 1.0) and S._DWC.adds_off(ctx, p):
+        return True                        # caption-gap N7-august / N7-holiday-week (day_week_context#1/3): no pyramiding
     if p.decoupled_no_adds and decoupled(ctx, i, p):
         return True
     if p.low_prob_no_adds and pos.get("low_prob"):
@@ -506,6 +514,12 @@ def more_add_arrays(ctx, sd, pos, tr, i, p, arm) -> bool:
     """E12b add_arrays vi / ifvg / ob / breaker and the owner #7 htf_fvg: arm at most one add on
     bar i's close at the array's top. `arm(px, **kw)` is the caller's arming function. True if armed."""
     ar = set(p.add_arrays)
+    if p.ifvg_edge_add and not pos.get("ifvg_add_used"):          # caption-gap A8-ifvg-bias-without-retest (bias_htf#4/7; 070 ~13:02): bodies holding at the HTF IFVG's edge = an add point
+        from . import bh4e as _B4
+        z4 = _B4.ifvg_add_zone(ctx, sd, pos, i, p)
+        if z4 is not None and arm(z4[0], floor=z4[1]):
+            pos["ifvg_add_used"] = True
+            return True
     if "vi" in ar:
         vs = [z for z in sd.vis("bull") if z.i == i and z.i > pos["fill_i"] + 1]
         if vs and arm(vs[-1].top, floor=vs[-1].bottom):

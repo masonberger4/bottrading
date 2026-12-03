@@ -14,6 +14,12 @@ import pytest
 
 from mentorship import backtest as B, bias_day as BD, bias_htf as BH, htf, levels as L, study, strategy as S
 from mentorship.strategy import Params
+from dataclasses import dataclass as _oa_dc
+
+
+@_oa_dc
+class Params(Params):   # OA1029 Q92: these tests exercise other rules; the order-block narrative gate (default on) leaves them no trades
+    ob_need_narrative: bool = False
 
 from test_day_week_context import NORMAL, ctx_for  # noqa: E402
 from test_review_fixes import A_LOCK, A_ROWS, BASE, K, day, history  # noqa: E402
@@ -404,7 +410,7 @@ def test_intermarket_flags_use_prior_sessions_only(monkeypatch):
     spx = 4000 * np.cumprod(1 + rng.normal(0, 0.01, 120))
     ndx = spx * 3 * np.cumprod(1 + rng.normal(0, 0.002, 120))
     monkeypatch.setattr(BH, "_IMD", {"DXY": mk(dxy), "TNX": mk(tnx, 0.02), "GSPC": mk(spx, 5), "NDX": mk(ndx, 5)})
-    p = Params()
+    p = Params(im_source="yahoo")                              # the injected frames are keyed by the Yahoo name
     last = days[-1].date()
     assert BH.im_flags(last, p)["dxy_hi"] is False             # day D's own close (the spike) is not read
     nxt = (days[-1] + pd.Timedelta(days=1)).date()

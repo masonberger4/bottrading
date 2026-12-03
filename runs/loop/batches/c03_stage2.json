@@ -1,0 +1,130 @@
+{
+ "cycle": 3,
+ "stage": 2,
+ "load_tf": [
+  "15m"
+ ],
+ "written": "2026-12-02, before any result was seen",
+ "hypotheses": [
+  {
+   "name": "15m promoted arrays alone (pooled base)",
+   "source": "the three arrays promoted by stage 1, pooled (design change D3)",
+   "parent": "H0001/H0006/H0012",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m'"
+  },
+  {
+   "name": "15m promoted arrays + stop-side liquidity taken first",
+   "source": "liquidity run, then the array (2022 Mentorship model)",
+   "parent": "H0001/H0006/H0012",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and swept == 1"
+  },
+  {
+   "name": "15m promoted arrays + AM session 09:30-12:00",
+   "source": "New York AM session",
+   "parent": "H0001/H0006/H0012",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and session == 'am'"
+  },
+  {
+   "name": "15m promoted arrays + PM session 13:30-15:30",
+   "source": "New York PM session",
+   "parent": "H0001/H0006/H0012",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and session == 'pm'"
+  },
+  {
+   "name": "15m promoted arrays + London 02:00-05:00",
+   "source": "London kill zone",
+   "parent": "H0001/H0006/H0012",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and session == 'london'"
+  },
+  {
+   "name": "15m promoted arrays + 05:00-09:30",
+   "source": "pre-market / New York open kill zone",
+   "parent": "H0001/H0006/H0012",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and session == 'pre'"
+  },
+  {
+   "name": "15m promoted arrays + cheap side of the 08:30 open",
+   "source": "08:30 opening price as the day's reference",
+   "parent": "H0001/H0006/H0012",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and o830_disc == 1"
+  },
+  {
+   "name": "15m promoted arrays + cheap side of the weekly open",
+   "source": "weekly opening price: buy below, sell above",
+   "parent": "H0001/H0006/H0012",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and wk_disc == 1"
+  },
+  {
+   "name": "15m promoted arrays + discount of the 20-day range",
+   "source": "IPDA 20-day range premium / discount",
+   "parent": "H0001/H0006/H0012",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and pd20_disc == 1"
+  },
+  {
+   "name": "15m promoted arrays + overnight low/high taken first (from 09:30)",
+   "source": "overnight liquidity taken at the open, then the array",
+   "parent": "H0001/H0006/H0012",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and on_swept == 1"
+  },
+  {
+   "name": "15m promoted arrays + Asia range low/high taken first",
+   "source": "Asian range liquidity run (Judas swing)",
+   "parent": "H0001/H0006/H0012",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and asia_swept == 1"
+  },
+  {
+   "name": "15m promoted arrays + target-side liquidity already taken",
+   "source": "previous day's objective already met: no draw left",
+   "parent": "H0001/H0006/H0012",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and swept_opp == 1"
+  },
+  {
+   "name": "15m promoted arrays + NFP / CPI / FOMC day",
+   "source": "news day behaviour",
+   "parent": "H0001/H0006/H0012",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and news_big == 1"
+  },
+  {
+   "name": "15m promoted arrays + index made a new extreme, dollar did not confirm",
+   "source": "SMT against the dollar",
+   "parent": "H0001/H0006/H0012",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and dxy_div == 1"
+  },
+  {
+   "name": "15m promoted arrays + this index held while another made the extreme",
+   "source": "SMT: trade the stronger index",
+   "parent": "H0001/H0006/H0012",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and smt_self == 1"
+  },
+  {
+   "name": "15m promoted arrays + daily draw bias agrees (from 09:30)",
+   "source": "engine bias column draw",
+   "parent": "H0001/H0006/H0012",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_draw == 1"
+  },
+  {
+   "name": "15m promoted arrays + combined daily bias agrees (from 09:30)",
+   "source": "engine bias column combo",
+   "parent": "H0001/H0006/H0012",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_combo == 1"
+  },
+  {
+   "name": "15m promoted arrays + ordered draw agrees (from 09:30)",
+   "source": "engine bias column draw_ord",
+   "parent": "H0001/H0006/H0012",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_draw_ord == 1"
+  },
+  {
+   "name": "15m promoted arrays + weekly bias agrees (from 09:30)",
+   "source": "engine bias column wk_bias",
+   "parent": "H0001/H0006/H0012",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_wk_bias == 1"
+  },
+  {
+   "name": "15m promoted arrays + daily order flow agrees (from 09:30)",
+   "source": "engine bias column iof",
+   "parent": "H0001/H0006/H0012",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_iof == 1"
+  }
+ ]
+}

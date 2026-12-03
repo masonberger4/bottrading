@@ -102,13 +102,13 @@ def split_fracs(p, day):
 
 
 def is_jobs_day(day) -> bool:
-    from claude_hf.daytypes import events
+    from mentorship.calendar import events
     return "jobs" in events(day)
 
 
 def eve_tags(day) -> list:
     """N4-eve-of-high-impact (029 ~00:52:11; 042 ~00:39:05): the release tags of the NEXT trading day, 'pre_cpi' / 'pre_nfp' / 'pre_fomc'."""
-    from claude_hf.daytypes import events
+    from mentorship.calendar import events
     from .calendar import next_trading_day
     ev = events(next_trading_day(day))
     return [nm for tag, nm in (("cpi", "pre_cpi"), ("jobs", "pre_nfp"), ("fomc", "pre_fomc")) if tag in ev]
@@ -402,6 +402,9 @@ def matrix_price(ctx, sd, i: int, p, entry: float, above: float) -> list:
         for z in TP.rb_zones(sd, p):
             if z.i <= i and z.bottom > lo and after(z) < z.bottom:
                 out.append((float(z.bottom), "rb"))
+    if p.matrix_tfs != ("D",):                                        # caption-gap A22-matrix-range-tf (bias_htf#4/7 review fix): the weekly / monthly premium arrays
+        from . import bh4e as _b4e
+        out += _b4e.matrix_wm_levels(ctx, sd, i, p, lo)
     if p.fvg_targets:                                                 # the rest of the premium list (review): untraded opposing FVGs / order blocks / old highs between price and the leg high,
         for z in sd.opposing():                                       # read with the target switches that already list them
             if z.i <= i and z.bottom > lo and after(z) < z.bottom:
@@ -938,7 +941,7 @@ def hrlr_filter(ctx, p, up: list, dn: list, kl: int, t_lock: int):
     """L4-hrlr-news-exception (cc01_007 ~00:08:34): a draw that is a high-resistance run (more obstacles between the lock price and it than lrlr_max allows -
     res_high_min when lrlr_max is off) is a locked draw only on a jobs / FOMC day and only after its release; otherwise the next candidate of the list is
     the draw (the nearest intermediate pool). Lists are the lock's (distance, level, kind, name, dir), nearest first, real prices."""
-    from claude_hf.daytypes import events
+    from mentorship.calendar import events
     sm = getattr(ctx, "sides_map", None)
     if not p.hrlr_news_only or not sm:
         return up, dn

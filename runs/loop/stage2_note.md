@@ -1,0 +1,614 @@
+# Stage 2 note: array + one condition, first batch (cycle 2, 2026-12-02)
+
+Question: does one ICT condition turn any of the three promoted arrays (15m breaker, 15m inversion gap, 15m fair value
+gap) into a trade that clears the gates?
+
+Data and trade as in stage 1 (ES + NQ + YM, 2019-22 only, limit at the array's edge, 0.20% stop, 2R, flat at 16:00, $5 a
+side, per-trade R at $1k risk with day clustering). Conditions come from `enrich.py` and use only what is known before the
+touch. The batch (`batches/c02_stage2.json`) was committed before it was run.
+
+## New this cycle
+- **Context columns** for all 9.7M event rows (41 columns: opens, premium / discount, liquidity taken, SMT, DXY, news,
+  18 engine bias columns, nesting). About 45 seconds a market.
+- **Time-matched control**: the random levels re-weighted to the same time of day and the same minutes since the array
+  formed as the real touches. It is now part of gate 1.
+  The three promoted arrays still beat it alone (t 2.9, 2.9, 2.5), so stage 1's "price reacts at these" was not just
+  "entering soon after a fast move". The matched advantage is about 0.03 to 0.11 R a trade.
+
+## Controls (gate 0): passed
+Planted signal found (t 10.6). Random 15m levels scored as arrays: -0.044 R, t -5.8.
+
+## Result: 20 hypotheses, 0 pass gate 1 (N is now 164, bar 3.61)
+
+| condition | 15m breaker | 15m inversion gap | 15m fair value gap |
+|---|---|---|---|
+| stop-side liquidity taken first | +0.025 R, t 0.6 | +0.040 R, t 1.7 | **+0.059 R, t 2.7** |
+| discount of previous day's range | 0.000, t 0.0 | +0.020, t 1.1 | +0.021, t 1.1 |
+| cheap side of midnight open | -0.027, t -0.8 | +0.017, t 1.0 | +0.009, t 0.5 |
+| SMT (ES / NQ / YM) in its direction | +0.072, t 1.1 | +0.025, t 0.9 | +0.021, t 0.6 |
+| dollar moving the other way | +0.047, t 1.5 | +0.028, t 1.8 | +0.026, t 1.9 |
+| inside a live 60m / 240m / daily array | +0.034, t 1.2 | +0.004, t 0.3 | +0.006, t 0.5 |
+| daily draw bias agrees (from 09:30) | +0.028, t 0.7 | +0.043, t 2.0 | not tested |
+
+(R is per trade after costs; the base arrays alone are +0.019, +0.009 and +0.005.)
+
+- **Nothing is close to the bar.** The best is the 15m fair value gap after the previous day's low (high) was already
+  taken: +0.059 R a trade on 10,382 trades, t 2.65 against a bar of 3.61, positive in 4 of 4 years, on 3 of 3 markets and
+  at 2x costs ($618k at $1k risk, drawdown $105k). It fails the bar and the time-matched control (t 1.4): random levels
+  touched at the same times after a sweep do nearly as well, so most of the gain is "after a sweep", not the gap.
+- Every condition nudges the result up by 0.00 to 0.05 R; none adds the 0.10 R that stage 1 said was needed.
+- Premium / discount and the midnight open add nothing. Nesting inside a higher-timeframe array adds nothing to the
+  result, though nested arrays beat their matched control (t 3.3 and 4.2): a reaction, not a profit.
+- SMT is too rare on breakers (534 trades) and adds nothing on the gaps.
+
+## What cycle 3 starts from
+- Cycles in a row with no gate 1 pass: 2 of 6 (stop rule 2).
+- Still untested single conditions on the same three arrays (columns exist): session (am / pm / london), 08:30 open,
+  weekly open, 20-day premium / discount, overnight and Asia range taken, news day, DXY divergence, `smt_self`, the other
+  17 bias columns, nesting by single timeframe.
+- Closest to promotion to depth 3 (they did not pass, so this is a queue order, not a result): 15m fair value gap +
+  sweep (H0057), 15m inversion gap + draw bias (H0064), gaps + dollar (H0055, H0061).
+- Retire after this batch for these arrays: midnight open, previous-day premium / discount, plain nesting (each failed
+  on all three).
+- The trade that might deserve its own look: "after a sweep of the previous day's extreme" as the event itself, with the
+  array as the condition, since the sweep carried most of H0057.
+
+## Limits
+- SMT here is "one index made a new session low in the last 60 minutes and another did not" [our interpretation]; swing-based
+  SMT is not coded. DXY is 60-minute direction of the rebuilt spot index, 2019-25. Bonds (daily only) are not in yet.
+- Bias columns are only used from 09:30 (they are built at the 09:30 cut), which leaves out the touches before 09:30 (about half).
+- The matched control leaves out real touches in time / age cells with no control row (7% of breaker touches, 0% of gaps).
+
+---
+
+# Cycle 3 (2026-12-02): 20 conditions on the three promoted 15m arrays pooled
+
+Design change D3 (pooled-first): each condition is tested once on breaker + inversion gap + fair value gap together.
+Controls passed; health check passed (20 run, 20 written, none empty). N = 184, bar 3.64. Batch: `batches/c03_stage2.json`.
+
+**0 pass the full bar. 1 is kept as a consistent small edge** (new track, design change D5, Mase 2026-12-02 21:51 UTC):
+
+- **H0080, promoted 15m arrays when the daily draw bias agrees (touches from 09:30): +0.039 R a trade on 17,640 trades,
+  t 2.19, $691k at $1k risk, drawdown $159k, 3 of 3 markets, 4 of 4 years, +0.016 R at 2x costs, beats random levels
+  (t 2.7) and time-matched random levels (t 2.1).** Small, and at t 2.2 after 184 tries it can still be luck: kept means
+  carried forward, not proven.
+
+Near misses (fail the time-matched control, so not kept):
+- stop-side liquidity taken first (H0066): +0.048 R, t 2.25, 4 of 4 years, but only t 1.8 over matched random levels.
+  The same holds for the 15m fair value gap alone after a sweep (H0057, +0.059 R, t 2.65, matched t 1.4): random levels
+  touched at the same times after a sweep make most of it. It is "after a sweep", not the gap.
+- PM session (H0068): +0.031 R, t 1.95, 2 of 3 markets. Ordered draw (H0082): +0.029 R, t 1.55, 4 of 4 years.
+
+Clearly nothing or negative: AM session, London, 08:30 open, weekly open, 20-day premium / discount, overnight and Asia
+liquidity taken, target-side liquidity taken, dollar divergence, weekly bias, combined bias. News days (NFP / CPI / FOMC)
+are negative: -0.047 R, t -2.1.
+
+## What cycle 4 starts from
+- Kept: H0080. Next for it: (a) gate 2 neighbours (5m and 60m arrays with the same bias; ordered draw is the loosened
+  neighbour and points the same way), (b) one more layer: sweep, PM session, SMT held, dollar, no news day.
+- Retired for the promoted arrays (failed pooled, and earlier by array where tested): premium / discount of every
+  range, the midnight / 08:30 / weekly opens, nesting, London and AM session alone, weekly and combined bias.
+- Still open: news day as a filter (trade only when it is not a big release day), the 12 untested bias columns, the
+  sweep as the event with the array as the condition.
+
+---
+
+# Cycle 4 (2026-12-02): neighbours and one more layer for the kept result H0080
+
+19 run, 1 refused as a near-copy (reaction bias, same events as combined bias H0081). Controls and health check passed.
+N = 203, bar 3.67. Batch: `batches/c04_stage3.json`. **0 pass the full bar, 2 kept, and the neighbour check on H0080 is weak.**
+
+Checks on H0080 (promoted 15m arrays when the daily draw bias agrees, +0.039 R):
+- Same arrays when the bias disagrees: -0.018 R (t -1.0). From 09:30 with no bias: +0.011 R. So the bias is worth about
+  +0.03 to +0.06 R a trade, in the right direction, but the agree-against-disagree difference is only t 1.9.
+- Neighbours: 5m arrays with the same bias +0.008 R (t 0.5), 60m +0.010 R (t 0.4). Same sign, almost nothing. Read
+  honestly this is a lone timeframe, so **gate 2 (plateau) is not passed**; H0080 does not go to an engine run yet.
+- 15m fair value gap alone with the bias: +0.036 R, t 1.8, 4 of 4 years (same size as the pool).
+
+Kept this cycle (both are H0080 plus one layer, so they are not independent of it):
+- **H0094, + dollar moving the other way: +0.052 R a trade on 9,340 trades, t 2.13, $490k at $1k risk, drawdown $98k,
+  3 of 3 markets, 4 of 4 years, +0.030 R at 2x costs.**
+- **H0096, + ordered draw agrees too: +0.043 R on 14,102 trades, t 2.12, $609k, drawdown $117k, all markets and years.**
+
+Not kept: + order flow (+0.064 R, t 2.1, but 3 of 4 years and fails the matched control), + sweep (+0.049, t 1.8),
++ AM session (+0.045, t 1.9), + PM, + overnight sweep, + no news day, + SMT (nothing: +0.002). Standing aside on big
+release days helps the pool a little (+0.016 R, t 1.9) but stays negative at 2x costs. Daily candle draw, flip and
+order-block mean threshold as bias: +0.01 to +0.03 R, none beat the matched control.
+
+How much to trust a keep (measured by the small-edge thread): meaningless conditions on this pool are kept about 2% of
+the time, so about one keep in 50 ideas is luck. 3 keeps in 39 ideas is more than that, but they are one family.
+
+## What cycle 5 starts from
+- Family to follow: daily draw bias + dollar on the 15m arrays. Next: its neighbours (dollar over 30 / 120 minutes
+  needs a new column; 5m arrays with both layers), and draw + dollar + ordered draw together.
+- The sweep as the event: random levels after a sweep earn about +0.03 R themselves (H0057 note), so test "after the
+  previous day's low / high is taken, trade back" on its own, which needs a small addition to the event table.
+- Retired after this cycle: SMT as coded (failed alone, pooled and layered), AM / PM / London session, the weekly,
+  combined, flip and order-block bias columns, plain no-news filter.
+
+---
+
+# Cycle 5 (2026-12-02): 20 more single layers
+
+20 run, controls and health check passed, audit ok. N = 223, bar 3.69. Batch: `batches/c05_stage2.json`.
+**0 pass, 0 kept.**
+
+- **The sweep is the one thing that keeps showing up.** After the previous day's low (high) is taken, every array type
+  is positive: 5m arrays +0.040 R on 67,522 trades (t 2.1), 15m volume imbalance +0.050 R (t 2.0, 4 of 4 years),
+  15m order block +0.036 R (4 of 4 years), and the pooled 15m arrays with sweep and dollar together +0.073 R on 12,947
+  trades (t 2.9, $947k at $1k risk, drawdown $138k, 3 of 4 years). None is kept: each fails a year or the time-matched
+  control, which again says the sweep, not the array, carries it.
+- Dollar moving the other way, pooled: +0.028 R, t 2.3, adds t 2.3 over the rest of the pool, but 3 of 4 years and
+  only +0.005 R at 2x costs.
+- No release that day: +0.019 R, t 2.0, negative at 2x costs.
+- The 9 remaining bias columns add nothing (-0.03 to +0.03 R); month-week-day and quarterly shift are negative.
+- Array size and age: fresh (touched within 5 minutes) +0.019 R against old -0.003 R, large +0.018 R against small
+  -0.003 R. Right direction, too small to matter. Tuesday to Thursday: nothing.
+
+## What cycle 6 starts from
+- Build the sweep as its own event: after the previous day's low / high is traded through and price closes back
+  inside, trade back, with a control at a random level swept the same way. Then layer the dollar and the draw bias on it.
+- Retired: all engine bias columns except draw and ordered draw, day of week, array size and age as filters.
+- Kept so far: H0080 (draw bias), with H0094 and H0096 inherited from it. Neighbour check weak; no engine run yet.
+
+---
+
+# Cycle 6 (2026-12-02): the sweep as its own event
+
+New table (`sweeps.py`, ledger `table` = sweeps): the first sweep-and-reclaim each session of the previous day's,
+previous week's, overnight and Asia low / high, entered at the open of the bar after price closes back inside, with a
+random-level control swept the same way. `age_min` here is minutes from the sweep bar to the reclaim. 8,476 real events
+in 2019-22, so the planted control only finds its edge on 75% of the table (design log D15): this table can prove a broad
+effect only.
+
+19 run, 1 refused as a near-copy, controls and health passed. N = 242, bar 3.71. Batch: `batches/c06_sweeps.json`.
+**0 pass, 0 kept, and the answer is a clear no.**
+
+- **Trading back after a sweep-and-reclaim loses: -0.044 R a trade on 8,476 trades (t -2.3), negative on all 3 markets
+  and in 3 of 4 years, and no better than a random level swept the same way (t 0.1).** Each level type is negative on
+  its own (previous day -0.029, overnight -0.054, Asia -0.040, previous week -0.058 R).
+- No layer rescues it: dollar -0.020, draw bias -0.066, SMT -0.072 (t -2.4), first hour -0.043, fast reclaim -0.059,
+  no news -0.054. London sweeps are the only positive (+0.024 R, t 0.6). Deep sweeps are better than shallow ones
+  (-0.001 R, adds t 2.5 over the rest) but still not positive.
+- So the gain seen on arrays "after a sweep" (cycles 2 to 5) is not a reclaim trade. It comes from resting a limit at an
+  array while price is still falling after the sweep, a different entry from waiting for the close back inside.
+
+## What cycle 7 starts from
+- The entry-minute thread's hypotheses E1 to E4 (`runs/ict_entry_minute_2026-12-02/README.md`): they need three new
+  context columns in `enrich.py` (lsw60, ext60_age, brk60_10) on the array table, which has the power the sweep table lacks.
+  E5 (sweep as the event) is answered here with flat at 16:00, not his 12:00.
+- Retired: sweep-and-reclaim as a stand-alone entry on these four levels, and every layer on it.
+- Open from before: H0080 (draw bias) kept, neighbour check weak; array + sweep family positive but fails the
+  time-matched control.
+
+---
+
+# Cycle 7 (2026-12-02): ICT's entry minute as a rule on arrays
+
+From the entry-minute study (`runs/ict_entry_minute_2026-12-02/README.md`, E1 to E4 and E6). New context columns in
+`enrich.py`: lsw60, ext60_15, brk60_10, on_swept_opp (counted in 1m bars before the touch). Batch
+`batches/c07_entry_minute.json`: 13 written, 10 run, 3 skipped uncounted by the `needs` rule (D16) because their base
+lost. Controls and health passed. N = 252, bar 3.72. **0 pass, 0 kept.**
+
+- First-hour (09:30-10:30) touches of the promoted arrays are flat on every timeframe: 15m -0.008 R, 5m -0.001 R,
+  1m -0.004 R (10k / 24k / 67k trades).
+- **E1, an array touched right after a fresh 60-minute low (long) / high (short), does not help: 15m -0.051 R (t -1.3),
+  5m -0.018 R, 1m -0.004 R, and it is no better than the other first-hour touches (t -1.1 / -0.4 / 0.0).**
+- E2 (the extreme is at most 15 minutes old): 15m -0.031 R, 5m +0.006 R (t 0.2). E3, the breakout check, was meant to
+  be worse and is not (15m +0.010 R, 5m -0.002 R), so there is no contrast between "after a sweep" and "after a breakout".
+- E4, E6 and E1 + draw bias were skipped: E1 on 15m loses and does not beat random levels.
+- Reading: what ICT's 78 dated calls have in common at the entry minute does not carry over as a mechanical filter on
+  array touches. His edge in those calls is not captured by these three columns.
+
+Process slip, noted for the audit: the batch file's first `git add` was refused (runs/ is ignored) and the run started
+before the commit; the file was committed and pushed unchanged (8895b63) while the run was going and before any result
+was read. Use `git add -f <file>` and check the commit landed before starting a run.
+
+## What cycle 8 starts from
+- Retired: lsw60 / ext60_15 / brk60_10 as first-hour layers; first-hour arrays as a base on 1m / 5m / 15m.
+- Open: H0080 (draw bias) kept, one look at 2016-18 approved by Mase 22:57 UTC. Array + sweep family positive but fails
+  the time-matched control. Untried: afternoon window (13:30-16:00) with the draw bias on other array types, nesting
+  with the draw bias, layers on 60m arrays.
+
+## H0080 on 2016-18 (look 1 of 5, Mase approved 2026-12-02 22:57 UTC), ledger row H0153
+
+**H0080 does not hold on years the loop never saw.** 15m breaker + inversion gap + fair value gap when the daily draw
+bias agrees, 2016-18: 12,196 trades on 766 days, **-0.046 R a trade (t -2.3), -$564k at $1k risk, drawdown $668k**,
+negative on all 3 markets (ES -0.016, NQ -0.053, YM -0.071 R) and in 2 of 3 years (2016 -0.074, 2017 -0.083,
+2018 +0.003 R). It beats neither control (random levels t 1.3, time-matched t -0.4), and the draw-bias layer is worse
+than the same arrays without it (t -2.2). On 2019-22 it was +0.039 R (t 2.2, +$691k).
+Reading: the keep was most likely one of the about 2% false keeps the small-edge track expects (D10). H0080 and its
+inherited children H0094 / H0096 are retired as candidates: no engine run, no 2023-26 look. 2023-26 is still untouched.
+Looks used: 1 of 5 (D18: 2016-18 looks count against the same limit).
+
+---
+
+# Cycle 8 (2026-12-02): the stop beyond the array (trade A) instead of the fixed 0.20% stop
+
+No cycle had scored trade A (`outcome` r_a: limit at the near edge, stop one tick beyond the far edge, 2R, flat 16:00),
+the stop ICT actually teaches. D22 lets the same events be tested with the other trade. Batch `batches/c08_zone_stop.json`:
+11 run, 0 skipped, controls and health passed. N = 263, bar 3.73. **0 pass, 0 kept.**
+
+- **The zone stop loses heavily after costs on every timeframe: 15m -0.243 R, 5m -0.335 R, 1m gaps -0.544 R, 60m gaps
+  -0.153 R, 15m order block + volume imbalance -0.635 R** (all 0 of 3 markets, 0 of 4 years). Most arrays are a few
+  ticks tall, so $5 a side is a large part of the risk (2x costs roughly doubles the loss). The dollar totals at $1k
+  risk (-$17M on 15m) are not tradable sizes: a $1k risk on a 2-tick stop is dozens of contracts.
+- Only tall arrays escape it: 15m promoted arrays 0.074% or taller, zone stop, +0.005 R (t 0.4, 18,824 trades, 3 of 3
+  markets but 1 of 4 years, negative at 2x costs). Flat, like the fixed stop.
+- Layers (previous day's level taken, dollar, nesting, afternoon, no news) all stay near -0.21 to -0.24 R.
+- The arrays still beat their random levels strongly here (t 8 to 28), as with the fixed stop: price reacts at them,
+  but not by enough to pay for the trade.
+
+Design note for the reviewer: the `needs` rule (D16) ran all 6 layers because the base "beats random levels" although
+it loses 0.24 R. For a base that is this far below zero, beating the control cannot rescue a layer. Suggest: skip when
+the base's r_net is below about -0.10 R, whatever the control says. Six tries were spent here.
+
+## What cycle 9 starts from
+- Retired: trade A (zone stop) on arrays below about 0.07% tall, on every timeframe.
+- No live candidate: H0080 failed 2016-18. Looks used 1 of 5.
+- Untried: tall arrays only (0.074% or more) as a base with the zone stop on 5m / 60m and with layers; a zone stop with
+  a minimum stop distance; the array + sweep family (positive, fails the matched control) on 2016-18 is NOT approved.
+
+## Cycle 9 (2026-12-02): a new event type, the structure shift, with four exits
+Table `shifts` (D24): every 5m / 15m candle that is the first to close beyond an old swing high / low, entered with the
+break. 138,034 events in 2019-22 on 1,034 days. Batch `c09_shifts.json`: 20 written, 4 run, 16 skipped by the `needs`
+rule (their base lost and did not beat random levels), so N moved by 4 to 267. Controls passed (planted t 7.6).
+
+| id | exit | R after costs | t | vs random levels | vs matched | markets | years | $ at $1k risk | drawdown |
+|---|---|---|---|---|---|---|---|---|---|
+| H0165 | 0.20% stop, 2R | -0.015 | -1.4 | -2.3 | -1.5 | 0/3 | 1/4 | -$2.02M | $2.45M |
+| H0166 | stop beyond the leg, 2R | -0.016 | -1.8 | -2.5 | -1.4 | 0/3 | 2/4 | -$2.27M | $3.37M |
+| H0167 | 0.20% stop, 1R | -0.026 | -4.5 | -3.0 | -2.4 | 0/3 | 0/4 | -$3.57M | $3.64M |
+| H0168 | 0.20% stop, out after 60 minutes | -0.026 | -3.5 | -3.2 | -2.7 | 0/3 | 0/4 | -$3.66M | $3.88M |
+
+- Following a close through a swing loses on every exit, and does a little WORSE than a close through a random price.
+  Costs are about 0.022 R a trade, so before costs the trade is flat to slightly negative: there is nothing to follow,
+  and the opposite trade (fading the break) would earn about +0.004 R before costs, far below its costs.
+- This table is large enough to prove a small edge: the audit puts the edge needed at about 0.03 R (0.07 R on arrays).
+  So the result is a real "no", not a lack of power.
+- Layers (sweep first, displacement, session, bias, SMT, dollar, discount, 60m nesting) were not run: untested, not failed.
+
+## What cycle 10 starts from
+- Retired: the plain continuation entry on a 5m / 15m swing break, on all four exits.
+- Untried event types: clock events (the 09:30 open drive and its reversal, ICT's macro windows), the opening range,
+  targets at liquidity (previous day's high / low, session extreme) instead of a fixed multiple.
+
+## Cycle 10 (2026-12-02): time-of-day events
+Table `clock` (D25): seven events set by the clock, one a day and market, about 3,000 events each in 2019-22. Batch
+`c10_clock.json`: 20 written, 12 run, 8 skipped by `needs`. N = 279. Controls passed (planted t 7.0 at a 75% share).
+
+| id | event (fixed 0.20% stop, 2R unless said) | R after costs | t | vs coin-flip direction | markets | years | $ at $1k risk | drawdown |
+|---|---|---|---|---|---|---|---|---|
+| H0169 | 10:00 against the opening half hour | -0.064 | -2.0 | -0.2 | 0/3 | 1/4 | -$196k | $278k |
+| H0170 | 03:00 against the 02:00-03:00 move | -0.000 | 0.0 | -0.2 | 2/3 | 1/4 | -$0.3k | $104k |
+| H0171 | 09:30 long below / short above the midnight open | -0.023 | -0.7 | +0.4 | 1/3 | 1/4 | -$72k | $90k |
+| H0172 | 09:30 against the London move | -0.036 | -1.1 | -0.9 | 1/3 | 0/4 | -$110k | $124k |
+| H0173 | opening range break, with the break | +0.019 | +0.6 | +2.1 | 3/3 | 2/4 | +$55k | $70k |
+| H0174 | 13:30 with the morning move | +0.018 | +0.6 | +1.1 | 1/3 | 2/4 | +$53k | $112k |
+| H0175 | 15:00 with the day's move | -0.008 | -0.3 | -0.2 | 1/3 | 2/4 | -$24k | $138k |
+| H0176 | opening range break, out at noon | +0.007 | +0.3 | +2.0 | 2/3 | 2/4 | +$21k | $55k |
+| H0177 | 13:30 with the morning, stop beyond lunch range | -0.034 | -1.1 | +2.6 | 1/3 | 1/4 | -$102k | $219k |
+| H0178 | opening range break, stop at the other side | +0.021 | +0.8 | (+14.9) | 3/3 | 3/4 | +$61k | $91k |
+| H0179 | 13:30 with the morning, out after 60 minutes | +0.011 | +0.4 | +0.8 | 1/3 | 2/4 | +$32k | $79k |
+| H0180 | opening range break, out after 60 minutes | +0.003 | +0.1 | +1.0 | 2/3 | 2/4 | +$8k | $62k |
+
+- Nothing is distinguishable from zero. The best is the opening range break (+0.02 R, t 0.6 to 0.8, positive on all three
+  markets); the fades at the New York open lose.
+- The coin-flip control is NOT valid for the window stop (r_a): a coin-flip trade against the break sits next to its own
+  stop, so its risk is tiny and its costs in R are huge (hence +14.9). Read r_a rows on R after costs and t only.
+- This table needs about 0.12 R to clear the counted bar and about 0.07 R for a keep; nothing here is above 0.02 R.
+
+## What cycle 11 starts from
+- Four event tables now: arrays (N 207 tries), sweeps (20), shifts (4), clock (12). No pass in 279 tries; the one keep failed 2016-18.
+- Retired: the seven clock events as plain trades. Opening range break layers (bias agrees, displacement, news days) are
+  untested but the base is +0.02 R, so a layer has to supply nearly all of the edge.
+- Untried: targets at liquidity (previous day's high / low) instead of a fixed multiple; ICT's macro windows; the
+  entry-minute study's findings once that thread reports.
+
+## Cycle 11 (2026-12-02): a target at liquidity instead of a fixed multiple
+Table `liq` (D26): the 15m / 60m promoted array rows and all sweep rows with exit `r_l` (stop 0.20%, target the previous
+day's high / low when it is 0.5 to 6 R away, flat 16:00; charged cost_b, which is right because the stop is r_b's).
+Batch `c11_liq_target.json`: 14 written, 13 run, 1 skipped. N = 292, bar 3.76. Controls passed; the planted edge was
+also found on r_l itself (t 7.2 at a 10% share), checked before the batch ran.
+
+| id | events, liquidity target | trades | R after costs | t | vs random | vs matched | vs rest of parent | mk | yr | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| H0181 | 15m promoted arrays | 39,667 | +0.041 | 2.4 | 3.1 | 1.6 | | 3/3 | 4/4 | +$1.62M | $294k |
+| H0182 | 60m gaps and inversions | 10,339 | +0.048 | 2.3 | 3.3 | 2.0 | | 2/3 | 3/4 | +$496k | $112k |
+| H0183 | previous day's low / high swept, other side | 855 | +0.054 | 0.8 | 0.6 | 0.3 | | 2/3 | 3/4 | +$46k | $66k |
+| H0184 | overnight sweep | 1,868 | -0.003 | -0.1 | 0.6 | 0.5 | | 2/3 | 2/4 | -$6k | $78k |
+| H0185 | Asia range sweep | 2,322 | -0.008 | -0.2 | 0.7 | -0.4 | | 2/3 | 2/4 | -$19k | $116k |
+| H0186 | previous week's sweep | 187 | +0.170 | 1.2 | 2.3 | 2.2 | | 3/3 | 3/4 | +$32k | $32k |
+| H0187 | 15m + daily draw bias agrees | 9,513 | +0.083 | 2.9 | 2.0 | 0.1 | 0.8 | 3/3 | 4/4 | +$790k | $169k |
+| **H0188** | **15m + previous day's low / high taken first** | 12,436 | **+0.157** | **3.6** | 0.9 | 0.9 | 3.4 | 3/3 | 4/4 | +$1.95M | $195k |
+| H0189 | 15m, morning session | 10,345 | +0.039 | 1.6 | 1.7 | 1.0 | | 3/3 | 3/4 | +$405k | $144k |
+| H0190 | 15m, target at least 2R away | 25,248 | +0.075 | 2.9 | 3.1 | 1.1 | 2.9 | 3/3 | 4/4 | +$1.89M | $330k |
+| H0191 | 15m + dollar the other way | 20,982 | +0.055 | 2.4 | 3.2 | 1.6 | 1.1 | 3/3 | 3/4 | +$1.15M | $181k |
+| H0192 | 60m + daily draw bias agrees | 2,750 | +0.066 | 1.7 | 1.9 | 2.3 | 0.6 | 3/3 | 4/4 | +$181k | $72k |
+| H0193 | previous day's sweep, morning | 325 | -0.024 | -0.2 | -0.6 | -1.3 | | 1/3 | 2/4 | -$8k | $50k |
+
+- The first cycle where the plain numbers lean positive nearly everywhere. The exit is doing it: the same 15m arrays
+  with a fixed 2R were about +0.02 R; with the liquidity target +0.041 R, and all four years positive.
+- H0188 is the strongest row in the ledger (t 3.6 against a bar of 3.76; positive at twice the costs, on every market
+  and year). It FAILS because random levels under the same condition do as well (t vs random 0.9): the array is not
+  what earns it. What earns it is the situation: the previous day's low (high) has been taken this session and the
+  trade aims back at the previous day's high (low). The same condition with a fixed 2R (H0066) was +0.048 R, t 2.3.
+- Caution: 2019-22 mostly rose, and "buy after yesterday's low is taken" may just be buying dips in a rising market.
+  Longs and shorts have to be read separately before this is believed.
+
+## What cycle 12 starts from
+- Neighbour check of H0188 (each a counted try): longs and shorts apart, 60m arrays, the overnight low / high instead of
+  the previous day's, a target at least 2R away, sessions.
+- If it holds on both sides it should become its own event (previous day's level taken, entry on any pullback, target
+  the other side) with a control that fits it, since the array control says nothing about it.
+
+## Cycle 12 (2026-12-02): neighbour check of H0188 (liquidity target after the previous day's level was taken)
+Batch `c12_liq_neighbours.json`: 9 written, 9 run. N = 301, bar 3.77. All on table `liq`, exit r_l.
+
+| id | neighbour | trades | R after costs | t | vs random | mk | yr | 2x costs | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|---|
+| H0194 | longs only | 5,316 | +0.176 | 2.9 | 1.1 | 3/3 | 4/4 | +0.152 | +$936k | $264k |
+| H0195 | shorts only | 7,120 | +0.142 | 2.2 | 0.3 | 3/3 | 4/4 | +0.119 | +$1.01M | $161k |
+| H0196 | 60m arrays instead of 15m | 3,244 | +0.154 | 3.0 | 2.2 | 3/3 | 4/4 | +0.131 | +$501k | $86k |
+| H0197 | target at least 2R away | 10,104 | +0.174 | 3.4 | 1.3 | 3/3 | 4/4 | +0.150 | +$1.75M | $174k |
+| H0198 | overnight low / high taken instead | 6,930 | +0.044 | 1.3 | 1.7 | 3/3 | 2/4 | +0.022 | +$307k | $165k |
+| H0199 | morning session | 3,666 | +0.166 | 2.9 | 0.8 | 3/3 | 4/4 | +0.143 | +$608k | $106k |
+| H0200 | after lunch | 3,510 | +0.090 | 2.2 | 0.6 | 3/3 | 4/4 | +0.067 | +$316k | $101k |
+| H0201 | before 09:30 | 5,260 | +0.195 | 2.8 | 0.4 | 3/3 | 4/4 | +0.171 | +$1.02M | $149k |
+| H0202 | previous day's level NOT taken | 27,231 | -0.012 | -0.7 | 2.5 | 0/3 | 1/4 | -0.035 | -$333k | $666k |
+
+- H0188 passes its neighbour check on the plain numbers: longs and shorts both positive (so it is not only dip-buying
+  in a rising market), 60m agrees, every session agrees, every row is positive on all three markets and all four years
+  and at twice the costs. Without the condition the same trades are flat to negative (H0202).
+- It is specific to the PREVIOUS DAY's level: the overnight level (H0198) does not do it.
+- Every row still fails the array controls, as expected: random levels do as well. The effect belongs to the
+  situation and the exit. The verdict column says fail because the gates were built to test levels.
+- Still in-sample only. 21 tries have now been spent on this exit, and the best plain t (3.6) is under the bar (3.77).
+
+## What cycle 13 starts from
+- Open with Mase: one look outside 2019-22 for H0188's exact query (would be look 2 of 5).
+- Build the situation as its own event with a control that fits (reviewer asked): previous day's low / high taken,
+  entry by a plain rule that needs no array, target the other side.
+
+## Cycle 13 (2026-12-02): H0188's situation as its own event, no array (table `pdrange`, D28)
+Batch `c13_pdrange.json`: 10 written, 10 run. N = 311, bar 3.77. Exit r_l unless said. Control = the mirrored trade.
+
+| id | event | trades | R after costs | t | vs mirrored | mk | yr | 2x costs | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|---|
+| H0203 | every half hour while the situation holds | 27,505 | +0.116 | 2.9 | 3.4 | 3/3 | 3/4 | +0.092 | +$3.19M | $643k |
+| H0204 | first half hour of the day (once a day) | 1,902 | +0.132 | 2.5 | 2.0 | 3/3 | 4/4 | +0.109 | +$251k | $37k |
+| H0205 | halfway pullback after the sweep (once a day) | 1,258 | +0.075 | 1.4 | 2.1 | 2/3 | 2/4 | +0.052 | +$94k | $50k |
+| H0206 | first half hour, longs | 855 | +0.118 | 1.4 | 1.5 | 3/3 | 4/4 | +0.094 | +$101k | $41k |
+| H0207 | first half hour, shorts | 1,047 | +0.144 | 2.0 | 1.8 | 3/3 | 3/4 | +0.120 | +$150k | $35k |
+| H0208 | pullback, longs | 563 | +0.089 | 1.1 | 2.0 | 2/3 | 3/4 | +0.066 | +$50k | $39k |
+| H0209 | pullback, shorts | 695 | +0.064 | 0.8 | 1.4 | 3/3 | 2/4 | +0.040 | +$44k | $30k |
+| H0210 | PLACEBO first half hour, day-before-yesterday's levels | 972 | +0.150 | 2.4 | 1.7 | 3/3 | 4/4 | +0.127 | +$146k | $29k |
+| H0211 | PLACEBO pullback, day-before-yesterday's levels | 643 | +0.084 | 1.2 | 2.5 | 3/3 | 3/4 | +0.060 | +$54k | $33k |
+| H0212 | first half hour, fixed 2R instead | 1,902 | +0.041 | 1.1 | 1.0 | 3/3 | 3/4 | +0.018 | +$78k | $34k |
+
+Against the pass rule written in the batch:
+- once-a-day version positive: yes (+0.132 R, all markets and years). Longs and shorts each positive: yes.
+- beats the mirrored trade at t 2: borderline (1.98 on the once-a-day version, 3.4 on all entries).
+- beats its placebo: NO. The day-before-yesterday's levels do the same (+0.150 R). So the pass rule is not met.
+What that means: the effect did not go away without the array, and it can be traded once a day. But it is not about the
+previous day in particular: an old daily low / high gets taken and the trade back to the other side of that day's range
+pays. The liquidity target is essential (the same entries with 2R: +0.041 R). The pullback entry is no better than the clock.
+Still in-sample, t 2.5 on the once-a-day version against a bar of 3.77, and 31 tries have gone into this family.
+
+## What cycle 14 starts from
+- The H0188 look at 2016-18 is still Mase's to approve (query frozen).
+- Generalise honestly rather than slice: one event "an old daily extreme (1 to 5 days back) taken, target that day's other
+  side", once a day, and test whether the count of days back matters. Controls: mirrored trade.
+
+## Cycle 14 (2026-12-02): the general event, a daily extreme 1 to 5 days back (table `drange`, D29)
+Batch `c14_drange.json`: 9 written, 9 run. N = 320, bar 3.78. Exit r_l, control = the mirrored trade.
+
+| id | event (once a day) | trades | R after costs | t | vs mirrored | mk | yr | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|
+| H0213 | daily extreme 1 to 5 days back taken | 2,755 | +0.066 | 1.7 | 0.9 | 3/3 | 4/4 | +$182k | $95k |
+| H0214 | longs | 1,285 | +0.025 | 0.4 | 0.0 | 2/3 | 2/4 | +$32k | $82k |
+| H0215 | shorts | 1,470 | +0.102 | 1.7 | 1.4 | 3/3 | 3/4 | +$150k | $53k |
+| H0216 | PLACEBO made-up level | 2,605 | +0.054 | 1.3 | 1.0 | 2/3 | 4/4 | +$141k | $60k |
+| H0217 | extremes 2 to 5 days back only | 2,812 | +0.038 | 0.9 | 0.1 | 1/3 | 4/4 | +$106k | $91k |
+| H0218 | target 0.5 to 1 R away | 32 | -0.028 | -0.2 | 0.2 | 1/3 | 3/4 | -$1k | $6k |
+| H0219 | target 1 to 2 R away | 222 | +0.094 | 1.1 | 0.9 | 1/3 | 3/4 | +$21k | $19k |
+| H0220 | target 2 to 4 R away | 973 | -0.017 | -0.3 | 0.0 | 0/3 | 2/4 | -$17k | $58k |
+| H0221 | target 4 to 6 R away | 1,528 | +0.117 | 1.9 | 0.9 | 3/3 | 4/4 | +$179k | $56k |
+
+Against the pass rule written in the batch: NOT met, on three counts. It does not beat the mirrored trade (t 0.9), the
+longs are flat (+0.025 R), and the made-up level earns nearly the same (+0.054 R against +0.066 R, difference t 0.2).
+- So the daily level is decoration. What is left is a weak tendency (about +0.05 R, t 1.3 to 1.7) for a trade with a
+  0.20% stop and a far target back across the range to pay in 2019-22, mostly on the short side and mostly when the
+  target is 4 R or more away. That is too small to prove on about 2,700 trades and has no ICT content.
+- The ride of H0213 at $1k risk: 31% of trades win, 41% of days with a trade are up, median day -$1,019, worst
+  5% of days -$4,077 or lower, best 5% +$7,845 or more.
+- This lowers confidence in H0188 as well. Its own numbers stand (+0.157 R, t 3.6), but the two explanations for it
+  (the array; the previous day's level) have both failed their controls, and the general effect under it is weak.
+  47 tries have gone into this family. A look outside 2019-22 for H0188 is no longer recommended as the next step.
+
+## What cycle 15 starts from
+- The liquidity-target family is parked: H0188 not disproved, not explained, no look spent.
+- The one thing that separates H0188 / H0203 from the weak once-a-day rows is MANY entries late on a swept day
+  (17 a day). Untested and cheap: is it the time since the sweep, or the entries after 09:30 (H0199 to H0201 say no
+  clear session effect)? Do not slice further without a reason written first.
+- Other untried directions: ICT macro windows; the entry-minute study's findings once that thread reports.
+
+## Cycle 15 (2026-12-02): ICT macro windows against the windows between them (table `macro`, D30)
+Batch `c15_macro.json`: 9 written, 4 run, 5 layers skipped (their bases lose). N = 324, bar 3.78. Exit r_b, control = coin flip.
+
+| id | event | trades | R after costs | t | vs coin flip | mk | yr | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|
+| H0222 | macro: 20-minute range swept and reclaimed, trade back in | 12,769 | -0.040 | -2.9 | -1.6 | 0/3 | 0/4 | -$513k | $541k |
+| H0223 | PLACEBO: the same between macros | 10,603 | -0.008 | -0.5 | -0.3 | 0/3 | 2/4 | -$89k | $306k |
+| H0224 | macro: first close outside the range, with the break | 13,860 | -0.006 | -0.4 | 1.0 | 1/3 | 2/4 | -$83k | $270k |
+| H0225 | PLACEBO: the same between macros | 11,580 | -0.028 | -1.6 | 0.5 | 0/3 | 1/4 | -$320k | $356k |
+
+Against the pass rule written in the batch: NOT met. Neither rule makes money inside the macro windows, and the macro
+rows are not better than the windows between them (the fade is worse inside a macro, the break slightly better; both
+differences are small). On these two plain rules the macro clock times add nothing. Not tested: a discretionary
+"which liquidity is the draw" read inside the macro.
+
+## H0188 on 2016-18: look 2 of 5 (Mase approved on the review thread's card, 2026-12-02 23:43 UTC)
+Exact query, nothing else run on 2016-18: table `liq`, `tf == '15m' and swept == 1`, exit r_l, all entries (about 19 a
+day on days with a trade; Mase 23:44 UTC: several trades a day are fine). Ledger row H0226.
+
+| period | trades | days | R after costs | t (days clustered) | mk | yr | 2x costs | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|
+| 2019-22 (H0188) | 12,436 | 708 | +0.157 | 3.56 | 3/3 | 4/4 | +0.133 | +$1.95M | $195k |
+| 2016-18 (H0226) | 11,970 | 641 | +0.027 | 0.71 | 2/3 | 1/3 | -0.005 | +$325k | $370k |
+
+- Gate 4 (positive, same sign on 2 of 3 markets, at least half the 2019-22 R = 0.078 R): FAILED on the third count.
+  +0.027 R is a sixth of the 2019-22 figure, not different from zero, negative at twice the costs, and the drawdown
+  ($370k) is larger than the profit ($325k). The ledger's verdict column says "pass" for this row only because it
+  records the sign; the gate 4 rule is the one above.
+- Breakdown (approximate, scored rows): ES +0.024, NQ +0.106, YM -0.062; 2016 +0.100, 2017 -0.011, 2018 -0.024; shorts
+  +0.029, longs +0.019. Day view at $1k risk: 43% of days up, median day -$1.7k, worst 5% of days -$24k or lower.
+- Time-matched random levels did BETTER than the arrays in 2016-18 (+0.096 R, t of the difference -2.6), as cycles 13
+  and 14 suggested: the array adds nothing.
+- H0188 and its family (H0194 to H0221) are retired. No live candidate. Looks used: 2 of 5.
+
+## What cycle 16 starts from
+- Nothing is carried forward. Fifteen cycles, 224 counted tries on seven event tables, two looks spent, both failed.
+- Untried: the entry-minute study's findings beyond cycle 7; events defined on more than one market at once (SMT as the
+  event rather than a layer); weekly-profile days (ICT's day-of-week templates) as the event.
+
+## Cycle 16 (2026-12-02): SMT divergence as the event (table `smt`, D33)
+Batch `c16_smt.json`: 5 written, 3 run, 2 layers skipped. N = 327, bar 3.79. Exit r_b, control = coin flip. The first
+run stopped at the controls (the planted edge was not found at plant_share 0.5 on about 5,000 events; nothing was
+tested); rerun at 0.75 as on the other small tables (D15, D25, D29).
+
+| id | event (first of the session, per side) | trades | R after costs | t | vs coin flip | mk | yr | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|
+| H0227 | SMT: one index makes a new session extreme, another has not for 60 minutes | 5,061 | -0.018 | -0.7 | 0.4 | 0/3 | 0/4 | -$90k | $141k |
+| H0228 | PLACEBO: a new session extreme all three confirm | 3,738 | -0.017 | -0.5 | 0.3 | 0/3 | 1/4 | -$63k | $221k |
+| H0229 | SMT, only the index that held | 3,041 | -0.003 | -0.1 | 0.5 | 1/3 | 2/4 | -$9k | $70k |
+
+Pass rule NOT met: fading a new session extreme is flat to slightly negative with or without a divergence (-0.018
+against -0.017 R). SMT adds nothing as a layer (cycles 2 to 6) or as the event.
+
+## What cycle 17 starts from (Mase 2026-12-02 23:50 UTC)
+- Mase asked for (1) entries in the ideal retracement area (OTE, 62 to 79% of the dealing range; premium for shorts,
+  discount for longs) and (2) a swing-trade version held across days. Covered so far: premium / discount as a 50% layer
+  (previous day's range, 20-day range, weekly and midnight open: H0046, H0052, H0058, H0072, H0073, H0139, nothing added)
+  and OTE as an engine entry array (switch screen 2026-11-30: worse than the base). NOT covered: the OTE band of a
+  higher-timeframe dealing range as its own event, and any trade held past 16:00.
+
+## Cycle 17 (2026-12-02): the OTE retracement entry, day and swing versions (table `ote`, D36)
+Mase 23:50 to 23:53 UTC: entry at the OTE (61.8 to 78.6% retracement), exit at the opposite end of the range, and a
+swing version. Batch `c17_ote.json`: 20 written, 17 run, 3 layers skipped (their bases lose). N = 344, bar 3.80.
+Trade: limit at the level, stop one tick beyond the leg's origin, target the leg's end. Control = the mirrored trade.
+
+| leg | level | trades | R after costs | t | win % | reward in R | mk | yr | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 15m, day trade | 61.8% | 12,595 | -0.084 | -6.8 | 35 | 1.6 | 0/3 | 0/4 | -$1.06M | $1.12M |
+| | 70.5% | 12,925 | -0.095 | -6.9 | 27 | 2.3 | 0/3 | 0/4 | -$1.23M | $1.30M |
+| | 78.6% | 13,041 | -0.107 | -6.5 | 21 | 3.5 | 0/3 | 0/4 | -$1.40M | $1.46M |
+| | placebo 38.2% | 9,313 | -0.049 | -5.1 | 58 | 0.6 | 0/3 | 0/4 | -$451k | $461k |
+| | placebo 50% | 11,437 | -0.060 | -5.6 | 46 | 1.0 | 0/3 | 0/4 | -$686k | $721k |
+| 60m, day trade | 61.8% | 3,841 | -0.069 | -3.3 | 29 | 1.6 | 0/3 | 0/4 | -$263k | $270k |
+| | 70.5% | 4,146 | -0.040 | -1.6 | 24 | 2.3 | 0/3 | 0/4 | -$164k | $265k |
+| | 78.6% | 4,240 | -0.042 | -1.4 | 18 | 3.5 | 0/3 | 1/4 | -$176k | $308k |
+| | placebo 50% | 3,370 | -0.048 | -2.6 | 39 | 1.0 | 0/3 | 0/4 | -$163k | $168k |
+| 240m, swing up to 10 days | 61.8% | 1,035 | -0.065 | -1.4 | 36 | 1.6 | 0/3 | 0/4 | -$67k | $90k |
+| | 70.5% | 1,092 | -0.065 | -1.3 | 28 | 2.4 | 0/3 | 1/4 | -$70k | $100k |
+| | 78.6% | 1,110 | -0.051 | -0.8 | 21 | 3.6 | 0/3 | 1/4 | -$57k | $87k |
+| | placebo 50% | 898 | -0.095 | -2.4 | 46 | 1.0 | 0/3 | 0/4 | -$85k | $101k |
+| daily, swing up to 30 days | 61.8% | 153 | -0.134 | -1.2 | 33 | 1.6 | 0/3 | 2/4 | -$20k | $27k |
+| | 70.5% | 164 | -0.203 | -1.6 | 24 | 2.4 | 1/3 | 0/4 | -$33k | $45k |
+| | 78.6% | 183 | -0.241 | -1.6 | 16 | 3.6 | 0/3 | 0/4 | -$44k | $65k |
+| | placebo 50% | 116 | -0.087 | -0.8 | 46 | 1.0 | 1/3 | 0/4 | -$10k | $14k |
+
+Pass rule NOT met on any timeframe: no level is positive after costs, on any market.
+- Before costs every level is within about 0.04 R of zero on the day-trade legs (15m: -0.02 to -0.04 R; 60m: -0.04 to
+  +0.01 R). The win rate falls exactly as the reward grows (58% at 0.6 R down to 21% at 3.5 R), which is what a level
+  with no information gives. The deeper levels lose more after costs because the stop is closer and $5 a side is a
+  larger share of the risk (0.04 R at 61.8%, 0.08 R at 78.6% on 15m legs).
+- The OTE levels are not better than 38.2% / 50%: the fib levels add nothing here. The swing versions (240m, daily) are
+  negative too, on few trades (daily: about 150 a level in four years).
+- What this does NOT test: OTE with ICT's discretionary context (a chosen dealing range, a higher-timeframe draw, a
+  raid first). The engine's own OTE entry array, which has that context, was also worse than the base (switch screen
+  2026-11-30). Here every mechanical 3-bar leg that broke the prior swing is traded.
+- Leg definition is ours (3-bar swings; the leg must exceed the previous swing). A different leg (for example the
+  session's or week's dealing range) is a different hypothesis and would be a new counted try.
+
+## Cycle 18 (2026-12-02): volatility regime filter on three near-miss bases (table `vol`, D34)
+Batch `c18_vol.json` (written by the thread "Test a volatility regime filter" as c17_vol, renumbered; details in
+`vol_note.md`): 9 run, 0 pass, 0 kept. N = 353, bar 3.81. Numbers match that thread's read-only run.
+
+| id | base + regime | trades | R after costs | t | vs the base's other trades (t) | mk | yr | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|
+| H0247 | H0188, 20-day range above its median | 4,337 | +0.125 | 1.7 | -0.5 | 3/3 | 3/4 | +$540k | $218k |
+| H0248 | H0188, 20-day range in its top third | 2,756 | +0.095 | 1.0 | -0.8 | 3/3 | 2/4 | +$262k | $132k |
+| H0249 | H0188, VIX 20 or more | 4,705 | +0.199 | 2.7 | 0.7 | 3/3 | 4/4 | +$935k | $163k |
+| H0250 | H0080, 20-day range above its median | 9,243 | +0.057 | 2.3 | 1.0 | 3/3 | 3/4 | +$524k | $159k |
+| H0251 | H0080, 20-day range in its top third | 6,701 | +0.049 | 1.7 | 0.4 | 3/3 | 4/4 | +$328k | $157k |
+| H0252 | H0080, VIX 20 or more | 9,904 | +0.054 | 2.4 | 1.0 | 2/3 | 4/4 | +$538k | $159k |
+| H0253 | H0057, 20-day range above its median | 5,400 | +0.038 | 1.3 | -1.0 | 2/3 | 2/4 | +$207k | $164k |
+| H0254 | H0057, 20-day range in its top third | 3,989 | +0.037 | 1.1 | -0.8 | 2/3 | 2/4 | +$149k | $144k |
+| H0255 | H0057, VIX 20 or more | 5,915 | +0.083 | 3.0 | 1.2 | 3/3 | 4/4 | +$492k | $72k |
+
+Pass rule NOT met: no regime row is better than its base's other trades (t -1.0 to +1.2 against the 2 required). The
+bases made money in 2019-22 in calm and volatile stretches alike, so a volatility filter does not explain why they
+failed in 2016-18.
+
+## Cycle 19 (2026-12-02): relative volume as a layer on arrays and sweeps (table `volume`, D35)
+Batch `c19_volume.json` (written by the thread "Add volume events to the loop" as c18_volume, renumbered, unscored
+until this run): 16 run, 0 pass, 0 kept. N = 369, bar 3.82.
+
+| id | layer | trades | R after costs | t | vs the base's other trades (t) | mk | yr | $ at $1k |
+|---|---|---|---|---|---|---|---|---|
+| H0256 | 15m arrays, volume spike into the touch | 25,755 | -0.034 | -2.6 | -1.8 | 0/3 | 0/4 | -$880k |
+| H0257 | 15m arrays, quiet pullback | 30,208 | +0.005 | 0.4 | 1.7 | 2/3 | 2/4 | +$138k |
+| H0258 | 15m arrays, fresh adverse extreme with a climax bar | 16,885 | -0.040 | -2.0 | -1.4 | 0/3 | 1/4 | -$671k |
+| H0259 | 5m arrays, volume spike | 63,338 | -0.018 | -1.9 | -0.5 | 0/3 | 0/4 | -$1.12M |
+| H0260 | 5m arrays, quiet pullback | 90,337 | -0.022 | -2.9 | -1.5 | 0/3 | 0/4 | -$1.97M |
+| H0261 | 5m arrays, climax bar | 29,029 | -0.034 | -2.0 | -1.2 | 0/3 | 0/4 | -$996k |
+| H0262 | 60m arrays, volume spike | 9,332 | -0.047 | -2.3 | -1.2 | 1/3 | 1/4 | -$435k |
+| H0263 | 60m arrays, quiet pullback | 6,239 | -0.027 | -1.3 | -0.1 | 0/3 | 1/4 | -$166k |
+| H0264 | 15m arrays, fresh adverse extreme on falling volume | 10,745 | -0.029 | -1.4 | -0.8 | 0/3 | 1/4 | -$307k |
+| H0265 | 15m arrays, this market busier than the other two | 20,115 | -0.043 | -3.7 | -3.0 | 0/3 | 0/4 | -$871k |
+| H0266 | 15m arrays, this market quieter than the other two | 19,445 | -0.006 | -0.5 | 0.6 | 2/3 | 2/4 | -$118k |
+| H0267 | 15m arrays on a heavy-volume day | 68,106 | -0.026 | -3.3 | -2.2 | 0/3 | 0/4 | -$1.74M |
+| H0268 | PLACEBO yesterday's spike at the same minute | 22,020 | -0.011 | -0.9 | 0.1 | 2/3 | 0/4 | -$241k |
+| H0269 | sweeps with a climax bar | 2,158 | -0.049 | -1.5 | -0.2 | 1/3 | 1/4 | -$106k |
+| H0270 | sweeps with no volume | 2,195 | -0.025 | -0.7 | 0.6 | 0/3 | 1/4 | -$56k |
+| H0271 | sweeps on falling volume | 1,876 | -0.006 | -0.2 | 1.2 | 2/3 | 2/4 | -$11k |
+
+Pass rule NOT met by any row: nothing is positive after costs except the quiet 15m pullback at +0.005 R, and no volume
+condition beats its base's other trades at t 2. The one consistent pattern is negative: fading into an array is WORSE
+when volume is high (spike, busier market, heavy day: t against the rest -1.8 to -3.0). Avoiding high volume does not
+make the base profitable; it only loses less.
+
+## Cycle 20 (2026-12-03): internal to external liquidity and back (table `irl`, D37)
+Mase 2026-12-02 23:53 UTC. Batch `c20_irl.json`: 12 written, 11 run, 1 layer skipped. N = 380, bar 3.82. Every row
+needs a stop of at least 0.08% of price. Trade A, flat 16:00. Control = the mirrored trade.
+
+| id | event | trades | R after costs | t | vs mirrored | mk | yr | 2x costs | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|---|
+| H0272 | 15m gap tapped, target the swing high / low beyond | 6,767 | +0.027 | 1.3 | 5.6 | 2/3 | 4/4 | -0.007 | +$180k | $78k |
+| H0273 | PLACEBO the same at a made-up gap | 3,272 | -0.067 | -1.8 | -0.1 | 0/3 | 0/4 | -0.102 | -$221k | $248k |
+| H0274 | 15m swing swept and reclaimed, target the nearest untapped gap | 6,317 | +0.018 | 0.6 | 2.0 | 3/3 | 2/4 | -0.016 | +$117k | $148k |
+| H0275 | PLACEBO the same after a made-up level | 6,927 | -0.028 | -0.8 | 0.4 | 0/3 | 1/4 | -0.061 | -$191k | $369k |
+| H0276 | 60m gap tapped, target the swing beyond | 3,165 | +0.020 | 0.7 | 2.9 | 3/3 | 3/4 | -0.007 | +$65k | $90k |
+| H0277 | PLACEBO the same at a made-up gap | 1,642 | -0.024 | -0.5 | 0.0 | 1/3 | 1/4 | -0.051 | -$39k | $117k |
+| H0278 | 60m swing swept and reclaimed, target the nearest gap | 1,294 | -0.038 | -0.6 | -0.4 | 1/3 | 1/4 | -0.070 | -$49k | $104k |
+| H0279 | PLACEBO the same after a made-up level | 1,182 | -0.048 | -0.6 | 0.2 | 1/3 | 2/4 | -0.079 | -$56k | $114k |
+| H0280 | H0272 + discount / premium of the 20-day range | 3,194 | +0.002 | 0.1 | 4.9 | 2/3 | 3/4 | -0.032 | +$6k | $116k |
+| H0281 | H0274 + discount / premium of the 20-day range | 3,407 | -0.039 | -1.0 | 1.3 | 0/3 | 1/4 | -0.073 | -$133k | $207k |
+| H0282 | H0276 + discount / premium of the 20-day range | 1,401 | -0.000 | 0.0 | 2.1 | 1/3 | 3/4 | -0.028 | -$0k | $90k |
+
+Pass rule NOT met: no row reaches t 2 after costs, and every row is negative at twice the costs.
+- The direction of the idea is right more often than not: three of the four real events are slightly positive, each
+  beats its placebo (15m gap tap: +0.027 against -0.067 R) and the gap tap beats the mirrored trade clearly (t 5.6 on
+  15m, 2.9 on 60m). But the size is +0.02 to +0.03 R a trade, which is the costs again: not provable on 2019-22 (about
+  0.08 R would be needed on these counts) and gone if costs double.
+- Discount / premium of the 20-day range makes every base worse (t against the rest -0.5 to -2.1), as in cycle 2.
+- The i2e placebo fills less often and later than the real gap, so that comparison is rough.
+
+## What cycle 21 starts from
+- Cycles 15 to 20 (60 tries): macro windows, SMT as the event, OTE retracements (day and swing), volatility regime,
+  volume, internal / external liquidity. 0 pass, 0 kept. H0188 failed its 2016-18 look (looks 2 of 5).
+- The only thing left standing is small: the 15m gap tap aimed at the swing beyond (H0272, +0.027 R, 4/4 years). One
+  reasoned follow-up, not a slice hunt: the same event where the stop is wide enough that costs are a small share
+  (risk_a_pct >= 0.15), and the 5m / 240m neighbours, each with its placebo. Write the pass rule first.
+- Mase's models not yet run as events: OTE on a chosen dealing range (session or week) rather than every leg.

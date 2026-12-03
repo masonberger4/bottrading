@@ -8,6 +8,21 @@ import pytest
 
 from mentorship import backtest as B, sm2, study
 from mentorship.strategy import Params
+from dataclasses import dataclass as _oa_dc
+
+
+@_oa_dc
+class Params(Params):   # OA1029 Q92: these tests exercise other rules; the order-block narrative gate (default on) leaves them no trades
+    ob_need_narrative: bool = False
+    bk_depth: str = "ce"                    # OA1029 Q11 / Q113 / Q171: the pre-build values these path tests were written for
+    bk_bpr_ce: bool = False
+    htf_gap_final: str = "ce"
+    objective_done_pm: str = "off"
+    tgif_exits: object = False              # OA1029 Q132 / Q47 / Q98 / Q23 / D4
+    dagger_level: str = "ce"
+    ifvg_stop: str = "ce"
+    lc_retry_until: int = 0
+    htf_resist_tfs: tuple = ("15m", "30m", "1h", "4h", "D")
 
 from test_levels_detectors import ES
 from test_caption_gap_ld1 import ENTRY, SYN
@@ -132,7 +147,10 @@ ES_CASES = {
     "adds_e": (W9, ES_NB, ADDS_A, ("add_after_partial_inv_fvg",)),
     "voe": (W5, ES_NB, dict(SMP, vi_ob_entry=True, vi_entries=True), ("vi_ob_cand",)),
     "chase": (W3, ES_NB, dict(SMP, breakaway_chase=True), ("reentry_win_eval",)),
-    "wide": (W0, ES_B, dict(SMP, max_stop_pts=6.0, stop_mode="ce2", evolve_fvg=True), ("stop_too_wide",)),
+    "ob_fvg_grade": (W0, ES_NB, dict(SMP, ob_grade_mult=(0.5, 1.0), stop_mode="ob_mt"), ("ob_grade_A",)),          # review fix A12-mt-grading: the FVG-path OB (ob_blend) is graded at the fill too
+    "ob_arr_dead": (W0, ES_NB, dict(entry_arrays=("ob",), ob_mt_two_sided=True, **SMP), ("ob_mt_dead",)),            # review fix A12-mt-worked-both-sides: the array OB stop falls back to the OB low
+    "lock_c": (W5, ES_LOCK, dict(fri_shallow=True, fri_shallow_edge="breaker", breaker_entry="fallback"), ("fri_shallow_breaker",)),
+    "wide": (("2022-02-28", "2022-03-21"), ES_B, dict(SMP, max_stop_pts=6.0, stop_mode="ce2", evolve_fvg=True), ("stop_too_wide",)),
 }
 ES1M = (B.DATA / "ES_1min_db.csv").exists()          # mirrors the loader (backtest.load reads backtest.DATA), not a second hard-coded path
 ES_CASES_1M = {

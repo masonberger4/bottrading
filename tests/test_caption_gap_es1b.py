@@ -8,6 +8,18 @@ import pytest
 
 from mentorship import backtest as B, htf, sm2, study
 from mentorship.strategy import Params
+from dataclasses import dataclass as _oa_dc
+
+
+@_oa_dc
+class Params(Params):   # OA1029 Q92: these tests exercise other rules; the order-block narrative gate (default on) leaves them no trades
+    ob_need_narrative: bool = False
+    cisd_ob_px: str = "eq"                  # OA1029 Q90: the built values these tests were written for
+    cisd_open_discount: bool = False
+    bk_depth: str = "ce"                    # OA1029 Q11 / Q113 / Q171: the pre-build values these path tests were written for
+    bk_bpr_ce: bool = False
+    htf_gap_final: str = "ce"
+    objective_done_pm: str = "off"
 
 from test_levels_detectors import ES
 from test_caption_gap_ld1 import ENTRY, SYN
@@ -192,7 +204,7 @@ for _c, (_s, _kw, _need) in SYN_CASES.items():
     _RUN_KW["syn_" + _c] = (_kw, _need)
 
 
-DEFAULT_ON = set()                                   # (htf_ob_anchor defaults to the built "extreme" until the owner confirms "open": it is a switch value now)
+DEFAULT_ON = {"htf_ob_anchor"}                       # (htf_ob_anchor defaults to "open" now: every HTF run executes the open level; "extreme" is the PRE_OWNER / switch value)
 
 
 def _on(kw, switch):

@@ -22,7 +22,9 @@ from . import bias_htf as BH
 
 PRE_END = 570                                           # the 09:30 open: the ordinary bias table's cut
 
-COL = {"ordered": "draw_ord", "nwog": "nwog_bias", "wk": "wk_bias", "ob_mt": "ob_mt", "draw_pd": "draw_pd"}
+COL = {"ordered": "draw_ord", "nwog": "nwog_bias", "wk": "wk_bias", "ob_mt": "ob_mt", "draw_pd": "draw_pd",
+       "week_pre": "wk_pre_bias", "week_check": "wk_chk_tail", "wd_check": "d_tail",
+       "breaker": "brk_react"}       # (caption-gap bias_htf#3/7: the weekly bias before the week opens; the table tails of the checklist composers)
 
 
 def bias_col(p) -> str:
@@ -41,9 +43,20 @@ def _i(v) -> int:
 
 def bias_value(row, p) -> int:
     """The htf_bias reading of a table row (0 = neutral / unknown)."""
+    v = _bias_value0(row, p)
+    if row is not None and p.htf_bias != "off" and (p.pd_needs_iof or p.pause_on_hold):
+        from . import bh3e as _B3                        # caption-gap pass bias_htf#3/7: pd_needs_iof, pause_on_hold
+        v = _B3.bias_value_adjust(row, p, v)
+    return v
+
+
+def _bias_value0(row, p) -> int:
     if row is None or p.htf_bias == "off":
         return 0
     v = _i(row.get(bias_col(p)))
+    if p.htf_bias_tf != "D" or p.wk_q75_confirm or p.htf_after_draw == "reverse" or p.fast_draw_extend:
+        from . import bh2e as _B2                        # caption-gap pass bias_htf#2/7: monthly / weekly first, the 75 % quadrant confirmation, reverse after the draw, a fast weekly draw
+        return _B2.bias_value_adjust(row, p, v, _i(row.get("obj_day")), _i(row.get("obj_week")))[0]
     if p.objective_neutral in ("day", "both") and _i(row.get("obj_day")):
         return 0                                         # B9: the previous day's draw was delivered: neutral
     if p.objective_neutral in ("week", "both") and _i(row.get("obj_week")):
@@ -94,7 +107,29 @@ def want_at(ctx, p, session: str, i: int) -> int:
     k = (id(row) if row is not None else None)
     if k not in c:
         c[k] = bias_value(row, p)
-    return c[k]
+    v = c[k]
+    if p.carry_weekly_draw:
+        from . import dwc3 as _D3                    # caption-gap N10-unmet-target-carries-to-monday: the carried draw's side when the table has none; neutral once it traded
+        v = _D3.want_override(ctx, p, v)
+    if p.neutral_lean or p.org_tell_seq:
+        from . import bh1e as _B1                    # caption-gap bias_htf#1/7: the neutral lean, the confirmed ORG tell
+        v = _B1.want_adjust(ctx, p, session, i, v)
+    if not v and (p.qshift_bias or p.dsmt_bias or p.raid_profile_bias or p.eq_tiebreak):
+        from . import bh2e as _B2                    # caption-gap bias_htf#2/7: a neutral bias takes the quarterly shift, the daily SMT, the raid profile, the EQ tie-break
+        v = _B2.want_adjust(ctx, p, session, i, v)
+    from . import bh3e as _B3                        # caption-gap pass bias_htf#3/7: the weekly / daily checklist composers, fall_low_bias
+    if _B3.want_on(p):
+        v = _B3.want_override(ctx, p, session, i, v)
+    from . import bh4e as _B4                        # caption-gap pass bias_htf#4/7: the neutral-bias fallbacks (trapped BPR, failed break, nested ranges, IFVG) and the EQ-violated neutral
+    if _B4.want_on(p):
+        v = _B4.want_adjust(ctx, p, session, i, v)
+    from . import bh5e as _B5                        # caption-gap pass bias_htf#5/7: the program / stack / EQ-breakout / fast-week overrides, the monthly control, the gap theory, the OR60 side, the intraday states
+    if _B5.want_on(p):
+        v = _B5.want_adjust(ctx, p, session, i, v)
+    from . import bh7e as _B7                        # caption-gap pass bias_htf#7/7: the array-lost flip, the London breaker side
+    if _B7.want_on(p):
+        v = _B7.want_adjust(ctx, p, session, i, v)
+    return v
 
 
 # --------------------------------------------------------------------------------------------------------------
@@ -128,7 +163,7 @@ def active(p) -> bool:
         or p.dxy_gate != "off" or p.bond_range != "off" or p.bond_dir != "off" or p.cot_tag != "off" or p.oi_tag != "off"
         or p.wpr_tag != "off" or p.judas_required != "off" or p.bellwether_15m != "off" or p.news_topdown != "off"
         or p.no_narrative_scalp or p.mwd_nest != "off" or p.midnight_confirm != "off" or p.mmbm_zone != "off"
-        or p.bias_neutral == "scalp")
+        or p.bias_neutral in ("scalp", "scalp_week"))
 
 
 _WARNED: set = set()
@@ -180,9 +215,9 @@ def im_state(ctx, p) -> State:
             if p.cot_tag == "filter":
                 S.sides["cot"] = (-st,)
     if p.oi_tag != "off":
-        oi = BH.load_oi()
+        oi = BH.load_oi_for(getattr(ctx, "symbol", None))            # caption-gap B20-oi-own-market-only (cc10_003 ~39:38): the traded market's own open interest only
         if oi is None:
-            _warn_once("oi", "oi_tag is on but there is no open-interest file (data/mentorship/ES_oi.csv): the tag is inert (B20.2)")
+            _warn_once("oi", f"oi_tag is on but there is no open-interest file for {getattr(ctx, 'symbol', None)} (data/mentorship/<ROOT>_oi.csv): the tag is inert (B20.2; open interest is read only for its own market)")
         ch = BH.oi_change(oi, day, p.oi_days)
         if ch is not None and abs(ch) >= p.oi_pct:
             S.tags.add("oi_rise" if ch > 0 else "oi_drop")      # a plain change tag (the rule's "drop into HTF support" needs the array state: not built)
@@ -198,7 +233,7 @@ def _chop(row, adr) -> str:
     why = []
     if _i(row.get("in_bear_arr")) or _i(row.get("in_bull_arr")):
         why.append("in_array")
-    rng = row.get("on_range")
+    rng = row.get("on_range") if row.get("_use_on", True) else None          # caption-gap N8-overnight-not-precursor (cc10_009 ~00:00:55): n8_use_overnight False leaves the overnight range out
     if adr and rng == rng and rng is not None and rng < row.get("_chop_frac", 0.35) * adr:
         why.append("on_range")
     return "+".join(why)
@@ -228,7 +263,7 @@ def row_state(ctx, p, session: str, i: int) -> State:
         if test == "fifty_fifty" and _i(row.get("fifty")):
             hit = "fifty_fifty"
         elif test == "premium_chop":
-            hit = "premium_chop" if _chop(dict(row, _chop_frac=p.chop_on_adr), adr) else ""
+            hit = "premium_chop" if _chop(dict(row, _chop_frac=p.chop_on_adr, _use_on=p.n8_use_overnight), adr) else ""
             pre = True                                        # "stuck ... wait for 09:30" (010 ~14:05; Ep 08)
         elif test == "draw_delivered" and (od or ow):
             hit = "draw_delivered"
@@ -252,7 +287,7 @@ def row_state(ctx, p, session: str, i: int) -> State:
         S.block = S.block or "fifty_fifty"
     # Ep08.2 chop_mode
     if p.chop_mode != "off":
-        ch = _chop(dict(row, _chop_frac=p.chop_on_adr), adr)
+        ch = _chop(dict(row, _chop_frac=p.chop_on_adr, _use_on=p.n8_use_overnight), adr)
         if ch and not p.chop_in_array:
             ch = "on_range" if "on_range" in ch else ""
         if ch:
@@ -312,8 +347,9 @@ def row_state(ctx, p, session: str, i: int) -> State:
         if _i(row.get("qs_due")):
             S.tags.add("qs_due")
     # M0.1 / Ep02.6: no narrative -> scalp (bias_neutral="scalp" is the same reading with the htf_bias column)
-    if p.bias_neutral == "scalp" and p.htf_bias != "off":
-        if want_at(ctx, p, session, i) == 0:
+    if p.bias_neutral in ("scalp", "scalp_week") and p.htf_bias != "off":      # (caption-gap B17-neutral-htf-monday-close: "scalp_week" is the same reading at scalp_week_risk x the size)
+        from . import bh2e as _B2e
+        if want_at(ctx, p, session, i) == 0 or (p.bias_neutral == "scalp_week" and _B2e.wk_unset(row)):      # B17-neutral-htf-monday-close (084 ~1:26): "when want == 0 (or the weekly draw is unset)"
             S.scalp = S.scalp or "bias_neutral"
     if p.no_narrative_scalp:
         col = bias_col(p) if p.htf_bias != "off" else "combo"
@@ -549,7 +585,24 @@ def fifty_blocked(ctx, session: str) -> bool:
 
 
 def size_mult(ctx, sd, i: int, p, lvt) -> float:
-    """B22 qshift_size: the risk multiplier against the 252-session trend while a quarterly shift is due [our interpretation]."""
+    """B22 qshift_size: the risk multiplier against the 252-session trend while a quarterly shift is due [our interpretation]; caption-gap BH-B19-DXY-soft-filter-for-indices: dxy_soft_risk for a counter-dollar order."""
+    m1 = 1.0
+    if p.dxy_filter == "soft":
+        from . import bh1e as _B1
+        m1 = _B1.size_mult(ctx, sd, i, p, lvt)
+    from . import bh2e as _B2                        # caption-gap pass bias_htf#2/7: scalp_week_risk, soft_carry_risk, iof_w_risk
+    if _B2.on(p):
+        m1 *= _B2.size_mult(ctx, sd, i, p, lvt)
+    if p.wk_struct_weight:
+        from . import bh3e as _B3                    # caption-gap pass bias_htf#3/7: wk_struct_weight
+        m1 *= _B3.size_mult(ctx, sd, i, p, lvt)
+    if p.london_confirm == "half":
+        from . import bh7e as _B7                    # caption-gap pass bias_htf#7/7: london_confirm "half"
+        m1 *= _B7.size_mult(ctx, sd, i, p, lvt)
+    return m1 * _size_mult_q(ctx, sd, i, p, lvt)
+
+
+def _size_mult_q(ctx, sd, i: int, p, lvt) -> float:
     if p.qshift_size == 1.0:
         return 1.0
     row = row_for(ctx, "", i)                        # (review fix) the cut row before 09:30 too: the quarterly columns are daily

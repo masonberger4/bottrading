@@ -1,0 +1,55 @@
+digest,num,status,rule,reason
+te_charter,2,excluded,"Charter 04:00/06:00 ""platform opens"" are most likely MT4 server-time clocks (00:00 NY shows as 04:00; times.md A). Check frames.","clock question (MT4 server time), not a rule; check frames"
+te_charter,4,excluded,Model 1 trade-plan rules (flat by 10:00 and no Fridays) are internal to one Charter FX model.,internal to one Charter FX model; engine does not run Charter models
+te_charter,5,excluded,Model 2 vs Model 3 on Mondays is internal to the Charter models.,internal to the Charter models
+te_charter,6,excluded,COT look-back 6 vs 12 months applies to swing/position models only (engine is intraday; rulebook = 12 months).,swing/position models only; engine is intraday
+te_charter,7,excluded,Model 7's own MSS definition (highest reaccumulation low); single model.,single Charter model definition
+te_charter,9,excluded,Model 13 entry/stop edge is a slide-vs-audio question; needs the frames.,slide vs audio; needs the frames first
+m2024,16,excluded,beginner risk rules (1% / one trade / stop after a loss); the standing rule is the experienced version (owner #12 risk 1.2%). Re-entry part is in REENTRY.,beginner risk rules; experienced version wins (Mase 2026-11-06)
+m2024,19,excluded,stand aside until the 10:00 Silver Bullet; Silver Bullet is settled off.,Silver Bullet is settled off
+m2024,30,default,"pre-holiday Friday and post-holiday skip agree with filters.md 1.2 (L21 also skips the Tuesday after a Monday holiday, 2023 allows its PM).","post-holiday: 2023 090 skip the AM only vs 2024 L21 skip the whole Tuesday; 1-1 tie, Mase 2026-11-08 picked AM only; whole day a switch"
+m2024,40,default,FVG wick tolerance of one standard deviation of the gap width is one source (L24).,
+m2024,41,default,stop for the week once the weekly HTF objective is hit is one source (L24).,"also 2023 038, 101; CC cc10_019; SMC 036, 058"
+m2024,42,default,pyramid windows (final hour 14:30-15:00 or after midnight) for an OSOK hold are one source (L23).,
+m2024,43,default,light Jackson Hole week / skip the Monday after the Symposium is one source (L14).,"light size agrees with SMC 022, 025, 028 (seek and destroy, do not over-leverage); Monday skip is L14 only"
+m2025,2,default,00-00:30 (L80) is a new range with no 2023 counterpart; not scored.,
+m2025,6,agrees,reclaimed FVG vs inversion FVG wording; 2026 (106) and 2023 (026/030/091) agree a reclaimed FVG holds after a break. IFVG confirmation is in IFVG-CONFIRM.,2023 and 2026 agree; nothing changes
+m2026smc,6,default,session alternation (025/029: a trending session is followed by consolidation; rarely three trend in a row) has no opposing 2023 statement; it is a new rule.,
+m2026smc,12,default,partial ladder at grade levels (050) refines the 2023 partial rules (scale out at each pool) rather than opposing them.,
+m2026smc,17,default,IOFED entry depth (partial short of CE vs 1 tick past candle 1) is internal to 2026 and has one source each.,"IOFED depth: partial short of CE (062, 063) vs 1 tick past candle 1 (024, 032); tie, Mase 2026-11-08 picked 1 tick past candle 1; short of CE a switch"
+m2026smc,19,"default, needs threshold","HRLR/LRLR ""candles sharing a range"" needs a numeric threshold before it can be compared.","HRLR ""candles sharing a range"" needs a numeric threshold before it can be coded"
+m2026smc,28,default,wick precedence over the OB (074) is one source; compare with 2023 PD-array priority in the full review.,
+m2026smc,29,default,Projection multiples (1.25 open-to-low; fulcrum -2 SD) are single-source and not scored separately.,
+m2026smc,30,default,previous-day range half rule (075) is one source with no opposing 2023 statement.,
+m2026smc,49,default,OB tolerance (wick may reach the OB quadrant while bodies hold the mean threshold; propulsion block bound) is one source (099).,
+m2026smc,67,default,"immediate rebalance timing (same or next day; day-2 failure = complex reversal) is one source (121, 122); no opposing statement found.",
+m2026smc,72,default,the gap-fill target gate (last opposing FVG stays open = target taken; fills = not taken) is one source (124).,
+m2026smc,82,default,"seasonal tilt (001, 019, 020) has no opposing lecture yet.",
+m2026smc,83,switch,nested ORGs widest (019) vs B4 last-three ORGs; no card for ORG nesting yet.,"nested ORGs: widest (019, Aug-Oct 2026) vs last three ORGs (BIAS-SOURCE C, Apr 2026); 1-1 tie, Mase 2026-11-08 picked last three ORGs graded; widest nested is a switch"
+m2024,65,default,opening inside the previous day's first presented FVG makes that gap the day's reference (L32); one source.,"also L35, L38, SMC 062 (prior day FPFVG as reference/draw)"
+m2026smc,92,default,tiny 'nub' bodies outside an FVG don't invalidate it (125); one source.,
+m2026smc,101,"default, flagged",rejection-block market/stop-order entry when price trades through the candle's open vs limit entries (131); one source.,"stop entry through the rejection block open (131); limit entries were never counted, so a count could reverse this"
+m2026smc,103,excluded,"position sizing (0.25-0.5% risk, +1 micro per $2,500) vs one micro only (125, 126, 134); sizing is outside the engine ($1k risk reporting).",position sizing is outside the engine ($1k risk reporting)
+m2024,83,default,"clustered (overlapping) NWOGs/NDOGs as the day's draw, target the near extreme of the cluster (L49); one source.","also L04, L06 (cluster of NDOGs sets the direction)"
+m2024,88,default,"overnight range 00:01-04:59 graded with quadrants, arrays just below levels when bullish, only on consolidating nights (L44); one source.",
+m2024,89,default,London 02:00-05:00 high/low as the AM session draw (L47); one source.,"also 2023 067, L49, SMC 007, 036, 037, 2025 L34, L78, TE te59"
+m2024,90,default,ORG turtle-soup buy stop at the open of the candle that pierced the low (L40); one source.,
+m2024,91,default,entries only in the premium/discount of the inception-to-terminus range (L40); one source.,also 2023 060 (shorts only above equilibrium of inception-to-terminus)
+m2024,93,default,no 15-minute opening range; first 30 and 60 minutes frame the day (L49); one source.,"also 2023 031, 042, 090; 2025 L80, L82; SMC 012 (""never 5 or 15"")"
+m2024,97,default,"10:00 news, no trade ahead, a few minutes after the initial hit (L34); one source.","also 2023 100, L48, SMC 071 (no entry into the 10:00 release)"
+m2024,98,default,"NWOG half-working sequence, back below the midpoint = sidelines until the PM (L34); one source.",
+m2024,99,default,"range-break extension = 1/4 of the previous range (L50, L51); agreeing sources, no opposing position.",
+m2024,103,default,Monday soft-open preference into last week's NWOG (L50); one source.,
+m2024,104,default,09:00 hour inside one candle = wait for 10:00 (L51); one source.,
+m2026smc,108,default,PM reference range 02:00-11:00 vs 2023 session pools (140); one source.,
+m2026smc,115,default,inefficiency on the buy side of the curve preferred over the right-side FVG (142); one source.,
+m2026smc,116,default,"pre-market IFVG as a holding pattern, no fade (139, 140); no matching card.",
+m2026smc,117,default,two SIBIs joined by a VI as one array (138); one source.,
+m2026smc,119,default,"morning done if a protective low goes before the AM target (139, 140); no matching card.",
+m2025,13,default,"suspension block definitions in L07/L09/L11 are compatible (VI at both ends, body range); new array, no counter-position.",
+m2025,17,switch,"IOFED depth was decided on SMC 17 (Mase 2026-11-08: 1 tick past candle 1; partial short of CE a switch). 2025 L04, L05, L16, L54 describe the partial fill short of CE; L46 adds the OB+SIBI-in-IFVG drill as a separate entry model.","IOFED depth decided on SMC 17 (Mase 2026-11-08); 2025 L04/L05/L16/L54 back partial short of CE, still a switch; L46 OB+SIBI drill is a separate entry model"
+m2025,23,default,"one-sided (L30, L28 ignore a doji middle candle when drawing an FVG); no video for the engine default.",
+m2025,24,excluded,London close window 10:00-13:00 ET is one forex source (L14).,forex London close window; engine trades index futures
+m2025,27,default,"""ETH must be confirmed in RTH"" is one source (L52).",
+m2025,28,agrees,"unfilled limit near target (L54 pride in precision vs L60 move the stop to the near-touch) is compatible, not a disagreement.",compatible statements; nothing changes
+m2025,29,default,fading toward smooth highs after a one-way week is one source (L56).,

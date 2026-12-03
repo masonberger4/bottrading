@@ -9,6 +9,12 @@ import pytest
 
 from mentorship import backtest as B, entries as EN, sm2, strategy as S, study, tp4
 from mentorship.strategy import Params
+from dataclasses import dataclass as _oa_dc
+
+
+@_oa_dc
+class Params(Params):   # OA1029 Q92: these tests exercise other rules; the order-block narrative gate (default on) leaves them no trades
+    ob_need_narrative: bool = False
 
 from test_levels_detectors import ES
 from test_caption_gap_ld1 import ENTRY, SYN
@@ -97,7 +103,7 @@ ES_CASES = {
     "j": (W8, ES_NB, dict(SMP, ladder_preset="096", vi_arrays=True, sd_targets=True, sd_levels=(1.0, 1.5, 2.0, 2.5, 3.0)), ("ladder_096",)),
     "i": (W2, ES_NB, dict(SMP, ladder_preset="041", sd_targets=True, htf_targets=HTW), ("ladder_041",)),
     "l": (WL, dict(ES_NB, draw_lock="session"), dict(pm_carry_draw=True, pm_carry_erase=True, skip_balanced=True), ("eval_pm_carry", "pm_carry_erased", "skip_balanced")),
-    "k": (("2023-11-20", "2024-02-27"), ES_NB, dict(SMP, tgif=True, tgif_zone=True, tgif_exits="066", tgif_reentry_pm=True, tgif_last_hour_cover=True), ("eval_tgif066",)),     # (the TGIF tag needs ~13 weeks of history)
+    "k": (("2023-11-20", "2024-02-27"), ES_NB, dict(SMP, tgif=True, tgif_window="off", tgif_min_adr=0.0, tgif_need_htf_array=False, tgif_zone=True, tgif_exits="066", tgif_reentry_pm=True, tgif_last_hour_cover=True), ("eval_tgif066",)),     # (the TGIF tag needs ~13 weeks of history)
 }
 
 

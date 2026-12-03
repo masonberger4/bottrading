@@ -12,16 +12,69 @@ from pathlib import Path
 import pandas as pd
 
 from . import backtest as B
+from . import dwc3 as _DWC3
 from .strategy import Params, run_day
 
 
 SCHWAB_1M_DAYS = 48        # Schwab keeps roughly 48 calendar days of 1-minute bars
 
 
-def history_days(minutes: int) -> int:
+class StopAckWatch:
+    """new-no-working-stop-close-exit (093 ~00:14:12; Params.stop_ack_sec, management_exits #3/3). The decision logic of a position whose protective stop was not confirmed at the broker (paper / live
+    layer only - the backtest is unaffected, and this package places no order: the caller feeds the facts and acts on the answers). `tick(now, acked)` marks the position `unprotected` once
+    `stop_ack_sec` seconds passed since the entry fill without an acknowledgement; then `ladder()` is ONE 100 % rung at rung 1 (the nearby liquidity objective where the first partial would have gone,
+    the far target is not held for) and `adverse_close(close)` is True when a bar CLOSES against the entry by more than one tick (the caller exits at market). With stop_ack_sec 0 it is inert."""
+
+    def __init__(self, p: Params, side: str, entry: float, levels, fracs, filled_at):
+        self.p, self.side, self.entry = p, side, float(entry)
+        self.levels, self.fracs = list(levels), list(fracs)
+        self.filled_at = pd.Timestamp(filled_at)
+        self.unprotected = False
+
+    def tick(self, now, acked: bool) -> bool:
+        if self.p.stop_ack_sec > 0 and not acked and not self.unprotected and (pd.Timestamp(now) - self.filled_at).total_seconds() >= self.p.stop_ack_sec:
+            self.unprotected = True
+        return self.unprotected
+
+    def ladder(self):
+        """(levels, fracs) to work: unchanged while protected; one 100 % rung at rung 1 once unprotected."""
+        if self.unprotected and self.levels:
+            return [self.levels[0]], [1.0]
+        return list(self.levels), list(self.fracs)
+
+    def adverse_close(self, close: float) -> bool:
+        if not self.unprotected:
+            return False
+        s = 1.0 if self.side == "long" else -1.0
+        return bool(s * (self.entry - float(close)) > self.p.tick + 1e-12)
+
+
+def watch_open_trades(watches: dict, trades, now, p: Params, acked=None, last_close: float | None = None) -> list:
+    """new-no-working-stop-close-exit (stop_ack_sec; paper order handling): one StopAckWatch per OPEN simulated trade (no exit yet), ticked once per poll. `acked(trade)` says whether the broker has
+    acknowledged the protective stop (None = the paper layer places no real order, so the stop counts as acknowledged at once). Returns the actions for the caller: ("unprotected", entry_time,
+    (levels, fracs)) the first time a position goes unprotected (work ONE 100 % rung at rung 1), and ("exit_market", entry_time, close) when a bar closes against an unprotected position."""
+    acts: list = []
+    if p.stop_ack_sec <= 0:
+        return acts
+    for tr in trades:
+        if tr.exits or tr.entry_time is None:
+            continue
+        w = watches.get(tr.entry_time)
+        if w is None:
+            w = watches[tr.entry_time] = StopAckWatch(p, tr.side, tr.entry, [tr.t1] + ([tr.t2] if tr.t2 is not None else []), [1.0], tr.entry_time)
+        was = w.unprotected
+        if w.tick(now, True if acked is None else bool(acked(tr))) and not was:
+            acts.append(("unprotected", tr.entry_time, w.ladder()))
+        if last_close is not None and w.adverse_close(last_close):
+            acts.append(("exit_market", tr.entry_time, float(last_close)))
+    return acts
+
+
+def history_days(minutes: int, p: Params | None = None) -> int:
     """Calendar days to fetch (review fix): at least backtest.HIST_DAYS + 1 sessions, like the
     backtest (IPDA 40/60, ipda_eq_day, org_days > 5); 1-minute bars are capped by Schwab."""
-    need = (B.HIST_DAYS + 1) * 7 // 5 + 10              # sessions -> calendar days, with holidays
+    n_s = B.hist_days(p) if p is not None else B.HIST_DAYS      # (caption-gap B5-htf-lookback-9-18-months, bias_htf#4/7 review fix: the paper path asks for the switch-dependent history too)
+    need = (n_s + 1) * 7 // 5 + 10              # sessions -> calendar days, with holidays
     return min(need, SCHWAB_1M_DAYS) if minutes == 1 else need
 
 
@@ -42,6 +95,10 @@ def short_history(n_prior: int, p: Params) -> str | None:
         need = max(need, int(p.tf_lookback["D"]) + 1)
     if p.ipda_beyond_days:
         need = max(need, p.ipda_beyond_days + 1)
+    if p.htf_history_months:
+        need = max(need, int(p.htf_history_months) * 21 + 1)       # caption-gap B5-htf-lookback-9-18-months (bias_htf#4/7 review fix)
+    if p.pd_grid or p.grade_confluence or p.pd_need_array or p.nested_pd_bias:
+        need = max(need, int(p.pd_grid_days) + 1)
     if n_prior < min(need, B.hist_days(p)):
         return f"paper history has {n_prior} prior sessions; the ipda / org_days switches need {need}"
     return None
@@ -99,12 +156,37 @@ def week_state(out_dir: Path, symbol: str, today) -> dict:
     return dict(n=n, net=net, final_hits=fh_, all_final=bool(n) and fh_ == n)
 
 
+def paper_rows(out_dir: Path, symbol: str, today) -> list:
+    """Caption-gap pass day_week_context#3/3 (the month / week budgets: max_trades_month, weekly_target_pct / weekly_cap_pts, skip_fri_if_week_up, aug_dd_stop_pct, low_mag_week_cap): the trade rows
+    of every earlier paper day as the backtest's `rows` ({date, net, gross, shares, side, entry_time}), one per trade (a trade logged again at its close counts once, the last row wins)."""
+    last: dict = {}
+    for f in sorted(Path(out_dir).glob(f"paper_{symbol}_*.csv")):
+        try:
+            d = datetime.strptime(f.stem.rsplit("_", 1)[1], "%Y%m%d").date()
+        except ValueError:
+            continue
+        if d >= today:
+            continue
+        with f.open(newline="") as fh:
+            for r in csv.DictReader(fh):
+                last[(d, r.get("entry_time"))] = r
+    rows = []
+    for (d, et), r in sorted(last.items(), key=lambda kv: (kv[0][0], str(kv[0][1]))):
+        def num(k):
+            try:
+                return float(r.get(k) or 0.0)
+            except ValueError:
+                return 0.0
+        rows.append(dict(date=d, net=num("net"), gross=num("gross"), shares=int(num("shares")), side=r.get("side", ""), entry_time=et, exit_reason=r.get("exit_reason", "")))
+    return rows
+
+
 def snapshot(c, symbol: str, partner: str | None, minutes: int, p: Params, risk_state: dict | None = None,
              week: dict | None = None):
     """Today's trades and armed setups from the bars closed so far (Schwab). `risk_state` (E10) is
     advanced in place by the simulated day - pass a copy of the day's starting state."""
     from silver_bullet.data import schwab_history
-    days = history_days(minutes)
+    days = history_days(minutes, p)
     now = pd.Timestamp.now(tz=B.NY)
     df = schwab_history(c, symbol, days=days, minutes=minutes)
     q = schwab_history(c, partner, days=days, minutes=minutes) if partner else None
@@ -153,6 +235,7 @@ def run(symbol="SPY", partner="QQQ", minutes=1, p: Params | None = None, out="ru
     c = client()
     Path(out).mkdir(parents=True, exist_ok=True)
     seen_arm, seen_tr = set(), {}
+    watches: dict = {}
     rs_path = Path(out) / f"risk_state_{symbol}.json"
     rs_start = load_risk_state(rs_path, datetime.now().date(), p)     # E10 carried across days
     rs_day = None
@@ -166,7 +249,14 @@ def run(symbol="SPY", partner="QQQ", minutes=1, p: Params | None = None, out="ru
         try:
             rs_try = None if rs_start is None else dict(rs_start)
             wk_ = week_state(Path(out), symbol, now.date()) if p.dw_needs_week else None   # X15 / D19 weekly cap
-            trades, log = snapshot(c, symbol, partner, minutes, p, risk_state=rs_try, week=wk_)
+            why3 = None
+            if _DWC3.needs_week(p):                   # caption-gap pass day_week_context#3/3: the month / week budgets, from the earlier paper days (the backtest's week_extra)
+                wk_, why3 = _DWC3.week_extra(wk_, paper_rows(Path(out), symbol, now.date()), now.date(), p)
+            if why3:
+                trades, log = [], []                  # the budget stopped the day
+            else:
+                trades, log = snapshot(c, symbol, partner, minutes, p, risk_state=rs_try, week=wk_)
+                trades = _DWC3.cap_day_trades(trades, p, wk_)
             rs_day = rs_try
         except Exception as e:                        # keep going through API hiccups
             print(f"{now:%H:%M:%S} fetch failed: {e}"); trades, log = [], []
@@ -175,6 +265,8 @@ def run(symbol="SPY", partner="QQQ", minutes=1, p: Params | None = None, out="ru
                 seen_arm.add(ev)
                 print(f"{ev[0]:%H:%M} ARMED {ev[2]} {ev[3]} after {ev[4]} sweep: limit {ev[5]:.2f} "
                       f"stop {ev[6]:.2f} t1 {ev[7]:.2f}")
+        for act in watch_open_trades(watches, trades, now, p):                # caption-gap new-no-working-stop-close-exit: the stop acknowledgement watch of the open positions
+            print(f"{now:%H:%M} STOP-ACK {act[0]} {act[1]} {act[2]}")
         for tr in trades:
             r = tr.row(p.cost_per_share)
             key = (r["entry_time"], r["exit_reason"])

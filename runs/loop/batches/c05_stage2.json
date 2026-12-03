@@ -1,0 +1,131 @@
+{
+ "cycle": 5,
+ "stage": 2,
+ "load_tf": [
+  "5m",
+  "15m"
+ ],
+ "written": "2026-12-02, before any result was seen",
+ "hypotheses": [
+  {
+   "name": "15m promoted arrays + engine premium / discount bias agrees (from 09:30)",
+   "source": "engine bias column pd",
+   "parent": "H0065",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_pd == 1"
+  },
+  {
+   "name": "15m promoted arrays + weekly candle draw agrees (from 09:30)",
+   "source": "engine bias column bc_W",
+   "parent": "H0065",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_bc_W == 1"
+  },
+  {
+   "name": "15m promoted arrays + 20-day premium / discount bias agrees (from 09:30)",
+   "source": "engine bias column pd20",
+   "parent": "H0065",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_pd20 == 1"
+  },
+  {
+   "name": "15m promoted arrays + second combined bias agrees (from 09:30)",
+   "source": "engine bias column combo2",
+   "parent": "H0065",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_combo2 == 1"
+  },
+  {
+   "name": "15m promoted arrays + month-week-day bias agrees (from 09:30)",
+   "source": "engine bias column mwd",
+   "parent": "H0065",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_mwd == 1"
+  },
+  {
+   "name": "15m promoted arrays + weekly direction agrees (from 09:30)",
+   "source": "engine bias column wk_dir",
+   "parent": "H0065",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_wk_dir == 1"
+  },
+  {
+   "name": "15m promoted arrays + new week opening gap bias agrees (from 09:30)",
+   "source": "engine bias column nwog_bias",
+   "parent": "H0065",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_nwog_bias == 1"
+  },
+  {
+   "name": "15m promoted arrays + draw and premium / discount both agree (from 09:30)",
+   "source": "engine bias column draw_pd",
+   "parent": "H0065",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_draw_pd == 1"
+  },
+  {
+   "name": "15m promoted arrays + quarterly shift trend agrees (from 09:30)",
+   "source": "engine bias column qs_trend",
+   "parent": "H0065",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and b_qs_trend == 1"
+  },
+  {
+   "name": "15m promoted arrays + dollar moving the other way (60 min)",
+   "source": "DXY inverse relationship, pooled (by array in cycle 2)",
+   "parent": "H0065",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and dxy_al == 1"
+  },
+  {
+   "name": "15m promoted arrays + Tuesday to Thursday",
+   "source": "ICT: the middle of the week is the cleanest",
+   "parent": "H0065",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and dow in (1, 2, 3)"
+  },
+  {
+   "name": "15m promoted arrays + no scheduled release that day",
+   "source": "stand aside on any release day",
+   "parent": "H0065",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and news_any == 0"
+  },
+  {
+   "name": "15m promoted arrays + touched within 5 minutes of forming",
+   "source": "immediate rebalance of a fresh array",
+   "parent": "H0065",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and age_min <= 5"
+  },
+  {
+   "name": "15m promoted arrays + first touched more than an hour after forming",
+   "source": "a return to an old array",
+   "parent": "H0065",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and age_min > 60"
+  },
+  {
+   "name": "15m promoted arrays + large arrays (top quarter by height)",
+   "source": "displacement: bigger gaps show more intent",
+   "parent": "H0065",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and height_pct >= 0.074"
+  },
+  {
+   "name": "15m promoted arrays + small arrays (bottom quarter by height)",
+   "source": "check on the displacement idea: small arrays should be worse",
+   "parent": "H0065",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and height_pct < 0.0143"
+  },
+  {
+   "name": "15m promoted arrays + sweep first and dollar moving the other way",
+   "source": "the two strongest single layers by added edge (H0066, H0055/H0061)",
+   "parent": "H0065",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and swept == 1 and dxy_al == 1"
+  },
+  {
+   "name": "5m promoted array types + stop-side liquidity taken first",
+   "source": "neighbour of H0066 one timeframe down",
+   "parent": "H0066",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '5m' and swept == 1"
+  },
+  {
+   "name": "15m order block + stop-side liquidity taken first",
+   "source": "order block (beat its control in stage 1) after a liquidity run",
+   "parent": "H0025",
+   "query": "type == 'ob' and tf == '15m' and swept == 1"
+  },
+  {
+   "name": "15m volume imbalance + stop-side liquidity taken first",
+   "source": "volume imbalance (beat its control in stage 1) after a liquidity run",
+   "parent": "H0040",
+   "query": "type == 'vi' and tf == '15m' and swept == 1"
+  }
+ ]
+}

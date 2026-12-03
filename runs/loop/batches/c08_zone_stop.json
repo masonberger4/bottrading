@@ -1,0 +1,96 @@
+{
+ "cycle": 8,
+ "stage": 2,
+ "load_tf": [
+  "1m",
+  "5m",
+  "15m",
+  "60m"
+ ],
+ "written": "2026-12-02, before any result was seen",
+ "hypotheses": [
+  {
+   "name": "15m promoted arrays, zone stop",
+   "source": "stop beyond the array (ICT's own stop placement), trade A in events.py",
+   "parent": "",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "5m promoted arrays, zone stop",
+   "source": "stop beyond the array (ICT's own stop placement), trade A in events.py",
+   "parent": "",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '5m'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "1m gaps and inversion gaps, zone stop",
+   "source": "stop beyond the array (ICT's own stop placement), trade A in events.py",
+   "parent": "",
+   "query": "type in ('ifvg', 'fvg') and tf == '1m'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "60m gaps and inversion gaps, zone stop",
+   "source": "stop beyond the array (ICT's own stop placement), trade A in events.py",
+   "parent": "",
+   "query": "type in ('ifvg', 'fvg') and tf == '60m'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "15m order block and volume imbalance, zone stop",
+   "source": "stop beyond the array (ICT's own stop placement), trade A in events.py",
+   "parent": "",
+   "query": "type in ('ob', 'vi') and tf == '15m'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "15m promoted, zone stop + previous day's low / high taken first",
+   "source": "liquidity taken before the entry",
+   "parent": "H0154",
+   "needs": "15m promoted arrays, zone stop",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and swept == 1",
+   "outcome": "r_a"
+  },
+  {
+   "name": "15m promoted, zone stop + dollar moving the other way (60 min)",
+   "source": "DXY confirmation",
+   "parent": "H0154",
+   "needs": "15m promoted arrays, zone stop",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and dxy_al == 1",
+   "outcome": "r_a"
+  },
+  {
+   "name": "15m promoted, zone stop + inside a live 60m / 240m / daily array",
+   "source": "higher-timeframe array nesting",
+   "parent": "H0154",
+   "needs": "15m promoted arrays, zone stop",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and nest_any == 1",
+   "outcome": "r_a"
+  },
+  {
+   "name": "15m promoted, zone stop + afternoon session",
+   "source": "PM session",
+   "parent": "H0154",
+   "needs": "15m promoted arrays, zone stop",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and session == 'pm'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "15m promoted, zone stop + tall array (0.074% or more)",
+   "source": "a wide array gives the stop room",
+   "parent": "H0154",
+   "needs": "15m promoted arrays, zone stop",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and height_pct >= 0.074",
+   "outcome": "r_a"
+  },
+  {
+   "name": "15m promoted, zone stop + not an NFP / CPI / FOMC day",
+   "source": "stand aside on big release days",
+   "parent": "H0154",
+   "needs": "15m promoted arrays, zone stop",
+   "query": "type in ('breaker', 'ifvg', 'fvg') and tf == '15m' and news_big == 0",
+   "outcome": "r_a"
+  }
+ ]
+}

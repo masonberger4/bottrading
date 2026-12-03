@@ -433,7 +433,8 @@ def test_owner_switches_es_no_look_ahead_and_behaviour():
 def test_futures_flatten_at_1615_and_switch():
     df = B.load("ES", 5, source="databento")
     df = df[(df.index >= "2024-01-01") & (df.index < "2024-07-01")]
-    kw = dict(**FUT, htf_resist_cap=False, draw_lock="off", news_wait="off", am=(0, 0), pm=(900, 950))
+    # ob_need_narrative pinned to the pre-OA1029 value: the new default leaves no trades in this window
+    kw = dict(**FUT, htf_resist_cap=False, draw_lock="off", news_wait="off", am=(0, 0), pm=(900, 950), ob_need_narrative=False)
     a = B.run(df, 5, "ES", Params(**kw), confluence=False)
     eod = a[a.exit_reason.str.endswith("eod")]
     assert len(eod) and (eod.exit_time.astype(str).str[11:16] == "16:10").all()
@@ -447,17 +448,13 @@ def test_front_month_prices_inside_the_raw_contract_range():
     df = B.load("ES", 5, source="databento")
     df = df[(df.index >= "2022-12-01") & (df.index < "2023-02-01")]
     meta = B.load_meta("ES", 5)
-    p = Params(**FUT, htf_resist_cap=False, draw_lock="off")
+    # ob_need_narrative pinned to the pre-OA1029 value: the new default leaves no trades in this window
+    p = Params(**FUT, htf_resist_cap=False, draw_lock="off", ob_need_narrative=False)
     t = B.run(df, 5, "ES", p, meta=meta)
     old = B.run(df, 5, "ES", replace(p, price_frame="back_adjusted", round_pools=False))
     assert len(t) and len(old)
-    parts = []
-    for ch in pd.read_csv("data/mentorship/ES_1min_dbraw.csv", index_col=0, chunksize=500_000):
-        ch = ch[ch.index.str.startswith(("2022-12", "2023-01"))]
-        if len(ch):
-            parts.append(ch)
-    raw = pd.concat(parts)
-    raw.index = pd.to_datetime(raw.index, utc=True).tz_convert(B.NY)
+    raw = B.load_raw("ES", 1)                                  # (the parquet copy: the laptop's CSV was cut to its first week)
+    raw = raw[(raw.index >= "2022-12-01") & (raw.index < "2023-02-01")]
     for r in t.itertuples():
         d = raw[raw.index.date == r.date]
         assert d.low.min() - 1e-6 <= r.entry <= d.high.max() + 1e-6, (r.date, r.entry)
@@ -506,11 +503,26 @@ def test_day_target_stops_the_day():
 def test_pre_owner_switches_reproduce_the_old_engine():
     """Golden regression: every owner default switched back (study.PRE_OWNER) gives exactly the
     engine of commit 833350f (numbers recorded from that commit on this window, SB and Ma Deuce
-    on): 23 trades, net 4693.52."""
+    on): 23 trades, net 4693.52. Re-recorded on the fixed-roll price files (2026-11-10): 24 trades, net 3206.72 - the same
+    trades except on 2024-03-08 to 03-12, the sessions the roll fix moved to the next contract (one more trade on 03-08 AM,
+    03-12 AM a stop instead of t1)."""
     from mentorship.study import PRE_OWNER
     df = B.load("ES", 5, source="databento")
     df = df[(df.index >= "2024-01-01") & (df.index < "2024-04-01")]
     p = replace(Params(**FUT, leg_pd=0, min_draw_pts=0, sb_model=True, ma_deuce=True), **PRE_OWNER)
     t = B.run(df, 5, "ES", p)
-    assert len(t) == 23 and round(t.net.sum(), 2) == 4693.52
+    assert len(t) == 24 and round(t.net.sum(), 2) == 3206.72
     assert list(t.entry_time.astype(str).str[:16])[:3] == ["2024-01-09 10:25", "2024-01-10 15:30", "2024-01-11 10:00"]
+
+
+DBN = {s: Path(f"data/databento/{s}_ohlcv1m.dbn.zst") for s in ("ES", "NQ", "YM")}
+
+
+@pytest.mark.skipif(not all(p.exists() for p in DBN.values()), reason="no raw Databento 1m files on disk")
+@pytest.mark.parametrize("sym", ["ES", "NQ", "YM"])
+def test_each_year_2016_to_2025_has_full_1m_coverage(sym):
+    """Every calendar year 2016-2025 must carry more than 300k 1-minute bars (about 1 year of RTH+ETH)."""
+    df = B.load(sym, 1, source="databento")
+    counts = df.groupby(df.index.year).size()
+    for y in range(2016, 2026):
+        assert counts.get(y, 0) > 300_000, (sym, y, int(counts.get(y, 0)))

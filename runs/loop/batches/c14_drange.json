@@ -1,0 +1,80 @@
+{
+ "cycle": 14,
+ "stage": 2,
+ "table": "drange",
+ "plant_share": 0.75,
+ "written": "2026-12-02, before any result was seen",
+ "pass_rule": "Written before the run (review thread). A new counted hypothesis, not a rescue of H0188. Confirmed in-sample only if the pooled once-a-day event is positive after costs, beats the mirrored trade at t >= 2, its longs and shorts are each positive, AND the made-up-level placebo does not earn it (the real event beats the placebo at t >= 2, compared by hand in the note). If the placebo earns it too, the effect is intraday mean reversion with a far target and the daily level is decoration.",
+ "hypotheses": [
+  {
+   "name": "daily extreme 1 to 5 days back taken, once a day",
+   "source": "an old daily low / high (1 to 5 days back) is taken, trade back to the other side of that day's range, once a day",
+   "parent": "",
+   "query": "type != 'rnd' and first_any == 1",
+   "outcome": "r_l"
+  },
+  {
+   "name": "once a day, longs",
+   "source": "an old daily low / high (1 to 5 days back) is taken, trade back to the other side of that day's range, once a day",
+   "parent": "H0213",
+   "query": "type != 'rnd' and first_any == 1 and dir == 1",
+   "outcome": "r_l",
+   "needs": "daily extreme 1 to 5 days back taken, once a day"
+  },
+  {
+   "name": "once a day, shorts",
+   "source": "an old daily low / high (1 to 5 days back) is taken, trade back to the other side of that day's range, once a day",
+   "parent": "H0213",
+   "query": "type != 'rnd' and first_any == 1 and dir == -1",
+   "outcome": "r_l",
+   "needs": "daily extreme 1 to 5 days back taken, once a day"
+  },
+  {
+   "name": "placebo: made-up level at another day's distances",
+   "source": "placebo that should not work, for an old daily low / high (1 to 5 days back) is taken, trade back to the other side of that day's range, once a day",
+   "parent": "",
+   "query": "type == 'rnd'",
+   "outcome": "r_l"
+  },
+  {
+   "name": "extremes 2 to 5 days back only",
+   "source": "an old daily low / high (1 to 5 days back) is taken, trade back to the other side of that day's range, once a day",
+   "parent": "",
+   "query": "type in ('d2', 'd3', 'd4', 'd5')",
+   "outcome": "r_l",
+   "needs": "daily extreme 1 to 5 days back taken, once a day"
+  },
+  {
+   "name": "once a day, target 0.5 to 1 R away",
+   "source": "an old daily low / high (1 to 5 days back) is taken, trade back to the other side of that day's range, once a day",
+   "parent": "H0213",
+   "query": "type != 'rnd' and first_any == 1 and rr_l < 1",
+   "outcome": "r_l",
+   "needs": "daily extreme 1 to 5 days back taken, once a day"
+  },
+  {
+   "name": "once a day, target 1 to 2 R away",
+   "source": "an old daily low / high (1 to 5 days back) is taken, trade back to the other side of that day's range, once a day",
+   "parent": "H0213",
+   "query": "type != 'rnd' and first_any == 1 and rr_l >= 1 and rr_l < 2",
+   "outcome": "r_l",
+   "needs": "daily extreme 1 to 5 days back taken, once a day"
+  },
+  {
+   "name": "once a day, target 2 to 4 R away",
+   "source": "an old daily low / high (1 to 5 days back) is taken, trade back to the other side of that day's range, once a day",
+   "parent": "H0213",
+   "query": "type != 'rnd' and first_any == 1 and rr_l >= 2 and rr_l < 4",
+   "outcome": "r_l",
+   "needs": "daily extreme 1 to 5 days back taken, once a day"
+  },
+  {
+   "name": "once a day, target 4 to 6 R away",
+   "source": "an old daily low / high (1 to 5 days back) is taken, trade back to the other side of that day's range, once a day",
+   "parent": "H0213",
+   "query": "type != 'rnd' and first_any == 1 and rr_l >= 4",
+   "outcome": "r_l",
+   "needs": "daily extreme 1 to 5 days back taken, once a day"
+  }
+ ]
+}

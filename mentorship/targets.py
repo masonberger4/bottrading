@@ -694,7 +694,7 @@ def tgif_info(ctx, sd, i: int, p, entry: float):
     ext_now = float(ctx.l[a:i + 1].min()) if sd.sign < 0 else float(ctx.h[a:i + 1].max())
     retr_max = (whi - ext_now) / rng if sd.sign < 0 else (ext_now - wlo) / rng
     return dict(levels=sorted(sd.x(v) for v in real), retrace=float(retr),
-                stand_down=bool(max(retr, retr_max) >= p.tgif_stand_down), held=held)
+                stand_down=bool(max(retr, retr_max) >= (p.tgif_stand_down if p.tgif_reversal_pct is None else p.tgif_reversal_pct)), held=held)
 
 
 def matrix_breakers(sd, p):
@@ -813,16 +813,20 @@ def extra_sources(ctx, sd, i: int, p, sw: dict, entry: float, risk: float, leg_h
             for z in rb_zones(sd, p):
                 if z.i <= i and z.bottom > above and after(z) < z.bottom:
                     out.append((float(z.bottom), "rb"))
+        if p.matrix_tfs != ("D",):                                    # caption-gap A22-matrix-range-tf (bias_htf#4/7 review fix): the weekly / monthly premium arrays
+            from . import bh4e as _b4e
+            out += _b4e.matrix_wm_levels(ctx, sd, i, p, above)
     if p.inter_swing_target:
         qs = [q for q in _ph(sd) if q.known <= i and q.i >= ctx.start - 1 and q.price > above
               and h[q.i + 1:i + 1].max(initial=-np.inf) < q.price]
         if qs:
             out.append((float(min(q.price for q in qs)), "swing"))       # the nearest untaken short-term high
-    if p.adr_target:
+    from . import dwc2 as _D2
+    if p.adr_target or _D2.ny_cont_rung(ctx, p, i, sd):               # caption-gap DS2-ny-continuation-adr-pending (cc09_003 ~00:12:11): the LOD + ADR5 rung of a gated continuation entry
         adr = S.adr5(getattr(ctx, "hist", [])[-5:])
         if adr:
             from . import tp3 as _T3
-            out.append((_T3.adr_low(ctx, sd, i, p) + p.adr_frac * adr, "adr" if p.adr_before_frac > 0 else "array"))    # caption-gap L16 adr_anchor (day / London low); X2-exit-buffer-before-day-extreme: kind 'adr' exits adr_before_frac x ADR5 early
+            out.append((_T3.adr_low(ctx, sd, i, p) + (p.adr_frac if p.adr_target else 1.0) * adr, "adr" if p.adr_before_frac > 0 else "array"))    # caption-gap L16 adr_anchor (day / London low); X2-exit-buffer-before-day-extreme: kind 'adr' exits adr_before_frac x ADR5 early
             lvt.append("adr_target")
     return [(float(v), k) for v, k in out if v > above]
 
@@ -976,7 +980,7 @@ def partial_extras(ctx, sd, i: int, p, sw: dict, entry: float, leg_hi: float, la
     if p.wick_partials:
         ws = [w for w in tf_wicks(ctx, sd, i, p, p.wick_partial_tfs, entry) if w[0] < last_v + 1e-9]
         if p.wick_partial_longest and len(ws) > 1:
-            ws = [max(ws, key=lambda w: w[1])]
+            ws = [max(ws, key=(lambda w: w[0] + w[1] / 2) if p.wick_pick == "reach" else (lambda w: w[1]))]    # WICK-SELECT A (scorecard card): the farthest-reaching wick (CE + half its length = its extreme), else the longest
         for ce, ln, src in ws:
             out.append((ce - p.exit_before_pts * p.es_pt, "wick_ce", p.wick_partial_protect))
     return out
@@ -1202,7 +1206,8 @@ def rung_hit(pos: dict, k: int, level: float, h: float, c: float, t: int, tf: in
             w = p.sd_close_window
             if not w or (w[0] < t + tf <= w[1]):
                 return (c >= level, c)
-    return (h >= level + xt, level)
+    from . import me1 as _ME1                    # caption-gap E1-manual-touch-exits: exit_fill ("touch" = the built rule)
+    return (h >= level + xt + _ME1.rung_hit_off(p), _ME1.rung_px(level, p))
 
 
 def breakaway_gap(sd, ext_i: int, i: int, p=None):
@@ -1239,7 +1244,7 @@ def manage(ctx, sd, pos: dict, tr, i: int, ts, p, pctx, psides, ppos) -> None:
     from . import strategy as S
     h, c, t, tf = sd.h[i], sd.c[i], ctx.t[i], ctx.tf
     basis = pos["basis"] / pos["n"]
-    if p.smt_bank and not pos.get("smt_banked") and pos["left"] and pctx is not None and i > pos["fill_i"]:
+    if p.smt_bank and not S._CG1.partial_active(ctx, p) and not pos.get("smt_banked") and pos["left"] and pctx is not None and i > pos["fill_i"]:
         risk_s = abs(tr.entry - tr.stop)
         prev_hi = sd.h[pos["fill_i"]:i].max()
         if risk_s > 0 and h > prev_hi + 1e-9 and (c - basis) / risk_s >= p.smt_bank_min_r:
@@ -1251,7 +1256,7 @@ def manage(ctx, sd, pos: dict, tr, i: int, ts, p, pctx, psides, ppos) -> None:
                 tr.exits.append((ts, sd.x(c), q, "smt_bank"))
                 pos["left"] -= q
                 pos["smt_banked"] = True
-    if p.smt_bank_against_frac and not pos.get("smt_banked2") and pos["left"] and pctx is not None and i > pos["fill_i"]:
+    if p.smt_bank_against_frac and not S._CG1.partial_active(ctx, p) and not pos.get("smt_banked2") and pos["left"] and pctx is not None and i > pos["fill_i"]:
         risk_s = abs(tr.entry - tr.stop)
         if risk_s > 0 and (c - basis) / risk_s >= p.smt_bank_min_r:          # X3g: the sister breaks against the trade
             ps = psides[sd.sign]
@@ -1284,7 +1289,7 @@ def manage(ctx, sd, pos: dict, tr, i: int, ts, p, pctx, psides, ppos) -> None:
         g = breakaway_gap(sd, pos["ext_i"], i, p)
         if g is not None and c > g.top:
             from . import manage as _MG
-            _MG.raise_stop(pos, g.bottom - p.trail_pad)            # X5c: never on a day trade
+            _MG.raise_stop(pos, g.bottom - p.trail_pad, trail=True)            # X5c: never on a day trade
 
 
 def capture_ratio(pos: dict, tr) -> float | None:

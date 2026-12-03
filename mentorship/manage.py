@@ -25,7 +25,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from claude_hf.daytypes import events
+from mentorship.calendar import events
 from . import levels as L
 from . import strategy as S
 
@@ -65,11 +65,20 @@ def be_stop(pos_or_entry, p, n=None) -> float:
     return px + p.be_pad_pts * p.es_pt + (2.0 * p.cost_per_share if p.be_cost_pad else 0.0)
 
 
-def raise_stop(pos, new: float) -> None:
+def raise_stop(pos, new: float, trail: bool = False) -> None:
     """The ONE place a trail / lock / tighten lifts a position's stop (side space, never down). A day trade (X5c
-    trade_type="day", 064 ~1:38:44) keeps its initial stop: no trail, no breakeven, nothing raises it."""
+    trade_type="day", 064 ~1:38:44) keeps its initial stop: no trail, no breakeven, nothing raises it.
+    Caption-gap management_exits #2/3 (X5-roll-after-wick-ce-cleared #28, small-fvg-linger #107): a level above `pos["stop_cap"]` is refused for every caller;
+    `trail=True` marks a TRAIL (not a BE-like lock): it also honours the trail locks, the overhead-wick gate (trail_wick_gate) and the OB-open freeze (me1.trail_ok)."""
     if pos.get("day_trade"):
         return
+    cap = pos.get("stop_cap")
+    if cap is not None and new > cap + 1e-12:
+        return
+    if trail and not S._ME1.trail_ok(pos):
+        return
+    if pos.get("lunch_guard"):
+        new = S._NCT.guard_stop(pos, new)         # caption-gap T8-lunch-raid-target (lunch_trail_guard): a trail just beyond the lunch pool is moved past it
     pos["stop"] = max(pos["stop"], new)
 
 
@@ -137,7 +146,7 @@ def trail_extra(sd, pos, i: int, p) -> None:
                         the measuring gap (the FVG in the middle of the leg, targets.measuring_gap) once price is above it
       ladder_trail "breakaway"  X5a (003 ~42:40; 062 ~37:02): the same rounds gate, the stop under the breakaway gap
                         (targets.breakaway_gap: the shift's FVG while price has not retraced past its half)"""
-    if pos.get("day_trade") or not pos["left"]:
+    if pos.get("day_trade") or not pos["left"] or not S._ME1.trail_ok(pos):         # (caption-gap management_exits #1/3: a lock / a confirmation rule keeps the trails off)
         return
     c = sd.c[i]
     if p.trail_first_fvg:
@@ -145,12 +154,12 @@ def trail_extra(sd, pos, i: int, p) -> None:
         if g is not None and c > g.top and sd.c[g.i + 1:i + 1].min(initial=np.inf) >= g.bottom:
             from . import ld3 as _L3                         # caption-gap A6 trail_skip_common
             if _L3.trail_ok(sd, pos, g, i, p):
-                raise_stop(pos, g.bottom - p.trail_pad)
+                raise_stop(pos, g.bottom - p.trail_pad, trail=True)
     if p.mgmt in ("ladder", "unit") and p.ladder_trail == "breakaway" and pos["k"] >= p.trail_after:
         from . import targets as _TP
         g = _TP.breakaway_gap(sd, pos["ext_i"], i, p)       # A6: the shift's gap while price has not retraced past its half (bk_depth / bk_state)
         if g is not None and c > g.top:
-            raise_stop(pos, g.bottom - p.trail_pad)
+            raise_stop(pos, g.bottom - p.trail_pad, trail=True)
     if p.mgmt in ("ladder", "unit") and p.ladder_trail == "measuring" and pos["k"] >= p.trail_after:
         from . import targets as _TP
         leg = pos.get("leg")
@@ -158,7 +167,7 @@ def trail_extra(sd, pos, i: int, p) -> None:
         hi = max(hi, float(sd.h[pos["ext_i"]:i + 1].max()))
         g = _TP.measuring_gap(sd, dict(ext=pos["ext"], ext_i=pos["ext_i"]), i, hi, p)
         if g is not None and c > g.top:
-            raise_stop(pos, g.bottom - p.trail_pad)
+            raise_stop(pos, g.bottom - p.trail_pad, trail=True)
 
 
 # --- per-position data fixed at the fill ----------------------------------------------------------------------
@@ -354,7 +363,8 @@ def exits(ctx, sd, pos, tr, i: int, ts, p, state, extras: bool = False) -> None:
     basis = pos["basis"] / pos["n"]
     tk = p.tick
     later = i > fi and (not extras or p.invalidations_extras)      # the invalidation exits (X6-X9c) below need `later`
-    held = bool((pos.get("tp1") or {}).get("eve_bnb"))           # caption-gap N4-eve-of-high-impact: the eve scalp is not cut by the soft time exits (it has one target and its initial stop)
+    held = bool((pos.get("tp1") or {}).get("eve_bnb")) or bool((pos.get("me1") or {}).get("lod_hold"))           # caption-gap N4-eve-of-high-impact: the eve scalp is not cut by the soft time exits (it has one target and its initial stop); BH-micro-BPR-tick-match-LOD: the low of the day is in - hold
+    bpr_back = bool((pos.get("me1") or {}).get("bpr_back"))       # caption-gap A5-reclaimed-fvg-full-revisit: a BPR behind the entry gap - the FVG far-edge exits are replaced by the BPR midpoint rule
     if p.smt_hold_until and tr.session != "PM" and pos.get("smt_tag") and pos["fill_t"] < p.smt_hold_until:
         held = t + tf < p.smt_hold_until                        # X10c: no soft exits while an AM SMT trade is held
         if not held and p.smt_hold_exit and not pos.get("smt_hold_done"):
@@ -368,7 +378,7 @@ def exits(ctx, sd, pos, tr, i: int, ts, p, state, extras: bool = False) -> None:
             _exit(tr, sd, ts, c, pos["left"], "first_fvg_fail", pos)
             return
     # --- X6 abort (rule mode)
-    if p.fvg_abort and p.fvg_abort_mode == "rule" and later and not held:
+    if p.fvg_abort and p.fvg_abort_mode == "rule" and later and not held and not bpr_back:
         if _abort(ctx, sd, pos, tr, i, ts, p):
             return
     # --- X7a three arrays / X7b half off
@@ -421,7 +431,10 @@ def exits(ctx, sd, pos, tr, i: int, ts, p, state, extras: bool = False) -> None:
             pos["off_ok"] = True                                                  # smashed through: the test passed
         elif h >= lv:
             pos["off_arm"] = True                                                 # reached it, bodies respected it
+            pos.setdefault("off_arm_i", i)                                        # (caption-gap X8-offside-flip: the reaction candles start here)
         elif pos.get("off_arm") and c < basis:
+            if p.offside_flip and state is not None:
+                state["flip_req"] = dict(sign=sd.sign, n=int(pos["left"]), arm_i=int(pos.get("off_arm_i", i)), session=tr.session)       # caption-gap X8-offside-flip (085 ~00:14:05): run_day reverses at the next open
             _exit(tr, sd, ts, c, pos["left"], "offside", pos)
             return
     # --- X8g meander
@@ -436,7 +449,7 @@ def exits(ctx, sd, pos, tr, i: int, ts, p, state, extras: bool = False) -> None:
         else:
             pos["meander_n"] = 0
     # --- X9c far edge
-    if p.far_edge_min and later and not pos["t1_done"] and not pos.get("fe_done") and not held:
+    if p.far_edge_min and later and not pos["t1_done"] and not pos.get("fe_done") and not held and not bpr_back:
         if pos.get("fe_t") is None and l <= pos["fvg_bottom"] + tk:
             pos["fe_t"] = t
         if pos.get("fe_t") is not None:
@@ -448,7 +461,7 @@ def exits(ctx, sd, pos, tr, i: int, ts, p, state, extras: bool = False) -> None:
                 if not pos["left"]:
                     return
     # --- X9 time stop
-    if ((p.time_stop_min or p.time_stop_bars) and not pos["t1_done"] and not held and not extras
+    if ((p.time_stop_min or p.time_stop_bars) and not pos["t1_done"] and not held and not extras and not pos.get("ts_off")      # (caption-gap new-implied-range-behaviour / X11-two-stage-pm-delivery: pos["ts_off"])
             and not (p.htf_no_time_stop and S._TP1.htf_entry(tr))):         # caption-gap A22-array-reuse (cc04_001 ~14:22): a W / M array may pause - the 1m X9 time stop does not apply
         frac = time_stop_frac(p, pos.setdefault("ts", {}), nbars=i - fi + 1, elapsed=(t + tf) - pos["fill_t"],
                               best=pos["best"], basis=basis,
@@ -515,6 +528,23 @@ def _abort(ctx, sd, pos, tr, i: int, ts, p) -> bool:
     m = max(1, p.fvg_abort_tf // tf)                           # engine bars per 5-minute candle
     t = ctx.t[i]
     c, l = sd.c[i], sd.l[i]
+    if p.abort_mode == "half":                                  # caption-gap E7-reduce-size (046 ~01:33:39): the first body close beyond the entry gap cuts abort_frac of the units at the close and leaves the stop; the next one closes the rest
+        if (t + tf) % p.fvg_abort_tf == 0 or m == 1:
+            j0 = i - m + 1
+            if j0 > pos["fill_i"]:
+                beyond = (max(sd.o[j0], c) < pos["fvg_bottom"]) if p.fvg_abort_body else (c < pos["fvg_bottom"])
+                S._ME3.hit("eval_abort_half")
+                if beyond and not pos.get("abort_half_done"):
+                    pos["abort_half_done"] = True
+                    pos["no_adds"] = True
+                    pos["add"] = None
+                    _exit(tr, sd, ts, c, cut_qty(pos["left"], p.abort_frac, p), "abort_half", pos)
+                    S._ME3.hit("abort_half")
+                    return not pos["left"]
+                if beyond:
+                    _exit(tr, sd, ts, c, pos["left"], "abort", pos)
+                    return True
+        return False
     arm = pos.get("abort_arm")                                 # (armed candle end bar, armed low)
     if arm is not None and i > arm[0]:
         if l < arm[1] - 1e-9:
@@ -595,7 +625,7 @@ def fam(session: str) -> str:
 
 def any_stop_switch(p, day=None) -> bool:
     """Any session / day stop in force. fomc_no_reentry (N3 / N3.5) counts only on an FOMC day (day=None: assume so)."""
-    return bool(p.session_stop_after_fails or p.loss_ends_morning or p.no_trade_after_win or p.chop_one_win
+    return bool(p.session_stop_after_fails or p.session_fail_flatten or p.loss_ends_morning or p.no_trade_after_win or p.chop_one_win
                 or p.obj_stop or p.done_if_target
                 or (p.fomc_day_stop and (day is None or "fomc" in events(day))))
 
@@ -608,19 +638,20 @@ def stops_from(p, trades, ts=None) -> tuple:
       stop_day            X12 / Ep04.13 the trade itself ended the day (objective hit, final level before the cut-off)
       loss_ends_morning   X13a (001 ~46:57-48:43) an AM-family loss ends the AM family
       session_stop_after_fails  X7c (044 ~1:52:49) N failed trades in a row in a session end that session
-      fomc_no_reentry  N3 / N3.5 (021 ~43:56) a loss on an FOMC day ends the day (every session, every model)"""
+      fomc_no_reentry  N3 / N3.5 (a design choice, no source) a loss on an FOMC day ends the day (every session, every model)"""
     closed = sorted((t for t in trades if t.exits and (ts is None or t.exits[-1][0] <= ts)),
                     key=lambda t: t.exits[-1][0])
     day, sess = None, {}
     for tr in closed:
         net = _net(tr, p)
+        rep = p.london_reposition and tr.setup == "sb_london" and net < 0     # caption-gap T3-london-then-ny-reposition (cc12_004 ~00:07:52): a losing London SB is not a SESSION loss or fail (review fix: the day-level stops still see it)
         if p.no_trade_after_win and net > 0:
             day = day or "win"
         if p.chop_one_win and net > 0 and tr.slow_chop:
             day = day or "chop_win"
         if tr.stop_day:
             day = day or tr.stop_day
-        if p.loss_ends_morning and net < 0 and fam(tr.session) == "AM":
+        if p.loss_ends_morning and net < 0 and fam(tr.session) == "AM" and not rep:
             sess["AM"] = "loss_ends_morning"
         if p.fomc_day_stop and net < 0 and "fomc" in events(tr.date):
             day = day or "fomc_loss"
@@ -628,13 +659,23 @@ def stops_from(p, trades, ts=None) -> tuple:
     if n:
         for f in ("AM", "PM"):
             run = 0
-            for tr in (t for t in closed if fam(t.session) == f):
+            for tr in (t for t in closed if fam(t.session) == f and not (p.london_reposition and t.setup == "sb_london" and _net(t, p) < 0)):
                 fail = _net(tr, p) < 0 and (p.session_fail_mode == "trades"
                                             or tr.exits[-1][3].split("+")[0] in FAIL_REASONS)
                 run = run + 1 if fail else 0
             if run >= n:
                 sess[f] = "fails"
     return day, sess
+
+
+def london_rep_side(trades, ts, want, p) -> int:
+    """Caption-gap T3-london-then-ny-reposition (cc12_004 ~00:07:52): after a LOSING London Silver Bullet (closed by `ts`) the AM may
+    reposition in the HTF direction only: `want` when the bias is known, else the direction of the failed London trade (it was taken with
+    the bias). 0 = no failed London trade (no restriction)."""
+    lost = [t for t in trades if t.setup == "sb_london" and t.exits and (ts is None or t.exits[-1][0] <= ts) and _net(t, p) < 0]
+    if not lost:
+        return 0
+    return int(want) if want else (1 if lost[0].side == "long" else -1)
 
 
 def extras_blocked(ctx, p, session: str, ts, extra=()) -> bool:
@@ -647,6 +688,10 @@ def extras_blocked(ctx, p, session: str, ts, extra=()) -> bool:
     extra = list(extra)
     seen = {id(t) for t in base}
     day, sess = stops_from(p, base + [t for t in extra if id(t) not in seen], ts)
+    if day and p.allow_reversal_after_target:
+        from . import bh2e as _B2                    # caption-gap B3-reversal-after-target (bias_htf#2/7): a winning AM trade does not end the PM family once the AM lock reversed after its target
+        if _B2.extras_unblocked(ctx, p, session, day):
+            day = None
     return bool(day) or fam(session) in sess
 
 

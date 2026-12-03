@@ -43,7 +43,12 @@ def _real(job):
     p = replace(Params(), **VARIANTS[name])
     a = B.run(spy, tf, "SPY", p, qqq)
     b = B.run(qqq, tf, "QQQ", replace(p, es_pt=q_pt), spy)
-    out = {"SPY": a, "QQQ": b, "combined": B.combine(a, b, pick=study_pick(p.smt_pick), laggard_consol_only=p.laggard_consol_only, one_market=p.one_market,
+    runs = [a, b]
+    if p.smt_pick == "middle":                       # D15 middle needs three books: YM (Dow) is the third, a reference only (exec_exclude)
+        ym = B.load("YM", tf, source="databento")
+        ym_pt = round(0.10 * ym.close.median() / spy.close.median(), 4)
+        runs.append(B.run(ym, tf, "YM", replace(p, es_pt=ym_pt), spy))
+    out = {"SPY": a, "QQQ": b, "combined": B.combine(*runs, pick=study_pick(p.smt_pick, len(runs)), laggard_consol_only=p.laggard_consol_only, one_market=p.one_market,
                                                      sb_one_market=p.sb_one_market, sb_am_done=p.sb_am_done, dual_deal=p.dual_deal,
                                                      exec_exclude=p.combine_exec_exclude, prefer=p.combine_prefer, max_exec=p.max_exec_markets,
                                                      max_exposure_pct=p.max_exposure_pct)}
@@ -150,6 +155,9 @@ def main_index(out="runs/mentorship", variants=None, tfs=(5, 1), workers=6):
 
 if __name__ == "__main__":
     import sys
+    if "--news-pools" in sys.argv:                          # caption-gap N6-news-pool-mapping (037 ~00:11:55) / N6-both-pools-news: the study CSVs of the release-pool maps (no trades)
+        main_news_sequence()
+        raise SystemExit
     if "--index" in sys.argv:
         _, rep = main_index()
         for k, v in rep["all"].items():
@@ -235,7 +243,7 @@ CURRENT = dict(mt_mode="range", exit_mode="before", min_draw_pts=0.0, leg_pd=0.0
 # pools hidden before 05:00), the _split news-ahead holiday skip (N3.4), the M1.2 swing-low intact
 # start and the mark_levels / causal roll_day fixes - so "reproduces 833350f exactly" holds on the
 # tested window (ES 5m 2024 Q1), not on every window.
-PRE_OWNER = dict(ob_entry="post_mss", draw_lock="off", htf_resist_cap=False, news_wait="off",
+PRE_OWNER = dict(htf_ob_anchor="extreme", ob_entry="post_mss", draw_lock="off", htf_resist_cap=False, news_wait="off",
                  breaker_mt_respect=False, breaker_mt_entry_floor=False, breaker_zone="body",
                  risk_dollars=1000.0, max_total_risk=2000.0, last_hour=(915, 945), flatten=960,
                  sb_target_mode="fixed", price_frame="back_adjusted", round_pools=False,
@@ -256,6 +264,38 @@ PRE_OWNER = dict(ob_entry="post_mss", draw_lock="off", htf_resist_cap=False, new
                  skip_post_holiday_am=False, london_adr_skip=0.0, friday_slow_split=False,
                  # silver_bullet package: the Silver Bullet draw list (PWH / PWL) and the cancel stay as they were
                  sb_pw_pools=False, sb_cancel_sticky=False)
+# owner answers 2026-10-29 (OA1029): the old value of every default changed by that build, so PRE_OWNER
+# still reproduces the pre-build engine; each one is also a study variant "OA1029_<switch>_old"
+OA1029_OLD = dict(bk_depth="ce", bk_bpr_ce=False, add_ladder="", htf_gap_final="ce",
+                  hold_through_0830=False, objective_done_pm="off", tgif_window="pm", pd3_result="flip",
+                  org_with_bias=False, htf_monthly_series="adjusted", htf_bias_pools=False,
+                  release_ob_entry=False, tgif_exits=False, dagger_level="ce",
+                  ifvg_stop="ce", lc_retry_until=0,                      # stage 2: Q98, Q23, D4
+                  htf_resist_tfs=("15m", "30m", "1h", "4h", "D"), cisd_ob_px="eq",
+                  ifvg_targets_after="mss", qshift_broken="literal",
+                  ifvg_sym_ym=False, dxy_filter="off")
+# coverage gap 1 (2026-10-31): the pre-build engine also used the legacy news calendar
+COVERAGE_OLD = dict(news_cal="legacy", sick_count_at=570, sick_refs="built", sick_consol_only=False)         # (package 1 news calendar; package 3c sick sister: the 09:30 count, the built reference set, any day)
+PRE_OWNER.update(OA1029_OLD)
+PRE_OWNER.update(COVERAGE_OLD)
+CURRENT.update(OA1029_OLD)
+# scorecard cards stage S1 (2026-11-08): the pre-build baselines keep the old values of the new card defaults (fed_chair_skip_am is pinned above)
+CARDS_S1_OLD = dict(depth_trail=0.0, ath_rule="off", neutral_5050="off", tgif_thu=False)
+PRE_OWNER.update(CARDS_S1_OLD)
+CURRENT.update(CARDS_S1_OLD)
+# stage S2 (2026-11-08): FPFVG / FVG / OB validity, wick rules, range anchor and range regime
+CARDS_S2_OLD = dict(fpfvg_def="off", fvg_carry_days=0, fvg_valid="any", ob_valid="any", wick_priority=False, wick_pick="longest", range_regime="off", ob_arm="leave", leg_fib="wick")
+PRE_OWNER.update(CARDS_S2_OLD)
+CURRENT.update(CARDS_S2_OLD)
+# stage S3 (2026-11-09): the pre-market range window and the ORG play
+CARDS_S3_OLD = dict(pm_window=None, pm_news_cut=False, org_size="off", org_ce_by=0)
+PRE_OWNER.update(CARDS_S3_OLD)
+CURRENT.update(CARDS_S3_OLD)
+# stage S4 (2026-11-09): OSOK overnight hold
+CARDS_S4_OLD = dict(overnight_hold="off", htf_series="adjusted", venom_model=False)
+PRE_OWNER.update(CARDS_S4_OLD)
+CURRENT.update(CARDS_S4_OLD)
+CURRENT.update(COVERAGE_OLD)
 LEGACY_1PCT_2PCT = dict(risk_dollars=1000.0, max_total_risk=2000.0)   # E8 / owner #12 preset
 # setups_models review: the FVG-path variants need the FVG path to trade at all - post_mss with the
 # owner #9 lock and #7 cap produced 0 trades on ES 5m 2023H2, so those variants drop both too
@@ -2010,6 +2050,19 @@ _ES2_DECISIONS = {
     "A12-mt-retrace-after-stop-run_arrays": dict(ob_mt_if_swept=True, entry_arrays=("ob",), **SM_POST),
     "A13-breaker-close-beyond-higher-array": dict(bz_higher_array=True, bz_higher_pts=10.0, breaker_entry="fallback", **SM_POST),
     "new-friday-near-draw-shallow-entry": dict(fri_shallow=True, ob_entry="post_mss", htf_resist_cap=False),
+    "new-friday-near-draw-shallow-entry_breaker": dict(fri_shallow=True, fri_shallow_edge="breaker", ob_entry="post_mss", htf_resist_cap=False, breaker_entry="fallback"),
+    "A12-mt-grading_tol": dict(ob_grade_mult=(1.0, 0.5), ob_grade_tol=0.25, mt_break="close"),
+    "A12-mt-grading_fvg_ob": dict(ob_grade_mult=(0.5, 1.0), stop_mode="ob_mt", **SM_POST),
+    "A12-mt-worked-both-sides_arrays": dict(ob_mt_two_sided=True, entry_arrays=("ob",), **SM_POST),
+    "new-ob-session-filter_windows": dict(ob_session_filter=True, ob_session_windows=((120, 300), (570, 660))),
+    "E1-gap-risk_near": dict(gap_risk="widen", gap_risk_near_pts=4.0, **SM_POST),
+    "E1-market-on-touch_dead_mult": dict(entry_order="market_on_touch", mot_dead_mult=2.0, **SM_POST),
+    "E5-breakaway-gap-chase_bars": dict(breakaway_chase=True, breakaway_chase_bars=1, **SM_POST),
+    "E2-iofed-depth-second-gap_tol": dict(entry="auto2", iofed_gap_bars=8, iofed_gap_pts=5.0, **SM_POST),
+    "E12-equal-size-adds_n": dict(add_sizes="equal_or_less", add_max_n=2, **SM_POST),
+    "E12-ladder-6321": dict(add_ladder="6321", **SM_POST),
+    "E12-adds-after-partials-intraday_high_vol_1": dict(add_after_partial="high_vol", add_hv_mult=1.2, **SM_POST),
+    "E1-wick-ce-lookback": dict(fvg_wick_ce=True, wick_ce_refine=True, wick_ce_lookback=60, **SM_POST),
     "E12-second-stage-ob-at-MT": dict(vi_ob_add=True, **SM_POST),
     "E12-second-stage-ob-at-MT_entry": dict(vi_ob_entry=True, **SM_POST),
     "E12-add-while-falling-toward-VI": dict(vi_add_early_pts=0.5, **SM_POST),
@@ -2064,6 +2117,7 @@ _ES3_DECISIONS = {
     "E8-alloc-30pct_2pct": dict(alloc_frac=0.30, risk_pct=0.02, max_total_risk_pct=0.021, **SM_POST),
     "E8-2pct-new-trader": dict(risk_pct=0.015, max_total_risk_pct=0.016, t1_fixed_r=1.0, t1_fixed_all=True, **SM_POST),
     "E8-E9-5pct-near-htf": dict(htf_near_risk_pct=0.05, **SM_POST),
+    "E8-E9-5pct-near-htf_literal": dict(htf_near_risk_pct=0.05, htf_near_add_literal=True, **SM_POST),     # review fix: the first unit and each add at 5 %, total cap htf_near_cap_pct
     "E8-E9-5pct-near-htf_any": dict(htf_near_risk_pct=0.05, htf_near_any=True, **SM_POST),         # the broader reading: any HTF level in range, draw or not
     "E8-risk-by-trade-class": dict(class_risk={"scalp": 0.005, "day": 0.012}, t1_fixed_r=1.0, t1_fixed_all=True, **SM_POST),
     "E8-leverage-cap-3x": dict(max_lev=3.0, **SM_POST),
@@ -2285,6 +2339,310 @@ _TP4_DECISIONS = {
 DECISIONS.update(_TP4_DECISIONS)
 
 
+# --- caption-gap pass: management_exits #1/3 (name prefix = gap id; every variant is a valid Params set) --------------------------------------------------------------------------------------------------------
+_ME1_DECISIONS = {
+    "BH-B14-NWOG-traverse-large-range": dict(nwog_traverse_hold=True, **SM_POST),
+    "BH-micro-BPR-tick-match-LOD": dict(tick_match_hold=True, **SM_POST),
+    "B6-untouched-premium-arrays-heavy": dict(heavy_gauge=True, heavy_scale=0.33, **SM_POST),
+    "T9-strong-am-no-lunch-retrace": dict(no_lunch_retrace_hold=True, lunch_retr_max=0.3, **SM_POST),
+    "T9-strong-am-no-lunch-retrace_pm_ext": dict(no_lunch_retrace_hold=True, lunch_retr_max=0.3, pm=(780, 950), pm_done_by=900, **SM_POST),     # + the PM entry after the lunch-high break keeps the last hour (pm_done_by lifted)
+    "N5-hold-through-0830": dict(hold_through_0830=True, pre_0700=True, ma_deuce=True, sb_model=True, sb_london=True, **SM_POST),
+    "N5-hold-through-0830_off": dict(no_entry_0825=False, pre_0700=True, **SM_POST),
+    "N10-thursday-caps-week": dict(thu_cap=True, pre_0700=True, **SM_POST),
+    "A11-bpr-retrace-allowance": dict(bpr_abort=True, bpr_limit="mt_body_close_abort", **SM_POST),
+    "A11-bpr-retrace-allowance_no_reentry": dict(bpr_abort=True, bpr_limit="no_reentry", **SM_POST),
+    "A11-bpr-retrace-allowance_ce_touch": dict(bpr_abort=True, bpr_limit="ce_touch", **SM_POST),
+    "A11-bpr-retrace-allowance_mt_warn_far_exit": dict(bpr_abort=True, bpr_limit="mt_warn_far_exit", **SM_POST),
+    "A11-bpr-retrace-allowance_far_edge": dict(bpr_abort=True, bpr_limit="far_edge", **SM_POST),
+    "A13-breaker-mt-trade-test": dict(breaker_mt_test="trade", **SM_POST),
+    "A5-partial-fill-strength-read": dict(far_half_no_adds=True, **SM_POST),
+    "A5-quadrants-any-gap-ladder": dict(ce_exit="trade", ce_hold=True, **SM_POST),
+    "A5-reclaimed-fvg-full-revisit": dict(fvg_bpr_backstop=True, fvg_abort=True, bpr_abort=True, **SM_POST),
+    "A9-broken-vi-retrace-midpoint": dict(vi_mid_exit=True, vi_mid_bars=2, **SM_POST),
+    "A8-rip-through-ce-signature": dict(rip_through=True, stall_partial=0.5, **SM_POST),
+    "A8-rip-through-ce-signature_wick": dict(rip_through=True, rip_wick_mult=2.0, stall_partial=0.5, **SM_POST),     # the large-wick path object (caption-gap review fix)
+    "X9-entry-fvg-immediate-rejection": dict(fvg_full_fill_void=True, **SM_POST),
+    "X9-entry-fvg-immediate-rejection_forming_stop": dict(fvg_full_fill_void=True, stop_mode="fvg_candle", **SM_POST),     # the 1-tick-beyond-the-forming-candle stop = the built stop_mode "fvg_candle" (middle candle) [see also fvg_c1_low]
+    "L4-resistance-is-delivery-speed": dict(resistance_def="speed", resist_speed_bars=3, **SM_POST),
+    "L4-resistance-is-delivery-speed_low_full": dict(resistance_def="speed", resistance_mode="low_full", **SM_POST),
+    "A8-ifvg-15m-body-failure": dict(ifvg_fail_tf=15, ifvg_entries=True, ifvg_hold=True, **SM_POST),
+    "A6-breakaway-by-refusal": dict(refusal_breakaway=True, **SM_POST),
+    "B6-intraday-iof": dict(iof_intraday_exit=True, **SM_POST),
+    "B6-intraday-iof_strict": dict(iof_intraday_exit=True, iof_strict=True, iof_tol_bars=3, iof_min_body_ticks=2, **SM_POST),     # the new-high / reversal conditions of the Rule (caption-gap review fix)
+    "new-ignore-dojis": dict(**SM_POST),                                  # no switch: no doji logic exists (a regression variant = the post_mss engine; test_dojis_against_the_position_do_not_exit)
+    "new-position-trade-grading-fib": dict(pos_switch_frac=0.5),     # PLACEHOLDER: spec only (deferred to M17), the helper me1.pos_trail has no engine hook; this variant changes nothing
+    "A2-quick-run-through": dict(run_through_bars=3, run_through_ticks=2.0, **SM_POST),
+    "L12-sd-step-to-time-window": dict(sd_time_roll=True, sd_window=(600, 720), sd_targets=True, **SM_POST),
+    "L14-hold-above-reached-objective": dict(hold_reached=True, hold_tf=5, **SM_POST),
+    "L12-bodies-hold-sd-continuation": dict(sd_body_hold=True, sd_targets=True, **SM_POST),
+    "X2-best-case-resting-limit": dict(best_case_limit=True, best_case_mult=1.0, best_case_bulk=0.65, **SM_POST),
+    "E1-manual-touch-exits": dict(exit_fill="touch_1tick", exit_slip_ticks=1, **SM_POST),
+    "E1-manual-touch-exits_limit_through": dict(exit_fill="limit_through", **SM_POST),
+    "X4-be-vi-then-new-ssl": dict(be_mode="vi_then_new_ssl", **SM_POST),
+    "X4-be-without-partials": dict(be_mode="through_opposing_fvg", exit_mode2="full_pull", **SM_POST),
+    "X4-be-without-partials_full_pull": dict(exit_mode2="full_pull", **SM_POST),     # the opposing-FVG breakeven for the full-pull trade by itself
+    "X4-be-plus-cap-htf": dict(be_cap_htf=True, htf_targets=("1h", "4h", "D", "W"), **SM_POST),
+    "D14-be-after-adr-fraction": dict(be_mode="adr_frac", be_adr=0.4, **SM_POST),
+    "D14-be-after-adr-fraction_05": dict(be_mode="adr_frac", be_adr=0.5, **SM_POST),
+    "X5-runner-stop-half-open-profit": dict(runner_stop="leg_eq", runner_eq_after=0.75, **SM_POST),
+    "X5-runner-stop-half-open-profit_half_profit": dict(runner_stop="half_profit", **SM_POST),
+    "X5-day-trade-stop-no-trail": dict(day_mode_auto=True, day_mode_size=0.5, htf_bias="combo", use_bias=True, **SM_POST),
+    "X5-event-tight-lock-020": dict(event_eve_lock=True, **SM_POST),
+    "X5-trail-after-protected-gap-confirmed": dict(trail_confirm=True, **SM_POST),
+}
+DECISIONS.update(_ME1_DECISIONS)
+
+
+# --- caption-gap pass: management_exits #2/3 (name prefix = gap id; every variant is a valid Params set) ----------------------------------------------------------------------------------------------
+_ME2_DECISIONS = {
+    "X5-tight-stop-under-swept-pool-near-target": dict(pool_lock_pts=1.5, pool_lock_after=0.8, **SM_POST),
+    "X5-tight-stop-under-swept-pool-near-target_day_done": dict(pool_lock_pts=1.5, pool_lock_after=0.8, pool_lock_day_done=True, **SM_POST),
+    "X5-no-trail-into-new-inefficiency": dict(trail_after_pool=True, ladder_trail="fvg", **SM_POST),
+    "X5-raise-stop-conditional-structure": dict(raise_on_vi=True, raise_on_sth_break=True, **SM_POST),
+    "X5-raise-stop-conditional-structure_5m_fvg": dict(raise_on_vi=True, raise_on_sth_break=True, raise_need_5m_fvg=True, **SM_POST),
+    "X5-trail-swing-low-at-intermediate-level": dict(trail_swing_at_array=True, **SM_POST),
+    "X5-071-trail-anchors": dict(ladder_trail="071", **SM_POST),
+    "X5-071-trail-anchors_candle_mt": dict(ladder_trail="candle_mt", **SM_POST),
+    "X5-071-trail-anchors_eq_pause": dict(ladder_trail="eq_pause", **SM_POST),
+    "X5-071-trail-anchors_rej_block": dict(ladder_trail="rej_block", **SM_POST),
+    "X5-ob-open-after-retests": dict(ob_retests=3, **SM_POST),
+    "X5-structure-trail-and-cap": dict(ladder_trail="structure", **SM_POST),
+    "X5-roll-after-wick-ce-cleared": dict(trail_wick_gate="trade", **SM_POST),
+    "X5-roll-after-wick-ce-cleared_close": dict(trail_wick_gate="close", **SM_POST),
+    "X5-stop-to-ob-mt-after-run": dict(ob_stop_to_mt_after_run=True, **SM_POST),
+    "X5-stop-to-ob-mt-after-run_range": dict(ob_stop_to_mt_after_run=True, mt_mode="range", **SM_POST),
+    "X3-htf-target-bank-partial": dict(htf_bank=0.5, htf_targets=("1h", "4h", "D", "W"), **SM_POST),
+    "X3-running-down-equity-trigger": dict(rde_partials=True, rde_arm=0.75, rde_frac=0.2, **SM_POST),
+    "X3-020-runner-peel-singles": dict(peel_singles=True, gap_q_hold=True, **SM_POST),
+    "X3-027-pm-runner-macro": dict(pm_macro_runner=True, pm=(780, 950), **SM_POST),
+    "X3-runner-swing-low-must-hold": dict(hh_low_hold=True, hh_low_frac=1.0, **SM_POST),
+    "X3-runner-swing-low-must-hold_half": dict(hh_low_hold=True, hh_low_frac=0.5, **SM_POST),
+    "X3-marginal-lower-lows-warning": dict(marginal_ext_warn=True, marginal_pts=1.0, marginal_n=2, **SM_POST),
+    "X3-marginal-lower-lows-warning_exit": dict(marginal_ext_warn=True, marginal_exit=True, **SM_POST),
+    "X3-runner-stall-exits": dict(stall_exits=True, stall_bars=10, **SM_POST),
+    "X3-runner-stall-exits_against": dict(stall_exits=True, stall_bars=10, stall_reh_against=True, **SM_POST),      # review fix: (b) read 'against the trade' (a poke under relative equal lows)
+    "X3-nfp-wick-ce-ladder-close-test": dict(wick_ce_close_test=True, wick_partials=True, **SM_POST),
+    "L16-adr5-60-80-closed": dict(adr_closed_min=0.7, **SM_POST),
+    "M13-ote-leave-discount-fast": dict(ote_leave_bars=3, entry_arrays=("ote",), **SM_POST),
+    "X7-three-array-exit-trigger": dict(three_array_mode="trade", **SM_POST),
+    "X7-three-array-exit-trigger_close": dict(three_array_mode="close", pd3_close_frac=0.5, **SM_POST),
+    "X7-three-array-exit-trigger_into": dict(three_array_mode="into", **SM_POST),
+    "X7-three-array-exit-trigger_near": dict(three_array_mode="trade", pd3_near_pts=1.0, sister_breaker_hold=True, **SM_POST),
+    "X8-hold-above-broken-session-highs": dict(held_hi_action="partial", **SM_POST),
+    "X8-hold-above-broken-session-highs_tighten": dict(held_hi_action="tighten", **SM_POST),
+    "X8-nwog-ce-pullback-hold": dict(gap_q_hold=True, **SM_POST),
+    "X8-fast-through-next-reference": dict(ref_speed_check=True, speed_k=1.5, ref_speed_bars=3, speed_pare=0.5, **SM_POST),
+    "X8-opposing-array-torn-through": dict(opp_tear_check=True, **SM_POST),
+    "X8-broken-fvg-edge-bump-once": dict(edge_bump_add=True, edge_bump_guard=True, **SM_POST),
+    "X8-late-day-fvg-lost-hod-in": dict(late_fvg_flip=True, pm=(780, 950), **SM_POST),
+    "X8-sister-index-breaker-hold": dict(sister_breaker_hold=True, three_array_mode="trade", **SM_POST),
+    "X8-profitable-stall-exit": dict(stall_at_htf=True, stall_at_htf_bars=30, htf_targets=("1h", "4h", "D", "W"), **SM_POST),
+    "X9-lethargic-or-choppy-trade": dict(chop_close=True, after_chop_exit="end_session", sloppy_tests=("chop",), **SM_POST),
+    "X9-lethargic-or-choppy-trade_reentry": dict(chop_close=True, after_chop_exit="reentry_allowed", sloppy_tests=("chop",), **SM_POST),
+    "X9-071-move-away-from-up-close-pair": dict(upclose_pair_guard=True, **SM_POST),
+    "X9-speed-after-fulcrum-break": dict(fulcrum_speed_bars=5, sd_anchor="fulcrum", sd_targets=True, **SM_POST),
+    "A13-breaker-far-edge-partial": dict(breaker_far_partial=0.5, **SM_POST),
+    "A13-breaker-far-edge-partial_25": dict(breaker_far_partial=0.25, **SM_POST),
+    "new-small-fvg-last-line": dict(small_fvg_linger=2, **SM_POST),
+    "new-no-down-close-urgency": dict(urgency_runner=True, urgency_stop_pts=1.0, **SM_POST),
+    "new-no-down-close-urgency_bulk": dict(urgency_runner=True, urgency_stop_pts=1.0, urgency_bulk=True, **SM_POST),      # review fix: the T1 bulk exit of the first build as an explicit option
+}
+DECISIONS.update(_ME2_DECISIONS)
+
+# --- caption-gap pass, management_exits #3/3 (rulebook_gaps/management_partials_trailing_exits.md 109 .. 132, models_setups_entries.md 57 / 65 / 118 / 128 / 199, session_day_week_stops_frequency.md 1 .. 30,
+# stops_sizing_scaling_in.md 41 / 42, times_sessions_macros.md 8 / 16 / 25; me3.py): one variant per switch, the name prefix = the gap id ---------------------------------------------------------------
+_ME3_DECISIONS = {
+    "new-implied-range-behaviour": dict(implied_range=True, time_stop_min=10, **SM_POST),
+    "new-rolling-bpr-ceiling": dict(ladder_trail="rolling_bpr", **SM_POST),
+    "new-laggard-slow-delivery": dict(laggard_mult=2.0, time_stop_min=10, meander_bars=6, **SM_POST),
+    "new-volume-divergence-exit": dict(vol_div_exit=True, vol_div_ratio=1.0, **SM_POST),
+    "D16-am-trade-held-into-pm": dict(day_mode_no_am_exit=True, day_mode_auto=True, **SM_POST),
+    "D16-am-trade-held-into-pm_runner": dict(am_runner_hold_to=900, **SM_POST),
+    "D16-am-trade-held-into-pm_day": dict(day_mode_no_am_exit=True, trade_type="day", **SM_POST),
+    "D16-big-range-day-runner-past-noon": dict(explosive_runner=True, explosive_frac=1.25, explosive_until=900, **SM_POST),
+    "X11-last-hour-target-hit-done": dict(last_hour_target_done=True, **SM_POST),
+    "X11-two-stage-pm-delivery": dict(pm_two_stage=True, time_stop_min=20, **SM_POST),
+    "X10-cc-day-trade-exit-1400": dict(cc_day_exit=840, turtle_soup="cc_limit", **SM_POST),
+    "X10-london-time-of-day-scaleouts": dict(london_tod_partials=True, london_tod_frac=0.25, london_kz=True, **SM_POST),
+    "new-scalp-fixed-1to1-2h": dict(scalp_mode="fixed_1to1", scalp_max_min=120, sloppy_mode="scalp", **SM_POST),
+    "new-no-close-to-reenter": dict(abort_blocks_side=True, fvg_abort=True, reentry_half=True, **SM_POST),
+    "new-no-working-stop-close-exit": dict(stop_ack_sec=10, **SM_POST),
+    "new-drawdown-recovery-exit": dict(recovery_exit="new", reentry_half=True, **SM_POST),
+    "new-drawdown-recovery-exit_experienced": dict(recovery_exit="experienced", reentry_half=True, **SM_POST),
+    "T13-reclaim-0930-open-expansion": dict(open_reclaim_runner=True, **SM_POST),
+    "new-reentry-after-breakaway-fill": dict(reentry_breakaway=True, reentry_half=True, **SM_POST),
+    "M12-ote-failure-turtle-soup": dict(ote_fail_ts=True, ote="limit", reentry_half=True, **SM_POST),
+    "X13-reentry-mechanics": dict(reentry_mode="cc_ob", reentry_cc_entry="high", reentry_half=True, reentry_stop="ob_low", **SM_POST),
+    "X13-reentry-mechanics_open": dict(reentry_mode="cc_ob", reentry_cc_entry="open", reentry_half=True, reentry_stop="ob_low", **SM_POST),
+    "new-london-close-second-swipe-reentry": dict(lc_second_swipe=True, lc_tag=True, **SM_POST),
+    "X13-am-fail-no-reverse-pm-reset": dict(lost_side_scope="session", am_idea_fail=True, pm_reset_t=840, reverse_after_loss=False, **SM_POST),
+    "D18-reentry-count-max-2": dict(reentry_half=True, reentry_count_max=2, reentry_ob_stop="full", **SM_POST),
+    "N3-021-citation-misread": dict(runner_stop_no_reentry=True, runner_frac_done=0.75, reentry_after_trail_win=True, trail=True, **SM_POST),
+    "L15-chop-micro-scalps": dict(sloppy_mode="scalp", chop_scalp_pts=2.5, chop_scalp_max=2, chop_scalp_day_pts=5.0, **SM_POST),
+    "X7-three-failures-flatten-open-trade": dict(session_fail_flatten=True, session_stop_after_fails=3, pd3_pm_window=True, **SM_POST),
+    "X14-new-trader-stop-when-day-positive": dict(trader_mode="new", **SM_POST),
+    "X14-new-trader-stop-when-day-positive_experienced": dict(trader_mode="experienced", pm_after_am_win="draw_open", **SM_POST),
+    "X14-beginner-template-numbers": dict(beginner_template=True, beginner_target_pts=12.5, **SM_POST),
+    "X14-conflicted-htf-one-entry": dict(conflicted_mode="one", **SM_POST),
+    "X14-conflicted-htf-one-entry_skip": dict(conflicted_mode="skip", **SM_POST),
+    "X14-conflicted-htf-one-entry_one_win": dict(conflicted_mode="one_win", **SM_POST),
+    "new-late-week-close-flat": dict(late_week_flat=True, late_flat_t=900, recover_trail=True, reentry_half=True, **SM_POST),
+    "E7-reduce-size": dict(abort_mode="half", abort_frac=0.5, fvg_abort=True, **SM_POST),
+    "X8-offside-flip": dict(offside_flip=True, **SM_POST),
+    "T10-1550-pool-timing": dict(lh_pool_timing=True, lh_keep_frac=0.1, lh_late_ext_pts=3.0, last_hour_own_slot=True, pm_last_hour_model=True, **SM_POST),
+    "T8-lunch-trending-days": dict(am_exit_trend_hold=True, **SM_POST),
+    "new-hold-pre0930-through-open": dict(pre_hold_open=True, pre_0900=True, **SM_POST),
+}
+DECISIONS.update(_ME3_DECISIONS)
+
+
+# --- caption-gap pass, package news_calendar_times#1/1 (variant name prefix = gap id; digests/rulebook_gaps) -----------------------------------------------------------------------
+_NCT_DECISIONS = {
+    "BH-consolidation-near-highs-before-news": dict(pre_news_coil=True, **SM_POST),
+    "N1-nfp-30min-wait_0900": dict(nfp_day_from=540, **SM_POST),
+    "N1-nfp-30min-wait_0930": dict(nfp_day_from=570, **SM_POST),
+    "N1-nfp-30min-wait_1000": dict(nfp_day_from=600, **SM_POST),
+    "N1-nfp-both-sides-macro": dict(nfp_day_from=590, nfp_both_sides=True, nfp_macro_only=True, **SM_POST),
+    "N1-nfp-both-sides-macro_sides_only": dict(nfp_day_from=590, nfp_both_sides=True, **SM_POST),
+    "N5-soft-bias-pre-open": dict(pre_0900=True, pre_0900_no_news=True, **SM_POST),
+    "N5-soft-bias-pre-open_bnb": dict(pre_open_bnb=True, htf_targets=("1h", "4h", "D"), **SM_POST),
+    "N4-cpi-day-new-traders": dict(cpi_from=600, **SM_POST),
+    "N5-two-driver-session": dict(two_driver_mode="tag", **SM_POST),
+    "N5-two-driver-session_wait2": dict(two_driver_mode="wait2", **SM_POST),
+    "N5-two-driver-session_skip": dict(two_driver_mode="skip", **SM_POST),
+    "N5-multi-release-count": dict(multi_release="tag", **SM_POST),
+    "N5-multi-release-count_skip": dict(multi_release="skip", **SM_POST),
+    "N5-multi-release-count_half": dict(multi_release="half", **SM_POST),
+    "N6-both-pools-news": dict(news_seq_study=True, **SM_POST),
+    "N6-news-runs-trailed-stops": dict(news_trend_side=True, htf_bias="combo", **SM_POST),
+    "DS2-killzone-news-manipulation-time": dict(kz_release_tag=True, htf_bias="combo", pre_0700=True, **SM_POST),
+    "N3-fomc-two-stage": dict(fomc_stage_study=True, **SM_POST),
+    "N3-skip-am-before-pm-event": dict(fomc_am="skip", **SM_POST),
+    "N3-fomc-minutes_block": dict(fomc_minutes_mode="block", **SM_POST),
+    "N3-fomc-minutes_pm_only": dict(fomc_minutes_mode="pm_only", **SM_POST),
+    "N3-fomc-move-ends-1500": dict(fomc_end=900, fomc_pm_from=0, fomc_observe="defer", **SM_POST),
+    "N3-fomc-week-mon-wed": dict(pre_fomc_week_light=True, **SM_POST),
+    "N3-fomc-week-mon-wed_smt": dict(pre_fomc_week_light=True, pre_fomc_week_smt=True, **SM_POST),
+    "N3-post-fomc-thu-fri_skip": dict(post_fomc_am="skip", **SM_POST),
+    "N3-post-fomc-thu-fri_symmetry": dict(post_fomc_am="symmetry", **SM_POST),
+    "N3-fomc-whipsaw-skip-london": dict(fomc_whipsaw_skip="london", london_kz=True, **SM_POST),
+    "N3-fomc-whipsaw-skip-london_am": dict(fomc_whipsaw_skip="am", london_kz=True, **SM_POST),
+    "DS2-fomc-only-week-prescan": dict(fomc_only_am="skip", skip_pre_fomc=False, **SM_POST),
+    "N2-nfp-date-from-calendar": dict(nfp_week_block=True, nfp_thu=False, **SM_POST),
+    "N2-nfp-wed-after-11": dict(nfp_week_block=True, nfp_wed_cutoff=660, **SM_POST),
+    "N2-nfp-wed-after-11_1200": dict(nfp_week_block=True, nfp_wed_cutoff=720, **SM_POST),
+    "N6-news-pool-mapping": dict(news_seq_study=True, **SM_POST),
+    "X10-pre-nfp-noon-exit": dict(event_eve_noon=True, am_exit=0, **SM_POST),
+    "B4-prefer-calendar-driven-manipulation": dict(news_sweep_min=60, **SM_POST),
+    "new-am-search-timebox-60min": dict(am_search_minutes=60, **SM_POST),
+    "new-am-search-timebox-60min_90": dict(am_search_minutes=90, **SM_POST),
+    "new-am-search-timebox-60min_include_sb": dict(am_search_minutes=60, am_search_sb="include", sb_setup=True, **SM_POST),
+    "N9-macro-failure-any-macro": dict(macro_fail_windows="all", **SM_POST),
+    "N9-macro-failure-any-macro_day": dict(macro_fail_windows="all", macro_fail_scope="day", **SM_POST),
+    "T7-macro-start-only-all": dict(macro_gate=True, macro_by="start", **SM_POST),
+    "T7-macro-start-only-all_ext": dict(macro_gate=True, macro_by="start", macro_gate_set=("0950", "1050", "1150", "1330", "1450", "1515"), **SM_POST),
+    "T7-no-macro-trending": dict(macro_gate=True, macro_by="start", macro_trend_off=True, **SM_POST),
+    "T8-lunch-raid-target": dict(lunch_raid="recent", lunch_raid_wait=True, lunch_trail_guard=True, **SM_POST),
+    "T8-lunch-raid-target_am_low": dict(lunch_raid="am_low", lunch_raid_wait=True, **SM_POST),
+    "T8-lunch-raid-target_post_news": dict(lunch_raid="post_news", lunch_raid_wait=True, **SM_POST),
+    "T8-lunch-raid-target_first_of": dict(lunch_raid="first_of", lunch_raid_wait=True, lunch_trail_guard=True, **SM_POST),
+    "T8-lunch-entries-switch": dict(lunch_macro_entry=True, lunch_first_rung_only=True, **SM_POST),
+    "T8-lunch-length-am-speed": dict(lunch_by_speed=True, **SM_POST),
+    "T8-lunch-length-am-speed_fast750": dict(lunch_by_speed=True, lunch_fast_pm=750, **SM_POST),
+    "T8-lunch-length-am-speed_fast780_slow870": dict(lunch_by_speed=True, lunch_fast_pm=780, lunch_slow_pm=870, **SM_POST),
+    "T8-lunch-length-am-speed_k": dict(lunch_by_speed=True, am_fast_k=0.8, am_slow_k=0.4, **SM_POST),
+    "T8-lunch-length-am-speed_k_loose": dict(lunch_by_speed=True, am_fast_k=0.5, am_slow_k=0.2, **SM_POST),
+    "T8-lunch-raid-target_by810": dict(lunch_raid="first_of", lunch_raid_wait=True, lunch_raid_by=810, **SM_POST),
+    "T8-lunch-raid-target_by840": dict(lunch_raid="first_of", lunch_raid_wait=True, lunch_raid_by=840, **SM_POST),
+    "N3-fomc-move-ends-1500_min5": dict(fomc_end=900, fomc_end_min_pts=5.0, **SM_POST),
+    "N3-fomc-move-ends-1500_min10": dict(fomc_end=900, fomc_end_min_pts=10.0, **SM_POST),
+    "N3-pre-fomc-week-light_mult25": dict(pre_fomc_week_light=True, pre_fomc_week_mult=0.25, **SM_POST),
+    "N3-fomc-whipsaw-skip-london_frac": dict(fomc_whipsaw_skip="am", fomc_whip_frac=0.5, london_kz=True, **SM_POST),
+    "T9-pm-start-time_800": dict(pm_array_from=800, **SM_POST),
+    "T9-pm-start-time_810": dict(pm_array_from=810, **SM_POST),
+    "T9-pm-start-time_840": dict(pm_array_from=840, pm_1400_disp=True, **SM_POST),
+    "T5-am-session-to-noon": dict(am_session="0830_1200", **SM_POST),
+    "T5-am-session-to-noon_trend_end": dict(am_session="0830_1200", am_trend_end=660, **SM_POST),
+    "N5-pre0930-entries": dict(post_news_fade=True, pre_draw_done_am=True, pre_0900=True, htf_targets=("1h", "4h", "D"), **SM_POST),
+    "new-premarket-difficult-days": dict(pre_0700_hard_days=True, hard_day_one_trade=True, **SM_POST),
+    "T4-no-early-entry-conditions": dict(pre_entry_guard=True, pre_0700=True, pre_0900=True, **SM_POST),
+    "M9-fomc-1430": dict(fomc_judas=True, fomc_judas_end=870, fomc_pm_from=885, **SM_POST),
+    "new-10min-wait-choppy": dict(chop_wait_bars=2, sloppy_tests=("chop",), sloppy_mode="off", **SM_POST),
+}
+DECISIONS.update(_NCT_DECISIONS)
+
+
+def news_sequence_rows(df, hist_days, p=None, symbol="ES"):
+    """N6-both-pools-news / N6-news-pool-mapping (study flags --news-pools / news_seq_study): one row per release day of `df` (a multi-day frame): the pools marked at the bar before each
+    08:30 / 10:00 / 14:00 release (nct2.news_sequence) and which was taken first. No trades - the sequence of the release minute and the minute of each pool. Returns a DataFrame."""
+    from . import nct2, strategy as S
+    p = p or Params(news_seq_study=True)
+    rows = []
+    for d, g in df.groupby(df.index.date):
+        hist = [x for x in hist_days if x.index[0].date() < d]
+        ctx = S.DayCtx(g, d, hist, 5)
+        ctx.hist = hist
+        ctx.sides_map = {1: S.Side(1, ctx.o, ctx.h, ctx.l, ctx.c, p.pivot_n, 0.0), -1: S.Side(-1, ctx.o, ctx.h, ctx.l, ctx.c, p.pivot_n, 0.0)}
+        for R in nct2.NC.releases(d, p):
+            q = nct2.news_sequence(ctx, p, R, len(ctx.t) - 1)
+            if q is not None:
+                rows.append(dict(symbol=symbol, date=d, release=R, **{k: v for k, v in q.items() if k not in ("fvg",)}, fvg=q["fvg"]))
+    return pd.DataFrame(rows)
+
+
+def news_pool_rows(df, hist_days, p=None, symbol="ES"):
+    """N6-news-pool-mapping (study flag --news-pools): for FOMC / jobs / Fed-chair days one row per release: the untaken 5m / 15m pools within 1 x ADR5 marked one minute before it
+    (nct2.pool_study) and which side's nearest pool was taken first (+1 buy side / -1 sell side / 0), whether the other followed. No trades."""
+    from . import calendar as CAL, nct2, strategy as S
+    from mentorship.calendar import events
+    p = p or Params(news_seq_study=True)
+    rows = []
+    for d, g in df.groupby(df.index.date):
+        if not (events(d) & {"fomc", "jobs"} or d in CAL.FED_CHAIR or d in CAL.FED_CHAIR_EXTRA):
+            continue
+        hist = [x for x in hist_days if x.index[0].date() < d]
+        ctx = S.DayCtx(g, d, hist, 5)
+        ctx.hist = hist
+        for R in nct2.NC.releases(d, p):
+            q = nct2.pool_study(ctx, p, R, len(ctx.t) - 1)
+            if q is not None:
+                rows.append(dict(symbol=symbol, date=d, release=R, **q))
+    return pd.DataFrame(rows)
+
+
+def stage_label_rows(df, hist_days, p=None, symbol="ES"):
+    """N3-fomc-two-stage (fomc_stage_study): one row per FOMC (14:00) and jobs (08:30) day with the stage-2 label A / B / none at release + 60 minutes."""
+    from . import nct2, strategy as S
+    from mentorship.calendar import events
+    p = p or Params(fomc_stage_study=True)
+    rows = []
+    for d, g in df.groupby(df.index.date):
+        hist = [x for x in hist_days if x.index[0].date() < d]
+        ctx = S.DayCtx(g, d, hist, 5)
+        ctx.hist = hist
+        ctx.sides_map = {1: S.Side(1, ctx.o, ctx.h, ctx.l, ctx.c, p.pivot_n, 0.0), -1: S.Side(-1, ctx.o, ctx.h, ctx.l, ctx.c, p.pivot_n, 0.0)}
+        for R, on in ((840, "fomc" in events(d)), (510, "jobs" in events(d))):
+            if on:
+                q = nct2.stage_label(ctx, p, R, len(ctx.t) - 1)
+                if q is not None:
+                    rows.append(dict(symbol=symbol, date=d, release=R, **q))
+    return pd.DataFrame(rows)
+
+
+def main_news_sequence(out="runs/mentorship", symbol="ES", tf=5, start="2023-01-01", end="2026-12-31"):
+    """Writes news_sequence.csv (news_seq_study / --news-pools): the pre-release pools of every release day and the order they were taken in."""
+    df = B.load(symbol, tf, source="databento")
+    df = df[(df.index >= pd.Timestamp(start, tz=B.NY)) & (df.index < pd.Timestamp(end, tz=B.NY))]
+    days = [g for _, g in df.groupby(df.index.date)]
+    rows = news_sequence_rows(df, days, Params(news_seq_study=True), symbol)
+    Path(out).mkdir(parents=True, exist_ok=True)
+    rows.to_csv(f"{out}/news_sequence.csv", index=False)
+    news_pool_rows(df, days, Params(news_seq_study=True), symbol).to_csv(f"{out}/news_pools.csv", index=False)
+    stage_label_rows(df, days, Params(fomc_stage_study=True), symbol).to_csv(f"{out}/fomc_stage.csv", index=False)
+    return rows
+
+
+
 def exit_buffer_grid(base: Params | None = None) -> list:
     """X2-exit-buffer-range (070 ~1:05:10): the exit-buffer grid - exit_before_pts in (0.25, 0.5, 1.0, 1.5) crossed with exit_mode in ("split", "before") (so the buffer also hits the pools: 070's target was a pool). Eight Params; every other field of `base` unchanged."""
     base = base or Params()
@@ -2310,6 +2668,12 @@ SB_VARIANTS = tuple(_SB_DECISIONS)       # silver_bullet package (sb_model.py): 
 
 DEC_BASE = dict(AM_SPY, pm=Params().pm, skip_news=False)
 
+# scorecard cards (Mase 2026-11-08): every non-default card position and every one-source rule's
+# old engine behaviour as a switch over the card defaults (cards.py)
+from . import cards as _cards
+DECISIONS.update(_cards.variants())
+DECISIONS["SC-VENOM-off"] = dict(venom_model=False)             # the Venom model's own contribution (built with the VENOM-STOP card)
+
 
 import os
 SRC = os.environ.get("MENTORSHIP_SRC", "histdata")      # "histdata" (SPX/NDX CFDs) or "databento"
@@ -2317,6 +2681,27 @@ SYMS = {"histdata": ("SPX", "NDX"), "merged": ("SPX", "NDX"), "databento": ("ES"
 
 
 _BX_TABLES: dict = {}
+_CODE_HASH: list = []
+
+
+def _table_code_hash() -> str:
+    """A hash of the engine's source files (the on-disk raw table is rebuilt after any code change)."""
+    if not _CODE_HASH:
+        import hashlib
+        h = hashlib.md5()
+        for f in sorted(Path(__file__).parent.glob("*.py")):
+            h.update(f.read_bytes())
+        _CODE_HASH.append(h.hexdigest()[:8])
+    return _CODE_HASH[0]
+
+
+def _hashable(v):
+    """A dict / list / set switch value as nested sorted tuples, so it can sit in a cache key (tf_lookback is a dict)."""
+    if isinstance(v, dict):
+        return tuple(sorted((str(k), _hashable(x)) for k, x in v.items()))
+    if isinstance(v, (list, tuple, set, frozenset)):
+        return tuple(_hashable(x) for x in (sorted(v, key=str) if isinstance(v, (set, frozenset)) else v))
+    return v
 
 
 def _bias_cache(tf: int, cut: int = 570, vi: bool = False, flip: tuple = ("ob_mt", "wk_dc"),
@@ -2329,12 +2714,39 @@ def _bias_cache(tf: int, cut: int = 570, vi: bool = False, flip: tuple = ("ob_mt
     import hashlib
     tag = ("" if cut == 570 else f"_cut{cut}") + ("_vi" if vi else "") + \
         ("" if tuple(flip) == ("ob_mt", "wk_dc") else "_" + "-".join(flip)) + \
-        "".join(f"_{k}{v}" if k != "bx" else "_bx" + hashlib.md5(str(v).encode()).hexdigest()[:8]
-                for k, v in sorted(kw.items()))
+        "".join(f"_{k}{v}" if k != "bx" and not isinstance(v, (dict, list, set)) else f"_{k}" + hashlib.md5(str(_hashable(v)).encode()).hexdigest()[:8]
+                for k, v in sorted(kw.items()))           # (2026-12-01 fix: a dict / list value, e.g. tf_lookback, is hashed into the file name like bx)
     if "bx" in kw:        # bias_htf columns hold lists / strings a CSV would flatten: built once per process instead
-        key = (tf, cut, vi, tuple(flip), tuple(sorted(kw.items())))
+        key = (tf, cut, vi, tuple(flip), tuple(sorted(((k_, _hashable(v_)) for k_, v_ in kw.items() if "raw" not in kw or k_ not in ("raw", "adj")), key=lambda kv: kv[0])))   # (2026-12-01 fix: dict values such as tf_lookback made this key unhashable)
         if key not in _BX_TABLES:
-            _BX_TABLES[key] = htf.table(B.load(SYMS[0], tf, source=SRC), cut_min=cut, vi=vi, flip_triggers=tuple(flip), **kw)
+            kw_ = dict(kw)
+            if ('"hs":"raw"' in str(kw.get("bx", "")) or '"ms":"raw"' in str(kw.get("bx", ""))) and SRC == "databento" and "raw" not in kw_:     # caption-gap OT-htf-array-data-series (bias_htf#7/7)
+                m_ = B.load_meta(SYMS[0], tf, SRC)
+                r_ = B.load_raw(SYMS[0], tf)
+                if m_ is not None and r_ is not None and "adj" in m_:
+                    kw_["raw"], kw_["adj"] = r_, m_["adj"]
+            df_ = B.load(SYMS[0], tf, source=SRC)
+            if "raw" in kw_ and (not len(kw_["raw"]) or kw_["raw"].index[-1].date() < df_.index[-1].date()):
+                import warnings
+                warnings.warn(f"htf_series raw: {SYMS[0]}_1min_dbraw ends before the engine frame: the adjusted table is used", stacklevel=2)
+                del kw_["raw"], kw_["adj"]                    # (review: the same stale-file fallback as backtest.raw_series)
+            pk = None
+            if "raw" in kw_:            # (cards: CONTRACT B makes the raw table the default) kept on disk as a pickle, keyed by the raw file's last bar, the adj and the table code
+                rk = f"{kw_['raw'].index[-1]:%Y%m%d%H%M}_{hashlib.md5(pd.util.hash_pandas_object(kw_['adj']).values.tobytes()).hexdigest()[:8]}_{_table_code_hash()}"
+                pk = Path(f"runs/mentorship/htf_table_{SRC}_{tf}m{tag}_raw{rk}.pkl")
+            if pk is not None and pk.exists():
+                _BX_TABLES[key] = pd.read_pickle(pk)
+            else:
+                _BX_TABLES[key] = htf.table(df_, cut_min=cut, vi=vi, flip_triggers=tuple(flip), **kw_)
+                if pk is not None:
+                    import os
+                    pk.parent.mkdir(parents=True, exist_ok=True)
+                    tmp = pk.with_suffix(f".{os.getpid()}.tmp")
+                    try:
+                        _BX_TABLES[key].to_pickle(tmp)
+                        os.replace(tmp, pk)                   # (workers may build the same lock-cut table at once)
+                    except OSError:
+                        pass                                  # (Windows: another worker has it open; it holds the same table)
         t = _BX_TABLES[key].copy()
         t.index = pd.to_datetime(t.index).date
         return t
@@ -2371,6 +2783,8 @@ def _dec_job(job):
               partner2=p2, ref_df=ref,
               bias_table=_bias_cache(tf, 570, p.vi_arrays, p.flip_triggers, B.table_kw(p)), meta=B.load_meta(SYMS[0], tf, SRC),
               lock_cuts=_lock_cache(tf, p))
+    if t.attrs.get("day_summary") and name in ("current", "defaults"):          # caption-gap day_week_context#2/3 (LLT 63 / 157 / 160): print the day-summary distributions once per year
+        print("day_summary", tf, year, day_summary_report(t), flush=True)
     if p.smt_pick != "first" or p.one_market or p.sb_one_market or p.sb_am_done or p.dual_deal or len(p.markets) > 1 or p.combine_prefer != "none" or p.max_exposure_pct:    # SB package: M3.9 / gap 7 need the second market too (BH-M3-scan-all-indices: markets)
         # Ep03.11 (review fix): smt_pick only acts when two instruments are combined - run the
         # partner as its own book (es_pt scaled by the price ratio, as main_index) and combine
@@ -2407,3 +2821,753 @@ def main_decisions(out="runs/mentorship", workers=6, tfs=(5, 1), variants=None, 
     t = pd.concat([x for x in parts if len(x)], ignore_index=True)
     t.to_csv(f"{out}/{tag}_trades.csv", index=False)
     return t
+
+
+# --- caption-gap pass, package day_week_context#1/3 (variant name prefix = gap id; digests/rulebook_gaps) -----------------------------------------------------------------------
+# manual macro-risk flags for the macro_risk_dates variants ("YYYY-MM-DD:direction"; the owner supplies the real list - a CSV path works the same): the 2020 crash weeks and the 2022 rate-shock weeks as examples [our interpretation]
+MACRO_RISK_EXAMPLE = ("2020-03-02:-1", "2020-03-09:-1", "2020-03-16:-1", "2022-09-26:-1", "2022-10-03:-1")
+_DWC1_DECISIONS = {
+    "N4-pre-cpi-monday-gap": dict(pre_cpi_mon="tag", **SM_POST),
+    "N4-pre-cpi-monday-gap_gap": dict(pre_cpi_mon="gap", **SM_POST),
+    "N4-pre-cpi-monday-gap_skip_small": dict(pre_cpi_mon="skip_small", pre_cpi_gap_adr=0.4, **SM_POST),
+    "D20-landmine-week-monday": dict(monday_mode="skip", landmine_min=2, **SM_POST),
+    "D20-landmine-week-monday_skip_monday": dict(skip_monday=True, landmine_min=2, **SM_POST),
+    "N7-post-holiday-am-symmetry_skip": dict(post_holiday_am="skip", **SM_POST),
+    "N7-post-holiday-am-symmetry_symmetry": dict(post_holiday_am="symmetry", **SM_POST),
+    "N7-holiday-week": dict(nfp_week_block=True, holiday_nfp_override=True, holiday_week_mult=0.5, **SM_POST),
+    "N7-august_skip": dict(august_mode="skip", **SM_POST),
+    "N7-august_light": dict(august_mode="light", **SM_POST),
+    "N7-august_summer_off": dict(summer_off=True, **SM_POST),
+    "B23-seasonal-quality": dict(season_quality="tag", **SM_POST),
+    "B23-seasonal-quality_size": dict(season_quality="size", **SM_POST),
+    "B23-seasonal-quality_size_oct": dict(season_quality="size", season_autumn_start=10, season_march_mult=0.5, **SM_POST),
+    "B23-daily-seasonal-review": dict(seasonal_tag=True, **SM_POST),
+    "N7-election_two_weeks": dict(skip_election="two_weeks", **SM_POST),
+    "N7-election_narrow": dict(skip_election="narrow", **SM_POST),
+    "DS2-holiday-eve-friday-before-tue-holiday": dict(skip_holiday_eve=True, holiday_eve_cases="ab", **SM_POST),
+    "N9-objective-before-lunch": dict(objective_frac_gate=0.5, **SM_POST),
+    "N9-objective-before-lunch_pm_reversal": dict(objective_done_skip=True, objective_done_pm="reversal_only", pm_lunch_target=True, **SM_POST),
+    "N8-intraday-seek-destroy": dict(sd_intraday="tag", **SM_POST),
+    "N8-intraday-seek-destroy_rules": dict(sd_intraday="rules", **SM_POST),
+    "N8-intraday-seek-destroy_rules_nohold": dict(sd_intraday="rules", sd_fvg_hold=False, **SM_POST),
+    "N8-seek-destroy-week": dict(sd_week_skip="skip", sd_week_detect=True, **SM_POST),
+    "N8-seek-destroy-week_array": dict(sd_week_skip="skip", sd_week_detect=True, sd_after_array=True, sd_shallow_frac=0.35, **SM_POST),
+    "N8-large-org-day": dict(big_day_am_skip=True, big_day_am_resume=645, **SM_POST),
+    "BH-NWOG-week-open-scenarios": dict(nwog_templates="tag", htf_bias="combo", **SM_POST),
+    "BH-NWOG-week-open-scenarios_gate": dict(nwog_templates="gate", htf_bias="combo", **SM_POST),
+    "BH-N10-thursday-not-top-call": dict(thu_strict=True, **SM_POST),
+    "BH-B17-friday-after-one-sided-week": dict(fri_one_sided="tag", **SM_POST),
+    "BH-B17-friday-after-one-sided-week_raid_first": dict(fri_one_sided="raid_first", fri_t1_pts=5.0, **SM_POST),
+    "BH-B23-index-seasonal-windows": dict(season_windows="tag", **SM_POST),
+    "B23-intramonth-detail": dict(season_windows="tag", season_gate=True, **SM_POST),
+    "BH-B23-seasonal-failure": dict(season_windows="tag", season_move_adr=1.0, **SM_POST),
+    "BH-B23-seasonal-failure_half": dict(season_windows="tag", season_move_adr=0.5, **SM_POST),
+    "X3-seasonal-trend-condition": dict(season_windows="tag", season_gate=True, **SM_POST),
+    "X3-seasonal-strength-grading": dict(season_windows="tag", season_min_rank=0.67, **SM_POST),
+    "X3-seasonal-regime-picks-window": dict(season_windows="tag", season_gate=True, **SM_POST),
+    "X3-seasonal-macro-override": dict(season_windows="tag", season_gate=True, macro_risk_dates=MACRO_RISK_EXAMPLE, **SM_POST),
+    "X3-seasonal-consolidation-breakout": dict(season_windows="tag", season_gate=True, **SM_POST),
+    "BH-M14-TGIF-preconditions": dict(tgif=True, tgif_strict=True, **SM_POST),
+    "BH-M14-TGIF-preconditions_3w": dict(tgif=True, tgif_strict=True, tgif_weeks=3, **SM_POST),
+    "BH-mixed-HTF-intraday-only": dict(macro_risk_dates=MACRO_RISK_EXAMPLE, **SM_POST),
+    "B11-monthly-five-up-closes": dict(mo_overdue=True, **SM_POST),
+    "NEW-monday-high-of-week-profile": dict(mon_how="tag", htf_bias="combo", **SM_POST),
+    "NEW-monday-high-of-week-profile_gate": dict(mon_how="gate", htf_bias="combo", **SM_POST),
+    "NEW-monday-high-of-week-profile_ce": dict(mon_how="gate", mon_how_edge="ce", htf_bias="combo", **SM_POST),
+    "NEW-failed-weekly-push-range": dict(wk_push_range=True, **SM_POST),
+    "M17-weekly-profiles-selection": dict(wk_profile="tag", htf_bias="combo", **SM_POST),
+    "B17-intraweek-reversal-profile": dict(iw_reversal_watch=True, iw_no_measured=True, iw_k=1.5, **SM_POST),
+    "B17-intraweek-reversal-profile_k2": dict(iw_reversal_watch=True, iw_k=2.0, **SM_POST),
+    "B11-three-closes-day4": dict(three_day_rule=True, three_day_small=True, **SM_POST),
+    "T13-day-profile-selection": dict(day_profile="tag", htf_bias="iof", **SM_POST),
+    "T13-day-profile-selection_gate": dict(day_profile="tag", day_profile_gate=True, htf_bias="iof", **SM_POST),
+    "N8-overnight-not-precursor": dict(n8_use_overnight=False, **SM_POST),
+}
+DECISIONS.update(_DWC1_DECISIONS)
+
+
+# --- Caption-gap pass, package day_week_context#2/3 (digests/rulebook_gaps; dwc2.py) -------------------------------------------------------------------------------------------
+_DWC2_DECISIONS = {
+    "N8-consolidation-tradeable_range_trade": dict(consolidation_mode="range_trade", **SM_POST),
+    "N8-consolidation-tradeable_fade_with_htf": dict(consolidation_mode="fade_with_htf", htf_bias="combo", **SM_POST),
+    "N8-consolidation-tradeable_scalp": dict(consolidation_mode="scalp", **SM_POST),
+    "N8-expansion-day-conditions": dict(expansion_due=True, expansion_targets=(1.5, 2.0), expansion_strict=True, htf_bias="combo", **SM_POST),
+    "DS2-contraction-precedes-expansion": dict(expansion_mode="tag", **SM_POST),
+    "DS2-contraction-precedes-expansion_full": dict(expansion_mode="full", **SM_POST),
+    "DS2-trending-day-direction": dict(trend_recipe="side", trend_side_rule=True, htf_bias="combo", **SM_POST),
+    "N10-friday-preopen-delivered": dict(fri_delivered_stop=True, eve_draw=True, **SM_POST),
+    "N10-friday-pool-choice": dict(fri_pool_choice=True, **SM_POST),
+    "N10-monday-weekly-extreme": dict(monday_mode="big_into_array", mon_big_frac=0.5, htf_bias="combo", **SM_POST),
+    "N10-mon-wed-range-break": dict(thu_fri_break="side", mw_break_bias=True, mw_carry=True, **SM_POST),
+    "T14-wednesday-weekly-extreme": dict(wed_week_extreme=True, htf_bias="combo", **SM_POST),
+    "new-consolidation-thursday-reversal": dict(thu_reversal_tag=True, **SM_POST),
+    "new-consolidation-thursday-reversal_trade": dict(thu_reversal_trade=True, htf_bias="combo", **SM_POST),
+    "DS2-monday-ideal-day_mon_wed": dict(days_mode="mon_wed", **SM_POST),
+    "DS2-monday-ideal-day_tue_wed": dict(days_mode="tue_wed", **SM_POST),
+    "DS2-mon-wed-fallback-thu-fri": dict(days_mode="mon_wed", late_week_fallback=True, **SM_POST),
+    "DS2-weekly-template-sequence": dict(no_long_after_thu_noon=True, htf_bias="combo", **SM_POST),
+    "DS2-tue-to-thu-horizon": dict(tue_off_monday="ote", **SM_POST),
+    "DS2-ny-continuation-adr-pending": dict(ny_cont_gate=True, htf_bias="combo", **SM_POST),
+    "DS2-adr-filled-news-extends": dict(london_adr_skip=0.8, adr_news_exempt=True, **SM_POST),
+    "new-london-low-violated": dict(london_low_guard=True, htf_bias="combo", **SM_POST),
+    "N8-london-filters-gate-london": dict(london_filters=True, london_kz=True, fomc_whipsaw_skip="off", **SM_POST),
+    "T13-po3-small-open-wick": dict(po3_adr_invalid=True, htf_bias="combo", **SM_POST),
+    "M14-reversal-threshold_30": dict(tgif_model=True, tgif_reversal_pct=0.30, **SM_POST),
+    "M14-reversal-threshold_40": dict(tgif_model=True, tgif_reversal_pct=0.40, **SM_POST),
+    "M14-tgif-daily-fvg-ce-cap": dict(tgif_model=True, tgif_fvg_cap=True, **SM_POST),
+    "LLT3-adr-fib-close-zone": dict(adr_close_runner=True, adr_target=True, **SM_POST),
+    "X5-friday-tight-trail": dict(fri_trail_from=900, **SM_POST),
+    "L16-adr-contraction-runner": dict(adr_met_runner=True, adr_runner_until=840, runner_frac=0.2, adr_contracted_tag=True, **SM_POST),
+}
+DECISIONS.update(_DWC2_DECISIONS)
+
+
+def day_summary_report(trades) -> dict:
+    """Items 63 (5-handle legs), 157 (PDH / PDL touch rate), 160 (the ADR fib close zone): the distributions of the per-day reporting fields a backtest keeps in `trades.attrs["day_summary"]`
+    (dwc2.day_summary). Printed by `python -m mentorship.study` runs that call it; no trading effect."""
+    from . import dwc2
+    return dwc2.summary_stats(trades.attrs.get("day_summary") or [])
+
+
+# --- Caption-gap pass, package day_week_context#3/3 (digests/rulebook_gaps; dwc3.py) -------------------------------------------------------------------------------------------
+_DWC3_DECISIONS = {
+    "T13-consolidation-pm-fizzle": dict(consol_pm_need_sweep=True, consol_day_rules="tag", **SM_POST),
+    "N8-choppy-week-no-hold": dict(choppy_week_tag=True, htf_bias="combo", **SM_POST),
+    "M14-tgif-invalidation-timing": dict(tgif=True, tgif_week_high_exit=True, **SM_POST),
+    "M14-tgif-am-timing_am": dict(tgif=True, tgif_window="am", tgif_htf_array=True, tgif_min_adr=3.0, **SM_POST),
+    "M14-tgif-am-timing_london_close": dict(tgif=True, tgif_window="london_close", **SM_POST),
+    "M14-tgif-am-timing_pm": dict(tgif=True, tgif_window="pm", tgif_need_htf_array=True, **SM_POST),
+    "M14-tgif-am-timing_no_array": dict(tgif=True, tgif_window="am", tgif_need_htf_array=False, tgif_min_adr=0.0, **SM_POST),
+    "B17-M15-madeuce-inside-bisi": dict(sloppy_tests=("inside_bisi",), inside_bisi_redelivered=True, bisi_ce_band=0.15, ma_deuce=True, **SM_POST),
+    "M17-weekly-judas-po3": dict(weekly_po3=True, htf_bias="combo", **SM_POST),
+    "OT-X16-time-to-move-journal": dict(journal_timing=True, fav_pts=2.0, **SM_POST),
+    "OT-filters-before-bias": dict(**SM_POST),
+    "OT-pre-session-checklist-order_tag": dict(checklist="tag", **SM_POST),
+    "OT-pre-session-checklist-order_gate": dict(checklist="gate", cl_days=(0, 1, 2), cl_pm_ok=True, **SM_POST),
+    "OT-stocks-swing-only": dict(stock_intraday=False, **SM_POST),
+    "N9-pm-narrative-from-am-chop": dict(pm_narrative=True, pm_narr_gap_pts=5.0, **SM_POST),
+    "X15-monthly-cap_3": dict(max_trades_month=3, **SM_POST),
+    "X15-monthly-cap_10": dict(max_trades_month=10, **SM_POST),
+    "X15-monthly-cap_skip_aug": dict(skip_months=(8,), **SM_POST),
+    "X15-three-per-week-htf-quality": dict(htf_quality_only=True, max_trades_week=3, **SM_POST),
+    "X15-weekly-goal-stop_pct": dict(weekly_target_pct=1.5, **SM_POST),
+    "X15-weekly-goal-stop_pts": dict(weekly_cap_pts=12.0, **SM_POST),
+    "N10-unmet-target-carries-to-monday": dict(carry_weekly_draw=True, carry_neutral_after=True, htf_bias="combo", **SM_POST),
+    "N10-thursday-reversal-after-targets-met": dict(thu_targets_met_block=True, **SM_POST),
+    "N10-friday-skip-profitable-week": dict(skip_fri_if_week_up=True, **SM_POST),
+    "N10-mon-wed-extreme-trending-week": dict(mw_extreme_need_array=True, trend_k=0.8, **SM_POST),
+    "N10-missed-mon-wed-no-chase_nearest": dict(missed_week_mode="nearest", **SM_POST),
+    "N10-missed-mon-wed-no-chase_skip": dict(missed_week_mode="skip", **SM_POST),
+    "M14-tgif-timing-and-precondition_loose": dict(tgif=True, tgif_htf_array=True, tgif_precond="loose", **SM_POST),
+    "M14-tgif-timing-and-precondition_seq": dict(tgif=True, tgif_seq=True, tgif_thu=True, tgif_consol_frac=0.25, tgif_no_rel=True, **SM_POST),
+    "N8-consolidation-pm-full-exit-at-pool": dict(consol_pm_pool_exit=True, consol_day_rules="apply", **SM_POST),
+    "N7-august-drawdown-restart": dict(aug_dd_stop_pct=2.5, **SM_POST),
+    "E9-may-october": dict(low_mag_months=(5, 6, 7, 8, 9, 10), low_mag_mult=0.5, low_mag_week_cap=2, **SM_POST),
+    "T8-lunch-three-behaviours-reversal_tag": dict(lunch_kind_tag=True, **SM_POST),
+    "T8-lunch-three-behaviours-reversal_flat": dict(noon_rev_flat=True, noon_rev_pm=True, **SM_POST),
+    "T9-pm-faster-measured-move": dict(pm_mm_target=True, **SM_POST),
+    "T3-london-extreme-consolidation": dict(london_ext_consol=True, london_low_guard=True, htf_bias="combo", **SM_POST),
+    "M14-tgif-timing": dict(tgif=True, tgif_branch=True, tgif_pm_from=810, **SM_POST),
+    "N8-consolidation-pm-news": dict(consol_pm_news_skip_am=True, consol_day_rules="apply", **SM_POST),
+}
+DECISIONS.update(_DWC3_DECISIONS)
+
+
+# --- Caption-gap pass, package bias_htf#1/7 (digests/rulebook_gaps/bias_htf_intermarket.md; bh1.py / bh1e.py): one variant per switch (name prefix = the gap id). The lock stays on (draw_lock "session") - most of
+# these act on the lock; the bias reading is named where the switch needs it. -------------------------------------------------------------------------------------------------------------------
+BH1_BASE = dict(ob_entry="post_mss", htf_resist_cap=False, htf_bias="combo")
+BH1_FLIPS = ("ob_mt", "wk_dc", "wk_bisi", "inv3", "ob_low_touch", "wk_rb", "d_breaker")
+_BH1_DECISIONS = {
+    "BH-B17-daily-range-scalp-regime_close": dict(drange_scalp=True, drange_n=5, drange_break="close", drange_t1_pts=5.0, drange_day_pts=10.0, **BH1_BASE),
+    "BH-B17-daily-range-scalp-regime_wick": dict(drange_scalp=True, drange_break="wick", **BH1_BASE),
+    "BH-B7-last-daily-OB-guard_fresh_break": dict(b7_mode="mt_close", b7_fresh_break=True, wk_high_in_gate=True, flip_triggers=("ob_mt", "wk_dc"), **BH1_BASE),
+    "BH-B7-last-daily-OB-guard_mt_close": dict(b7_mode="mt_close", wk_high_in_gate=True, flip_triggers=("ob_mt", "wk_dc"), **BH1_BASE),
+    "BH-B7-last-daily-OB-guard_mt_trade": dict(b7_mode="mt_trade", wk_high_in_gate=True, flip_triggers=("ob_mt", "wk_dc"), **BH1_BASE),
+    "BH-B7-last-daily-OB-guard_ob_close": dict(b7_mode="ob_close", wk_high_in_gate=True, flip_triggers=("ob_mt", "wk_dc"), **BH1_BASE),
+    "BH-A8-60m-BISI-loss-draw": dict(bisi60_draw=True, **BH1_BASE),
+    "BH-B17-neutral-lean": dict(neutral_lean=True, lean_n=2, lean_tol_pts=5.0, **BH1_BASE),
+    "BH-weekly-BISI-CE-and-full-close_close": dict(htf_bias="flip", flip_triggers=("ob_mt", "wk_dc", "wk_bisi"), ob_entry="post_mss", htf_resist_cap=False),
+    "BH-weekly-BISI-CE-and-full-close_ce_neutral": dict(htf_bias="flip", flip_triggers=("ob_mt", "wk_dc", "wk_bisi"), wk_bisi_ce_neutral=True, ob_entry="post_mss", htf_resist_cap=False),
+    "BH-B8-draw-flip-via-inversion_literal": dict(htf_bias="flip", flip_triggers=("ob_mt", "wk_dc", "inv3_lit"), ob_entry="post_mss", htf_resist_cap=False),
+    "BH-B8-draw-flip-via-inversion": dict(htf_bias="flip", flip_triggers=("ob_mt", "wk_dc", "inv3"), ob_entry="post_mss", htf_resist_cap=False),
+    "BH-B1-imbalance-ceiling-ladder": dict(ceiling_ladder=True, vi_arrays=True, **BH1_BASE),
+    "BH-A11-BPR-lean": dict(bpr_lean=True, htf_bias="flip", ob_entry="post_mss", htf_resist_cap=False),
+    "BH-B14-NWOG-flip-edge_current_high": dict(nwog_bias="filter", nwog_flip_edge="high", nwog_ref="current", nwog_bias_basis="close", htf_bias="nwog", ob_entry="post_mss", htf_resist_cap=False),
+    "BH-B14-NWOG-flip-edge_previous_low": dict(nwog_bias="filter", nwog_flip_edge="low", nwog_ref="previous", nwog_bias_basis="px", htf_bias="nwog", ob_entry="post_mss", htf_resist_cap=False),
+    "BH-B14-NWOG-flip-edge_current_low_close": dict(nwog_bias="filter", nwog_flip_edge="low", nwog_ref="current", nwog_bias_basis="close", htf_bias="nwog", ob_entry="post_mss", htf_resist_cap=False),
+    "BH-B14-protective-gap-and-low": dict(raid_gap_guard=True, **BH1_BASE),
+    "BH-B8-pre-stated-invalidation-price_array": dict(inval_src="array", **BH1_BASE),
+    "BH-B8-pre-stated-invalidation-price_manual": dict(inval_src="manual", **BH1_BASE),
+    "BH-B9-HTF-OB-low-trade-through": dict(htf_bias="flip", flip_triggers=("ob_mt", "wk_dc", "ob_low_touch"), objective_neutral="week", ob_entry="post_mss", htf_resist_cap=False),
+    "BH-B5-bellwether_15": dict(bellwether_tf=15, **BH1_BASE),
+    "BH-B5-bellwether_60": dict(bellwether_tf=60, **BH1_BASE),
+    "BH-B15-gap-down-ORG-no-shorts": dict(org_gap_filter=True, htf_bias="flip", ob_entry="post_mss", htf_resist_cap=False),
+    "BH-B15-ORG-tell-details": dict(org_tell_seq=True, org_attempt_frac=0.25, org_tell_skip_min=3, org_tell_end=600, ob_entry="post_mss", htf_resist_cap=False),
+    "BH-B15-ORG-consolidation-case": dict(org_consol_case=True, drange_scalp=True, objective_met_stop="off", **BH1_BASE),
+    "BH-B19-DXY-soft-filter-for-indices_tag": dict(dxy_filter="tag", ob_entry="post_mss", htf_resist_cap=False),
+    "BH-B19-DXY-soft-filter-for-indices_soft": dict(dxy_filter="soft", dxy_soft_risk=0.5, ob_entry="post_mss", htf_resist_cap=False),
+    "BH-B19-DXY-soft-filter-for-indices_hard": dict(dxy_filter="hard", ob_entry="post_mss", htf_resist_cap=False),
+    "BH-failed-sweeps-low-in": dict(low_in_relock=True, low_in_min_highs=3, low_in_ratio=2.0, ob_entry="post_mss", htf_resist_cap=False),
+    "BH-B17-REL-REH-both-intact": dict(fifty_rel=True, ob_entry="post_mss", htf_resist_cap=False),
+    "BH-B6-intraday-iof_15": dict(iof_tf=15, ob_entry="post_mss", htf_resist_cap=False),
+    "BH-B6-intraday-iof_60": dict(iof_tf=60, ob_entry="post_mss", htf_resist_cap=False),
+    "BH-B3-counter-bias-modes": dict(allow_counter_trend=True, **BH1_BASE),
+    "BH-B2-draw-by-proximity_tb": dict(draw_order="nearest_tb", ob_entry="post_mss", htf_resist_cap=False),
+    "BH-B2-draw-by-proximity_inefficiency_first": dict(draw_order="inefficiency_first", htf_bias="draw", ob_entry="post_mss", htf_resist_cap=False),
+    "BH-B2-wick-CE-draw": dict(wick_ce_draw=True, htf_bias="ordered", draw_lock_pick="ordered", ob_entry="post_mss", htf_resist_cap=False),
+    "BH-B2-two-HTF-FVGs-farther": dict(stack_far=True, htf_bias="ordered", draw_lock_pick="ordered", ob_entry="post_mss", htf_resist_cap=False),
+    "BH-no-HTF-top-picking": dict(no_htf_top_pick=True, htf_bias="flip", objective_neutral="week", turtle_soup="external", ob_entry="post_mss", htf_resist_cap=False),
+    "BH-B4-HTF-bias-minimum-criteria": dict(min_criteria=True, **BH1_BASE),
+    "BH-B13-weekly-PO3": dict(wk_po3=True, weekly_open="either", **BH1_BASE),
+    "BH-consolidation-takes-run-high": dict(run_extreme_lean=True, **BH1_BASE),
+    "BH-PWH-run-giveback-weekly-gap": dict(pwh_giveback_draw=True, giveback_frac=0.5, **BH1_BASE),
+    "BH-A5-HTF-FVG-own-timeframe": dict(htf_monthly=True, htf_bias="combo", htf_targets=("15m", "1h", "4h", "D", "W", "M"), ob_entry="post_mss", htf_resist_cap=False),
+    "BH-weekly-rejection-block-range-proof": dict(htf_bias="flip", flip_triggers=("ob_mt", "wk_dc", "wk_rb"), ob_entry="post_mss", htf_resist_cap=False),
+    "BH-B8-1h-BISI-CE-hold_trade": dict(bisi60_hold="trade", **BH1_BASE),
+    "BH-B8-1h-BISI-CE-hold_close": dict(bisi60_hold="close", **BH1_BASE),
+    "BH-B8-daily-breaker-bias": dict(htf_bias="flip", flip_triggers=("ob_mt", "wk_dc", "d_breaker"), ob_entry="post_mss", htf_resist_cap=False),
+    "B8-weekly-ith-both-indices-close": dict(htf_bias="flip", wk_dc_joint=True, ob_entry="post_mss", htf_resist_cap=False),
+    "B9-retrace-above-swing-low": dict(htf_bias="flip", b9_persist=True, ob_entry="post_mss", htf_resist_cap=False),
+}
+DECISIONS.update(_BH1_DECISIONS)
+
+
+# --- Caption-gap pass, package bias_htf#2/7 (digests/rulebook_gaps/bias_htf_intermarket.md; bh2.py / bh2e.py): one variant per switch (name prefix = the gap id). The lock stays on (draw_lock "session"); the bias
+# reading is named where the switch needs it (the htf_bias columns: "combo" the default reading, "flip" the stateful flip column). ----------------------------------------------------------------------
+BH2_BASE = dict(ob_entry="post_mss", htf_resist_cap=False, htf_bias="combo")
+BH2_FLIP = dict(ob_entry="post_mss", htf_resist_cap=False, htf_bias="flip")
+_BH2_DECISIONS = {
+    "B17-neutral-htf-monday-close": dict(bias_neutral="scalp_week", scalp_week_risk=0.5, **BH2_BASE),
+    "B22-quarterly-shift": dict(qshift_bias=True, q_obj_lean=True, q_obj_days=84, **BH2_BASE),
+    "B22-timing-tool": dict(q_days_tag=True, q_window_gate=True, q_window_lo=40, q_window_hi=60, q_window_size=1.5, dsmt_bias=True, dsmt_days=18, **BH2_BASE),
+    "B6-weekly-iof": dict(iof_weekly_weight=True, iof_w_risk=0.5, iof_w_weeks=10, **BH2_BASE),
+    "NEW-daily-sibi-bias-gate": dict(sibi_gate=True, **BH2_BASE),
+    "A23-intraday-close-line-in-sand_60m": dict(wick_ce_60m=True, **BH2_BASE),
+    "A23-intraday-close-line-in-sand_15m": dict(wick_ce_60m=True, sibi15_ce_cancel=True, **BH2_BASE),
+    "B3-reversal-after-target": dict(allow_reversal_after_target=True, no_trade_after_win=True, **BH2_BASE),
+    "B17-unreached-draw-soft-bias": dict(soft_carry=True, soft_carry_risk=0.5, **BH2_FLIP),
+    "B17-inside-daily-range-no-trade": dict(inside_bisi_release=True, release_pts=1.0, sloppy_tests=("inside_bisi",), **BH2_BASE),
+    "NEW-speed-into-weekly-draw": dict(fast_draw_extend=True, fast_draw_mult=1.5, objective_neutral="week", **BH2_BASE),
+    "NEW-rates-dxy-fx-direction": dict(dxy_needs_rates=True, dxy_filter="soft", **BH2_BASE),
+    "B8-three-pd-array-abort_neutral": dict(pd3_result="neutral", pd3_disp_adr=1.5, flip_triggers=("ob_mt", "wk_dc", "flip_pd3"), **BH2_FLIP),
+    "B8-three-pd-array-abort_caution": dict(pd3_result="neutral", pd3_first_caution=True, flip_triggers=("ob_mt", "wk_dc", "flip_pd3"), **BH2_FLIP),
+    "B8-weekly-wick-quadrant-gate": dict(wk_q75_confirm=True, **BH2_FLIP),
+    "N8-consolidation-breakout-direction_first_expansion": dict(consol_dir="first_expansion", consol_chase_frac=0.25, **BH2_BASE),
+    "N8-consolidation-breakout-direction_prior_strongest": dict(consol_dir="prior_strongest", **BH2_BASE),
+    "B17-after-draw-retrace-or-reverse": dict(htf_after_draw="reverse", objective_neutral="both", **BH2_BASE),
+    "A21-two-level-discount": dict(pd_two_level=True, **BH2_BASE),
+    "B3-range-trading-without-bias": dict(range_no_bias=True, range_no_bias_pct=0.62, ob_entry="post_mss", htf_resist_cap=False),
+    "B3-eq-recent-structure-break": dict(eq_tiebreak=True, eq_tie_frac=0.10, **BH2_BASE),
+    # tier_stl_mode / tug_required default choice (review Q260, 2026-11-01): the same switches on the default bias reading (BH2_BASE's htf_bias="combo" leaves ~12 trades in 2019-22, too few to bind the gate)
+    "TT-gate_last2": dict(tier_regime_gate=True),
+    "TT-gate_two_of_four": dict(tier_regime_gate=True, tier_stl_mode="two_of_four"),
+    "TT-tug_spec_last2": dict(tier_regime_gate=True, tug_required=True),
+    "TT-tug_post_raid_last2": dict(tier_regime_gate=True, tug_required=True, tug_mode="post_raid"),
+    "TT-tug_spec_two_of_four": dict(tier_regime_gate=True, tug_required=True, tier_stl_mode="two_of_four"),
+    "TT-tug_post_raid_two_of_four": dict(tier_regime_gate=True, tug_required=True, tier_stl_mode="two_of_four", tug_mode="post_raid"),
+    # coverage gap 3b / 3c / 3d (coverage_build_2026-10-31.md): study variants - one per switch, old values via COVERAGE_OLD
+    "CG3b-ndog_min0": dict(ndog_min_pts=0.0),
+    "CG3b-ndog_16h": dict(ndog_life="16h"),
+    "CG3b-ndog_5d": dict(ndog_life="5d"),
+    "CG3b-ndog_ce_filter": dict(ndog_ce_filter=True),
+    "CG3c-sick_sister_old": dict(sick_sister=True, sick_count_at=570, sick_refs="built", sick_consol_only=False),
+    "CG3c-sick_sister_new": dict(sick_sister=True),
+    "CG3c-sick_sister_new_nwog_regime": dict(sick_sister=True, nwog_regime="tag"),            # the table column nwog_regime exists only with this on: the converging-NWOG half of the gate
+    "CG3c-sick_sister_new_anyday": dict(sick_sister=True, sick_consol_only=False),
+    "CG3d-smt_partial_a": dict(smt_partial="a"),
+    "CG3d-smt_partial_b": dict(smt_partial="b"),
+    "CG3d-smt_partial_both": dict(smt_partial="both"),
+    "CG3d-smt_partial_a_half": dict(smt_partial="a", smt_partial_a_frac=0.5),
+    # coverage gap 2 / 3a (coverage_build_2026-10-31.md; dxy_intraday_spec_2026-10-31.md items 12-16): study variants - judge on 2019-2022, check 2023-2026 (the DX 1h series covers 2026)
+    "CG2-sym_gate_tag": dict(sym_gate="tag"),
+    "CG2-sym_gate_hold": dict(sym_gate="hold"),
+    "CG2-sym_gate_scalp": dict(sym_gate="scalp"),
+    "CG2-sym_gate_skip": dict(sym_gate="skip"),
+    "CG2-sym_gate_scalp_5m": dict(sym_gate="scalp", sym_tf=5),
+    "CG2-sym_gate_scalp_indices_only": dict(sym_gate="scalp", sym_dxy="off"),
+    "CG2-sym_crack_block_reversal": dict(sym_crack_block_reversal=True),
+    "CG3a-dxy_ts_raid_tag": dict(dxy_ts_raid="tag"),
+    "CG3a-dxy_ts_raid_filter": dict(dxy_ts_raid="filter"),
+    "CG3a-dxy_daily_mt_tag": dict(dxy_daily_mt="tag"),
+    "CG3a-dxy_daily_mt_scalp": dict(dxy_daily_mt="scalp"),
+    "CG3a-dxy_daily_mt_skip": dict(dxy_daily_mt="skip"),
+    "CG3a-dxy_week_done": dict(week_done_on_draw="skip", week_done_levels=("dxy_pwh", "dxy_pwl", "dxy_obj")),
+    "CG3a-dxy_end_day_block": dict(dxy_end_day="block"),
+    "CG3a-dxy_end_day_block_day": dict(dxy_end_day="block_day"),
+    # DXY intraday rules (dxy_intraday_spec_2026-10-31.md items 1-11): need the 1-minute spot file (2019-2025); judge on 2019-2022, check 2023-2025
+    "DXY1-states_tag": dict(dxy_states="tag"),
+    "DXY1-states_filter": dict(dxy_states="filter"),
+    "DXY1-states_soft": dict(dxy_states="soft"),
+    "DXY2-pool_run_cap": dict(dxy_pool_run="cap"),
+    "DXY3-smt_qualify": dict(dxy_smt="qualify"),
+    "DXY3-smt_need": dict(dxy_smt="need"),
+    "DXY4-session_gate_filter": dict(dxy_session_gate="filter"),
+    "DXY5-eq_gate_block": dict(dxy_eq_gate="block"),
+    "DXY5-eq_gate_block_0930": dict(dxy_eq_gate="block", dxy_range_from="0930"),
+    "DXY6-range_trigger_gate": dict(dxy_range_trigger="gate"),
+    "DXY6-range_trigger_break_only": dict(dxy_range_trigger="break_only"),
+    "DXY7-intrade_bank": dict(dxy_intrade="bank"),
+    "DXY8-unicorn_qualify": dict(dxy_unicorn="qualify"),
+    "DXY8-unicorn_need": dict(dxy_unicorn="need"),
+    "DXY9-target_partial": dict(dxy_target_partial="partial"),
+    "DXY10-nonconf_after_partial": dict(dxy_nonconf_exit="after_partial"),
+    "DXY10-nonconf_any": dict(dxy_nonconf_exit="any"),
+    "DXY10-staged_D3": dict(dxy_intrade="bank", dxy_nonconf_exit="after_partial"),
+    "DXY11-sym_swing_dxy": dict(sym_swing_ts=True, sym_swing_dxy=True),
+    "BH2-base": dict(**BH2_BASE),                       # the common base of the bias_htf#2/7 variants, no rule on (comparison baseline)
+    "B6-hrlr-lrlr-structure-regime": dict(tier_regime_gate=True, **BH2_BASE),
+    "B6-hrlr-lrlr-structure-regime_two_of_four": dict(tier_regime_gate=True, tier_stl_mode="two_of_four", **BH2_BASE),
+    "B6-consolidation-raid-profile": dict(raid_profile_bias=True, raid_profile_n=2, **BH2_BASE),
+    "B5-monthly-first-hierarchy_M": dict(htf_bias_tf="M", htf_rank_tf=True, **BH2_BASE),
+    "B5-monthly-first-hierarchy_W": dict(htf_bias_tf="W", **BH2_BASE),
+    "B5-monthly-first-hierarchy_pools": dict(htf_bias_tf="M", htf_bias_pools=True, **BH2_BASE),
+    "B17-hold-bias-most-recent-htf-setup": dict(flip_terminus=True, flip_max_days=126, bias_neutral="both", **BH2_FLIP),
+    "B18-htf-daily-smt": dict(dsmt_bias=True, dsmt_days=18, **BH2_BASE),
+    "B19-bond-stock-dxy-sign": dict(im_regime_tag=True, **BH2_BASE),
+    "E4-daily-one-way-delivery-rebalance": dict(oneway_n=4, **BH2_BASE),
+    "X3-iof-60day-framing-raids": dict(raid_side_gate=True, raid_ratio=2.0, **BH2_BASE),
+    "X3-b22-shift-trigger-quarter-bias": dict(qshift_bias=True, **BH2_BASE),
+    "X3-b21-draw-side-and-flip": dict(ipda_draw_side=True, ipda_next=True, **BH2_BASE),
+    "X3-b22-shift-form-strong-trend": dict(qshift_bias=True, qshift_strong_consol=True, qshift_strong_pct=0.10, **BH2_BASE),
+    "X3-shift-due-six-months": dict(shift_due_tag=True, **BH2_BASE),
+    "X3-b6-tug-of-war-new-ground": dict(tier_regime_gate=True, tug_required=True, **BH2_BASE),
+    "X3-b6-tug-of-war-new-ground_post_raid": dict(tier_regime_gate=True, tug_required=True, tug_mode="post_raid", **BH2_BASE),
+    "X3-b6-tug-of-war-new-ground_two_of_four": dict(tier_regime_gate=True, tug_required=True, tier_stl_mode="two_of_four", **BH2_BASE),
+    "X3-b6-tug-of-war-new-ground_two_of_four_post_raid": dict(tier_regime_gate=True, tug_required=True, tier_stl_mode="two_of_four", tug_mode="post_raid", **BH2_BASE),
+    "X3-one-sided-delivery-first-clue": dict(first_clue_neutral=True, **BH2_FLIP),
+    "X3-60day-low-deep-discount-bounce": dict(ipda_extreme_pause=True, **BH2_BASE),
+    "B19-four-asset-risk-map": dict(decoupled_scalp=True, **BH2_BASE),
+    "B20-oi-own-market-only": dict(oi_tag="tag", **BH2_BASE),
+}
+DECISIONS.update(_BH2_DECISIONS)
+
+
+# --- Caption-gap pass, package bias_htf#3/7 (digests/rulebook_gaps/bias_htf_intermarket.md items 147 .. 227, day_selection_news_calendar.md item 45; cot.py / bh3.py / bh3e.py): one variant per switch (name prefix = the gap id).
+# The lock stays on (draw_lock "session"); the bias reading is named where the switch needs it. -------------------------------------------------------------------------------------------------------------
+BH3_BASE = dict(ob_entry="post_mss", htf_resist_cap=False, htf_bias="combo")
+BH3_FLIP = dict(ob_entry="post_mss", htf_resist_cap=False, htf_bias="flip")
+
+
+def _v3(base, **kw):
+    return {**base, **kw}
+
+
+_BH3_DECISIONS = {
+    "B20-cot-zero-line-vs-hedging": dict(cot_two_states=True, cot_gate="hedge_iof", **BH3_BASE),
+    "B20-cot-data-spec": dict(cot_tag="tag", cot_two_states=True, **BH3_BASE),
+    "X3-notes-dollar-regime": dict(tandem_scalp=True, notes_dxy_tag=True, **BH3_BASE),
+    "X3-seasonal-quarterly-qualifier": dict(season_windows="tag", season_qualified=True, dsmt_bias=True, **BH3_BASE),
+    "X3-full-confluence-stack": dict(stack_tag=True, stack_min=3, season_windows="tag", **BH3_FLIP),
+    "X3-swing-two-group-trending-gate": dict(swing_gate_runners=True, trend_slope_min=0.5, **BH3_BASE),
+    "X3-bonds-lead-stocks": dict(bond_lt_tag=True, **BH3_BASE),
+    "B20-williams-r_daily": dict(wpr_daily_tag=True, **BH3_BASE),
+    "B20-williams-r_weekly_20": dict(wpr_tag="tag", wpr_len=20, **BH3_BASE),
+    "X3-swing-checklist-pipeline": dict(hallmarks_tag=True, **BH3_BASE),
+    "X3-htf-market-profile": dict(profile_gate=True, **BH3_BASE),
+    "X3-b10-tf-test": _v3(BH3_BASE, htf_bias="mwd", mwd_tf_test=True),
+    "X3-b10-cancel-condition": _v3(BH3_BASE, htf_bias="mwd", mwd_cancel_case=True),
+    "X3-b10-case-c-to-b-upgrade": _v3(BH3_BASE, htf_bias="mwd", mwd_upgrade=True, mwd_levels_entries=True),
+    "B17-no-active-array": dict(retire_arrays=True, no_draw=True, skip_no_draw=True, **BH3_BASE),
+    "B9-ltf-arrays-break-in-succession": dict(pause_on_hold=True, **BH3_FLIP),
+    "B5-monthly-weekly-range-bookkeeping": dict(mw_bookkeeping=True, **BH3_BASE),
+    "B8-tuesday-failure-swing-flip": dict(flip_triggers=("ob_mt", "wk_dc", "tue_fail"), **BH3_FLIP),
+    "A21-trend-vs-consolidation-first": _v3(BH3_BASE, htf_bias="pd", day_pd="20d", pd_day_range=60, pd_body_multiday=True, pd60_only_consol=True, consol_ratio=0.25),
+    "B13-weekly-bias-from-daily-arrays": _v3(BH3_BASE, htf_bias="week_pre"),
+    "B5-htf-arrays-respected-and-in-play": dict(in_play_gate=True, in_play_days=3, **BH3_BASE),
+    "B6-iof-checklist-extended": _v3(BH3_BASE, htf_bias="iof", iof_mode="score"),
+    "B5-daily-and-4h-bias_both": dict(bias_dh="both", **BH3_BASE),
+    "B5-daily-and-4h-bias_either": dict(bias_dh="either", **BH3_BASE),
+    "B5-daily-and-4h-bias_tag": dict(bias_dh="tag", **BH3_BASE),
+    "N9-ny-continues-london": dict(ny_continue_london=True, **BH3_BASE),
+    "A21-discount-not-buy-signal": _v3(BH3_BASE, htf_bias="pd", pd_needs_iof=True),
+    "B3-countertrend-from-range-extreme": dict(counter_range_extreme=True, **BH3_BASE),
+    "B6-bullish-iof-at-premium-wait": dict(iof_premium_wait=True, **BH3_BASE),
+    "B23-fall-seasonal-low-setup": dict(fall_low_bias=True, season_windows="tag", **BH3_BASE),
+    "B23-market-poised-first": dict(season_poised=True, season_windows="tag", season_gate=True, **BH3_BASE),
+    "MB-monthly-bias-routine": dict(mo_bias_gate=True, q_dir_tag=True, season_windows="tag", dsmt_bias=True, **BH3_BASE),
+    "B22-quarterly-shift-direction": dict(q_dir_tag=True, q_obj_lean=True, **BH3_BASE),
+    "WB-weekly-checklist-order": _v3(BH3_BASE, htf_bias="week_check", dsmt_bias=True),
+    "B10-weekly-structure-control": dict(wk_struct_weight=True, mo_bias_gate=True, **BH3_BASE),
+    "B6-daily-iof-htf-relative": dict(iof_sponsor_gate="skip", **BH3_FLIP),
+    "B6-daily-iof-htf-relative_tag": dict(iof_sponsor_gate="tag", **BH3_FLIP),
+    "B5-daily-checklist-fallback": _v3(BH3_BASE, htf_bias="wd_check", dsmt_bias=True),
+    "B17-chop-revert-middle": dict(chop_lean=True, chop_target_baseline=True, sloppy_tests=("chop",), sloppy_mode="scalp", **BH3_BASE),
+}
+DECISIONS.update(_BH3_DECISIONS)
+
+
+# --- Caption-gap pass, package bias_htf#4/7 (day_selection_news_calendar.md items 46, 51, 74, 75; definitions_pd_arrays_structure.md items 27 .. 185; bh4.py / bh4e.py): one variant per switch (name prefix = the gap id).
+# The lock stays on (draw_lock "session"); the htf bias is 'combo' (the table's react / P/D reading) so a neutral-bias fallback or a gate has something to act on. ----------------------------------------------------
+BH4_BASE = dict(ob_entry="post_mss", htf_resist_cap=False, htf_bias="combo", bias_neutral="both")
+
+_BH4_DECISIONS = {
+    "B17-range-day-sit-out-am": dict(range_day_mode="pm_only", pm_carry_draw=True, **BH4_BASE),
+    "B17-range-day-sit-out-am_scalp": dict(range_day_mode="scalp", **BH4_BASE),
+    "N8-middle-of-range": dict(ipda_mid_skip=True, **BH4_BASE),
+    "DS2-buy-day-checklist": dict(htf_checklist=True, **BH4_BASE),
+    "new-perspective-cadence": dict(bias_cadence="weekly", **BH4_BASE),
+    "new-perspective-cadence_midweek": dict(bias_cadence="weekly_midweek", **BH4_BASE),
+    "A5-ltf-fvgs-inside-daily-bisi": dict(dbisi_lower_half=True, **BH4_BASE),
+    "A21-htf-fvg-upper-half-and-discount": dict(dbisi_upper_and_discount=True, **BH4_BASE),
+    "A5-pd-array-lookback-priority": dict(array_age_tiers=True, **BH4_BASE),
+    "A8-ce-line-bearish-read": dict(ce_line_bias=True, **BH4_BASE),
+    "A8-ifvg-bias-without-retest": dict(ifvg_bias=True, **BH4_BASE),
+    "A8-ifvg-bias-without-retest_edge_add": dict(ifvg_bias=True, ifvg_edge_add=True, **BH4_BASE),
+    "A21-salient-dealing-ranges": dict(salient_pd=(60,), **BH4_BASE),
+    "A21-salient-dealing-ranges_all": dict(salient_pd=(15, 60, 240, 1440), **BH4_BASE),
+    "A5-A10-htf-lifetime": dict(htf_lifetime_wm=0, **BH4_BASE),
+    "A11-trapped-trader-bpr": dict(trapped_bpr_bias=True, bpr_max_gap_bars=8, **BH4_BASE),
+    "A4-event-wick-ignore": dict(event_wick_ignore=True, event_wick_mult=2.0, **BH4_BASE),
+    "A15-htf-ob-as-mitigation": dict(htf_ob_mitigation=True, htf_monthly_arrays=True, **BH4_BASE),
+    "A12-sponsorship-origin-ob": dict(origin_ob=True, **BH4_BASE),
+    "new-monthly-dealing-range": dict(monthly_range=True, **BH4_BASE),
+    "A12-bearish-activation": dict(monthly_flow_gate=True, **BH4_BASE),
+    "A12-stepping-ob": dict(ob_ladder=True, ob_ladder_px="open", **{**BH4_BASE, "htf_bias": "mwd"}),
+    "A12-stepping-ob_high": dict(ob_ladder=True, ob_ladder_px="high", **{**BH4_BASE, "htf_bias": "mwd"}),
+    "new-buy-program": dict(program_tag=True, program_days=3, **BH4_BASE),
+    "A22-matrix-range-tf": dict(matrix_tfs=("M", "W", "D"), **BH4_BASE),
+    "A21-60day-body-range": dict(htf_bias="pd", day_pd="20d", pd_day_range=60, pd_body_multiday=True, ob_entry="post_mss", htf_resist_cap=False, bias_neutral="both"),
+    "A21-htf-range-anchored-at-arrays": dict(htf_range_arrays=True, **BH4_BASE),
+    "A21-swing-no-new-longs-80-90": dict(swing_extreme_block=True, **BH4_BASE),
+    "A21-swing-discount-exception": dict(swing_ignore_eq=True, htf_range_arrays=True, **BH4_BASE),
+    "A21-quadrant-grid": dict(pd_grid=True, pd_grid_days=60, **BH4_BASE),
+    "new-pd-array-at-quadrant-level": dict(grade_confluence=True, **BH4_BASE),
+    "A21-range-position-needs-array": dict(pd_need_array=True, pd_grid=True, **BH4_BASE),
+    "A21-range-excursion-tolerance": dict(pd_range_break="two_close", pd_grid=True, **BH4_BASE),
+    "new-monthly-failed-consolidation-break": dict(failed_consol_break=True, **BH4_BASE),
+    "A21-nested-ranges": dict(nested_pd_bias=True, **BH4_BASE),
+    "A21-htf-eq-not-violated": dict(htf_eq_invalid=True, htf_range_arrays=True, **BH4_BASE),
+    "A12-htf-ob-trade-through-to-mt": dict(htf_ob_to_mt=True, htf_monthly_arrays=True, **BH4_BASE),
+    "new-layered-orders-before-level": dict(htf_reach_tol_pts=3.0, **BH4_BASE),
+    "B5-htf-lookback-9-18-months": dict(htf_history_months=18, **BH4_BASE),
+    "A13-daily-breaker-regime": dict(breaker_regime=True, **BH4_BASE),
+}
+DECISIONS.update(_BH4_DECISIONS)
+
+
+# --- Caption-gap pass, package bias_htf#5/7 (definitions_pd_arrays_structure.md items 191, 192, 193, 199, 201, 204; levels_liquidity_targets.md items 22, 23, 29, 30, 35, 38, 55, 58, 59, 69, 75, 78, 80, 93, 102,
+# 103, 115, 133, 135, 136, 138, 142, 143, 147, 149, 164, 176, 179, 180; bh5.py / bh5e.py): one variant per switch (name prefix = the gap id). The htf bias is 'combo' (the table's react / P/D reading) so a want
+# override or fallback has something to act on; the lock stays on. ----------------------------------------------------------------------------------------------------------------------------------------
+BH5_BASE = dict(ob_entry="post_mss", htf_resist_cap=False, htf_bias="combo", bias_neutral="both")
+BH5_IOF = {**BH5_BASE, "htf_bias": "combo2"}
+
+_BH5_DECISIONS = {
+    "A5-htf-fvg-last-upclose-anchor": dict(dfvg_upclose_anchor=True, **BH5_BASE),
+    "A12-4h-ob-mt-invalidation-flip": dict(h4_ob_flip=True, **BH5_IOF),
+    "B6-broken-highs-follow-through": dict(iof_follow=True, iof_follow_days=5, **BH5_IOF),
+    "M17-swing-trade-definition": dict(swing_min_days=10, **BH5_BASE),
+    "new-monthly-structure-control": dict(monthly_ctrl=True, **BH5_BASE),
+    "new-monthly-structure-control-smt": dict(monthly_ctrl=True, monthly_ctrl_smt=True, **BH5_BASE),
+    "new-mega-trade-definition": dict(mega_min_days=126, **BH5_BASE),
+    "L5-friday-close-location-fill": dict(nwog_fill_rule=True, nwog_eq_band=0.10, **BH5_BASE),
+    "L5-below-nwog-low": dict(nwog_below_return=True, **BH5_BASE),
+    "L5-nwog-not-standalone": dict(nwog_draw_confl=True, confl_pts=2.0, **BH5_BASE),
+    "L7-breakaway-test": dict(org_with_bias=True, org_draw="draw", **BH5_BASE),
+    "L7-org-fill-delayed-pm": dict(org_pm_draw=True, prev_am_pool=True, **BH5_BASE),
+    "L13-old-high-to-daily-ce-projection": dict(dce_proj_study=True, **BH5_BASE),
+    "L14-consolidation-alternation": dict(range_alternate=True, range_block_probed=3, sloppy_tests=("chop",), **BH5_BASE),
+    "L14-conditional-pm-draw-up": dict(pm_flip_draw=True, pm_flip_adr=0.25, pm_flip_days=5, **BH5_BASE),
+    "new-range-edge-break-retest": dict(pm_range_break=True, **BH5_BASE),
+    "B2-stacked-unrun-highs": dict(stack_draw=True, stack_n=3, **BH5_BASE),
+    "B2-buy-program-eq-draw": dict(program_gate=True, **BH5_BASE),
+    "new-gap-theory": dict(gap_theory_bias=True, **BH5_BASE),
+    "L14-consolidation-above-ssl": dict(wk_ssl_draw=True, **BH5_BASE),
+    "L14-weekly-two-sided-map": dict(wk_two_draw=True, **BH5_BASE),
+    "B7-spike-floor-1h-ob-fvg": dict(b7_spike_floor=True, **BH5_BASE),
+    "new-shift-origin-pool": dict(shift_origin_pool=True, **BH5_BASE),
+    "L14-target-timeframe": dict(target_tf="one_lower", **BH5_BASE),
+    "L14-target-timeframe_same": dict(target_tf="same", **BH5_BASE),
+    "new-weekly-market-price-friday-close": dict(wk_ref_friday=True, **BH5_BASE),
+    "B7-fast-week-htf-reversal-level": dict(fast_week_rev=True, fast_week_adr=1.5, **BH5_BASE),
+    "B1-eq-consolidation-breakout": dict(eq_breakout_draw=True, **BH5_BASE),
+    "B23-seasonal-entry-arrays": dict(seasonal_tag=True, **BH5_BASE),
+    "LLT3-weekly-dealing-range": dict(wk_range=True, **BH5_BASE),
+    "LLT3-daily-draw-multiday": dict(d_draw_carry=True, **BH5_BASE),
+    "LLT3-pdh-raid-after-multiday-run": dict(pdh_raid_rev=True, raid_run_days=3, **BH5_BASE),
+    "LLT3-or-forms-day-extreme": dict(or60_bias=True, **BH5_BASE),
+    "LLT3-stock-low-resistance-distance": dict(stock_old_high_max_pct=0.10, **BH5_BASE),
+    "LLT3-dealing-range-rollover": dict(range_rollover=True, day_pd="20d", **BH5_BASE),
+    "LLT3-weekly-open-pd-array": dict(weekly_open="either", weekly_open_array=True, **BH5_BASE),
+}
+DECISIONS.update(_BH5_DECISIONS)
+
+
+# --- Caption-gap pass, package bias_htf#6/7 (management_partials_trailing_exits.md items 97, 133, 134 and models_setups_entries.md items 129, 133; bh6.py / bh6e.py): one variant per switch (name prefix = the
+# gap id). The study-only items (13, 15, 31-33, 135-142 and 96, 100, 155-162, 164-170) are the research functions below (bh6s.py / bh6t.py), not Params switches. ------------------------------------------
+BH6_BASE = dict(ob_entry="post_mss", htf_resist_cap=False, htf_bias="combo", bias_neutral="both")
+
+_BH6_DECISIONS = {
+    "X8-061-continuation-after-both-pools": dict(both_pools_gate=True, bp_leg_days=2, **BH6_BASE),
+    "new-live-vs-analysis-mismatch": dict(scenario_check=True, **BH6_BASE),
+    "new-live-vs-analysis-mismatch-flip": dict(scenario_check=True, scenario_flip=True, **BH6_BASE),
+    "new-weekly-idea-persistence": dict(weekly_persist=True, **{**BH6_BASE, "htf_bias": "wk"}),
+    "new-seven-factor-context": dict(factor_tag=True, **BH6_BASE),
+    "new-htf-regime-trigger-and-entry": dict(**{**BH6_BASE, "htf_bias": "mob"}),
+}
+DECISIONS.update(_BH6_DECISIONS)
+
+
+def swing_mgmt_study(df_daily, entries, mode="be_t1", trail="none", ladder=None, readd=False, confirm4h=False, max_hold_days=None, df_4h=None, **cfg):
+    """X4-be-by-timeframe / X4-swing-stop-thirds-partial-quarter / X5-swing-final-exit-4h-trail / X5-swing-eq-stop-runs / new-position-40-20-day-trail / new-htf-partial-and-readd /
+    new-position-hold-horizon / M17-swing-horizon / B6-swing-in-trade-confirmation / X3-swing-htf-array-scaleout / X1-swing-opposing-ob-ladder (research, bh6s.swing_mgmt_study): replays daily swing /
+    position entries with pluggable management; one row per trade. See bh6s.swing_mgmt_study for the modes."""
+    from . import bh6s
+    return bh6s.swing_mgmt_study(df_daily, entries, mode, trail, ladder, readd, confirm4h, max_hold_days, df_4h, **cfg)
+
+
+def daily_limit_model(df_daily, weekly_arrays, bias=None, quick_bars=2, tick=0.0, side=1):
+    """M17-daily-limit-repeat-to-weekly (cc05_017 ~00:09:16), research: a limit at each down-close daily candle's close until the weekly array is touched. See bh6s.daily_limit_model."""
+    from . import bh6s
+    return bh6s.daily_limit_model(df_daily, weekly_arrays, bias, quick_bars, tick, side)
+
+
+def weekly_template_study(df_daily, signals):
+    """T11-weekly-template-hold (cc07_003 ~00:13:14), research: Tuesday / Wednesday entries held to the weekly target or Friday's close vs the same-day flatten. See bh6s.weekly_template_study."""
+    from . import bh6s
+    return bh6s.weekly_template_study(df_daily, signals)
+
+
+def opening_price_model(df, bias, draw=None, ref_min=0, tick=0.0):
+    """new-opening-price-position-model (095 ~00:15:42), research: the buy stop at the midnight open after a trade below it. See bh6t.opening_price_model."""
+    from . import bh6t
+    return bh6t.opening_price_model(df, bias, draw, ref_min, tick)
+
+
+def daily_fvg_sellstop(df_daily, bias, tbl=None, **kw):
+    """M17-daily-swing-sellstop-midnight (098 ~00:22:11), research: the sell stop at the open after the prior day traded up into a daily bearish FVG. See bh6t.daily_fvg_sellstop."""
+    from . import bh6t
+    return bh6t.daily_fvg_sellstop(df_daily, bias, tbl, **kw)
+
+
+def monthly_ob_study(df_daily, **kw):
+    """new-htf-regime-trigger-and-entry (cc03_002 ~00:14:23), research: the monthly OB activation -> return -> target statistics. See bh6t.monthly_ob_study."""
+    from . import bh6t
+    return bh6t.monthly_ob_study(df_daily, **kw)
+
+
+def daily_candle_entries(df_daily, target, **kw):
+    """M17-daily-stop-entry-at-open-with-roll / M17-daily-limit-at-close / M17-daily-candle-entry-needs-daily-pd-array / M17-daily-limit-after-mss / E1-stop-vs-limit-ob-tradeoff (research). See bh6t."""
+    from . import bh6t
+    return bh6t.daily_candle_entries(df_daily, target, **kw)
+
+
+def position_checklist(day, side, df_daily, **kw):
+    """M17-position-trade-checklist (cc05_018 ~00:02:49), report only. See bh6t.position_checklist."""
+    from . import bh6t
+    return bh6t.position_checklist(day, side, df_daily, **kw)
+
+
+def hallmarks(day, side, df_daily, **kw):
+    """new-eight-hallmark-swing-checklist (cc06_007 ~00:20:56), report only. See bh6t.hallmarks."""
+    from . import bh6t
+    return bh6t.hallmarks(day, side, df_daily, **kw)
+
+
+def swing_entries(df_4h, df_daily, arrays, **kw):
+    """B10-swing-entry-location-mwd-discount / M12-no-turtle-soup-inside-consolidation-swing / M17-swing-sequence-condition-impulse-retrace / new-4h-bounce-must-make-higher-high / B10-swing-requires-
+    sequential / M17-swing-framework-mw-map-4h-execution / A21-swing-short-premium-of-major-range / new-htf-ob-mt-entry-4h-ob-confirm (research). See bh6t.swing_entries."""
+    from . import bh6t
+    return bh6t.swing_entries(df_4h, df_daily, arrays, **kw)
+
+
+def dce_proj_hits(table, d, within: int = 10) -> dict:
+    """L13-old-high-to-daily-ce-projection (019 ~2:35), research (dce_proj_study): the share of the table's daily A-B projection levels traded to within `within` sessions, per level. See bh5.dce_proj_hits."""
+    from . import bh5
+    return bh5.dce_proj_hits(table, d, within).to_dict("records")
+
+
+def stock_lrlr(weekly, max_pct: float = 0.10, ext_atr: float = 2.0) -> dict:
+    """LLT3-stock-low-resistance-distance (cc10_016 ~12:49): the weekly-chart screen of a stock candidate (clean old high close above, no broken intermediate high, not extended). No effect on index runs. See bh5.stock_lrlr."""
+    from . import bh5
+    return bh5.stock_lrlr(weekly, max_pct, ext_atr)
+
+
+def stock_lrlr_symbol(symbol: str, start: str, end: str | None = None, max_pct: float = 0.10, ext_atr: float = 2.0, daily=None) -> dict:
+    """stock_lrlr on a symbol's Alpaca daily bars aggregated to weekly bars (a daily frame can be passed in). See bh5.stock_lrlr_symbol."""
+    from . import bh5
+    return bh5.stock_lrlr_symbol(symbol, start, end, max_pct, ext_atr, daily)
+
+
+def seasonal_entry_report(table, seasonal_map=None, ahead: int = 20):
+    """B23-seasonal-entry-arrays (cc05_011 ~24:21), report only: the bullish seasonal window starts with the weekly-array context and the next return. See bh5.seasonal_entry_report."""
+    from . import bh5
+    return bh5.seasonal_entry_report(table, seasonal_map, ahead)
+
+
+def or60_study(days) -> dict:
+    """LLT3-or-forms-day-extreme (cc10_006 ~3:50; cc10_010 ~3:18), conditional stat: over the day frames `days` (5m bars, chronological) how often the day's low (high) lies inside the OR60 (09:30-10:30) when
+    the OR60 low (high) swept the previous day's low (high) vs not. See bh5e.or60_stat."""
+    from . import bh5e
+    return bh5e.or60_stat(days)
+
+
+def macro_runs_study(days, macro_run_pts: float = 5.0, leg_extra_min: int = 0) -> dict:
+    """T7-1500-at-least-one (022 ~03:16:44): see dwc3.macro_runs_study. No engine change."""
+    from . import dwc3
+    return dwc3.macro_runs_study(days, macro_run_pts, leg_extra_min)
+
+
+def pm_profile_study(days) -> dict:
+    """T9-pm-faster-measured-move (067 ~39:22): see dwc3.pm_profile_study. No engine change."""
+    from . import dwc3
+    return dwc3.pm_profile_study(days)
+
+
+def session_template_study(days) -> dict:
+    """T13-fx-daily-session-template (065 ~02:10:04): see dwc3.session_template_study. No engine change."""
+    from . import dwc3
+    return dwc3.session_template_study(days)
+
+
+def wed_news_reversal(weeks) -> dict:
+    """new-wednesday-news-weekly-reversal (cc07_003 ~00:36:11): see dwc3.wed_news_reversal. Report only."""
+    from . import dwc3
+    return dwc3.wed_news_reversal(weeks)
+
+
+# --- Caption-gap pass, package bias_htf#7/7 (models_setups_entries.md items 177-179, 190, 205, 215; other.md item 5; times_sessions_macros.md items 32, 42, 53, 65; bh7.py / bh7e.py): one variant per switch
+# (name prefix = gap id). The study-only items (OSOK, the swing / position studies, the stock watch lists) are the research functions below (bh7s.py / stocks.py / stocks_watch.py), not Params switches. ---
+BH7_BASE = dict(ob_entry="post_mss", htf_resist_cap=False, htf_bias="combo", bias_neutral="both")
+
+_BH7_DECISIONS = {
+    "new-after-of-shift-sell-any-premium-array": dict(weekly_flip_follow=True, **BH7_BASE),
+    "A21-longs-above-eq-subrange-discount": dict(pd_two_level=True, pd_subrange=True, pd_top_skip=True, **BH7_BASE),
+    "B6-intraweek-reversal-1h-confirmation": dict(**{**BH7_BASE, "htf_bias": "h1_sponsor"}),
+    "B20-15m-williams-r-entry": dict(wr15_tag=True, **BH7_BASE),
+    "new-stopout-at-planned-array-next-day-flip": dict(array_lost_flip=True, **BH7_BASE),
+    "new-london-breaker-precursor": dict(london_breaker_bias=True, **BH7_BASE),
+    "OT-htf-array-data-series": dict(htf_series="raw", **BH7_BASE),
+    "OT-htf-array-data-series-monthly": dict(htf_monthly=True, htf_monthly_series="raw", **BH7_BASE),
+    "new-london-confirm-after-daily-signal": dict(london_confirm="block", **BH7_BASE),
+    "new-london-confirm-after-daily-signal-half": dict(london_confirm="half", **BH7_BASE),
+    "new-ipda-true-day": dict(true_day="ipda", late_obj_k=0.5, **BH7_BASE),
+    "new-ipda-true-day-cc-daytrade": dict(cc_daytrade=True, **BH7_BASE),
+    "new-ny-continues-london": dict(london_dir_gate=True, london_dir_tag=True, **BH7_BASE),
+    "T13-po3-breaker-regime": dict(**{**BH7_BASE, "htf_bias": "breaker"}),
+}
+DECISIONS.update(_BH7_DECISIONS)
+
+
+# --- Caption-gap pass 2, package silver_bullet#1/1 (models_setups_entries.md item 61; levels_liquidity_targets.md item 72; management_partials_trailing_exits.md items 22, 73;
+# session_day_week_stops_frequency.md item 14; stops_sizing_scaling_in.md items 20, 50; times_sessions_macros.md item 66; sb_model.py): one variant per switch (name prefix = gap id).
+# The Silver Bullet alone (SB_ONLY) unless the switch needs the main engine; the x5 flush tag is a POST-HOC study column (Trade.post_sb_flush: report its mean over the SB wins). ---
+_SB1_DECISIONS = {
+    "M3-sb-extended-htf-target": dict(SB_ONLY, sb_t2="htf_fvg"),
+    "M3-sb-extended-htf-target-15m": dict(SB_ONLY, sb_t2="htf_fvg", sb_t2_tf=15),
+    "X5-trailed-stops-run-after-sb-target": dict(SB_ONLY, sb_runner=True, sb_t2="htf_fvg", sb_runner_trail="none"),
+    "X5-trailed-stops-run-after-sb-target-flush-tag": dict(SB_ONLY, sb_flush_tag=True),
+    "M3-sb-simple-vs-day-trade": dict(SB_ONLY, sb_mgmt="day_trade"),
+    "M3-sb-reversal-variant": dict(SB_ONLY, sb_reversal=True),
+    "M3-sb-reversal-variant-room10": dict(SB_ONLY, sb_reversal=True, sb_rev_room_pts=10.0),
+    "M3-sb-ob-entry": dict(SB_ONLY, sb_entry_arrays=("fvg", "ob"), sb_ob_min_pts=6.0),
+    "M3-sb-reversal-variant-pre30": dict(SB_ONLY, sb_reversal=True, sb_rev_pre=30),
+    "X15-one-am-trade-is-sb-priority": dict(sb_model=True, one_am_trade_mode="sb_only"),
+    "E12-sb-as-add": dict(sb_model=True, sb_as_add=True),
+    "E2-sb-split-limits": dict(SB_ONLY, sb_split_limits=True),
+    "E2-sb-split-limits-50-50": dict(SB_ONLY, sb_split_limits=True, sb_split_frac=0.5, sb_split_ticks=1),
+    "T3-london-then-ny-reposition": dict(sb_model=True, sb_london=True, london_reposition=True, loss_ends_morning=True),
+    "M3-sb-supercharge-runner-seasonal": dict(SB_ONLY, sb_runner=True, sb_supercharge=True, sb_supercharge_seasonal=True),
+}
+DECISIONS.update(_SB1_DECISIONS)
+
+# owner answers 2026-10-29: one variant per changed default, back at its old value
+DECISIONS.update({f"OA1029_{k}_old": {k: v} for k, v in OA1029_OLD.items()})
+# ... and the study-only items (defaults unchanged): D1 / Q103 three-PD-array stop vs ob_mt, D3 / Q226b one counter trade after the locked draw
+# Q92 (Mase 2026-11-01: more trades): ob_need_narrative stays off by default; the narrative OB rule is the switch
+DECISIONS.update({"OA1029_Q92_ob_need_narrative_on": dict(ob_need_narrative=True)})
+DECISIONS.update({"OA1029_D1_stop_three_pd": dict(stop_mode="three_pd"), "OA1029_D3_counter_trend": dict(allow_counter_trend=True)})
+# coverage gap 1: the news calendar study (NEWS-csv is the default; report 2016-2018 and 2019-2026 separately)
+DECISIONS.update({"NEWS-csv": dict(news_cal="csv"), "NEWS-legacy": dict(news_cal="legacy"), "NEWS-gdp-all": dict(gdp_tags=("gdp_adv", "gdp_2nd", "gdp_3rd", "gdp_other"))})
+
+
+def osok_study(df, direction=None, **kw):
+    """M17-osok-short-term-trade-definition / M17-osok-execution-chain-1h-minimum / new-missed-monthly-array-use-lower-tf / M17-osok-weekly-to-daily (research, bh7s.osok): One Shot One Kill on a minute
+    frame - weekly holding, 1h execution at 1h arrays inside weekly / daily / 4h arrays, Mon-Wed entries, the nearest untouched daily opposing array as the target. Rows are trades with origin_tf / leg / seq."""
+    from . import bh7s
+    return bh7s.osok(df, direction, **kw)
+
+
+def osok_origin_report(trades, origin_tfs=("M", "W", "D", "4h")):
+    """new-frequency-by-origin-tf (cc07_001 ~00:18:29), report only: the signals per leg by origin timeframe. See bh7s.origin_report."""
+    from . import bh7s
+    return bh7s.origin_report(trades, origin_tfs)
+
+
+def swing_reentry_study(h4, arrays, **kw):
+    """X13-swing-reentry-next-htf-array (cc06_003 ~00:23:43), research: the re-entry cascade (next lower untested 4h array, else D / W / M; half size per failure). See bh7s.swing_reentry_study."""
+    from . import bh7s
+    return bh7s.swing_reentry_study(h4, arrays, **kw)
+
+
+def trend_tired_study(signals, **kw):
+    """X13-two-failed-trend-signals (cc06_001 ~00:09:01), research: the trend-tired flag after two stopped with-trend swing signals. See bh7s.trend_tired."""
+    from . import bh7s
+    return bh7s.trend_tired(signals, **kw)
+
+
+def position_freq_study(signals, pos_max_per_quarter=1, pos_flag_per_year=4):
+    """X15-position-trade-frequency (cc05_013 ~00:24:19), report only: one per quarter, the over-firing flag at > 4 a year. See bh7s.position_freq."""
+    from . import bh7s
+    return bh7s.position_freq(signals, pos_max_per_quarter, pos_flag_per_year)
+
+
+def swing_frequency_study(signals, swing_one_open=True, swing_flag_per_year=12):
+    """X15-swing-frequency (cc06_006 ~00:14:25), report only: one open swing, the > 12 a year flag. See bh7s.swing_frequency."""
+    from . import bh7s
+    return bh7s.swing_frequency(signals, swing_one_open, swing_flag_per_year)
+
+
+def osok_scale_in(daily, arrays, bias, **kw):
+    """E12-start-small-build (cc07_008 ~00:29:33), research: the weekly OSOK built small-first (a quarter on Monday, the rest on a Tue / Wed higher high). See bh7s.osok_scale_in."""
+    from . import bh7s
+    return bh7s.osok_scale_in(daily, arrays, bias, **kw)
+
+
+def osok_scale_in_small(daily, arrays, bias, **kw):
+    """E12-start-small-build, the beginner version (cc07_008): a quarter of the size on Monday, the rest on the Tue / Wed higher high. `osok_scale_in` itself defaults to the experienced full-size fill."""
+    kw.setdefault("first_frac", 0.25)
+    return osok_scale_in(daily, arrays, bias, **kw)
+
+
+def swing_readd(h4, entries, **kw):
+    """E12-readd-after-partials-swing (098 ~00:25:13), research: the partial re-added at the first new same-side 4h FVG / OB. See bh7s.swing_readd."""
+    from . import bh7s
+    return bh7s.swing_readd(h4, entries, **kw)
+
+
+def daily_stop_model(daily, arrays, **kw):
+    """E12-daily-downclose-add-stops (cc05_016 ~00:03:14), research: the daily buy stop at the latest down-close candle's open (`first_frac` 1.0 = the experienced full-size start; the `daily_stop_half` variant: 0.5). See bh7s.daily_stop_model."""
+    from . import bh7s
+    return bh7s.daily_stop_model(daily, arrays, **kw)
+
+
+def daily_stop_half(daily, arrays, **kw):
+    """E12-start-small-build / E12-daily-downclose-add-stops, the beginner version (cc05_016): the daily stop-entry model starting at HALF size and adding at the prior trigger-candle opens (`daily_stop_model`
+    itself defaults to the experienced full-size start)."""
+    kw.setdefault("first_frac", 0.5)
+    return daily_stop_model(daily, arrays, **kw)
+
+
+def stock_watchlist(asof, universe, index_d, p, **kw):
+    """OT-stocks-smt-weekly-screen / OT-stocks-exclusions-selection / OT-stocks-rs-leadership (parked, M17; needs Params.stocks_mode): the buy watch list. See stocks.watchlist."""
+    from . import stocks
+    return stocks.watchlist(asof, universe, index_d, p, **kw)
+
+
+def stock_sell_list(asof, stocks_d, dia, p, **kw):
+    """M17-stock-sell-watchlist-smt / new-stock-short-prefer-rally-into-premium (parked; needs Params.stocks_mode): the sell watch list. See stocks_watch.sell_list."""
+    from . import stocks_watch
+    return stocks_watch.sell_list(asof, stocks_d, dia, p, **kw)
+
+
+def stock_jan_study(year, stocks_d, dia, p):
+    """M17-stock-jan-fvg-refill-entry (parked; needs Params.stocks_mode): the January stock-vs-Dow SMT and the February refill of the January gaps, with forward returns. See stocks_watch.jan_smt / gap_refill."""
+    from . import stocks_watch
+    names = stocks_watch.jan_smt(year, stocks_d, dia, p)
+    return {s: stocks_watch.gap_refill(stocks_d[s], year, p) for s in names}
+
+
+def stock_mega(asof, stocks_d, indices, p, **kw):
+    """new-stock-mega-trade-process-and-filters / new-stock-no-gapped-away-or-overextended (parked; needs Params.stocks_mode). See stocks_watch.mega."""
+    from . import stocks_watch
+    return stocks_watch.mega(asof, stocks_d, indices, p, **kw)

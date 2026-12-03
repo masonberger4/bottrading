@@ -26,7 +26,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from claude_hf.daytypes import events
+from mentorship.calendar import events
 from . import calendar as CAL
 
 # ICT macros for the T7 gate (T7; 073 ~14:54): the engine's MACROS tag tuple plus the 13:30 PM macro and
@@ -68,14 +68,15 @@ def calendar_block(d, session: str, p, t: int = 0):
         return "pre_fomc"
     if (p.skip_pre_cpi or p.pre_cpi == "skip") and CAL.eve_of(d, "cpi"):
         return "pre_cpi"
+    if p.fed_chair_skip_am and (am_only or t < 810) and (d in CAL.FED_CHAIR or d in CAL.FED_CHAIR_EXTRA):
+        return "fed_chair"                               # FED-SPEECH A: observe until the PM; trade 13:30-16:00 (London / lunch too)
     if am_only:
-        if p.fed_chair_skip_am and (d in CAL.FED_CHAIR or d in CAL.FED_CHAIR_EXTRA):
-            return "fed_chair"
         if p.skip_auction_am and CAL.is_auction_day(d):
             return "auction_am"
         if p.skip_two_drivers and CAL.two_drivers(d, p.news_claims, p.news_conf_board):
             return "two_drivers"
-    return None
+    from . import nct2 as _N2
+    return _N2.calendar_block2(d, session, p, t)         # caption-gap pass news_calendar_times#1/1
 
 
 def day_risk(d, p, lvt: list | None = None) -> float:
@@ -120,6 +121,8 @@ def day_tags(d, p=None) -> str:
     if CAL.is_auction_day(d):
         out.append("auction")
     out += sorted(t for t in CAL.minor_events(d) if t != "conf_board" or (p is not None and p.news_conf_board))
+    from . import nct2 as _N2
+    out += [x for x in _N2.day_tags2(d, p) if x not in out]      # caption-gap pass news_calendar_times#1/1
     return "|".join(out)
 
 
@@ -155,6 +158,10 @@ def futures_day(ctx, symbol: str, minute: int) -> bool:
 def fomc_whipsaw(ctx, day, p) -> bool:
     """N3 (cc08_006 ~3:36): the previous session was an FOMC day whose 14:00-15:00 reaction took both sides of the
     13:00-14:00 range (a whipsaw). Read from the completed previous regular session (history)."""
+    if p.fomc_whipsaw_skip != "off" and CAL.fomc_info(day)["after"]:
+        from . import nct2 as _N2
+        if _N2.whip_flag(ctx, p, day):                  # caption-gap N3-fomc-whipsaw-skip-london (cc08_006 ~00:04:37): the ADR5 form of the whipsaw
+            return True
     if not (p.fomc_whipsaw_skip_london and CAL.fomc_info(day)["after"]):
         return False
     hist = getattr(ctx, "hist", None)
@@ -433,9 +440,23 @@ def side_filter(ctx, p, session: str, sign: int, i: int, t: int):
 # an armed order
 # ---------------------------------------------------------------------------------------------------
 
-def macro_wins(t: int) -> list[str]:
-    """T7 multi-tag: every macro window minute t lies in, "HHMM" of its start."""
-    return [f"{a // 60:02d}{a % 60:02d}" for a, b in MACROS_T7 if a <= t < b]
+MACRO_LAST_HOUR_END = (945, 950)     # X3-027-pm-runner-macro (027 ~00:40:28): the 15:45-15:50 last-hour macro, a T7 window with pm_macro_runner
+
+
+MACROS_HOURLY = tuple((h * 60 - 10, h * 60 + 10) for h in range(8, 16))   # MACRO-GRID B: 07:50-08:10 .. 14:50-15:10
+
+
+def macro_set(p=None) -> tuple:
+    """The macro windows: MACRO-GRID "hourly" (default) = every :50-:10 plus the named 2023 list; "fixed" = the named list."""
+    if p is not None and getattr(p, "macro_grid", "fixed") == "hourly":
+        return tuple(sorted(set(MACROS_T7) | set(MACROS_HOURLY)))
+    return MACROS_T7
+
+
+def macro_wins(t: int, p=None) -> list[str]:
+    """T7 multi-tag: every macro window minute t lies in, "HHMM" of its start. Caption-gap X3-027-pm-runner-macro: with Params.pm_macro_runner the 15:45-15:50 window is one too."""
+    wins = macro_set(p) + ((MACRO_LAST_HOUR_END,) if (p is not None and getattr(p, "pm_macro_runner", False)) else ())
+    return [f"{a // 60:02d}{a % 60:02d}" for a, b in wins if a <= t < b]
 
 
 def _in(wins, m: int) -> bool:
@@ -471,13 +492,14 @@ def post_order(ctx, sd, i: int, p, session: str, o_: dict, hist):
     from .strategy import _f, _idx_at
     t = int(ctx.t[i])
     tags = []
-    if p.macro_gate or p.macro_only != "off":
-        wins = (MACRO_0950,) if p.macro_only == "0950" else MACROS_T7
+    from . import nct2 as _N2
+    if (p.macro_gate or p.macro_only != "off") and not (p.macro_trend_off and _N2.trend_day_nr(ctx, i)):     # caption-gap T7-no-macro-trending (025 ~00:59:10): a trending day has no macro signature - the gate is waived
+        wins = (MACRO_0950,) if p.macro_only == "0950" else _N2.macro_wins_for(p)          # (caption-gap T7-macro-start-only-all: macro_gate_set picks the windows)
         tm = t if p.macro_by == "arm" else int(ctx.t[o_.get("ext_i", i)])
         if not _in(wins, tm):
             _f("x_macro_gate")
             return None
-    if p.macro_done_skip and macro_wins(t) and run_done(ctx, i, p):
+    if p.macro_done_skip and macro_wins(t, p) and run_done(ctx, i, p):
         _f("x_macro_done")
         return None
     if p.moc_htf_done and session == "PM" and p.last_hour_sweet[0] <= t < p.last_hour_sweet[1] and run_done(ctx, i, p):
@@ -512,7 +534,12 @@ def post_order(ctx, sd, i: int, p, session: str, o_: dict, hist):
                 tags.append("pm_ob")
     if session != "PM" and p.fomc_only_am in ("tag", "scalp") and CAL.fomc_info(ctx.day)["only"]:
         tags.append("fomc_only_am")
-    mw = macro_wins(t)
+    t2_, why2_ = _N2.order_tags(ctx, sd, i, p, session, o_)       # caption-gap pass news_calendar_times#1/1: tags and order filters
+    if why2_ is not None:
+        _f(why2_)
+        return None
+    tags += t2_
+    mw = macro_wins(t, p)
     if mw:
         o_["macro_wins"] = "|".join(mw)               # T7 multi-tag: every macro window the order was armed in
     if tags:
@@ -599,8 +626,12 @@ def carry_lock(ctx, p, name: str, lk: dict) -> dict:
     """T8 pm_carry_draw (029 ~1:29:48; 031 ~1:04:22): the PM lock keeps the AM's draw when the AM's lock is
     still undelivered at the PM's lock time. Only side / target / kind / name are carried; the mark-up (the
     ladder rungs) is the PM's own."""
-    if name != "PM" or not p.pm_carry_draw:
+    if name != "PM" or not (p.pm_carry_draw or p.range_day_mode == "pm_only"):          # (caption-gap B17-range-day-sit-out-am, bias_htf#4/7: a range day trades the PM only, with the AM's draw)
         return lk
+    if not p.pm_carry_draw:
+        from . import bh4e as _B4
+        if not _B4.range_day(ctx):
+            return lk
     am = (getattr(ctx, "lock", None) or {}).get("AM")
     if am is None or not am.get("side") or am.get("delivered"):
         return lk

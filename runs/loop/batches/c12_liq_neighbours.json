@@ -1,0 +1,71 @@
+{
+ "cycle": 12,
+ "stage": 2,
+ "table": "liq",
+ "written": "2026-12-02, before any result was seen",
+ "hypotheses": [
+  {
+   "name": "H0188 longs only",
+   "source": "neighbour check of H0188: previous day's low / high taken, trade aimed at the other side of the previous day's range",
+   "parent": "H0188",
+   "query": "tf == '15m' and swept == 1 and dir == 1",
+   "outcome": "r_l"
+  },
+  {
+   "name": "H0188 shorts only",
+   "source": "neighbour check of H0188: previous day's low / high taken, trade aimed at the other side of the previous day's range",
+   "parent": "H0188",
+   "query": "tf == '15m' and swept == 1 and dir == -1",
+   "outcome": "r_l"
+  },
+  {
+   "name": "60m arrays, previous day's low / high taken first",
+   "source": "neighbour check of H0188: previous day's low / high taken, trade aimed at the other side of the previous day's range",
+   "parent": "H0182",
+   "query": "tf == '60m' and swept == 1",
+   "outcome": "r_l"
+  },
+  {
+   "name": "H0188 with the target at least 2R away",
+   "source": "neighbour check of H0188: previous day's low / high taken, trade aimed at the other side of the previous day's range",
+   "parent": "H0188",
+   "query": "tf == '15m' and swept == 1 and rr_l >= 2",
+   "outcome": "r_l"
+  },
+  {
+   "name": "15m, overnight low / high taken first (from 09:30)",
+   "source": "neighbour check of H0188: previous day's low / high taken, trade aimed at the other side of the previous day's range",
+   "parent": "H0181",
+   "query": "tf == '15m' and on_swept == 1",
+   "outcome": "r_l"
+  },
+  {
+   "name": "H0188 in the morning session",
+   "source": "neighbour check of H0188: previous day's low / high taken, trade aimed at the other side of the previous day's range",
+   "parent": "H0188",
+   "query": "tf == '15m' and swept == 1 and session == 'am'",
+   "outcome": "r_l"
+  },
+  {
+   "name": "H0188 after lunch",
+   "source": "neighbour check of H0188: previous day's low / high taken, trade aimed at the other side of the previous day's range",
+   "parent": "H0188",
+   "query": "tf == '15m' and swept == 1 and session in ('lunch', 'pm')",
+   "outcome": "r_l"
+  },
+  {
+   "name": "H0188 before 09:30",
+   "source": "neighbour check of H0188: previous day's low / high taken, trade aimed at the other side of the previous day's range",
+   "parent": "H0188",
+   "query": "tf == '15m' and swept == 1 and session in ('london', 'pre')",
+   "outcome": "r_l"
+  },
+  {
+   "name": "15m, previous day's level NOT taken first",
+   "source": "neighbour check of H0188: previous day's low / high taken, trade aimed at the other side of the previous day's range",
+   "parent": "H0181",
+   "query": "tf == '15m' and swept == 0",
+   "outcome": "r_l"
+  }
+ ]
+}

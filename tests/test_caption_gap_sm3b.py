@@ -8,6 +8,24 @@ import pytest
 
 from mentorship import backtest as B, sm2, study
 from mentorship.strategy import Params
+from dataclasses import dataclass as _oa_dc
+
+
+@_oa_dc
+class Params(Params):   # OA1029 Q92: these tests exercise other rules; the order-block narrative gate (default on) leaves them no trades
+    ob_need_narrative: bool = False
+    sick_count_at: int = 570                # coverage gap 3c: the pre-build sick sister (the 09:30 count, the built reference set, any day)
+    sick_refs: str = "built"
+    sick_consol_only: bool = False
+    bk_depth: str = "ce"                    # OA1029 Q11 / Q113 / Q171: the pre-build values these path tests were written for
+    bk_bpr_ce: bool = False
+    htf_gap_final: str = "ce"
+    objective_done_pm: str = "off"
+    tgif_window: str = "pm"                 # OA1029 Q186 / Q228 / Q270 / Q285 / Q238
+    pd3_result: str = "flip"
+    org_with_bias: bool = False
+    htf_monthly_series: str = "adjusted"
+    htf_bias_pools: bool = False
 
 from test_levels_detectors import ES, NY
 from test_caption_gap_ld1 import ENTRY, EXIT, SYN
@@ -65,8 +83,8 @@ SYN_CASES = {
 }
 # a synthetic book with two strong trend weeks (Monday-Thursday ramps of +25 %, the Friday after them) so the TGIF day tag fires: seed 7 reaches the draw gate and the SD level
 TGIF_CASES = {
-    "tgif_draw": (7, dict(tgif=True, tgif_zone=True, tgif_need_draw=True), ("tgif_draw",)),
-    "tgif_sd": (7, dict(tgif=True, tgif_zone=True, tgif_sd_exit=True), ("tgif_sd_eval", "tgif_sd")),
+    "tgif_draw": (7, dict(tgif=True, tgif_window="off", tgif_min_adr=0.0, tgif_need_htf_array=False, tgif_zone=True, tgif_need_draw=True), ("tgif_draw",)),
+    "tgif_sd": (7, dict(tgif=True, tgif_window="off", tgif_min_adr=0.0, tgif_need_htf_array=False, tgif_zone=True, tgif_sd_exit=True), ("tgif_sd_eval", "tgif_sd")),
 }
 
 
@@ -98,7 +116,7 @@ ES_CASES = {
     "ce_fail": (("2023-10-23", "2023-11-13"), 5, ES_B, dict(ce_fail_entry=True, counter_scalp=True), ("ce_fail", "counter_scalp", "counter_mo")),
     "breakers": (("2024-09-02", "2024-09-23"), 5, ES_B, dict(breaker_need_bias_draw=True, breaker_max_taps_for_entry=2, breaker_entry="fallback", unicorn_pref=True, unicorn_preopen=True,
                                                          leg_grade_gate="tag", near_pool_block=True, prev_eq_long=True, recap_ob_entry=True, unfulfilled_nearest=True),
-                 ("breaker_bias_draw", "breaker_taps", "unicorn_preopen", "leg_grade", "prev_eq_long", "recap_ob", "unfulfilled")),
+                 ("breaker_bias_draw", "breaker_taps", "unicorn_preopen", "leg_grade", "prev_eq_long", "recap_ob")),      # "unfulfilled" is not reached with the others in any 3 week window of the fixed-roll files (2026-11-10): the recap_nearest case runs it
     "turn_types": (W_C, 5, ES_B, dict(am_discount_array=True, mm_turn_types=("ob", "fvg", "old_high", "old_low", "void"), leg_grade_gate="tag", near_pool_block=True, prev_eq_long=True,
                                       recap_ob_entry=True, breaker_need_bias_draw=True, breaker_max_taps_for_entry=2, breaker_entry="fallback", unicorn_pref=True, unicorn_preopen=True,
                                       org_entry_array=True, org_entry_confl=False, reh_fade_gate=True), ("mm_turn_type",)),
@@ -106,10 +124,10 @@ ES_CASES = {
     "pm_lunch": (W_C, 5, ES_B, dict(pm_lunch_raid=True, pm_judas_array=True, pm_lunch_fvg_array=True, pm_need_htf_target=True), ("pm_lunch_fvg",)),
     "expansion": (("2024-11-04", "2024-11-25"), 5, ES_B, dict(expansion_ce_entry=True, draw_lock="session"), ("expansion_ce",)),
     # the review-fix cases: every switch that had only unit tests now runs in a full-vs-truncated window
-    "vb_close_above": (("2024-02-26", "2024-03-18"), 5, ES_NB, dict(vb_trade=True, vb_min_gap_pts=0.3, vb_entry="close_above", vb_back_full=True), ("vb_trade", "vb_back_full")),
+    "vb_close_above": (("2024-08-05", "2024-08-26"), 5, ES_NB, dict(vb_trade=True, vb_min_gap_pts=0.3, vb_entry="close_above", vb_back_full=True), ("vb_trade", "vb_back_full")),
     "fs_sweep": (W_A, 5, ES_NB, dict(cc_swings="failure", cc_fail_pts=8.0, fs_def="no_new_extreme", fs_sweep_close=True), ("fs_sweep_close",)),
     "recap_nearest": (W_A, 5, ES_B, dict(recap_ob_entry=True, unfulfilled_nearest=True), ("recap_ob", "unfulfilled")),
-    "tgif_week": (("2024-11-04", "2024-12-30"), 5, ES_NB, dict(tgif=True, tgif_zone=True, tgif_need_draw=True, tgif_sd_exit=True, wk_high_proj=True, weekly_gate="tag"),
+    "tgif_week": (("2024-11-04", "2024-12-30"), 5, ES_NB, dict(tgif=True, tgif_window="off", tgif_min_adr=0.0, tgif_need_htf_array=False, tgif_zone=True, tgif_need_draw=True, tgif_sd_exit=True, wk_high_proj=True, weekly_gate="tag"),
                   ("tgif_draw", "tgif_sd_eval", "wk_proj_eval", "wk_proj")),
     "reh_fade": (("2023-01-23", "2023-02-13"), 5, ES_NB, dict(reh_fade_gate=True), ("reh_fade_gate", "reh_fade")),
     "ma_deuce": (("2023-01-02", "2023-01-23"), 5, ES_NB, dict(ma_deuce=True, ma_deuce_ladder=True, md_second=True), ("ma_deuce_far",)),

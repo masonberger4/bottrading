@@ -1,0 +1,130 @@
+{
+ "cycle": 2,
+ "stage": 2,
+ "load_tf": [
+  "15m"
+ ],
+ "written": "2026-12-02, before any result was seen",
+ "hypotheses": [
+  {
+   "name": "15m breaker + stop-side liquidity taken first",
+   "source": "sweep of the previous day's low (high) before the entry (2022 Mentorship model: liquidity run, then the array)",
+   "parent": "H0001",
+   "query": "type == 'breaker' and tf == '15m' and swept == 1"
+  },
+  {
+   "name": "15m breaker + in discount of the previous day's range",
+   "source": "premium / discount: buy in discount, sell in premium",
+   "parent": "H0001",
+   "query": "type == 'breaker' and tf == '15m' and pd_disc == 1"
+  },
+  {
+   "name": "15m breaker + on the cheap side of the midnight open",
+   "source": "midnight opening price: buy below it, sell above it",
+   "parent": "H0001",
+   "query": "type == 'breaker' and tf == '15m' and mid_disc == 1"
+  },
+  {
+   "name": "15m breaker + SMT between ES, NQ and YM in its direction",
+   "source": "SMT divergence between the indices at the array",
+   "parent": "H0001",
+   "query": "type == 'breaker' and tf == '15m' and smt_al == 1"
+  },
+  {
+   "name": "15m breaker + dollar moving the other way (60 min)",
+   "source": "DXY inverse relationship as confirmation",
+   "parent": "H0001",
+   "query": "type == 'breaker' and tf == '15m' and dxy_al == 1"
+  },
+  {
+   "name": "15m breaker + inside a live 60m / 240m / daily array",
+   "source": "lower-timeframe array inside a higher-timeframe array",
+   "parent": "H0001",
+   "query": "type == 'breaker' and tf == '15m' and nest_any == 1"
+  },
+  {
+   "name": "15m inversion gap + stop-side liquidity taken first",
+   "source": "sweep of the previous day's low (high) before the entry (2022 Mentorship model: liquidity run, then the array)",
+   "parent": "H0012",
+   "query": "type == 'ifvg' and tf == '15m' and swept == 1"
+  },
+  {
+   "name": "15m inversion gap + in discount of the previous day's range",
+   "source": "premium / discount: buy in discount, sell in premium",
+   "parent": "H0012",
+   "query": "type == 'ifvg' and tf == '15m' and pd_disc == 1"
+  },
+  {
+   "name": "15m inversion gap + on the cheap side of the midnight open",
+   "source": "midnight opening price: buy below it, sell above it",
+   "parent": "H0012",
+   "query": "type == 'ifvg' and tf == '15m' and mid_disc == 1"
+  },
+  {
+   "name": "15m inversion gap + SMT between ES, NQ and YM in its direction",
+   "source": "SMT divergence between the indices at the array",
+   "parent": "H0012",
+   "query": "type == 'ifvg' and tf == '15m' and smt_al == 1"
+  },
+  {
+   "name": "15m inversion gap + dollar moving the other way (60 min)",
+   "source": "DXY inverse relationship as confirmation",
+   "parent": "H0012",
+   "query": "type == 'ifvg' and tf == '15m' and dxy_al == 1"
+  },
+  {
+   "name": "15m inversion gap + inside a live 60m / 240m / daily array",
+   "source": "lower-timeframe array inside a higher-timeframe array",
+   "parent": "H0012",
+   "query": "type == 'ifvg' and tf == '15m' and nest_any == 1"
+  },
+  {
+   "name": "15m fair value gap + stop-side liquidity taken first",
+   "source": "sweep of the previous day's low (high) before the entry (2022 Mentorship model: liquidity run, then the array)",
+   "parent": "H0006",
+   "query": "type == 'fvg' and tf == '15m' and swept == 1"
+  },
+  {
+   "name": "15m fair value gap + in discount of the previous day's range",
+   "source": "premium / discount: buy in discount, sell in premium",
+   "parent": "H0006",
+   "query": "type == 'fvg' and tf == '15m' and pd_disc == 1"
+  },
+  {
+   "name": "15m fair value gap + on the cheap side of the midnight open",
+   "source": "midnight opening price: buy below it, sell above it",
+   "parent": "H0006",
+   "query": "type == 'fvg' and tf == '15m' and mid_disc == 1"
+  },
+  {
+   "name": "15m fair value gap + SMT between ES, NQ and YM in its direction",
+   "source": "SMT divergence between the indices at the array",
+   "parent": "H0006",
+   "query": "type == 'fvg' and tf == '15m' and smt_al == 1"
+  },
+  {
+   "name": "15m fair value gap + dollar moving the other way (60 min)",
+   "source": "DXY inverse relationship as confirmation",
+   "parent": "H0006",
+   "query": "type == 'fvg' and tf == '15m' and dxy_al == 1"
+  },
+  {
+   "name": "15m fair value gap + inside a live 60m / 240m / daily array",
+   "source": "lower-timeframe array inside a higher-timeframe array",
+   "parent": "H0006",
+   "query": "type == 'fvg' and tf == '15m' and nest_any == 1"
+  },
+  {
+   "name": "15m breaker + daily draw bias agrees (from 09:30)",
+   "source": "engine bias column draw (nearest draw on liquidity), best of the 30 bias readings to the close",
+   "parent": "H0001",
+   "query": "type == 'breaker' and tf == '15m' and b_draw == 1"
+  },
+  {
+   "name": "15m inversion gap + daily draw bias agrees (from 09:30)",
+   "source": "engine bias column draw (nearest draw on liquidity), best of the 30 bias readings to the close",
+   "parent": "H0012",
+   "query": "type == 'ifvg' and tf == '15m' and b_draw == 1"
+  }
+ ]
+}
