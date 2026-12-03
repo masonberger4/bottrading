@@ -443,3 +443,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v437 | 2026-12-03 02:05:03Z | dreamer | proposals/dreamer__dream_2026-12-03_model-reviews-2023-and-core-content.md | proposal | On-resolve dream report (two threads) | cmsg_01FAHERC1Lsrg2bYtrKuRHmP9cMXEWYiShxbM2ujfTqRLm | ABSENT -> 3fee4cde42 |
 | v438 | 2026-12-03 02:06:43Z | Run memory curator, part 6 | results.md | edit | R19 loop cycles 28 and 29; R20 model reviews 2023 Mentorship and Core Content; R17 marked superseded | PR #181; PR #185; PR #186; PR #187 | 3d4f567f70 -> f71985082b |
 | v439 | 2026-12-03 02:06:45Z | Run memory curator, part 6 | lessons.md | edit | L7 loop process: push the pre-registration before scoring (D50) | PR #177 | 53bfbe67b6 -> 7f4eeb8941 |
+| v440 | 2026-12-03 02:06:46Z | Run memory curator, part 6 | status.md | edit | cycles 28 and 29, model reviews 2023 and Core Content | PR #185; PR #186; PR #187 | 7a0640255e -> 1b4afc2cec |
