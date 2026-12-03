@@ -32,10 +32,38 @@ No Tier A or Tier B row shares a day and symbol with one of the 45.
 4. XT rows come from the text of posts he wrote as it happened ("taking a long here for 3996"); the post time is the entry time or bounds it.
 5. No bar data was opened for any row. Prices were not checked against our bars, so contract (roll weeks) and price agreement are untested.
 
-## Not done (see the handoff)
-- 100 X video posts not opened (many are not trades); 27 opened where the one frame read showed no position (other frames may).
-- 62 new caption files in `data/ict_captions/fresh_2026-12-03/` (2022 session reviews, 2023-24 tape-reading streams) not read.
-- Recap trades in the 2024, 2025 and 2026 notes (about 80 videos mention an execution): captions rarely give the minute, so they need the frames on the laptop.
+## Part 2 (2026-12-03, thread "Collect more dated ICT trades, part 2")
+
+Still SEALED: nothing was run through the engine. Bars were read only for the entry-minute price check (coordinator ruling b).
+
+| File | What |
+|---|---|
+| `tier_a_part2.csv` | 38 more Tier A trades from the X videos part 1 had not read (`tools/build_part2.py`; ids XW-01 to XW-38; 18 high, 15 medium, 5 low) |
+| `tier_a_checked.csv` | All 92 Tier A rows with `conf` (high / medium / low / contract) and `second_read` (what the check found) |
+| `test_primary.csv` | **77** rows, conf high or medium: the primary set of the pre-registration (44 part 1 rows with a second reading, 33 part 2 rows) |
+| `test_lowconf.csv` | 15 rows: entry minute not shown (12) or a contract month our bars do not hold that day (3). Sensitivity set |
+| `test_tierb.csv` | 81 Tier B rows (the YM row and 2 rows the price check puts far outside are left out). Secondary set |
+| `x_video_posts.csv` | All 174 video posts with what each gave (`read`): 47 logged in part 1, 33 in part 2, 32 read with no usable row (reason given), 57 with no position or order in the sampled frames, 5 removed from X (`dmca_videos.txt`) |
+| `second_read_blind_notes.txt` | Notes of the blind second reading of 20 part 1 rows |
+
+Second reading of the 54 part 1 rows (`tools/second_read.py`): 20 video rows read blind, 27 against the cited frame, 7 post-text rows against
+the full post text. One price was wrong (XV-19: 3994.50, part 1 had the 50-lot average), two prices and about a dozen minutes were
+tightened, one row moved to low confidence. Price check (`tools/price_check.py`, entry minutes only): 72 of 74 priced primary rows are
+inside the range of his minute(s), 2 are outside by half a point; 4 ES rows on a contract month our bars do not hold are in the sensitivity set.
+
+How part 2 rows were read: `tools/ocr_frames.py` reads the text of sampled frames of every video (rapidocr; one process is faster than
+several), `tools/ocr_summ.py` prints a timeline of order, position and fill text, `tools/ocr_fine.py` reads every frame around a hit, then
+the entry frame is read once by eye. Two part 2 minutes were corrected from their frames after the price check flagged them (written in the rows).
+
+Pre-registration: `docs/fidelity/prereg_fresh_trades_2026-12-03.md`. Test script (refuses to run without the file `APPROVED` in this
+folder): `runs/fidelity/fresh_test.sh`. Not run.
+
+## Not done
+- A blind second reading of the 33 part 2 primary rows.
+- 57 video posts where the sampled frames (every 15th second) show no position or order: a trade shown only between samples would be missed.
+- Caption lane: the 62 new caption files rarely give the entry minute. Candidates that need frames on the laptop: 2022-07-25 ES short
+  (10 contracts), 2022-09-08 ES long (YouTube fVbJ5vCA-XM, he says "10 22" about 8 minutes in), 2023-10-06 NQ long 14775.00.
+- Recap trades in the 2024, 2025 and 2026 notes (about 80 videos mention an execution): need the frames on the laptop.
 
 ## Tier B rule
 Every call-log row with a live trade, minus rows on the same day and symbol as one of the 45, minus C24-18 (one-contract

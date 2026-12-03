@@ -108,6 +108,16 @@ else:
     if len(t):
         t = t[pd.to_datetime(t.entry_time.astype(str).str[:10]) >= f"{year}-01-01"].copy()
 tag = f"{sym}_{name}_{year}"
+if os.environ.get("ICT_ENTRY_ONLY"):
+    # Fresh-trades fidelity test (coordinator ruling 2026-12-03 10:53 UTC): the fresh trades sit in sealed 2023-26, so the
+    # run may write ONLY what the take count needs: the engine's entries on ICT's own days (date, side, entry time, entry
+    # price, stop).  No exit, P&L, R, add, skip or funnel row leaves this process, and no trade on any other day.
+    _days = set(_i2.date[_i2.sym == sym])
+    _keep = [c for c in ("date", "side", "entry_time", "entry", "stop", "setup") if c in t.columns]
+    t = t[t.date.astype(str).isin(_days)][_keep] if len(t) else pd.DataFrame(columns=["date", "side", "entry_time", "entry", "stop"])
+    t.to_csv(f"{out}/trades_{tag}.csv", index=False)
+    print(tag, f"tf{tf}", len(t), "entries on his days (entry-only output)", round(time.time() - t0), "s", flush=True)
+    sys.exit(0)
 t.to_csv(f"{out}/trades_{tag}.csv", index=False)
 pd.DataFrame(cap.get("attrs", {}).get("skips", [])).to_csv(f"{out}/skips_{tag}.csv", index=False)
 pd.DataFrame(rows, columns=["day", "symbol", "key", "n"]).to_csv(f"{out}/funnel_{tag}.csv", index=False)
