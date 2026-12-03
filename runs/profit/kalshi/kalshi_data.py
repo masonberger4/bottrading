@@ -3,9 +3,9 @@
 Public, unauthenticated endpoints of https://api.elections.kalshi.com/trade-api/v2 only. No account, no orders.
 Raw files live outside the repo (RAW below). This is the only module that names the raw folder.
 
-    python -m runs.profit.kalshi.kalshi_data markets      # every settled non-combo market (metadata)
     python -m runs.profit.kalshi.kalshi_data series       # series list (category, fee type)
-    python -m runs.profit.kalshi.kalshi_data trades       # full tape of each market in the pre-registered sample
+    python -m runs.profit.kalshi.kalshi_data trades 2021-06-01 2025-12-31   # the whole public tape, a file per day
+    python -m runs.profit.kalshi.kalshi_data meta         # market records for every ticker on the tape
 
 SEAL: PREREG_K1.md seals every market that closed on or after SEAL_FROM. `load_markets` drops them and
 `download_trades` refuses them unless the caller passes the look flag, which only the coordinator's approval sets.
@@ -153,6 +153,82 @@ def download_trades(first: str, last: str, look: bool = False) -> None:
         day += dt.timedelta(days=1)
 
 
+META = RAW / "markets_by_ticker.jsonl.gz"
+
+
+def tape_days() -> list:
+    return sorted(TRADES.glob("*/*.parquet"))
+
+
+def download_market_meta(batch: int = 150) -> None:
+    """Market records for every non-combo ticker on the tape (the full market list is tens of millions of
+    untraded markets, so it is not paged). Appends; a ticker already in the file is not asked again."""
+    import pandas as pd
+    have = set()
+    if META.exists():
+        with gzip.open(META, "rt") as f:
+            for line in f:
+                have.add(json.loads(line)["ticker"])
+    want = set()
+    for fp in tape_days():
+        t = pd.read_parquet(fp, columns=["ticker"])["ticker"]
+        want.update(x for x in t.astype(str).unique() if not x.startswith("KXMVE"))
+    todo = sorted(want - have)
+    print(f"tickers on tape {len(want)}, already have {len(have)}, to fetch {len(todo)}", flush=True)
+    single = [t for t in todo if "," in t]            # a comma in a ticker breaks the tickers= list
+    todo = [t for t in todo if "," not in t]
+    missing = 0
+    with gzip.open(META, "at") as f:
+        def put(m):
+            f.write(json.dumps({k: m.get(k) for k in KEEP}, separators=(",", ":")) + "\n")
+        for i in range(0, len(todo), batch):
+            chunk = todo[i:i + batch]
+            d = get("/historical/markets", {"tickers": ",".join(chunk), "limit": 1000})
+            got = set()
+            for m in d.get("markets") or []:
+                put(m)
+                got.add(m["ticker"])
+            single += sorted(set(chunk) - got)
+            if (i // batch) % 50 == 0:
+                f.flush()
+                print(f"  {i + len(chunk)}/{len(todo)}", flush=True)
+        for tk in single:                              # one by one: the archive, then the live tier
+            m = None
+            for path in ("/historical/markets/", "/markets/"):
+                try:
+                    m = get(path + requests.utils.quote(tk, safe=""), {}).get("market")
+                except RuntimeError:
+                    m = None
+                if m:
+                    break
+            if m:
+                put(m)
+            else:
+                f.write(json.dumps({"ticker": tk, "status": "no_record"}) + "\n")
+                missing += 1
+    print(f"done; asked one by one: {len(single)}; no record anywhere: {missing}", flush=True)
+
+
+def load_markets():
+    """Market records as a DataFrame. Results of markets that closed on or after SEAL_FROM are blanked here,
+    so nothing downstream can read a sealed outcome."""
+    import pandas as pd
+    rows = {}
+    with gzip.open(META, "rt") as f:
+        for line in f:
+            m = json.loads(line)
+            rows[m["ticker"]] = m
+    df = pd.DataFrame(list(rows.values()))
+    for c in ("open_time", "close_time", "settlement_ts", "expected_expiration_time", "latest_expiration_time"):
+        df[c] = pd.to_datetime(df[c], utc=True, format="ISO8601", errors="coerce")
+    df["volume"] = pd.to_numeric(df["volume_fp"], errors="coerce")
+    df["settle_value"] = pd.to_numeric(df["settlement_value_dollars"], errors="coerce")
+    sealed = ~(df["close_time"] < pd.Timestamp(SEAL_FROM))          # NaT counts as sealed
+    df["sealed"] = sealed
+    df.loc[sealed, ["result", "settle_value", "last_price_dollars", "settlement_ts"]] = None
+    return df
+
+
 def download_series() -> None:
     d = get("/series", {"include_volume": "true"})
     (RAW / "series.json").write_text(json.dumps(d))
@@ -165,6 +241,8 @@ if __name__ == "__main__":
         download_markets()
     elif cmd == "series":
         download_series()
+    elif cmd == "meta":
+        download_market_meta()
     elif cmd == "trades":
         download_trades(sys.argv[2], sys.argv[3])
     else:
