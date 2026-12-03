@@ -653,3 +653,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v647 | 2026-12-03 05:33:23Z | Run memory curator, part 10 | status.md | edit | cycles 48-49 unscored (PRs #242, #243); curator part 10 | PRs #242 #243 | 73893d9fd0 -> 50ca873385 |
 | v648 | 2026-12-03 05:40:01Z | Run memory curator, part 10 | results.md | edit | R43 loop cycle 50 (D70, PR #245): continuation base does not hold on 11 HistData markets; N stays 1,386, off-ledger primaries 4 | PR #245 | c788875ed8 -> 565864d7e1 |
 | v649 | 2026-12-03 05:40:05Z | Run memory curator, part 10 | threads.md | edit | runner part 16: cycle 50 (PR #245), backstop id | coordinator relay 2026-12-03 05:39 UTC | 922632d36d -> 5f6fe9c7e3 |
+| v650 | 2026-12-03 05:40:05Z | Run memory curator, part 10 | status.md | edit | cycle 50 does not hold (PR #245) | PR #245 | 50ca873385 -> fe88a06f7f |
