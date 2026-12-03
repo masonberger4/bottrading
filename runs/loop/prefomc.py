@@ -259,7 +259,8 @@ def _line(ev: pd.DataFrame, typ: str, period: str, mult: float = 1.0) -> dict:
 def decide():
     """The batch rule. Run only after cycle.py has scored the batch; both periods are printed in this one command."""
     G.PERIODS["early"] = PERIOD["early"]
-    late, early = table("late"), table("early")
+    late = table("late")
+    early = table("early") if (OUT_E / "events_ES.parquet").exists() else None     # None: the window gate failed, the leg was dropped
     res = {}
     for typ in ("pre", "pre_m5"):
         r = res[typ] = _line(late, typ, "discovery")
@@ -267,7 +268,7 @@ def decide():
               f"{r['r_ctrl']:+.4f} R, difference t {r['t_vs_ctrl']:+.2f} | 2x costs {r['r_2x']:+.4f} | markets {r['mkts_pos']} years {r['yrs_pos']} | "
               f"$ {r['usd_1k']:,.0f} dd {r['dd_1k']:,.0f} | with no stop {r['nostop']:+.4f} R before costs")
     e = {}
-    for typ in ("pre", "pre_m5"):
+    for typ in (("pre", "pre_m5") if early is not None else ()):
         for mult in (1.0, 2.0, 3.0):
             r = e[(typ, mult)] = _line(early, typ, "early", mult)
             if mult == 2.0:
@@ -276,7 +277,11 @@ def decide():
                       f"$ {r['usd_1k']:,.0f} dd {r['dd_1k']:,.0f} | with no stop {r['nostop']:+.4f} R before costs")
         print(f"   2010-15 {typ} net at 1x / 2x / 3x costs: {e[(typ, 1.0)]['r_net']:+.4f} / {e[(typ, 2.0)]['r_net']:+.4f} / {e[(typ, 3.0)]['r_net']:+.4f} R")
     p = res["pre"]
-    ok = dict(t_zero=p["t"] >= 2.0, t_control=p["t_vs_ctrl"] >= 2.0, twice_costs=p["r_2x"] > 0, early_positive_at_2x=e[("pre", 2.0)]["r_net"] > 0)
+    ok = dict(t_zero=p["t"] >= 2.0, t_control=p["t_vs_ctrl"] >= 2.0, twice_costs=p["r_2x"] > 0)
+    if early is not None:
+        ok["early_positive_at_2x"] = e[("pre", 2.0)]["r_net"] > 0
+    else:
+        print("2010-15 leg: not built (the window gate failed; batch c62_prefomc.json), so the batch rule has three conditions")
     print("batch rule:", ok, "->", "CONFIRMED on 2019-22 (report to the coordinator; a 2016-18 repeat is its decision)" if all(ok.values()) else "NOT confirmed")
 
 
