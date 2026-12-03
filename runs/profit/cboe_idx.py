@@ -1,4 +1,4 @@
-"""Profit lane P6: Cboe's free daily histories of its option-strategy benchmark indexes and of the VIX family.
+"""Profit lane P7: Cboe's free daily histories of its option-strategy benchmark indexes and of the VIX family.
 
     python3 runs/profit/cboe_idx.py download     # about a minute; prints row counts and dates only
     python3 runs/profit/cboe_idx.py check

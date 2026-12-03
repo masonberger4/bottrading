@@ -1,5 +1,5 @@
-"""Profit lane P6: S10, selling index options through Cboe's published benchmark rules, with the stock exposure hedged
-out. The rule is PREREG_P6.md, word for word.
+"""Profit lane P7: S10, selling index options through Cboe's published benchmark rules, with the stock exposure hedged
+out. The rule is PREREG_P7.md, word for word.
 
 `hedged`, `overlay` and `timed` are pure functions of level series and a daily cash rate (tested on synthetic prices).
 The `sleeve_*` functions feed them the real Cboe index levels, SPY and the bill rate and keep CHOOSE dates only.

@@ -1,4 +1,7 @@
-# Profit lane, pre-registration P6: selling index options (written 2026-12-03, before any return of these rules was computed on our data)
+# Profit lane, pre-registration P7: selling index options (written 2026-12-03, before any return of these rules was computed on our data)
+
+File name: pushed as PREREG_P6.md at 1303e79, before any return was read. Renamed P7 (text unchanged below this
+line) because the parallel thread's month-end Treasuries test also took the name P6 and merged first (PR #358).
 
 Mase asked (20:25 and 20:26 UTC): "are we looking into options trading strategies?", "options on futures strategies?
 option spreads?". Nothing with options had been tested. The coordinator's brief: start on free data (Cboe's benchmark

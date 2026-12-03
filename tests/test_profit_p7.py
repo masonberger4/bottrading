@@ -1,4 +1,4 @@
-"""Profit lane P6: the hedge uses only earlier days, removes the stock exposure, and the costs are what the note says."""
+"""Profit lane P7: the hedge uses only earlier days, removes the stock exposure, and the costs are what the note says."""
 import sys
 from pathlib import Path
 

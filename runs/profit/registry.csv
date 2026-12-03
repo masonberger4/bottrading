@@ -47,14 +47,14 @@ PR0036,2026-12-03,P5 screen (8972e20),S9 on S1's scored days,2010-09..2013 + 201
 PR0037,2026-12-03,P5 screen (8972e20),S9 control: SPY on all other days,2010-09..2013 + 2019-22,1847,0.59,1.6,1.7,,0.906,0.421,9373,68698,-38316,no,reported
 PR0038,2026-12-03,P5 screen (8972e20),S9 on its own window (1993-02..2013 + 2019-22),1993-02..2013 + 2019-22,6277,0.429,2.14,2.28,1.85,0.425,0.45,6805,169513,-38089,no,reported
 PR0039,2026-12-03,P5 screen (8972e20),B5 = S1 + S2 + S4 + S9 equal risk (holds seen sleeves),2010-09..2013 + 2019-22,1678,1.405,3.62,3.64,2.59,1.214,1.55,22300,148491,-16903,no,reported
-PO0001,2026-12-03,P6 screen (1303e79),"S10 hedged PUTY (2% OTM put selling), own window  [LEAD ROW]",1993-08..2013 + 2019-22,6148,-0.046,-0.23,-0.26,-0.68,0.083,-0.545,-737,-17985,-113894,screen lead row,not a lead: closed
-PO0002,2026-12-03,P6 screen (1303e79),"S10 hedged PUTY, D88 window",2010-09..2013 + 2019-22,1847,-0.548,-1.48,-1.74,-1.72,-0.576,-0.545,-8695,-63725,-86667,no,reported
-PO0003,2026-12-03,P6 screen (1303e79),"S10 hedged PUT (at the money), 2007-07..2013 + 2019-22",2007-07..2013 + 2019-22,2643,-0.079,-0.26,-0.3,-0.55,0.121,-0.418,-1253,-13145,-63102,no,reported
-PO0004,2026-12-03,P6 screen (1303e79),"S10 hedged WPUT (weekly), 2006-08..2013 + 2019-22",2006-08..2013 + 2019-22,2873,-0.507,-1.71,-1.82,-2.57,-0.01,-1.476,-8043,-91691,-120895,no,reported
-PO0005,2026-12-03,P6 screen (1303e79),"S10 hedged BXMD (30-delta call selling), own window",1993-08..2013 + 2019-22,6147,0.063,0.31,0.4,-0.43,0.232,-0.716,995,24259,-79042,no,reported
-PO0006,2026-12-03,P6 screen (1303e79),"S10 hedged CNDR (iron condor), own window",1993-08..2013 + 2019-22,6147,0.125,0.62,0.7,0.06,0.256,-0.521,1982,48355,-89742,no,reported
-PO0007,2026-12-03,P6 screen (1303e79),"S10 hedged BFLY (iron butterfly), own window",1993-08..2013 + 2019-22,6147,-0.022,-0.11,-0.12,-0.47,0.032,-0.255,-355,-8661,-101042,no,reported
-PO0008,2026-12-03,P6 screen (1303e79),"Put overlay: PPUT minus SPY (5% protective put), own window",1993-02..2013 + 2019-22,6274,-0.382,-1.91,-2.46,-2.09,-0.418,-0.26,-6068,-151068,-152317,no,reported
-PO0009,2026-12-03,P6 screen (1303e79),"Timed: hedged PUT only after VIX < 3-month VIX, D88 window",2010-09..2013 + 2019-22,1847,-0.376,-1.02,-1.08,-1.62,-0.355,-0.4,-5976,-43801,-83090,no,not a lead: closed
-PO0010,2026-12-03,P6 screen (1303e79),"Unhedged PUTY in excess of bills, own window",1993-08..2013 + 2019-22,6148,0.345,1.71,2.01,,0.359,0.31,5484,133791,-51054,no,reported
-PO0011,2026-12-03,P6 screen (1303e79),B6 = S1 + S2 + S4 + hedged PUTY equal risk (holds seen sleeves),2010-09..2013 + 2019-22,1678,1.14,2.94,2.96,1.87,0.66,1.513,18092,120470,-18435,no,reported
+PO0001,2026-12-03,P7 options screen (1303e79; filed as P6),"S10 hedged PUTY (2% OTM put selling), own window  [LEAD ROW]",1993-08..2013 + 2019-22,6148,-0.046,-0.23,-0.26,-0.68,0.083,-0.545,-737,-17985,-113894,screen lead row,not a lead: closed
+PO0002,2026-12-03,P7 options screen (1303e79; filed as P6),"S10 hedged PUTY, D88 window",2010-09..2013 + 2019-22,1847,-0.548,-1.48,-1.74,-1.72,-0.576,-0.545,-8695,-63725,-86667,no,reported
+PO0003,2026-12-03,P7 options screen (1303e79; filed as P6),"S10 hedged PUT (at the money), 2007-07..2013 + 2019-22",2007-07..2013 + 2019-22,2643,-0.079,-0.26,-0.3,-0.55,0.121,-0.418,-1253,-13145,-63102,no,reported
+PO0004,2026-12-03,P7 options screen (1303e79; filed as P6),"S10 hedged WPUT (weekly), 2006-08..2013 + 2019-22",2006-08..2013 + 2019-22,2873,-0.507,-1.71,-1.82,-2.57,-0.01,-1.476,-8043,-91691,-120895,no,reported
+PO0005,2026-12-03,P7 options screen (1303e79; filed as P6),"S10 hedged BXMD (30-delta call selling), own window",1993-08..2013 + 2019-22,6147,0.063,0.31,0.4,-0.43,0.232,-0.716,995,24259,-79042,no,reported
+PO0006,2026-12-03,P7 options screen (1303e79; filed as P6),"S10 hedged CNDR (iron condor), own window",1993-08..2013 + 2019-22,6147,0.125,0.62,0.7,0.06,0.256,-0.521,1982,48355,-89742,no,reported
+PO0007,2026-12-03,P7 options screen (1303e79; filed as P6),"S10 hedged BFLY (iron butterfly), own window",1993-08..2013 + 2019-22,6147,-0.022,-0.11,-0.12,-0.47,0.032,-0.255,-355,-8661,-101042,no,reported
+PO0008,2026-12-03,P7 options screen (1303e79; filed as P6),"Put overlay: PPUT minus SPY (5% protective put), own window",1993-02..2013 + 2019-22,6274,-0.382,-1.91,-2.46,-2.09,-0.418,-0.26,-6068,-151068,-152317,no,reported
+PO0009,2026-12-03,P7 options screen (1303e79; filed as P6),"Timed: hedged PUT only after VIX < 3-month VIX, D88 window",2010-09..2013 + 2019-22,1847,-0.376,-1.02,-1.08,-1.62,-0.355,-0.4,-5976,-43801,-83090,no,not a lead: closed
+PO0010,2026-12-03,P7 options screen (1303e79; filed as P6),"Unhedged PUTY in excess of bills, own window",1993-08..2013 + 2019-22,6148,0.345,1.71,2.01,,0.359,0.31,5484,133791,-51054,no,reported
+PO0011,2026-12-03,P7 options screen (1303e79; filed as P6),B6 = S1 + S2 + S4 + hedged PUTY equal risk (holds seen sleeves),2010-09..2013 + 2019-22,1678,1.14,2.94,2.96,1.87,0.66,1.513,18092,120470,-18435,no,reported

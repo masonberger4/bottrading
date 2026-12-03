@@ -6,7 +6,7 @@ Every call is a free metadata call (get_cost, get_billable_size, get_dataset_ran
 download call in this file. The key is read from DATABENTO_API_KEY (the environment, else the user's registry) and is
 never printed. Output: one line per request, then a JSON block.
 
-Why these requests (profit lane P6, PREREG_P6.md): Cboe's free index files cannot test verticals, calendars, other
+Why these requests (profit lane P7, PREREG_P7.md): Cboe's free index files cannot test verticals, calendars, other
 strikes or options on ES / NQ futures. That needs, per option and day, a price that could be traded (settlement or
 closing quotes) plus the contract definitions (strike, expiry, put or call).
 """

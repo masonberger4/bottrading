@@ -263,7 +263,7 @@ line (PREREG_P3.md's table lists what does not).
 Counts after P5: registry 39 scored rows (PR0001-PR0039) plus 9 look rows. Shared count 1,487. Confirmatory 4 of 5,
 looks 4 of 5, ledger N 1,422 (bar 4.14): all unchanged.
 
-## P6 (2026-12-03): selling index options, on Cboe's free benchmark indexes (PREREG_P6.md at 1303e79)
+## P7 (2026-12-03): selling index options, on Cboe's free benchmark indexes (PREREG_P7.md; pushed as PREREG_P6.md at 1303e79, renamed because the parallel thread's month-end Treasuries test is also P6)
 Mase asked whether options, options on futures and option spreads are being looked at. First test with options in
 the project. Free data only: Cboe's daily total-return indexes of fixed S&P 500 option rules (history from 1986; the
 option is sold at the traded price on each roll, so the index is not marked at an untradeable mid). Each index is held
@@ -317,7 +317,7 @@ timing signal. The timing row is not a lead either.
 - Weakness of the test, as pre-registered: power about 34% for row 1; a "nothing" does not prove the premium is
   absent, and the daily hedge ratio is cruder than the monthly regressions in the papers.
 
-Counts after P6: registry 39 PR rows + 11 PO rows + 9 look rows. Shared count +11 from this thread (the parallel
+Counts after P7: this thread adds 11 PO rows to the registry. Shared count +11 from this thread (the parallel
 thread adds its own; the coordinator sums). Confirmatory 4 of 5, looks 4 of 5, ledger N 1,422: unchanged.
 
 ## The Databento quote for option chains (2026-12-03 20:43 UTC; `runs/quote_options.py` on the laptop; 160 free metadata calls, nothing bought)

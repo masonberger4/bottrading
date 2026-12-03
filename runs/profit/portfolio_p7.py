@@ -1,6 +1,6 @@
-"""Profit lane P6: score the pre-registered rows of PREREG_P6.md once; write results/p6_* and append registry.csv.
+"""Profit lane P7: score the pre-registered rows of PREREG_P7.md once; write results/p7_* and append registry.csv.
 
-    python3 runs/profit/portfolio_p6.py
+    python3 runs/profit/portfolio_p7.py
 
 S10 (index-option selling through Cboe's benchmark indexes, stock exposure hedged), the put overlay, the VIX
 term-structure timing row and B6 for the trader's view. No confirmatory slot, no look. Statistics are P1's.
@@ -26,7 +26,7 @@ import s4_s6 as S46  # noqa: E402
 import s10_optidx as S10  # noqa: E402
 
 OUT = HERE / "results"
-PREREG = "P6 screen (1303e79)"
+PREREG = "P7 options screen (1303e79; filed as P6)"
 D88 = "2010-09..2013 + 2019-22"
 D88_START = pd.Timestamp("2010-09-01")
 CRISES = {"2007-10..2009-03": ("2007-10-09", "2009-03-31"), "2020-02-19..2020-04": ("2020-02-19", "2020-04-30")}
@@ -160,10 +160,10 @@ def main() -> None:
     pd.set_option("display.width", 250)
     print(tab.to_string(index=False))
     print(json.dumps(extra, indent=1, default=str))
-    tab.to_csv(OUT / "p6_rows.csv", index=False)
-    (OUT / "p6_result.json").write_text(json.dumps({"rows": rows, "extra": extra}, indent=1, default=str))
+    tab.to_csv(OUT / "p7_rows.csv", index=False)
+    (OUT / "p7_result.json").write_text(json.dumps({"rows": rows, "extra": extra}, indent=1, default=str))
     pd.DataFrame({**{f"h_{n}": H[n]["net"] for n in names}, "overlay": ov, "timed": tm["net"], "unhedged_PUTY": un,
-                  "B6": B6}).to_csv(OUT / "p6_daily.csv")
+                  "B6": B6}).to_csv(OUT / "p7_daily.csv")
 
     reg = HERE / "registry.csv"
     if "PO0001" not in reg.read_text():
