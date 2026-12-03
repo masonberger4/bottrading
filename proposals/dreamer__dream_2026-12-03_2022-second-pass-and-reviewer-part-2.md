@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-03 02:09:43Z; target: dream_2026-12-03_2022-second-pass-and-reviewer-part-2.md; reason: On-resolve dream report (two threads); link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPBh6qCZL8cayyL6vYnHf9tb; status: open -->
+<!-- proposal by dreamer at 2026-12-03 02:09:43Z; target: dream_2026-12-03_2022-second-pass-and-reviewer-part-2.md; reason: On-resolve dream report (two threads); link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPBh6qCZL8cayyL6vYnHf9tb; status: closed (R21, T8 applied 2026-12-03) -->
 # Dream report, on-resolve: "Finish the 2022 Mentorship review" and "Review each loop round, part 2" (2026-12-03 02:20 UTC)
 | ID | Priority | File | What | Uplift |
 |---|---|---|---|---|
