@@ -1,0 +1,6 @@
+rclast: takes 20 of 45 (4 ES / 16 NQ points, +/-10 min, same leg); 1-point 9; opposite side in the same run 1
+  taken: E03 E04 E05 E07 E08 E10 E14 E16 E17 E20 E21 E23 N01 N03 N05 N13 N14 N15 N16 L03
+  missed: E01 E02 E06 E09 E11 E12 E13 E15 E18 E19 E22 E24 E25 N02 N04 N06 N07 N08 N09 N10 N11 N12 N17 L01 L02
+  price placebo (200 draws, trades with a spoken price): median 3, 95th percentile 5; real takes with a price 19  ->  above the 95th percentile
+  chance (mirrored run rclastm: engine told the other side): 13 of 45  ->  beats chance, lead 7
+  mirrored takes: E05 E10 E13 E14 E16 E17 E20 E21 E22 N10 N14 N15 N16

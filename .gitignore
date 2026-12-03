@@ -32,3 +32,4 @@ data/ict_frames/
 
 # Conflict scorecard data is source, not output
 !mentorship/scorecard/*.csv
+mentorship/strategy_traced.py

@@ -1,0 +1,10 @@
+bestc: takes 23 of 45 (4 ES / 16 NQ points, +/-10 min, same leg); 1-point 11; opposite side in the same run 1
+  taken: E02 E03 E04 E05 E08 E09 E10 E11 E14 E15 E16 E17 E20 E21 E23 N01 N03 N06 N14 N15 N16 L02 L03
+  missed: E01 E06 E07 E12 E13 E18 E19 E22 E24 E25 N02 N04 N05 N07 N08 N09 N10 N11 N12 N13 N17 L01
+  HOLD: held (not taken) 6  ->  taken or held 29 of 45; other side in the same run: held 0, taken or held 1
+  held: E07 E13 E18 N04 N05 N09
+  price placebo (200 draws, trades with a spoken price): median 3, 95th percentile 6; real takes with a price 22  ->  above the 95th percentile
+  chance (mirrored run bestcm: engine told the other side): 17 of 45  ->  beats chance, lead 6
+  mirrored takes: E05 E10 E13 E14 E16 E17 E19 E20 E21 E22 E24 N10 N13 N14 N15 N16 L02
+  HOLD chance (mirrored run): held 1  ->  taken or held 18 of 45; lead 11
+  mirrored held: E06

@@ -216,6 +216,11 @@ class Params:
     fd1_stop: str = "gap"              # fidelity part 5 (fd1.py): the stop of a continuation / re-entry gap order. "gap" = one pad under the gap's three candles (part 4, our
                                        # interpretation); "ext" = one pad under the leg's extreme (the swept low the shift came from; for a re-entry with no shift the
                                        # session low so far), as ob_stop="ext" does for the order-block entry. Fitted on E06, E07, E19 (the gap stop is hit before his entry)
+    fd1_draw: str = "order"            # fidelity part 7 (fd1.py): when the continuation_entry idea ends on its draw. "order" (as built) = the final target of the first order armed after the shift has printed -
+                                       # with min_draw_pts=0 that level is a few points away and the idea ends within minutes of the shift (traced on L01, N13). "off" = the draw never ends it: only the
+                                       # low the shift came from (traded through) and the session's end do
+    reentry_until_fill: bool = False   # fidelity part 7 (fd1.py): reentry_after_exit arms ONE gap order per exit (False, as built), and when that order is dropped unfilled (run_cancel, the 30-minute
+                                       # expiry) the re-entry is spent (traced on L01, N13). True = every newer gap completed after the exit arms again until a trade fills
     release_entry: bool = False        # fidelity part 3 section 1e #4 (fd1.py; E25, N07, N04, N05; FIDELITY THIN): the release bar of a jobs / CPI / FOMC day that runs a 60-minute low and closes back above
                                        # it arms an entry at its close, stop under its low. Needs a session window open at the release (am_from_0830 for 08:30)
     release_entry_times: tuple = (510, 840)   # the release bars of release_entry: 08:30 and 14:00
@@ -857,6 +862,9 @@ class Params:
                                          # "last" = only at the last rung, "off" = never (loosened)
     run_cancel_fresh: bool = True        # 2026-12-03 fix: with run_cancel "t1" only a rung the leg had NOT yet traded when the order was armed counts as
                                          # "ran to target without us" (_run_target); False = the old test (any print at t1, even one made before the order)
+    run_cancel_spent: str = "last"       # fidelity part 7 (traced on 2022-02-28, the 10:22 order): with run_cancel "t1" + run_cancel_fresh, an order whose EVERY rung the leg had already traded
+                                         # when it was armed. "last" (as built) = it falls back to the last rung, a level already behind the leg's high, so the next bar that prints there drops the
+                                         # order - the very case run_cancel_fresh was written to stop. "high" = only a print above the leg's high at arming (new ground made without us) drops it
     entry_order: str = "limit"           # E1: "stop_cc" = a buy stop at the array top [CC] (never chases)
     add_order: str = "limit"             # E1: "market" = an add fills at the open after the retest bar
     fill_through: float = 0.0            # E3: ticks a limit entry must print THROUGH (0 = any print below)
@@ -3679,6 +3687,10 @@ class Params:
             raise ValueError("session_trades >= 1")
         if self.fd1_stop not in ("gap", "ext"):
             raise ValueError("fd1_stop in ('gap', 'ext')")
+        if self.run_cancel_spent not in ("last", "high"):
+            raise ValueError("run_cancel_spent in ('last', 'high')")
+        if self.fd1_draw not in ("order", "off"):
+            raise ValueError("fd1_draw in ('order', 'off')")
         if int(self.reentry_after_exit) < 0:
             raise ValueError("reentry_after_exit >= 0")
         if self.breaker_zone not in L.BREAKER_MODES:
@@ -6783,6 +6795,8 @@ def _run_target(sd, o, p) -> float:
     for v in sorted({float(o["t1"]), *(float(x) for x in (o.get("levels") or ()))}):
         if v > hi0:
             return v
+    if p.run_cancel_spent == "high":
+        return hi0 + p.tick               # every rung was already traded at arming: only new ground above the leg's high is a run made without us
     return last
 
 

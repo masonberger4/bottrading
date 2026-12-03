@@ -19,10 +19,23 @@ kw = eval(sys.argv[4]) if len(sys.argv) > 4 else {}
 out = sys.argv[5] if len(sys.argv) > 5 else "."
 tf = int(sys.argv[6]) if len(sys.argv) > 6 else 5
 S.DEC_BASE.update(risk_dollars=1000.0, max_notional=1e12)          # Mase 2026-11-16: no sizing cap in backtests
+if os.environ.get("ICT_DAY"):               # fidelity part 7 (diagnostic): one day only - every frame is cut to the 60 days before it and the day itself, so a run takes seconds
+    _d1 = pd.Timestamp(os.environ["ICT_DAY"], tz=B.NY) + pd.Timedelta(days=1)
+    _d0 = _d1 - pd.Timedelta(days=61)
+    _load0, _meta0 = B.load, B.load_meta
+    B.load = lambda *a_, **k_: (lambda f: f[(f.index >= _d0) & (f.index < _d1)])(_load0(*a_, **k_))
 ST.FUNNEL = Counter()
 if os.environ.get("ICT_TRACE"):
     _ict = pd.read_csv(os.environ.get("ICT_TRADES", os.path.dirname(os.path.abspath(__file__)) + "/ict_trades.csv"), sep="|", dtype=str)
     ST.TRACE_DAYS |= set(_ict.date[_ict.sym == sym])
+    from mentorship import fd1 as _F1        # fidelity part 7: the fd1 counters (continuation / re-entry / release) join the trace as "f:fd1:<name>"
+    _h0 = _F1.hit
+
+    def _h1(name):
+        _h0(name)
+        ST._trf("fd1:" + name)
+
+    _F1.hit = _h1
 rows, cap = [], {}
 run_day0, run0 = B.run_day, B.run
 
