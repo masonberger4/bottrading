@@ -262,3 +262,50 @@ line (PREREG_P3.md's table lists what does not).
 
 Counts after P5: registry 39 scored rows (PR0001-PR0039) plus 9 look rows. Shared count 1,487. Confirmatory 4 of 5,
 looks 4 of 5, ledger N 1,422 (bar 4.14): all unchanged.
+
+## E1, earnings events in single stocks, scored once 2026-12-03 (pre-registration 47cab36; a free screen on survivor data; no slot, no look)
+Thread "Test stock earnings-event strategies". Exploratory: its job was to decide whether paid data with dead
+companies in it ($69, Sharadar) is worth buying for this family. Rows EA0001-EA0008.
+
+Data: Nasdaq earnings calendar 2009-01..2026-12 (225,938 rows) and Yahoo daily bars of its 5,212 symbols. Both list
+only what still trades (2010: 8,729 rows, 2,311 symbols, against 4,000+ real companies), no time of day. On
+2010-13 and 2019-22: 92,649 calendar rows, 66,635 eligible events (72%), 21,738 SMALL ($0.5-10M a day traded) and
+33,830 BIG events with both ranks.
+
+| row | Sharpe | t | 2010-13 | 2019-22 | $ a year at $1k daily risk | drawdown |
+|---|---|---|---|---|---|---|
+| 1 SMALL, both signals, days 2-60, best minus worst, no costs (LEAD ROW) | 0.64 | 1.81 | 0.94 | 0.52 | 10,185 | -45,165 |
+| 2 SMALL, best group held long, hedged with IWM, after costs | 0.17 | 0.48 (twice the costs -1.17) | -0.00 | 0.28 | 2,699 | -55,667 |
+| 3 SMALL, analyst surprise alone, no costs | 0.72 | 2.02 | 0.88 | 0.65 | 11,366 | -59,929 |
+| 4 SMALL, announcement return alone, no costs | 0.25 | 0.71 | 0.90 | -0.10 | 4,008 | -68,162 |
+| 5 SMALL, both signals, days 2-6, no costs | 0.35 | 0.99 | 1.21 | -0.09 | 5,555 | -33,442 |
+| 6 BIG, both signals, days 2-60, no costs (control) | 0.34 | 0.96 | 0.80 | 0.11 | 5,415 | -31,808 |
+| 7 announcement premium, BIG, days -1..+1, hedged with SPY, no costs | 0.40 | 1.13 | 0.38 | 0.45 | 6,366 | -42,898 |
+| 8 the same after costs | -0.15 | -0.43 (twice the costs -2.00) | -0.47 | -0.03 | -2,435 | -60,419 |
+
+Verdict by the rule written first: NOT A LEAD, for the drift (row 1 t 1.81, under 2; row 2 not positive in 2010-13)
+and for the premium (row 8 negative). The purchase is not recommended for this family. No other window, threshold,
+group or signal is tried on these data.
+
+What the numbers say, in words:
+- The drift is there before costs at about the size the papers give: 6.4% a year between the best and worst small
+  names (Sharpe 0.64; planned 0.75 to 1.1 at Martineau's microcap size), positive in both periods and in 7 of 8
+  years. It is almost all on the long side: the best group beat IWM by 5.6% a year (t 2.14), the worst lagged by 1.1%.
+  About 100 names a leg; 3,679 and 3,827 positions.
+- What a small account can trade (long the best group, short IWM) keeps 1.2% a year of that after costs on 7.3%
+  volatility: $2,699 a year at $1k daily risk against a $55,667 drawdown, zero in 2010-13, and a loss at twice the
+  costs. Costs took about 4.4% a year (about 4.6 round trips a year in names that cost 25 to 50 bp a side). The costs
+  are assumptions (no quotes), so this row could be better or worse in real trading, but the gap to a usable Sharpe
+  is large either way.
+- The analyst surprise carries it (row 3, t 2.02); the price reaction alone does not (row 4), and nothing is left in
+  the first five days (row 5) or in large names (row 6) after 2019. That is Martineau's picture.
+- The announcement premium: 0.10% an event before costs (37,736 events, month-clustered t 0.88), less than the
+  10 to 20 bp it costs to trade in and out. Heitz et al. are right for our purposes.
+- Without the bad-tick filter (9 events dropped, one of them a +471% day in the worst group) row 1 is Sharpe 0.50,
+  t 1.41. The largest single position-day kept is +182%.
+- Limits: survivors only (long-only numbers are biased up; the spread probably toward zero), the surprise is as
+  stored today, the date is the actual one. "No reason to pay", not "shown absent".
+
+Counts after E1: this lane adds 8 scored rows (EA0001-EA0008) to the registry and to the shared count (1,487 + 8,
+plus whatever other lanes add). Confirmatory 4 of 5, looks 4 of 5, ledger N 1,422: unchanged. 2014-18 and 2023-26
+untouched for single stocks: no return dated there was computed.

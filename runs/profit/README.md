@@ -30,7 +30,8 @@ stocks on SURVIVOR data: drift after the announcement, the announcement premium)
 calendar, raw at /mnt/project-files/mentorship/data/nasdaq_earnings/), `earn_prices.py` (Yahoo daily bars of the
 calendar's symbols and their loader, raw at /mnt/project-files/mentorship/data/yahoo_stocks/), `earn_event.py` (the
 builder), `portfolio_e1.py` (scores once; do not run again to choose), `results/e1_*`. Exploratory only: its job is
-to decide whether paid data with dead companies in it is worth buying for this family.
+to decide whether paid data with dead companies in it is worth buying for this family. Result: not a lead (best
+minus worst small names Sharpe 0.64, t 1.81 before costs; the tradable long-and-hedged form 0.17 after costs).
 
 Counts: registry 39 scored rows (PR0001-PR0039) plus 9 look rows (PL0001-PL0009, 2014-18). Shared count 1,487. Loop ledger N unchanged at 1,422 (bar 4.14).
 Confirmatory rules used: 4 of 5 (P passed; Q of P2 not confirmed). Looks: 4 of 5 used (look 4 = P1 on 2014-18, passed). 2023-26 untouched.
