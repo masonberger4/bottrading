@@ -53,6 +53,9 @@ def rd(v, sym, y):
             t = pd.read_csv(f"{OUT}/trades_{sym}_{v}_{y}.csv")
         except Exception:
             t = pd.DataFrame()
+        if os.environ.get("ICT_ENTRY_ONLY"):          # fresh-trades test: refuse a trade file that carries any outcome column
+            bad = [c for c in t.columns if c in ("exit_time", "exit_reason", "R", "net", "gross", "costs", "n_adds", "adds_list", "mfe", "mae")]
+            assert not bad and not HOLD and not ADDS, f"ICT_ENTRY_ONLY: outcome columns {bad} (or GATE_HOLD / GATE_ADDS) are not allowed in the fresh-trades test"
         if ADDS and len(t) and "adds_list" in t.columns:
             extra = []
             for r in t[t.adds_list.notna()].itertuples():
