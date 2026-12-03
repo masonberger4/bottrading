@@ -7,7 +7,7 @@ Follow-up to `docs/extraction_audit_2026-12-03.md`, item 3: the 11 cards decided
 ## Result
 
 **No engine default changes.** One count winner changed sides (MIN-ROOM), one tie broke against the old pick
-(MONDAY), one lead became a tie (UNICORN); in each the default stays, for the reasons below. 172 of 184 rows
+(MONDAY), one lead became a tie (UNICORN); in each the default stays, for the reasons below. 173 of 184 rows
 hold as written. 10 rows no longer count (kept in `mentorship/scorecard/evidence_excluded.csv` with the reason),
 1 row moved to the other position, 2 rows added, 5 timestamps corrected.
 
