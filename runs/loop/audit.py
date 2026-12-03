@@ -98,6 +98,11 @@ def check_ledger(rows: list[dict], batches: dict[int, dict], use_git: bool = Tru
             bad.append(f"cycle {c}: '{n}' is in the ledger but not in the batch file")
         if use_git:
             t_batch = _first_commit(b["_path"])
+            # D39: a batch renamed or renumbered in a merge keeps its text, so date it by when its hypotheses first
+            # appeared in any batch file (the latest of them), whatever the file was called then
+            seen_at = [_first_commit(b["_path"].parent, json.dumps(h["name"])[1:-1]) for h in b["hypotheses"]]
+            if seen_at and all(seen_at):
+                t_batch = max(seen_at)
             t_rows = _first_commit(ledger, next(r["id"] for r in rows if int(r["cycle"]) == c) + ",")
             if t_batch is None:
                 bad.append(f"cycle {c}: batch file is not committed")

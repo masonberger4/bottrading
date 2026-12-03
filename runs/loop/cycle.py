@@ -70,6 +70,12 @@ def run(batch_path: str, ledger: Path = G.LEDGER) -> list[dict]:
             print(f"skipped {hyp['name']}: {hyp['skipped']}")
             Path(batch_path).write_text(json.dumps(batch, indent=1))
             continue
+        gone = led.retired() & set(str(hyp.get("parent", "")).split("/"))
+        if gone:                                            # D40: no new layers on a result that failed out of sample
+            hyp["skipped"] = f"parent {'/'.join(sorted(gone))} failed its look outside 2019-22 and is retired"
+            print(f"skipped {hyp['name']}: {hyp['skipped']}")
+            Path(batch_path).write_text(json.dumps(batch, indent=1))
+            continue
         try:
             row = led.test(ev, hyp, cycle=batch["cycle"], stage=batch["stage"], table=table)
         except ValueError as err:                           # a near-copy: not run, not counted
