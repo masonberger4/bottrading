@@ -1304,3 +1304,6 @@ Against the rule written first: 'nothing'. The both-keys cell is not positive, i
 parents (t 0.3), and is within 0.02 R of every placebo and single-key cell (0.05 R was required). ICT's claim that
 only price-and-time gaps beat 50 / 50 is not seen on this entry: all five cells lose about the same. Not sliced.
 Not modelled: carrying an on-grade gap to the next macro, NDOG / NWOG quadrants, the 40-handle break-even.
+Counts: `grade.py --power` printed 22,044 rows for the primary and the score shows 20,480. The difference is the 1,564
+rows with `pre` = 1 (price already at or inside the gap when it became known), which `gates.py` leaves out of every
+score; `--power` did not apply that filter. No row lacked an outcome.
