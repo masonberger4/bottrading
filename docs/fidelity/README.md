@@ -41,3 +41,23 @@ rules that choose the pool, the side and the moment do not land on his trades.
    entry-to-origin distance), still unscored.
 Fidelity on the 16 examples is a gate, not a score: a variant should be scored only on 2019-22 as usual, and the 13
 example days (2020-05-07 to 2020-06-04) sit inside that window, so they are not independent evidence.
+
+## Draws on liquidity: what the engine has (asked by Mase 2026-12-03 03:58 UTC)
+
+| Draw | In the engine? | Default | In the loop? |
+|---|---|---|---|
+| New week opening gap (Friday close to Sunday 18:00) | yes: `htf.opening_gaps`, `gaps_for_day`, `gap_mode="ict"` (`strategy.py:215`) | on; the last 60 trading days of gaps (`nwog_days`), edges and midpoint as targets; ladders, quarters, bias and regime rules are switches, off | Monday NWOG counts only (nothing found) |
+| New day opening gap | yes, same functions (`ndog_min_pts`, `ndog_life`) | on | no |
+| Opening range gap (16:15 close to 09:30 open) | yes (`org_days=5`, `org_close=975`) | on as targets; `org_draw`, `org_pools` off | no |
+| Higher-timeframe fair value gaps as targets | yes: `htf_targets=("15m","1h","4h","D")` (`strategy.py:227`); weekly as a cap (`htf_resist_cap_tfs`) | on | cycle 23 `htft.py`: nearest untapped 60m / 240m gap as the target, nothing found against the shuffled placebo |
+| Monthly fair value gaps / order blocks | yes, behind `monthly_arrays` (`htf.py:272`), for the bias table | off | no |
+| New month opening gap | **no**, in neither the engine nor the loop | - | - |
+
+The phrase "new month opening gap" / "monthly opening gap" does not occur in any caption file held in the repo
+(`data/ict_captions/`, 0 files), so under rule 5 ("exactly what ICT says") it is not his rule in our corpus. It is
+listed for the loop as an optional, low-priority item, labelled "our idea", not as a missing ICT rule.
+
+Whether the engine's chosen draw equals the target ICT names on his dated calls has NOT been checked here. The
+nearest evidence is PR #77: on ES 2023, 6 of his 25 trades were missed because the engine had locked the draw on the
+other side. That check (his stated target on each of the logged calls against the engine's locked draw that session)
+is the next job and needs the engine run, so it is handed to a fresh thread.
