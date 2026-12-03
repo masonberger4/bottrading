@@ -1,0 +1,82 @@
+{
+ "cycle": 50,
+ "stage": 2,
+ "table": "cont",
+ "design": "D70",
+ "hypotheses": [],
+ "markets": [
+  "EURUSD",
+  "GBPUSD",
+  "USDJPY",
+  "AUDUSD",
+  "USDCAD",
+  "USDCHF",
+  "NZDUSD",
+  "XAUUSD",
+  "XAGUSD",
+  "WTIUSD",
+  "BCOUSD"
+ ],
+ "index_markets": [
+  "GRXEUR",
+  "UKXGBP",
+  "JPXJPY",
+  "FRXEUR",
+  "HKXHKD",
+  "AUXAUD",
+  "ETXEUR"
+ ],
+ "futures": [
+  "ES",
+  "NQ",
+  "YM"
+ ],
+ "period": [
+  "2019-01-01",
+  "2022-12-31"
+ ],
+ "written": "2026-12-03 05:36 UTC, before any mean or sign of any row on this table was seen (only cont.py build's counts and cont.py power: counts, costs, standard errors). POWER: primary 6,552 trades, 48 months, 11 markets, month-clustered se 0.028 R, so +0.057 R reaches t 2.0; se of the difference to the control 0.026 R. 240m only 5,525 (se 0.030); daily only 1,027 (se 0.055); plain 2,979 (se 0.031); indices 2,595 (se 0.033). Median cost 0.031 R; median hold 1 session, so unmodelled financing is small.",
+ "label": "NOT offered as an ICT model, so no fidelity count (reviewer part 6, 2026-12-03 05:31 UTC). SELECTED AFTER SEEING cycle 28's mirrored rows (both swing fades lost to their mirrored trades at t 2.6 to 3.0 on ES / NQ / YM 2019-22). Counts toward N as one more off-ledger cross-market primary (the fourth).",
+ "what": "The continuation base under reviewer part 4's four conditions (2026-12-03 01:44 UTC) as restated by part 6: (1) chosen after the mirrored rows, so the ES / NQ / YM 2019-22 row is a description and decides nothing; the HistData run is the only test, its rule is written here first, and 2016-18 is not built for any market; (2) control = the same side entered at a random minute of the same market and calendar month with the same stop rule, target and hold, 5 draws a trade, longs and shorts reported apart; (3) one cluster per entry calendar month, market entries at the next 1-minute open, pre-registration pushed and its hash sent before a separate scoring command; (4) the entry is defined from ICT's own vocabulary (displacement through a swing level: a 240m or daily candle that closes beyond a 3-candle swing high / low with a body of at least half its range and a range of at least the 20-candle mean), not as the opposite of an old row. Trade: cont.py docstring. Stop = 0.382 of the 20-session mean daily range (0.5% on the futures), target 2R, held up to 10 (240m) / 30 (daily) sessions.",
+ "costs": "xmkt.COST_PCT round trip in % of price, fixed for cycle 26 before any score. NOT modelled: overnight financing of a spot position (the futures carry it in the price). If the primary holds it is reported as 'holds before financing' and the median hold is printed.",
+ "rule": {
+  "t_min": 2.0,
+  "t_ctl_min": 2.0,
+  "mkts_min": 7,
+  "groups_min": 2,
+  "t_fail_below": 1.0
+ },
+ "pass_rule": "The continuation base HOLDS on these markets only if the primary row meets all six: (1) net R above zero with a month-clustered t of at least 2.0 (one cluster per entry calendar month over all 11 markets); (2) it beats its same-side random control at a month-clustered t of 2.0 (trade minus the mean of its own 5 controls); (3) longs and shorts are each better than their own control; (4) net R positive in 2019-20 and in 2021-22; (5) net R positive on at least 7 of the 11 markets and 2 of the 3 groups (fx, metal, energy); (6) net R positive at twice the costs. It DOES NOT HOLD if net R is zero or less or t is under 1.0. Anything between is inconclusive and treated as not holding. If it holds, the runner reports to the coordinator, who decides on a check on 2016-18 of these markets (not built) and only after that on anything on ES / NQ / YM; the runner takes no look. Whatever the result, the base is not extended by slicing 2019-22, and the futures row cannot make a candidate. The 'plain' row, the timeframe split and the index row are read beside the primary and can pass nothing.",
+ "rows": [
+  {
+   "role": "primary",
+   "name": "displacement close through a 240m / daily swing level, with it, 2R (fx, metals, energy)",
+   "query": "type == 'disp' and group in ['fx', 'metal', 'energy']"
+  },
+  {
+   "role": "secondary",
+   "name": "240m candles only",
+   "query": "type == 'disp' and group in ['fx', 'metal', 'energy'] and tf == '240m'"
+  },
+  {
+   "role": "secondary",
+   "name": "daily candles only",
+   "query": "type == 'disp' and group in ['fx', 'metal', 'energy'] and tf == 'D'"
+  },
+  {
+   "role": "secondary",
+   "name": "plain close through the level, no displacement candle",
+   "query": "type == 'plain' and group in ['fx', 'metal', 'energy']"
+  },
+  {
+   "role": "secondary",
+   "name": "seven foreign stock indices, displacement",
+   "query": "type == 'disp' and group == 'index'"
+  },
+  {
+   "role": "description",
+   "name": "ES NQ YM 2019-22, displacement (selected: description only)",
+   "query": "type == 'disp' and group == 'fut'"
+  }
+ ]
+}

@@ -1,0 +1,410 @@
+{
+ "batch": "c50_cont_xmkt.json",
+ "rows": [
+  {
+   "name": "displacement close through a 240m / daily swing level, with it, 2R (fx, metals, energy)",
+   "role": "primary",
+   "query": "type == 'disp' and group in ['fx', 'metal', 'energy']",
+   "trades": 6552,
+   "months": 48,
+   "r_net": -0.011,
+   "se": 0.0283,
+   "t": -0.39,
+   "r_gross": 0.0215,
+   "r_2x": -0.0436,
+   "r_ctl": 0.0255,
+   "diff": -0.0365,
+   "t_vs_ctl": -1.42,
+   "long": {
+    "trades": 3270,
+    "r_net": 0.0049,
+    "t": 0.13,
+    "r_ctl": 0.0323,
+    "diff": -0.0274,
+    "t_vs_ctl": -0.8
+   },
+   "short": {
+    "trades": 3282,
+    "r_net": -0.0269,
+    "t": -0.72,
+    "r_ctl": 0.0187,
+    "diff": -0.0456,
+    "t_vs_ctl": -1.44
+   },
+   "r_2019_20": 0.0238,
+   "r_2021_22": -0.0442,
+   "mkts_pos": "4/11",
+   "groups_pos": "1/3",
+   "yrs_pos": "2/4",
+   "usd_1k": -72372,
+   "dd_1k_monthly": -179997,
+   "win_share": 0.342,
+   "hold_days_median": 1.0,
+   "exits": {
+    "-1": 4307,
+    "1": 2235,
+    "0": 10
+   },
+   "by_market": {
+    "AUDUSD": -0.0576,
+    "BCOUSD": -0.0197,
+    "EURUSD": -0.007,
+    "GBPUSD": 0.052,
+    "NZDUSD": -0.0975,
+    "USDCAD": -0.1243,
+    "USDCHF": -0.0299,
+    "USDJPY": 0.0151,
+    "WTIUSD": -0.0025,
+    "XAGUSD": 0.079,
+    "XAUUSD": 0.0726
+   },
+   "by_group": {
+    "energy": -0.0114,
+    "fx": -0.0343,
+    "metal": 0.0756
+   },
+   "by_year": {
+    "2019": 0.0143,
+    "2020": 0.0335,
+    "2021": -0.0162,
+    "2022": -0.0722
+   }
+  },
+  {
+   "name": "240m candles only",
+   "role": "secondary",
+   "query": "type == 'disp' and group in ['fx', 'metal', 'energy'] and tf == '240m'",
+   "trades": 5525,
+   "months": 48,
+   "r_net": -0.0219,
+   "se": 0.0295,
+   "t": -0.74,
+   "r_gross": 0.0106,
+   "r_2x": -0.0543,
+   "r_ctl": 0.0129,
+   "diff": -0.0348,
+   "t_vs_ctl": -1.28,
+   "long": {
+    "trades": 2769,
+    "r_net": 0.0,
+    "t": 0.0,
+    "r_ctl": 0.0162,
+    "diff": -0.0162,
+    "t_vs_ctl": -0.44
+   },
+   "short": {
+    "trades": 2756,
+    "r_net": -0.0438,
+    "t": -1.15,
+    "r_ctl": 0.0097,
+    "diff": -0.0535,
+    "t_vs_ctl": -1.71
+   },
+   "r_2019_20": 0.0111,
+   "r_2021_22": -0.0533,
+   "mkts_pos": "5/11",
+   "groups_pos": "2/3",
+   "yrs_pos": "2/4",
+   "usd_1k": -120768,
+   "dd_1k_monthly": -178906,
+   "win_share": 0.339,
+   "hold_days_median": 1.0,
+   "exits": {
+    "-1": 3650,
+    "1": 1865,
+    "0": 10
+   },
+   "by_market": {
+    "AUDUSD": -0.059,
+    "BCOUSD": 0.0046,
+    "EURUSD": -0.0095,
+    "GBPUSD": 0.0503,
+    "NZDUSD": -0.1187,
+    "USDCAD": -0.1483,
+    "USDCHF": -0.0753,
+    "USDJPY": 0.0317,
+    "WTIUSD": -0.0016,
+    "XAGUSD": 0.0583,
+    "XAUUSD": 0.0335
+   },
+   "by_group": {
+    "energy": 0.0016,
+    "fx": -0.0456,
+    "metal": 0.0453
+   },
+   "by_year": {
+    "2019": 0.0007,
+    "2020": 0.0218,
+    "2021": -0.0316,
+    "2022": -0.0752
+   }
+  },
+  {
+   "name": "daily candles only",
+   "role": "secondary",
+   "query": "type == 'disp' and group in ['fx', 'metal', 'energy'] and tf == 'D'",
+   "trades": 1027,
+   "months": 48,
+   "r_net": 0.0471,
+   "se": 0.0545,
+   "t": 0.86,
+   "r_gross": 0.0799,
+   "r_2x": 0.0143,
+   "r_ctl": 0.093,
+   "diff": -0.0459,
+   "t_vs_ctl": -0.85,
+   "long": {
+    "trades": 501,
+    "r_net": 0.0317,
+    "t": 0.45,
+    "r_ctl": 0.1215,
+    "diff": -0.0898,
+    "t_vs_ctl": -1.28
+   },
+   "short": {
+    "trades": 526,
+    "r_net": 0.0618,
+    "t": 0.87,
+    "r_ctl": 0.066,
+    "diff": -0.0042,
+    "t_vs_ctl": -0.05
+   },
+   "r_2019_20": 0.0923,
+   "r_2021_22": 0.0047,
+   "mkts_pos": "6/11",
+   "groups_pos": "2/3",
+   "yrs_pos": "3/4",
+   "usd_1k": 48395,
+   "dd_1k_monthly": -41608,
+   "win_share": 0.36,
+   "hold_days_median": 0.0,
+   "exits": {
+    "-1": 657,
+    "1": 370
+   },
+   "by_market": {
+    "AUDUSD": -0.0503,
+    "BCOUSD": -0.1599,
+    "EURUSD": 0.0083,
+    "GBPUSD": 0.0616,
+    "NZDUSD": 0.011,
+    "USDCAD": -0.0009,
+    "USDCHF": 0.2479,
+    "USDJPY": -0.0789,
+    "WTIUSD": -0.0072,
+    "XAGUSD": 0.1679,
+    "XAUUSD": 0.2609
+   },
+   "by_group": {
+    "energy": -0.0849,
+    "fx": 0.0283,
+    "metal": 0.2142
+   },
+   "by_year": {
+    "2019": 0.0855,
+    "2020": 0.0999,
+    "2021": 0.0679,
+    "2022": -0.0565
+   }
+  },
+  {
+   "name": "plain close through the level, no displacement candle",
+   "role": "secondary",
+   "query": "type == 'plain' and group in ['fx', 'metal', 'energy']",
+   "trades": 2979,
+   "months": 48,
+   "r_net": -0.0832,
+   "se": 0.0313,
+   "t": -2.65,
+   "r_gross": -0.0518,
+   "r_2x": -0.1146,
+   "r_ctl": 0.0524,
+   "diff": -0.1356,
+   "t_vs_ctl": -3.98,
+   "long": {
+    "trades": 1621,
+    "r_net": -0.0869,
+    "t": -2.15,
+    "r_ctl": 0.0383,
+    "diff": -0.1252,
+    "t_vs_ctl": -3.17
+   },
+   "short": {
+    "trades": 1358,
+    "r_net": -0.0788,
+    "t": -1.7,
+    "r_ctl": 0.0692,
+    "diff": -0.148,
+    "t_vs_ctl": -2.91
+   },
+   "r_2019_20": -0.0558,
+   "r_2021_22": -0.1111,
+   "mkts_pos": "2/11",
+   "groups_pos": "0/3",
+   "yrs_pos": "1/4",
+   "usd_1k": -247842,
+   "dd_1k_monthly": -247842,
+   "win_share": 0.318,
+   "hold_days_median": 1.0,
+   "exits": {
+    "-1": 2032,
+    "1": 940,
+    "0": 7
+   },
+   "by_market": {
+    "AUDUSD": 0.043,
+    "BCOUSD": -0.1439,
+    "EURUSD": -0.1212,
+    "GBPUSD": -0.076,
+    "NZDUSD": -0.1527,
+    "USDCAD": -0.1879,
+    "USDCHF": -0.0169,
+    "USDJPY": 0.0845,
+    "WTIUSD": -0.0324,
+    "XAGUSD": -0.1539,
+    "XAUUSD": -0.1278
+   },
+   "by_group": {
+    "energy": -0.0887,
+    "fx": -0.0652,
+    "metal": -0.1411
+   },
+   "by_year": {
+    "2019": -0.1355,
+    "2020": 0.0187,
+    "2021": -0.1451,
+    "2022": -0.08
+   }
+  },
+  {
+   "name": "seven foreign stock indices, displacement",
+   "role": "secondary",
+   "query": "type == 'disp' and group == 'index'",
+   "trades": 2595,
+   "months": 48,
+   "r_net": -0.0198,
+   "se": 0.0331,
+   "t": -0.6,
+   "r_gross": 0.0072,
+   "r_2x": -0.0468,
+   "r_ctl": 0.0365,
+   "diff": -0.0563,
+   "t_vs_ctl": -1.65,
+   "long": {
+    "trades": 1274,
+    "r_net": 0.0037,
+    "t": 0.06,
+    "r_ctl": 0.0804,
+    "diff": -0.0767,
+    "t_vs_ctl": -1.69
+   },
+   "short": {
+    "trades": 1321,
+    "r_net": -0.0425,
+    "t": -0.7,
+    "r_ctl": -0.0059,
+    "diff": -0.0366,
+    "t_vs_ctl": -0.67
+   },
+   "r_2019_20": -0.0394,
+   "r_2021_22": 0.002,
+   "mkts_pos": "4/7",
+   "groups_pos": "0/1",
+   "yrs_pos": "2/4",
+   "usd_1k": -51455,
+   "dd_1k_monthly": -106271,
+   "win_share": 0.34,
+   "hold_days_median": 1.0,
+   "exits": {
+    "-1": 1712,
+    "1": 880,
+    "0": 3
+   },
+   "by_market": {
+    "AUXAUD": -0.0596,
+    "ETXEUR": 0.2824,
+    "FRXEUR": 0.1377,
+    "GRXEUR": 0.0184,
+    "HKXHKD": 0.0509,
+    "JPXJPY": -0.1398,
+    "UKXGBP": -0.1059
+   },
+   "by_group": {
+    "index": -0.0198
+   },
+   "by_year": {
+    "2019": 0.0226,
+    "2020": -0.1082,
+    "2021": 0.0076,
+    "2022": -0.0034
+   }
+  },
+  {
+   "name": "ES NQ YM 2019-22, displacement (selected: description only)",
+   "role": "description",
+   "query": "type == 'disp' and group == 'fut'",
+   "trades": 1495,
+   "months": 48,
+   "r_net": 0.0104,
+   "se": 0.0491,
+   "t": 0.21,
+   "r_gross": 0.0229,
+   "r_2x": -0.0021,
+   "r_ctl": 0.028,
+   "diff": -0.0176,
+   "t_vs_ctl": -0.35,
+   "long": {
+    "trades": 745,
+    "r_net": 0.0589,
+    "t": 0.77,
+    "r_ctl": 0.094,
+    "diff": -0.035,
+    "t_vs_ctl": -0.56
+   },
+   "short": {
+    "trades": 750,
+    "r_net": -0.0379,
+    "t": -0.48,
+    "r_ctl": -0.0375,
+    "diff": -0.0003,
+    "t_vs_ctl": -0.0
+   },
+   "r_2019_20": -0.0598,
+   "r_2021_22": 0.073,
+   "mkts_pos": "1/3",
+   "groups_pos": "1/1",
+   "yrs_pos": "3/4",
+   "usd_1k": 15521,
+   "dd_1k_monthly": -105149,
+   "win_share": 0.342,
+   "hold_days_median": 0.0,
+   "exits": {
+    "-1": 984,
+    "1": 511
+   },
+   "by_market": {
+    "ES": -0.016,
+    "NQ": 0.0841,
+    "YM": -0.0473
+   },
+   "by_group": {
+    "fut": 0.0104
+   },
+   "by_year": {
+    "2019": 0.1117,
+    "2020": -0.2614,
+    "2021": 0.0461,
+    "2022": 0.0976
+   }
+  }
+ ],
+ "verdict": "does not hold",
+ "checks": [
+  "NOT MET: net R above zero with a month-clustered t of at least 2.0",
+  "NOT MET: beats the same-side random entry of the same month at t 2.0",
+  "NOT MET: longs and shorts each better than their own control",
+  "NOT MET: positive in 2019-20 and in 2021-22",
+  "NOT MET: positive on at least 7 markets and 2 groups",
+  "NOT MET: positive at twice the costs"
+ ]
+}
