@@ -43,7 +43,9 @@ No cell passes gate 1 (bar 4.13) and none is better than the rest of H0188 with 
 under 300 trades. The strongest cell with enough trades: yield rising, bull, no news, SMT with the trade: 329 trades,
 +0.348 R, t 2.48, against the rest t 1.36; the same cell on 2016-18 is +0.162 R on 602 trades, t 1.78, against the rest
 t 1.54. That is the one place the two periods agree, it does not meet the rule, and it is one of 16 cells; it is noted,
-not a candidate. Second: yield rising, bear, no news, no SMT: 916 trades, +0.387 R, t 2.40, but 153 trades and -0.021 R
+not a candidate. A 2023-26 look for this cell was pre-registered (e4ab5be) and CANCELLED by the coordinator on the
+reviewer's advice before anything was read (the cell failed its own rule; holdout looks stay 2 of 5). It is a lead
+that was not tested; only its 2023-26 trade count was seen (660 trades on 176 days). Second: yield rising, bear, no news, no SMT: 916 trades, +0.387 R, t 2.40, but 153 trades and -0.021 R
 on 2016-18.
 
 ## Reproduce
