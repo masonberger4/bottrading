@@ -498,3 +498,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v492 | 2026-12-03 02:22:04Z | dreamer | proposals/dreamer__results.md | proposal | R27 OTE Pattern Recognition Series review (PR #202) | cmsg_01FAHERC1Lsrg2bYtrKuRHmPWy7YXghXkV8P7Y8k17Rksi | 5b2c54132e -> c7c9114abe |
 | v493 | 2026-12-03 02:22:10Z | dreamer | proposals/dreamer__dream_2026-12-03_model-review-ote-prs.md | proposal | On-resolve dream report | cmsg_01FAHERC1Lsrg2bYtrKuRHmPWy7YXghXkV8P7Y8k17Rksi | ABSENT -> e3d0557ecf |
 | v494 | 2026-12-03 02:22:52Z | Run memory curator, part 7 | results.md | edit | R27 OTE Pattern Recognition Series review (PR #202): ICT's ordered OTE model is untested by the loop | PR #202 | d6e660457f -> 183592c604 |
+| v495 | 2026-12-03 02:22:54Z | Run memory curator, part 7 | status.md | edit | OTE series review; all ten series reviewed | PR #202 | 50f7683e9e -> 775835ded8 |
