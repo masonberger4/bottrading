@@ -24,3 +24,4 @@ for M in "" 1; do
 done
 python3 runs/fidelity/gate_compare.py "$OUT" fresh_$SET fresh_${SET}_m | tee "$OUT/gate_fresh_$SET.txt"
 python3 runs/fidelity/fresh_day_boot.py "$OUT/gate_fresh_$SET.txt" "$F" | tee -a "$OUT/gate_fresh_$SET.txt"
+for T in 5 15; do GATE_TMIN=$T python3 runs/fidelity/gate_compare.py "$OUT" fresh_$SET fresh_${SET}_m | grep -E "takes|chance" | sed "s/^/  tolerance row, +\/-$T min: /" | tee -a "$OUT/gate_fresh_$SET.txt"; done

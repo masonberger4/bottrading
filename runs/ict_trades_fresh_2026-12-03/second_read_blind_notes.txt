@@ -1,0 +1,21 @@
+# second reader (part 2 thread), written BEFORE comparing with tier_a_new.csv (only XT-01 and XV-01 rows had been seen)
+1526397161893777410|2022-05-16|ES|long|<=11:40 (position first seen 11:40:14, already +4.5 pts; entry minute not shown)|3994.50|3990.25|25 lots, limit 4022.50, paper
+1531628668623241220|2022-05-31|ES|long|08:57 (order toast, clock 08:57:35)|4125.50|4122.50|16 lots, limit 4132.00
+1544396499827703810|2022-07-05|NQ|long|14:20-14:25 (arrow on the 14:20 5m candle; video opens 14:25 in position)|11684.75|11655.25|12 lots, limit 11751.50
+1545393169235431425|2022-07-08|ES|short|08:39 (ticket open 08:39:33, position and sell arrow on the 08:39 candle at 08:40:03)|3887.25|3890.00|8 lots, limit 3875.25
+1534899713320812545|2022-06-09|ES|short|09:37 (ticket open 09:37:05, position on at 09:37:21)|4101.25|4109.50|8 lots (seen before blind read)
+1674452821977038857|2023-06-29|NQ|long|10:55 (toast executed, clock 10:55:36)|15065.75||10 lots NQU2023
+1676932044381626368|2023-07-06|ES|short|08:01 (Sell 10 @ 4460.50 label on the 15s chart at about 08:01; video opens 08:05:09 in position)|4460.50|4462.00|10 lots, limit 4455.50
+1678800654989418502|2023-07-11|NQ|long|11:48 (toast executed, clock 11:48:36)|15185.00||4 lots
+1683472552897773571|2023-07-24|NQ|long|09:28 (toast executed, clock 09:28:13)|15574.75||10 lots
+1684199387574960131|2023-07-26|NQ|short|09:31 (toast executed, clock 09:31:23)|15625.00||6 lots paper
+1686752904953081856|2023-08-02|NQ|short|<=10:42 (in position at 10:42:53 first frame; minute not shown)|15544.50||5 lots AMP live
+1704504337571909876|2023-09-20|NQ|short|<=10:11 (in position at 10:11:27 first frame, +2.75 pts)|15403.00||7 lots NQZ2023
+1716492695827370485|2023-10-23|NQ|short|11:39 (Sell 40 @ 14762.25 label, clock 11:39:28)|14762.25||40 lots NQZ2023
+1716813241115095117|2023-10-24|NQ|short|09:08 (sell arrow on the 09:08 candle, clock 09:08:55, +0.25 pt)|14787.75||10 lots
+1717175096761049533|2023-10-25|NQ|short|09:30 (sell limit 14741.00 resting at 09:29:59, position at 09:30:00)|14741.00|14749.50|15 lots
+1717545600219025817|2023-10-26|NQ|short|09:42 (Sell 10 @ 14410.25 label, clock 09:42:35)|14410.25|14433.25|10 lots
+1718992173712982042|2023-10-30|NQ|long|09:35 (position first on screen, clock 09:35:22)|14388.25|14374.50|10 lots
+1722989905465262129|2023-11-10|ES|short|09:30 (Sell 5 @ 4384.50 arrow on the 09:30 candle; first frame 09:31:32 in position)|4384.50|4385.75|5 lots ESZ2023
+1723009925448687792|2023-11-10|NQ|long|10:49 (Buy 10 @ 15354.50 label, clock 10:49:29)|15354.50|15338.75|10 lots; detector shows a short later in the video (check)
+1843364511958634506|2024-10-07|NQ|short|14:22-14:25 (Sell 6 @ 20120.50 at about 14:22-23, Sell 4 @ 20117.75 at about 14:24-25; first frame with position 14:27:08)|20120.50|20128.00|10 lots avg 20119.50, limit 20075.75, 30s chart
