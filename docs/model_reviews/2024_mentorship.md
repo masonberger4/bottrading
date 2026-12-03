@@ -244,7 +244,7 @@ first hour, not a Monday, obvious clustered NDOG / NWOG draws, ORG at least 45 h
   (L44 ~1:10) daily highs and lows, which stay live after being traded through.
 - **Macros** (L07 ~2:40-3:08; L48 ~1:12): every hour xx:50 to xx:10; 08:30 is the only 30-minute one; last
   hour 15:15-15:45 and 15:45-16:00. In a macro prefer the gap, else the block, else a short-term high / low.
-  Note this contradicts a "silver bullet every hour" reading only in name (L48 ~55:00); standing rule 6 applies.
+  ICT also says a "silver bullet" exists in every hour (L48 ~55:00); standing rule 6 applies, so it is not re-proposed.
 - **News days**: covered by `docs/ict_news_calendar_rules_2026-12-03.md`. New here: two reports at 08:30 = the
   first run is not the Judas (L46 ~18:00); split 08:30 and 10:00 news = first run fake (L48 ~4:00); FOMC 14:30
   goes opposite to 14:00 about 70% of the time (L11 ~58:01).
