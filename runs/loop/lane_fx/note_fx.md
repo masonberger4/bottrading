@@ -62,3 +62,55 @@ Write the power line BEFORE building: published effect net of our costs, over th
 Build only at about 50% power or more for a D72 row, 80% for a confirmatory one. Ideas that pool many independent
 bets (all 11 markets, or many trades a day) are the ones that can clear it; F1 shows the other side of that: trading
 every window pays 0.036 R of costs a trade, which a sub-basis-point effect cannot carry.
+
+## Cycle F3: POWER SCREEN before any builder (2026-12-03, `fx_power3.py`, `results/f03_power.csv`). Nothing built, nothing scored
+
+No mean and no sign of any rule was computed: only trade counts 2019-22, the root-mean-square size of each window's
+return, our round-trip costs, and coin-flip sides to cluster by date. "se common" is the worst case for cross-market
+correlation (one flip a date, applied as long or short the dollar to all 11). Need 50% = 2 se, need 80% = 2.84 se, net.
+
+| candidate | trades | rms bp | cost bp | se indep / common bp | need 50% / 80% net bp | published gross bp | published net bp | power |
+|---|---|---|---|---|---|---|---|---|
+| 1 intraday momentum, 7 FX pairs | 7,257 | 6.0 | 1.0 | 0.07 / 0.14 | 0.28 / 0.39 | 0.36 | -0.63 | 0% |
+| 1 intraday momentum, gold silver oil | 3,965 | 24.7 | 2.5 | 0.42 / 0.55 | 1.10 / 1.56 | 1.72 | -0.78 | 0% |
+| 1 intraday momentum, gold only | 1,001 | 12.5 | 1.0 | 0.40 | 0.79 / 1.12 | 1.72 | +0.72 | 43% (optimistic, see below) |
+| 1 intraday momentum, all 11 | 11,222 | 15.5 | 1.5 | 0.14 / 0.24 | 0.47 / 0.67 | 0.84 | -0.68 | 0% |
+| 2 next day after a daily move over 0.75 mean daily ranges, all 11 | 2,562 | 187 | 1.5 | 3.9 / 5.3 | 10.6 / 15.0 | none found | | not computable |
+| 2 same, over 1.0 mean daily ranges | 1,361 | 203 | 1.5 | 5.9 / 6.9 | 13.9 / 19.7 | none found | | not computable |
+| 3 oil, inventory half hour Wed 10:30-10:59 | 414 | 98 | 2.75 | 5.2 / 6.2 | 12.4 / 17.6 | none usable | | not computable |
+| 3 oil, inventory day Wed 10:30-14:29 | 414 | 161 | 2.75 | 8.9 / 11.0 | 22.0 / 31.2 | none usable | | not computable |
+| 4 gold / silver ratio, one position a day | 1,030 | 134 | 4.5 | 4.2 | 8.3 / 11.8 | none found | | needs net Sharpe 1.0 (50%), 1.4 (80%) |
+
+Published sizes: Baltussen, Da, Lammers and Martens, "Hedging demand and market intraday momentum", Journal of
+Financial Economics 2021, table 6, 1974-2020, BEFORE costs: currency futures 0.85 to 0.93% a year (0.36 bp a trade,
+Sharpe 0.9), commodity futures 4.34% a year (1.72 bp a trade, Sharpe 1.4 for the 1/N portfolio). In 2000-2020 the
+currency coefficient is not significant (t 1.45). The paper says outright that it does not consider transaction costs.
+
+Read:
+1. Intraday momentum fails on costs, not on counts: the published move is 0.36 bp a trade on currencies against a 0.8
+   to 1.5 bp round trip, and 1.72 bp on commodities against 2.5 to 3.5 bp on silver and oil. Gold alone is the only
+   line near 50% (43%), and that figure is optimistic twice over: it gives gold the commodity-average size although
+   gold's last half hour is half as volatile as the average commodity's (at the same size relative to volatility gold
+   would earn about 0.6 bp, under its 1.0 bp cost), and picking the one market with the lowest cost is a carve-out.
+   Not built.
+2. Large-move rules need 10 to 14 bp a trade after costs. No published sign: Caporale, Gil-Alana and Plastun (2014 /
+   2017) find the next-day counter-move NOT profitable in FX, gold and oil, and report an "inertia" (continuation)
+   effect instead, with no size I could convert. Not built.
+3. Oil inventory windows need 12 bp in the half hour or 22 bp over the day. The release calendar is NOT in
+   data/mentorship/macro_risk_dates.csv (it has NFP, CPI, FOMC, GDP, retail sales, PCE, JOLTS, PPI). The one paper with
+   a candle-only sign (Wen, Indriawan, Lien and Xu, Energy Journal 2023: on inventory days the third half hour predicts
+   the last) could not be read here, and its quoted Sharpe ratios of 9 to 12 are before costs and not believable as a
+   net size. Not built.
+4. The gold / silver ratio needs a net Sharpe of 1.0 for 50% power; no published rule is near that after a 4.5 bp
+   round trip. Not built.
+
+Verdict: NO candidate clears the reviewer's 50% line. Shared count unchanged at the last figure the main runner gave.
+The arithmetic behind every line is the same: four years give t = 2 x the net Sharpe ratio, so only a rule with a net
+Sharpe near 1.0 has an even chance of reaching t 2 on 2019-22 (1.4 for 80%), and no published candle-only rule on
+these 11 markets is near that after our costs. Two levers remain, both the coordinator's to decide:
+(a) more years. HistData's free files go back to about 2001 for the FX pairs and about 2009-10 for gold, silver and oil.
+    Choosing on 2005-15 plus 2019-22 (15 years; 2016-18 and 2023-26 stay sealed) halves every standard error above, so a
+    net Sharpe of 0.5 gets 50% power. This changes Mase's "choose on 2019-22" rule for this lane, so it is not mine to take.
+(b) D80's execution track: fewer, longer trades on an effect already measured before costs (F1's Tokyo-fix windows were
+    +0.022 R at t 2.89 before costs), entered with resting limit orders so the spread is earned, not paid. HistData is
+    bid-only 1-minute bars, so a fill model would be the whole test and the reviewer has to accept it first.
