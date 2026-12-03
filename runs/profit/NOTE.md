@@ -424,3 +424,18 @@ sum of the same legs. With 88 monthly trades on the choosing years a vertical or
 written rule that clears the power line and that the index files cannot speak to: (1) S1 through same-day ES options
 (defined risk, no stop slippage; needs `tbbo` on S1's days), (2) daily delta-hedged short straddles (the premium
 without the slow hedge used here). Handoff: /mnt/project-files/mentorship/handoff_options_2026-12-03.md.
+
+## P7 follow-up (2026-12-03): power lines for the two option rules that would need bought chains. Neither clears; the options lane is closed
+The coordinator ruled (20:59 UTC): no purchase now; write the power lines for the two candidates from published
+sizes; pre-register one only if it clears the line. Nothing was scored for this section.
+
+| candidate | published size | what we could test | expected t, power | verdict |
+|---|---|---|---|---|
+| Daily delta-hedged short straddles on ES options (the variance premium without P7's slow hedge) | Before 2007: about 0.9 a year for the seller before costs (Coval and Shumway 2001, -3% a week on zero-beta straddles; Santa-Clara and Saretto 2009, who add that spreads and margin take much of it). SINCE ABOUT 2010: "over the past 15 years, option alphas have become indistinguishable from zero" (Dew-Becker and Giglio, "The Decline of the Variance Risk Premium", Chicago Fed WP 2025-17, abstract) | CME option history starts 2010-06, so only 2010-09..2013 + 2019-22 (7.33 years) can be bought: exactly the years the paper calls zero | At the old size less costs (0.8): t 2.2, 57%. At the size published for the years on sale (about 0): under 10%. Our own readings of those years agree: every hedged P7 row is negative in 2010-13 and 2019-22, the butterfly (a short straddle with wings) is 0.03 before 2014 and -0.26 in 2019-22, S8 fell from 1.51 to 0.27 | NO: the published size for the only years we can buy is zero |
+| S1 through same-day ES options (buy the option in the signal's direction instead of the future) | None could be read (one practitioner article, paywalled; no paper with a size after bid and ask) | S1's own choosing-year Sharpe is 0.50 (t 1.33) and it dies at twice the futures costs. An option costs about 2 to 4 times the future per side (half a tick-and-a-bit of spread on a 0.5 delta) and pays the day's time value on top. Same-day ES expiries exist only on Fridays in 2010-13 and on Monday, Wednesday, Friday in 2019-22 (CME launch dates, from memory): about 770 of the 1,847 days | At S1's seen size with no extra cost at all: t 0.96 on 770 days, 16%; lower with the costs. And it is a change to a seen rule, as "S1 decided hourly" was | NO: power, and no published size |
+
+So no chain data is asked for. The options lane is CLOSED with the P7 result: on free data, selling index options
+or the standard spreads earned nothing beyond stock exposure in our choosing years, and the one recent paper on the
+question says the premium has been gone since about 2010. To re-open it: a published option rule with a size for
+years after 2010 that reaches 50% power on 7.3 years, or a sealed-year look the coordinator chooses to spend.
+The quote above stays valid as a price list (`runs/quote_options.py` re-quotes for free).
