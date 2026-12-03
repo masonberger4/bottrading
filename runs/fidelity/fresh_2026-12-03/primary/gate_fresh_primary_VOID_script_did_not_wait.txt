@@ -1,0 +1,23 @@
+fresh_primary: takes 0 of 0 (4 ES / 16 NQ points, +/-10 min, same leg); 1-point 0; opposite side in the same run 0
+  taken: 
+  missed: XW-01 XV-20 XW-02 XW-03 XW-04 XW-05 XT-01 XV-01 XW-06 XV-21 XV-02 XV-03 XW-07 XW-09 XV-04 XW-10 XW-11 XV-23 XV-24 XW-12 XW-13 XV-25 XV-26 XV-28 XV-29 XV-30 XV-31 XW-14 XW-16 XW-17 XV-05 XV-06 XT-03 XT-04 XT-05 XT-06 XT-07 XV-07 XV-32 XV-36 XW-18 XW-19 XV-37 XW-20 XV-08 XV-09 XV-38 XV-39 XV-40 XV-41 XW-21 XV-42 XW-23 XV-10 XV-12 XV-13 XV-14 XV-44 XV-45 XV-15 XV-46 XV-47 XW-24 XV-16 XW-25 XW-26 XW-29 XW-30 XW-31 XV-18 XW-32 XW-33 XW-34 XW-35 XW-36 XW-37 XW-38
+  price placebo (200 draws, trades with a spoken price): median 0, 95th percentile 0; real takes with a price 0  ->  NOT above the 95th percentile
+  chance (mirrored run fresh_primary_m: engine told the other side): 0 of 0  ->  does NOT beat chance, lead 0
+  mirrored takes: 
+DAY-CLUSTERED: 77 trades on 65 days; takes 0 (0%), mirrored 0, lead 0; half = 39
+  take share, day bootstrap 5th / 50th / 95th percentile: 0% / 0% / 0%; draws at or above half: 0%
+  lead per trade, 5th / 50th / 95th percentile: +0.00 / +0.00 / +0.00; draws with lead above 0: 0%
+  by year: 2022 0/22 (mirrored 0); 2023 0/40 (mirrored 0); 2024 0/8 (mirrored 0); 2025 0/7 (mirrored 0)
+  by sym: ES 0/41 (mirrored 0); NQ 0/36 (mirrored 0)
+  by side: long 0/38 (mirrored 0); short 0/39 (mirrored 0)
+  by source: XT 0/6 (mirrored 0); XV 0/38 (mirrored 0); XW 0/33 (mirrored 0)
+  by exact: minute 0/40 (mirrored 0); window 0/37 (mirrored 0)
+  by priced: no price 0/3 (mirrored 0); price 0/74 (mirrored 0)
+  tolerance row, +/-5 min: fresh_primary: takes 0 of 0 (4 ES / 16 NQ points, +/-5 min, same leg); 1-point 0; opposite side in the same run 0
+  tolerance row, +/-5 min:   price placebo (200 draws, trades with a spoken price): median 0, 95th percentile 0; real takes with a price 0  ->  NOT above the 95th percentile
+  tolerance row, +/-5 min:   chance (mirrored run fresh_primary_m: engine told the other side): 0 of 0  ->  does NOT beat chance, lead 0
+  tolerance row, +/-5 min:   mirrored takes: 
+  tolerance row, +/-15 min: fresh_primary: takes 0 of 0 (4 ES / 16 NQ points, +/-15 min, same leg); 1-point 0; opposite side in the same run 0
+  tolerance row, +/-15 min:   price placebo (200 draws, trades with a spoken price): median 0, 95th percentile 0; real takes with a price 0  ->  NOT above the 95th percentile
+  tolerance row, +/-15 min:   chance (mirrored run fresh_primary_m: engine told the other side): 0 of 0  ->  does NOT beat chance, lead 0
+  tolerance row, +/-15 min:   mirrored takes: 

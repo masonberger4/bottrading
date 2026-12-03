@@ -1,0 +1,9 @@
+coordinator approval 2026-12-03 11:45 UTC under Mase's AUTONOMY rule (cmsg_01FAHERC1Lsrg2bYtrKuRHmP5DKbfDWRC6V2HSFAExcogb)
+Pre-registration docs/fidelity/prereg_fresh_trades_2026-12-03.md approved as written: 77 primary rows (half = 39), same-leg test kept on sealed days.
+Confirmed to the reviewer by the coordinator at 11:46 UTC. Written by the independent reviewer (thread cmsg_01FAHERC1Lsrg2bYtrKuRHmPLFimibqxy7FhkdjADUNkru)
+after these checks passed on merge commit fd92d7b:
+- sha256 of test_primary.csv, test_lowconf.csv, test_tierb.csv and of entry_test.sh, gate_compare.py, fresh_test.sh, fresh_day_boot.py, rep_run.py match section 9.
+- ICT_ENTRY_ONLY dry test on the old, spent 2022 trades (runs/fidelity/ict_trades.csv, ES and NQ): the runner wrote one file with the columns
+  date, side, entry_time, entry, stop, setup, only on his days, identical to the entries of a full run; no skips, funnel or orders file.
+- gate_compare.py refused a trade file with outcome columns, GATE_HOLD and GATE_ADDS under ICT_ENTRY_ONLY=1; fresh_test.sh refused to start without this file.
+- No engine, loop or gate output for the fresh sets exists in the repo; no primary row shares a day and symbol with the 45.

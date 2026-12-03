@@ -1,8 +1,11 @@
 # Fresh-trades D-FIDELITY test: pre-registration (for the coordinator's approval, 2026-12-03)
 
-Status: **draft, not approved, nothing run.** Written before any engine run, any bar after an entry minute, or any outcome was read
-for the fresh trades. The run needs the coordinator's approval with a fresh reviewer; `runs/fidelity/fresh_test.sh` refuses to start
-without the file `runs/ict_trades_fresh_2026-12-03/APPROVED` (the approving message id).
+Status: **approved as written by the coordinator, 2026-12-03 11:45 UTC, under Mase's AUTONOMY rule
+(cmsg_01FAHERC1Lsrg2bYtrKuRHmP5DKbfDWRC6V2HSFAExcogb).** Both recommendations adopted: the 33 part 2 rows stay in the primary set
+(77 rows, half = 39), and the same-leg test is kept on sealed days (section 7). Nothing below this line was changed after approval.
+The text was written before any engine run, any bar after an entry minute, or any outcome was read for the fresh trades.
+Gate file `runs/ict_trades_fresh_2026-12-03/APPROVED` written by the independent reviewer (thread "Run the fresh-trades fidelity
+test") after the hash and entry-only checks of section 11 passed; `runs/fidelity/fresh_test.sh` refuses to start without it.
 
 ## 1. Question
 
