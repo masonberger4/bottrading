@@ -37,14 +37,25 @@ def _keys():
 
 
 class _Bucket:
-    """At most PER_MIN calls in any 60 seconds, shared by all threads of the process."""
+    """At most PER_MIN calls in any 60 seconds, shared by all threads of the process.
+
+    If ALPACA_RATE_FILE names a file holding a number, that number replaces PER_MIN and is re-read every 20 seconds,
+    so the plan's 200 a minute can be re-divided between running downloads without restarting them.
+    """
 
     def __init__(self, per_min: int):
         self.gap, self.lock, self.next = 60.0 / per_min, threading.Lock(), 0.0
+        self.file, self.read_at = os.environ.get("ALPACA_RATE_FILE"), 0.0
 
     def wait(self):
         with self.lock:
             now = time.monotonic()
+            if self.file and now - self.read_at > 20.0:
+                self.read_at = now
+                try:
+                    self.gap = 60.0 / max(1.0, float(Path(self.file).read_text().strip()))
+                except (OSError, ValueError):
+                    pass
             t = max(now, self.next)
             self.next = t + self.gap
         if t > now:
