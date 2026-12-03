@@ -579,3 +579,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v573 | 2026-12-03 04:24:52Z | Run memory curator, part 8 | status.md | edit | fidelity part 2 (PR #223), reviewer part 5, fidelity part 3, holdout-matching ruling | PR #223 | 8d07668d7e -> 8cb82b5135 |
 | v574 | 2026-12-03 04:24:53Z | Run memory curator, part 8 | INDEX.md | edit | re-save INDEX.md from the live index mirror | coordinator mirror | eee7007f03 -> 0b2031978c |
 | v575 | 2026-12-03 04:24:54Z | Run memory curator, part 8 | proposals/dreamer__results.md | edit | mark merged (R34 applied 2026-12-03) | curator pass 2026-12-03 part 8 | 879cebc636 -> f99e5fef7d |
+| v576 | 2026-12-03 04:24:59Z | Run memory curator, part 8 | proposals/dreamer__threads.md | edit | mark merged (T13 and T14 applied 2026-12-03) | curator pass 2026-12-03 part 8 | 62e1d6405e -> ef1399b446 |
