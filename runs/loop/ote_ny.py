@@ -118,8 +118,10 @@ def scan_day(hu, lu, ou, mod, o5, h5, l5, c5, comp, ph, pre_hi, tick):
     return out
 
 
-def build(sym: str, df1: pd.DataFrame | None = None) -> pd.DataFrame:
+def build(sym: str, df1: pd.DataFrame | None = None, scan=None, cap: int = CAP, stop_k: float = 0.0) -> pd.DataFrame:
+    """`scan`, `cap`, `stop_k` are the switches of ote_ny2.py (cycle 39, D61); the defaults are the cycle 35 table."""
     t0 = time.time()
+    scan = scan or scan_day
     fut = sym in X.FUT
     if df1 is None:
         df1 = X.load(sym)
@@ -164,17 +166,17 @@ def build(sym: str, df1: pd.DataFrame | None = None) -> pd.DataFrame:
         fills = []
         for d in (1, -1):
             if d > 0:
-                got = scan_day(h[s0:s1], l[s0:s1], o[s0:s1], m_day, o5, h5, l5, c5, comp, pdh,
+                got = scan(h[s0:s1], l[s0:s1], o[s0:s1], m_day, o5, h5, l5, c5, comp, pdh,
                                h[a:s0].max() if s0 > a else -np.inf, tick)
             else:
-                got = scan_day(-l[s0:s1], -h[s0:s1], -o[s0:s1], m_day, -o5, -l5, -h5, -c5, comp, -pdl,
+                got = scan(-l[s0:s1], -h[s0:s1], -o[s0:s1], m_day, -o5, -l5, -h5, -c5, comp, -pdl,
                                (-l[a:s0]).max() if s0 > a else -np.inf, tick)
             fills += [(g[0], d, *g[1:]) for g in got]
         fills.sort(key=lambda g: g[0])
         used: dict = {}
         for e_rel, d, typ, tf, form, fill_u, org_u, ext_u, p, q, known in fills:
             zid += 1
-            if used.get((typ, tf), 0) >= CAP:
+            if used.get((typ, tf), 0) >= cap:
                 continue
             e = s0 + e_rel
             fl = int(flat_of_day[e])
@@ -184,6 +186,8 @@ def build(sym: str, df1: pd.DataFrame | None = None) -> pd.DataFrame:
             entry, org, ext = d * fill_u, d * org_u, d * ext_u
             height = ext_u - org_u
             risk = fill_u - (org_u - tick)
+            if stop_k:                                         # 0.5 = the origin plus half the entry-to-origin distance
+                risk = (1 + stop_k) * (fill_u - org_u) + tick
             to_end = ext_u - fill_u
             rr = to_end / risk
             tg = [to_end + k * height for k in S.PROJ]

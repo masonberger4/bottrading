@@ -1,0 +1,61 @@
+{
+ "cycle": 39,
+ "stage": 2,
+ "table": "ote_ny2",
+ "plant_share": 0.25,
+ "design": "D61",
+ "written": "2026-12-03 04:14 UTC, before any mean of any outcome on this table was seen (only ote_ny2.py --power: counts, costs, standard errors; the fidelity counts; and the planted / random control on r_b)",
+ "fidelity": "FIDELITY (coordinator rule D-FIDELITY; runs/loop/fidelity_ote_ny2.py; same side and entry within 2 pips / 1 ES point; no outcome read): of ICT's 16 checkable OTE example entries, ote_ny as scored in cycles 35-36 takes 6, 'live' 7, 'noform' 8, 'nocap' 9. 'live' and 'live_w' (7 of 16, under half) are BLOCKED and not scored. The wide-stop rows have the same entries as their base (9); his stop was wider than the origin on 3 of 4 matched trades. The count is a GATE ONLY, not evidence: the variants were chosen because they match more of his examples, and the 13 example days (2020-05-07 to 2020-06-04) are inside 2019-22.",
+ "pass_rule": "Standard gate 1. Row 1 is the model (the variant that takes most of his examples). It counts as support for ICT's entry only if it passes gate 1 AND is at least 0.05 R better after costs than each of its three placebos (rows 5-7: late window, 50%, 38.2%). Any gate 1 pass goes to the reviewer first, no look outside 2019-22. CONTROL CAVEAT: the planted control passes on the loaded table (t 4.31 at share 0.25 against 4.12; mirrored rows r_b -0.006 R, t -0.4) only because the table holds five overlapping variants of the same fills; on the 'nocap' rows alone it is t 3.63 and fails, so read every row as on a low-power table: nothing under about 0.12 R can reach the counted bar. POWER (real rows, 2019-22, ES + NQ + YM, 61.8% / 08:30-11:00): nocap 6,329 fills on 1,020 dates, median cost 0.042 R, se r_i 0.030, r_a 0.018; noform 4,908 (se r_i 0.032); nocap_w 6,329 (median cost 0.028, se r_i 0.025). Placebos on nocap: late 4,973 (0.034), 50% 6,762 (0.027), 38.2% 7,181 (0.026). 7 counted tries. The same rows on FX and WTI are batch c40, scored separately and off the ledger.",
+ "hypotheses": [
+  {
+   "name": "New York OTE, 2-hour leg, live limits, no form test, no cap: 61.8% limit 08:30-11:00, scale-out (r_i)",
+   "source": "ICT OTE Pattern Recognition series (docs/model_reviews/ote_pattern_recognition.md, PR #202) with the leg and stop switches of the fidelity check (docs/fidelity/ote_examples_2026-12-03.md, PR #218): leg end = the 2-hour high, limits stay live, no previous-day-level form test, no cap of 2 a day, stop at the origin plus half the entry-to-origin distance (P3). Mase 2026-12-02: the 61.8% retracement is a very important entry model.",
+   "parent": "",
+   "query": "var == 'nocap' and tf == 'ny' and type == 'f618'",
+   "outcome": "r_i"
+  },
+  {
+   "name": "Same fills, all out at the leg's end (r_a)",
+   "source": "ICT OTE Pattern Recognition series (docs/model_reviews/ote_pattern_recognition.md, PR #202) with the leg and stop switches of the fidelity check (docs/fidelity/ote_examples_2026-12-03.md, PR #218): leg end = the 2-hour high, limits stay live, no previous-day-level form test, no cap of 2 a day, stop at the origin plus half the entry-to-origin distance (P3). Mase 2026-12-02: the 61.8% retracement is a very important entry model.",
+   "parent": "",
+   "query": "var == 'nocap' and tf == 'ny' and type == 'f618'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "Same with the cap of 2 fills a day (r_i)",
+   "source": "ICT OTE Pattern Recognition series (docs/model_reviews/ote_pattern_recognition.md, PR #202) with the leg and stop switches of the fidelity check (docs/fidelity/ote_examples_2026-12-03.md, PR #218): leg end = the 2-hour high, limits stay live, no previous-day-level form test, no cap of 2 a day, stop at the origin plus half the entry-to-origin distance (P3). Mase 2026-12-02: the 61.8% retracement is a very important entry model.",
+   "parent": "",
+   "query": "var == 'noform' and tf == 'ny' and type == 'f618'",
+   "outcome": "r_i"
+  },
+  {
+   "name": "Same as row 1 with the stop at the origin plus half the entry-to-origin distance (r_i)",
+   "source": "ICT OTE Pattern Recognition series (docs/model_reviews/ote_pattern_recognition.md, PR #202) with the leg and stop switches of the fidelity check (docs/fidelity/ote_examples_2026-12-03.md, PR #218): leg end = the 2-hour high, limits stay live, no previous-day-level form test, no cap of 2 a day, stop at the origin plus half the entry-to-origin distance (P3). Mase 2026-12-02: the 61.8% retracement is a very important entry model.",
+   "parent": "",
+   "query": "var == 'nocap_w' and tf == 'ny' and type == 'f618'",
+   "outcome": "r_i"
+  },
+  {
+   "name": "PLACEBO row 1 filled 11:00-13:30 (r_i)",
+   "source": "placebo: ICT says after 11:00 it 'is something other than what I'm teaching here'",
+   "parent": "",
+   "query": "var == 'nocap' and tf == 'late' and type == 'f618'",
+   "outcome": "r_i"
+  },
+  {
+   "name": "PLACEBO row 1 with the limit at 50% (r_i)",
+   "source": "placebo: ICT says 62% is the entry",
+   "parent": "",
+   "query": "var == 'nocap' and tf == 'ny' and type == 'f500'",
+   "outcome": "r_i"
+  },
+  {
+   "name": "PLACEBO row 1 with the limit at 38.2% (r_i)",
+   "source": "placebo: ICT says 62% is the entry",
+   "parent": "",
+   "query": "var == 'nocap' and tf == 'ny' and type == 'f382'",
+   "outcome": "r_i"
+  }
+ ]
+}
