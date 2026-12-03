@@ -114,7 +114,7 @@ REENTRY,C,M2024:L06,"give yourself ONE chance early; if stopped, don't re-enter"
 REENTRY,C,M2023:021,FOMC: don't re-enter if stopped (execution K2),~43:56
 MIN-ROOM,A,M2023:024,the setup needs ~10 handles of room to the draw while aiming to take 5 (execution G1),~25:26
 MIN-ROOM,A,M2023:046,10-handle filter (execution G1),~32:40
-MIN-ROOM,A,M2023:058,~10 handles room / 5 taken (execution G1),~37:16
+MIN-ROOM,A,M2023:058,~10 handles room / 5 taken (execution G1),~54:23
 MIN-ROOM,A,M2023:059,~10 handles room / 5 taken (execution G1),~10:36
 MIN-ROOM,A,M2023:060,~10 handles room / 5 taken (execution G1),~50:00
 MIN-ROOM,A,M2023:065,trade only with ~10 handles of room (aim for 5) after a release,~04:07:00
@@ -698,8 +698,8 @@ PREMARKET-ENTRY,B,M2024:L44,"""6:00 a.m ... to 9:30 ... there's so much opportun
 PREMARKET-ENTRY,B,M2024:L46,"""normally I would like to have something on in a position ahead of the 9:30 opening bell on a high impact or medium impact news driver day""",~27:00
 PREMARKET-ENTRY,B,M2024:L49,no-news Monday: trade 07:00 to the 09:30 bell,~12:00
 ASIA,B,M2024:L42,"trade Asia only when the next NY session has no high/medium news 08:30-10:00; 19:00-21:00, macros 18:50 and 19:50, 20-40 handles",~1:20-1:24
-MIN-ROOM,B,M2024:L47,"""five handles a day on S&P and 10 handles a day on NASDAQ as your first rung objective""",~15:00
-MIN-ROOM,B,M2024:L49,"""10 handles in the NASDAQ or 15 ... or 20 ... or five handles in the S&P or 10"" every day",~59:00
+MIN-ROOM,B,M2024:L47,"""five handles a day on S&P and 10 handles a day on NASDAQ as your first rung objective"" [a daily profit objective, not room per setup: audit 2026-12-03]",~15:00
+MIN-ROOM,B,M2024:L49,"""10 handles in the NASDAQ or 15 ... or 20 ... or five handles in the S&P or 10"" every day [a daily profit objective, not room per setup: audit 2026-12-03]",~59:00
 MACRO-GRID,B,M2024:L44,"""every macro every 10 minute to the top of the hour to 10 minutes after the top of the hour"" (05:50-06:10, 06:50-07:10, 07:50-08:10)","~23:00, ~52:00"
 MACRO-GRID,B,M2024:L48,"""first 10 minutes to the top of the hour and the first 10 minutes after the top of the hour that's every hour macro""; 08:30 the only 30-minute one",~1:12
 RESISTANCE-DAY,A,M2024:L43,"""I'm teaching my son to look for low resistance liquidity run"" - stood aside on a high resistance morning",~52:00-53:00

@@ -1,0 +1,43 @@
+LOW | LUNCH-TARGET:C SMC2026:081 | 0.50 | lunch macro low as a draw on liquidity
+LOW | MACRO-GRID:A SMC2026:087 | 0.20 | the last hour we have a 3:15, 3:45 ... And we have 2:50 3:10.
+LOW | MACRO-GRID:B SMC2026:021 | 0.58 | the last 10 minutes of an hour and first 10 minutes of the new hour
+LOW | MACRO-GRID:B SMC2026:021 | 0.00 | macro gives you no direction, only the time price should become active.
+LOW | MACRO-GRID:B SMC2026:084 | 0.00 | after the evening session settles
+LOW | LAST-HOUR:A M2023:027 | 0.33 | Before 10 minutes to 4
+LOW | LAST-HOUR:B M2023:075 | 0.00 | 2:50 To 3:10 Macro
+LOW | LAST-HOUR:B SMC2026:023 | 0.25 | the 2:50 to 3:10 macro for final hour
+LOW | ASIA:B M2024:L05 | 0.17 | for those who can only trade the evening
+LOW | ASIA:B TE:te70 | 0.00 | Asia: slow, subdued unless event-driven; look for easy nearby liquidity
+LOW | OPEN-RANGE-TRADE:A M2024:L25 | 0.50 | Sit still the first 30 minutes even if there is an ideal setup ... engage price after 10 o'clock
+LOW | ORG-CE-WINDOW:A M2024:L22 | 0.50 | back to 1987 using Globex numbers
+LOW | SEASON-ACTIVITY:A SMC2026:128 | 0.33 | first month or two ... measuring risk by not participating
+LOW | OPEN-RANGE-TRADE:B SMC2026:125 | 0.50 | use first presented fair value gap and then ... till 10 o'clock and do a silver bullet ... wait till the PM session
+LOW | ORG-SIZE:E M2024:L44 | 0.40 | a gap of like 45 50 handles ... that's a minimum threshold for me but I prefer 75
+LOW | ATH-RULE:A M2024:L51 | 0.40 | we're trading with all-time highs ... you stick with going long until it proves otherwise
+LOW | FED-SPEECH:A M2023:038 | 0.33 | observe only, do not trade
+LOW | ORG-CLOSE:A L2025:L10 | 0.08 |  last RTH print on the 1-minute chart; RTH ORG high dropped on that close; 
+LOW | ORG-CLOSE:A L2025:L08 | 0.00 | going into 4:14 p.m. Eastern time ... label that RTH closing price
+LOW | FVG-VALID:B L2025:L04 | 0.25 | any portion of this candle that makes the actual gap ... needs to be laying on top of this line [quadrant] ... otherwise a common gap, 50/50
+LOW | MACRO-GRID:B L2025:L05 | 0.56 | during the macro 7:50 Eastern time to 8:10 that
+LOW | CONTRACT:A L2025:L05 | 0.33 | the Christmas ... December contract for E-mini
+LOW | STOP-PLACE:E L2025:L06 | 0.50 | at consequent encroachment or tick below
+LOW | MACRO-GRID:B L2025:L47 | 0.56 | trading up into the 6:50 to 7:10 a.m. Eastern time macro that supposedly never exists
+LOW | MACRO-GRID:B L2025:L54 | 0.50 | every macro, every 20 minute interval ... the first 10 minutes after the top of the hour and the last 10 minutes prior to the top of the hour ... record in your one and five minute chart
+LOW | MACRO-GRID:B L2025:L55 | 0.00 | 1:50 to 2:10 macro
+LOW | MACRO-GRID:B L2025:L55 | 0.00 | 2:50 to 3:10 macro
+LOW | LAST-HOUR:B L2025:L55 | 0.44 | market on close, which is the 3:50 to 4 o
+LOW | STOP-PLACE:I L2025:L63 | 0.00 | s wick low. ICT quote: 
+LOW | EXIT-STYLE:B L2025:L63 | 0.25 | take two off and keep one
+LOW | RANGE-ANCHOR:A L2025:L53 | 0.20 | the highest wick down to that lowest wick ... 0.5, then -1, then -1.5
+LOW | ATH-RULE:C L2025:L24 | 0.00 | continuous buy signals until they no longer work
+LOW | CONTRACT:B L2025:L33 | 0.33 | important to use [NQ1!] when you
+LOW | FPFVG-DEF:B L2025:L15 | 0.58 | this first presented fair value gap is a BISI, not using 9:30. So this is the first one that formed
+LOW | FVG-CARRY:A L2025:L38 | 0.00 | s FPFVG remains the next draw because it 
+LOW | OPEN-RANGE-TRADE:B L2025:L50 | 0.00 | during the 9:50 to 10:10 macro ... every one of these opportunities here get short
+LOW | STOP-PLACE:E L2025:L36 | 0.57 | My stop loss was consequent encroachment of this BISI
+LOW | STOP-PLACE:E L2025:L43 | 0.33 | consequent encroachment of [the SIBI/BISI pair] has to be just below that ... if it goes there, it
+LOW | PYRAMID-WHERE:B L2025:L45 | 0.50 | a little bit of heat on that, but ... the money collected funds the open position drawdown
+LOW | MACRO-GRID:A L2025:L38 | 0.17 | overlapping with the 9:50-10:10 macro
+LOW | MACRO-GRID:B L2025:L50 | 0.20 | comes all the way into the 1:50 to 2:10 macro
+LOW | PREMARKET-RANGE:G L2025:L40 | 0.10 | s pools (relative equal highs/lows, London/Asia lows) are the day
+LOW | VENOM-STOP:B L2025:L43 | 0.33 | consequent encroachment of [the SIBI/BISI pair] has to be just below that ... if it goes there, it
