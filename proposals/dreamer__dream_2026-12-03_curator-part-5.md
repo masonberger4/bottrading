@@ -1,0 +1,2 @@
+<!-- proposal by dreamer at 2026-12-03 00:28:59Z; target: dream_2026-12-03_curator-part-5.md; reason: On-resolve dream report (standing thread, skipped); link: cmsg_01FAHERC1Lsrg2bYtrKuRHmP1ijx3Vkqp2Eu8F7mUPsX4u; status: closed (no proposals) -->
+On-resolve 2026-12-03 00:30 UTC: "Run memory curator, part 5" is a standing thread (curator), so no dream pass per the dream skill. Its handover to part 6 is already in threads.md (v375), ACL.json (v374) and decisions.md digest item 20 (v373). No proposals.
