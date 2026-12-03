@@ -1,0 +1,9 @@
+51 early fills on 25 trades; median stop 2.5 ES pts; median move against 5.75 ES pts
+  a 2-point stop: 12 of 51 fills still open at his minute, on 8 of 25 trades
+  a 3-point stop: 16 of 51 fills still open at his minute, on 11 of 25 trades
+  a 5-point stop: 22 of 51 fills still open at his minute, on 13 of 25 trades
+  a 8-point stop: 33 of 51 fills still open at his minute, on 19 of 25 trades
+  a 10-point stop: 40 of 51 fills still open at his minute, on 23 of 25 trades
+  a 15-point stop: 45 of 51 fills still open at his minute, on 23 of 25 trades
+  a 20-point stop: 50 of 51 fills still open at his minute, on 25 of 25 trades
+  his price is better than the engine's early fill on 15 of 51 fills (median 2.0 pts; minus = he got the better price)

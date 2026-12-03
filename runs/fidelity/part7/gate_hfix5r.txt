@@ -1,0 +1,10 @@
+hfix5r: takes 18 of 45 (4 ES / 16 NQ points, +/-10 min, same leg); 1-point 9; opposite side in the same run 0
+  taken: E02 E03 E04 E07 E08 E10 E14 E16 E17 E20 E21 E22 N01 N03 N06 N14 N15 N16
+  missed: E01 E05 E06 E09 E11 E12 E13 E15 E18 E19 E23 E24 E25 N02 N04 N05 N07 N08 N09 N10 N11 N12 N13 N17 L01 L02 L03
+  HOLD: held (not taken) 2  ->  taken or held 20 of 45; other side in the same run: held 0, taken or held 0
+  held: E06 N09
+  price placebo (200 draws, trades with a spoken price): median 3, 95th percentile 3; real takes with a price 17  ->  above the 95th percentile
+  chance (mirrored run hfix5rm: engine told the other side): 14 of 45  ->  beats chance, lead 4
+  mirrored takes: E08 E10 E12 E13 E14 E16 E17 E19 E20 E21 N08 N10 N14 N16
+  HOLD chance (mirrored run): held 1  ->  taken or held 15 of 45; lead 5
+  mirrored held: E06
