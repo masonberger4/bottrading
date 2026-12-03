@@ -1,0 +1,55 @@
+{
+ "cycle": 53,
+ "stage": 2,
+ "table": "sess",
+ "design": "D74",
+ "plant_share": 0.75,
+ "label": "ICT-concept rule, not an ICT model, no fidelity count (coordinator D72).",
+ "written": "2026-12-03 06:03 UTC, before any mean or sign of any real row on this table was seen (seen: sess.py's row counts and gate 0 on the control rows: planted found at share 0.75, random flat at t 0.6). Rows 2019-22: about 3,000 to 3,100 a window on 1,001 to 1,033 days.",
+ "what": "Is being LONG through one of ICT's session windows worth more than being long through a window of the same length at a random time of the same session? One row a market-day and window (sess.py docstring). Trade r_a: long at the open of the window's first 1m bar, stop 0.5% of price, no target, flat at the close of the window's last bar. R = points over the trade's own risk (0.5% of the entry price); costs = $5 a side over that risk, about 0.01 R. No window crosses the 17:00-18:00 break: all lie inside one 18:00-17:00 session and a window is traded only when its first and last minute both have a bar. Control: the same long trade over the same number of minutes from a random start bar of the SAME session (start uniform so the window ends by 16:00, seed 74, drawn in the builder before any outcome exists, nothing excluded afterwards except draws whose end bars are missing, which are redrawn up to 20 times). Only the long side exists in the table. The table also holds eve, dead and open windows; they are not in this batch and are not read.",
+ "pass_rule": "SIX counted rows (N + 6; D72 rules tried so far: 14). ONE primary: row 1, London 02:00-05:00. A long-only window on index futures in 2019-22 mostly measures the market's own drift, so a window is judged AGAINST ITS RANDOM-START CONTROL, not against zero. The primary is a gate 1 pass only by the ledger's usual bar AND t_vs_ctrl of 2 or more. It is called 'small, a time-of-day drift' only if ALL hold: net R above zero with a day-clustered t of 2 or more; t_vs_ctrl 2 or more; positive at twice the costs; positive on 3/3 markets and at least 3/4 years. Otherwise 'nothing'. Rows 2 to 6 can pass nothing by themselves; one that meets the same conditions is a LEAD and gets one pre-registered follow-up (2016-18 with the coordinator's approval, and the HistData stock indices). A row at or below t -2 against its control is reported only. Six windows at once: one near t 2 is expected by chance about one time in six, and that line goes beside any lead. No slicing by weekday, month, year or market.",
+ "hypotheses": [
+  {
+   "name": "long through London 02:00-05:00 [ICT-concept rule, not an ICT model, no fidelity count]",
+   "source": "ICT's session windows used as plain times of day (D72); long only",
+   "parent": "",
+   "query": "type == 'ldn'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "long through Asia 20:00-00:00 [ICT-concept rule, not an ICT model, no fidelity count]",
+   "source": "ICT's session windows used as plain times of day (D72); long only",
+   "parent": "",
+   "query": "type == 'asia'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "long through the pre-market 05:00-08:30 [ICT-concept rule, not an ICT model, no fidelity count]",
+   "source": "ICT's session windows used as plain times of day (D72); long only",
+   "parent": "",
+   "query": "type == 'pre'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "long through the New York morning 09:30-12:00 [ICT-concept rule, not an ICT model, no fidelity count]",
+   "source": "ICT's session windows used as plain times of day (D72); long only",
+   "parent": "",
+   "query": "type == 'am'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "long through lunch 12:00-13:30 [ICT-concept rule, not an ICT model, no fidelity count]",
+   "source": "ICT's session windows used as plain times of day (D72); long only",
+   "parent": "",
+   "query": "type == 'lunch'",
+   "outcome": "r_a"
+  },
+  {
+   "name": "long through the afternoon 13:30-16:00 [ICT-concept rule, not an ICT model, no fidelity count]",
+   "source": "ICT's session windows used as plain times of day (D72); long only",
+   "parent": "",
+   "query": "type == 'pm'",
+   "outcome": "r_a"
+  }
+ ]
+}

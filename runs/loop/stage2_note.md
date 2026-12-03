@@ -1332,3 +1332,24 @@ placebo: yesterday's range is no better than the day before's). No lead among ro
   once, one near t 2 is expected by chance about one time in five. Its mirror is selected after the fact; it could only
   be one new counted row tested on 2016-18 with the coordinator's approval. Not sliced.
 - None of the cheapest side rules gives a direction for the day at the open.
+
+## Cycle 53 (D74 under D72, part 16): ICT's session windows as long-only drift. Nothing
+
+ICT-concept rules, not ICT models, no fidelity count. Table `sess` (`sess.py`), batch `c53_sess.json`, pre-registration
+a4ee989, builder cleared by reviewer part 6. 6 run, 0 pass, 0 kept. N = 1,405, bar 4.13. D72 rules tried: 14.
+Long at the window's first bar, stop 0.5%, no target, flat at its last bar; judged against the same long trade over the
+same minutes from a random start of the same session. 2019-22, $ at $1k risk.
+
+| id | window (long) | trades | days | R after costs | t | vs random-start control | mk | yr | 2x costs | $ at $1k | drawdown |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| H1302 | PRIMARY: London 02:00-05:00 | 3,092 | 1,033 | +0.010 | 0.5 | -0.2 | 3/3 | 2/4 | +0.000 | +$30k | $32k |
+| H1303 | Asia 20:00-00:00 | 3,076 | 1,032 | +0.003 | 0.2 | -0.5 | 2/3 | 1/4 | -0.006 | +$9k | $58k |
+| H1304 | pre-market 05:00-08:30 | 3,092 | 1,032 | +0.003 | 0.2 | +0.3 | 2/3 | 2/4 | -0.006 | +$9k | $57k |
+| H1305 | New York morning 09:30-12:00 | 3,097 | 1,033 | +0.014 | 0.5 | +0.2 | 3/3 | 3/4 | +0.005 | +$44k | $52k |
+| H1306 | lunch 12:00-13:30 | 3,000 | 1,001 | -0.017 | -1.0 | -0.9 | 0/3 | 2/4 | -0.026 | -$51k | $72k |
+| H1307 | afternoon 13:30-16:00 | 3,000 | 1,001 | +0.005 | 0.2 | -0.3 | 1/3 | 2/4 | -0.004 | +$15k | $63k |
+
+Against the rule written first: 'nothing' for the primary and no lead. No window differs from a random window of the
+same length (all within t 1), so the index drift of 2019-22 is not concentrated in any of his sessions.
+Two notes from the reviewer: the control window can overlap the real one, which makes the comparison slightly
+conservative; with a 0.5% stop and about 0.01 R of costs, R here is close to the window's raw return over 0.5%.
