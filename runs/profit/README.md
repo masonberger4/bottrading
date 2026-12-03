@@ -63,3 +63,10 @@ builder: market matrices, signals, the book engine), `portfolio_x1.py` (scores o
 (Sharpe 0.82, t 2.32 before costs; 0.30, t 0.84 after costs with the hold rule; a loss at twice the costs); month
 reversal and calendar-month seasonality are gone; same-weekday and overnight effects exist before costs (0.62 and
 1.00) and cannot pay for their trading (break-even under 1 bp a side). X1 added 15 rows: shared count 1,557 with the closed-end-fund and crypto rows merged before it.
+
+F1 (2026-12-03, ETF flow reversal; ids FL0001-FL0009): `PREREG_F1.md` (Brown, Davies, Ringgenberg 2021 on funds that
+trade a cent wide: hold the most redeemed fifth, short the most created fifth, monthly; the paper's own sample
+beside it as a replication); `flow_data.py` (daily shares outstanding and NAV from the public files of iShares, SPDR
+and ProShares, 837 funds listed today, and their Yahoo bars; raw files under /mnt/project-files/mentorship/data/ in
+the folder that module names), `flow_rules.py` (the builder), `portfolio_f1.py` (`--count` coverage, `--dry` random
+returns, then scores once; do not run again to choose), `results/f1_*`, `tests/test_profit_f1.py`.

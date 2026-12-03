@@ -57,7 +57,8 @@ def clean_shares(shares: pd.DataFrame, nav: pd.DataFrame, bad_print) -> dict:
 
 
 def signal_table(inp: dict, s: pd.Timestamp, s_prev: pd.Timestamp) -> pd.DataFrame:
-    """The eligible funds on signal day s with their flow F over (s_prev, s]. Uses nothing dated after s."""
+    """The funds of the paper's sample on signal day s (share history, $50 million of assets, a price) with their flow
+    F over (s_prev, s] and `tight` = the tight-spread rule holds. Uses nothing dated after s."""
     sh = inp["shares"].loc[:s]
     hist = sh.iloc[:-1].notna().sum()
     fresh = sh.iloc[-STALE:].notna().any()
@@ -69,8 +70,9 @@ def signal_table(inp: dict, s: pd.Timestamp, s_prev: pd.Timestamp) -> pd.DataFra
     dv = inp["dvol"].loc[:s].iloc[-(DV_WIN + 1):-1]
     dvm = dv.median().where(dv.notna().sum() >= DV_MINP)
     px = inp["px"].loc[s]
-    ok = (fresh & fresh_prev & (hist >= MIN_HIST) & (aum >= AUM_MIN) & (px >= PX_MIN) & (dvm >= DV_MIN) & F.notna())
+    ok = fresh & fresh_prev & (hist >= MIN_HIST) & (aum >= AUM_MIN) & px.notna() & F.notna()
     t = pd.DataFrame({"F": F, "aum": aum, "px": px, "dvm": dvm, "geared": inp["geared"].reindex(F.index).fillna(False)})
+    t["tight"] = (t["px"] >= PX_MIN) & (t["dvm"] >= DV_MIN)
     return t[ok].sort_index()
 
 
