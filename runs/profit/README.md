@@ -63,3 +63,13 @@ builder: market matrices, signals, the book engine), `portfolio_x1.py` (scores o
 (Sharpe 0.82, t 2.32 before costs; 0.30, t 0.84 after costs with the hold rule; a loss at twice the costs); month
 reversal and calendar-month seasonality are gone; same-weekday and overnight effects exist before costs (0.62 and
 1.00) and cannot pay for their trading (break-even under 1 bp a side). X1 added 15 rows: shared count 1,557 with the closed-end-fund and crypto rows merged before it.
+MF1 (2026-12-03, stale-priced bond mutual funds; ids MF0001-MF0024): `PREREG_MF1.md`; `mf_data.py` (free daily NAVs and
+distributions of 97 high-yield, bank-loan, muni and emerging-debt mutual funds from Yahoo, raw at
+/mnt/project-files/mentorship/data/bond_funds/; survivors only; its own seal: judged 2010-13 + 2019-22, early rows
+2000-09, sealed 2014-18 and 2023 on), `mf_trend.py` (total returns from NAVs and distributions, the signal, the hold
+rule, the book), `portfolio_mf1.py` (scores once; `--dry` checks the plumbing on random returns; do not run again to
+choose), `results/mf1_*`, `tests/test_profit_mf1.py`. Result: the judged row (21-day trend, hold 30 days, no
+re-purchase for 30) PASSED its six written checks: monthly Sharpe 1.05, Newey-West t 3.03, alpha over holding the
+funds 2.82% a year (t 2.81), alpha over S2 t 2.71, correlation with S2 0.04. A lead (t under the counted bar of 4.14,
+survivors only); it earns a request for the lane's own 2014-18 look. Daily Sharpes of these rows are inflated by stale
+NAVs: use the monthly ones. MF1 added 24 rows.
