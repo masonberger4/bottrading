@@ -77,3 +77,12 @@ MF1 look (2026-12-03): `look_mf1.py` (the lane's own look at 2014-18, coordinato
 again), `results/look_mf1_result.json`, rows ML0001-ML0006. LOOK PASSED: monthly Sharpe 1.35, Newey-West t 3.26,
 3.04% a year over bills, alpha over holding 1.74% (t 3.20), 2.12% a year above the ETF form (t 4.28). 2014-18 is
 spent for these funds; 2023 on is sealed. Next: a forward paper test on the no-load funds.
+
+F1 (2026-12-03, ETF flow reversal; ids FL0001-FL0009): `PREREG_F1.md` (Brown, Davies, Ringgenberg 2021 on funds that
+trade a cent wide: hold the most redeemed fifth, short the most created fifth, monthly; the paper's own sample
+beside it as a replication); `flow_data.py` (daily shares outstanding and NAV from the public files of iShares, SPDR
+and ProShares, 837 funds listed today, and their Yahoo bars; raw files under /mnt/project-files/mentorship/data/ in
+the folder that module names), `flow_rules.py` (the builder), `portfolio_f1.py` (`--count` coverage, `--dry` random
+returns, then scores once; do not run again to choose), `results/f1_*`, `tests/test_profit_f1.py`.
+Result: NOT CONFIRMED and closed. Judged row (tight funds after costs) Sharpe 0.35, t 1.11, negative in 2019-22; the
+effect is only in geared funds and in 2008-09; ungeared funds show nothing before costs. F1 added 9 rows.
