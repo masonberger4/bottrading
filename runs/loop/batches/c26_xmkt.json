@@ -1,0 +1,73 @@
+{
+ "cycle": 26,
+ "stage": 2,
+ "table": "xmkt",
+ "design": "D48",
+ "hypotheses": [],
+ "what": "Cross-market check of the retired H0188 (previous day's low / high taken first, trade back to the other side of the previous day's range), asked by the coordinator 2026-12-03 01:03 UTC under Mase's 00:37 UTC rule. It is a test on a separate sample, not a search: one primary row decides, the rest are read beside it and cannot pass anything. No ledger row, no holdout look, no candidate can come out of it. 2023-26 is not downloaded for any market.",
+ "event": "xmkt.py: pdrange.py's `chk` event unchanged (table pdrange, H0203: +0.116 R on ES / NQ / YM 2019-22, the array-free form of H0188; xmkt.py on the futures files reproduces H0203's 27,505 trades and +0.116 R exactly). Entry at every half hour 02:00-15:30 New York while the situation holds, stop 1 R, target the previous day's other extreme when 0.5 to 6 R away, flat 15:59.",
+ "sample": "HistData.com free 1-minute bid bars, 2016-01-01 to 2022-12-31. Non-equity markets (primary): EURUSD GBPUSD USDJPY AUDUSD USDCAD USDCHF NZDUSD (fx), XAUUSD XAGUSD (metal), WTIUSD BCOUSD (energy). Foreign stock indices (read beside it only, because they move with ES): GRXEUR UKXGBP JPXJPY FRXEUR HKXHKD AUXAUD ETXEUR. No free 1-minute bond data was found, so bonds are not in the sample. A market whose files are missing or unusable is dropped before scoring and named in the note.",
+ "stop": "Primary: stop = 0.1528 x the market's mean daily range of the 20 sessions before, which makes it the same share of a normal day as 0.20% is on ES / NQ / YM (0.1528 comes from the futures' 2019-22 daily ranges only). The literal 0.20% stop is a second row.",
+ "costs": "Round trip in % of price, fixed in xmkt.py COST_PCT before any score (about one tick of the matching future plus fees, rounded up): FX majors 0.008-0.010, NZDUSD 0.015, gold 0.010, silver 0.035, WTI 0.025, Brent 0.030, indices 0.008-0.030.",
+ "rule": {
+  "t_min": 2.0,
+  "t_mirror_min": 2.0,
+  "mkts_min": 7,
+  "groups_min": 2,
+  "t_fail_below": 1.0
+ },
+ "pass_rule": "The idea HOLDS across markets only if the primary row meets all five: (1) net R above zero with t at least 2.0, every market's trades on one calendar date counted as one cluster; (2) it beats its mirrored trade at t 2.0; (3) net R positive in 2016-18 and in 2019-22 separately; (4) net R positive on at least 7 of the 11 markets and in at least 2 of the 3 groups; (5) net R positive at twice the costs. It DOES NOT HOLD if net R is zero or less or t is below 1.0. Anything between is inconclusive and is treated as not holding: no look is asked. A bar of t 2.0, not the ledger's 4.11, because this is one test written in advance, not a pick from many. If it holds, the runner reports to the coordinator, who decides on a look; the runner takes no look.",
+ "power": "FILLED BEFORE SCORING from `xmkt_test.py --control` (standard errors only, no mean or sign).",
+ "rows": [
+  {
+   "role": "primary",
+   "name": "non-equity markets, all half-hour entries, volatility-scaled stop",
+   "query": "type == 'chk' and stopv == 'vol' and group != 'index'"
+  },
+  {
+   "role": "secondary",
+   "name": "the same with the literal 0.20% stop",
+   "query": "type == 'chk' and stopv == 'fix' and group != 'index'"
+  },
+  {
+   "role": "secondary",
+   "name": "once a day (first half hour the situation holds)",
+   "query": "type == 'chk' and stopv == 'vol' and group != 'index' and first == 1"
+  },
+  {
+   "role": "secondary",
+   "name": "PLACEBO: the day before the previous day's levels",
+   "query": "type == 'chk_pl' and stopv == 'vol' and group != 'index'"
+  },
+  {
+   "role": "secondary",
+   "name": "foreign stock indices",
+   "query": "type == 'chk' and stopv == 'vol' and group == 'index'"
+  },
+  {
+   "role": "secondary",
+   "name": "longs",
+   "query": "type == 'chk' and stopv == 'vol' and group != 'index' and dir == 1"
+  },
+  {
+   "role": "secondary",
+   "name": "shorts",
+   "query": "type == 'chk' and stopv == 'vol' and group != 'index' and dir == -1"
+  },
+  {
+   "role": "secondary",
+   "name": "fx only",
+   "query": "type == 'chk' and stopv == 'vol' and group == 'fx'"
+  },
+  {
+   "role": "secondary",
+   "name": "metals only",
+   "query": "type == 'chk' and stopv == 'vol' and group == 'metal'"
+  },
+  {
+   "role": "secondary",
+   "name": "energy only",
+   "query": "type == 'chk' and stopv == 'vol' and group == 'energy'"
+  }
+ ]
+}
