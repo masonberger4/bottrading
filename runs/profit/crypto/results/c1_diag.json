@@ -1,0 +1,52 @@
+{
+ "M1 gross, builder against the slow recomputation: largest absolute difference a day": 2.7755575615628914e-16,
+ "M1 net: share of the total from the 10 best days of 1,398": 0.58,
+ "M1 net without the 10 best AND the 10 worst days": {
+  "days": 1378,
+  "years": 3.78,
+  "sharpe": 1.157,
+  "t": 2.25,
+  "t_nw": 2.25,
+  "usd_total": 83459,
+  "usd_year": 22106,
+  "dd": -29143,
+  "ann_ret_pct": 71.76,
+  "ann_vol_pct": 62.01
+ },
+ "M1 net: median day bp, share of days up, months up of months": [
+  15.1,
+  0.521,
+  26,
+  46
+ ],
+ "M1 net: longest stretch under water, days": 351,
+ "T1: percent a year, yearly swing, worst drawdown % (of $1), cost a year %": [
+  68.19,
+  54.89,
+  -78.2,
+  2.28
+ ],
+ "T1 at 40 bp a side": {
+  "days": 1398,
+  "years": 3.83,
+  "sharpe": 1.173,
+  "t": 2.3,
+  "t_nw": 2.3,
+  "usd_total": 85846,
+  "usd_year": 22413,
+  "dd": -28570,
+  "ann_ret_pct": 64.38,
+  "ann_vol_pct": 54.88
+ },
+ "T1 at 40 bp a side against the control": {
+  "beta": 0.492,
+  "alpha_yr_pct": 42.23,
+  "alpha_t": 2.67
+ },
+ "control: percent a year, yearly swing, worst drawdown %": [
+  45.06,
+  92.22,
+  -187.9
+ ],
+ "T1 and M1 correlation": 0.094
+}

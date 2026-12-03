@@ -71,6 +71,31 @@ PO0008,2026-12-03,P7 options screen (1303e79; filed as P6),"Put overlay: PPUT mi
 PO0009,2026-12-03,P7 options screen (1303e79; filed as P6),"Timed: hedged PUT only after VIX < 3-month VIX, D88 window",2010-09..2013 + 2019-22,1847,-0.376,-1.02,-1.08,-1.62,-0.355,-0.4,-5976,-43801,-83090,no,not a lead: closed
 PO0010,2026-12-03,P7 options screen (1303e79; filed as P6),"Unhedged PUTY in excess of bills, own window",1993-08..2013 + 2019-22,6148,0.345,1.71,2.01,,0.359,0.31,5484,133791,-51054,no,reported
 PO0011,2026-12-03,P7 options screen (1303e79; filed as P6),B6 = S1 + S2 + S4 + hedged PUTY equal risk (holds seen sleeves),2010-09..2013 + 2019-22,1678,1.14,2.94,2.96,1.87,0.66,1.513,18092,120470,-18435,no,reported
+EA0001,2026-12-03,E1 screen (47cab36),"E1 drift, SMALL, composite, days 2-60, TOP minus BOTTOM, no costs  [LEAD ROW]",2010..2013 + 2019-22,2014,0.642,1.81,1.8,,0.937,0.517,10185,81396,-45165,screen lead row,not a lead: purchase not recommended for this family
+EA0002,2026-12-03,E1 screen (47cab36),"E1 drift, SMALL, composite, days 2-60, TOP hedged with IWM, after costs",2010..2013 + 2019-22,2014,0.17,0.48,0.49,-1.17,-0.001,0.276,2699,21569,-55667,no,reported
+EA0003,2026-12-03,E1 screen (47cab36),"E1 drift, SMALL, surprise alone, days 2-60, top minus bottom fifth, no costs",2010..2013 + 2019-22,2014,0.716,2.02,1.97,,0.876,0.648,11366,90835,-59929,no,reported
+EA0004,2026-12-03,E1 screen (47cab36),"E1 drift, SMALL, announcement return alone, days 2-60, top minus bottom fifth, no costs",2010..2013 + 2019-22,2014,0.253,0.71,0.68,,0.898,-0.103,4008,32036,-68162,no,reported
+EA0005,2026-12-03,E1 screen (47cab36),"E1 drift, SMALL, composite, days 2-6, TOP minus BOTTOM, no costs",2010..2013 + 2019-22,2014,0.35,0.99,0.98,,1.208,-0.086,5555,44395,-33442,no,reported
+EA0006,2026-12-03,E1 screen (47cab36),"E1 drift, BIG, composite, days 2-60, TOP minus BOTTOM, no costs (control)",2010..2013 + 2019-22,2014,0.341,0.96,0.96,,0.801,0.114,5415,43280,-31808,no,reported
+EA0007,2026-12-03,E1 screen (47cab36),"E1 announcement premium, BIG, days -1..+1, hedged with SPY, no costs",2010..2013 + 2019-22,2014,0.401,1.13,1.07,,0.375,0.453,6366,50878,-42898,no,reported
+EA0008,2026-12-03,E1 screen (47cab36),"E1 announcement premium, BIG, days -1..+1, hedged with SPY, after costs",2010..2013 + 2019-22,2014,-0.153,-0.43,-0.41,-2.0,-0.47,-0.028,-2435,-19460,-60419,no,not a lead
+CR0001,2026-12-03,C1,"M1 momentum across coins, 14-day sort, top 30 spot, 15 bp a side  [LEAD ROW]",2019-03-05..2022-12,1398,1.035,2.03,2.02,1.5,,,19781,75765,-20589,lead row,LEAD (to the coordinator; not a confirmed result)
+CR0002,2026-12-03,C1,M1 a day late,2019-03-05..2022-12,1397,0.884,1.73,1.7,1.19,,,16887,64633,-21494,no,reported
+CR0003,2026-12-03,C1,M1 with a 7-day sort,2019-03-05..2022-12,1398,0.799,1.56,1.62,0.81,,,15256,58432,-15806,no,reported
+CR0004,2026-12-03,C1,M1 with a 21-day sort,2019-03-05..2022-12,1398,1.288,2.52,2.36,2.08,,,24604,94236,-18220,no,reported
+CR0005,2026-12-03,C1,M1 with a 28-day sort,2019-03-05..2022-12,1398,1.1,2.15,1.97,1.77,,,21007,80458,-20654,no,reported
+CR0006,2026-12-03,C1,M1 long side minus bitcoin,2019-03-05..2022-12,1398,0.44,0.86,0.82,0.61,,,8407,32201,-37703,no,reported
+CR0007,2026-12-03,C1,"M1 on perpetuals with funding, 8 bp a side",2020-04-01..2022-12,1005,1.003,1.66,1.74,1.43,,,19160,52756,-17870,no,reported
+CR0008,2026-12-03,C1,T1 trend: hold each coin when its 28-day return is above zero (excess of bills),2019-03-05..2022-12,1398,1.242,2.43,2.43,2.35,,,23735,90909,-27219,no,LEAD (alpha t >= 2)
+CR0009,2026-12-03,C1,Control: hold the universe in equal dollars (excess of bills),2019-03-05..2022-12,1398,0.489,0.96,0.98,,,,9336,35757,-38926,no,reported
+CR0010,2026-12-03,C1,"Carry, bitcoin: long spot, short perpetual (excess of bills), 2020..2026-10",2020..2026-10,2495,6.537,17.09,7.98,,,,124885,853667,-33683,no,not alive on the last 23 months: closed
+CR0011,2026-12-03,C1,"Carry, ether: long spot, short perpetual (excess of bills), 2020..2026-10",2020..2026-10,2495,6.086,15.91,7.75,,,,116275,794812,-30907,no,not alive on the last 23 months: closed
+CL0001,2026-12-03,C1 look (559bb25),"SEALED LOOK: M1 momentum across coins, 14-day sort, top 30 spot, 15 bp a side",2023-01..2026-10 (crypto's sealed years),1400,0.721,1.41,1.57,0.77,,,13783,52866,-29758,look: pass line,PASSED the look
+CL0002,2026-12-03,C1 look (559bb25),SEALED LOOK: M1 a day late,2023-01..2026-10 (crypto's sealed years),1400,0.692,1.36,1.49,0.7,,,13223,50719,-27635,no,reported
+CL0003,2026-12-03,C1 look (559bb25),SEALED LOOK: M1 long side minus bitcoin (US-tradable shape),2023-01..2026-10 (crypto's sealed years),1400,-0.773,-1.51,-1.61,-1.81,,,-14761,-56618,-80423,no,reported
+CL0004,2026-12-03,C1 look (559bb25),"SEALED LOOK: M1 on perpetuals with funding, 8 bp a side",2023-01..2026-10 (crypto's sealed years),1400,1.239,2.43,2.69,2.18,,,23672,90796,-20455,no,reported
+CL0005,2026-12-03,C1 look (559bb25),"SEALED LOOK: T1 trend, hold each coin when its 28-day return is above zero (excess of bills; US-tradable)",2023-01..2026-10 (crypto's sealed years),1400,0.171,0.34,0.34,0.22,,,3272,12551,-40404,look: pass line,FAILED the look: 2 Sharpe at least 0.62 (SEALED)
+CL0006,2026-12-03,C1 look (559bb25),"SEALED LOOK: control, hold the universe in equal dollars (excess of bills)",2023-01..2026-10 (crypto's sealed years),1400,-0.038,-0.07,-0.08,,,,-724,-2777,-45325,no,reported
 PC0001,2026-12-03,CEF screen (9c323a5),"L (level): cheapest fifth minus richest fifth, BEFORE costs (replication) [survivors only]",2005-03..2013 + 2019-22,3212,1.556,5.56,5.71,,1.487,1.79,24705,314889,-22516,no,reported
 PC0002,2026-12-03,CEF screen (9c323a5),"L: cheapest minus richest fifth, after costs and borrow [survivors only]",2005-03..2013 + 2019-22,3212,0.653,2.33,2.41,-0.82,0.633,0.728,10368,132155,-34158,no,reported
 PC0003,2026-12-03,CEF screen (9c323a5),"L: cheapest fifth hedged with ETFs, after costs [survivors only]",2005-03..2013 + 2019-22,3212,0.318,1.14,1.07,0.28,0.302,0.356,5054,64416,-65242,no,reported
