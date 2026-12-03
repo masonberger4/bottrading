@@ -46,7 +46,7 @@ def get(path: str, params: dict, tries: int = 400) -> dict:
                 time.sleep(0.3)
                 continue
             if r.status_code not in (500, 502, 503, 504):
-                raise RuntimeError(f"{path} {params}: {last}")
+                raise RuntimeError(f"{path} {str(params)[:300]}: {last}")
         except requests.RequestException as e:
             last = repr(e)[:160]
         print(f"  retry {i} {path}: {last}", flush=True)
@@ -181,17 +181,25 @@ def download_market_meta(batch: int = 150) -> None:
     with gzip.open(META, "at") as f:
         def put(m):
             f.write(json.dumps({k: m.get(k) for k in KEEP}, separators=(",", ":")) + "\n")
-        for i in range(0, len(todo), batch):
-            chunk = todo[i:i + batch]
+        chunks, cur, size = [], [], 0                  # a request line over about 8 kB is refused (414)
+        for t in todo:
+            if cur and (len(cur) >= batch or size + len(t) + 3 > 5000):
+                chunks.append(cur)
+                cur, size = [], 0
+            cur.append(t)
+            size += len(t) + 3
+        if cur:
+            chunks.append(cur)
+        for i, chunk in enumerate(chunks):
             d = get("/historical/markets", {"tickers": ",".join(chunk), "limit": 1000})
             got = set()
             for m in d.get("markets") or []:
                 put(m)
                 got.add(m["ticker"])
             single += sorted(set(chunk) - got)
-            if (i // batch) % 50 == 0:
+            if i % 50 == 0:
                 f.flush()
-                print(f"  {i + len(chunk)}/{len(todo)}", flush=True)
+                print(f"  batch {i + 1}/{len(chunks)}", flush=True)
         for tk in single:                              # one by one: the archive, then the live tier
             m = None
             for path in ("/historical/markets/", "/markets/"):
