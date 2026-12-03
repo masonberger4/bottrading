@@ -60,6 +60,57 @@ Reading it:
   neither sleeve is shown alone; the size to expect is nearer Sharpe 0.7 than 1.2.
 - 2014-18 is now SPENT for P1's rules. 2023-26 is untouched (it would be look 5 of 5, the last).
 
+## P2, scored once 2026-12-03 (pre-registration 67e30c5, correction and builders 7542743, coordinator's go 19:14 UTC)
+Window 2010-09..2013 plus 2019-22, after costs, daily statistics, dollars with one day's standard deviation = $1,000.
+
+| row | days | Sharpe | t | t at 2x costs | 2010-13 | 2019-22 | $ a year | drawdown |
+|---|---|---|---|---|---|---|---|---|
+| S1L intraday momentum through a limit order | 1,798 | 0.18 | 0.49 | -0.41 | -0.40 | 0.70 | 2,903 | 36,676 |
+| S1L with every fill at $5 | 1,798 | 0.05 | 0.12 | | -0.61 | 0.63 | 738 | 47,412 |
+| S4 month-end Treasuries (IEF, last 3 days) | 1,798 | 0.92 | 2.44 | 1.93 | 0.96 | 0.88 | 14,521 | 19,593 |
+| S4 control: IEF on all other days | 1,798 | -0.49 | -1.31 | | -0.06 | -0.84 | -7,773 | 82,211 |
+| S5 six-currency carry | 1,798 | 0.27 | 0.72 | 0.54 | 0.22 | 0.33 | 4,260 | 29,792 |
+| S6 dollar carry | 1,798 | 0.13 | 0.36 | 0.25 | 0.02 | 0.23 | 2,133 | 47,679 |
+| **Q = S4 + S5 + S6 at equal risk (JUDGED)** | 1,678 | **0.70** | **1.82** | 1.30 | 0.51 | 0.86 | 11,174 | 26,346 |
+| Q on its own window (2007-03..2013 + 2019-22) | 2,610 | 0.48 | 1.54 | 0.98 | 0.30 | 0.82 | 7,616 | 38,874 |
+| B = S1L + S2 + S4 + S5 + S6 (holds seen sleeves) | 1,678 | 1.17 | 3.01 | 2.15 | 0.76 | 1.51 | 18,494 | 23,824 |
+
+### A. The limit-order rule for S1: NOT CONFIRMED, and clearly worse
+- D = S1L - S1: -1.57 bp a day, t -7.9 (2010-13: -1.41, t -4.6; 2019-22: -1.70, t -6.6). S1 itself reproduces P1 exactly
+  (Sharpe 0.50, t 1.33).
+- 7,887 orders: 68% filled at the limit, 24% marketable at the next open (S1's own fill), 8% never traded through and
+  were chased. The chased 8% gave up 11.2 bp each. Those are the breakouts that keep running, which is where S1 makes
+  its money: before costs S1L makes Sharpe 0.52 against S1's 0.97.
+- The cost saved (about 0.7 bp a day) is a third of the price lost. Break-even maker cost: minus $3.32 a side, so no fee
+  level rescues it. The same holds with every fill at $5 (row 2).
+- So S1's cost is the price of getting in at once, and a resting order at the decision price does not avoid it. S1 stays
+  on market orders. Closed: no other rest time, offset or tick rule is to be tried on these years (that would be tuning).
+
+### B. The basket Q: NOT CONFIRMED (t 1.82 against 2), positive in both periods and at twice the costs
+- The plain mix over all 1,798 days (description) has t 2.17, so the written 126-day rule cost Q about 0.35 this time;
+  the rule was written first and stands. Q against SPY: alpha t 1.14.
+- Month-end Treasuries carry it: Sharpe 0.92 (the paper says 0.88), t 2.44, about the same in both periods, the 2019-22
+  half being after the paper's sample. 88 months, 58% positive, +18.7 bp a month after costs (the paper: +17 gross on
+  futures). The paper's own control agrees: other days lose (Sharpe -0.49), difference t 3.18 (259 hold days at +7.7 bp
+  against 1,539 other days at -1.3 bp). On IEF's own 15.4 choosing years: Sharpe 0.84, t 3.31, t 2.6 at twice the costs.
+  By year, $: 2010 13,305; 2011 13,035; 2012 22,647; 2013 -218; 2019 17,672; 2020 20,444; 2021 -6,290; 2022 23,011.
+  It is one sleeve of three picked out after the score, so it is a lead, not a result: it was not a judged row.
+- The two carry sleeves made nothing: 0.27 and 0.13 on the window, zero on their own 10.8 years (-0.01 and 0.02). That
+  matches the reports that carry in the large currencies has been flat since 2008. Not to be re-proposed on these ETFs.
+- Correlations are all small (largest: dollar carry with ETF trend, 0.29; month-end Treasuries with S1 -0.05, with S2 -0.03).
+- B is printed for the trader's view only: it holds S1 and S2, whose choosing years were already seen, and S1L, which is
+  worse than S1.
+
+### What follows (recommendations; the coordinator decides)
+1. Keep S1 on market orders in the paper test.
+2. Month-end Treasuries is the one new lead. It is one IEF round trip a month. It has never been looked at on 2014-18
+   or 2023-26. Options: paper-trade it beside P (slow: 12 trades a year), or pre-register it alone and spend the last
+   look on it together with P. Not asked for here.
+3. Carry is closed on these six ETFs.
+
+Counts after P2: registry 17 scored rows (PR0001-PR0017) plus 9 look rows. Shared count 1,465. Confirmatory 4 of 5
+(Q, not confirmed). Looks 4 of 5. Ledger N 1,422 (bar 4.14), untouched.
+
 ## Independent review of P1 and the look (2026-12-03, thread "Re-check the profitable pair's results")
 Full text: `review_p1/REVIEW.md`; own scoring `review_p1/rescore.py`. All 17 registered rows match a scoring written from
 PREREG_P1.md alone, and the stored result files reproduce byte for byte. No lookahead in the rules, costs as written, no

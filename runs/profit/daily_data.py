@@ -6,6 +6,8 @@ Periods of this lane (the same seal as D88, applied to every instrument):
 
     python3 runs/profit/daily_data.py download     # raw files, one per ticker, full history (sealed years included, see below)
     python3 runs/profit/daily_data.py check        # counts and first / last CHOOSE dates per ticker; no price is printed
+    python3 runs/profit/daily_data.py download_fxf # P2: the sixth currency ETF
+    python3 runs/profit/daily_data.py download_bis # P2: central bank policy rates (BIS, free)
 
 The raw files hold every year, as the Databento raw files do, because (a) a 12-month signal for January 2019 needs the
 closes of 2018 and (b) the later look at 2014-18 needs them. Rules that keep the seal:
@@ -41,6 +43,12 @@ CASH = "^IRX"                                                  # 13-week Treasur
 TIGHT = ("SPY", "QQQ", "IWM", "EFA", "EEM", "TLT", "IEF", "GLD", "LQD", "HYG")
 SIDE_BP = {t: (2.0 if t in TIGHT else 5.0) for t in UNIVERSE}  # cost per side, bp of the traded value
 BORROW_YR = 0.005                                              # cost of a short, a year, on the short value
+
+
+# P2: six currency ETFs (FXF added to the downloads; S2's UNIVERSE is unchanged) and their central banks in the BIS file
+FX_ETF = {"FXA": "AU", "FXB": "GB", "FXC": "CA", "FXE": "XM", "FXF": "CH", "FXY": "JP"}
+BIS = Path("/mnt/project-files/mentorship/data/bis_policy")
+BIS_URL = "https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip"       # free: central bank policy rates, daily
 
 
 class Sealed(Exception):
@@ -88,6 +96,32 @@ def cash_daily() -> pd.Series:
     return guard(y[in_choose(y.index)])
 
 
+def download_bis() -> None:
+    """The BIS policy-rate file, cut to the seven areas P2 uses (percent a year, one row a calendar day)."""
+    import zipfile
+    BIS.mkdir(parents=True, exist_ok=True)
+    z = BIS / "WS_CBPOL_csv_flat.zip"
+    req = urllib.request.Request(BIS_URL, headers={"User-Agent": "Mozilla/5.0"})
+    z.write_bytes(urllib.request.urlopen(req, timeout=180).read())
+    with zipfile.ZipFile(z) as f:
+        df = pd.read_csv(f.open(f.namelist()[0]), low_memory=False, usecols=[3, 4, 5, 6])
+    df.columns = ["freq", "area", "date", "value"]
+    df["code"] = df["area"].str.split(":").str[0]
+    df = df[df["freq"].str.startswith("D") & df["code"].isin(list(FX_ETF.values()) + ["US"])]
+    w = df.pivot(index="date", columns="code", values="value")
+    w.index = pd.to_datetime(w.index)
+    w.index.name = "date"
+    w.sort_index().to_csv(BIS / "policy_rates.csv")
+    print(f"policy rates: rows {len(w)}, areas {list(w.columns)}")       # counts only
+
+
+def policy_rates() -> pd.DataFrame:
+    """Central bank policy rates, percent a year, every calendar day, last value carried forward: SIGNAL INPUT ONLY
+    (a rate is not a return; it may be read for any date to set a position on a CHOOSE date)."""
+    w = pd.read_csv(BIS / "policy_rates.csv", index_col=0, parse_dates=True).sort_index()
+    return w.asfreq("D").ffill()
+
+
 def download(tickers=UNIVERSE + (CASH,)) -> None:
     RAW.mkdir(parents=True, exist_ok=True)
     for t in tickers:
@@ -122,4 +156,4 @@ def check() -> None:
 
 
 if __name__ == "__main__":
-    {"download": download, "check": check}[sys.argv[1]]()
+    {"download": download, "check": check, "download_fxf": lambda: download(("FXF",)), "download_bis": download_bis}[sys.argv[1]]()

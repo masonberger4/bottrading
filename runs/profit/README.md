@@ -10,5 +10,9 @@ every scored row is counted, dollars at $1k risk with drawdown, rules written an
 - `results/`: `p1_rows.csv`, `p1_result.json`, `p1_daily.csv` (daily returns of CHOOSE days only).
 - `NOTE.md`: results in words, newest last.
 
-Counts: registry 8 scored rows (PR0001-PR0008) plus 9 look rows (PL0001-PL0009, 2014-18). Shared count 1,448 + 8 = 1,456. Loop ledger N unchanged at 1,422 (bar 4.14).
-Confirmatory rules used: 3 of 5 (P). Looks: 4 of 5 used (look 4 = P1 on 2014-18, passed). 2023-26 untouched.
+P2 (2026-12-03): `PREREG_P2.md`; `s1_limit.py` (S1 through a resting limit order), `s4_s6.py` (month-end Treasuries,
+six-currency carry, dollar carry), `portfolio_p2.py` (scores once; do not run again to choose), `results/p2_*`.
+Policy rates: BIS file via `daily_data.py download_bis`. Needs `pip install pyarrow`.
+
+Counts: registry 17 scored rows (PR0001-PR0017) plus 9 look rows (PL0001-PL0009, 2014-18). Shared count 1,465. Loop ledger N unchanged at 1,422 (bar 4.14).
+Confirmatory rules used: 4 of 5 (P passed; Q of P2 not confirmed). Looks: 4 of 5 used (look 4 = P1 on 2014-18, passed). 2023-26 untouched.
