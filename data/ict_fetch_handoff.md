@@ -29,7 +29,7 @@ Update 16:45Z
 - The 2023 Mentorship playlist has 105 videos. The box did 001-049 except 004 and 023; the laptop has 004, 023 and 050-105 (58). README says 005, 016, 017 are missing from the rulebook's 102, so those 3 also need fetching.
 - Core Content Month 01 IDs appear in mentorship/digests/rulebook_gaps, so it's covered.
 - No-commentary videos (Mase): ICT sometimes posts silent chart videos. Before whisper on the 7 caption-less videos, check for speech (ffmpeg silencedetect, or a near-empty whisper result). For silent ones, keep all frames and write a NO_COMMENTARY marker so the rulebook uses them as chart examples, not rules. Also flag any captioned video whose .vtt is near-empty.
-- Empty captions (7-byte .vtt) = no commentary: 41 of 66 Trade Executions + 2023 Mentorship 083, 088, 097. List: data/ict_no_commentary.txt. Frames are their only content; never clear them without the frames saved.
+- Empty captions (7-byte .vtt) = no commentary: 46 of 71 Trade Executions (corrected 2026-12-03 from "41 of 66": 01 to 05 are also empty and had been left out; 41 have frames) + 2023 Mentorship 083, 088, 097. List: data/ict_no_commentary.txt. Frames are their only content; never clear them without the frames saved.
 
 State at 19:45Z (handoff to fresh thread)
 - Laptop lost power ~19:06Z; no damage. ICT Fetch auto-restarted (PIDs changed; check tasklist). Prep: 4 pending of 147.
