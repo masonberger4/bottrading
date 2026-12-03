@@ -1,0 +1,25 @@
+Futures lane, cycle 67 (D92): the POWER LINE of ICT's opening range gap half by 10:00, on the choosing period of D88
+
+early ES: weekday non-holiday dates 841; no bar at 09:30 2 ['2012-10-29', '2012-10-30']; no earlier session 1; gap under 0.2% 315; KEPT 523
+early NQ: weekday non-holiday dates 841; no bar at 09:30 2 ['2012-10-29', '2012-10-30']; no earlier session 1; gap under 0.2% 281; KEPT 557
+early YM: weekday non-holiday dates 841; no bar at 09:30 2 ['2012-10-29', '2012-10-30']; no earlier session 1; gap under 0.2% 337; KEPT 501
+late ES: weekday non-holiday dates 1008; no bar at 09:30 0 []; no earlier session 1; gap under 0.2% 316; KEPT 691
+late NQ: weekday non-holiday dates 1008; no bar at 09:30 0 []; no earlier session 1; gap under 0.2% 260; KEPT 747
+late YM: weekday non-holiday dates 1008; no bar at 09:30 1 ['2020-02-28']; no earlier session 1; gap under 0.2% 311; KEPT 695
+
+dates 1504 (649 in 2010-13 + 855 in 2019-22; by year 2010:66 2011:217 2012:195 2013:171 2019:193 2020:232 2021:200 2022:230); market-days 3714 (a date has 2.47 markets on average; ES 1214, NQ 1304, YM 1196); premium gaps (short) 2116, discount gaps (long) 1598
+gap % of the traded open: median 0.511, mean 0.719; half gap 35.9 bp on average (30.4 / 40.1)
+cost 1.70 / 0.57 bp; se of the date mean 0.71 bp (0.93 / 1.02); net bp needed: 50% 1.4, 80% 2.0; gross needed for 50%: 2.5 bp
+
+BOTH SIDES POOLED (the same whichever side is the rule's):
+   all: market-days 3714, half gap 35.9 bp, chance touch rate p0 38.4%, miss costs lam 0.63 half-gaps, stopped 15.1%, mean of both sides -0.00 bp (0 = fair game)
+   40-75 handles: market-days 1191, half gap 14.3 bp, p0 57.2%, lam 1.39, stopped 8.0%
+   75-120 handles: market-days 973, half gap 23.7 bp, p0 41.7%, lam 0.73, stopped 10.1%
+   120+ handles: market-days 1550, half gap 60.2 bp, p0 21.9%, lam 0.27, stopped 23.8%
+
+THE LINE:
+   ICT's stated rate: 70% of market-days reach mid-gap by 10:00: gross +17.49 bp, net +16.44 bp (+12.28 / +19.59); power 100%; and positive in each period 100%
+   half of ICT's excess over the chance rate p0: gross +8.74 bp, net +7.68 bp (+5.25 / +9.53); power 100%; and positive in each period 100%
+   a quarter of ICT's excess over the chance rate p0: gross +4.36 bp, net +3.30 bp (+1.73 / +4.50); power 100%; and positive in each period 97%
+   the chance rate p0 (no edge): costs only: gross -0.02 bp, net -1.08 bp (-1.79 / -0.54); power 0%; and positive in each period 0%
+   each +10 points of hit rate over p0 is worth 5.03 bp gross; 50% power needs the hit rate at p0 + 4.9% (pooled p0 38.4%)

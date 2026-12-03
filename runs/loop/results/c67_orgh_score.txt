@@ -1,0 +1,26 @@
+controls: {'planted_t': 1.767, 'planted_r': 0.028, 'planted_found': False, 'random_t': -2.676, 'random_r': -0.037, 'random_flat': True, 'ok': False, 'plant_share': 0.75}
+low power batch: the planted control fails, rows are counted but can only end as fail (small or nothing)
+H1324 Opening range gap half by 10:00: gap of 0.20% (40 NQ handles) or more, 09:30 open toward mid-gap, out at mid-gap or the 09:59 close, 0.50% stop, ES/NQ/YM pooled 2010-09..2013 + 2019-22 [ICT-concept rule: the opening range gap's mid-gap by 10:00, entered at the 09:30 open without ICT's first-gap entry and his day filters; not the ICT model] ev   3714 days  1504 R -0.028 t -1.75 vs random -0.16 vs matched -0.16 vs rest of parent +nan mk 1/3 yr 2/8 2x -0.049 $-102,621 dd $-113,824 fail
+H1325 PLACEBO: the same trade on gaps of 0.05% to under 0.20% (10 to 40 handles, the size ICT sits out), pooled 2010-09..2013 + 2019-22 [ICT-concept rule: the opening range gap's mid-gap by 10:00, entered at the 09:30 open without ICT's first-gap entry and his day filters; not the ICT model] ev   1331 days   794 R -0.002 t -0.18 vs random +1.25 vs matched +1.25 vs rest of parent +nan mk 1/3 yr 3/8 2x -0.023 $-1,969 dd $-18,792 fail
+health: {'controls_ok': True, 'run': 2, 'skipped': 0, 'written': True, 'empty_or_nan': [], 'ok': True}
+N = 1422, bar = 4.14, passes this cycle: 0, kept as consistent small edges: []
+org_half choose: n 3714 dates 1504 net -0.0276 R = -1.38 bp of the traded price, t -1.75 | coin-flip side -0.0246 R, difference t -0.16 | 2x costs -0.0486 | markets 1/3 years 2/8 | $ -102,621 dd -113,824 | reached mid-gap 39.4%, mirror reached its target 37.4%, both sides 38.4%, hit rate minus both sides +1.0% | stopped 15.5% | target fills with the bar's extreme within one tick of mid-gap 356 of 1463
+org_half early: n 1581 dates 649 net -0.0450 R = -2.25 bp of the traded price, t -2.17 | coin-flip side -0.0318 R, difference t -0.46 | 2x costs -0.0788 | markets 0/3 years 0/4 | $ -71,187 dd -77,306 | reached mid-gap 39.2%, mirror reached its target 37.5%, both sides 38.3%, hit rate minus both sides +0.8% | stopped 10.9% | target fills with the bar's extreme within one tick of mid-gap 249 of 619
+org_half late: n 2133 dates 855 net -0.0147 R = -0.74 bp of the traded price, t -0.65 | coin-flip side -0.0192 R, difference t +0.17 | 2x costs -0.0263 | markets 1/3 years 2/4 | $ -31,434 dd -42,637 | reached mid-gap 39.6%, mirror reached its target 37.3%, both sides 38.4%, hit rate minus both sides +1.1% | stopped 18.8% | target fills with the bar's extreme within one tick of mid-gap 107 of 844
+org_small choose: n 1331 dates 794 net -0.0015 R = -0.07 bp of the traded price, t -0.18 | coin-flip side -0.0135 R, difference t +1.25 | 2x costs -0.0234 | markets 1/3 years 3/8 | $ -1,969 dd -18,792 | reached mid-gap 82.7%, mirror reached its target 77.1%, both sides 79.9%, hit rate minus both sides +2.8% | stopped 2.4% | target fills with the bar's extreme within one tick of mid-gap 302 of 1101
+org_small early: n 685 dates 396 net -0.0088 R = -0.44 bp of the traded price, t -0.78 | coin-flip side -0.0145 R, difference t +0.44 | 2x costs -0.0408 | markets 2/3 years 1/4 | $ -6,015 dd -11,761 | reached mid-gap 82.5%, mirror reached its target 78.5%, both sides 80.5%, hit rate minus both sides +2.0% | stopped 1.6% | target fills with the bar's extreme within one tick of mid-gap 225 of 565
+org_small late: n 646 dates 398 net +0.0063 R = +0.31 bp of the traded price, t +0.53 | coin-flip side -0.0125 R, difference t +1.31 | 2x costs -0.0050 | markets 1/3 years 2/4 | $ 4,046 dd -9,743 | reached mid-gap 83.0%, mirror reached its target 75.5%, both sides 79.3%, hit rate minus both sides +3.7% | stopped 3.3% | target fills with the bar's extreme within one tick of mid-gap 77 of 536
+org_half minus org_small (pooled, net; reported, the placebo's target is nearer): -0.0262 R = -1.31 bp, t -1.51; hit rate minus both sides: org_half +1.0%, org_small +2.8%
+batch rule: {'t_at_least_2': False, 'early_positive': False, 'late_positive': False, 'twice_costs': False, 'two_of_three_markets': False, 'beats_coin_flip_at_t2': False} -> NOTHING (the 09:30-open gap fade is closed: no other size, time, target fraction, stop or side)
+sub-rows (printed after the score; they decide nothing):
+   org_half long (discount gap): n 1598 dates 662 net -0.0071 R, t -0.26
+   org_half short (premium gap): n 2116 dates 877 net -0.0432 R, t -2.35
+   org_half 40-75 handles: n 1191 dates 789 net +0.0048 R, t +0.34
+   org_half 75-120 handles: n 973 dates 628 net -0.0134 R, t -0.67
+   org_half 120+ handles: n 1550 dates 687 net -0.0615 R, t -1.93
+   org_half ES: n 1214 net -0.0297 R, t -1.71
+   org_half NQ: n 1304 net +0.0005 R, t +0.02
+   org_half YM: n 1196 net -0.0562 R, t -3.04
+   org_small ES: n 464 net +0.0157 R, t +1.43
+   org_small NQ: n 398 net -0.0064 R, t -0.45
+   org_small YM: n 469 net -0.0143 R, t -1.18
