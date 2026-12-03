@@ -23,6 +23,8 @@ Start from this file, `ledger.csv` and the newest `stage*_note.md` only. Do not 
 7. Never look at 2023-26 or 2016-18 without asking Mase first, each time. `Ledger.test(period="holdout")` allows 5 looks.
    A kept child whose layer does not add to its parent (`t_vs_rest` below 2) is inherited, not a new candidate (design
    log D13): do not extend it, and do not count it separately for an engine run or a holdout look.
+   No layers on a parent that failed a look outside 2019-22 (D40; `cycle.py` skips them). Only the runner thread writes
+   the ledger; other threads send it batch files (D41).
 8. **After every cycle (Mase 2026-12-02 21:48 UTC): check it ran as expected and look for a design improvement.**
    Health: `cycle.py` prints a `health:` line (controls passed, every hypothesis written, counts moved by the number run,
    no empty or NaN result, context tables in step). Anything wrong is fixed before the next cycle.

@@ -212,6 +212,11 @@ class Ledger:
         """Looks at years outside 2019-22. 2016-18 ("extra") counts against the same 5-look limit as 2023-26 (D18)."""
         return sum(r["period"] in ("holdout", "extra") for r in self.rows)
 
+    def retired(self) -> set[str]:
+        """Ids of 2019-22 rows whose exact query, exit and table failed a look outside 2019-22 (D40)."""
+        dead = {(r["query"], r["outcome"], r.get("table") or "arrays") for r in self.rows if r["period"] != "discovery" and r["verdict"] == "fail"}
+        return {r["id"] for r in self.rows if r["period"] == "discovery" and (r["query"], r["outcome"], r.get("table") or "arrays") in dead}
+
     def discovery_r(self, query: str, outcome: str = "r_b", table: str = "arrays") -> float | None:
         """R a trade the same query, exit and table made on 2019-22, or None if it was never tested there."""
         for r in self.rows:
