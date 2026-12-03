@@ -1,0 +1,32 @@
+{
+ "cycle": 30,
+ "stage": 2,
+ "table": "engine",
+ "design": "D54",
+ "low_power": true,
+ "plant_share": 0.5,
+ "what": "The 2022 Mentorship's own configuration of the engine, which exists only as scattered switches and was never run as one preset (model review PR #183, proposal 1; coordinator 2026-12-03 02:01 and 02:08 UTC). Two presets, each one counted row; the defaults run beside them is description only.",
+ "engine": "mentorship/strategy.py at the commit in OUTDIR/ENGINE.txt, runs/bt/run.py, 5-minute bars, ES / NQ / YM each as the traded market, 2019-2022, $1k risk, no size cap, $5 a side per contract. Command: python3 runs/bt/run.py --out /mnt/project-files/mentorship/runs/bt_m2022_2026-12-03 --sym ES,NQ,YM --years 2019-2022 --workers 4 m2022=\"dict(am_from_0830=True, pool_tf=15, fvg_pick='2022', ob_entry='post_mss')\" m2022x=\"dict(am_from_0830=True, pool_tf=15, fvg_pick='2022', ob_entry='post_mss', stop_mode='fvg_candle', nfp_day=False, nfp_week_block=True)\"",
+ "switches": {
+  "m2022": "am_from_0830=True, pool_tf=15, fvg_pick='2022', ob_entry='post_mss'. Everything else is the engine default, which already has mss_mode='wick' (no close needed, step 7) and leg_pd=0.5 (entry in the premium / discount half of the displacement leg, second pass step 8).",
+  "m2022x": "m2022 plus the 2022 rules that exist as switches: stop_mode='fvg_candle' (stop beyond the candle that made the gap, step 10), nfp_day=False (no NFP Friday), nfp_week_block=True (no NFP-week Wednesday PM / Thursday / Friday). fed_chair_skip_am and skip_holiday_eve are already on by default."
+ },
+ "not_in_the_engine": "These second-pass rules have no engine switch and are NOT in either preset: ith_stop, order_life='window_place' (fill until 11:30), exit_eq_pool, the day-after-holiday rule, the FOMC-week Wednesday stop, the 25% risk cut at halfway and break-even at 75%, target = nearest pool past the day's 50%. They are built into the loop's 'chain' event (cycle 30b) as ICT's spec. The loop does not change engine code.",
+ "rows": "Only AM-session trades (session == 'AM') are the row: the 2022 model is the 08:30-11:00 model, and the engine's lunch / PM / last-hour setups are not what the preset changes. The whole book of each preset is reported beside it, not counted.",
+ "pass_rule": "Low power by construction (the defaults make about 13 trades a market-year), so by D45 neither row can be pass or keep whatever it shows. Stated before the run: a row is called 'worth more work' only if its AM trades have net R above zero, day-clustered t at least 2.0, net R above zero at twice the costs, and are positive on 2 of 3 markets and 3 of 4 years. 'Worth more work' means one further counted row, the same preset on 1-minute bars (ICT drops to 3m / 2m / 1m for the shift), and nothing else: no look outside 2019-22 can be asked from an engine row with under 300 trade days. Anything else is 'nothing' and the 1m run is not made. t against the ledger bar (4.12) is printed as usual.",
+ "power": "To be filled from `engine_tbl.py OUTDIR --counts` (trade and day counts only) and sent to the reviewer before `cycle.py` is run.",
+ "hypotheses": [
+  {
+   "name": "ENGINE M2022: the 2022 series preset (08:30 window, 15m pools, gap from the shift's leg, entry after the shift), AM trades",
+   "source": "2022 Mentorship ep. 2, 3, 5 (docs/model_reviews/2022_mentorship.md steps 4-10): window from 08:30, first 15m swing as the pool, the gap left by the displacement that broke structure, entry in that gap after the shift",
+   "query": "variant == 'm2022' and session == 'AM'",
+   "parent": ""
+  },
+  {
+   "name": "ENGINE M2022X: M2022 plus gap-candle stop and the 2022 NFP rules, AM trades",
+   "source": "2022 Mentorship ep. 2, 3, 5 (docs/model_reviews/2022_mentorship.md steps 4-10): window from 08:30, first 15m swing as the pool, the gap left by the displacement that broke structure, entry in that gap after the shift; Ep 2 ~32:00 stop above the candle that created the gap; second pass B6 (Ep 29, 35-37): no NFP Friday, stop by Wednesday in NFP week",
+   "query": "variant == 'm2022x' and session == 'AM'",
+   "parent": ""
+  }
+ ]
+}
