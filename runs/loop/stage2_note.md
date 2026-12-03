@@ -1648,7 +1648,9 @@ twice the costs yes. NOT CONFIRMED. The placebo five sessions earlier did at lea
 +0.141 R is not specific to decision days: both are the size of a good draw from 31 dates in a rising market (the hold
 on all other dates made +0.029 R). The rule is closed: no other window, exit time, side or date subset is tried, and no
 2016-18 look is asked for. About 19 bp of the traded price against the 26 bp that t 2 needed, with about 86% power at
-the published upper bound of 40 bp.
+the published upper bound of 40 bp. Reviewer's reading, added after the score: about 19 bp of the traded price is half the
+published size, where this test had about a third power, so the result does not show the drift is absent; it is closed
+here by the rule written first.
 
 Disclosure: 8 of 1,006 pairs of consecutive sessions were dropped for a missing 14:00-15:59 entry bar or 09:30-12:25
 exit bar on any of the three markets (early closes the day before); none of them is a decision date.
