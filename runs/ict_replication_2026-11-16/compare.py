@@ -8,7 +8,8 @@ trades many times a day this count comes close to the match count, and the match
 import sys, re, pandas as pd
 OUT, VARS = sys.argv[1], sys.argv[2:]
 HERE = __file__.rsplit("/", 1)[0] if "/" in __file__ else "."
-ict = pd.read_csv(f"{HERE}/ict_trades.csv", sep="|", dtype=str).fillna("")
+import os
+ict = pd.read_csv(os.environ.get("ICT_TRADES", f"{HERE}/ict_trades.csv"), sep="|", dtype=str).fillna("")
 TOL = {"ES": 6.0, "NQ": 25.0}
 
 
@@ -57,7 +58,7 @@ for v in VARS:
         line.update(match="MATCH" if m else "side" if s else "", engine="; ".join(tr) or "no trade",
                     funnel="sweep/mss/fvg/order " + "/".join(str(st.get(k, 0)) for k in ("1_sweep", "2_mss", "3_fvg", "4_order")) + " | " + ", ".join(f"{key[2:]} {n}" for n, key in xs))
         rows.append(line)
-    pd.DataFrame(rows).to_csv(f"{HERE}/compare_{v}.csv", index=False)
+    pd.DataFrame(rows).to_csv(os.environ.get("ICT_CMP_OUT", HERE) + f"/compare_{v}.csv", index=False)
     print(f"{v}: {n_match} of {n_run} matched; same day and side {n_side}; opposite trade in his window {n_opp}")
     if "-v" in sys.argv or len(VARS) == 1:
         for r in rows:
