@@ -24,7 +24,7 @@ if "--grid" in sys.argv:                                  # end look-back x disp
              for e in (6, 9, 12, 24) for d in (6, 9, 12, 15, 18)}
 
 if __name__ == "__main__":
-    data, res, total = {}, {k: dict(price=[], leg=[], ex_fills=0, all_fills=0) for k in RULES}, 0
+    data, res, total = {}, {k: dict(price=[], leg=[], mir=[], ex_fills=0, all_fills=0) for k in RULES}, 0
     days_done = set()
     for vol, sym, date, side, e_ict, s_ict, tp, tq, pin, note in F.EX:
         if sym not in data:
@@ -44,6 +44,8 @@ if __name__ == "__main__":
             ok = [g for g in f if g["dir"] == side and abs(g["entry"] - off - e_ref) <= tol]
             if ok:
                 res[name]["price"].append(str(vol))
+            if [g for g in f if g["dir"] != side and abs(g["entry"] - off - e_ref) <= tol]:      # part 5 wrong-side control: a fill the OTHER way inside the same price band
+                res[name]["mir"].append(str(vol))
             if ok and dg:
                 lt = max(tol, 0.1 * abs(dg["end"] - dg["origin"]))
                 if any(abs(g["origin"] - dg["origin"]) <= lt and abs(g["end"] - dg["end"]) <= lt for g in ok):
@@ -57,5 +59,5 @@ if __name__ == "__main__":
                 except Exception:
                     pass
     for name, r in res.items():
-        print(f"{name:<30}: price {len(r['price'])} of {total} ({', '.join(r['price'])}); own leg {len(r['leg'])} of {total} ({', '.join(r['leg'])}); "
+        print(f"{name:<30}: price {len(r['price'])} of {total} ({', '.join(r['price'])}); own leg {len(r['leg'])} of {total} ({', '.join(r['leg'])}); wrong side at his price {len(r['mir'])} ({', '.join(r['mir'])}); "
               f"fills on example days {r['ex_fills']}, on all days of the 7 weeks in these 6 markets {r['all_fills']}")
