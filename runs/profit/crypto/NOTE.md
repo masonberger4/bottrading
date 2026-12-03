@@ -72,3 +72,70 @@ positive at twice the costs, Sharpe at least half of 1.24, and alpha t >= 2 on C
 
 Update 21:19 UTC: the coordinator approved one look at 2023-01..2026-10 with M1 and T1 frozen together. T1's pass line
 is now in `PREREG_C1.md` (committed before the look). The look runs in a fresh thread from the handoff.
+
+## The look at the sealed years (2026-12-03, run once): M1 PASSED its line, T1 FAILED its line
+One look at 2023-01-01..2026-10-31 (1,400 days, 3.84 years), M1 and T1 frozen together, approved by the coordinator
+21:19 UTC. Pass lines on mentorship at 559bb25; the readings of the lines, the rows and Note 4 pushed at 777e1b4
+before the run; the build reproduced the committed CHOOSE days to 1e-10 before any sealed number was printed.
+PROCESS MISS, said plainly: `look_c1.py` itself was meant to be in 777e1b4 and was not. `runs/` is in .gitignore and
+the commit used `git add -A`, which skipped the new file; this was found after the run. The script was written before
+the run and has not been edited since (file time 21:24:40 UTC, result 21:25:32 UTC; sha256 67fab76d...e79bb, the
+version committed with the results). Every judged choice (how each line is read, the rows, the exclusion rule) was in
+the pushed text; the list of names behind Note 4 was only in the script, and it touches the perpetual row alone. Rows
+CL0001-CL0006 in `../registry.csv`. This is crypto's own sealed window, NOT the reserved 2023-26 look for P + S4.
+Dollars at $1,000 of daily risk (sized on the window's own swings; sized on the CHOOSE swings in brackets).
+
+| row | Sharpe | t | t at 2x costs | $ a year | worst drawdown $ | CHOOSE+SEALED Sharpe, t |
+|---|---|---|---|---|---|---|
+| M1 momentum across coins, spot, 15 bp a side | 0.72 | 1.41 | 0.77 | 13,783 (11,159) | 29,758 (24,094) | 0.89, 2.46 |
+| M1 a day late | 0.69 | 1.36 | 0.70 | 13,223 | 27,635 | 0.79, 2.20 |
+| M1 long side minus bitcoin (US-tradable shape) | -0.77 | -1.51 | -1.81 | -14,761 | 80,423 | -0.12, -0.32 |
+| M1 on perpetuals with funding, 8 bp a side | 1.24 | 2.43 | 2.18 | 23,672 (26,812) | 20,455 (23,168) | 1.15, 2.94 |
+| T1 trend, long or cash (US-tradable) | 0.17 | 0.34 | 0.22 | 3,272 (2,512) | 40,404 (31,014) | 0.77, 2.13 |
+| Control: hold the 30 coins | -0.04 | -0.07 | | -724 | 45,325 | 0.26, 0.71 |
+
+By year, dollars: M1 2023 +11,306, 2024 -3,010, 2025 +34,469, 2026 +10,101. M1 on perpetuals +17,750, +2,513,
++42,332, +28,202. T1 +24,045, +9,112, -11,490, -9,116. Control +18,355, +8,078, -24,053, -5,156.
+M1's long side minus bitcoin lost in all four years.
+
+### M1 against its line: PASSED, three of three
+1. Net return at twice the costs above zero: +22.7% a year on $1 a side. PASS.
+2. Sealed Sharpe at least 0.5175: 0.72. PASS.
+3. t at least 2 on CHOOSE and SEALED together: 2.46 (Newey-West 2.56) on 2,798 days. PASS.
+What a reader should know before calling it an edge:
+- Alone, the sealed years are t 1.41. The pooled 2.46 is under the loop's counted bar (4.14), and M1 was the lead row
+  of eleven on CHOOSE.
+- All of it is now the SHORT side. Winners earned 1.1 bp a day, losers lost 10.3, bitcoin gained 13.9. The long side
+  alone is flat (Sharpe 0.05); bitcoin beat the winners in every sealed year.
+- It needs cheap fills: 42% a year on $1 a side after 19% a year of costs, break-even 48 bp a side (73 on CHOOSE). At
+  a small US account's 40 bp a side the Sharpe is 0.17.
+- Yearly swing 58%, worst week -25%, worst drawdown -90% of the $1 a side.
+- On Binance perpetuals with funding the result is stronger: Sharpe 1.24, t 2.43 on the sealed years, 1.15 and t 2.94
+  on all 2,405 days. But 27 points of its 103% a year are funding, and 63% of that funding came on 20 days: winners
+  whose perpetual was being squeezed paid the longs (the long side RECEIVED 37%, 49% and 77% of $1 in 2023, 2025
+  and 2026). Fills and position limits on those days are doubtful. Without any funding: Sharpe 0.92, t 1.80.
+- The 230 perpetuals on metals, shares and funds were excluded by type (Note 4). Two of the nineteen names that could
+  not be placed entered the perpetual universe: BSB (49 days) and BTW (57 days). No spot row is affected.
+
+### T1 against its line: FAILED (one of three lines missed)
+1. Alpha against the control at twice the costs above zero: +6.1% a year (t 0.50). PASS, barely.
+2. Sealed Sharpe at least 0.62: 0.17. FAIL.
+3. Alpha t at least 2 on CHOOSE and SEALED together: 2.75. PASS, carried by the CHOOSE years (sealed alone: 0.70).
+T1 made 7% a year over bills with a 42% swing; at 40 bp a side 3%. It was in the market half the time and did what
+half a holding of these coins did. Holding the 30 coins lost 3% a year over bills while bitcoin made 51% a year: in
+2023-26 the money was in bitcoin, not in the other coins. T1 is CLOSED on these data (written rule: nothing changed
+after the look).
+
+### The US-tradable shapes
+- T1 (long-only spot, the one a US account could trade as built): failed, above.
+- M1's long side minus bitcoin: lost, Sharpe -0.77 (-1.03 at 40 bp a side), -$14,761 a year, drawdown $80,423.
+- So nothing here is tradable from a US account. What passed is a long-short book that needs shorts in about six
+  small coins a day on an offshore venue.
+
+### Where this leaves the lane
+- M1 is a passed look on Binance prices, not a US strategy. A US version would be a NEW rule (shorts only where a US
+  venue lists futures on the coin: Coinbase's perpetual-style futures, CME). It would need its own pre-registration and
+  has no unread years left: crypto's sealed window is now spent for this family, so the only clean test is paper.
+- Not done, by the written rule: no other sort length, universe size, holding period or weighting.
+- Counts: six look rows CL0001-CL0006. Confirmatory 4 of 5, looks 4 of 5 (the reserved look is untouched), ledger N
+  1,422: unchanged.

@@ -90,3 +90,9 @@ CR0008,2026-12-03,C1,T1 trend: hold each coin when its 28-day return is above ze
 CR0009,2026-12-03,C1,Control: hold the universe in equal dollars (excess of bills),2019-03-05..2022-12,1398,0.489,0.96,0.98,,,,9336,35757,-38926,no,reported
 CR0010,2026-12-03,C1,"Carry, bitcoin: long spot, short perpetual (excess of bills), 2020..2026-10",2020..2026-10,2495,6.537,17.09,7.98,,,,124885,853667,-33683,no,not alive on the last 23 months: closed
 CR0011,2026-12-03,C1,"Carry, ether: long spot, short perpetual (excess of bills), 2020..2026-10",2020..2026-10,2495,6.086,15.91,7.75,,,,116275,794812,-30907,no,not alive on the last 23 months: closed
+CL0001,2026-12-03,C1 look (559bb25),"SEALED LOOK: M1 momentum across coins, 14-day sort, top 30 spot, 15 bp a side",2023-01..2026-10 (crypto's sealed years),1400,0.721,1.41,1.57,0.77,,,13783,52866,-29758,look: pass line,PASSED the look
+CL0002,2026-12-03,C1 look (559bb25),SEALED LOOK: M1 a day late,2023-01..2026-10 (crypto's sealed years),1400,0.692,1.36,1.49,0.7,,,13223,50719,-27635,no,reported
+CL0003,2026-12-03,C1 look (559bb25),SEALED LOOK: M1 long side minus bitcoin (US-tradable shape),2023-01..2026-10 (crypto's sealed years),1400,-0.773,-1.51,-1.61,-1.81,,,-14761,-56618,-80423,no,reported
+CL0004,2026-12-03,C1 look (559bb25),"SEALED LOOK: M1 on perpetuals with funding, 8 bp a side",2023-01..2026-10 (crypto's sealed years),1400,1.239,2.43,2.69,2.18,,,23672,90796,-20455,no,reported
+CL0005,2026-12-03,C1 look (559bb25),"SEALED LOOK: T1 trend, hold each coin when its 28-day return is above zero (excess of bills; US-tradable)",2023-01..2026-10 (crypto's sealed years),1400,0.171,0.34,0.34,0.22,,,3272,12551,-40404,look: pass line,FAILED the look: 2 Sharpe at least 0.62 (SEALED)
+CL0006,2026-12-03,C1 look (559bb25),"SEALED LOOK: control, hold the universe in equal dollars (excess of bills)",2023-01..2026-10 (crypto's sealed years),1400,-0.038,-0.07,-0.08,,,,-724,-2777,-45325,no,reported
