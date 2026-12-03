@@ -1,0 +1,54 @@
+{
+ "cycle": 38,
+ "stage": 2,
+ "table": "ccam",
+ "plant_share": 0.5,
+ "design": "D60",
+ "written": "2026-12-03 04:02 UTC, re-registered after reviewer part 4's hold on abbffc3 (the first version filled on a touch; now a tick through, D46, every outcome from the fill bar). Nothing was scored in between. Seen: ccam.py --power on both versions (counts, costs, standard errors) and the planted / random control on r_b (first version: mirrored rows -0.087 R, t -3.3; this version: planted t 4.59 at share 0.50 against a bar of 4.12, mirrored rows -0.067 R, t -2.5). So I know the unfiltered real side is probably positive on r_b; no filtered row, no time exit and no other outcome was seen.",
+ "pass_rule": "Standard gate 1. The full model (rows 1-3) happens on 39 dates in four years (81 entries): standard error 0.16 to 0.24 R, so it cannot reach the counted bar and is reported as a count and a sign only. Row 4 (divergence, any bias) is the test with some power (715 entries, se about 0.06 R) and counts as support for the divergence only if it is also at least 0.05 R better after costs than row 5 (the same entry with no divergence; 3,069 entries). Row 6 = the bias alone (458 entries, se 0.08). The mirrored trade (t_vs_ctrl) is the review's coin-flip-side placebo. Fills are a tick through the array's near edge (390 of 3,784 fill later than the table's touch bar; 56 touches never fill and are dropped). POWER (real rows, 2019-22, ES + NQ + YM): all 3,784 entries on 1,020 dates, median cost 0.023 R, se r_c 0.024. 6 counted tries.",
+ "hypotheses": [
+  {
+   "name": "Core Content morning model: bias, divergence, first pre-open array 09:30-10:29, flat 11:00 (r_c)",
+   "source": "ICT Core Content index futures session model (docs/model_reviews/core_content.md M6 steps a-i and proposal 1, PR #187): daily + 4h bias, a three-index divergence scouted 05:00-09:30, at or after 09:30 price trades into an array that existed before the open, hold by time of day to 10:30 / 11:00",
+   "parent": "",
+   "query": "bias == 1 and smt == 1",
+   "outcome": "r_c"
+  },
+  {
+   "name": "Core Content morning model, flat 10:30 (r_d)",
+   "source": "ICT Core Content index futures session model (docs/model_reviews/core_content.md M6 steps a-i and proposal 1, PR #187): daily + 4h bias, a three-index divergence scouted 05:00-09:30, at or after 09:30 price trades into an array that existed before the open, hold by time of day to 10:30 / 11:00",
+   "parent": "",
+   "query": "bias == 1 and smt == 1",
+   "outcome": "r_d"
+  },
+  {
+   "name": "Core Content morning model, stop under the session low, flat 11:00 (r_a)",
+   "source": "ICT Core Content index futures session model (docs/model_reviews/core_content.md M6 steps a-i and proposal 1, PR #187): daily + 4h bias, a three-index divergence scouted 05:00-09:30, at or after 09:30 price trades into an array that existed before the open, hold by time of day to 10:30 / 11:00",
+   "parent": "",
+   "query": "bias == 1 and smt == 1",
+   "outcome": "r_a"
+  },
+  {
+   "name": "Three-index divergence 05:00-09:30 then first pre-open array, any bias, flat 11:00 (r_c)",
+   "source": "ICT Core Content index futures session model (docs/model_reviews/core_content.md M6 steps a-i and proposal 1, PR #187): daily + 4h bias, a three-index divergence scouted 05:00-09:30, at or after 09:30 price trades into an array that existed before the open, hold by time of day to 10:30 / 11:00",
+   "parent": "",
+   "query": "smt == 1",
+   "outcome": "r_c"
+  },
+  {
+   "name": "PLACEBO first pre-open array with NO divergence, flat 11:00 (r_c)",
+   "source": "placebo: ICT requires the divergence ('if it is not obvious, assume it is not there'); should NOT do as well if it matters",
+   "parent": "",
+   "query": "smt == 0",
+   "outcome": "r_c"
+  },
+  {
+   "name": "Daily + 4h bias then first pre-open array, any divergence, flat 11:00 (r_c)",
+   "source": "ICT Core Content index futures session model (docs/model_reviews/core_content.md M6 steps a-i and proposal 1, PR #187): daily + 4h bias, a three-index divergence scouted 05:00-09:30, at or after 09:30 price trades into an array that existed before the open, hold by time of day to 10:30 / 11:00",
+   "parent": "",
+   "query": "bias == 1",
+   "outcome": "r_c"
+  }
+ ],
+ "fidelity": "FIDELITY UNCHECKED: no dated ICT example exists for this model in our corpus (the Core Content review, M6, cc10_010-014, pins no date, time or price); this is our reading of M6 (limit at the array edge, not his buy stop or turtle soup) and a result here is not a verdict on ICT's model. (Coordinator rule D-FIDELITY, 2026-12-03 04:01 UTC; label added on reviewer part 4's clearance, before scoring.)"
+}
