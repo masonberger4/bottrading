@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-03 02:13:15Z; target: dream_2026-12-03_extraction-audit.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPVBLXLcNb56NwgKVFGpvi8q; status: open -->
+<!-- proposal by dreamer at 2026-12-03 02:13:15Z; target: dream_2026-12-03_extraction-audit.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPVBLXLcNb56NwgKVFGpvi8q; status: closed (S6, L8 applied 2026-12-03; MIN-ROOM flag left to the close-call recheck thread) -->
 # Dream report, on-resolve: "Check our video extraction is accurate" (2026-12-03 02:28 UTC)
 | ID | Priority | File | What | Uplift |
 |---|---|---|---|---|
