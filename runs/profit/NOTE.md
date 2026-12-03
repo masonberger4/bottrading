@@ -725,3 +725,80 @@ Reading it:
 
 Counts: 6 look rows BL0001-BL0006 (shared count +6). 2014-18 is now SPENT for these 47 futures; 2023 on untouched
 (the free files end 2024-03-28). Nothing bought.
+
+## MF1: a trend rule on stale-priced bond mutual funds, bought and sold at NAV (PREREG_MF1.md at effc0b6; code at 7d7e8bb before the run; scored once; SURVIVORS ONLY)
+97 funds from Yahoo (45 high-yield, 15 bank-loan, 24 muni, 13 emerging-debt; 27 no-load). Rule R21: in a fund when its
+own excess total return of the last 21 days is above zero, else in bills; the order uses NAVs up to yesterday, fills at
+today's NAV and earns from tomorrow. Hold rule: no sale for 30 days after a purchase, no re-purchase for 30 days after
+a sale. No leverage, no spread, no commission. Judged on 2010-13 + 2019-22 (2,014 days).
+
+RESULT: THE JUDGED ROW PASSED all six written checks. It is a LEAD, not a claim of profit: t 3.03 against the counted
+bar of 4.14, survivors only, eight years.
+
+Stale NAVs smooth the daily series (the daily Sharpe of the judged row is 2.10, the monthly one 1.05), so every figure
+below is the honest one: monthly Sharpe, Newey-West t with 20 lags, dollars with the monthly risk set to $1,000 a day.
+
+| row (2010-13 + 2019-22) | monthly Sharpe | NW t | % a year over bills | $ a year | drawdown | alpha over holding, % a year (t) |
+|---|---|---|---|---|---|---|
+| Held: the funds, always in | 0.52 | 1.38 | 3.82 | 8,305 | 46,993 | |
+| R21, no hold rule (not allowed) | 1.55 | 4.32 | 5.58 | 24,694 | 23,178 | 4.65 (4.69) |
+| **R21, hold 30 / block 30 (JUDGED)** | **1.05** | **3.03** | 3.86 | 16,628 | 40,716 | 2.82 (2.81) |
+| R21, hold 60 | 1.09 | 2.98 | 4.27 | 17,257 | 35,732 | 3.11 (2.70) |
+| R21, hold 90 | 1.23 | 3.47 | 5.26 | 19,582 | 35,097 | 3.91 (3.17) |
+| R21, hold 30, no re-buy block | 0.94 | 2.63 | 4.47 | 14,907 | 31,112 | 2.81 (3.36) |
+| R5, hold 30 | 1.03 | 2.77 | 3.90 | 16,388 | 40,328 | 2.14 (3.52) |
+| R63, hold 30 | 1.16 | 3.28 | 3.87 | 18,378 | 26,582 | 3.03 (3.40) |
+| Judged row paying 1% on sales inside 90 days | 0.32 | 0.90 | 1.28 | 5,010 | 53,228 | 0.19 (0.17) |
+| ETF signal (close of t-1), hold 30 | 0.93 | 2.79 | 3.61 | 14,705 | 49,509 | 2.64 (2.37) |
+| ETF signal, same-day close (upper bound) | 0.90 | 2.64 | 3.76 | 14,364 | 45,571 | 2.39 (2.65) |
+| The same rule on HYG, BKLN, MUB, EMB at traded prices, after costs | 0.25 | 0.75 | 1.06 | 3,925 | 54,693 | |
+| Judged rule, the 27 no-load funds only | 0.91 | 2.64 | 3.32 | 14,469 | 42,560 | |
+| Judged rule: high-yield alone | 0.67 | 1.96 | 3.20 | 10,566 | 40,890 | |
+| Judged rule: bank loans alone | 1.61 | 4.54 | 4.16 | 25,506 | 27,455 | |
+| Judged rule: munis alone | 1.05 | 3.21 | 4.43 | 16,718 | 29,296 | |
+| Judged rule: emerging debt alone | 0.53 | 1.54 | 3.63 | 8,363 | 49,273 | |
+| S2 + judged rule at equal risk (holds a seen sleeve) | 0.97 | 2.81 | | 15,750 | 33,417 | |
+
+| early rows (not judged) | monthly Sharpe | NW t | % a year over bills | alpha over holding (t) |
+|---|---|---|---|---|
+| 2000-04 held / R21 no rule / R21 hold 30 | 1.09 / 2.47 / 2.16 | 2.40 / 5.34 / 4.75 | 5.29 / 7.12 / 6.20 | - / 4.68 (6.24) / 3.61 (4.96) |
+| 2005-09 held / R21 no rule / R21 hold 30 | 0.22 / 1.75 / 1.35 | 0.48 / 3.93 / 3.00 | 2.18 / 8.31 / 6.31 | - / 7.70 (4.63) / 5.62 (3.81) |
+
+The six checks: (a) NW t 3.03 >= 2; (b) both periods positive (monthly Sharpe 1.55 in 2010-13, 0.68 in 2019-22);
+(c) alpha over holding 2.82% a year, t 2.81; (d) alpha over S2 (same day and five lags) 3.60% a year, t 2.71, and
+S2 + rule 0.97 against S2 alone 0.66 on the same 1,894 days; (e) hold 60 and hold 90 positive with positive alphas;
+(f) no-load funds positive. By year, judged row against held, % over bills: 2010 7.2 / 9.2, 2011 1.8 / 5.0,
+2012 9.2 / 13.2, 2013 1.5 / 0.3, 2019 4.9 / 8.5, 2020 10.2 / 4.2, 2021 1.7 / 3.2, 2022 -5.6 / -13.0.
+
+Reading it:
+- It adds to S2 and is not S2. Correlation with S2 0.04 daily, -0.06 monthly; with P -0.03. Held funds have no
+  significant alpha over S2 (t 1.09); the rule has (t 2.71).
+- The edge is the stale price, not credit trend. The same rule on the ETFs at traded prices makes 1.06% a year
+  (t 0.75); on the funds at NAV it makes 2.79% a year more (t 4.14). An ETF signal is no better than the fund's own
+  NAV. The funds are as stale as ever: first-order autocorrelation of the median fund 0.33 / 0.02 / 0.29 / 0.20
+  (HY / loans / muni / EM) in 2000-04, 0.37 / 0.35 / 0.50 / 0.36 in 2010-13, 0.33 / 0.40 / 0.57 / 0.27 in 2019-22;
+  the ETF of the day before predicts the fund with a slope of 0.2 to 0.5. Fair-value pricing after 2004 did not
+  remove it in bond funds. Yahoo's NAV dates line up with ETF dates (same-day correlation 0.64 to 0.73 is the
+  largest; the fund never leads the ETF), so the result is not a date-stamp error.
+- The hold rule costs about 40% of the raw effect (alpha 4.65% without it, 2.82% with it) and longer holds did not
+  hurt: hold 90 made the most (5.26% a year) and never sells inside 90 days, so it pays no Schwab fee and no
+  redemption fee. A 1% fee on short sales wipes the hold-30 form out (alpha 0.19%). Hold 90 was a reported row,
+  not the judged one; choosing it now would be choosing on seen years.
+- Bank loans and munis carry it (1.61 and 1.05); high-yield and emerging debt are weaker (0.67, 0.53).
+- It decayed: alpha over holding 3.6% (2000-04), 5.6% (2005-09), 2.8% (judged years); monthly Sharpe 1.55 in
+  2010-13 and 0.68 in 2019-22. It lost 5.6% in 2022 (held lost 13.0%).
+- The size is small for a small account. No leverage is possible, so $1,000 of honest daily risk needs about $431,000
+  in the funds; on $25,000 the judged row is about $965 a year over bills (3.86%), with a worst fall of about 9.4%
+  of capital. Trades: 3.5 round trips a fund a year (2.2 at hold 90), about 64% of days invested.
+
+Limits: survivors only (funds that exist today and came to mind); Yahoo's distribution records were not checked
+against the funds' own (a missed capital-gain payout reads as a loss; 635 distributions were treated as special);
+funds can refuse a frequent trader whatever the stated rule; fund minimums ($1,000 to $3,000 each) limit how many a
+small account can hold; two of the three papers were read as abstracts only. Power at the planned size was 28% to
+61%, so a pass this size is more likely than usual to be flattered by luck.
+
+What the written rule earns: a request to the coordinator for this lane's own look at 2014-18 (never read for
+these funds), the broker question for Mase, and a paper test. Nothing is re-tuned.
+
+Counts: 24 rows MF0001-MF0024 (shared count +24: 1,573 to 1,597 if no other lane merged between). 2014-18 and
+2023 on untouched for these funds. Nothing bought.
