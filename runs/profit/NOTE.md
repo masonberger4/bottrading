@@ -223,3 +223,42 @@ What the whole screen (P3 + P4) says:
 
 Counts after P4: registry 34 scored rows (PR0001-PR0034) plus 9 look rows. Shared count 1,482. Confirmatory 4 of 5,
 looks 4 of 5, ledger N 1,422 (bar 4.14): all unchanged.
+
+## P5, the turn of the month in stocks, scored once 2026-12-03 (pre-registration 8972e20; last part of the screen; no slot, no look)
+The coordinator ruled it open at 19:49 UTC. S9: long SPY over the last trading day of a month and the first three of
+the next (Lakonishok and Smidt 1988; McConnell and Xu 2008), 2 bp a side. Known before the run: the same days on
+2019-22 futures had been read at Sharpe 0.48 (t 0.95), so only 2010-13 was fresh; power 48% at the published size.
+
+| row (2010-09..2013 + 2019-22, after costs) | days | Sharpe | t | t at 2x costs | 2010-13 | 2019-22 | $ a year | drawdown |
+|---|---|---|---|---|---|---|---|---|
+| **S9 turn of the month, SPY, all days (LEAD ROW)** | 1,847 | **0.61** | **1.65** | 1.49 | 0.85 | 0.45 | 9,676 | 27,817 |
+| S9 on S1's scored days | 1,798 | 0.51 | 1.37 | 1.22 | 0.65 | 0.43 | 8,158 | 28,255 |
+| Control: SPY on all other days | 1,847 | 0.59 | 1.60 | | 0.91 | 0.42 | 9,373 | 38,316 |
+| S9 on its own window (1993-02..2013 + 2019-22) | 6,277 | 0.43 | 2.14 | 1.85 | 0.43 | 0.45 | 6,805 | 38,089 |
+| B5 = S1 + S2 + S4 + S9 equal risk (holds seen sleeves) | 1,678 | 1.41 | 3.62 | 2.59 | 1.21 | 1.55 | 22,300 | 16,903 |
+
+S9 is NOT A LEAD (written rule: t >= 2 and turn days beating other days with a Welch t of 2; it has 1.65 and 0.86).
+Closed: no other set of days, market or side.
+- The turn days do earn about twice an ordinary day: 11.7 bp against 5.5 bp (2010-13: 14.2 against 6.6; 2019-22: 9.6
+  against 4.5; on SPY's whole 24.9 choosing years 8.5 against 2.3). 89 turns, +44 bp a turn after costs (the published
+  50), 60% in profit. The direction and the size are the papers'. But four days a month of a 1.1% a day market cannot
+  show 6 bp a day on 7.3 years, and the other days earned too: against SPY the alpha is 2.1% a year, t 0.76 (beta 0.18).
+- So in these years it is a cheap way to hold a fifth of the stock market's days, with a Sharpe (0.61) equal to
+  holding the other four fifths (0.59). It adds market exposure, not a new edge: B5 (1.41) is below S1 + S2 + S4
+  on the same days (1.44).
+- Correlations with S1, S2, S4: -0.05, 0.04, -0.07.
+
+## The screen P3 + P4 + P5 in one table (lead rows; choosing years, after costs)
+| sleeve | published Sharpe | ours | t | verdict |
+|---|---|---|---|---|
+| S7 trading ahead of rebalancers (SPY - IEF) | 1.11 before costs | 0.28 | 0.76 | closed |
+| S8 VIX futures basis (hedged) | about 1.6 | 0.62 | 1.69 | closed |
+| S9 turn of the month (SPY) | about 0.7 | 0.61 | 1.65 | closed (not distinct from holding stocks) |
+| for comparison, S4 month-end Treasuries (P2) | 0.88 | 0.92 | 2.44 | the lane's one lead; on paper since PR #349 |
+
+The search pauses here by the coordinator's ruling: the last confirmatory slot and the last look are reserved for
+"P + S4" as one basket, to be decided on paper evidence. A new idea re-opens the search only if it clears the power
+line (PREREG_P3.md's table lists what does not).
+
+Counts after P5: registry 39 scored rows (PR0001-PR0039) plus 9 look rows. Shared count 1,487. Confirmatory 4 of 5,
+looks 4 of 5, ledger N 1,422 (bar 4.14): all unchanged.

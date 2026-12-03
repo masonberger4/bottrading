@@ -24,7 +24,7 @@ import s4_s6 as S46  # noqa: E402
 import s9_tom as S9  # noqa: E402
 
 OUT = HERE / "results"
-PREREG = "P5 screen (PREREG_COMMIT)"
+PREREG = "P5 screen (8972e20)"
 D88 = "2010-09..2013 + 2019-22"
 D88_START = pd.Timestamp("2010-09-01")
 
