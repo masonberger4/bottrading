@@ -1,4 +1,4 @@
-<!-- proposal by dreamer at 2026-12-03 02:04:21Z; target: dream_2026-12-03_loop-part-9.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPKJbJwA3UgiXDaLZy5f8Pdq; status: open -->
+<!-- proposal by dreamer at 2026-12-03 02:04:21Z; target: dream_2026-12-03_loop-part-9.md; reason: On-resolve dream report; link: cmsg_01FAHERC1Lsrg2bYtrKuRHmPKJbJwA3UgiXDaLZy5f8Pdq; status: closed (R19, L7 applied; D6 duplicates digest item 24) -->
 # Dream report, on-resolve: "Run the strategy-improvement loop, part 9" (2026-12-03 02:10 UTC)
 | ID | Priority | File | What | Uplift |
 |---|---|---|---|---|
