@@ -1,0 +1,17 @@
+controls: {'planted_t': 3.072, 'planted_r': 0.105, 'planted_found': False, 'random_t': -0.489, 'random_r': -0.012, 'random_flat': True, 'ok': False, 'plant_share': 0.75}
+low power batch: the planted control fails, rows are counted but can only end as fail (small or nothing)
+H1308 yesterday closed in the top / bottom quarter of its range: AGAINST it at 09:30, held to the close (mirror of H1301, selected) [ICT-concept rule, not an ICT model, no fidelity count] ev   1860 days   799 R +0.062 t +1.32 vs random +0.95 vs matched +0.95 vs rest of parent +nan mk 3/3 yr 2/4 2x +0.053 $115,701 dd $-65,128 fail
+H1309 PLACEBO: the same with the close location of the session before yesterday [ICT-concept rule, not an ICT model, no fidelity count] ev   1849 days   798 R -0.028 t -0.64 vs random -1.18 vs matched -1.18 vs rest of parent +nan mk 0/3 yr 1/4 2x -0.037 $-51,716 dd $-90,667 fail
+health: {'controls_ok': True, 'run': 2, 'skipped': 0, 'written': True, 'empty_or_nan': [], 'ok': True}
+N = 1407, bar = 4.13, passes this cycle: 0, kept as consistent small edges: []
+2016-18 H1310 n 1232 days 559 R -0.037 t -0.94 coin -0.003 vs coin t -0.78 mk 1/3 yr 1/3 2x -0.050 $-45,438 dd $-71,352 ledger: fail not positive after costs; markets 1/3; R -0.037 is under half the 2019-22 R 0.062
+2016-18 placebo n 1241 R -0.009 t -0.21 vs coin t -0.55 mk 1/3 yr 2/3
+VERDICT on 2016-18: does not hold
+NOT MET: net R above zero with a day-clustered t of at least 2.0
+NOT MET: beats the coin-flip side at t 2.0
+NOT MET: positive at twice the costs
+NOT MET: positive on 3 of 3 markets
+NOT MET: positive in at least 2 of 3 years
+NOT MET: at least 0.05 R better than its placebo
+NOT MET: the ledger's look rule (gate 4: positive, 2 of 3 markets, at least half the 2019-22 R)
+N = 1407, looks outside 2019-22: 3 of 5

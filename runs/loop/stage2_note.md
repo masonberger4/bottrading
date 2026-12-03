@@ -1397,3 +1397,19 @@ What cycles 52 to 55 say together: 20 ICT-concept direction rules (yesterday's r
 range gap, daily order flow, premium / discount, session windows, the weekly range), on the futures and on 11 other
 markets, intraday and multi-day, are all inside noise against a coin flip at the same entries. Which side of an ICT
 range was run first does not by itself say where price goes next in 2019-22.
+
+## Cycle 56 (D77, under D72): fade yesterday's close location, tested on 2016-18: does not hold (look 3 of 5)
+
+ICT-concept rule, not an ICT model, no fidelity count. Selected after seeing H1301 (t -2.11, one of eight rows).
+Pre-registration 4acc685, scored once there. Print `results/c56_closefade_print.txt`. Ledger rows H1308-H1310,
+N 1,407, bar 4.13, 0 passes, looks 3 of 5 (2023-26 untouched), D72 rules tried 22. `audit.py --recompute 3`: ok.
+
+| row | period | trades | net R | t (by day) | vs coin flip t | markets + | years + | $ at $1k risk | drawdown |
+|---|---|---|---|---|---|---|---|---|---|
+| H1308 fade the close location (selected, description) | 2019-22 | 1,860 | +0.062 | +1.32 | +0.95 | 3/3 | 2/4 | +$116k | $65k |
+| H1309 placebo, the session before yesterday | 2019-22 | 1,849 | -0.028 | -0.64 | -1.18 | 0/3 | 1/4 | -$52k | $91k |
+| H1310 THE TEST: fade the close location | 2016-18 | 1,232 | -0.037 | -0.94 | -0.78 | 1/3 | 1/3 | -$45k | $71k |
+| placebo (no ledger row) | 2016-18 | 1,241 | -0.009 | -0.21 | -0.55 | 1/3 | 2/3 | | |
+
+Read: none of the seven conditions is met on 2016-18; the sign flips. H1301's t -2.1 was the one-in-three chance row
+its batch warned of. pd_close is retired in BOTH directions. No slicing was done.
