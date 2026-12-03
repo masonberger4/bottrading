@@ -673,3 +673,7 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v667 | 2026-12-03 06:28:13Z | Run memory curator, part 10 | decisions.md | edit | item 30: result of look 3 of 5 added (failed 2016-18) | PR #258 | c7376b7cdb -> ea35014bbf |
 | v668 | 2026-12-03 06:28:14Z | Run memory curator, part 10 | threads.md | edit | runner part 17: cycle 56 look 3 failed (PR #258); part 18 being started | coordinator relay 2026-12-03 06:27 UTC | 47e902427a -> 2ac7ea4f10 |
 | v669 | 2026-12-03 06:28:15Z | Run memory curator, part 10 | status.md | edit | cycle 56: look 3 of 5 failed (PR #258) | PR #258 | dd8edc141d -> b2e99352fc |
+| v670 | 2026-12-03 06:33:23Z | Run memory curator, part 10 | results.md | edit | R47 corrected: PR #258 merged 06:29 UTC | PR #258 | 72a18b9085 -> 0ffa85c1ac |
+| v671 | 2026-12-03 06:33:25Z | Run memory curator, part 10 | threads.md | edit | runner part 18 id; curator part 10 hands over to part 11 | coordinator relay 2026-12-03 06:30 UTC | 2ac7ea4f10 -> 7a9123013c |
+| v672 | 2026-12-03 06:33:26Z | Run memory curator, part 10 | status.md | edit | PR #258 merged 06:29 UTC | PR #258 | b2e99352fc -> ddce262250 |
+| v673 | 2026-12-03 06:33:26Z | Run memory curator, part 10 | ACL.json | edit | add successor Run memory curator, part 11; remove resolved part 9 from writers (succession rule, digest item 20) | handoff_curator_2026-12-03f.md | e8e8c79fef -> 010d9d7178 |
