@@ -1108,8 +1108,47 @@ d281db4, then scored. 2019-22, ES + NQ + YM, $ at $1k risk, stop 0.20% unless sa
 - From cycle 39 on (coordinator rule D-FIDELITY, 04:01 UTC): every pre-registration of an ICT model rule carries its
   count of ICT's dated examples taken (at least half), from /mnt/project-files/mentorship/fidelity/, or says none exist.
 
-## What cycle 39 starts from
-Coordinator's order (04:00 UTC): the four `ote_ny` fidelity items (PR #218: 2-hour leg end with live limits, no form
-test, no cap, stop at origin plus half), then Mase's ask: H0188 with rate direction, bull / bear, news days and SMT
-layered on (one-time D40 exception, diagnosis of 2016-18 first), then Charter items 2-5 and the rest of
-`/mnt/project-files/memory/scratch/loop_part10/queue.md`.
+## Cycles 39-40: the `ote_ny` fidelity switches, BLOCKED before scoring (table `ote_ny2`, D61, no ledger rows)
+`ote_ny2.py` (2-hour leg end with live limits, no form test, no cap, stop at origin plus half) was built and
+pre-registered (aa1c2d4, 6aeea4b). Reviewer part 4 blocked both batches on D-FIDELITY: with the swing test (a matched
+fill must come from ICT's pinned leg) noform and nocap each take 7 of his 16 examples (examples 11 and 13 match on
+price from another leg), old `ote_ny` 5. Nothing was scored; cycle numbers 39 and 40 are unused. The batches are kept
+at /mnt/project-files/mentorship/loop/blocked_c39_c40/ and are NOT in the repo. The leg matching went to "Match our
+model to ICT's trades, part 2" (cmsg_01FAHERC1Lsrg2bYtrKuRHmPUZJdBWqCcEomwKQ3sASJhR), which sends a scan that passes.
+To re-register: gate 0 on the one tested variant (plant_share at most 0.75, else low_power), the model row also
+reported without 2020-05-07 to 2020-06-04, fidelity count with legs printed (swing test in `fidelity_ote_ny2.py`).
+By the same rule cycles 35-36 (ordered OTE, 5-6 of 16) and 30-32 (2022 chain, 0 of 3) are "failed fidelity, not
+tested" and are not evidence against ICT's models.
+
+## Cycle 41: H0188 by market condition (table `regime`, D62, H1247-H1257), Mase's question of 2026-12-03 03:56 UTC
+One-time exception to D40 decided by the coordinator. H0188 = 15m arrays after the previous day's low / high was
+taken, target the other side (2019-22 +0.157 R, t 3.56; did not hold on 2016-18: +0.027 R, t 0.7). Each condition
+scored in every state on 2019-22; the evidence is the difference to the other state (t_vs_rest), not the state's own
+result. Pre-registered 9bd9692, reviewer's additions 7dd09ba, then scored.
+
+| Condition | State | Entries | Net R 2019-22 | t | vs other state (t) | Net R 2016-18 |
+|---|---|---|---|---|---|---|
+| 2-year yield | rising | 5,773 | +0.175 | 2.9 | +0.4 | +0.027 |
+| | falling or flat | 6,663 | +0.141 | 2.2 | -0.4 | +0.028 |
+| 200-session average | market above | 10,324 | +0.155 | 3.3 | -0.1 | -0.031 |
+| | market below | 2,112 | +0.167 | 1.6 | +0.1 | +0.049 (298 trades) |
+| | trade with that side | 5,214 | +0.135 | 2.3 | -0.4 | -0.008 |
+| | trade against it | 7,222 | +0.173 | 2.7 | +0.4 | -0.044 |
+| Scheduled release | release day | 3,647 | +0.133 | 1.6 | -0.3 | -0.045 |
+| | no release | 8,789 | +0.167 | 3.3 | +0.3 | +0.059 |
+| ES / NQ / YM divergence | with the trade | 1,356 | +0.119 | 1.6 | -0.5 | +0.036 |
+| | none | 8,643 | +0.181 | 3.6 | +1.5 | +0.023 |
+| | against the trade | 2,437 | +0.092 | 1.6 | -1.4 | +0.038 |
+
+- No condition separates good H0188 trades from bad ones: every difference is under t 1.5 on 2019-22, and none of the
+  conditions explains the weak 2016-18 (rates rising and falling are the same there; SMT states are the same).
+- The only split with the same sign in both periods is "no scheduled release" (+0.03 R better in 2019-22, +0.10 R in
+  2016-18), far from significant in either. Reported as "2019-22 only, unconfirmed": no rescue candidate, no look asked.
+- Rate and bull / bear states are nearly one per year, so those two rows are four data points.
+- N = 1,355 on the ledger plus 2 off-ledger cross-market primaries (c26, c36). Bar 4.13. Looks stay 2 of 5.
+
+## What cycle 42 starts from
+Wait for the fidelity thread's scan for `ote_ny2` (re-register as above). Otherwise the queue: Charter items 2-5,
+continuation base, 2025 2x2, chain follow-ups, 2026 SMC items, 2023 items, news Part B, 2024 mid-gap table
+(`/mnt/project-files/memory/scratch/loop_part10/queue.md`). D-FIDELITY applies to every ICT model rule: send the count
+of his dated examples taken (/mnt/project-files/mentorship/fidelity/) with the pre-registration, or say none exist.
