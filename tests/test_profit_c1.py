@@ -1,8 +1,31 @@
-"""Tests of the crypto builders on made-up prices (no market data).  pytest runs/profit/crypto/test_xmom.py"""
+"""Crypto lane C1: tests of the builders on made-up prices (no market data), and of the seal."""
+import sys
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
+import pytest
 
-import xmom as X
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "runs" / "profit" / "crypto"))
+import crypto_data as CD  # noqa: E402
+import xmom as X  # noqa: E402
+
+
+def test_only_the_loader_names_the_data_folder_and_sealed_bars_are_refused(tmp_path, monkeypatch):
+    for p in (ROOT / "runs" / "profit").rglob("*.py"):
+        if p.name != "crypto_data.py":
+            assert "binance_vision" not in p.read_text(), p.name
+    monkeypatch.setattr(CD, "DATA", tmp_path)
+    pd.DataFrame({"symbol": ["AUSDT"], "date": ["2023-01-01"], "close": [1.0]}).to_csv(tmp_path / "spot_1d_choose.csv.gz", index=False)
+    with pytest.raises(CD.Sealed):
+        CD.spot()
+
+
+def test_exclusions_by_type():
+    syms = {"BTCUSDT", "BTCUPUSDT", "BTCDOWNUSDT", "JUPUSDT", "USDCUSDT", "ETHBULLUSDT", "PAXGUSDT", "NVDABUSDT", "SOLUSDT"}
+    kept = {s for s in syms if not CD.excluded(s, syms)}
+    assert kept == {"BTCUSDT", "JUPUSDT", "SOLUSDT"}
 
 
 def make(T=200, N=40, seed=0):

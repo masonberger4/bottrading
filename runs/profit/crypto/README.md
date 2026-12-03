@@ -8,8 +8,8 @@ does not open). Registry ids CR0001 on, in `../registry.csv`.
 - `crypto_data.py`: downloader and THE LOADER (the only module that names the data folder,
   /mnt/project-files/mentorship/data/binance_vision/). `download` takes about 25 minutes (75,000 small files, cached
   under ~/crypto_raw on the container's own disk).
-- `xmom.py`: builders (universe, fifths, seven overlapping one-week tranches, costs, funding). `test_xmom.py`: tests on
-  made-up prices (`python3 -m pytest runs/profit/crypto/test_xmom.py`).
+- `xmom.py`: builders (universe, fifths, seven overlapping one-week tranches, costs, funding). tests on made-up prices and of the seal in
+  `tests/test_profit_c1.py`.
 - `score_c1.py`: `counts` (coin counts and dates only) and `score` (scored once; do not run again to choose).
 - `diag_c1.py`: checks and description of the scored rows. `results/`: `c1_rows.csv`, `c1_result.json`,
   `c1_daily.csv` (CHOOSE days only), `c1_carry_daily.csv`, `c1_diag.json`.
