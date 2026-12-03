@@ -1,0 +1,13 @@
+# Vol. 16 (ZbkEvNpm-_k, 2020-05-30, 12.5 min). Crude oil, daily then 5m, trade day Friday May 29. A bias model plus a runner rule. `[words only]`
+- [00:52-01:38] Daily: an unfilled gap above is a magnet; an old high in front of it that retail reads as resistance.
+- [01:38-02:40] His logic: find where the retail view is obvious and expect the opposite (stops above the old high).
+- [03:43-04:24] "price will generally look to fill these gaps okay that is a draw on liquidity"; so the market is "more likely to go higher than lower".
+- [04:24-05:05] Thursday's high 34.21 should be run; then the old daily high 35.18.
+- [05:48-06:10] THE MODEL IN ONE SENTENCE: "between 8:30 in the morning 11 o'clock in the morning we're looking for a rally higher a sharp rally higher and then a pullback in to that down to the 62% retracement level that's the optimal trade entry and it has to occur between 8:30 and 11:00 a.m. if it doesn't we don't do anything".
+- [06:10-06:30] "not in every day bias but this is a bias model".
+- [07:16-07:38] In the window "a price run here it clears a high and we trade back down into it"; the fill candle "it's inside of our time window it fits the criteria".
+- [07:38-08:00] Entry at the 62% level (32.75); 8 ticks of drawdown; 26 tick stop ($260 a contract).
+- [08:00-08:42] Old high plus 35; -0.5 plus 75; -1 plus 109; -1.5 = 34.18; -2 plus 175.
+- [09:03-09:47] RUNNER: "the rules for this model is you collapse at two standard deviations", but with a daily reason for more, "you absolutely have to have 80% off and then leave 20% on". It reached plus 290.
+- [10:47-11:09] "this rally up we don't want to chase that we want to see it drop".
+- [11:56-12:17] "you only have to determine if you're going to be looking for the previous day's high or previous day's low to be traded to and then you wait for this pattern".

@@ -21,6 +21,7 @@ Thread: "Review each ICT model series for trade design" (cmsg_01FAHERC1Lsrg2bYtr
 | 7 | 2026 SMC Lecture Series | 143 (13 silent) | data/ict_captions/PLVgHx4Z63paaja3GW0dYSr6y_V2Sttx4-/ | mentorship/notes_2026smc/ (131) | m2026smc_*_draft_rules.md (10 files) |
 | 8 | Charter Content | 34 | data/ict_captions/PLVgHx4Z63paasvEhegIwtiaGalrQphFg3/ | mentorship/notes_te_charter/ (59 with TE) | te_charter_draft_rules.md |
 | 9 | Trade Executions | 66 (25 spoken, 41 silent chart videos) | data/ict_captions/PLVgHx4Z63paYhYt0DTyeBBxQomkeCEIq1/ | mentorship/notes_te_charter/ | te_charter_draft_rules.md |
+| 10 | OTE Pattern Recognition Series (May-Jun 2020), added 2026-12-03 (PR #196) | 20 (all spoken), 2.7 h; Vol. 01 is 57 min, the rest 2-13 min | data/ict_captions/PLVgHx4Z63paaRnabpBl38GoMkxF1FiXCF/ (meta.txt lists dates and titles) | mentorship/notes_ote_prs/ (20) | review done 2026-12-03: docs/model_reviews/ote_pattern_recognition.md |
 
 ## What each review writes
 File: docs/model_reviews/<series>.md on a branch off `mentorship` (PR, merge when done), copy to /mnt/project-files/mentorship/model_reviews/.

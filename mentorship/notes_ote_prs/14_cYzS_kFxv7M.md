@@ -1,0 +1,12 @@
+# Vol. 14 (cYzS_kFxv7M, 2020-05-27, 8.5 min). GBPUSD 5m. A reversal day; the lesson is how to choose the leg. `[words only]`
+- [01:33-01:55] Before the window price ran up above a level at an order block (Judas swing), then broke down as the window opened.
+- [01:55-02:17] LEG CHOICE: "what you're looking for is a a price swing that's very clear that has a clear indication that it's trying to drive lower".
+- [02:17-03:01] Not the leg with "a lot of back-and-forth in price action"; that one is "a little muddy". The leg to use has a swing high, lower highs to its right and one clear candle down.
+- [04:05-04:25] Bias input: "all you need to do is determine whether you're gonna be trading a run below yesterday's low or above yesterday's high". A market already beyond that level can still be traded as a continuation.
+- [04:25] "it's showing a displacement okay very clear obvious movement lower".
+- [04:46-05:06] What the fib shows: price back near the leg's high is "a short-term overbought market that's all the fibs helping me illustrate".
+- [05:27-05:48] "we always look for the 62 percent retracement level"; entry 1.22681; 20 pip stop above the high; 7 pips of drawdown.
+- [05:48-06:10] The 70.5 or 79 level: "you're likely to miss the trade".
+- [06:10-06:31] 20 pips at the old low; 40 at -0.5; 60 at -1, which runs the previous day's low. Three to one.
+- [06:53] "you can make a amazing career trading one to one if you have a very solid strike rate".
+- [07:14] "the problem that's gonna plague you is determining whether you want to be a buyer or seller".
