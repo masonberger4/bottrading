@@ -519,3 +519,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v513 | 2026-12-03 03:07:04Z | Run memory curator, part 7 | lessons.md | edit | L9 chain builder look-ahead caught before scoring; power re-check after a fix; one folder per engine run | PR #208 | 1702337bc8 -> 854db002e8 |
 | v514 | 2026-12-03 03:07:05Z | Run memory curator, part 7 | threads.md | edit | T9 loop runner part 10 resolved, part 11 takes over | coordinator relay 2026-12-03 03:04 UTC | fdcbfed032 -> 945ea59a86 |
 | v515 | 2026-12-03 03:07:06Z | Run memory curator, part 7 | status.md | edit | loop cycles 30-32, runner part 11 | PR #208 | 98ebb94d3b -> 305c063dc4 |
+| v516 | 2026-12-03 03:07:07Z | Run memory curator, part 7 | INDEX.md | edit | re-save INDEX.md from the live index mirror | coordinator mirror | 9d97fbc7b3 -> 3b0ea452cc |
