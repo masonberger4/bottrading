@@ -46,3 +46,14 @@ P7 (2026-12-03, the options screen; filed as P6 at 1303e79 and renamed): `PREREG
 loader; raw files at /mnt/project-files/mentorship/data/cboe_idx/raw/), `s10_optidx.py` (S10: an option index held
 against a beta-sized short SPY; the put overlay; the VIX term-structure timing), `portfolio_p7.py` (scores once; do
 not run again to choose), `results/p7_*`, rows PO0001-PO0011. Not a lead; closed on these data.
+
+X1 (2026-12-03, the single-stock cross-section screen; ids XS0001-XS0015): `PREREG_X1.md` (a free screen on SURVIVOR
+data of families 7 and 9 of the map: week and month reversal, sector-relative with earnings days left out; same-
+calendar-month and same-weekday seasonality; overnight persistence); `xs_data.py` (Yahoo daily bars from 1990 of the
+earnings lane's symbols, raw at /mnt/project-files/mentorship/data/yahoo_stocks/bars_1990_2026.parquet, and today's
+sectors from the Nasdaq screener, raw at /mnt/project-files/mentorship/data/nasdaq_screener/), `xs_build.py` (the
+builder: market matrices, signals, the book engine), `portfolio_x1.py` (scores once; do not run again to choose),
+`results/x1_*`, `tests/test_profit_x1.py`. Exploratory only. Result: week reversal in liquid names is a thin lead
+(Sharpe 0.82, t 2.32 before costs; 0.30, t 0.84 after costs with the hold rule; a loss at twice the costs); month
+reversal and calendar-month seasonality are gone; same-weekday and overnight effects exist before costs (0.62 and
+1.00) and cannot pay for their trading (break-even under 1 bp a side). X1 added 15 rows.
