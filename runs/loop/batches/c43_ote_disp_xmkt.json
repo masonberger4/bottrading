@@ -1,0 +1,85 @@
+{
+ "cycle": 43,
+ "stage": 2,
+ "table": "ote_ny3",
+ "design": "D63",
+ "hypotheses": [],
+ "folder": "ote_ny3",
+ "markets": [
+  "AUDUSD",
+  "EURUSD",
+  "GBPUSD",
+  "USDCAD",
+  "USDJPY",
+  "WTIUSD"
+ ],
+ "period": [
+  "2019-01-01",
+  "2022-12-31"
+ ],
+ "split_year": 2020,
+ "written": "2026-12-03 04:27 UTC, before any mean of any outcome on this table was seen (only ote_ny2.py --power --disp: counts, costs, standard errors; the fidelity counts; and the planted / mirrored control on r_b)",
+ "fidelity": "FIDELITY 8 of 16, fitted (4 of 20 grid cells reach 8 on the time test; leave-one-out 7.0 of 16). Coordinator rule D-FIDELITY; runs/loop/fidelity_ote_ny2.py, no outcome read: of ICT's 16 checkable OTE example entries the 'disp' rule takes 9 on price (same side, entry within 2 pips / 1.0 ES point / 0.06 WTI) and 8 from HIS swing (Vol. 1, 3, 10, 11, 14, 15.2, 17, 20), by the reviewer's test (matched leg's end within one 5m candle of his pinned end, fill at or after it) and by the fidelity thread's test (origin and end prices within max(tolerance, 10% of his leg)). The reviewer re-counted 8 independently. It passes the gate by ONE example and only as this one variant: end look-back 9 candles, displacement look-back 12, no form A / B test, NO cap (cap 2 takes 4, form A / B takes 6: neither is scored or layered here). A GATE ONLY, not evidence: the two look-backs were picked on his 13 pinned legs and the 13 example days (2020-05-07 to 2020-06-04) are inside 2019-22, so row 1 is also reported without those weeks (ote_ny2.py --no-examples, not counted). Earlier rules: ote_ny (cycles 35-36) 5 from his swing, live 6, noform 7, nocap 7: failed fidelity, not tested.",
+ "what": "The cycle 42 rows on the markets where 15 of ICT's 20 OTE examples are (HistData.com free 1-minute bid bars: five FX pairs and WTI), same builder, same one variant ('disp'). One primary row decides; the rest are read beside it and cannot pass anything. Scored with xmkt_test.py as cycles 26 and 36 were (D48): no ledger row. Only 2019-22.",
+ "costs": "Round trip in % of price from xmkt.py COST_PCT, fixed for cycle 26 before any score: FX majors 0.008-0.010, WTI 0.025. Median cost of the primary row 0.118 R. FX only: ICT's 15-pip minimum for the first partial.",
+ "rule": {
+  "t_min": 2.0,
+  "t_mirror_min": 2.0,
+  "mkts_min": 4,
+  "groups_min": 2,
+  "t_fail_below": 1.0
+ },
+ "pass_rule": "The model HOLDS on these markets only if the primary row meets all five: (1) net R above zero with t at least 2.0, every market's trades on one calendar date as one cluster; (2) it beats its mirrored trade at t 2.0; (3) net R positive in 2019-20 and in 2021-22 separately; (4) net R positive on at least 4 of the 6 markets and in both groups (fx, energy); (5) net R positive at twice the costs. It DOES NOT HOLD if net R is zero or less or t is below 1.0. Anything between is inconclusive and is treated as not holding. A bar of t 2.0 because this is one test written in advance. If it holds, AND the model row is at least 0.05 R better than each of the three placebo rows, the runner reports to the coordinator, who decides on a look at 2016-18 on these markets (not built); the runner takes no look. If it holds but a placebo does as well, the finding is 'a pullback in a leg near the previous day's level', not ICT's level and window, and is reported as that. BID BARS (reviewer part 4, added before scoring, no builder change): HistData bars are bid only, so a buy limit a tick through on the bid has not necessarily traded at the ask, and a short's stop triggers a spread earlier than the bid bars show; both lean optimistic. If the primary row HOLDS it is reported as 'holds on bid bars, unconfirmed' until a re-score in which buys need the bid at least one cost-width (COST_PCT of price) through the level and short stops sit one cost-width nearer also holds; that re-score is one more pre-registered primary. If it does not hold, nothing more is needed.",
+ "power": "From ote_ny2.py --power --disp before scoring (counts and standard errors only): primary row 19,214 fills on 1,034 dates and 6 markets, standard error r_i 0.017 R, so an edge of +0.034 R reaches t 2.0; r_a se 0.010. Placebos: late 16,858 (0.016), 50% 20,061 (0.015), 38.2% 20,767 (0.014).",
+ "rows": [
+  {
+   "role": "primary",
+   "name": "New York OTE, displacement leg, live limits, no form test, no cap, 61.8% limit 08:30-11:00, scale-out (r_i)",
+   "query": "type == 'f618' and tf == 'ny'",
+   "outcome": "r_i",
+   "cost": "cost_a"
+  },
+  {
+   "role": "secondary",
+   "name": "same fills, all out at the leg's end (r_a)",
+   "query": "type == 'f618' and tf == 'ny'",
+   "outcome": "r_a",
+   "cost": "cost_a"
+  },
+  {
+   "role": "secondary",
+   "name": "primary without ICT's example weeks 2020-05-07 to 2020-06-04 (r_i)",
+   "query": "type == 'f618' and tf == 'ny' and not (date >= '2020-05-07' and date <= '2020-06-04')",
+   "outcome": "r_i",
+   "cost": "cost_a"
+  },
+  {
+   "role": "placebo",
+   "name": "filled 11:00-13:30 (r_i)",
+   "query": "type == 'f618' and tf == 'late'",
+   "outcome": "r_i",
+   "cost": "cost_a"
+  },
+  {
+   "role": "placebo",
+   "name": "limit at 50% (r_i)",
+   "query": "type == 'f500' and tf == 'ny'",
+   "outcome": "r_i",
+   "cost": "cost_a"
+  },
+  {
+   "role": "placebo",
+   "name": "limit at 38.2% (r_i)",
+   "query": "type == 'f382' and tf == 'ny'",
+   "outcome": "r_i",
+   "cost": "cost_a"
+  },
+  {
+   "role": "secondary",
+   "name": "FX pairs only (r_i)",
+   "query": "type == 'f618' and tf == 'ny' and group == 'fx'",
+   "outcome": "r_i",
+   "cost": "cost_a"
+  }
+ ]
+}
