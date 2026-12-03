@@ -63,3 +63,8 @@ State at 2026-12-02 22:50Z (gap fetch, captions only)
 - data/ict_no_commentary.txt now 73 lines. Audio for the 6 silent videos is in data/ict_audio (untracked, ~42 MB, can be deleted).
 - Not done: video/frames for these three sets (would need the ict_fetch pipeline plus the auto-ack loop). Other channel playlists never fetched: 2025 Shotgun Saturday, 2023 Forex Reviews, Real Money Real Results, older forex series.
 - Published on branch claude/project-thread-xxwo0i (mentorship-based), not dqjjol.
+
+State at 2026-12-03 02:05Z (playlist re-check, captions only)
+- Mase sent four playlist links: Charter Content (34), 2026 SMC Lecture, 2025 Lecture Series (83), 2024 Mentorship (51). All four already held; every video id on YouTube matched a caption file except one.
+- New: the 2026 SMC playlist grew from 143 to 144. Added video UdaYNSypleo "The Most Important Smart Money Concept Lecture" (uploaded 2026-11-28, 81 min) was inserted at playlist position 1. Saved as 144_UdaYNSypleo.en.vtt (+ .meta.txt) so the existing 001-143 numbers do not shift. Captions only, yt-dlp from the laptop repo, no cookies. No note in mentorship/notes_2026smc/ yet, no frames.
+- Cloud containers cannot fetch YouTube captions (bot check), but can list playlists with `yt-dlp --flat-playlist`, which is enough to re-check a playlist for new videos.
