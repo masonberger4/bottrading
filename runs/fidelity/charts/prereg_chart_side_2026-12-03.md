@@ -43,3 +43,11 @@ A pass is a fit to his calls, not evidence of profit: the next step would be a l
 ## Left out on purpose
 The Friday retracement (fade the week on Friday), the opening range gap midpoint in the first 30 minutes (near `fill_org`,
 39 of 68), and "bearish under the week's open" (`vs_week_open`, 43%): his words, but already counted or too few cases.
+
+## Amendment 1 (2026-12-03 06:55 UTC, before any count; raised by fidelity part 5)
+The 105 calls have already carried 60 side rules, so a count on all of them is not clean. The DECIDING count is therefore the
+out-of-sample part only (sets 2024, 2025, 2026, CTS, CTE): these calls' charts were not read when the rules were written, and
+the bar above (p < 0.0125 one-sided, at least 40 decided, over the random 95th percentile and "always up", both date halves
+over 50%) applies to that part alone. Fewer than 40 decided there = "too few to judge", not a pass. The in-sample part and the
+45 trades are printed for information. Process D50: the counting script is pushed and its hash sent to the loop reviewer before
+it is run, and it is run once.
