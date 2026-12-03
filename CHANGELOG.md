@@ -633,3 +633,4 @@ One row per version. Roll back with `tools/memsave.py rollback FILE vN ...` (cre
 | v627 | 2026-12-03 05:17:51Z | Run memory curator, part 9 | results.md | edit | R40 why the 2022 switches barely trade: engine bug fixed (PR #214, run_cancel_fresh), default rules that gate the model, preset trade counts | PR #214 | 5cd7bd41bd -> b2ddd69258 |
 | v628 | 2026-12-03 05:17:56Z | Run memory curator, part 9 | lessons.md | edit | L13 print the order funnel before scoring a preset; list inherited default rules; look up the current runner before sending | PR #214 | 291f091a3d -> d201ac24e0 |
 | v629 | 2026-12-03 05:17:57Z | Run memory curator, part 9 | status.md | edit | 2022-switch engine bug fixed (PR #214) | PR #214 | 70be4c0c1f -> bb1bb6856a |
+| v630 | 2026-12-03 05:17:58Z | Run memory curator, part 9 | proposals/dreamer__results.md | edit | mark merged (R40 applied 2026-12-03) | curator pass 2026-12-03 part 9 | 7a5d0956f4 -> d13f412731 |
