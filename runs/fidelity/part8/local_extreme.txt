@@ -1,0 +1,42 @@
+ id his_t  low10_min_before  his_from_low10 fill_t   kind  sweep_ext_to_fill  sweep_ext_to_his
+E01 09:46                 8           13.00    NaN    NaN                NaN               NaN
+E02 09:44                 4            5.50  09:43    fvg                2.0               3.0
+E03 15:08                10           -3.50  15:15 ob_pre                2.0              -5.0
+E04 09:40                 0            4.50  09:30    fvg                5.0              15.0
+E05 09:40                 0            1.00  09:45 ob_pre                4.0              -1.0
+E06 15:46                 1            0.50    NaN    NaN                NaN               NaN
+E07 09:21                 1            2.00  09:27 ob_pre                3.0              -3.0
+E08 15:35                 8            5.75  15:29 ob_pre                0.0               6.0
+E09 10:22                 3           10.00    NaN    NaN                NaN               NaN
+E11 07:50                 4            3.50  08:02 ob_pre                1.0             -11.0
+E12 08:30                 8           17.25    NaN    NaN                NaN               NaN
+E13 09:37                 5            9.00    NaN    NaN                NaN               NaN
+E14 08:45                 7            5.90  08:40 ob_pre                1.0               6.0
+E15 10:00                 5            3.30    NaN    NaN                NaN               NaN
+E16 11:30                 7            6.00  11:25 ob_pre                1.0               6.0
+E17 13:55                10            3.25  13:58 ob_pre                1.0              -2.0
+E18 10:05                10            7.25    NaN    NaN                NaN               NaN
+E19 10:00                 0           13.25    NaN    NaN                NaN               NaN
+E21 13:32                 7            4.35  13:26 ob_pre                1.0               7.0
+E22 10:31                10            7.00    NaN    NaN                NaN               NaN
+E23 10:33                 3            5.50  10:31 ob_pre                1.0               3.0
+E24 10:51                 0            0.50    NaN    NaN                NaN               NaN
+E25 08:31                 1          -46.75    NaN    NaN                NaN               NaN
+N01 10:40                 9            6.25  10:30 ob_pre                3.0              13.0
+N02 10:00                 9            5.88    NaN    NaN                NaN               NaN
+N03 09:45                 2           -3.12  09:57 ob_pre                0.0             -12.0
+N04 14:25                 0            6.62    NaN    NaN                NaN               NaN
+N05 14:10                 0            1.50    NaN    NaN                NaN               NaN
+N06 10:40                 9            7.06  10:30    fvg                0.0              10.0
+N07 09:33                10            6.50    NaN    NaN                NaN               NaN
+N08 09:45                 9           10.69    NaN    NaN                NaN               NaN
+N09 12:55                10            3.81    NaN    NaN                NaN               NaN
+N10 07:47                 0             NaN    NaN    NaN                NaN               NaN
+N11 12:42                 6           17.69    NaN    NaN                NaN               NaN
+N12 19:00                10            5.94    NaN    NaN                NaN               NaN
+N13 10:00                 5            1.25    NaN    NaN                NaN               NaN
+L01 10:34                 8           18.25    NaN    NaN                NaN               NaN
+L02 09:33                 0            4.44  09:27    fvg                0.0               6.0
+L03 10:11                 1            6.00  10:13 ob_pre                0.0              -2.0
+39 timed trades: the low of his last 10 minutes is a median 5 min before his entry (0 to 2 min: 13, 3 to 5: 7, 6 to 10: 19) and a median 5.81 ES pts under his price
+17 BASE takes with the sweep extreme found: extreme to the engine's fill median 1 min; under 10 min on 17; extreme to HIS entry median 3 min, under 10 min on 14
