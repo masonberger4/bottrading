@@ -88,7 +88,7 @@ def count(v, flip, shift=None):
                 continue
             if px is not None and abs(r.entry - px) > TOL[x.sym]:
                 continue
-            if not flip and timed and not same_leg(x, r, lo, hi):
+            if timed and not same_leg(x, r, lo, hi):          # the leg test applies to the opposite-side and mirrored counts too
                 continue
             ok = True
             ok1 |= px is None or abs(r.entry - px) <= 1.0
