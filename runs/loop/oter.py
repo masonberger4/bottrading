@@ -11,6 +11,8 @@ Definitions (all "our interpretation" where ICT leaves judgment):
   from the low (origin) up to the high (end); low after high = bearish. Ranges under 0.10% of price are dropped.
 - tf 'on': the overnight range, 18:00 to 08:30 New York; entries 08:30 to 12:00 (ICT's New York session OTE).
   tf 'am': the morning range, 09:30 to 11:30; entries 13:00 to 15:30 (afternoon continuation).
+  tf 'as': the Asian range, 19:00 to 00:00; entries 02:00 to 05:00 (London session OTE).
+  tf 'lo': the London range, 02:00 to 05:00; entries 07:00 to 10:00 (New York open OTE).
   tf 'pd': the previous trading day's range (18:00 to 16:00); entries today 02:00 to 15:30.
   tf 'pw': the previous week's range; entries this week 02:00 to 15:30 on any day. SWING: held to Friday's 15:59 bar.
 - levels (type): f382, f500 (placebos: ICT says 62% is the minimum), f618, f705, f786, measured back from the leg's end.
@@ -41,7 +43,8 @@ OUT = E.OUT.parent / "oter"
 LEVELS = {"f382": 0.382, "f500": 0.5, "f618": 0.618, "f705": 0.705, "f786": 0.786}
 MIN_LEG = 0.0010
 # minutes since 18:00: (range window), (entry window)
-INTRA = {"on": ((0, 870), (870, 1080)), "am": ((930, 1050), (1140, 1291))}
+INTRA = {"on": ((0, 870), (870, 1080)), "am": ((930, 1050), (1140, 1291)),
+         "as": ((60, 360), (480, 660)), "lo": ((480, 660), (780, 960))}
 COLS = ["zid", "ctrl", "type", "tf", "dir", "ts", "date", "mod", "top", "bottom", "entry", "height_pct", "age_min", "pre",
         "risk_a_pct", "r_a", "exit_a", "bars_a", "cost_a", "r_b", "exit_b", "bars_b", "cost_b", "f30", "f60", "f120",
         "rr_a", "hold_min"]
