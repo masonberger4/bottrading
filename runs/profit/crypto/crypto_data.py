@@ -97,11 +97,11 @@ def _symbols(root: str) -> list[str]:
     return sorted(p.rstrip("/").split("/")[-1] for p in _list(root, "/") if p.rstrip("/").endswith("USDT"))
 
 
-def _fetch(key: str) -> Path:
+def _fetch(key: str, tries: int = 4) -> Path:
     p = CACHE / key
     if not p.exists() or p.stat().st_size == 0:
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_bytes(_get(FILES + key))
+        p.write_bytes(_get(FILES + urllib.parse.quote(key), tries))  # a few symbols are not ASCII
     return p
 
 
@@ -135,6 +135,30 @@ def _klines(root: str, syms: list[str]) -> pd.DataFrame:
         return pd.concat(list(ex.map(one, syms))).sort_values(["symbol", "date"])
 
 
+def _fill_gaps(daily_root: str, df: pd.DataFrame) -> pd.DataFrame:
+    """Binance's MONTHLY files miss a few days for some symbols (48 perpetuals lack 2022-02-26..28 and 2022-04-01..02).
+    Holes of up to 10 days inside a symbol's history are filled from the DAILY files where those exist."""
+    want = []
+    for sym, d in df.groupby("symbol")["date"]:
+        d = d.sort_values()
+        for a, b in zip(d.iloc[:-1], d.iloc[1:]):
+            if 1 < (b - a).days <= 11:
+                want += [(sym, a + pd.Timedelta(days=k)) for k in range(1, (b - a).days)]
+
+    def one(job) -> pd.DataFrame:
+        sym, day = job
+        try:
+            d = _read_zip(_fetch(f"{daily_root}{sym}/1d/{sym}-1d-{day.date()}.zip", tries=2)).iloc[:, [0, 1, 4, 7]]
+        except Exception:                                       # noqa: BLE001  (no daily file: a real halt)
+            return pd.DataFrame()
+        d.columns = ["t", "open", "close", "quote_volume"]
+        return pd.DataFrame({"symbol": sym, "date": day, "open": d["open"], "close": d["close"], "quote_volume": d["quote_volume"]}).iloc[:1]
+    with ThreadPoolExecutor(16) as ex:
+        got = [g for g in ex.map(one, want) if len(g)]
+    print(daily_root, "holes", len(want), "filled from daily files", len(got))
+    return pd.concat([df] + got).sort_values(["symbol", "date"]) if got else df
+
+
 def _funding(syms: list[str]) -> pd.DataFrame:
     root = "data/futures/um/monthly/fundingRate/"
 
@@ -162,9 +186,9 @@ def download() -> None:
     DATA.mkdir(parents=True, exist_ok=True)
     spot_syms = _symbols("data/spot/monthly/klines/")
     um_syms = _symbols("data/futures/um/monthly/klines/")
-    spot = _klines("data/spot/monthly/klines/", spot_syms)
+    spot = _fill_gaps("data/spot/daily/klines/", _klines("data/spot/monthly/klines/", spot_syms))
     _write(spot, "spot_1d")
-    um = _klines("data/futures/um/monthly/klines/", um_syms)
+    um = _fill_gaps("data/futures/um/daily/klines/", _klines("data/futures/um/monthly/klines/", um_syms))
     _write(um, "um_1d")
     fund = _funding(um_syms)
     _write(fund, "funding")

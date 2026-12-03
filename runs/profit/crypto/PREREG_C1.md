@@ -119,4 +119,15 @@ Carry: the daily series has a tiny standard deviation, so the check has power; i
 ## Counts
 Eleven scored rows, ids CR0001 to CR0011 (prefix CR, this lane's own). Shared count before: 1,487 plus whatever the
 other open lanes add (the coordinator totals). Confirmatory stays 4 of 5; looks stay 4 of 5; ledger N stays 1,422.
-(Window start, live days and coin counts: added in the next commit, before the scorer runs.)
+
+## Counts and three notes, added before the scorer was run (coin counts and dates only; still no return read)
+- Spot: bars 2017-08-17..2022-12-31, 362 coins after the exclusions. First day with 20 eligible coins 2019-02-26, so the
+  scored window is 2019-03-05..2022-12-31: 1,398 days, 3.83 years. The universe holds 30 coins on all but 65 days of
+  2019. Power on 3.83 years: 71% at the full published size, 15% at half.
+- Perpetuals: bars from 2020-01-01, 163 coins; first live day 2020-03-25; 1,005 scored days, 2.75 years.
+- Note 1 (a defect in the files, not a choice): Binance's monthly perpetual files lack 2022-02-26..28 and
+  2022-04-01..02 for 48 symbols. Holes of up to 10 days are filled from Binance's daily files (247 of 255 bars found;
+  none of the 41 missing spot bars has a daily file, so those are real halts or delistings).
+- Note 2: index perpetuals (BTCDOM, DEFI, FOOTBALL, BLUEBIRD, DOTECO) are baskets, not coins, and are excluded by type.
+- Note 3: Binance has not yet published the spot file for 2026-11, so the carry rows end 2026-10-31 and "the last 24
+  months" is 2024-12..2026-10 (23 months).

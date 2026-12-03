@@ -27,7 +27,7 @@ PREREG = "C1"
 HALF = pd.Timestamp("2021-01-01")
 BAR = 4.14
 C_SPOT, C_PERP = 0.0015, 0.0008
-INDEX_PERPS = {"BTCDOMUSDT", "DEFIUSDT", "FOOTBALLUSDT", "BLUEBIRDUSDT"}     # baskets, not coins (by type)
+INDEX_PERPS = {"BTCDOMUSDT", "DEFIUSDT", "FOOTBALLUSDT", "BLUEBIRDUSDT", "DOTECOUSDT"}     # baskets, not coins (by type)
 
 
 def nw_t(x, lags=7):
@@ -152,7 +152,7 @@ def score() -> None:
     carry = {}
     for sym in ("BTCUSDT", "ETHUSDT"):
         c = car[car["symbol"] == sym].set_index("date").sort_index()
-        c = c[c.index <= pd.Timestamp("2026-11-30")]
+        c = c[c.index <= pd.Timestamp("2026-10-31")]
         c["bill"] = bills(c.index)
         c["net"] = c["spread_ret"] + c["funding"] - c["bill"]
         carry[sym] = c
@@ -167,8 +167,8 @@ def score() -> None:
         row("M1 on perpetuals with funding, 8 bp a side", on(at_cost(pls, 1), pdays), on(at_cost(pls, 2), pdays)),
         row("T1 trend: hold each coin when its 28-day return is above zero (excess of bills)", on(t1e), on(t1e2)),
         row("Control: hold the universe in equal dollars (excess of bills)", on(ctle)),
-        row("Carry, bitcoin: long spot, short perpetual (excess of bills), 2020..2026-11", carry["BTCUSDT"]["net"]),
-        row("Carry, ether: long spot, short perpetual (excess of bills), 2020..2026-11", carry["ETHUSDT"]["net"]),
+        row("Carry, bitcoin: long spot, short perpetual (excess of bills), 2020..2026-10", carry["BTCUSDT"]["net"]),
+        row("Carry, ether: long spot, short perpetual (excess of bills), 2020..2026-10", carry["ETHUSDT"]["net"]),
     ]
     lead = rows[0]
     a = on(at_cost(m1, 1))
@@ -218,7 +218,7 @@ def score() -> None:
         "spot M1 on the perpetual window (for comparison)": stats(a.reindex(pdays).dropna()),
         "T1 against the control": t1_alpha, "T1 share of the universe held (mean)": round(float(on(expo).mean()), 3),
         "T1 by year ($ at $1k risk a day)": usd_year(on(t1e)), "control by year ($ at $1k risk a day)": usd_year(on(ctle)),
-        "carry, last 24 months (2024-12..2026-11)": last24,
+        "carry, last 23 months (2024-12..2026-10)": last24,
         "carry by year (percent of $1, not annualised)": by_year_carry,
     }
     cols = ["name", "days", "sharpe", "t", "t_nw", "t_2x", "sharpe_pre2021", "sharpe_2021_22", "usd_year", "usd_total", "dd", "ann_ret_pct", "ann_vol_pct", "verdict"]
@@ -234,7 +234,7 @@ def score() -> None:
     pd.DataFrame({"carry_btc": carry["BTCUSDT"]["net"], "carry_eth": carry["ETHUSDT"]["net"]}).to_csv(OUT / "c1_carry_daily.csv")
 
     win = f"{days[0].date()}..2022-12"
-    windows = [win] * 6 + [f"{pdays[0].date()}..2022-12"] + [win] * 2 + ["2020..2026-11"] * 2
+    windows = [win] * 6 + [f"{pdays[0].date()}..2022-12"] + [win] * 2 + ["2020..2026-10"] * 2
     reg = HERE.parent / "registry.csv"
     if "CR0001" not in reg.read_text():
         with reg.open("a", newline="") as f:
