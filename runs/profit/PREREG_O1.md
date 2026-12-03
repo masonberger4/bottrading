@@ -160,3 +160,18 @@ For the parked week-reversal lead (XS0001-03; it needs about 3 bp a side or less
   "tradable at 3 bp" only if the auction route's total (M1 signed + 0.5 bp commission and fees) is at or under 3 bp,
   OR M2 at 09:31 plus the signed drift to 09:31 is. This is description of a parked lead: it scores no row, uses no
   look, and reopens nothing by itself; the result goes to the coordinator.
+
+## Addendum 1 (2026-12-03 22:40 UTC, before any return of the rule or any C1 gap was computed)
+Two details of the data changed while it was being collected. No rule, row, window or pass line changes.
+- Ticker list. A yearly-bar request turned out to page by the daily bars under it (about 40 rows a page), so listing
+  every ticker over the whole range would have taken hours. The list is instead every one-to-four letter string (and
+  the asset list's longer or dotted tickers) with a daily bar on one of 24 sample days, one a quarter, 2016-21: 14,128
+  tickers with daily bars. Extra fault, stated: a ticker that lived for less than a quarter between two sample days is
+  missing. Daily bars, opening bars, minute bars, trades and quotes are downloaded for 2016-21 only; nothing dated
+  2022 on has been requested for any of these names except the handful of feed tests listed at the top.
+- C1's signed gap. X1's builder does not hand out its trades, so the trades are rebuilt with the same book loop
+  (`xs_build.run_book`'s weights: week reversal, BIG, with the hold rule, books re-formed every 5 days, drifted old
+  weights against equal new weights), keeping for each name and day the signed dollars traded per dollar of book.
+  The signed gap is the dollar-weighted mean over those trades, entries and exits together and separately.
+  BIG for the unsigned gaps and for M2 is this lane's Alpaca rebuild (it includes funds); the signed gap uses X1's own
+  names (Yahoo survivors, stocks only).
