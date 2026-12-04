@@ -1,4 +1,4 @@
-# 2026 lecture model outline: progress and handoff (updated 2026-12-04 20:35 UTC)
+# 2026 lecture model outline: progress and handoff (updated 2026-12-04 20:29 UTC)
 
 Asked by Mase 2026-12-04 19:27 and 19:28 UTC (thread "Outline an ICT model from the 2026 lectures",
 cmsg_01FAHERC1Lsrg2bYtrKuRHmPKDm2CUjt7mQ5Yuk7PWG2Ww). Read `README.md` in this folder first: scope, sources,
@@ -57,7 +57,7 @@ extract format, layer tags, batch table.
 
 ## Findings so far
 See `extracts/BATCH_B01.md` (ten rules, four conflicts, the context-topic tally, two trades with fills on screen)
-and `extracts/BATCH_B02.md` (ten rules, seven conflicts, the tally, three trades with fills, and a list of
+and `extracts/BATCH_B02.md` (ten rules, seven conflicts, the tally, trades with fills in 137, 136 and 130, and a list of
 differences from the old caption notes, which Mase asked for on 2026-12-04 20:16 UTC: keep that section in
 every later batch file). 140 and 139 are now cross-checked against the old notes.
 Standing warnings: the old notes' inferred dates were wrong for 141, 138, 136 and 135, so read the date tag and
