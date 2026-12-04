@@ -1196,3 +1196,45 @@ sealed events may be used for a NEW written row (for example all closed-end fund
 is a ruling, not a re-run: this file does not ask for it.
 Files: `PREREG_TL1.md`, `tl_rules.py`, `portfolio_tl1.py` (do not run again to choose), `results/tl1_*`,
 `tests/test_profit_tl1.py` (12). Registry TL0001-TL0012 (12 rows to add to the shared count).
+
+## DV1: dividend pay-date price pressure in single stocks (2026-12-04, thread "Find new strategy ideas, round 3")
+
+Family 1 of the round 3 map (STRATEGY_MAP_ROUND3_2026-12-04.md). The rule: buy a dividend payer at the close before
+its dividend is paid, sell at the close of the pay date (market-on-close orders, no commission at Schwab), judged
+against the other dividend payers of the same day. Berkman and Koch found +31 to +58 bp on that day in 1996-2009.
+`PREREG_DV1.md` (cf0c499, addenda 8514db5 and b0f815f) was pushed before any return; scored once, 2016-21,
+1,511 days, 12 rows DV0001-DV0012. SURVIVORS ONLY (both dividend sources list today's names). 2022 on is sealed
+for this lane and unread.
+
+NOT CONFIRMED, and the effect does not replicate. The high-yield basket (12,016 events, 781 basket days, median 8
+names) made -2.7 bp a basket day before costs against other payers (Newey-West t -1.02) and -8.7 bp after 3 bp a
+side: the judged row has Sharpe -1.09, Newey-West t -3.26, negative in each of the six years and in all three
+sub-periods; all six written conditions fail. Counted bar: -3.26 against 4.14.
+
+What the run shows (description, no new row):
+- Nothing on the pay date in any cut: all payers -2.4 bp a basket day (t -1.5), low yield -0.9 bp, the liquid tier
+  -7.9 bp after costs, against the all-stock control -7.4 bp after costs.
+- The placebo (the same baskets ten days later) is -2.0 bp a day: high-yield names lagged the other payers all
+  through 2016-21. Net of that tilt the pay date is -1.3 bp (t -0.3): zero.
+- A faded trace of the mechanism is in the split of the day: +3.0 bp from the prior close to the pay-date open
+  (t 2.4) and -5.6 bp from the open to the close (t -2.1). Reinvested dividends seem to be bought at the open and the
+  price gives it back by the close. 3 bp is under any cost allowance and was not a judged row; it is not re-tuned.
+- The five days after the pay date lose 3.6 bp a day against other payers (t -3.8; about 20 bp an event, roughly
+  half of it the high-yield tilt). The paper's reversal without the paper's spike; trading it needs a short.
+- The ex-date rows are flat: run-up into the ex-date +0.1 bp a day after costs (t 0.06), the ex-day with the
+  dividend +2.1 bp a basket day after costs (t 0.3). First source only (2,400 events), so low power.
+- Money: per $10,000 put into each day's basket, -$1,136 a year over 130 basket days.
+- Power: the redone line (results/dv1_power.txt) put the 50% point at 9.5 bp before costs; the effect came in below
+  zero, so this is a clean miss and not a power miss.
+
+Why it is closed: the paper's sample ends in 2009 and the paper was public from 2013; since then brokers reinvest
+at the open and short sellers were already leaning on the day. The pay-date rule is closed on free data; nothing
+is re-tuned on 2016-21 (no other entry or exit time, yield line, floor or universe), and no look at 2022 on is asked.
+
+Data notes for later lanes: the Nasdaq dividend calendar lists ONLY Nasdaq-listed securities that exist today
+(23,453 rows 2016-21); digrin.com has ex-date, pay date and split-adjusted amounts for NYSE names (27,216 rows, pay
+dates agree with the calendar on 99.8% of 6,886 shared events). Both in
+/mnt/project-files/mentorship/data/nasdaq_dividends/ (468 KB in all). A close-to-close rule in liquid stocks can
+be costed at the closing auction (no spread); that cost model is the reusable part of this lane.
+Files: `PREREG_DV1.md`, `dv_data.py`, `dv_rules.py`, `portfolio_dv1.py` (do not run again to choose; `--dry` is
+safe), `results/dv1_*`, `tests/test_profit_dv1.py` (10). Registry DV0001-DV0012 (12 rows to add to the shared count).
