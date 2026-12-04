@@ -1,4 +1,4 @@
-# Paper rules for the forum rule FM-C "TQQQ For The Long Term" (written 2026-12-04 01:00 UTC, before its first decision and before any code)
+# Paper rules for the forum rule FM-C "TQQQ For The Long Term" (written 2026-12-04 00:49 UTC, before its first decision and before any code)
 
 Asked by the coordinator 2026-12-04 00:48 UTC after the forum lane's look at 2023-01..2026-12-03 passed (PR #406;
 `runs/profit/PREREG_FM1.md` section FM-C, `runs/profit/look_fm1.py`; handoff
