@@ -1030,3 +1030,57 @@ the day the port trades 75 minutes after the open. E has no pre-market volume (t
 list. Reddit was read through search summaries and reposts.
 Counts: 9 rows FM0001-FM0009 (shared count +9: 1,606 to 1,615 if no other lane merged between). Nothing bought.
 2014-18 and 2023 on untouched for these funds; 2022 on untouched for single stocks.
+
+## FM1, the lane's own looks (coordinator's approval 2026-12-04 00:36 UTC; module pushed at 5f57465 before the run; run once; outside the five holdout looks)
+Integrity first: the three rules rebuilt on the look's path equal the registered daily file on every CHOOSE day
+(4,735, 1,571 and 6,044 days). Pass lines were written in `look_fm1.py` before the run. Only daily Yahoo bars of the
+funds these rules trade were read; no other statistic was formed on 2023 on.
+
+| id | row (after costs) | days | Sharpe | t | t at 2x costs | t a day late | alpha a year over holding the fund (t) | $ a year | drawdown | verdict |
+|---|---|---|---|---|---|---|---|---|---|---|
+| FK0001 | D Connors RSI(2) on SPY, 2014-18 | 1,258 | 0.35 | 0.79 | 0.65 | 0.24 | 0.4% (0.17) | 5,579 | 24,225 | LOOK FAILED |
+| FK0002 | **C TQQQ For The Long Term, 2023-01..2026-12-03** | 984 | **1.04** | **2.06** | 2.00 | 1.90 | 13.0% (0.72) | 16,515 | 15,699 | **LOOK PASSED** |
+| FK0003 | A2 QQQ dip-buy, 300-day exit, 2023-01..2026-12-03 | 984 | 0.49 | 0.97 | 0.88 | 1.25 | -1.1% (-0.22) | 7,804 | 16,667 | LOOK FAILED |
+| FK0004 | A2 after it was posted (2024-05-21 on) | 637 | 0.30 | 0.47 | 0.41 | 0.81 | -1.1% (-0.16) | 4,733 | 14,448 | |
+
+Reading it:
+- **D (RSI(2)) is closed.** After its book it made 2.6% a year in a plain account with nothing over holding SPY
+  (alpha 0.4% a year, t 0.17), and a day late it is zero. Together with the 2009-13 and 2019-22 reading (alpha t 0.62)
+  that is fourteen years after publication without an edge.
+- **A2 (the "2.11 Sharpe" QQQ dip-buy) is closed.** 0.49 on 2023 on and 0.30 since its post, t under 1, and its alpha
+  over holding QQQ is below zero in both. It made 10% a year in a plain account only because QQQ rose and it holds
+  QQQ 17% of days. (Power was 42%, so the miss alone is weak evidence; the negative alpha is what settles it.)
+- **C (TQQQ For The Long Term) passed its line, and what passed is mostly TQQQ.** After its post it made Sharpe 1.04
+  (t 2.06, 2.00 at twice the costs, 1.90 a day late): less than half of the 2.29 it showed on its own fitting years,
+  and close to what Composer's page claims (about 62% a year, Sharpe about 1.1, 57% drawdown; we get 65.5% a year,
+  1.04, 50.8%), so that claim is honest. But it holds TQQQ 90% of days, its beta to TQQQ is 0.84, and its alpha over
+  simply holding TQQQ is 13% a year with t 0.72: not distinguishable from zero. The rule's own contribution (the
+  UVXY, SQQQ, TLT and TECL days, 10% of days) is unproven. What the look shows is that a 3x Nasdaq fund made a lot
+  in 2023-25 and that the tree did not hurt.
+- All four forum rules whose posters' years we could get behind lost most or all of their edge after posting
+  (B -0.72, D 0.35, A2 0.30 to 0.49, C 2.29 to 1.04). The backtests were honest; the rules were fitted.
+
+C priced for a small account (the audit's terms, PR #401):
+- No margin and no borrow: it is 100% in one fund at a time, bought with cash; the 3x funds' own financing and fees
+  are inside their prices, so they are already in these returns.
+- Costs: charged 5 bp a side on the 3x funds and 10 bp on UVXY, which is above their usual quoted half-spread (about
+  1 to 2 bp on TQQQ and SQQQ, 3 to 5 bp on UVXY); 61 switches in 3.9 years (16 a year). Still t 2.00 at twice that.
+- Execution: the signal must be read a few minutes before the close and filled at the close. A full day late it
+  keeps most of it (t 1.90), so it is not fragile to the fill the way S1 is.
+- Size: in a plain account it is 63% volatility with a 51% drawdown (2023 +204%, 2024 +69%, 2025 +63%, 2026 -14% to
+  date). $1,000 of daily risk is about $25,000 fully invested: $16,515 a year at that size with a worst fall of
+  $15,699 on the daily-sum measure, and half the account on the compounded measure. A slice sized for a 15%
+  account drawdown is about 30% of the account.
+- Tax: every gain is short-term. In a taxable account that is ordinary income on about 16 round trips a year (and
+  wash-sale bookkeeping); in a Roth IRA it is tax-free. Leveraged and volatility funds can be bought in an IRA at
+  Schwab and Fidelity; Vanguard has not accepted purchases of leveraged or inverse funds since 2019 (to be confirmed
+  at the broker before any money).
+
+What follows (recommendations; the coordinator decides):
+1. C earns a forward paper book, as its pass line says: the signal read at 15:50 New York from live prices, the
+   fill at that day's close, against holding TQQQ. It is not an edge to add to P: it is a 3x Nasdaq position with an
+   unproven overlay, so it would be judged on its alpha over TQQQ, and it is highly correlated with stocks.
+2. A2, B and D are closed as posted. Nothing is re-tuned.
+3. E (gap-up short): the forward borrow log; see the next section when it is set up.
+Counts: 4 look rows FK0001-FK0004 (not counted). 2014-18 is now SPENT for FM-D; 2023-01..2026-12-03 is SPENT for
+FM-C and FM-A2 (these rules only; nothing else was read there). The five holdout looks stay 4 of 5.

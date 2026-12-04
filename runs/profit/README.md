@@ -96,3 +96,5 @@ loader, raw at /mnt/project-files/mentorship/data/forum/raw/), `fm_rules.py` (QQ
 Long Term, Connors RSI(2), gap-up short on the Alpaca daily file), `portfolio_fm1.py` (scores once; `--dry` checks
 the plumbing on random returns and random events; do not run again to choose), `results/fm1_*`. Leads: A2, C, D
 (all on the posters' own years). In & Out failed after its post; the gap short fails at twice the costs.
+`look_fm1.py`: the lane's own looks (run once 2026-12-04; do not run again): FM-D on 2014-18 failed, FM-A2 on 2023 on
+failed, FM-C on 2023 on passed (Sharpe 1.04, but alpha over holding TQQQ t 0.72). `results/look_fm1_result.json`.

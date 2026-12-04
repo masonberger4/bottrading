@@ -39,14 +39,15 @@ def ols_alpha(y: pd.Series, X: pd.DataFrame) -> dict:
                 alpha_t=round(float(b[0] / se), 2))
 
 
-def etf_rule(w: pd.DataFrame, ret: pd.DataFrame, cash: pd.Series, start: str | None = None) -> dict:
-    """Net daily series (CHOOSE days) at 1x and 2x costs and a day late, plus the gross series and exposure."""
+def etf_rule(w: pd.DataFrame, ret: pd.DataFrame, cash: pd.Series, start: str | None = None, keep=None) -> dict:
+    """Net daily series (CHOOSE days) at 1x and 2x costs and a day late, plus the gross series and exposure.
+    `keep` (default: the CHOOSE guard) is replaced only by look_fm1.py for its approved window."""
     out = {}
     for key, kw in (("x1", {}), ("x2", {"cost_mult": 2.0}), ("late", {"late": 1})):
         s = R.score(w, ret, cash, FD.SIDE_BP, **kw)
         if start:
             s = s[s.index >= pd.Timestamp(start)]
-        out[key] = FD.choose(s)
+        out[key] = (keep or FD.choose)(s)
     return out
 
 
