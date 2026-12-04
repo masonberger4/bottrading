@@ -27,3 +27,11 @@ once; do not run again to choose), `results/p5_*`. S9 is not a lead and is close
 
 Counts: registry 39 scored rows (PR0001-PR0039) plus 9 look rows (PL0001-PL0009, 2014-18). Shared count 1,487. Loop ledger N unchanged at 1,422 (bar 4.14).
 Confirmatory rules used: 4 of 5 (P passed; Q of P2 not confirmed). Looks: 4 of 5 used (look 4 = P1 on 2014-18, passed). 2023-26 untouched.
+
+K1, Kalshi favorites as a maker (2026-12-04, thread "Test Kalshi favorites strategy"): `kalshi/PREREG_K1.md`,
+`kalshi/kalshi_data.py` (public tape and market records; raw files at /mnt/project-files/mentorship/data/kalshi/),
+`kalshi/score_k1.py` (scored once; do not run `score` again to choose), `kalshi/NOTE_K1.md`, `kalshi/results/`.
+Verdict QUEUE-DEPENDENT, not a lead: a resting bid filled only when traded through loses 3.75% a position (t -27);
+the first resting fill earns 1.32% (t 13). 2026 sealed and unread. Registry rows KF0001-KF0033 (own prefix; 33 rows
+to add to the shared count).
+
