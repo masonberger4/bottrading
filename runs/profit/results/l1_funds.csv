@@ -1,0 +1,445 @@
+fund,und,lev,gear,status,name
+AALG,AAL,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long AAL Daily ETF
+AAOG,AAOI,2.0,2.0,active,Leverage Shares 2X Long AAOI Daily ETF
+AAOX,AAOI,2.0,2.0,active,Tradr 2X Long AAOI Daily ETF
+AAOZ,AAOI,-2.0,6.0,active,Tradr 2X Short AAOI Daily ETF
+AAPB,AAPL,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long AAPL Daily ETF
+AAPD,AAPL,-1.0,2.0,active,Direxion Shares ETF Trust Direxion Daily AAPL Bear 1X ETF
+AAPE,AAPL,2.0,2.0,active,Leverage Shares 2X Long AAPL Daily ETF
+AAPU,AAPL,2.0,2.0,active,Direxion Shares ETF Trust Direxion Daily AAPL Bull 2X ETF
+AAPX,AAPL,2.0,2.0,active,T-Rex 2X Long Apple Daily Target ETF
+IOSX,AAPL,2.0,2.0,active,Corgi AAPL 2x Daily ETF
+ACHX,ACHR,2.0,2.0,active,Corgi ACHR 2x Daily ETF
+ARCX,ACHR,2.0,2.0,active,Tradr 2X Long ACHR Daily ETF
+ACLZ,ACLS,2.0,2.0,active,Corgi ACLS 2x Daily ETF
+ACMM,ACMR,2.0,2.0,active,Corgi ACMR 2x Daily ETF
+ADBG,ADBE,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long ADBE Daily ETF
+ADBU,ADBE,2.0,2.0,active,Direxion Daily ADBE Bull 2X ETF
+ADIU,ADI,2.0,2.0,active,Leverage Shares 2X Long ADI Daily ETF
+AEHG,AEHR,2.0,2.0,active,Leverage Shares 2X Long AEHR Daily ETF
+AKAL,AKAM,2.0,2.0,active,T-REX 2X Long AKAM Daily Target ETF
+ALA,ALAB,2.0,2.0,active,Corgi ALAB 2x Daily ETF
+LABX,ALAB,2.0,2.0,active,Tradr 2X Long ALAB Daily ETF
+AMA,AMAT,2.0,2.0,active,Tidal Trust II Defiance Daily Target 2X Long AMAT ETF
+AMAU,AMAT,2.0,2.0,active,Leverage Shares 2X Long AMAT Daily ETF
+APMI,AMAT,2.0,2.0,active,Corgi AMAT 2x Daily ETF
+AMDC,AMD,2.0,2.0,active,Corgi AMD 2x Daily ETF
+AMDD,AMD,-1.0,2.0,active,Direxion Shares ETF Trust Direxion Daily AMD Bear 1X ETF
+AMDG,AMD,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long AMD Daily ETF
+AMDL,AMD,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long AMD Daily ETF
+AMUU,AMD,2.0,2.0,active,Direxion Shares ETF Trust Direxion Daily AMD Bull 2X ETF
+DAMD,AMD,-2.0,6.0,active,Defiance Daily Target 2X Short AMD ETF
+AMKL,AMKR,2.0,2.0,active,Defiance Daily Target 2X Long AMKR ETF
+AMKX,AMKR,2.0,2.0,active,Corgi AMKR 2x Daily ETF
+AMPU,AMPX,2.0,2.0,active,Defiance Daily Target 2X Long AMPX ETF
+AMAA,AMZN,2.0,2.0,active,Corgi AMZN 2x Daily ETF
+AMZD,AMZN,-1.0,2.0,active,Direxion Shares ETF Trust Direxion Daily AMZN Bear 1X ETF
+AMZG,AMZN,2.0,2.0,active,Leverage Shares 2X Long AMZN Daily ETF
+AMZO,AMZN,-2.0,6.0,active,Tradr 2X Short AMZN Daily ETF
+AMZU,AMZN,2.0,2.0,active,Direxion Shares ETF Trust Direxion Daily AMZN Bull 2X ETF
+AMZZ,AMZN,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long AMZN Daily ETF
+ANEL,ANET,2.0,2.0,active,Tidal Trust II Defiance Daily Target 2x Long ANET ETF
+ANTC,ANT,2.0,2.0,active,Tidal Trust II Defiance 2X ANT Long Daily ETF
+ANTQ,ANT,-2.0,6.0,active,Tidal Trust II Defiance 2X ANT Short Daily ETF
+APHG,APH,2.0,2.0,active,Leverage Shares 2X Long APH Daily ETF
+APHU,APH,2.0,2.0,active,T-REX 2X Long APH Daily Target ETF
+APLX,APLD,2.0,2.0,active,Tradr 2X Long APLD Daily ETF
+APLZ,APLD,-2.0,6.0,active,Tradr 2X Short APLD Daily ETF
+APPC,APP,2.0,2.0,active,Corgi APP 2x Daily ETF
+APPX,APP,2.0,2.0,active,Investment Managers Series Trust II Tradr 2X Long APP Daily ETF
+ARMA,ARM,2.0,2.0,active,Corgi ARM 2x Daily ETF
+ARMG,ARM,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long ARM Daily ETF
+ASMG,ASML,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long ASML Daily ETF
+ASMU,ASML,2.0,2.0,active,Direxion Shares ETF Trust Direxion Daily ASML Bull 2X ETF
+ASMZ,ASML,2.0,2.0,active,Corgi ASML 2x Daily ETF
+ASSX,ASST,2.0,2.0,active,T-REX 2X Long ASST Daily Target ETF
+ASTG,ASTS,2.0,2.0,active,Leverage Shares 2X Long ASTS Daily ETF
+ASTT,ASTS,2.0,2.0,active,Corgi ASTS 2x Daily ETF
+ASTX,ASTS,2.0,2.0,active,Tradr 2X Long ASTS Daily ETF
+ASTY,ASTS,2.0,2.0,active,Defiance Daily Target 2X Long ASTS ETF
+AVXX,AVAV,2.0,2.0,active,Tidal Trust II Defiance Daily Target 2x Long AVAV ETF
+AVGC,AVGO,2.0,2.0,active,Corgi AVGO 2x Daily ETF
+AVGG,AVGO,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long AVGO Daily ETF
+AVGU,AVGO,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long AVGO Daily ETF
+AVGX,AVGO,2.0,2.0,active,Tidal Trust II Defiance Daily Target 2X Long AVGO ETF
+AVL,AVGO,2.0,2.0,active,Direxion Shares ETF Trust Direxion Daily AVGO Bull 2X ETF
+AVS,AVGO,-1.0,2.0,active,Direxion Shares ETF Trust Direxion Daily AVGO Bear 1X ETF
+AXTC,AXTI,2.0,2.0,active,Corgi AXTI 2x Daily ETF
+AXTL,AXTI,2.0,2.0,active,Leverage Shares 2X Long AXTI Daily ETF
+AXTQ,AXTI,-2.0,6.0,active,Tradr 2X Short AXTI Daily ETF
+AXTU,AXTI,2.0,2.0,active,T-REX 2X Long AXTI Daily Target ETF
+AXTX,AXTI,2.0,2.0,active,Tradr 2X Long AXTI Daily ETF
+BOEG,BA,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long BA Daily ETF
+BOEU,BA,2.0,2.0,active,Direxion Shares ETF Trust Direxion Daily BA Bull 2X ETF
+BABC,BABA,2.0,2.0,active,Corgi BABA 2x Daily ETF
+BABU,BABA,2.0,2.0,active,Direxion Shares ETF Trust Direxion Daily BABA Bull 2X ETF
+BABX,BABA,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long BABA Daily ETF
+BBUL,BB,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long BB Daily ETF
+BAIG,BBAI,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long BBAI Daily ETF
+BEC,BE,2.0,2.0,active,Corgi BE 2x Daily ETF
+BEG,BE,2.0,2.0,active,Themes ETF Trust Leverage Shares 2x Long BE Daily ETF
+BEX,BE,2.0,2.0,active,Tradr 2X Long BE Daily ETF
+BEZ,BE,-2.0,6.0,active,Tradr 2X Short BE Daily ETF
+BIDG,BIDU,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long BIDU Daily ETF
+BMNG,BMNR,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long BMNR Daily ETF
+BMNU,BMNR,2.0,2.0,active,T-REX 2X Long BMNR Daily Target ETF
+BMNZ,BMNR,-2.0,6.0,active,Defiance Daily Target 2X Short BMNR ETF
+BNMC,BMNR,2.0,2.0,active,Corgi BMNR 2x Daily ETF
+BRKL,BRK.B,2.0,2.0,active,Corgi BRKB 2x Daily ETF
+BRKU,BRK.B,2.0,2.0,active,Direxion Shares ETF Trust Direxion Daily BRKB Bull 2X ETF
+BTDL,BTDR,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long BTDR Daily ETF
+BULG,BULL,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long BULL Daily ETF
+CAMC,CAMT,2.0,2.0,active,Corgi CAMT 2x Daily ETF
+CARX,CART,2.0,2.0,active,Corgi CART 2x Daily ETF
+CATG,CAT,2.0,2.0,active,Leverage Shares 2X Long CAT Daily ETF
+CBRG,CBRS,2.0,2.0,active,Leverage Shares 2X Long CBRS Daily ETF
+CBRX,CBRS,2.0,2.0,active,Tradr 2X Long CBRS Daily ETF
+CBRZ,CBRS,-2.0,6.0,active,Tradr 2X Short CBRS Daily ETF
+CDNG,CDNS,2.0,2.0,active,Leverage Shares 2X Long CDNS Daily ETF
+CEGX,CEG,2.0,2.0,active,Tradr 2X Long CEG Daily ETF
+CIEG,CIEN,2.0,2.0,active,Leverage Shares 2X Long CIEN Daily ETF
+CIEX,CIEN,2.0,2.0,active,Tradr 2X Long CIEN Daily ETF
+CIFC,CIFR,2.0,2.0,active,Corgi CIFR 2x Daily ETF
+CIFG,CIFR,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long CIFR Daily ETF
+CIFU,CIFR,2.0,2.0,active,T-REX 2X Long CIFR Daily Target ETF
+CSEX,CLS,2.0,2.0,active,Tradr 2X Long CLS Daily ETF
+CLSX,CLSK,2.0,2.0,active,Tradr 2X Long CLSK Daily ETF
+COHC,COHR,2.0,2.0,active,Corgi COHR 2x Daily ETF
+COHH,COHR,2.0,2.0,active,Leverage Shares 2X Long COHR Daily ETF
+COHQ,COHR,-2.0,6.0,active,Tradr 2X Short COHR Daily ETF
+COHX,COHR,2.0,2.0,active,Tradr 2X Long COHR Daily ETF
+COIA,COIN,2.0,2.0,active,ProShares Ultra COIN
+COIG,COIN,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long COIN Daily ETF
+COIX,COIN,2.0,2.0,active,Corgi COIN 2x Daily ETF
+CONI,COIN,-2.0,6.0,active,GraniteShares ETF Trust GraniteShares 2x Short COIN Daily ETF
+CONL,COIN,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long COIN Daily ETF
+CONX,COIN,2.0,2.0,active,Direxion Shares ETF Trust Direxion Daily COIN Bull 2X ETF
+COZX,CORZ,2.0,2.0,active,Tradr 2X Long CORZ Daily ETF
+COTG,COST,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long COST Daily ETF
+CCUP,CRCL,2.0,2.0,active,T-REX 2X Long CRCL Daily Target ETF
+CIR,CRCL,2.0,2.0,active,Corgi CRCL 2x Daily ETF
+CRCA,CRCL,2.0,2.0,active,ProShares Ultra CRCL
+CRCD,CRCL,-2.0,6.0,active,T-REX 2X Inverse CRCL Daily Target ETF
+CRCG,CRCL,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long CRCL Daily ETF
+CRD,CRDO,2.0,2.0,active,Corgi CRDO 2x Daily ETF
+CRDU,CRDO,2.0,2.0,active,Tradr 2X Long CRDO Daily ETF
+CRMG,CRM,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long CRM Daily ETF
+CRMX,CRML,2.0,2.0,active,Tradr 2X Long CRML Daily ETF
+CRUC,CRUS,2.0,2.0,active,Corgi CRUS 2x Daily ETF
+CRWC,CRWD,2.0,2.0,active,Corgi CRWD 2x Daily ETF
+CRWL,CRWD,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long CRWD Daily ETF
+CORD,CRWV,-2.0,6.0,active,T-REX 2X Inverse CRWV Daily Target ETF
+CRWG,CRWV,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long CRWV Daily ETF
+CRWU,CRWV,2.0,2.0,active,T-REX 2X Long CRWV Daily Target ETF
+CRWX,CRWV,2.0,2.0,active,Corgi CRWV 2x Daily ETF
+CWVX,CRWV,2.0,2.0,active,Tradr 2X Long CRWV Daily ETF
+CSCL,CSCO,2.0,2.0,active,Direxion Shares ETF Trust Direxion Daily CSCO Bull 2X ETF
+CSCS,CSCO,-1.0,2.0,active,Direxion Shares ETF Trust Direxion Daily CSCO Bear 1X ETF
+DLLL,DELL,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long DELL Daily ETF
+DJTU,DJT,2.0,2.0,active,T-REX 2X Long DJT Daily Target ETF
+OCNL,DOCN,2.0,2.0,active,T-REX 2X Long DOCN Daily Target ETF
+DUOG,DUOL,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long DUOL Daily ETF
+ECHX,ECHO,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long ECHO Daily ETF
+ENTL,ENTG,2.0,2.0,active,Leverage Shares 2X Long ENTG Daily ETF
+EO,EOSE,2.0,2.0,active,Corgi EOSE 2x Daily ETF
+EOSU,EOSE,2.0,2.0,active,T-REX 2X Long EOSE Daily Target ETF
+FCEX,FCEL,2.0,2.0,active,Tradr 2X Long FCEL Daily ETF
+FIGG,FIG,2.0,2.0,active,Themes ETF Trust Leverage Shares 2x Long FIG Daily ETF
+FGRU,FIGR,2.0,2.0,active,T-REX 2X Long FIGR Daily Target ETF
+FIXX,FIX,2.0,2.0,active,Leverage Shares 2X Long FIX Daily ETF
+FLEL,FLEX,2.0,2.0,active,Leverage Shares 2X Long FLEX Daily ETF
+FLYT,FLY,2.0,2.0,active,Tradr 2X Long FLY Daily ETF
+FNG,FN,2.0,2.0,active,Leverage Shares 2X Long FN Daily ETF
+FOMG,FORM,2.0,2.0,active,Leverage Shares 2X Long FORM Daily ETF
+FPSX,FPS,2.0,2.0,active,Leverage Shares 2X Long FPS Daily ETF
+FUTG,FUTU,2.0,2.0,active,Themes ETF Trust Leverage Shares 2x Long FUTU Daily ETF
+GEVC,GEV,2.0,2.0,active,Corgi GEV 2x Daily ETF
+GEVG,GEV,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long GEV Daily ETF
+GEVX,GEV,2.0,2.0,active,Tradr 2X Long GEV Daily ETF
+GFSG,GFS,2.0,2.0,active,Leverage Shares 2X Long GFS Daily ETF
+GLWG,GLW,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long GLW Daily ETF
+GLX,GLXY,2.0,2.0,active,Corgi GLXY 2x Daily ETF
+GLXU,GLXY,2.0,2.0,active,T-REX 2X Long GLXY Daily Target ETF
+GMEC,GME,2.0,2.0,active,Corgi GME 2x Daily ETF
+GMEU,GME,2.0,2.0,active,T-REX 2X Long GME Daily Target ETF
+GGLL,GOOGL,2.0,2.0,active,Direxion Shares ETF Trust Direxion Daily GOOGL Bull 2X ETF
+GGLS,GOOGL,-1.0,2.0,active,Direxion Shares ETF Trust Direxion Daily GOOGL Bear 1X ETF
+GOGL,GOOGL,2.0,2.0,active,Corgi GOOGL 2x Daily ETF
+GOOL,GOOGL,2.0,2.0,active,Leverage Shares 2X Long GOOGL Daily ETF
+GOOX,GOOGL,2.0,2.0,active,T-Rex 2X Long Alphabet Daily Target ETF
+GOU,GOOGL,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long GOOGL Daily ETF
+GRAG,GRAB,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long GRAB Daily ETF
+HIMC,HIMS,2.0,2.0,active,Corgi HIMS 2x Daily ETF
+HIMZ,HIMS,2.0,2.0,active,Tidal Trust II Defiance Daily Target 2X Long HIMS ETF
+HODU,HOOD,2.0,2.0,active,Direxion Shares ETF Trust Direxion Daily HOOD Bull 2X ETF
+HOOC,HOOD,2.0,2.0,active,Corgi HOOD 2x Daily ETF
+HOOG,HOOD,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long HOOD Daily ETF
+HOOX,HOOD,2.0,2.0,active,Tidal Trust II Defiance Daily Target 2X Long HOOD ETF
+ROBN,HOOD,2.0,2.0,active,T-Rex 2X Long HOOD Daily Target ETF
+HPEL,HPE,2.0,2.0,active,Leverage Shares 2X Long HPE Daily ETF
+HUTG,HUT,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long HUT Daily ETF
+IBX,IBM,2.0,2.0,active,Tradr 2X Long IBM Daily ETF
+INFH,INFQ,2.0,2.0,active,Defiance Daily Target 2X Long INFQ ETF
+INT,INTC,2.0,2.0,active,Corgi INTC 2x Daily ETF
+INTW,INTC,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long INTC Daily ETF
+LINT,INTC,2.0,2.0,active,Direxion Shares ETF Trust Direxion Daily INTC Bull 2X ETF
+IONC,IONQ,2.0,2.0,active,Corgi IONQ 2x Daily ETF
+IONL,IONQ,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long IONQ Daily ETF
+IONX,IONQ,2.0,2.0,active,Tidal Trust II Defiance Daily Target 2X Long IONQ ETF
+IONZ,IONQ,-2.0,6.0,active,Tidal Trust II Defiance Daily Target 2x Short IONQ ETF
+IRE,IREN,2.0,2.0,active,Defiance Daily Target 2X Long IREN ETF
+IREC,IREN,2.0,2.0,active,Corgi IREN 2x Daily ETF
+IREG,IREN,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long IREN Daily ETF
+IREX,IREN,2.0,2.0,active,Tradr 2X Long IREN Daily ETF
+IREZ,IREN,-2.0,6.0,active,Tradr 2X Short IREN Daily ETF
+ISUL,ISRG,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long ISRG Daily ETF
+JBLG,JBL,2.0,2.0,active,Leverage Shares 2X Long JBL Daily ETF
+JOBC,JOBY,2.0,2.0,active,Corgi JOBY 2x Daily ETF
+JOBX,JOBY,2.0,2.0,active,Tradr 2X Long JOBY Daily ETF
+KEYG,KEYS,2.0,2.0,active,Leverage Shares 2X Long KEYS Daily ETF
+KEYX,KEYS,2.0,2.0,active,Corgi KEYS 2x Daily ETF
+KLAG,KLAC,2.0,2.0,active,Themes ETF Trust Leverage Shares 2x Long KLAC Daily ETF
+KTUP,KTOS,2.0,2.0,active,T-REX 2X Long KTOS Daily Target ETF
+LASC,LASR,2.0,2.0,active,Corgi LASR 2x Daily ETF
+LEUX,LEU,2.0,2.0,active,Tradr 2X Long LEU Daily ETF
+LITC,LITE,2.0,2.0,active,Corgi LITE 2x Daily ETF
+LITG,LITE,2.0,2.0,active,Leverage Shares 2X Long LITE Daily ETF
+LITU,LITE,2.0,2.0,active,T-REX 2X Long LITE Daily Target ETF
+LITX,LITE,2.0,2.0,active,Tradr 2X Long LITE Daily ETF
+LITZ,LITE,-2.0,6.0,active,Tradr 2X Short LITE Daily ETF
+ELIL,LLY,2.0,2.0,active,Direxion Shares ETF Trust Direxion Daily LLY Bull 2X ETF
+LLYX,LLY,2.0,2.0,active,Defiance Daily Target 2x Long LLY ETF
+LMNX,LMND,2.0,2.0,inactive,Tidal Trust II Defiance Daily Target 2x Long LMND ETF
+LMTL,LMT,2.0,2.0,active,Direxion Shares ETF Trust Direxion Daily LMT Bull 2X ETF
+LRCC,LRCX,2.0,2.0,active,Corgi LRCX 2x Daily ETF
+LRCU,LRCX,2.0,2.0,active,Tradr 2X Long LRCX Daily ETF
+LRNX,LRN,2.0,2.0,active,Corgi LRN 2x Daily ETF
+LULG,LULU,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long LULU Daily ETF
+LUNL,LUNR,2.0,2.0,active,Defiance Daily Target 2X Long LUNR ETF
+LWLX,LWLG,2.0,2.0,active,Tradr 2X Long LWLG Daily ETF
+MHX,MARA,2.0,2.0,active,Corgi MARA 2x Daily ETF
+MRAL,MARA,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long MARA Daily ETF
+MCHG,MCHP,2.0,2.0,active,Leverage Shares 2X Long MCHP Daily ETF
+MCHU,MCHP,2.0,2.0,active,Tradr 2X Long MCHP Daily ETF
+FBL,META,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long META Daily ETF
+FBX,META,2.0,2.0,active,Corgi META 2x Daily ETF
+METD,META,-1.0,2.0,active,Direxion Shares ETF Trust Direxion Daily META Bear 1X ETF
+METG,META,2.0,2.0,active,Leverage Shares 2X Long META Daily ETF
+METQ,META,-2.0,6.0,active,Tradr 2X Short META Daily ETF
+METU,META,2.0,2.0,active,Direxion Shares ETF Trust Direxion Daily META Bull 2X ETF
+MNSX,MNST,2.0,2.0,active,Corgi MNST 2x Daily ETF
+MPG,MP,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long MP Daily ETF
+MPWC,MPWR,2.0,2.0,active,Corgi MPWR 2x Daily ETF
+MPWX,MPWR,2.0,2.0,active,Tradr 2X Long MPWR Daily ETF
+MRAX,MRAM,2.0,2.0,active,Tradr 2X Long MRAM Daily ETF
+MRNX,MRNA,2.0,2.0,active,Defiance Daily Target 2X Long MRNA ETF
+MRVQ,MRVL,-2.0,6.0,active,Tradr 2X Short MRVL Daily ETF
+MRVU,MRVL,2.0,2.0,active,Direxion Shares ETF Trust Direxion Daily MRVL Bull 2X ETF
+MRVX,MRVL,2.0,2.0,active,Corgi MRVL 2x Daily ETF
+MVLL,MRVL,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long MRVL Daily ETF
+MSFC,MSFT,2.0,2.0,active,Corgi MSFT 2x Daily ETF
+MSFD,MSFT,-1.0,2.0,active,Direxion Shares ETF Trust Direxion Daily MSFT Bear 1X ETF
+MSFL,MSFT,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long MSFT Daily ETF
+MSFU,MSFT,2.0,2.0,active,Direxion Shares ETF Trust Direxion Daily MSFT Bull 2X ETF
+MSFX,MSFT,2.0,2.0,active,T-Rex 2X Long Microsoft Daily Target ETF
+MSIX,MSI,2.0,2.0,active,Corgi MSI 2x Daily ETF
+MSTC,MSTR,2.0,2.0,active,Corgi MSTR 2x Daily ETF
+MSTP,MSTR,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long MSTR Daily ETF
+MSTU,MSTR,2.0,2.0,active,T-Rex 2X Long MSTR Daily Target ETF
+MSTX,MSTR,2.0,2.0,active,Tidal Trust II Defiance Daily Target 2x Long MSTR ETF
+MSTZ,MSTR,-2.0,6.0,active,T-Rex 2X Inverse MSTR Daily Target ETF
+SMST,MSTR,-2.0,6.0,active,Tidal Trust II Defiance Daily Target 2x Short MSTR ETF
+MTSG,MTSI,2.0,2.0,active,Leverage Shares 2X Long MTSI Daily ETF
+MIC,MU,2.0,2.0,active,Corgi MU 2x Daily ETF
+MUD,MU,-1.0,2.0,active,Direxion Shares ETF Trust Direxion Daily MU Bear 1X ETF
+MUG,MU,2.0,2.0,active,Leverage Shares 2X Long MU Daily ETF
+MULL,MU,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long MU Daily ETF
+MUU,MU,2.0,2.0,active,Direxion Shares ETF Trust Direxion Daily MU Bull 2X ETF
+MUZ,MU,-2.0,6.0,active,Defiance Daily Target 2X Short MU ETF
+MXLL,MXL,2.0,2.0,active,Leverage Shares 2X Long MXL Daily ETF
+NBIC,NBIS,2.0,2.0,active,Corgi NBIS 2x Daily ETF
+NBIG,NBIS,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long NBIS Daily ETF
+NBIL,NBIS,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long NBIS Daily ETF
+NBIZ,NBIS,-2.0,6.0,active,Tradr 2X Short NBIS Daily ETF
+NEBX,NBIS,2.0,2.0,active,Tradr 2X Long NBIS Daily ETF
+NETG,NET,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long NET Daily ETF
+NFLU,NFLX,2.0,2.0,active,T-Rex 2X Long NFLX Daily Target ETF
+NFX,NFLX,2.0,2.0,active,Corgi NFLX 2x Daily ETF
+NFXL,NFLX,2.0,2.0,active,Direxion Shares ETF Trust Direxion Daily NFLX Bull 2X ETF
+NFXS,NFLX,-1.0,2.0,active,Direxion Shares ETF Trust Direxion Daily NFLX Bear 1X ETF
+NIOG,NIO,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long NIO Daily ETF
+LNOK,NOK,2.0,2.0,active,Defiance Daily Target 2X Long NOK ETF
+NOWL,NOW,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long NOW Daily ETF
+NOWX,NOW,2.0,2.0,active,Corgi NOW 2x Daily ETF
+NTAL,NTAP,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long NTAP Daily ETF
+NVC,NVDA,2.0,2.0,active,Corgi NVDA 2x Daily ETF
+NVD,NVDA,-2.0,6.0,active,GraniteShares ETF Trust GraniteShares 2x Short NVDA Daily ETF
+NVDB,NVDA,2.0,2.0,active,ProShares Ultra NVDA
+NVDD,NVDA,-1.0,2.0,active,Direxion Shares ETF Trust Direxion Daily NVDA Bear 1X ETF
+NVDG,NVDA,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long NVDA Daily ETF
+NVDL,NVDA,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long NVDA Daily ETF
+NVDQ,NVDA,-2.0,6.0,active,T-Rex 2X Inverse NVIDIA Daily Target ETF
+NVDS,NVDA,-1.5,3.75,active,Investment Managers Series Trust II Tradr 1.5X Short NVDA Daily ETF
+NVDU,NVDA,2.0,2.0,active,Direxion Shares ETF Trust Direxion Daily NVDA Bull 2X ETF
+NVDX,NVDA,2.0,2.0,active,T-Rex 2X Long NVIDIA Daily Target ETF
+NVOC,NVO,2.0,2.0,active,Corgi NVO 2x Daily ETF
+NVOX,NVO,2.0,2.0,active,Defiance Daily Target 2x Long NVO ETF
+NVTC,NVTS,2.0,2.0,active,Corgi NVTS 2x Daily ETF
+NVTX,NVTS,2.0,2.0,active,Tradr 2X Long NVTS Daily ETF
+NXPG,NXPI,2.0,2.0,active,Leverage Shares 2X Long NXPI Daily ETF
+OKLC,OKLO,2.0,2.0,active,Corgi OKLO 2x Daily ETF
+OKLL,OKLO,2.0,2.0,active,Tidal Trust II Defiance Daily Target 2x Long OKLO ETF
+OKTG,OKTA,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long OKTA Daily ETF
+ONG,ON,2.0,2.0,active,Leverage Shares 2X Long ON Daily ETF
+ONX,ON,2.0,2.0,active,Tradr 2X Long ON Daily ETF
+ONDC,ONDS,2.0,2.0,active,Corgi ONDS 2x Daily ETF
+ONDG,ONDS,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long ONDS Daily ETF
+ONDL,ONDS,2.0,2.0,active,Defiance Daily Target 2X Long ONDS ETF
+ONDU,ONDS,2.0,2.0,active,Tradr 2X Long ONDS Daily ETF
+ONTX,ONTO,2.0,2.0,active,Corgi ONTO 2x Daily ETF
+OPEX,OPEN,2.0,2.0,active,Tradr 2X Long OPEN Daily ETF
+ORAC,ORCL,2.0,2.0,active,Corgi ORCL 2x Daily ETF
+ORCS,ORCL,-1.0,2.0,active,Direxion Shares ETF Trust Direxion Daily ORCL Bear 1X ETF
+ORCU,ORCL,2.0,2.0,active,Direxion Shares ETF Trust Direxion Daily ORCL Bull 2X ETF
+ORCX,ORCL,2.0,2.0,active,Tidal Trust II Defiance Daily Target 2X Long ORCL ETF
+ORCZ,ORCL,-2.0,6.0,active,Tradr 2X Short ORCL Daily ETF
+OSCX,OSCR,2.0,2.0,active,Tidal Trust II Defiance Daily Target 2x Long OSCR ETF
+OSSL,OSS,2.0,2.0,active,Defiance Daily Target 2X Long OSS ETF
+OUSL,OUST,2.0,2.0,active,Defiance Daily Target 2X Long OUST ETF
+PUL,P,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long P Daily ETF
+PALD,PANW,-1.0,2.0,active,Direxion Shares ETF Trust Direxion Daily PANW Bear 1X ETF
+PALU,PANW,2.0,2.0,active,Direxion Shares ETF Trust Direxion Daily PANW Bull 2X ETF
+PANG,PANW,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long PANW Daily ETF
+PATX,PATH,2.0,2.0,active,Tradr 2X Long PATH Daily ETF
+PDDL,PDD,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long PDD Daily ETF
+PENU,PENG,2.0,2.0,active,T-REX 2X Long PENG Daily Target ETF
+PLU,PL,2.0,2.0,active,Defiance Daily Target 2x Long PL ETF
+PLTA,PLTR,2.0,2.0,active,ProShares Ultra PLTR
+PLTD,PLTR,-1.0,2.0,active,Direxion Shares ETF Trust Direxion Daily PLTR Bear 1X ETF
+PLTG,PLTR,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long PLTR Daily ETF
+PLTL,PLTR,2.0,2.0,active,Corgi PLTR 2x Daily ETF
+PLTU,PLTR,2.0,2.0,active,Direxion Shares ETF Trust Direxion Daily PLTR Bull 2X ETF
+PLTZ,PLTR,-2.0,6.0,active,Tidal Trust II Defiance Daily Target 2x Short PLTR ETF
+PTIR,PLTR,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long PLTR Daily ETF
+PLUL,PLUG,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long PLUG Daily ETF
+POEL,POET,2.0,2.0,active,Defiance Daily Target 2X Long POET ETF
+KATT,PURR,2.0,2.0,active,T-REX 2X Long PURR Daily Target ETF
+PUR,PURR,2.0,2.0,active,Tidal Trust II Defiance Daily Target 2X Long PURR ETF
+PYPG,PYPL,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long PYPL Daily ETF
+PYPU,PYPL,2.0,2.0,active,Direxion Daily PYPL Bull 2X ETF
+QBTX,QBTS,2.0,2.0,active,Tradr 2X Long QBTS Daily ETF
+QBTZ,QBTS,-2.0,6.0,active,Tidal Trust II Defiance Daily Target 2x Short QBTS ETF
+QUA,QBTS,2.0,2.0,active,Corgi QBTS 2x Daily ETF
+QCMD,QCOM,-1.0,2.0,active,Direxion Shares ETF Trust Direxion Daily QCOM Bear 1X ETF
+QCML,QCOM,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long QCOM Daily ETF
+QCMU,QCOM,2.0,2.0,active,Direxion Shares ETF Trust Direxion Daily QCOM Bull 2X ETF
+QNTU,QNT,2.0,2.0,active,Tradr 2X Long QNT Daily ETF
+QSU,QS,2.0,2.0,active,Defiance Daily Target 2X Long QS ETF
+QUBX,QUBT,2.0,2.0,active,Tradr 2X Long QUBT Daily ETF
+RBLU,RBLX,2.0,2.0,active,T-REX 2X Long RBLX Daily Target ETF
+RDDC,RDDT,2.0,2.0,active,Corgi RDDT 2x Daily ETF
+RDTL,RDDT,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long RDDT Daily ETF
+RDWU,RDW,2.0,2.0,active,T-REX 2X Long RDW Daily Target ETF
+RGTC,RGTI,2.0,2.0,active,Corgi RGTI 2x Daily ETF
+RGTU,RGTI,2.0,2.0,active,Tradr 2X Long RGTI Daily ETF
+RGTX,RGTI,2.0,2.0,active,Tidal Trust II Defiance Daily Target 2X Long RGTI ETF
+RGTZ,RGTI,-2.0,6.0,active,Tidal Trust II Defiance Daily Target 2x Short RGTI ETF
+RIOX,RIOT,2.0,2.0,active,Defiance Daily Target 2X Long RIOT ETF
+RIVC,RIVN,2.0,2.0,active,Corgi RIVN 2x Daily ETF
+RVNL,RIVN,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long RIVN Daily ETF
+RKLX,RKLB,2.0,2.0,active,Tidal Trust II Defiance Daily Target 2X Long RKLB ETF
+RKX,RKLB,2.0,2.0,active,Corgi RKLB 2x Daily ETF
+RMBC,RMBS,2.0,2.0,active,Corgi RMBS 2x Daily ETF
+RMBX,RMBS,2.0,2.0,active,Tradr 2X Long RMBS Daily ETF
+RTXG,RTX,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long RTX Daily ETF
+SHPU,SHOP,2.0,2.0,active,Direxion Shares ETF Trust Direxion Daily SHOP Bull 2X ETF
+SIMX,SIMO,2.0,2.0,active,Corgi SIMO 2x Daily ETF
+SITX,SITM,2.0,2.0,active,Tradr 2X Long SITM Daily ETF
+HYNX,SKHY,2.0,2.0,active,T-REX 2X Long SKHY Daily Target ETF
+SMCC,SMCI,2.0,2.0,active,Corgi SMCI 2x Daily ETF
+SMCL,SMCI,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long SMCI Daily ETF
+SMCX,SMCI,2.0,2.0,active,Tidal Trust II Defiance Daily Target 2X Long SMCI ETF
+SMCZ,SMCI,-2.0,6.0,active,Tidal Trust II Defiance Daily Target 2X Short SMCI ETF
+SMRX,SMR,2.0,2.0,active,Corgi SMR 2x Daily ETF
+SMU,SMR,2.0,2.0,active,Tradr 2X Long SMR Daily ETF
+SMUP,SMR,2.0,2.0,active,T-REX 2X Long SMR Daily Target ETF
+SMTG,SMTC,2.0,2.0,active,Leverage Shares 2X Long SMTC Daily ETF
+SNAG,SNAP,2.0,2.0,active,Themes ETF Trust Leverage Shares 2x Long SNAP Daily ETF
+SNDC,SNDK,2.0,2.0,active,Corgi SNDK 2x Daily ETF
+SNDG,SNDK,2.0,2.0,active,Leverage Shares 2X Long SNDK Daily ETF
+SNDQ,SNDK,-2.0,6.0,active,Tradr 2X Short SNDK Daily ETF
+SNDU,SNDK,2.0,2.0,active,T-REX 2X Long SNDK Daily Target ETF
+SNXX,SNDK,2.0,2.0,active,Tradr 2X Long SNDK Daily ETF
+SNOU,SNOW,2.0,2.0,active,T-REX 2X Long SNOW Daily Target ETF
+SOFA,SOFI,2.0,2.0,active,Direxion Shares ETF Trust Direxion Daily SOFI Bull 2X ETF
+SOFC,SOFI,2.0,2.0,active,Corgi SOFI 2x Daily ETF
+SOFX,SOFI,2.0,2.0,active,Tidal Trust II Defiance Daily Target 2X Long SOFI ETF
+SOUX,SOUN,2.0,2.0,active,Tidal Trust II Defiance Daily Target 2X Long SOUN ETF
+DSPC,SPCX,-1.0,2.0,active,Leverage Shares 1X Short SPCX Daily ETF
+SPAX,SPCX,2.0,2.0,active,T-REX 2X Long SPCX Daily Target ETF
+SPCH,SPCX,2.0,2.0,active,Leverage Shares 2X Long SPCX Daily ETF
+SPCQ,SPCX,-2.0,6.0,active,Defiance Daily Target 2X Short SPCX ETF
+SPCU,SPCX,2.0,2.0,active,Defiance Daily Target 2X Long SPCX ETF
+SSPC,SPCX,-2.0,6.0,active,Leverage Shares 2X Short SPCX Daily ETF
+SPOG,SPOT,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long SPOT Daily ETF
+STMX,STM,2.0,2.0,active,Leverage Shares 2X Long STM Daily ETF
+STLL,STRL,2.0,2.0,active,Leverage Shares 2X Long STRL Daily ETF
+STXL,STX,2.0,2.0,active,Defiance Daily Target 2x Long STX ETF
+STXU,STX,2.0,2.0,active,Leverage Shares 2X Long STX Daily ETF
+STXX,STX,2.0,2.0,active,Tradr 2X Long STX Daily ETF
+TDCL,TDC,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long TDC Daily ETF
+TELG,TEL,2.0,2.0,active,Leverage Shares 2X Long TEL Daily ETF
+TEMC,TEM,2.0,2.0,active,Corgi TEM 2x Daily ETF
+TEMT,TEM,2.0,2.0,active,Tradr 2X Long TEM Daily ETF
+TERC,TER,2.0,2.0,active,Corgi TER 2x Daily ETF
+TERG,TER,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long TER Daily ETF
+TPLX,TPL,2.0,2.0,active,Corgi TPL 2x Daily ETF
+TSEG,TSEM,2.0,2.0,active,Leverage Shares 2X Long TSEM Daily ETF
+TESC,TSLA,2.0,2.0,active,Corgi TSLA 2x Daily ETF
+TSDD,TSLA,-2.0,6.0,active,GraniteShares ETF Trust GraniteShares 2x Short TSLA Daily ETF
+TSL,TSLA,1.25,0.3125,active,GraniteShares ETF Trust GraniteShares 1.25x Long TSLA Daily ETF
+TSLG,TSLA,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long TSLA Daily ETF
+TSLI,TSLA,2.0,2.0,active,ProShares Ultra TSLA
+TSLL,TSLA,2.0,2.0,active,Direxion Shares ETF Trust Direxion Daily TSLA Bull 2X ETF
+TSLQ,TSLA,-2.0,6.0,active,Investment Managers Series Trust II Tradr 2X Short TSLA Daily ETF
+TSLR,TSLA,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long TSLA Daily ETF
+TSLS,TSLA,-1.0,2.0,active,Direxion Shares ETF Trust Direxion Daily TSLA Bear 1X ETF
+TSLT,TSLA,2.0,2.0,active,T-REX 2X Long Tesla Daily Target ETF
+TSLZ,TSLA,-2.0,6.0,active,T-Rex 2X Inverse Tesla Daily Target ETF
+TSMG,TSM,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long TSM Daily ETF
+TSMU,TSM,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long TSM Daily ETF
+TSMX,TSM,2.0,2.0,active,Direxion Shares ETF Trust Direxion Daily TSM Bull 2X ETF
+TSMZ,TSM,-1.0,2.0,active,Direxion Shares ETF Trust Direxion Daily TSM Bear 1X ETF
+TWSC,TSM,2.0,2.0,active,Corgi TSM 2x Daily ETF
+TTDU,TTD,2.0,2.0,active,T-REX 2X Long TTD Daily Target ETF
+TTMX,TTMI,2.0,2.0,active,Tradr 2X Long TTMI Daily ETF
+TXNU,TXN,2.0,2.0,active,Direxion Daily TXN Bull 2X ETF
+UNX,U,2.0,2.0,active,Tradr 2X Long U Daily ETF
+UBRL,UBER,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long UBER Daily ETF
+UCTX,UCTT,2.0,2.0,active,Corgi UCTT 2x Daily ETF
+UMAL,UMAC,2.0,2.0,active,Defiance Daily Target 2X Long UMAC ETF
+UMCU,UMC,2.0,2.0,active,Tradr 2X Long UMC Daily ETF
+UMCX,UMC,2.0,2.0,active,Corgi UMC 2x Daily ETF
+UN,UNH,2.0,2.0,active,Corgi UNH 2x Daily ETF
+UNHG,UNH,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long UNH Daily ETF
+UNHU,UNH,2.0,2.0,active,Direxion Daily UNH Bull 2X ETF
+UPSC,UPST,2.0,2.0,active,Corgi UPST 2x Daily ETF
+UPSX,UPST,2.0,2.0,active,Tradr 2X Long UPST Daily ETF
+USAX,USAR,2.0,2.0,active,Tradr 2X Long USAR Daily ETF
+USGG,USAR,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long USAR Daily ETF
+UUUC,UUUU,2.0,2.0,active,Corgi UUUU 2x Daily ETF
+UUUG,UUUU,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long UUUU Daily ETF
+VELL,VELO,2.0,2.0,active,Defiance Daily Target 2X Long VELO ETF
+VIAG,VIAV,2.0,2.0,active,Leverage Shares 2X Long VIAV Daily ETF
+VLOX,VLO,2.0,2.0,active,Tradr 2X Long VLO Daily ETF
+VRC,VRT,2.0,2.0,active,Corgi VRT 2x Daily ETF
+VRTL,VRT,2.0,2.0,active,GraniteShares ETF Trust GraniteShares 2x Long VRT Daily ETF
+VSTL,VST,2.0,2.0,active,Tidal Trust II Defiance Daily Target 2X Long VST ETF
+WDCC,WDC,2.0,2.0,active,Corgi WDC 2x Daily ETF
+WDCX,WDC,2.0,2.0,active,Tradr 2X Long WDC Daily ETF
+WULX,WULF,2.0,2.0,active,Tradr 2X Long WULF Daily ETF
+WYFL,WYFI,2.0,2.0,active,Defiance Daily Target 2X Long WYFI ETF
+XNDX,XNDU,2.0,2.0,active,Tradr 2X Long XNDU Daily ETF
+XOMX,XOM,2.0,2.0,active,Direxion Shares ETF Trust Direxion Daily XOM Bull 2X ETF
+XPEG,XPEV,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long XPEV Daily ETF
+XYZG,XYZ,2.0,2.0,active,Themes ETF Trust Leverage Shares 2X Long XYZ Daily ETF

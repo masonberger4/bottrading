@@ -1,0 +1,281 @@
+{
+ "prereg": "L1",
+ "label": "SCREEN ON FUNDS LISTED TODAY; fund size from dollar volume",
+ "window": "2022-08..2025-12",
+ "rows": [
+  {
+   "name": "Pressure events: WITH the move, 15:30 to the close, BEFORE costs",
+   "days": 849,
+   "years": 3.37,
+   "sharpe": 0.995,
+   "t": 1.83,
+   "t_nw": 1.55,
+   "usd_total": 53192,
+   "usd_year": 15788,
+   "dd": -23923,
+   "ann_ret_pct": 5.46,
+   "ann_vol_pct": 5.49,
+   "sharpe_first_half": 0.401,
+   "sharpe_second_half": 2.029,
+   "t_2x": ""
+  },
+  {
+   "name": "Pressure events: with the move, 15:30 to the close, after costs",
+   "days": 849,
+   "years": 3.37,
+   "sharpe": 0.347,
+   "t": 0.64,
+   "t_nw": 0.55,
+   "usd_total": 18571,
+   "usd_year": 5512,
+   "dd": -27623,
+   "ann_ret_pct": 1.9,
+   "ann_vol_pct": 5.47,
+   "sharpe_first_half": 0.03,
+   "sharpe_second_half": 0.856,
+   "t_2x": -0.56
+  },
+  {
+   "name": "Pressure events: AGAINST the move, close to next open, BEFORE costs",
+   "days": 849,
+   "years": 3.37,
+   "sharpe": -0.149,
+   "t": -0.27,
+   "t_nw": -0.32,
+   "usd_total": -7989,
+   "usd_year": -2371,
+   "dd": -45708,
+   "ann_ret_pct": -2.76,
+   "ann_vol_pct": 18.5,
+   "sharpe_first_half": -0.991,
+   "sharpe_second_half": 0.968,
+   "t_2x": ""
+  },
+  {
+   "name": "Pressure events: against the move, close to next open, after costs",
+   "days": 849,
+   "years": 3.37,
+   "sharpe": -0.286,
+   "t": -0.52,
+   "t_nw": -0.62,
+   "usd_total": -15281,
+   "usd_year": -4536,
+   "dd": -48067,
+   "ann_ret_pct": -5.29,
+   "ann_vol_pct": 18.51,
+   "sharpe_first_half": -1.077,
+   "sharpe_second_half": 0.737,
+   "t_2x": -0.77
+  },
+  {
+   "name": "Pressure events: with the move to the close, then against it to the next open, after costs (JUDGED)",
+   "days": 849,
+   "years": 3.37,
+   "sharpe": -0.168,
+   "t": -0.31,
+   "t_nw": -0.33,
+   "usd_total": -8986,
+   "usd_year": -2667,
+   "dd": -50279,
+   "ann_ret_pct": -3.39,
+   "ann_vol_pct": 20.17,
+   "sharpe_first_half": -0.97,
+   "sharpe_second_half": 0.915,
+   "t_2x": -0.86
+  },
+  {
+   "name": "Control (move of 3%+, pressure under half the line): with then against, BEFORE costs",
+   "days": 849,
+   "years": 3.37,
+   "sharpe": -0.777,
+   "t": -1.43,
+   "t_nw": -1.59,
+   "usd_total": -41581,
+   "usd_year": -12342,
+   "dd": -59420,
+   "ann_ret_pct": -15.02,
+   "ann_vol_pct": 19.32,
+   "sharpe_first_half": -0.432,
+   "sharpe_second_half": -1.464,
+   "t_2x": ""
+  },
+  {
+   "name": "Pressure events decided at 15:50 instead of 15:30: with then against, after costs",
+   "days": 849,
+   "years": 3.37,
+   "sharpe": -0.027,
+   "t": -0.05,
+   "t_nw": -0.06,
+   "usd_total": -1456,
+   "usd_year": -432,
+   "dd": -46664,
+   "ann_ret_pct": -0.52,
+   "ann_vol_pct": 19.17,
+   "sharpe_first_half": -0.829,
+   "sharpe_second_half": 1.007,
+   "t_2x": -0.63
+  },
+  {
+   "name": "Pressure of twice the line or more: with then against, after costs",
+   "days": 849,
+   "years": 3.37,
+   "sharpe": 0.043,
+   "t": 0.08,
+   "t_nw": 0.09,
+   "usd_total": 2277,
+   "usd_year": 676,
+   "dd": -38998,
+   "ann_ret_pct": 0.75,
+   "ann_vol_pct": 17.51,
+   "sharpe_first_half": -0.958,
+   "sharpe_second_half": 1.174,
+   "t_2x": -0.37
+  }
+ ],
+ "verdict": {
+  "checks": {
+   "a_t_at_least_2": false,
+   "b_both_halves_positive": false,
+   "c_positive_at_twice_costs": false,
+   "d_above_the_control_before_costs": true,
+   "e_positive_without_its_best_stock": false
+  },
+  "judged": "not confirmed",
+  "leads_not_passes": [],
+  "best_stock": "BMNR",
+  "split_date": "2025-03-12",
+  "per_event_gross_bp": {
+   "pressure": 3.3,
+   "control": -12.6
+  },
+  "counted_bar": "t -0.31 against 4.14"
+ },
+ "describe": {
+  "first_day": "2022-08-01",
+  "last_day": "2025-12-30",
+  "pressure": {
+   "events": 1393,
+   "days": 400,
+   "stocks": 32,
+   "m_gross": {
+    "mean_bp": 6.6,
+    "median_bp": 10.6,
+    "win_pct": 53.8,
+    "t_by_day": 1.77
+   },
+   "f_gross": {
+    "mean_bp": -3.3,
+    "median_bp": 21.2,
+    "win_pct": 54.2,
+    "t_by_day": -0.07
+   }
+  },
+  "control": {
+   "events": 2012,
+   "days": 682,
+   "stocks": 98,
+   "m_gross": {
+    "mean_bp": -0.1,
+    "median_bp": 0.9,
+    "win_pct": 50.5,
+    "t_by_day": 1.05
+   },
+   "f_gross": {
+    "mean_bp": -12.5,
+    "median_bp": -3.5,
+    "win_pct": 48.6,
+    "t_by_day": -2.38
+   }
+  },
+  "decided_15_50": {
+   "events": 1391,
+   "days": 399,
+   "stocks": 33,
+   "m_gross": {
+    "mean_bp": 7.1,
+    "median_bp": 9.1,
+    "win_pct": 57.2,
+    "t_by_day": 2.96
+   },
+   "f_gross": {
+    "mean_bp": -0.4,
+    "median_bp": 24.6,
+    "win_pct": 54.7,
+    "t_by_day": 0.09
+   }
+  },
+  "twice_the_line": {
+   "events": 961,
+   "days": 346,
+   "stocks": 28,
+   "m_gross": {
+    "mean_bp": 5.9,
+    "median_bp": 11.1,
+    "win_pct": 54.0,
+    "t_by_day": 1.25
+   },
+   "f_gross": {
+    "mean_bp": 2.9,
+    "median_bp": 29.4,
+    "win_pct": 55.3,
+    "t_by_day": -0.85
+   }
+  },
+  "events_by_year": {
+   "2022": 0,
+   "2023": 0,
+   "2024": 311,
+   "2025": 1082
+  },
+  "event_days_by_year": {
+   "2022": 0,
+   "2023": 0,
+   "2024": 154,
+   "2025": 246
+  },
+  "up_move_share": 0.527,
+  "median_move_pct": 5.02,
+  "median_pressure_pct_of_volume": 2.93,
+  "top_stocks_by_events": {
+   "MSTR": 254,
+   "COIN": 241,
+   "TSLA": 184,
+   "SMCI": 127,
+   "NVDA": 112,
+   "IONQ": 98,
+   "RGTI": 80,
+   "QBTS": 57,
+   "BMNR": 41,
+   "HIMS": 31,
+   "SMR": 26,
+   "PLTR": 20
+  },
+  "by_side_gross_bp": {
+   "after_up_moves": {
+    "with_move": -0.3,
+    "against_move": -40.8,
+    "events": 734
+   },
+   "after_down_moves": {
+    "with_move": 14.3,
+    "against_move": 38.4,
+    "events": 659
+   }
+  },
+  "up_move_share_note": "corrected by hand after the run (734 of 1,393 events; the printed 0.004 divided by all cells); no row changed"
+ },
+ "money": {
+  "book_for_1k_a_day": 78694,
+  "pct_a_year_on_the_book": -3.39,
+  "vol_pct_a_year": 20.17,
+  "usd_a_year_on_a_25k_book": -848,
+  "by_year_usd_1k_day": {
+   "2022": 0,
+   "2023": 0,
+   "2024": -3047,
+   "2025": -5940
+  }
+ },
+ "run_utc": "2026-12-04 01:28",
+ "spread_check": "not delivered (the Alpaca queue was full); the judged row is negative before costs as well, so it does not bear on the verdict"
+}
