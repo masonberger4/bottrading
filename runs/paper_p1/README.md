@@ -44,7 +44,7 @@ reused; the futures bars are free Yahoo 1-minute bars through `runs/paper_h0080/
 
 | output in `/mnt/project-files/mentorship/paper_p1/` | what |
 |---|---|
-| `daily.csv` | one row a day, only grows: each sleeve's return, P, $ at $1k risk a day at registered costs, at micro costs, and at real costs (`usd_real`, the headline) |
+| `daily.csv` | one row a day, only grows: each sleeve's return, P, $ at $1k risk a day at registered costs, at micro costs, at real costs (`usd_real`), at Schwab's costs on micros and E-minis, and in the ETF form (`usd_schwab_etf`) |
 | `s4_daily.csv` | month-end Treasuries, one row a day, only grows: return, held or not, $ at its own $1k risk a day |
 | `report.md` | totals against the backtest expectation, drawdown, fills a day, the last 10 days |
 | `s1_decisions.csv` | every half-hour decision: price, upper and lower band, VWAP, position before and after, fill |
@@ -119,6 +119,29 @@ addendum `runs/profit/audit_2026-12-04/a5_schwab.py`), before the first counted 
   flat $2.25 on a micro is ten times the cost per dollar traded. The audit's backtest of the intraday sleeve at
   these costs: Sharpe 0.41 on E-minis over 12 years (0.94 in 2019-22), -1.68 on micros.
 - The $13.50 column (`usd_real`) stays as "micros at a broker that prices them by size", and the registered one too.
+
+**The ETF form** (coordinator, 2026-12-04 02:04 UTC; round 3 map, cost fixes A and B; audit addendum
+`runs/profit/audit_2026-12-04/a6_etf.py`), before the first counted row. The cost model was pushed before any return
+at these costs was read.
+- `s1_schwab_etf`: every intraday trade booked as if made in SPY (for ES), QQQ (NQ) and DIA (YM) at Schwab. No
+  commission; half the quoted spread a side (one cent wide on SPY and QQQ, two on DIA, on a share price of the
+  futures price / 10, / 41, / 100); 0.22 bp a round trip for the fees on the sale (the SEC's $20.60 per million since
+  2026-04-04, plus FINRA's). Each market at most 3.33 times (a 30% intraday margin requirement; the rule's own cap
+  is 4). Nothing is financed: every position ends at 16:00. At the prices of 2026-12-03 that is about 0.35 bp a round
+  trip on SPY, 0.37 on QQQ and 0.61 on DIA, against 0.53 / 0.22 / 0.48 for an E-mini at Schwab and 1.75 / 1.04 /
+  2.24 for micros: about what an E-mini costs, with no minimum size, and a third to a fifth of the micros.
+- `s2_unlev`, `s2_unlev_lev`: the ETF trend sleeve with nothing borrowed, the registered weights scaled to at most
+  1 times gross (about a quarter of the registered size), nothing earned on short proceeds.
+- `usd_schwab_etf` = those two at equal risk. It is the first column of the report: the form any account can hold
+  at Schwab without futures and without Schwab's margin loan (11.825% a year under $25,000).
+- Why now: the $25,000 day-trading minimum ended on 2026-06-04 (FINRA Regulatory Notice 26-10); Schwab stopped
+  counting day trades on 2026-06-08 and gives intraday buying power to margin accounts with $2,000 or more.
+- Backtest on the years already seen (audit part 6): the intraday sleeve at ETF costs Sharpe 0.67 over 12 years
+  (t 2.3; -0.01 in 2010-13, 0.86 in 2014-18, 1.02 in 2019-22), 0.17 at twice the cost; unlevered ETF trend 0.30;
+  the pair 1.13 on the choosing years and 0.70 on 2014-18. In one account with nothing borrowed the pair earned 3
+  to 8% a year over bills at 5 to 7% volatility, because the unlevered trend sleeve is small.
+- What it is not: the rule run on the ETFs' own bars. It is the futures' signal and fills priced at ETF costs. The
+  ETFs' own volume-weighted price and opening auction can differ, and Schwab's intraday requirement per ETF was not read.
 
 **Limits.**
 - This is a simulation on new bars, not an execution test. It assumes the fill at the next minute's open, as the

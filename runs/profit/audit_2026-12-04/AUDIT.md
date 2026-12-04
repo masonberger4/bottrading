@@ -138,3 +138,69 @@ $5). Schwab charges the same $2.25 on a micro, which is a tenth of the size.
   times that. So a small account cannot hold E-minis for S1, and at Schwab its only other choice, micros, loses.
   A broker that prices micros by size (about $0.25 to $0.60 a micro) is the audit's "micros" row: 0.17 on 12 years,
   0.83 on 2019-22.
+
+
+## Addendum 2, 2026-12-04 02:30 UTC: S1 in the ETFs, S2 without Schwab's loan (coordinator; round 3 map, fixes A and B)
+`a6_etf.py`, `a6_result.json`. Description only, on the years already seen (2010-09..2022) and the futures bars
+above: S1's own signal and fills, priced as if traded in SPY / QQQ / DIA at Schwab. No ETF minute file was read and
+nothing dated 2023 or later. The cost model was pushed before the run (first commit of this addendum's pull request).
+
+ETF costs at Schwab: no commission; half the quoted spread a side; the SEC's fee on each sale ($20.60 per million
+since 2026-04-04, booked as 0.22 bp a round trip); nothing financed because the book is flat at 16:00.
+
+| S1 Sharpe | round trip bp, ES / NQ / YM, 2010-13 then 2019-22 | 2010-13 | 2014-18 | 2019-22 | 12 years (t) | $ a year at $1k daily risk |
+|---|---|---|---|---|---|---|
+| backtest, futures at $5 a side | 1.5 / 1.9 / 1.6, then 0.5 / 0.4 / 0.7 | -0.12 | 0.83 | 1.05 | 0.64 (2.2) | 10,141 |
+| Schwab E-mini all in | 2.9 / 2.4 / 1.9, then 1.1 / 0.5 / 0.8 | -0.46 | 0.60 | 0.94 | 0.41 (1.4) | 6,580 |
+| Schwab micros all in | 9.6 / 11.1 / 9.0, then 3.5 / 2.5 / 3.8 | -3.70 | -1.54 | -0.07 | -1.68 | -26,721 |
+| ETF, 0.1 bp a side (the map's low figure) | 0.2 | 0.54 | 1.21 | 1.19 | 1.02 (3.6) | 16,258 |
+| ETF, 0.3 bp a side (the map's high figure) | 0.6 | 0.35 | 1.01 | 1.04 | 0.84 (2.9) | 13,376 |
+| ETF, one cent wide, no fee | 0.7 / 1.6 / 0.8, then 0.3 / 0.4 / 0.3 | 0.18 | 1.02 | 1.14 | 0.83 (2.9) | 13,180 |
+| **ETF all in** (a cent on SPY and QQQ, two on DIA, SEC fee) | 1.0 / 1.8 / 1.8, then 0.5 / 0.6 / 0.9 | -0.06 | 0.83 | 1.01 | 0.64 (2.2) | 10,192 |
+| ETF all in, each market capped at 3.33 (the paper's column) | the same | -0.01 | 0.86 | 1.02 | 0.67 (2.3) | 10,684 |
+| ETF all in, twice the cost | 1.9 / 3.6 / 3.6, then 1.0 / 1.1 / 1.8 | -0.75 | 0.34 | 0.75 | 0.17 (0.6) | 2,705 |
+
+- **The ETF form gives back the registered figure, 0.64 to 0.67, for any account size.** It does not beat it: a
+  cent of spread plus the SEC fee is about what $5 a side was on a full-size future. The map's 0.1 to 0.3 bp a side
+  is today's spread alone; with the sale fee, and with the lower share prices of 2010-13 (a cent on a $60 QQQ is
+  1.6 bp), the honest row is the "all in" one.
+- At the prices of 2026-12-03 a round trip costs 0.35 bp in SPY, 0.37 in QQQ and 0.61 in DIA, against 0.53 / 0.22
+  / 0.48 for an E-mini at Schwab and 1.75 / 1.04 / 2.24 for micros. So today the ETFs cost about what E-minis do,
+  with no minimum size, and a third to a fifth of what Schwab's micros do.
+- The leverage cap hardly matters: 0.64 at 4, 0.67 at 3.33, 0.75 at 2 and at 1 (the return on the account falls
+  from 8.2% a year to 7.3% and 4.4%).
+- There is still no room for extra cost: 0.17 at twice the cost, and 2010-13 is flat to negative in every honest
+  row. The audit's fill finding stands (a third of the edge is in the first minute after the decision).
+- Size: S1 alone swings $1,000 a day in a $136k account, so a $10k account swings about $75 a day and the row's
+  8% a year is about $800. Whole shares are no obstacle (SPY, QQQ and DIA trade at a few hundred dollars).
+
+| S2 Sharpe | 2010-13 | 2014-18 | 2019-22 | 12 years | % a year on the account | volatility % |
+|---|---|---|---|---|---|---|
+| registered, about 4 times gross at the bill rate | 0.70 | 0.06 | 0.72 | 0.46 | 7.7 | 16.9 |
+| 2 times gross at the bill rate (what futures cost to carry) | 0.61 | 0.06 | 0.48 | 0.37 | 3.4 | 9.2 |
+| 2 times gross, bills + 1.5% (the paper's real-cost book) | 0.53 | -0.08 | 0.33 | 0.25 | 2.3 | 9.2 |
+| 2 times gross, Schwab's loan (bills + 7.6%, 11.825% today) | 0.22 | -0.28 | 0.20 | 0.05 | 0.4 | 9.2 |
+| **unlevered**, at most 1 times gross, nothing borrowed | 0.60 | -0.03 | 0.36 | 0.30 | 1.4 | 4.6 |
+
+- Schwab's loan takes all of S2's return. Unlevered it keeps a Sharpe of 0.30 but earns 1.4% a year over bills.
+  Carrying the levered part in futures would give 0.37, in whole contracts a small account cannot hold.
+
+| P (half each at equal risk) | choosing years Sharpe (t) | 2014-18 Sharpe (t) | $ a year, choosing / 2014-18 |
+|---|---|---|---|
+| registered | 1.24 (3.2) | 0.69 (1.5) | 19,724 / 11,020 |
+| Schwab E-minis + S2 2x, bills + 1.5% | 0.91 (2.3) | 0.44 (1.0) | 14,389 / 7,009 |
+| Schwab micros + S2 2x, bills + 1.5% | -0.49 | -1.18 | -7,820 / -18,705 |
+| S1 in ETFs (cap 3.33) + S2 2x, bills + 1.5% | 1.09 (2.8) | 0.66 (1.5) | 17,292 / 10,454 |
+| **S1 in ETFs (cap 3.33) + S2 unlevered** (the paper's `usd_schwab_etf`) | 1.13 (2.9) | 0.70 (1.6) | 17,945 / 11,097 |
+
+- In ONE account with nothing borrowed, the unlevered trend sleeve is small, so equal risk means S1 at about a
+  third of its full size: 3.4% a year over bills at 6.3% volatility in 2010-13, 2.8% at 4.9% in 2014-18, 8.3% at
+  7.4% in 2019-22. A daily swing of $1,000 then needs a $215k to $320k account; a $25k account swings about $100.
+- These rows are on years already seen and S1's paper ends in April 2024, so they are an expectation, not a test.
+  2023-26 is unread.
+
+Sources: [SEC fee rate advisory 2026-2](https://www.sec.gov/rules-regulations/fee-rate-advisories/2026-2),
+[FINRA Regulatory Notice 26-10](https://www.finra.org/rules-guidance/notices/26-10),
+[Schwab: changes to day trading rules](https://www.schwab.com/learn/story/schwab-changes-rules-around-day-trading),
+[Schwab margin rates](https://www.schwab.com/margin/rates). The SEC fee of 2010-22 ($5.10 to $23.10 per million) is
+from memory. Schwab's intraday margin requirement per ETF was not read.

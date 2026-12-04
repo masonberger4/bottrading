@@ -94,6 +94,8 @@ RISK_USD = 1000.0
 EXPECT = {"sealed 2014-18 (Sharpe 0.69)": 0.69, "choosing years (Sharpe 1.24)": 1.24}
 # the audit's figures for P on micros with margin interest (its S2 was not capped at 2 times gross)
 EXPECT_REAL = {"2014-18 at real costs (Sharpe 0.15)": 0.15, "choosing years at real costs (Sharpe 0.77)": 0.77}
+# a6_etf.py: P with S1 at ETF costs (each market capped at 3.33) and S2 unlevered, on the years already seen
+EXPECT_ETF = {"2014-18, ETF form (Sharpe 0.70)": 0.70, "choosing years, ETF form (Sharpe 1.13)": 1.13}
 S2_GROSS_CAP = 2.0                                                   # audit: a Reg T account allows 2 times gross
 MARGIN_SPREAD_YR = 0.015                                             # audit: bills + 1.5% a year on borrowed money
 BACKTEST_FILLS = 1.76                                                # S1 fills a market-day, registered run
@@ -493,7 +495,7 @@ def report(led: pd.DataFrame, now: pd.Timestamp) -> str:
         out.append(f"No counted day yet ({len(led)} day(s) logged without both sleeves).")
         return "\n".join(out) + "\n"
     cum, cum3 = x["usd"].sum(), x["usd_real"].sum()
-    cols = [("usd_schwab_micro", "SCHWAB, MICROS (a small account)"), ("usd_schwab_emini", "SCHWAB, E-MINIS (needs whole contracts)"),
+    cols = [("usd_schwab_etf", "SCHWAB, ETFs (any account, nothing borrowed)"), ("usd_schwab_micro", "SCHWAB, MICROS (a small account)"), ("usd_schwab_emini", "SCHWAB, E-MINIS (needs whole contracts)"),
             ("usd_real", "micros at a broker that prices them by size"), ("usd", "registered ($5 a side, no margin interest)")]
     eqs = {c: x[c].cumsum() for c, _ in cols}
     dds = {c: float((q - q.cummax().clip(lower=0)).min()) for c, q in eqs.items()}
@@ -505,20 +507,27 @@ def report(led: pd.DataFrame, now: pd.Timestamp) -> str:
             "$6.15 ($2.25 commission + $1.40 fees + half the spread, $6.25 on ES and $2.50 on NQ / YM); micros ES $32.45, NQ "
             "and YM $28.70 (ten micros: $22.50 commission + $3.70 fees + the same half spread). At $1k of daily risk the "
             "rule wants about half an E-mini, so a small account can only use micros, and whole E-minis need roughly "
-            "$250k or more. Every column but the registered one holds the ETF sleeve at most 2 times gross with margin "
+            "$250k or more. The micro and E-mini columns hold the ETF trend sleeve at most 2 times gross with margin "
             "interest (bills + 1.5% on borrowed money, nothing earned on short proceeds).", "",
+            "**The ETF column** books the same intraday trades as if made in SPY, QQQ and DIA at Schwab: no commission, half "
+            "the quoted spread a side (one cent wide on SPY and QQQ, two on DIA) and 0.22 bp a round trip for the fees on "
+            f"the sale, each market at most {ETF_MAX_LEV} times, nothing held overnight. Its ETF trend sleeve is unlevered "
+            "(at most 1 times gross, nothing borrowed; Schwab's loan costs 11.825% a year under $25,000). It is the "
+            "futures' signal priced at ETF costs; the ETFs' own bars are not read.", "",
             "| | " + " | ".join(name for _, name in cols) + " |", "|---|" + "---|" * len(cols),
             "| total | " + " | ".join(f"${x[c].sum():,.0f}" for c, _ in cols) + " |",
             "| last day | " + " | ".join(f"${x[c].iloc[-1]:,.0f}" for c, _ in cols) + " |",
             "| worst drawdown | " + " | ".join(f"${dds[c]:,.0f}" for c, _ in cols) + " |", "",
             "The audit's backtest of the intraday sleeve alone at Schwab's costs, 12 years: Sharpe 0.41 on E-minis (0.94 in "
-            "2019-22) and -1.68 on micros (-0.07 in 2019-22), against 0.64 registered. Expect the micro column to lose.", "",
+            "2019-22) and -1.68 on micros (-0.07 in 2019-22), against 0.64 registered. Expect the micro column to lose. "
+            "At ETF costs: 0.67 (1.02 in 2019-22, -0.01 in 2010-13 when a cent was a larger share of the price), about 0.17 at twice the cost.", "",
             "| expectation | expected so far | paper minus expected | in standard errors |", "|---|---|---|---|"]
-    for exp_set, tot in ((EXPECT_REAL, cum3), (EXPECT, cum)):
+    for exp_set, tot in ((EXPECT_ETF, x["usd_schwab_etf"].sum()), (EXPECT_REAL, cum3), (EXPECT, cum)):
         for name, sh in exp_set.items():
             exp = sh / np.sqrt(252) * RISK_USD * n
             out.append(f"| {name} | ${exp:,.0f} | ${tot - exp:,.0f} | {(tot - exp) / (RISK_USD * np.sqrt(n)):+.2f} |")
-    out += ["", "The real-cost rows measure the third column (micros priced by size) against the audit's figures (ETF sleeve not capped); "
+    out += ["", "The ETF-form rows measure the first column against its own backtest on the years already seen (audit part 6). "
+            "The real-cost rows measure the fourth column (micros priced by size) against the audit's figures (ETF sleeve not capped); "
             "the last two rows are the registered P against the registered backtests."]
     sd = x["usd_schwab_emini"].std(ddof=1) if n > 1 else np.nan
     out += ["", f"Day-to-day swing so far (Schwab, E-minis): ${sd:,.0f} a day against $1,000 planned"
@@ -531,14 +540,16 @@ def report(led: pd.DataFrame, now: pd.Timestamp) -> str:
             f"{int(3 * n - x['s1_markets'].sum())} market-day(s) skipped for missing bars, "
             f"{int(x['s1_short_days'].sum())} traded with 370 to 379 minutes (a halt or a small hole; outside the registered test).",
             f"ETF trend: {int(x['s2_etfs'].iloc[-1])} ETFs held, gross leverage {x['s2_lev'].iloc[-1]:.2f} as registered and "
-            f"{x['s2_real_lev'].iloc[-1]:.2f} in the real-cost book; margin interest so far {x['s2_fin'].sum() * 1e4:.1f} bp of the book.", ""]
+            f"{x['s2_real_lev'].iloc[-1]:.2f} in the real-cost book; margin interest so far {x['s2_fin'].sum() * 1e4:.1f} bp of the book; "
+            f"{x['s2_unlev_lev'].iloc[-1]:.2f} in the unlevered book.", ""]
     if len(led) > n:
         out.append(f"{len(led) - n} logged day(s) had only one sleeve (a half day or missing bars) and are not counted.\n")
-    out += ["## Last 10 days", "", "| date | intraday, Schwab micros | intraday, Schwab E-minis | ETF trend (real) | P $ Schwab micros | P $ Schwab E-minis | P $ registered | total $ Schwab micros |", "|---|---|---|---|---|---|---|---|"]
-    t = x.assign(cum=eq3).tail(10)
+    out += ["## Last 10 days", "", "| date | intraday, ETFs | intraday, Schwab micros | intraday, Schwab E-minis | ETF trend (unlevered) | ETF trend (real) | P $ ETFs | P $ Schwab micros | P $ Schwab E-minis | P $ registered | total $ ETFs | total $ Schwab micros |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    t = x.assign(cum=eq3, cum_etf=eqs["usd_schwab_etf"]).tail(10)
     for _, r in t.iterrows():
-        out.append(f"| {r['date'].date()} | {r['s1_schwab_micro'] * 100:+.2f}% | {r['s1_schwab_emini'] * 100:+.2f}% | {r['s2_real'] * 100:+.2f}% | "
-                   f"{r['usd_schwab_micro']:,.0f} | {r['usd_schwab_emini']:,.0f} | {r['usd']:,.0f} | {r['cum']:,.0f} |")
+        out.append(f"| {r['date'].date()} | {r['s1_schwab_etf'] * 100:+.2f}% | {r['s1_schwab_micro'] * 100:+.2f}% | {r['s1_schwab_emini'] * 100:+.2f}% | "
+                   f"{r['s2_unlev'] * 100:+.3f}% | {r['s2_real'] * 100:+.2f}% | {r['usd_schwab_etf']:,.0f} | "
+                   f"{r['usd_schwab_micro']:,.0f} | {r['usd_schwab_emini']:,.0f} | {r['usd']:,.0f} | {r['cum_etf']:,.0f} | {r['cum']:,.0f} |")
     out += ["", "A day's $ is noise: at the registered Sharpe 0.69 the expected day is +$43 against a $1,000 swing, and at the "
             "audit's real-cost Sharpe 0.15 it is +$9. The forward days alone need about 8 years to reach t 2 even at 0.69. What this test can show sooner: the code misbehaving, the fills a day "
             "drifting from the backtest, or the pair failing badly (more than 2 standard errors below expected)."]

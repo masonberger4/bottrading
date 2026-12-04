@@ -23,6 +23,7 @@ Schwab's own figure per ETF was not read). Rows at caps 4, 3.33, 2 and 1 show ho
 """
 import json
 import sys
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -37,6 +38,7 @@ import daily_data as DD  # noqa: E402
 import s2_tsmom as S2  # noqa: E402
 import paper_p1 as PP  # noqa: E402
 
+warnings.simplefilter("ignore")
 END = pd.Timestamp("2023-01-01")
 PER = {"2010-13": ("2010-09-23", "2014-01-01"), "2014-18": ("2014-01-01", "2019-01-01"), "2019-22": ("2019-01-24", "2023-01-01")}
 SHARES = PP.ETF_SHARES                                     # futures price / this = the ETF's share price
@@ -82,7 +84,7 @@ def main() -> None:
         out["S1 Sharpe"][name] = line(pd.concat({s: per[s]["net"] for s in FH.SYMS}, axis=1).mean(axis=1))
         d = {}
         for p, (a, z) in PER.items():
-            d[p] = [round(float(np.median(cb[s][(pd.DatetimeIndex(mats[s]["days"]) >= a) & (pd.DatetimeIndex(mats[s]["days"]) < z)])), 2)
+            d[p] = [round(float(np.nanmedian(cb[s][(pd.DatetimeIndex(mats[s]["days"]) >= a) & (pd.DatetimeIndex(mats[s]["days"]) < z)])), 2)
                     for s in FH.SYMS]
         out["round trip bp, median by period (ES / NQ / YM)"][name] = d
 
@@ -94,11 +96,14 @@ def main() -> None:
         caps[f"cap {cap:g}"] = line(x)
         lev = pd.concat({s: np.minimum(runs[key][s]["lev"], cap) for s in FH.SYMS}, axis=1)
         caps[f"cap {cap:g}"]["mean leverage a market"] = round(float(three(lev.mean(axis=1)).mean()), 2)
-        caps[f"cap {cap:g}"]["share of market-days at the cap"] = round(float((three(lev.stack()) >= cap - 1e-9).mean()), 3)
+        inw = pd.concat([lev[(lev.index >= a) & (lev.index < z)] for a, z in PER.values()])
+        caps[f"cap {cap:g}"]["share of market-days at the cap"] = round(float((inw.stack() >= cap - 1e-9).mean()), 3)
     out["S1 in ETFs all in, by leverage cap"] = caps
-    s1_etf = pd.concat({s: runs[key][s]["net"] for s in FH.SYMS}, axis=1).mean(axis=1)
+    # the paper's column: all in, each market capped at PP.ETF_MAX_LEV
+    s1_etf = pd.concat({s: runs[key][s]["net"] * np.minimum(runs[key][s]["lev"], PP.ETF_MAX_LEV) / runs[key][s]["lev"]
+                        for s in FH.SYMS}, axis=1).mean(axis=1)
     eq = 1000.0 / win(s1_etf, *PER["2019-22"]).std()
-    out["account whose S1 daily swing is $1,000 (2019-22)"] = round(float(eq))
+    out["account whose S1 daily swing is $1,000 (ETF form, 2019-22)"] = round(float(eq))
 
     # S2 without Schwab's loan
     cash = S2._cash_all()
@@ -120,7 +125,8 @@ def main() -> None:
     # P = half each at equal risk, on the registered window and on 2014-18 (as a4_hand_and_p.py does)
     s1s = {n: pd.concat({s: runs[k][s]["net"] for s in FH.SYMS}, axis=1).mean(axis=1) for n, k in
            (("S1 $5 a side", "backtest: futures at $5 a side"), ("S1 Schwab E-minis", "Schwab E-mini all in"),
-            ("S1 Schwab micros", "Schwab micros all in"), ("S1 in ETFs all in", key))}
+            ("S1 Schwab micros", "Schwab micros all in"))}
+    s1s["S1 in ETFs all in, cap 3.33"] = s1_etf
     s2s = {"S2 registered": forms["registered: about 4 times gross, financed at the bill rate"],
            "S2 2x, bills + 1.5%": forms["2 times gross, bills + 1.5% on the loan (the paper's present real-cost book)"],
            "S2 unlevered": forms["UNLEVERED: at most 1 times gross, nothing borrowed"]}
@@ -139,6 +145,21 @@ def main() -> None:
             res[f"{n1} + {n2}"] = {"choosing years Sharpe": st["sharpe"], "t": st["t"], "$ a year": st["usd_year"],
                                    "2014-18 Sharpe": sl["sharpe"], "t ": sl["t"], "$ a year ": sl["usd_year"]}
     out["P by assumption"] = res
+
+    # one account, nothing borrowed overnight: S2 unlevered as it is, S1 in ETFs scaled down to S2's risk (the ratio
+    # of the two previous-126-day standard deviations, as P does), in % of the account
+    b = s2s["S2 unlevered"]
+    both = pd.concat([s1_etf, b], axis=1, keys=["s1", "s2"]).dropna()
+    acct = {}
+    for p, (a, z) in PER.items():
+        seg = both[(both.index >= a) & (both.index < z)]
+        sd = seg.shift(1).rolling(PF.WIN, min_periods=PF.WIN_MIN).std()
+        r = (seg["s2"] + seg["s1"] * sd["s2"] / sd["s1"]).dropna()
+        st = PF.stats(r)
+        acct[p] = {"Sharpe": st["sharpe"], "% a year over bills": st["ann_ret_pct"], "volatility % a year": st["ann_vol_pct"],
+                   "S1 scale (share of its full size), mean": round(float((sd["s2"] / sd["s1"]).mean()), 2),
+                   "account whose daily swing is $1,000": round(float(1000.0 / r.std()))}
+    out["one account, nothing borrowed: S2 unlevered + S1 in ETFs at the same risk"] = acct
     (HERE / "a6_result.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 
