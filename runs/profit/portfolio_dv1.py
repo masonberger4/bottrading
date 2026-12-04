@@ -69,7 +69,7 @@ def load(dry: bool) -> tuple[dict, pd.DataFrame]:
         rng = np.random.default_rng(7)
         for k in ("R", "RN", "RD"):
             pn[k] = np.where(np.isfinite(pn[k]), rng.normal(0, 0.015, pn[k].shape), np.nan)
-    ev = DV.events(DVD.load_calendar(), pn)
+    ev = DV.events(DVD.load_events_source(), pn)
     return pn, ev
 
 
@@ -146,7 +146,7 @@ def main(dry: bool = False) -> None:
                  raw_basket_mean_bp_a_basket_day=round(float(b[3]["raw"][on].mean() * 1e4), 2))
     evy = ev.assign(year=pn["days"][ev["d0_i"].to_numpy()].year)
     info = dict(trading_days=len(pn["days"]), symbols=len(pn["syms"]), events_with_bar=len(ev), event_symbols=int(ev["sym"].nunique()),
-                events_by_pay_year=evy.groupby("year").size().to_dict(), **ev.attrs,
+                events_by_pay_year=evy.groupby("year").size().to_dict(), events_from_second_source=int(ev["adj"].sum()), **ev.attrs,
                 median_control_names=float(np.median(b["ctl_n"][b["ctl_n"] > 0])) if (b["ctl_n"] > 0).any() else 0,
                 pay_on_1st_or_15th=round(float(ev["pay_date"].dt.day.isin([1, 15]).mean()), 3))
     cols = ["id", "events", "basket_days", "median_basket", "mean_bp", "mean_bp_basket_day", "event_mean_bp", "sharpe", "t", "t_nw", "t_2x", "pos_share"]

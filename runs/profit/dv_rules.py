@@ -54,16 +54,19 @@ def panel(daily: pd.DataFrame, min_symbols: int = MIN_SYMBOLS_DAY) -> dict:
     with np.errstate(invalid="ignore"):
         elig = (p >= PRICE_FLOOR) & (med >= DV_FLOOR)
         liquid = (p >= PRICE_FLOOR) & (med >= DV_LIQUID)
-    return dict(days=days, syms=syms, col={s: k for k, s in enumerate(syms)}, R=r, RN=rn, RD=rd, P=p, ELIG=elig, LIQ=liquid)
+    return dict(days=days, syms=syms, col={s: k for k, s in enumerate(syms)}, R=r, RN=rn, RD=rd, P=p, C=c, ELIG=elig, LIQ=liquid)
 
 
 def events(cal: pd.DataFrame, pn: dict) -> pd.DataFrame:
     """One row per (symbol, ex-date) of universe S with its trading-day indexes. No price is read here."""
     c = cal[cal["name"].map(is_common)].copy()
+    if "adj" not in c:
+        c["adj"] = False                      # True: the amount is split-adjusted to today (second source)
     c["symbol"] = c["symbol"].str.replace("/", ".", regex=False).str.replace("^", ".", regex=False)
     c = c[(c["amount"] > 0) & c["ex_date"].notna() & c["pay_date"].notna() & (c["pay_date"] > c["ex_date"])]
     c = (c.groupby(["symbol", "ex_date"], as_index=False)
-          .agg(amount=("amount", "sum"), pay_date=("pay_date", "min"), announce_date=("announce_date", "min")))
+          .agg(amount=("amount", "sum"), pay_date=("pay_date", "min"), announce_date=("announce_date", "min"),
+               adj=("adj", "max")))
     c["has_bar"] = c["symbol"].isin(pn["col"])
     e = c[c["has_bar"]].copy()
     days = pn["days"]
@@ -113,8 +116,9 @@ def basket(pn: dict, ev: pd.DataFrame, ctl: dict, r0: np.ndarray, r1: np.ndarray
     ok = (s >= 0) & (r1 < nd) & (r0 >= 1)
     sc = np.clip(s, 0, nd - 1)
     ok &= (pn["LIQ"] if liquid else pn["ELIG"])[sc, sym]
-    with np.errstate(divide="ignore", invalid="ignore"):
-        y = ev["amount"].to_numpy(float) / pn["P"][sc, sym]
+    adj = ev["adj"].to_numpy(bool)
+    with np.errstate(divide="ignore", invalid="ignore"):                 # an adjusted amount over the adjusted close
+        y = ev["amount"].to_numpy(float) / np.where(adj, pn["C"][sc, sym], pn["P"][sc, sym])
     ok &= np.isfinite(y) & (y >= ylo) & (y < yhi) & (y <= Y_MAX)
     if need_announce:
         ann = ev["announce_date"].to_numpy("datetime64[ns]")
@@ -129,7 +133,7 @@ def basket(pn: dict, ev: pd.DataFrame, ctl: dict, r0: np.ndarray, r1: np.ndarray
         if not np.isfinite(x).all():
             continue
         if add_div:
-            x[0] += ev["amount"].iloc[i] / pn["P"][a - 1, sym[i]]
+            x[0] += ev["amount"].iloc[i] / (pn["C"] if adj[i] else pn["P"])[a - 1, sym[i]]
             if not np.isfinite(x[0]):
                 continue
         x[0] -= side

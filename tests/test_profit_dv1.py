@@ -120,3 +120,16 @@ def test_ex_day_row_adds_the_dividend():
     ex = ev["ex_i"].to_numpy()
     b = DV.basket(pn, ev, ctl, ex, ex, need_announce=True, add_div=True)
     assert abs(b["event_mean"] - 0.01) < 1e-6
+
+
+def test_adjusted_amounts_use_the_adjusted_close():
+    daily, cal = make()
+    daily["close"] = daily["close"] * 4.0                       # a later 4-for-1 split: raw prices were 4x
+    daily["open"] = daily["open"] * 4.0
+    pn = DV.panel(daily, min_symbols=10)
+    ev = DV.events(cal.assign(adj=True), pn)                    # 0.30 over the adjusted 30: still 1%, HIGH
+    ctl = DV.controls(pn, ev)
+    d0 = ev["d0_i"].to_numpy()
+    assert DV.basket(pn, ev, ctl, d0, d0)["events"] == len(ev)
+    ev2 = DV.events(cal, pn)                                    # as-paid 0.30 over the raw 120: 0.25%, not HIGH
+    assert DV.basket(pn, ev2, DV.controls(pn, ev2), ev2["d0_i"].to_numpy(), ev2["d0_i"].to_numpy())["events"] == 0

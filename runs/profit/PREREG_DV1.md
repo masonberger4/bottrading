@@ -160,3 +160,12 @@ What the download showed (counts only; still no price change, return, mean, sign
   on the same day, which survival does not obviously push one way; it is labelled on every row.
 - The power line is redone from the event and basket-day counts of the dry run (random returns), printed in
   results/dv1_power.txt before the real run. The pass rule is unchanged.
+
+## Addendum 2 (2026-12-04, after the second download, before any return was computed)
+Dates and amounts only were compared (no price change, return, mean, sign or t):
+- Second source: 27,216 rows on 1,300 of the 2,518 symbols asked. Cross-check on the 351 symbols both sources
+  have: 6,886 events match on the ex-date and 99.8% of them have the same pay date, so the second source IS used.
+- 16% of the matched amounts differ, by split ratios (AAPL 2016: $0.57 in the calendar, $0.1425 in the second
+  source): the second source's amounts are split-adjusted to today. For its events the yield is therefore the
+  amount over the SPLIT-ADJUSTED close on s (the same ratio as the amount as paid over the raw close); calendar
+  events keep the raw close. Nothing else changes.

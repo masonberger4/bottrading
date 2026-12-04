@@ -148,13 +148,14 @@ def digrin(part: str = "all"):
 
 def load_events_source(use_digrin: bool = True) -> pd.DataFrame:
     """Calendar rows plus digrin rows (name from the screener); the calendar wins on the same symbol and ex-date."""
-    cal = load_calendar()[["symbol", "name", "ex_date", "pay_date", "announce_date", "amount"]]
+    cal = load_calendar()[["symbol", "name", "ex_date", "pay_date", "announce_date", "amount"]].assign(adj=False)
     if not use_digrin:
         return cal
     names = pd.read_csv(SCREENER).drop_duplicates("symbol").set_index("symbol")["name"]
     d = pd.read_parquet(DIG)
     d["name"] = d["symbol"].map(names).fillna("")
     d["announce_date"] = pd.NaT
+    d["adj"] = True                                # digrin amounts are split-adjusted to today (addendum 2)
     key = set(zip(cal["symbol"], cal["ex_date"]))
     d = d[[k not in key for k in zip(d["symbol"], d["ex_date"])]]
     return pd.concat([cal, d[cal.columns]], ignore_index=True)
