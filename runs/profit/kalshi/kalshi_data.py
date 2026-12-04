@@ -22,7 +22,8 @@ from pathlib import Path
 import requests
 
 BASE = "https://api.elections.kalshi.com/trade-api/v2"
-RAW = Path(os.environ.get("KALSHI_RAW", "/home/user/kalshi_data/raw"))
+RAW = Path(os.environ.get("KALSHI_RAW", "/mnt/project-files/mentorship/data/kalshi/"))     # shared project folder
+WORK = Path(os.environ.get("KALSHI_WORK", "/home/user/kalshi_data"))                       # derived files (shards, positions): local, rebuildable
 SEAL_FROM = "2026-01-01T00:00:00Z"          # close_time >= this is sealed (PREREG_K1.md)
 KEEP = ("ticker", "event_ticker", "market_type", "open_time", "close_time", "settlement_ts",
         "expected_expiration_time", "latest_expiration_time", "can_close_early", "volume_fp",
@@ -98,7 +99,7 @@ def download_markets() -> None:
     print("live settled markets:", n)
 
 
-TRADES = RAW.parent / "trades"          # one parquet per UTC day: trades/YYYY/YYYY-MM-DD.parquet
+TRADES = RAW / "trades"                 # one parquet per UTC day: trades/YYYY/YYYY-MM-DD.parquet
 
 
 def _day_trades(day) -> list:

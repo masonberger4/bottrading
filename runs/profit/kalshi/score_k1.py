@@ -24,8 +24,8 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "results"
 import os
 _DEV = os.environ.get("KALSHI_DEV", "")          # dev runs (mechanics on part of the tape) keep their own files
-SHARDS = K.RAW.parent / ("shards" + _DEV)
-POS = K.RAW.parent / f"positions{_DEV}.parquet"
+SHARDS = K.WORK / ("shards" + _DEV)
+POS = K.WORK / f"positions{_DEV}.parquet"
 NSH = 16
 EPS = 1e-9
 TAPE_END = pd.Timestamp("2025-12-31T23:59:59.999999Z")

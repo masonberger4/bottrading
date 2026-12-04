@@ -91,3 +91,8 @@ best bid on the favorite side has room for a one-tick improvement, since T1 show
 the 2026 tick is a tenth of a cent in the middle of the range.
 
 Counts: 33 scored rows, KF0001-KF0033. No confirmatory slot, no look. Ledger N unchanged.
+
+## Closed (coordinator, 2026-12-04 01:21 UTC)
+"No queue paper test; even first-in-queue loses money a year after costs, so the lane closes." The tape and market
+records are kept at /mnt/project-files/mentorship/data/kalshi/ (README there) for the thread "Price Kalshi
+contracts with forecast models" (registry prefix KM), which uses the same split.
