@@ -77,6 +77,9 @@ MF1 look (2026-12-03): `look_mf1.py` (the lane's own look at 2014-18, coordinato
 again), `results/look_mf1_result.json`, rows ML0001-ML0006. LOOK PASSED: monthly Sharpe 1.35, Newey-West t 3.26,
 3.04% a year over bills, alpha over holding 1.74% (t 3.20), 2.12% a year above the ETF form (t 4.28). 2014-18 is
 spent for these funds; 2023 on is sealed. Next: a forward paper test on the no-load funds.
+MF1 broker fit (2026-12-04): `mf1_broker_fit.py` scores, after the fact, the hold-90 rule on the 63 funds Schwab lets a
+small account trade with no fee and the hold-30 rule on Vanguard's own four (`mf1_schwab_funds.csv` is Schwab's fee
+class of all 97 funds); results `results/mf1_broker_fit.json`; rows MF0025, MF0026 (counted), ML0007, ML0008 (look rows).
 
 F1 (2026-12-03, ETF flow reversal; ids FL0001-FL0009): `PREREG_F1.md` (Brown, Davies, Ringgenberg 2021 on funds that
 trade a cent wide: hold the most redeemed fifth, short the most created fifth, monthly; the paper's own sample

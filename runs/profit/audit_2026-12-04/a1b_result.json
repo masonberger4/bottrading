@@ -1,0 +1,111 @@
+{
+ "S1 Sharpe by period and cost": {
+  "$5": {
+   "2010-13": -0.119,
+   "2014-18": 0.826,
+   "2019-22": 1.048
+  },
+  "E-mini real": {
+   "2010-13": -0.384,
+   "2014-18": 0.65,
+   "2019-22": 0.966
+  },
+  "micro real": {
+   "2010-13": -0.846,
+   "2014-18": 0.35,
+   "2019-22": 0.825
+  },
+  "none": {
+   "2010-13": 0.635,
+   "2014-18": 1.307,
+   "2019-22": 1.271
+  }
+ },
+ "S1 break-even": {
+  "ES": {
+   "2010-13": {
+    "gross bp a round trip": 2.45,
+    "round trips": 763,
+    "$5-a-side cost bp": 1.44,
+    "break-even $ a side at that price": 8.6
+   },
+   "2014-18": {
+    "gross bp a round trip": 2.3,
+    "round trips": 1151,
+    "$5-a-side cost bp": 0.91,
+    "break-even $ a side at that price": 12.94
+   },
+   "2019-22": {
+    "gross bp a round trip": 4.84,
+    "round trips": 817,
+    "$5-a-side cost bp": 0.56,
+    "break-even $ a side at that price": 44.09
+   }
+  },
+  "NQ": {
+   "2010-13": {
+    "gross bp a round trip": 2.59,
+    "round trips": 703,
+    "$5-a-side cost bp": 1.97,
+    "break-even $ a side at that price": 6.77
+   },
+   "2014-18": {
+    "gross bp a round trip": 5.41,
+    "round trips": 1042,
+    "$5-a-side cost bp": 1.03,
+    "break-even $ a side at that price": 27.69
+   },
+   "2019-22": {
+    "gross bp a round trip": 5.38,
+    "round trips": 865,
+    "$5-a-side cost bp": 0.46,
+    "break-even $ a side at that price": 61.25
+   }
+  },
+  "YM": {
+   "2010-13": {
+    "gross bp a round trip": 0.48,
+    "round trips": 758,
+    "$5-a-side cost bp": 1.55,
+    "break-even $ a side at that price": 1.57
+   },
+   "2014-18": {
+    "gross bp a round trip": 1.89,
+    "round trips": 1112,
+    "$5-a-side cost bp": 1.04,
+    "break-even $ a side at that price": 9.34
+   },
+   "2019-22": {
+    "gross bp a round trip": 0.71,
+    "round trips": 844,
+    "$5-a-side cost bp": 0.68,
+    "break-even $ a side at that price": 5.37
+   }
+  }
+ },
+ "best 10 days": {
+  "2018-10-10": 0.0826,
+  "2020-09-03": 0.067,
+  "2021-02-25": 0.0599,
+  "2016-09-09": 0.0569,
+  "2020-06-11": 0.0526,
+  "2018-12-26": 0.0509,
+  "2018-02-05": 0.0479,
+  "2011-01-28": 0.0462,
+  "2018-02-08": 0.0444,
+  "2022-08-26": 0.0427
+ },
+ "worst 5 days": {
+  "2011-08-05": -0.0398,
+  "2021-02-23": -0.039,
+  "2022-01-25": -0.0332,
+  "2016-08-26": -0.0323,
+  "2016-06-14": -0.031
+ },
+ "YM 2020-06-30 regular bars": {
+  "n": 41,
+  "first": "2020-06-30 09:30:00-04:00",
+  "last": "2020-06-30 10:10:00-04:00"
+ },
+ "YM 2020-06-30 session bars": 971
+}

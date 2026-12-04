@@ -1,0 +1,168 @@
+[
+ {
+  "book": "SCHWAB",
+  "window": "judged",
+  "name": "MF1 broker fit: R21, hold 90 / block 30, Schwab OneSource funds",
+  "funds": 63,
+  "by_group": {
+   "EM": 5,
+   "HY": 27,
+   "LOAN": 14,
+   "MUNI": 17
+  },
+  "days": 2014,
+  "years": 7.99,
+  "sharpe": 2.294,
+  "t": 6.48,
+  "t_nw": 4.21,
+  "usd_total": 291025,
+  "usd_year": 36414,
+  "dd": -68410,
+  "ann_ret_pct": 5.06,
+  "ann_vol_pct": 2.21,
+  "t_nw20": 3.34,
+  "sharpe_monthly": 1.185,
+  "usd_year_honest": 18841,
+  "dd_honest": -35387,
+  "capital_for_1k_honest": 372387,
+  "alpha_over_holding": {
+   "alpha_yr_pct": 3.78,
+   "alpha_t_nw": 3.07,
+   "beta_same_day": 0.348,
+   "days": 2014
+  },
+  "held_pct_a_year": 3.66,
+  "by_year_pct": {
+   "2010": 9.16,
+   "2011": 2.69,
+   "2012": 10.95,
+   "2013": 1.89,
+   "2019": 6.71,
+   "2020": 12.85,
+   "2021": 3.03,
+   "2022": -6.87
+  }
+ },
+ {
+  "book": "SCHWAB",
+  "window": "look",
+  "name": "MF1 broker fit: R21, hold 90 / block 30, Schwab OneSource funds",
+  "funds": 63,
+  "by_group": {
+   "EM": 5,
+   "HY": 27,
+   "LOAN": 14,
+   "MUNI": 17
+  },
+  "days": 1258,
+  "years": 4.99,
+  "sharpe": 1.942,
+  "t": 4.34,
+  "t_nw": 3.09,
+  "usd_total": 153927,
+  "usd_year": 30834,
+  "dd": -30166,
+  "ann_ret_pct": 2.9,
+  "ann_vol_pct": 1.49,
+  "t_nw20": 2.61,
+  "sharpe_monthly": 1.074,
+  "usd_year_honest": 17091,
+  "dd_honest": -16713,
+  "capital_for_1k_honest": 589119,
+  "alpha_over_holding": {
+   "alpha_yr_pct": 1.1,
+   "alpha_t_nw": 2.08,
+   "beta_same_day": 0.622,
+   "days": 1258
+  },
+  "held_pct_a_year": 2.89,
+  "by_year_pct": {
+   "2014": 4.65,
+   "2015": 1.28,
+   "2016": 6.47,
+   "2017": 3.85,
+   "2018": -1.79
+  }
+ },
+ {
+  "book": "VANGUARD",
+  "window": "judged",
+  "name": "MF1 broker fit: R21, hold 30 / block 30, Vanguard's own four funds",
+  "funds": 4,
+  "by_group": {
+   "HY": 1,
+   "MUNI": 3
+  },
+  "days": 2014,
+  "years": 7.99,
+  "sharpe": 0.889,
+  "t": 2.51,
+  "t_nw": 1.57,
+  "usd_total": 112753,
+  "usd_year": 14108,
+  "dd": -75486,
+  "ann_ret_pct": 2.34,
+  "ann_vol_pct": 2.63,
+  "t_nw20": 1.44,
+  "sharpe_monthly": 0.516,
+  "usd_year_honest": 8194,
+  "dd_honest": -43832,
+  "capital_for_1k_honest": 350508,
+  "alpha_over_holding": {
+   "alpha_yr_pct": 0.22,
+   "alpha_t_nw": 0.19,
+   "beta_same_day": 0.531,
+   "days": 2014
+  },
+  "held_pct_a_year": 3.99,
+  "by_year_pct": {
+   "2010": 5.04,
+   "2011": 4.72,
+   "2012": 6.83,
+   "2013": 1.22,
+   "2019": 5.58,
+   "2020": -1.08,
+   "2021": 2.32,
+   "2022": -5.95
+  }
+ },
+ {
+  "book": "VANGUARD",
+  "window": "look",
+  "name": "MF1 broker fit: R21, hold 30 / block 30, Vanguard's own four funds",
+  "funds": 4,
+  "by_group": {
+   "HY": 1,
+   "MUNI": 3
+  },
+  "days": 1258,
+  "years": 4.99,
+  "sharpe": 2.383,
+  "t": 5.33,
+  "t_nw": 3.73,
+  "usd_total": 188882,
+  "usd_year": 37836,
+  "dd": -26657,
+  "ann_ret_pct": 3.07,
+  "ann_vol_pct": 1.29,
+  "t_nw20": 3.44,
+  "sharpe_monthly": 1.441,
+  "usd_year_honest": 22924,
+  "dd_honest": -16144,
+  "capital_for_1k_honest": 745729,
+  "alpha_over_holding": {
+   "alpha_yr_pct": 1.7,
+   "alpha_t_nw": 2.85,
+   "beta_same_day": 0.423,
+   "days": 1258
+  },
+  "held_pct_a_year": 3.24,
+  "by_year_pct": {
+   "2014": 5.58,
+   "2015": 1.02,
+   "2016": 5.72,
+   "2017": 4.09,
+   "2018": -1.07
+  }
+ }
+]

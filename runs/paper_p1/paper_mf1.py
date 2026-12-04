@@ -36,7 +36,8 @@ import paper_p1 as PP  # noqa: E402
 STORE = PP.STORE / "mf1"
 NY = PP.NY
 L, B = 21, 30
-# Two books, each with its own order log and ledger (PREREG_PAPER_MF1.md, "The two books and their funds").
+# Four books, each with its own order log and ledger (PREREG_PAPER_MF1.md, "The two books and their funds" and
+# "The broker books").
 # hold 30: the registered form, only on funds with no current redemption fee found and open to new investors.
 # hold 90: the form the review asked to log alongside (the one with a tradable history); only the closed fund is out.
 # Redemption fees as found by web search on 2026-12-03 (fund-data sites and a few filings; SEC EDGAR itself could not be
@@ -50,11 +51,18 @@ FEE_EVIDENCE = {
 }
 NO_BUY = ("PRHYX",)                                  # closed to new investors (T. Rowe Price's own page, 2026-12-03)
 FEE_OR_UNCONFIRMED = ("NHFIX", "PAXHX", "USHYX")     # 2% inside 30 days; 2% (window not read); own class not confirmed
+VANGUARD = ("VWEHX", "VWAHX", "VWLTX", "VWITX")     # Vanguard's own funds among the registered 97 (one high-yield, three municipal)
+SCHWAB_TABLE = HERE.parent / "profit" / "mf1_schwab_funds.csv"   # Schwab's public fund pages, read 2026-12-04
 BAD_DATA = ("LBHYX",)                                # Yahoo's payouts about five times too large (review); a load fund, never in the 27
 VARIANTS = {"h30": dict(H=30, drop=NO_BUY + FEE_OR_UNCONFIRMED + BAD_DATA, expect_yr=0.0332,
                         expect="the registered no-load row (27 funds): 3.32% a year over bills, monthly Sharpe 0.91 on the judged years, 1.20 on 2014-18"),
             "h90": dict(H=90, drop=NO_BUY + BAD_DATA, expect_yr=0.0526,
-                        expect="the registered hold-90 row (all 97 funds; the no-load subset was not scored): 5.26% a year on the judged years, 2.83% on 2014-18")}
+                        expect="the registered hold-90 row (all 97 funds; the no-load subset was not scored): 5.26% a year on the judged years, 2.83% on 2014-18"),
+            # The two broker books (added 2026-12-04, PREREG_PAPER_MF1.md "The broker books"): what Mase can place.
+            "schwab": dict(H=90, funds="schwab", expect_yr=0.0506, title="Schwab: hold 90 days, OneSource funds",
+                           expect="the broker-fit row MF0025 (scored after the fact): 5.06% a year over bills, monthly Sharpe 1.19 on the judged years; 2.90% and 1.07 on 2014-18"),
+            "vanguard": dict(H=30, funds=VANGUARD, expect_yr=0.0234, title="Vanguard Roth: hold 30 days, Vanguard's own funds",
+                             expect="the broker-fit row MF0026 (scored after the fact): 2.34% a year over bills, monthly Sharpe 0.52 on the judged years (no more than holding the funds); 3.07% and 1.44 on 2014-18")}
 YIELD_MIN, YIELD_MAX = 0.01, 0.12                    # data check: a fund's posted payouts of the last 12 months / NAV
 EST_MAX_DAYS, FINAL_AFTER_DAYS, LATE_MAX_DAYS = 23, 45, 7
 WAIT_UNTIL_HOUR = 8               # with over half the NAVs late, no orders are written until 08:00 on the fill day
@@ -69,6 +77,26 @@ RUN_COLS = ["written_at", "decided_on", "fill_date", "buys", "sells", "held_afte
 def fund_list() -> pd.DataFrame:
     f = MD.funds()
     return f[f["no_load"].astype(bool)]
+
+
+def schwab_onesource() -> list:
+    """The registered funds a small account can trade at Schwab with no load and no transaction fee: in Mutual Fund
+    OneSource, no fund redemption fee shown, minimum $3,000 or less; less the closed fund, the bad payout series and the
+    fund whose own fee is unclear. Same rule as `runs/profit/mf1_broker_fit.schwab_list` (tested equal)."""
+    t = pd.read_csv(SCHWAB_TABLE, dtype=str).set_index("sym")
+    ok = (t["onesource"] == "True") & (t["fund_redemption_fee"] == "0.00%") & (t["min_basic_usd"].astype(float) <= 3000)
+    return [s for s in t.index[ok] if s not in NO_BUY + BAD_DATA + ("PAXHX",)]
+
+
+def book_funds() -> dict:
+    """The funds of each book: a book with its own `funds` takes them from all 97 registered funds ("schwab" = the
+    OneSource list); the two original books are the no-load funds less their `drop` list."""
+    uni, base = MD.funds(), fund_list()
+    out = {}
+    for name, v in VARIANTS.items():
+        own = v.get("funds")
+        out[name] = uni.loc[schwab_onesource() if own == "schwab" else list(own)] if own else base[~base.index.isin(v["drop"])]
+    return out
 
 
 def download(store: Path, syms) -> list:
@@ -341,9 +369,9 @@ def tracking(store: Path, fr: dict, rf: pd.Series, H: int = 30) -> dict:
 
 # ---------------------------------------------------------------------------------------------------------------------
 def report(store: Path, led: pd.DataFrame, prov: pd.DataFrame, run: dict | None, track: dict, funds: pd.DataFrame,
-           fr: dict | None = None, H: int = 30, expect_yr: float = 0.0332, expect: str = "") -> str:
+           fr: dict | None = None, H: int = 30, expect_yr: float = 0.0332, expect: str = "", title: str = "") -> str:
     n_f = len(funds)
-    out = ["", f"### Hold {H} days ({n_f} funds)", ""]
+    out = ["", f"### {title or f'Hold {H} days'} ({n_f} funds)", ""]
     orders, runs = read_orders(store), read_runs(store)
     if run and run.get("waiting"):
         out.append(f"TONIGHT'S NAVS ARE NOT OUT YET ({run['late_navs']} of {n_f} late): no orders written. Run again later "
@@ -383,7 +411,7 @@ def report(store: Path, led: pd.DataFrame, prov: pd.DataFrame, run: dict | None,
 
 
 def evening(store: Path, nav: pd.DataFrame, div: pd.DataFrame, rf: pd.Series, funds: pd.DataFrame, now: pd.Timestamp,
-            H: int = 30, expect_yr: float = 0.0332, expect: str = "") -> str:
+            H: int = 30, expect_yr: float = 0.0332, expect: str = "", title: str = "") -> str:
     """One evening's work for one book from the NAVs and distributions known at `now`: orders, final days, report."""
     store.mkdir(parents=True, exist_ok=True)
     today = now.tz_localize(None).normalize()
@@ -396,22 +424,24 @@ def evening(store: Path, nav: pd.DataFrame, div: pd.DataFrame, rf: pd.Series, fu
     fr = frames(nav, div, t)
     run = write_orders(store, fr, rf, now, H)
     led, prov = add_days(store, fr, rf, funds, now)
-    return report(store, led, prov, run, tracking(store, fr, rf, H), funds, fr, H, expect_yr, expect)
+    return report(store, led, prov, run, tracking(store, fr, rf, H), funds, fr, H, expect_yr, expect, title)
 
 
 def run_all(store: Path, now: pd.Timestamp, fetch: bool = True) -> str:
-    funds = fund_list()
-    syms = list(funds.index)
+    books = book_funds()
+    syms = sorted(set().union(*[set(b.index) for b in books.values()]) | set(fund_list().index))
     store.mkdir(parents=True, exist_ok=True)
     failed = download(store, syms) if fetch else []
     nav, div = load(store, syms)
     rf = bills()
-    text = "\n## Bond-fund trend (no-load funds bought and sold at NAV), two books logged apart from P\n"
+    text = "\n## Bond-fund trend (funds bought and sold at NAV), four books logged apart from P\n"
     for name, v in VARIANTS.items():
-        text += evening(store / name, nav, div, rf, funds[~funds.index.isin(v["drop"])], now, v["H"], v["expect_yr"], v["expect"])
+        text += evening(store / name, nav, div, rf, books[name], now, v["H"], v["expect_yr"], v["expect"], v.get("title", ""))
     text += ("\nDaily figures of this sleeve are smoothed by stale NAVs; judge it by months. Survivors-only fund list; the "
              "redemption fees were read from fund-data sites and a few filings, not from each prospectus; fund minimums and "
-             "a fund refusing a frequent trader are not modelled. The loan group is one fund (FFRHX).\n")
+             "a fund refusing a frequent trader are not modelled. The loan group is one fund (FFRHX) in the two no-load books "
+             "and 14 funds in the Schwab book; the Vanguard book holds one high-yield and three municipal funds only. The two "
+             "broker books are measured against rows scored after the fact, on years already seen.\n")
     if failed:
         text += f"Download failed tonight for: {', '.join(failed)} (their stored NAVs were used).\n"
     (store / "report_mf1.md").write_text(text)
