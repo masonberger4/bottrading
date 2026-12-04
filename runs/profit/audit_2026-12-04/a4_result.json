@@ -1,0 +1,513 @@
+{
+ "S1 ES 2012-05-02": {
+  "09:30 open": 1394.0,
+  "previous close": 1402.5,
+  "gross % by hand": 0.0,
+  "fills by hand": 0,
+  "log": [
+   {
+    "decision at": "10:00",
+    "price": 1393.75,
+    "upper": 1405.7,
+    "lower": 1390.82,
+    "before": 0,
+    "after": 0
+   },
+   {
+    "decision at": "10:30",
+    "price": 1390.75,
+    "upper": 1407.6,
+    "lower": 1388.93,
+    "before": 0,
+    "after": 0
+   },
+   {
+    "decision at": "11:00",
+    "price": 1394.75,
+    "upper": 1408.38,
+    "lower": 1388.15,
+    "before": 0,
+    "after": 0
+   },
+   {
+    "decision at": "11:30",
+    "price": 1394.5,
+    "upper": 1408.39,
+    "lower": 1388.15,
+    "before": 0,
+    "after": 0
+   },
+   {
+    "decision at": "12:00",
+    "price": 1394.5,
+    "upper": 1408.46,
+    "lower": 1388.08,
+    "before": 0,
+    "after": 0
+   },
+   {
+    "decision at": "12:30",
+    "price": 1397.5,
+    "upper": 1409.02,
+    "lower": 1387.52,
+    "before": 0,
+    "after": 0
+   },
+   {
+    "decision at": "13:00",
+    "price": 1397.0,
+    "upper": 1408.73,
+    "lower": 1387.81,
+    "before": 0,
+    "after": 0
+   },
+   {
+    "decision at": "13:30",
+    "price": 1395.0,
+    "upper": 1408.86,
+    "lower": 1387.68,
+    "before": 0,
+    "after": 0
+   },
+   {
+    "decision at": "14:00",
+    "price": 1397.25,
+    "upper": 1408.6,
+    "lower": 1387.94,
+    "before": 0,
+    "after": 0
+   },
+   {
+    "decision at": "14:30",
+    "price": 1399.25,
+    "upper": 1409.74,
+    "lower": 1386.8,
+    "before": 0,
+    "after": 0
+   },
+   {
+    "decision at": "15:00",
+    "price": 1397.25,
+    "upper": 1409.96,
+    "lower": 1386.58,
+    "before": 0,
+    "after": 0
+   },
+   {
+    "decision at": "15:30",
+    "price": 1396.75,
+    "upper": 1409.77,
+    "lower": 1386.78,
+    "before": 0,
+    "after": 0
+   }
+  ],
+  "gross % in the code": 0.0,
+  "fills in the code": 0,
+  "match": true
+ },
+ "S1 ES 2011-08-05": {
+  "09:30 open": 1212.25,
+  "previous close": 1196.75,
+  "gross % by hand": -3.4805,
+  "fills by hand": 6,
+  "log": [
+   {
+    "decision at": "10:00",
+    "price": 1185.75,
+    "upper": 1216.14,
+    "lower": 1192.91,
+    "before": 0,
+    "after": -1,
+    "fill (next minute's open)": 1185.75
+   },
+   {
+    "decision at": "10:30",
+    "price": 1198.5,
+    "upper": 1219.12,
+    "lower": 1189.97,
+    "before": -1,
+    "after": 0,
+    "fill (next minute's open)": 1198.5
+   },
+   {
+    "decision at": "11:00",
+    "price": 1194.25,
+    "upper": 1219.65,
+    "lower": 1189.44,
+    "before": 0,
+    "after": 0
+   },
+   {
+    "decision at": "11:30",
+    "price": 1184.5,
+    "upper": 1220.15,
+    "lower": 1188.95,
+    "before": 0,
+    "after": -1,
+    "fill (next minute's open)": 1184.25
+   },
+   {
+    "decision at": "12:00",
+    "price": 1167.0,
+    "upper": 1221.32,
+    "lower": 1187.79,
+    "before": -1,
+    "after": -1
+   },
+   {
+    "decision at": "12:30",
+    "price": 1183.0,
+    "upper": 1220.52,
+    "lower": 1188.58,
+    "before": -1,
+    "after": -1
+   },
+   {
+    "decision at": "13:00",
+    "price": 1204.5,
+    "upper": 1221.24,
+    "lower": 1187.88,
+    "before": -1,
+    "after": 0,
+    "fill (next minute's open)": 1204.25
+   },
+   {
+    "decision at": "13:30",
+    "price": 1206.25,
+    "upper": 1221.24,
+    "lower": 1187.87,
+    "before": 0,
+    "after": 0
+   },
+   {
+    "decision at": "14:00",
+    "price": 1208.25,
+    "upper": 1221.23,
+    "lower": 1187.88,
+    "before": 0,
+    "after": 0
+   },
+   {
+    "decision at": "14:30",
+    "price": 1202.5,
+    "upper": 1221.87,
+    "lower": 1187.25,
+    "before": 0,
+    "after": 0
+   },
+   {
+    "decision at": "15:00",
+    "price": 1198.5,
+    "upper": 1221.18,
+    "lower": 1187.94,
+    "before": 0,
+    "after": 0
+   },
+   {
+    "decision at": "15:30",
+    "price": 1186.5,
+    "upper": 1222.0,
+    "lower": 1187.12,
+    "before": 0,
+    "after": -1,
+    "fill (next minute's open)": 1186.5
+   },
+   {
+    "decision at": "16:00",
+    "price": 1195.0,
+    "before": -1,
+    "after": 0,
+    "fill (the 15:59 close)": 1195.0
+   }
+  ],
+  "gross % in the code": -3.4805,
+  "fills in the code": 6,
+  "match": true
+ },
+ "S1 NQ 2021-02-25": {
+  "09:30 open": 13180.75,
+  "previous close": 13295.25,
+  "gross % by hand": 2.3208,
+  "fills by hand": 2,
+  "log": [
+   {
+    "decision at": "10:00",
+    "price": 13219.75,
+    "upper": 13327.32,
+    "lower": 13148.96,
+    "before": 0,
+    "after": 0
+   },
+   {
+    "decision at": "10:30",
+    "price": 13152.75,
+    "upper": 13332.35,
+    "lower": 13143.97,
+    "before": 0,
+    "after": 0
+   },
+   {
+    "decision at": "11:00",
+    "price": 13131.5,
+    "upper": 13332.55,
+    "lower": 13143.77,
+    "before": 0,
+    "after": -1,
+    "fill (next minute's open)": 13131.0
+   },
+   {
+    "decision at": "11:30",
+    "price": 13100.5,
+    "upper": 13337.36,
+    "lower": 13139.0,
+    "before": -1,
+    "after": -1
+   },
+   {
+    "decision at": "12:00",
+    "price": 12989.25,
+    "upper": 13341.95,
+    "lower": 13134.46,
+    "before": -1,
+    "after": -1
+   },
+   {
+    "decision at": "12:30",
+    "price": 12945.0,
+    "upper": 13349.15,
+    "lower": 13116.92,
+    "before": -1,
+    "after": -1
+   },
+   {
+    "decision at": "13:00",
+    "price": 12851.25,
+    "upper": 13352.32,
+    "lower": 13086.83,
+    "before": -1,
+    "after": -1
+   },
+   {
+    "decision at": "13:30",
+    "price": 12938.0,
+    "upper": 13349.71,
+    "lower": 13062.52,
+    "before": -1,
+    "after": -1
+   },
+   {
+    "decision at": "14:00",
+    "price": 12909.0,
+    "upper": 13350.79,
+    "lower": 13051.76,
+    "before": -1,
+    "after": -1
+   },
+   {
+    "decision at": "14:30",
+    "price": 13013.5,
+    "upper": 13355.49,
+    "lower": 13046.94,
+    "before": -1,
+    "after": -1
+   },
+   {
+    "decision at": "15:00",
+    "price": 12907.75,
+    "upper": 13360.29,
+    "lower": 13041.37,
+    "before": -1,
+    "after": -1
+   },
+   {
+    "decision at": "15:30",
+    "price": 12827.25,
+    "upper": 13380.88,
+    "lower": 13029.24,
+    "before": -1,
+    "after": -1
+   },
+   {
+    "decision at": "16:00",
+    "price": 12826.25,
+    "before": -1,
+    "after": 0,
+    "fill (the 15:59 close)": 12826.25
+   }
+  ],
+  "gross % in the code": 2.3208,
+  "fills in the code": 2,
+  "match": true
+ },
+ "S1 NQ 2020-09-03": {
+  "09:30 open": 12224.25,
+  "previous close": 12410.25,
+  "gross % by hand": 3.3118,
+  "fills by hand": 2,
+  "log": [
+   {
+    "decision at": "10:00",
+    "price": 12177.25,
+    "upper": 12450.79,
+    "lower": 12184.32,
+    "before": 0,
+    "after": -1,
+    "fill (next minute's open)": 12176.0
+   },
+   {
+    "decision at": "10:30",
+    "price": 12060.5,
+    "upper": 12459.02,
+    "lower": 12152.94,
+    "before": -1,
+    "after": -1
+   },
+   {
+    "decision at": "11:00",
+    "price": 11984.5,
+    "upper": 12470.56,
+    "lower": 12093.42,
+    "before": -1,
+    "after": -1
+   },
+   {
+    "decision at": "11:30",
+    "price": 11856.5,
+    "upper": 12472.51,
+    "lower": 12035.8,
+    "before": -1,
+    "after": -1
+   },
+   {
+    "decision at": "12:00",
+    "price": 11869.25,
+    "upper": 12471.32,
+    "lower": 12012.73,
+    "before": -1,
+    "after": -1
+   },
+   {
+    "decision at": "12:30",
+    "price": 11833.5,
+    "upper": 12479.72,
+    "lower": 11998.11,
+    "before": -1,
+    "after": -1
+   },
+   {
+    "decision at": "13:00",
+    "price": 11781.75,
+    "upper": 12484.95,
+    "lower": 11983.2,
+    "before": -1,
+    "after": -1
+   },
+   {
+    "decision at": "13:30",
+    "price": 11849.75,
+    "upper": 12484.63,
+    "lower": 11968.36,
+    "before": -1,
+    "after": -1
+   },
+   {
+    "decision at": "14:00",
+    "price": 11784.5,
+    "upper": 12486.51,
+    "lower": 11955.21,
+    "before": -1,
+    "after": -1
+   },
+   {
+    "decision at": "14:30",
+    "price": 11791.25,
+    "upper": 12495.02,
+    "lower": 11947.01,
+    "before": -1,
+    "after": -1
+   },
+   {
+    "decision at": "15:00",
+    "price": 11721.0,
+    "upper": 12495.69,
+    "lower": 11938.54,
+    "before": -1,
+    "after": -1
+   },
+   {
+    "decision at": "15:30",
+    "price": 11661.75,
+    "upper": 12498.28,
+    "lower": 11922.25,
+    "before": -1,
+    "after": -1
+   },
+   {
+    "decision at": "16:00",
+    "price": 11772.75,
+    "before": -1,
+    "after": 0,
+    "fill (the 15:59 close)": 11772.75
+   }
+  ],
+  "gross % in the code": 3.3118,
+  "fills in the code": 2,
+  "match": true
+ },
+ "P by assumption": {
+  "S1 $5 a side, S2 as scored": {
+   "choosing years Sharpe": 1.243,
+   "t": 3.21,
+   "$ a year": 19724,
+   "2014-18 Sharpe": 0.694,
+   "t ": 1.54,
+   "$ a year ": 11020
+  },
+  "S1 $5 a side, S2 retail financing": {
+   "choosing years Sharpe": 1.092,
+   "t": 2.82,
+   "$ a year": 17340,
+   "2014-18 Sharpe": 0.508,
+   "t ": 1.13,
+   "$ a year ": 8061
+  },
+  "S1 E-mini real, S2 as scored": {
+   "choosing years Sharpe": 1.125,
+   "t": 2.9,
+   "$ a year": 17866,
+   "2014-18 Sharpe": 0.56,
+   "t ": 1.25,
+   "$ a year ": 8889
+  },
+  "S1 E-mini real, S2 retail financing": {
+   "choosing years Sharpe": 0.975,
+   "t": 2.52,
+   "$ a year": 15481,
+   "2014-18 Sharpe": 0.374,
+   "t ": 0.83,
+   "$ a year ": 5930
+  },
+  "S1 micro real, S2 as scored": {
+   "choosing years Sharpe": 0.923,
+   "t": 2.38,
+   "$ a year": 14649,
+   "2014-18 Sharpe": 0.331,
+   "t ": 0.74,
+   "$ a year ": 5262
+  },
+  "S1 micro real, S2 retail financing": {
+   "choosing years Sharpe": 0.772,
+   "t": 1.99,
+   "$ a year": 12263,
+   "2014-18 Sharpe": 0.145,
+   "t ": 0.32,
+   "$ a year ": 2302
+  }
+ },
+ "funds whose 2010 has fewer distributions than their usual year": {
+  "funds": 63,
+  "of": 97,
+  "among the 27 no-load": 19
+ }
+}
