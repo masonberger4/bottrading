@@ -39,6 +39,7 @@ def big_table() -> pd.DataFrame:
     m = (inp["adv"] >= BIG) & ((inp["days"] >= C_FIRST) & (inp["days"] <= C_LAST))[:, None]
     adv = inp["adv"].where(m).stack().rename("adv").reset_index()
     adv.columns = ["date", "symbol", "adv"]
+    adv = adv.dropna(subset=["adv"])                              # pandas 3 keeps the empty cells when stacking
     d = SD.load_daily()[["date", "symbol", "open", "close"]]
     t = adv.merge(d, on=["date", "symbol"], how="left")
     t["date"] = t["date"].dt.strftime("%Y-%m-%d")
@@ -47,13 +48,15 @@ def big_table() -> pd.DataFrame:
 
 def _close5_day(args):
     day, syms, close = args
-    f = WORK / "close5" / f"{day}.parquet"
+    f = WORK / "close5b" / f"{day}.parquet"
     if f.exists():
         return day, 0
     s0 = SO.utc_ns(day, close) - 300 * NS
-    rows = [(s, r["o"], r["c"], r["v"], r["vw"]) for s, r in
-            A.pages("bars", syms, SO.iso(day, s0), SO.iso(day, s0 + 299 * NS), timeframe="5Min", adjustment="raw")
-            if SO.tns(r["t"]) == s0]
+    rows = []
+    for i in range(0, len(syms), 400):
+        rows += [(s, r["o"], r["c"], r["v"], r["vw"]) for s, r in
+                 A.pages("bars", syms[i:i + 400], SO.iso(day, s0), SO.iso(day, s0 + 299 * NS), timeframe="5Min",
+                         adjustment="raw") if SO.tns(r["t"]) == s0]
     df = pd.DataFrame(rows, columns=["symbol", "o", "c", "v", "vw"])
     df.insert(0, "date", day)
     tmp = f.with_suffix(".tmp")
@@ -63,7 +66,7 @@ def _close5_day(args):
 
 
 def close5():
-    (WORK / "close5").mkdir(parents=True, exist_ok=True)
+    (WORK / "close5b").mkdir(parents=True, exist_ok=True)
     t = big_table()
     close = SO.calendar().set_index("date")["close"].to_dict()
     jobs = [(day, sorted(g["symbol"]), close[day]) for day, g in t.groupby("date")]
@@ -71,7 +74,7 @@ def close5():
         for k, (day, got) in enumerate(ex.map(_close5_day, jobs)):
             if k % 100 == 0:
                 print(f"{day} ({k + 1}/{len(jobs)})", flush=True)
-    df = pd.concat([pd.read_parquet(f) for f in sorted((WORK / "close5").glob("*.parquet"))], ignore_index=True)
+    df = pd.concat([pd.read_parquet(f) for f in sorted((WORK / "close5b").glob("*.parquet"))], ignore_index=True)
     df.to_parquet(CLOSE5, index=False)
     print("wrote", CLOSE5, len(df), "rows")
 
