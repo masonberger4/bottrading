@@ -1,0 +1,113 @@
+{
+ "window": "2016-01..2021-12 (choosing years)",
+ "rows": [
+  {
+   "name": "O1 row 1: paper replica on 1-minute bars, fills at the level, stop from the next minute (kind)",
+   "days": 1497,
+   "sharpe": 4.124,
+   "t": 10.05,
+   "t_nw": 9.59,
+   "usd_year": 65472,
+   "usd_total": 388938,
+   "dd": -9609,
+   "sharpe_2016_18": 4.504,
+   "sharpe_2019_21": 3.829,
+   "trades": 24120,
+   "mean_R": 0.3538,
+   "win_pct": 15.0,
+   "usd_by_year": {
+    "2016": 62625,
+    "2017": 39500,
+    "2018": 90447,
+    "2019": 69566,
+    "2020": 34079,
+    "2021": 92720
+   },
+   "ann_ret_pct_paper_sizing": 86.5
+  },
+  {
+   "name": "O1 row 2: paper replica on 1-minute bars, fills at the level, stop in the entry minute counts (harsh)",
+   "days": 1497,
+   "sharpe": -4.524,
+   "t": -11.03,
+   "t_nw": -10.8,
+   "usd_year": -71821,
+   "usd_total": -426649,
+   "dd": -433018,
+   "sharpe_2016_18": -4.892,
+   "sharpe_2019_21": -4.281,
+   "trades": 24120,
+   "mean_R": -0.258,
+   "win_pct": 10.2,
+   "usd_by_year": {
+    "2016": -54304,
+    "2017": -89069,
+    "2018": -58394,
+    "2019": -71210,
+    "2020": -80959,
+    "2021": -72712
+   },
+   "ann_ret_pct_paper_sizing": -38.9
+  }
+ ],
+ "stage1_days_only": [
+  {
+   "name": "row 1 on stage-1 days",
+   "days": 499,
+   "sharpe": 3.961,
+   "t": 5.57,
+   "t_nw": 5.26,
+   "usd_year": 62878,
+   "usd_total": 124508,
+   "dd": -9504,
+   "sharpe_2016_18": 4.206,
+   "sharpe_2019_21": 3.728,
+   "trades": 7977,
+   "mean_R": 0.3019,
+   "win_pct": 14.6,
+   "usd_by_year": {
+    "2016": 25939,
+    "2017": 4630,
+    "2018": 33217,
+    "2019": 28714,
+    "2020": 3687,
+    "2021": 28321
+   },
+   "ann_ret_pct_paper_sizing": 73.1
+  },
+  {
+   "name": "row 2 on stage-1 days",
+   "days": 499,
+   "sharpe": -5.614,
+   "t": -7.9,
+   "t_nw": -8.75,
+   "usd_year": -89126,
+   "usd_total": -176484,
+   "dd": -177493,
+   "sharpe_2016_18": -4.408,
+   "sharpe_2019_21": -7.016,
+   "trades": 7977,
+   "mean_R": -0.2945,
+   "win_pct": 9.7,
+   "usd_by_year": {
+    "2016": -13562,
+    "2017": -37641,
+    "2018": -22081,
+    "2019": -26405,
+    "2020": -46027,
+    "2021": -30769
+   },
+   "ann_ret_pct_paper_sizing": -42.0
+  }
+ ],
+ "stopped_pct": {
+  "kind": 84.4,
+  "harsh": 89.3
+ },
+ "trades_a_day": 16.11,
+ "paper": {
+  "sharpe": 2.81,
+  "ann_ret_pct": 41.6,
+  "hit_days_pct": 48.4
+ }
+}

@@ -1,0 +1,557 @@
+{
+ "prereg": "PREREG_BF1.md",
+ "commit": "0259f8c",
+ "window": "2010..2013 + 2019-22",
+ "bar": 4.14,
+ "lead": true,
+ "rows": [
+  {
+   "name": "BF1 T trend, 47 futures, after costs",
+   "days": 2032,
+   "sharpe": 0.762,
+   "t": 2.16,
+   "t_nw": 1.93,
+   "usd_total": 97515,
+   "usd_year": 12093,
+   "dd": -21940,
+   "ann_ret_pct": 9.14,
+   "ann_vol_pct": 11.99,
+   "sharpe_2010_13": 0.89,
+   "sharpe_2019_22": 0.655,
+   "t_2x": 1.96,
+   "sharpe_2x": 0.69,
+   "usd_total_2x": 88295,
+   "usd_by_year": {
+    "2010": 34574,
+    "2011": 3917,
+    "2012": -2765,
+    "2013": 16706,
+    "2019": 3628,
+    "2020": 11405,
+    "2021": 2384,
+    "2022": 27666
+   }
+  },
+  {
+   "name": "BF1 C commodity carry (carry1-12), 22 commodities, rank weights, after costs",
+   "days": 2032,
+   "sharpe": 0.359,
+   "t": 1.02,
+   "t_nw": 0.97,
+   "usd_total": 45896,
+   "usd_year": 5692,
+   "dd": -39222,
+   "ann_ret_pct": 5.95,
+   "ann_vol_pct": 16.58,
+   "sharpe_2010_13": 0.823,
+   "sharpe_2019_22": 0.091,
+   "t_2x": 0.87,
+   "sharpe_2x": 0.305,
+   "usd_total_2x": 39070,
+   "usd_by_year": {
+    "2010": 18101,
+    "2011": 7696,
+    "2012": 7673,
+    "2013": 5396,
+    "2019": 14001,
+    "2020": -1701,
+    "2021": -17052,
+    "2022": 11781
+   }
+  },
+  {
+   "name": "BF1 BM commodity basis-momentum, 22 commodities, rank weights, after costs",
+   "days": 2032,
+   "sharpe": 0.178,
+   "t": 0.51,
+   "t_nw": 0.51,
+   "usd_total": 22841,
+   "usd_year": 2833,
+   "dd": -36667,
+   "ann_ret_pct": 2.45,
+   "ann_vol_pct": 13.71,
+   "sharpe_2010_13": 0.015,
+   "sharpe_2019_22": 0.312,
+   "t_2x": 0.25,
+   "sharpe_2x": 0.087,
+   "usd_total_2x": 11167,
+   "usd_by_year": {
+    "2010": 1093,
+    "2011": -2257,
+    "2012": -4631,
+    "2013": 6665,
+    "2019": 8406,
+    "2020": -22048,
+    "2021": 8940,
+    "2022": 26672
+   }
+  },
+  {
+   "name": "BF1 M commodity cross-sectional momentum, 22 commodities, rank weights, after costs",
+   "days": 2032,
+   "sharpe": -0.032,
+   "t": -0.09,
+   "t_nw": -0.08,
+   "usd_total": -4049,
+   "usd_year": -502,
+   "dd": -35960,
+   "ann_ret_pct": -0.57,
+   "ann_vol_pct": 17.94,
+   "sharpe_2010_13": 0.268,
+   "sharpe_2019_22": -0.255,
+   "t_2x": -0.28,
+   "sharpe_2x": -0.099,
+   "usd_total_2x": -12691,
+   "usd_by_year": {
+    "2010": 8116,
+    "2011": -6173,
+    "2012": -635,
+    "2013": 13159,
+    "2019": -14397,
+    "2020": -778,
+    "2021": -8821,
+    "2022": 5481
+   }
+  },
+  {
+   "name": "BF1 CA carry timing, all markets with carry, after costs",
+   "days": 2032,
+   "sharpe": 0.13,
+   "t": 0.37,
+   "t_nw": 0.35,
+   "usd_total": 16607,
+   "usd_year": 2060,
+   "dd": -85202,
+   "ann_ret_pct": 1.09,
+   "ann_vol_pct": 8.37,
+   "sharpe_2010_13": 1.094,
+   "sharpe_2019_22": -0.756,
+   "t_2x": 0.13,
+   "sharpe_2x": 0.046,
+   "usd_total_2x": 5930,
+   "usd_by_year": {
+    "2010": 1259,
+    "2011": 31536,
+    "2012": 21445,
+    "2013": 12695,
+    "2019": 13009,
+    "2020": -31962,
+    "2021": -8531,
+    "2022": -22843
+   }
+  },
+  {
+   "name": "BF1 TS = C + BM at equal risk, after costs",
+   "days": 2032,
+   "sharpe": 0.412,
+   "t": 1.17,
+   "t_nw": 1.12,
+   "usd_total": 52741,
+   "usd_year": 6541,
+   "dd": -34914,
+   "ann_ret_pct": 519.49,
+   "ann_vol_pct": 1260.83,
+   "sharpe_2010_13": 0.595,
+   "sharpe_2019_22": 0.267,
+   "t_2x": 0.88,
+   "sharpe_2x": 0.312,
+   "usd_total_2x": 39888,
+   "usd_by_year": {
+    "2010": 15205,
+    "2011": 6068,
+    "2012": 698,
+    "2013": 12045,
+    "2019": 18023,
+    "2020": -17647,
+    "2021": -3835,
+    "2022": 22185
+   }
+  },
+  {
+   "name": "BF1 BF = T + C + BM at equal risk, after costs [LEAD ROW]",
+   "days": 2032,
+   "sharpe": 0.769,
+   "t": 2.18,
+   "t_nw": 2.03,
+   "usd_total": 98422,
+   "usd_year": 12206,
+   "dd": -22387,
+   "ann_ret_pct": 818.56,
+   "ann_vol_pct": 1064.59,
+   "sharpe_2010_13": 1.008,
+   "sharpe_2019_22": 0.571,
+   "t_2x": 1.84,
+   "sharpe_2x": 0.648,
+   "usd_total_2x": 82956,
+   "usd_by_year": {
+    "2010": 29235,
+    "2011": 6721,
+    "2012": 336,
+    "2013": 22625,
+    "2019": 17203,
+    "2020": -4729,
+    "2021": -2217,
+    "2022": 29249
+   }
+  },
+  {
+   "name": "BF1 BFs small-account basket (24 markets, 12 commodities), three times the costs",
+   "days": 2032,
+   "sharpe": 0.637,
+   "t": 1.81,
+   "t_nw": 1.85,
+   "usd_total": 81580,
+   "usd_year": 10117,
+   "dd": -24946,
+   "ann_ret_pct": 681.29,
+   "ann_vol_pct": 1068.99,
+   "sharpe_2010_13": 0.696,
+   "sharpe_2019_22": 0.596,
+   "t_2x": 1.21,
+   "sharpe_2x": 0.428,
+   "usd_total_2x": 54733,
+   "usd_by_year": {
+    "2010": 10551,
+    "2011": 14913,
+    "2012": -6860,
+    "2013": 20995,
+    "2019": 16384,
+    "2020": -8137,
+    "2021": 7645,
+    "2022": 26088
+   }
+  }
+ ],
+ "description": {
+  "sleeve_T": {
+   "days": 2032,
+   "markets_mean": 47.0,
+   "gross_exposure": 6.26,
+   "turnover_year": 25.13,
+   "cost_pct_year": 0.862,
+   "gross_pct_year": 10.0,
+   "vol_pct_year": 11.99,
+   "sharpe_gross": 0.834
+  },
+  "sleeve_C": {
+   "days": 2032,
+   "markets_mean": 22.0,
+   "gross_exposure": 2.0,
+   "turnover_year": 2.84,
+   "cost_pct_year": 0.881,
+   "gross_pct_year": 6.83,
+   "vol_pct_year": 16.58,
+   "sharpe_gross": 0.412
+  },
+  "sleeve_BM": {
+   "days": 2032,
+   "markets_mean": 22.0,
+   "gross_exposure": 2.0,
+   "turnover_year": 10.41,
+   "cost_pct_year": 1.249,
+   "gross_pct_year": 3.7,
+   "vol_pct_year": 13.71,
+   "sharpe_gross": 0.27
+  },
+  "sleeve_M": {
+   "days": 2032,
+   "markets_mean": 22.0,
+   "gross_exposure": 2.0,
+   "turnover_year": 9.7,
+   "cost_pct_year": 1.212,
+   "gross_pct_year": 0.64,
+   "vol_pct_year": 17.94,
+   "sharpe_gross": 0.036
+  },
+  "sleeve_CA": {
+   "days": 2032,
+   "markets_mean": 42.2,
+   "gross_exposure": 5.97,
+   "turnover_year": 12.82,
+   "cost_pct_year": 0.698,
+   "gross_pct_year": 1.78,
+   "vol_pct_year": 8.37,
+   "sharpe_gross": 0.213
+  },
+  "T_gross_usd_by_sector": {
+   "energy": 15698,
+   "equity": 17175,
+   "fx": -736,
+   "grains": 9714,
+   "livestock": 3666,
+   "metals": 6541,
+   "rates": 60475,
+   "softs": -5811
+  },
+  "sleeve_corr": {
+   "T": {
+    "T": 1.0,
+    "C": 0.16,
+    "BM": 0.07,
+    "M": 0.51,
+    "CA": 0.14,
+    "TS": 0.15,
+    "BF": 0.63,
+    "BFs": 0.5
+   },
+   "C": {
+    "T": 0.16,
+    "C": 1.0,
+    "BM": 0.18,
+    "M": 0.41,
+    "CA": 0.25,
+    "TS": 0.74,
+    "BF": 0.66,
+    "BFs": 0.6
+   },
+   "BM": {
+    "T": 0.07,
+    "C": 0.18,
+    "BM": 1.0,
+    "M": 0.21,
+    "CA": 0.11,
+    "TS": 0.74,
+    "BF": 0.61,
+    "BFs": 0.48
+   },
+   "M": {
+    "T": 0.51,
+    "C": 0.41,
+    "BM": 0.21,
+    "M": 1.0,
+    "CA": 0.09,
+    "TS": 0.39,
+    "BF": 0.57,
+    "BFs": 0.49
+   },
+   "CA": {
+    "T": 0.14,
+    "C": 0.25,
+    "BM": 0.11,
+    "M": 0.09,
+    "CA": 1.0,
+    "TS": 0.25,
+    "BF": 0.27,
+    "BFs": 0.25
+   },
+   "TS": {
+    "T": 0.15,
+    "C": 0.74,
+    "BM": 0.74,
+    "M": 0.39,
+    "CA": 0.25,
+    "TS": 1.0,
+    "BF": 0.85,
+    "BFs": 0.71
+   },
+   "BF": {
+    "T": 0.63,
+    "C": 0.66,
+    "BM": 0.61,
+    "M": 0.57,
+    "CA": 0.27,
+    "TS": 0.85,
+    "BF": 1.0,
+    "BFs": 0.82
+   },
+   "BFs": {
+    "T": 0.5,
+    "C": 0.6,
+    "BM": 0.48,
+    "M": 0.49,
+    "CA": 0.25,
+    "TS": 0.71,
+    "BF": 0.82,
+    "BFs": 1.0
+   }
+  },
+  "T_vs_S2": {
+   "days": 1798,
+   "beta": 0.44,
+   "alpha_t": 0.75,
+   "corr": 0.651
+  },
+  "T_vs_P": {
+   "days": 1678,
+   "beta": 0.004,
+   "alpha_t": 0.2,
+   "corr": 0.442
+  },
+  "C_vs_S2": {
+   "days": 1798,
+   "beta": 0.088,
+   "alpha_t": 1.16,
+   "corr": 0.094
+  },
+  "C_vs_P": {
+   "days": 1678,
+   "beta": 0.001,
+   "alpha_t": 0.81,
+   "corr": 0.073
+  },
+  "BM_vs_S2": {
+   "days": 1798,
+   "beta": 0.015,
+   "alpha_t": 0.84,
+   "corr": 0.019
+  },
+  "BM_vs_P": {
+   "days": 1678,
+   "beta": 0.0,
+   "alpha_t": 0.77,
+   "corr": 0.012
+  },
+  "TS_vs_S2": {
+   "days": 1798,
+   "beta": 4.626,
+   "alpha_t": 1.43,
+   "corr": 0.066
+  },
+  "TS_vs_P": {
+   "days": 1678,
+   "beta": 0.051,
+   "alpha_t": 1.08,
+   "corr": 0.049
+  },
+  "BF_vs_S2": {
+   "days": 1798,
+   "beta": 22.25,
+   "alpha_t": 1.67,
+   "corr": 0.37
+  },
+  "BF_vs_P": {
+   "days": 1678,
+   "beta": 0.237,
+   "alpha_t": 1.07,
+   "corr": 0.266
+  },
+  "BFs_vs_S2": {
+   "days": 1798,
+   "beta": 18.687,
+   "alpha_t": 1.7,
+   "corr": 0.319
+  },
+  "BFs_vs_P": {
+   "days": 1678,
+   "beta": 0.219,
+   "alpha_t": 1.25,
+   "corr": 0.251
+  },
+  "BF_plain_mean": {
+   "sharpe": 0.664,
+   "t": 1.89,
+   "sharpe_2010_13": 0.9,
+   "sharpe_2019_22": 0.512
+  },
+  "CA_vs_long": {
+   "days": 2032,
+   "beta": -0.034,
+   "alpha_t": 0.48,
+   "corr": -0.062
+  },
+  "CA_long_side_share": 0.512,
+  "BF_extremes_zeroed": {
+   "sharpe": 0.811,
+   "t": 2.3
+  },
+  "BFs_sizing_last_day": {
+   "SP500": {
+    "usd": -2579,
+    "micro_contracts": -0.13
+   },
+   "NASDAQ": {
+    "usd": -1995,
+    "micro_contracts": -0.09
+   },
+   "DOW": {
+    "usd": 3204,
+    "micro_contracts": 0.19
+   },
+   "GOLD": {
+    "usd": -17167,
+    "micro_contracts": -0.94
+   },
+   "SILVER": {
+    "usd": -11267,
+    "micro_contracts": -0.47
+   },
+   "COPPER": {
+    "usd": -6884,
+    "micro_contracts": -0.72
+   },
+   "CRUDE_W": {
+    "usd": 3109,
+    "micro_contracts": 0.4
+   },
+   "GAS_US": {
+    "usd": -14145,
+    "micro_contracts": -3.47
+   },
+   "HEATOIL": {
+    "usd": 19971,
+    "micro_contracts": 1.54
+   },
+   "GASOILINE": {
+    "usd": 16624,
+    "micro_contracts": 1.48
+   },
+   "CORN": {
+    "usd": 3151,
+    "micro_contracts": 1.03
+   },
+   "WHEAT": {
+    "usd": -8110,
+    "micro_contracts": -1.98
+   },
+   "SOYBEAN": {
+    "usd": 10163,
+    "micro_contracts": 1.43
+   },
+   "SOYMEAL": {
+    "usd": 6089,
+    "micro_contracts": 1.32
+   },
+   "SOYOIL": {
+    "usd": 13746,
+    "micro_contracts": 3.58
+   },
+   "EUR": {
+    "usd": -5629,
+    "micro_contracts": -0.42
+   },
+   "JPY": {
+    "usd": -5018,
+    "micro_contracts": -0.52
+   },
+   "GBP": {
+    "usd": -4147,
+    "micro_contracts": -0.55
+   },
+   "AUD": {
+    "usd": -4228,
+    "micro_contracts": -0.62
+   },
+   "CAD": {
+    "usd": -6910,
+    "micro_contracts": -0.93
+   },
+   "CHF": {
+    "usd": -5605,
+    "micro_contracts": -0.41
+   },
+   "US2": {
+    "usd": -26348,
+    "micro_contracts": -0.13
+   },
+   "US5": {
+    "usd": -10981,
+    "micro_contracts": -0.1
+   },
+   "US10": {
+    "usd": -7878,
+    "micro_contracts": -0.07
+   }
+  },
+  "BFs_gross_usd": 214949
+ }
+}

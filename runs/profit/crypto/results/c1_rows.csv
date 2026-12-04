@@ -1,0 +1,12 @@
+name,days,sharpe,t,t_nw,t_2x,sharpe_pre2021,sharpe_2021_22,usd_year,usd_total,dd,ann_ret_pct,ann_vol_pct,verdict
+"M1 momentum across coins, 14-day sort, top 30 spot, 15 bp a side  [LEAD ROW]",1398,1.035,2.03,2.02,1.5,1.098,0.989,19781,75765,-20589,74.18,71.64,LEAD (to the coordinator; not a confirmed result)
+M1 a day late,1397,0.884,1.73,1.7,1.19,0.94,0.84,16887,64633,-21494,62.0,70.15,
+M1 with a 7-day sort,1398,0.799,1.56,1.62,0.81,0.826,0.776,15256,58432,-15806,51.43,64.41,
+M1 with a 21-day sort,1398,1.288,2.52,2.36,2.08,1.792,0.893,24604,94236,-18220,94.6,73.46,
+M1 with a 28-day sort,1398,1.1,2.15,1.97,1.77,1.859,0.512,21007,80458,-20654,82.35,74.89,
+M1 long side minus bitcoin,1398,0.44,0.86,0.82,0.61,-0.095,0.883,8407,32201,-37703,31.33,71.2,
+"M1 on perpetuals with funding, 8 bp a side",1005,1.003,1.66,1.74,1.43,1.985,0.683,19160,52756,-17870,73.86,73.65,
+T1 trend: hold each coin when its 28-day return is above zero (excess of bills),1398,1.242,2.43,2.43,2.35,1.462,1.072,23735,90909,-27219,68.19,54.89,LEAD (alpha t >= 2)
+Control: hold the universe in equal dollars (excess of bills),1398,0.489,0.96,0.98,,0.884,0.189,9336,35757,-38926,45.06,92.22,
+"Carry, bitcoin: long spot, short perpetual (excess of bills), 2020..2026-10",2495,6.537,17.09,7.98,,7.911,6.438,124885,853667,-33683,8.66,1.33,not alive on the last 23 months: closed
+"Carry, ether: long spot, short perpetual (excess of bills), 2020..2026-10",2495,6.086,15.91,7.75,,9.334,5.494,116275,794812,-30907,10.6,1.74,not alive on the last 23 months: closed

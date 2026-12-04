@@ -1,0 +1,7 @@
+name,days,sharpe,t,t_nw,t_2x,usd_year,usd_total,dd,usd_year_choose_size,dd_choose_size,ann_ret_pct,ann_vol_pct,all_days,all_sharpe,all_t,all_t_nw,verdict
+"SEALED LOOK: M1 momentum across coins, 14-day sort, top 30 spot, 15 bp a side",1400,0.721,1.41,1.57,0.77,13783,52866,-29758,11159,-24094,41.85,58.01,2798,0.89,2.46,2.56,PASSED the look
+SEALED LOOK: M1 a day late,1400,0.692,1.36,1.49,0.7,13223,50719,-27635,10828,-22628,39.76,57.44,2797,0.794,2.2,2.25,
+SEALED LOOK: M1 long side minus bitcoin (US-tradable shape),1400,-0.773,-1.51,-1.61,-1.81,-14761,-56618,-80423,-12537,-68306,-46.72,60.47,2798,-0.117,-0.32,-0.32,
+"SEALED LOOK: M1 on perpetuals with funding, 8 bp a side",1400,1.239,2.43,2.69,2.18,23672,90796,-20455,26812,-23168,103.36,83.42,2405,1.145,2.94,3.19,
+"SEALED LOOK: T1 trend, hold each coin when its 28-day return is above zero (excess of bills; US-tradable)",1400,0.171,0.34,0.34,0.22,3272,12551,-40404,2512,-31014,7.22,42.13,2798,0.77,2.13,2.13,FAILED the look: 2 Sharpe at least 0.62 (SEALED)
+"SEALED LOOK: control, hold the universe in equal dollars (excess of bills)",1400,-0.038,-0.07,-0.08,,-724,-2777,-45325,-568,-35574,-2.74,72.38,2798,0.255,0.71,0.72,

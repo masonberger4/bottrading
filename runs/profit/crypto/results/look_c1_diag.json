@@ -1,0 +1,40 @@
+{
+ "funding PAID by the long side, percent of $1 by year (negative = received)": {
+  "2023": -37.3,
+  "2024": 9.7,
+  "2025": -48.8,
+  "2026": -76.6
+ },
+ "funding RECEIVED by the short side, percent of $1 by year": {
+  "2023": 5.5,
+  "2024": 14.7,
+  "2025": -9.0,
+  "2026": -61.9
+ },
+ "share of the funding earned that came on the 20 best funding days of 1,400": 0.631,
+ "perpetual row without any funding (price and costs only)": {
+  "days": 1400,
+  "years": 3.84,
+  "sharpe": 0.919,
+  "t": 1.8,
+  "t_nw": 2.07,
+  "usd_total": 67317,
+  "usd_year": 17550,
+  "dd": -22311,
+  "ann_ret_pct": 76.68,
+  "ann_vol_pct": 83.47
+ },
+ "mean daily funding of all universe coins, percent a year": -8.7,
+ "days in the universe / in the top fifth / in the bottom fifth": {
+  "BSBUSDT": [
+   49,
+   20,
+   25
+  ],
+  "BTWUSDT": [
+   57,
+   38,
+   8
+  ]
+ }
+}
