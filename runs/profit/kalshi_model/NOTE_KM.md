@@ -89,3 +89,13 @@ UTC). Results are added below when each look has been made once.
 
 Storage: the shared trade tape was deleted on 2026-12-04 at the coordinator's request (it is public and can be
 downloaded again; it is not on GitHub). This lane's slices are in `mentorship/data/kalshi/km_slices/`.
+
+### Weather look, counts before any 2026 result was read (2026-12-04 02:05 UTC)
+Seven cities have 2026 markets under the pre-registered series (Houston has none, so it is out by the written
+universe): 14,112 markets on 336 climate days, 2,781,627 day-ahead trades. 2,439,893 trades have a model price,
+on 296 days; lead rule positions 9,223 (about 1,180 to 1,390 a city).
+40 days have no model price, 2026-05-07 to 2026-06-15, in every city: in early May 2026 the archive's National
+Blend text runs move from 01/07/13/19 UTC to 00/06/12/18 UTC, and the frozen model prices a run hour only once
+it has 45 past errors of that same hour ("at least 45 past errors or no trade"). The rule is left as written;
+those days simply have no position. The 3-hour availability lag was a guess for the old run hours and is
+unverified for the new ones.
