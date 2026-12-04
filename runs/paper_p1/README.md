@@ -22,6 +22,12 @@ Backtests: choosing years Sharpe 1.24; sealed 2014-18 Sharpe 0.69, about $11k a 
   and open to a new buyer, and hold 90 on 26 funds (the review's tradable form). Each evening a fund whose posted
   payouts of the last year are outside 1% to 12% of its NAV gets no order.
 
+- A separate book, not part of P, added 2026-12-04 on the coordinator's ruling after the forum lane's look passed
+  (PR #406): the forum rule FM-C "TQQQ For The Long Term" (`runs/profit/PREREG_FM1.md`), one of TQQQ / UVXY / TECL /
+  UPRO / SQQQ / TLT, decided on the prices at 15:50 New York and bought at the close. Judged on alpha over holding
+  TQQQ. Its paper rules are `PREREG_PAPER_FMC.md`, written before its code; code `paper_fmc.py`. First decision
+  15:50 on 2026-12-04, first earning day 2026-12-07.
+
 **How it runs.** In the cloud, once each weekday evening (after 18:00 New York, when the funds' NAVs are out). No laptop, no paid data, and nothing of the Silver
 Bullet paper bot is touched (that bot reads SPY bars from Schwab, which has no futures history, so its feed could not be
 reused; the futures bars are free Yahoo 1-minute bars through `runs/paper_h0080/feed.py`).
@@ -38,6 +44,8 @@ reused; the futures bars are free Yahoo 1-minute bars through `runs/paper_h0080/
 | `s1_days.csv` | one row a market a day: net, gross, cost, fills, leverage, net at micro costs, minutes of bars |
 | `s2_book.csv` | the ETF weights held each month |
 | `raw/`, `daily/` | the stored 1-minute futures bars per contract and the paper's own copy of the daily ETF files |
+| `fmc/snap.csv`, `fmc/decisions.csv` | TQQQ book: each fund's 15:50 price as first read, and the fund decided each day with its indicators (only grow) |
+| `fmc/fmc_daily.csv` | TQQQ book: one row a day, only grows: fund held, net and gross return over bills, cost, TQQQ over bills |
 | `mf1/h30/`, `mf1/h90/` | bond funds, one folder a book (hold 30, hold 90), each with: |
 | `.../orders.csv`, `.../runs.csv` | every order with the time it was written, and one row an evening run (only grow) |
 | `.../mf1_daily.csv` | one row a FINAL day (group and basket return over bills, funds held, $); runs up to a month behind |
