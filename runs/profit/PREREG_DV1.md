@@ -137,3 +137,26 @@ a 20-name basket against the control about 0.35% (sector tilt included). The sta
 - The dividend month premium as a monthly sort: row 8 is its tradable core (the days before the ex-date).
 - Shorting the reversal (row 5 as a trade): borrow, and not possible in the Roth.
 - ETFs and closed-end funds on their pay dates: arbitrage holds ETF prices; closed-end funds cost 10 to 30 bp a side.
+
+## Addendum 1 (2026-12-04, after the calendar download, before any return was computed)
+What the download showed (counts only; still no price change, return, mean, sign or t computed or printed):
+- The Nasdaq calendar holds only securities LISTED ON NASDAQ, and only names that exist today: 23,453 rows, 1,123
+  symbols for 2016-21; 12,044 rows and 632 symbols pass the universe S name test, 630 of them active today. Its own
+  history page says "Dividend History for Non-Nasdaq symbols is not available". The NYSE payers are missing.
+- SECOND SOURCE, free, for the rest: the dividend tables at digrin.com (robots.txt allows the stock pages; one
+  request per symbol, 4 at a time): ex-dividend date, payable date, cash amount. Only these three fields, only for
+  ex-dates 2016-01-01..2021-12-31 and only amounts in USD, are parsed and kept. The pages also show prices and later
+  years; those columns and rows are not parsed, and the raw pages are never saved.
+- Symbols asked: the 2,518 symbols that are eligible on at least one day of the panel (price and volume floors) and
+  whose name in the Nasdaq screener file (nasdaq_screener/sectors_2026-12-03.csv, the stocks listed today on
+  NYSE, AMEX and Nasdaq) passes the universe S name test. The name of an event is the calendar's name, else the
+  screener's.
+- Where both sources have the same symbol and ex-date the Nasdaq calendar row is used. Digrin rows carry no
+  announcement date, so they do not enter rows 8 and 9 (which need one); every other row uses both sources.
+- CHECK BEFORE THE RUN (dates only): on the events both sources have, the share whose pay dates agree. If it is
+  under 95%, Digrin is not used and the run is on the Nasdaq-listed names alone.
+- LIMIT, stronger than written above: both sources list only names that exist today, so every result is on
+  SURVIVORS, although the price file itself has the dead names. The statistic is a one-day excess over other payers
+  on the same day, which survival does not obviously push one way; it is labelled on every row.
+- The power line is redone from the event and basket-day counts of the dry run (random returns), printed in
+  results/dv1_power.txt before the real run. The pass rule is unchanged.

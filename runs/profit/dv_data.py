@@ -10,8 +10,10 @@ inside the choosing window are asked for: 2022 on is sealed for this lane (PRERE
 from __future__ import annotations
 
 import json
+import re
 import sys
 import time
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -80,6 +82,97 @@ def load_calendar() -> pd.DataFrame:
     return pd.read_parquet(CAL)
 
 
+# ---- second source (PREREG_DV1.md, addendum 1): digrin.com dividend tables, for names not listed on Nasdaq ----
+DIG = RAW / "dividends_digrin_2016_2021.parquet"
+SCREENER = Path("/mnt/project-files/mentorship/data/nasdaq_screener/sectors_2026-12-03.csv")
+CAND = WORK / "digrin_candidates.csv"
+_ROW = re.compile(r"<tr>\s*<td>(\d{4}-\d\d-\d\d)</td>\s*<td>(\d{4}-\d\d-\d\d)</td>\s*<td>\s*([0-9.]+)\s*USD", re.S)
+
+
+def parse_digrin(html: str) -> list:
+    """(ex-date, pay date, amount) for ex-dates inside the choosing window only; nothing else of the page is read."""
+    return [(a, b, float(c)) for a, b, c in _ROW.findall(html) if FIRST <= a <= LAST]
+
+
+def _dig(sym: str):
+    f = WORK / "dig" / f"{sym}.json"
+    if f.exists():
+        return sym, 0
+    url = f"https://www.digrin.com/stocks/detail/{sym.replace('.', '-')}/"
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    err = None
+    for k in range(4):
+        try:
+            rows = parse_digrin(urllib.request.urlopen(req, timeout=40).read().decode("utf-8", "replace"))
+            break
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                rows = []
+                break
+            err = e
+            time.sleep(3 + 5 * k)
+        except Exception as e:  # noqa: BLE001
+            err = e
+            time.sleep(3 + 5 * k)
+    else:
+        print("FAILED", sym, err, flush=True)
+        return sym, -1
+    tmp = f.with_suffix(".tmp")
+    tmp.write_text(json.dumps(rows))
+    tmp.rename(f)
+    return sym, len(rows)
+
+
+def digrin(part: str = "all"):
+    (WORK / "dig").mkdir(parents=True, exist_ok=True)
+    syms = list(pd.read_csv(CAND)["symbol"])
+    if part == "back":
+        syms = syms[::-1]
+    n = bad = 0
+    with ThreadPoolExecutor(4) as ex:
+        for k, (s, got) in enumerate(ex.map(_dig, syms)):
+            n += max(got, 0)
+            bad += got < 0
+            if k % 250 == 0:
+                print(f"symbol {k + 1}/{len(syms)} new rows {n} failed {bad}", flush=True)
+    if bad or part != "all":
+        print("failed", bad, "; run `digrin` again to resume and write the table")
+        return
+    out = [(s, a, b, c) for s in syms for a, b, c in json.loads((WORK / "dig" / f"{s}.json").read_text())]
+    df = pd.DataFrame(out, columns=["symbol", "ex_date", "pay_date", "amount"])
+    for c in ("ex_date", "pay_date"):
+        df[c] = pd.to_datetime(df[c])
+    df.to_parquet(DIG, index=False)
+    print("wrote", DIG, len(df), "rows,", df["symbol"].nunique(), "symbols of", len(syms), "asked")
+
+
+def load_events_source(use_digrin: bool = True) -> pd.DataFrame:
+    """Calendar rows plus digrin rows (name from the screener); the calendar wins on the same symbol and ex-date."""
+    cal = load_calendar()[["symbol", "name", "ex_date", "pay_date", "announce_date", "amount"]]
+    if not use_digrin:
+        return cal
+    names = pd.read_csv(SCREENER).drop_duplicates("symbol").set_index("symbol")["name"]
+    d = pd.read_parquet(DIG)
+    d["name"] = d["symbol"].map(names).fillna("")
+    d["announce_date"] = pd.NaT
+    key = set(zip(cal["symbol"], cal["ex_date"]))
+    d = d[[k not in key for k in zip(d["symbol"], d["ex_date"])]]
+    return pd.concat([cal, d[cal.columns]], ignore_index=True)
+
+
+def crosscheck() -> float:
+    """Dates only: on (symbol, ex-date) pairs both sources have, the share with the same pay date."""
+    cal, d = load_calendar(), pd.read_parquet(DIG)
+    m = cal.merge(d, on=["symbol", "ex_date"], suffixes=("", "_dig"))
+    both_syms = set(cal["symbol"]) & set(d["symbol"])
+    c2 = cal[cal["symbol"].isin(both_syms)]
+    share = float((m["pay_date"] == m["pay_date_dig"]).mean()) if len(m) else float("nan")
+    print(f"symbols in both {len(both_syms)}; calendar events of those {len(c2)}; matched on ex-date {len(m)} "
+          f"({len(m) / max(len(c2), 1):.1%}); same pay date {share:.1%}; same amount "
+          f"{float(((m['amount'] - m['amount_dig']).abs() < 0.0051).mean()):.1%}")
+    return share
+
+
 def check():
     df = load_calendar()
     print(len(df), "rows", df["symbol"].nunique(), "symbols")
@@ -88,4 +181,4 @@ def check():
 
 
 if __name__ == "__main__":
-    {"calendar": calendar, "check": check}[sys.argv[1]]()
+    {"calendar": calendar, "check": check, "digrin": digrin, "crosscheck": crosscheck}[sys.argv[1]](*sys.argv[2:])
