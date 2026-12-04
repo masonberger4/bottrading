@@ -1,0 +1,18 @@
+DV1 power line, redone from the counts of the dry run on RANDOM returns (2026-12-04, before the real run; no real
+return was read). PREREG_DV1.md addendum 1.
+
+Counts (real dates, real floors): 31,728 events of universe S with a bar on 1,573 symbols (19,825 from the second
+source); 21,263 eligible ALL events, 12,016 HIGH (about 2,000 a year, not the 4,000 to 6,000 guessed), 8,510 HIGH in
+the LIQUID tier, 9,247 LOW. The HIGH basket has 5 or more names on 781 of the 1,511 trading days (130 a year), median
+8 names. Rows 8 and 9 (announcement date needed, first source only): 2,378 and 2,469 events. Control: median 857
+names a day. 21% of pay dates fall on the 1st or 15th.
+
+Power of the judged row (row 3). Daily series over all 1,511 days, flat on the 730 days without a basket. With one
+event's excess at about 1.2% a day and 8 names, a basket day has a spread of about 45 to 50 bp, the whole series
+about 35 bp, so the standard error of its mean is about 0.9 bp. The series mean is 0.52 x the basket-day mean.
+- 10 bp before costs on a basket day (4 after): series mean 2.1 bp, t about 2.3, power about 62%.
+- 8 bp before costs (2 after): t about 1.15, power about 20%.
+- 15 bp before costs (9 after): t about 5.2, power above 95%.
+- The 50% line is at about 9.5 bp before costs. The plan size was 8 to 15 bp, so the lane is at the exploratory line,
+  not comfortably above it as first written. A miss means the pay-date excess is under about 10 bp in these names.
+The pass rule is unchanged.

@@ -111,3 +111,9 @@ TL1, tax-loss rebound in municipal closed-end funds (2026-12-04): `PREREG_TL1.md
 at the last close of January. NOT CONFIRMED by the written rule: 2.80% a January after costs, event t 2.21, 17 of 21
 positive, but negative in 2020-22 and the rebound against NAV has t 1.83. Survivors only. The Januaries of 2014-19 and
 2023-26 are sealed and unread. Registry rows TL0001-TL0012.
+
+DV1, dividend pay-date price pressure in single stocks (2026-12-04): `PREREG_DV1.md`, `dv_data.py`, `dv_rules.py`,
+`portfolio_dv1.py` (scored once; do not run again to choose), `results/dv1_*`. Buy a dividend payer at the close
+before the pay date, sell at the pay-date close, against other payers. NOT CONFIRMED and not replicated: -2.7 bp a
+basket day before costs, Newey-West t -3.26 after 3 bp a side, 2016-21. Survivors only; 2022 on sealed and unread.
+The round 3 map is `STRATEGY_MAP_ROUND3_2026-12-04.md`.
