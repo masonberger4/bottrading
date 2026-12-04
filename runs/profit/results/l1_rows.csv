@@ -1,0 +1,9 @@
+name,days,years,sharpe,t,t_nw,usd_total,usd_year,dd,ann_ret_pct,ann_vol_pct,sharpe_first_half,sharpe_second_half,t_2x
+"Pressure events: WITH the move, 15:30 to the close, BEFORE costs",849,3.37,0.995,1.83,1.55,53192,15788,-23923,5.46,5.49,0.401,2.029,
+"Pressure events: with the move, 15:30 to the close, after costs",849,3.37,0.347,0.64,0.55,18571,5512,-27623,1.9,5.47,0.03,0.856,-0.56
+"Pressure events: AGAINST the move, close to next open, BEFORE costs",849,3.37,-0.149,-0.27,-0.32,-7989,-2371,-45708,-2.76,18.5,-0.991,0.968,
+"Pressure events: against the move, close to next open, after costs",849,3.37,-0.286,-0.52,-0.62,-15281,-4536,-48067,-5.29,18.51,-1.077,0.737,-0.77
+"Pressure events: with the move to the close, then against it to the next open, after costs (JUDGED)",849,3.37,-0.168,-0.31,-0.33,-8986,-2667,-50279,-3.39,20.17,-0.97,0.915,-0.86
+"Control (move of 3%+, pressure under half the line): with then against, BEFORE costs",849,3.37,-0.777,-1.43,-1.59,-41581,-12342,-59420,-15.02,19.32,-0.432,-1.464,
+"Pressure events decided at 15:50 instead of 15:30: with then against, after costs",849,3.37,-0.027,-0.05,-0.06,-1456,-432,-46664,-0.52,19.17,-0.829,1.007,-0.63
+"Pressure of twice the line or more: with then against, after costs",849,3.37,0.043,0.08,0.09,2277,676,-38998,0.75,17.51,-0.958,1.174,-0.37

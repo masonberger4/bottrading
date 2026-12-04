@@ -171,9 +171,9 @@ def main(dry: bool = False) -> None:
                 twice_the_line=per_event(s["high"]),
                 events_by_year={int(k): int(n) for k, n in b["ev"].sum(axis=1).groupby(yr).sum().items()},
                 event_days_by_year={int(k): int(n) for k, n in (b["ev"].sum(axis=1) > 0).groupby(yr).sum().items()},
-                up_move_share=round(float((b["sig"].stack() > 0).mean()), 3),
-                median_move_pct=round(float(b["sig"].abs().stack().median() * 100), 2),
-                median_pressure_pct_of_volume=round(float(b["phi"].stack().median() * 100), 2),
+                up_move_share=round(float((b["sig"].stack().dropna() > 0).mean()), 3),
+                median_move_pct=round(float(b["sig"].abs().stack().dropna().median() * 100), 2),
+                median_pressure_pct_of_volume=round(float(b["phi"].stack().dropna().median() * 100), 2),
                 top_stocks_by_events=b["ev"].sum().sort_values(ascending=False).head(12).astype(int).to_dict(),
                 by_side_gross_bp={k: dict(with_move=round(float(b["m_gross"].where(m).stack().mean() * 1e4), 1),
                                           against_move=round(float(b["f_gross"].where(m).stack().mean() * 1e4), 1),
@@ -205,7 +205,7 @@ def main(dry: bool = False) -> None:
         with reg.open("a", newline="") as f:
             w = csv.writer(f)
             for k, r in enumerate(rows):
-                w.writerow([f"LR{k + 1:04d}", "2026-12-03", PREREG_ID(), r["name"] + " [funds listed today; size from volume]",
+                w.writerow([f"LR{k + 1:04d}", "2026-12-04", PREREG_ID(), r["name"] + " [funds listed today; size from volume]",
                             window, r["days"], r["sharpe"], r["t"], r["t_nw"], r["t_2x"], "", "", r["usd_year"],
                             r["usd_total"], r["dd"], "yes" if k == JUDGED else "no",
                             v["judged"] if k == JUDGED else "reported"])

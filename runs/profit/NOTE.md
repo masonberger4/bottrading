@@ -904,3 +904,46 @@ By the written rule the miss closes monthly and weekly flow reversal on tight fu
 Nothing is re-tuned. No look at 2014-18 is asked for. Not built: newly launched theme ETFs (small and wide for
 their first years; a different universe and cost).
 Counts: 9 rows FL0001-FL0009 (shared count +9: 1,597 to 1,606 if no other lane merged between). Nothing bought. 2014-18 and 2023 on untouched for these funds.
+
+## L1, leveraged-fund rebalancing on single stocks, scored once 2026-12-04 01:28 UTC (pre-registration 29d49cd, PR #394)
+Family 5 of the round 2 map. Rule: at 15:30 New York, when the forced closing trade of a stock's leveraged and inverse
+funds (L(L-1) x fund size x the day's move) is 1% or more of the stock's normal daily volume, go WITH the move to the
+close (leg M), then AGAINST it to the next open (leg F); at most five positions a day. Window 2022-08..2025-12 (849
+days; the line is first cleared in 2024, so in effect 2024-25); 2026 sealed and not read. SCREEN: funds listed today,
+fund size taken from dollar volume (no free asset history). Dollars with one day's standard deviation = $1,000.
+
+| row | Sharpe | t | t at 2x costs | first half | second half | $ a year | drawdown |
+|---|---|---|---|---|---|---|---|
+| LR0001 M, before costs | 1.00 | 1.83 | | 0.40 | 2.03 | 15,788 | 23,923 |
+| LR0002 M, after costs | 0.35 | 0.64 | -0.56 | 0.03 | 0.86 | 5,512 | 27,623 |
+| LR0003 F, before costs | -0.15 | -0.27 | | -0.99 | 0.97 | -2,371 | 45,708 |
+| LR0004 F, after costs | -0.29 | -0.52 | -0.77 | -1.08 | 0.74 | -4,536 | 48,067 |
+| **LR0005 M then F, after costs (JUDGED)** | **-0.17** | **-0.31** | -0.86 | -0.97 | 0.92 | -2,667 | 50,279 |
+| LR0006 control (3%+ move, little forced trading), before costs | -0.78 | -1.43 | | -0.43 | -1.46 | -12,342 | 59,420 |
+| LR0007 decided at 15:50, M then F, after costs | -0.03 | -0.05 | -0.63 | -0.83 | 1.01 | -432 | 46,664 |
+| LR0008 pressure of 2%+, M then F, after costs | 0.04 | 0.08 | -0.37 | -0.96 | 1.17 | 676 | 38,998 |
+
+NOT CONFIRMED: row 5 fails t >= 2, both halves positive, twice the costs and without-its-best-stock; only the control
+check holds (mean event before costs 3.3 bp against the control's -12.6 bp). Neither leg alone reaches t 2, so no lead
+under the written rule. The single-stock version is closed at this line and this size proxy. Counted bar: -0.31
+against 4.14.
+
+Description (no new row):
+- 1,393 events on 400 days (2024: 311, 2025: 1,082), 32 stocks; MSTR 254, COIN 241, TSLA 184, SMCI 127, NVDA 112,
+  IONQ 98, RGTI 80. Median move at 15:30 5.0%; median forced trade read as 2.9% of a day's volume; 53% up moves.
+- The push into the close is there but small: 6.6 bp an event before costs (median 10.6 bp, 53.8% right, t by day
+  1.77), against -0.1 bp for the control. It comes from down days (+14.3 bp; up days -0.3 bp). Costs of 3 to 6 bp
+  take most of it: 1.9% a year on the book after costs.
+- There is NO give-back overnight: -3.3 bp an event. These stocks rose about 40 bp overnight whatever the day did
+  (fading up moves -40.8 bp, fading down moves +38.4 bp), so leg F is a coin flip on the overnight drift and carries
+  nearly all of the book's risk (18.5% a year against 5.5% for leg M).
+- Decided at 15:50, the last ten minutes continue the move by 7.1 bp an event before costs (57.2% right, t by day
+  2.96). It is one of several cuts read after the run and is not a row; at the charged costs (3 bp in the largest
+  names, 6 bp elsewhere) about half or less is left. A test of it would be new: its own written rule on the sealed
+  2026 months with measured spreads (the coordinator decides).
+- The power line said the test could see 20 bp an event; what is there is about 7 bp before costs.
+- Book for $1,000 a day: $78,694. Judged row by year at that size: 2024 -$3,047, 2025 -$5,940.
+- The spread check was not delivered (the Alpaca queue was full). The judged row is negative before costs too, so it
+  does not bear on the verdict. One description field (share of up moves) was corrected by hand after the run; no row
+  changed.
+- Not built: the index version (closed; S1 holds it), sector funds (need member-stock volumes by date).
