@@ -1,4 +1,4 @@
-<!-- proposal by paper-trade-the-profitable-pair at 2026-12-04 00:55:21Z; target: status.md; reason: Paper test: forum rule FM-C (TQQQ For The Long Term) added as a separate book in the daily run; link: https://github.com/masonberger4/bottrading/pull/411; status: open -->
+<!-- proposal by paper-trade-the-profitable-pair at 2026-12-04 00:55:21Z; target: status.md; reason: Paper test: forum rule FM-C (TQQQ For The Long Term) added as a separate book in the daily run; link: https://github.com/masonberger4/bottrading/pull/411; status: merged (part A applied as v1033 to v1035, part B applied 2026-12-04 by curator part 18 in results.md and status.md; the index line is the coordinator's) -->
 PROPOSED ADDITION (status.md, results.md paper-test entry, data.md, and the index's PROFIT LANE line), thread "Paper-trade the profitable pair" (cmsg_01FAHERC1Lsrg2bYtrKuRHmPYXW91HJpnRCHVMaPKuFWHt). Two parts; part A was filed at 00:45 UTC (v1026) and is repeated here because this file replaces it.
 
 PART A, 2026-12-04 00:45 UTC, on coordinator notes of 00:30 and 00:32 UTC:
