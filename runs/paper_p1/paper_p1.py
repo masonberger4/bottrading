@@ -43,6 +43,17 @@ usual spread (ES $6.25, NQ and YM $2.50). In E-mini terms a side: E-minis ES $9.
 them) ES $32.45, NQ / YM $28.70. The two Schwab columns lead the report; the $13.50 column stays as "a broker that
 prices micros by size".
 
+The ETF form (coordinator, 2026-12-04 02:04 UTC; round 3 map, cost fixes A and B; audit addendum a6_etf.py), before the
+first counted row: every S1 day is also booked as if the same trades were made in SPY / QQQ / DIA at Schwab
+(`s1_schwab_etf`): no commission, half the quoted spread a side (one cent wide on SPY and QQQ, two on DIA, on a share
+price of the futures price / 10, / 41, / 100) and 0.22 bp a round trip for the fees on the sale (the SEC's $20.60 per
+million since 2026-04-04, FINRA's activity fee). Each market's leverage is capped at 3.33 (a 30% intraday margin
+requirement; the rule's own cap is 4), and nothing is financed because every position ends at 16:00. It is the
+futures' signal and fills priced at ETF costs: the ETFs' own bars are not read. Beside it S2 is booked UNLEVERED
+(`s2_unlev`): the registered weights scaled to at most 1 times gross, nothing borrowed, nothing earned on short
+proceeds. `usd_schwab_etf` = those two at equal risk: the book a small Schwab account can hold without futures
+and without Schwab's margin loan (11.825% a year under $25,000).
+
 The ledger (STORE/daily.csv) only grows: a day is added once, when its ETF closes and its 16:00 futures bars are stored,
 and is never rewritten. Nothing dated before START is printed, saved or scored (2023 on is sealed for the search; the
 days from START are new days that did not exist when the rule was fixed, so they are not one of the five looks).
@@ -86,13 +97,29 @@ EXPECT_REAL = {"2014-18 at real costs (Sharpe 0.15)": 0.15, "choosing years at r
 S2_GROSS_CAP = 2.0                                                   # audit: a Reg T account allows 2 times gross
 MARGIN_SPREAD_YR = 0.015                                             # audit: bills + 1.5% a year on borrowed money
 BACKTEST_FILLS = 1.76                                                # S1 fills a market-day, registered run
-BASE = ["date", "s1", "s2", "s1_micro", "s1_schwab_emini", "s1_schwab_micro", "s1_markets", "s1_fills", "s1_lev", "s1_short_days", "s2_etfs", "s2_lev",
-        "s2_real", "s2_real_lev", "s2_fin", "added"]
+BASE = ["date", "s1", "s2", "s1_micro", "s1_schwab_emini", "s1_schwab_micro", "s1_schwab_etf", "s1_markets", "s1_fills", "s1_lev", "s1_short_days", "s2_etfs", "s2_lev",
+        "s2_real", "s2_real_lev", "s2_fin", "s2_unlev", "s2_unlev_lev", "added"]
 PAPER_MIN_BARS = 370                                                 # review finding 1: a halt day is traded
 MICRO_SIDE_USD = 13.5                                                # review finding 3: a side, in ES terms, on micros
 SCHWAB_COMM = 2.25                                                   # a contract a side, E-mini and micro alike (Schwab's futures page)
 EXCH_FEES = {"emini": 1.40, "micro": 0.37}                           # exchange + NFA a side (the audit's figures, from memory)
 HALF_SPREAD = {"ES": 6.25, "NQ": 2.50, "YM": 2.50}                   # half the usual spread, in E-mini dollars
+
+
+# S1 in the ETF of the same index at Schwab (no commission): fixed 2026-12-04 before any return at these costs was read
+ETF_OF = {"ES": "SPY", "NQ": "QQQ", "YM": "DIA"}
+ETF_SHARES = {"ES": 10.0, "NQ": 41.0, "YM": 100.0}                   # futures price / this = the ETF's share price
+ETF_SPREAD_CENTS = {"ES": 1.0, "NQ": 1.0, "YM": 2.0}                 # quoted spread; half of it is paid a side
+ETF_SALE_FEE_BP = 0.22                                               # a round trip: SEC fee on the sale ($20.60 per million) + FINRA's
+ETF_MAX_LEV = 3.33                                                   # a market: a 30% intraday margin requirement
+S2_UNLEV_CAP = 1.0                                                   # S2 with nothing borrowed
+
+
+def etf_round_trip_bp(sym: str, traded_price, cents: float | None = None, fee_bp: float = ETF_SALE_FEE_BP) -> np.ndarray:
+    """Round-trip cost in bp of trading the ETF of `sym`'s index: the quoted spread (twice half of it) on the share
+    price (futures price / ETF_SHARES) plus the fees on the one sale."""
+    cents = ETF_SPREAD_CENTS[sym] if cents is None else cents
+    return cents / 100.0 / (np.asarray(traded_price, dtype=float) / ETF_SHARES[sym]) * 1e4 + fee_bp
 
 
 def schwab_side(sym: str, micro: bool) -> float:
@@ -206,6 +233,8 @@ def s1_market(df: pd.DataFrame, sym: str, min_bars: int = PAPER_MIN_BARS) -> tup
     sim["net_micro"] = S1.simulate(m, cb, cost_mult=MICRO_SIDE_USD / FH.SIDE_USD)["net"]
     sim["net_schwab_emini"] = S1.simulate(m, cb, cost_mult=schwab_side(sym, False) / FH.SIDE_USD)["net"]
     sim["net_schwab_micro"] = S1.simulate(m, cb, cost_mult=schwab_side(sym, True) / FH.SIDE_USD)["net"]
+    etf = S1.simulate(m, etf_round_trip_bp(sym, m["open"][:, 0]))
+    sim["net_schwab_etf"] = etf["net"] * np.minimum(etf["lev"], ETF_MAX_LEV) / etf["lev"]
     mod = np.asarray(df.index.hour * 60 + df.index.minute) - 570
     reg = df.index[(mod >= 0) & (mod < S1.N_MIN)]
     sim["bars"] = pd.Series(reg.tz_localize(None).normalize()).value_counts().reindex(sim.index).to_numpy()
@@ -301,10 +330,12 @@ def divisor(hist: pd.Series, fwd: pd.Series) -> pd.Series:
     return pd.Series(sd.to_numpy()[len(hist):], index=fwd.index)
 
 
-def portfolio(led: pd.DataFrame, s2_hist: pd.Series, s2_real_hist: pd.Series | None = None) -> pd.DataFrame:
+def portfolio(led: pd.DataFrame, s2_hist: pd.Series, s2_real_hist: pd.Series | None = None,
+              s2_unlev_hist: pd.Series | None = None) -> pd.DataFrame:
     """Adds s1_sc, s2_sc, P, usd to a ledger of s1 / s2 daily returns, usd_micro: the same with S1 at micro-contract
     costs (same divisors; the ETF costs do not change), and usd_real: S1 at micro costs with `s2_real`, which has its
-    own divisor. `s2_hist`, `s2_real_hist`: the daily returns before START (sizing input only)."""
+    own divisor. usd_schwab_etf: S1 at ETF costs with `s2_unlev`, which has its own divisor too.
+    `s2_hist`, `s2_real_hist`, `s2_unlev_hist`: the daily returns before START (sizing input only)."""
     led = led.copy()
     both = led["s1"].notna() & led["s2"].notna()
     sd = {a: divisor(hist, led.loc[both, a]) for a, hist in (("s1", history()), ("s2", s2_hist.tail(WIN)))}
@@ -318,6 +349,9 @@ def portfolio(led: pd.DataFrame, s2_hist: pd.Series, s2_real_hist: pd.Series | N
         for k in ("schwab_emini", "schwab_micro"):
             if f"s1_{k}" in led:
                 led[f"usd_{k}"] = (led.loc[both, f"s1_{k}"] / sd["s1"] + led.loc[both, "s2_real"] / sdr) / 2 * RISK_USD / P_STD
+    if s2_unlev_hist is not None and "s2_unlev" in led and "s1_schwab_etf" in led:
+        sdu = divisor(s2_unlev_hist.tail(WIN), led.loc[both, "s2_unlev"])
+        led["usd_schwab_etf"] = (led.loc[both, "s1_schwab_etf"] / sd["s1"] + led.loc[both, "s2_unlev"] / sdu) / 2 * RISK_USD / P_STD
     return led
 
 
@@ -346,7 +380,9 @@ def add_days(store: Path, now: pd.Timestamp, refresh: bool = True) -> pd.DataFra
         update_1m(store, now)
     per, log, last_bar = s1_all(store)
     s2, w, e, close = s2_all(store, refresh)
-    real = s2_real(w, e, (DD.closes((DD.CASH,))[DD.CASH] / 100.0 / 252.0).shift(1))
+    cash = (DD.closes((DD.CASH,))[DD.CASH] / 100.0 / 252.0).shift(1)
+    real = s2_real(w, e, cash)
+    unlev = s2_real(w, e, cash, cap=S2_UNLEV_CAP, spread_yr=0.0)
     led_path = store / "daily.csv"
     old = pd.read_csv(led_path, parse_dates=["date"]) if led_path.exists() else pd.DataFrame(columns=["date"])
     new_days = ready_days(s2, close, last_bar, now, set(pd.DatetimeIndex(old["date"])))
@@ -360,11 +396,13 @@ def add_days(store: Path, now: pd.Timestamp, refresh: bool = True) -> pd.DataFra
                          s1_micro=mk["net_micro"].mean() if len(mk) else np.nan,
                          s1_schwab_emini=mk["net_schwab_emini"].mean() if len(mk) else np.nan,
                          s1_schwab_micro=mk["net_schwab_micro"].mean() if len(mk) else np.nan,
+                         s1_schwab_etf=mk["net_schwab_etf"].mean() if len(mk) else np.nan,
                          s1_markets=len(mk), s1_fills=int(mk["fills"].sum()) if len(mk) else 0,
                          s1_lev=mk["lev"].mean() if len(mk) else np.nan,
                          s1_short_days=int((mk["bars"] < S1.MIN_BARS).sum()) if len(mk) else 0,
                          s2_etfs=int(s2.at[d, "n"]), s2_lev=s2.at[d, "lev"], s2_real=real.at[d, "net"],
-                         s2_real_lev=real.at[d, "lev"], s2_fin=real.at[d, "fin"], added=now.strftime("%Y-%m-%d %H:%M")))
+                         s2_real_lev=real.at[d, "lev"], s2_fin=real.at[d, "fin"], s2_unlev=unlev.at[d, "net"],
+                         s2_unlev_lev=unlev.at[d, "lev"], added=now.strftime("%Y-%m-%d %H:%M")))
         _append(store / "s1_days.csv", mk)
         _append(store / "s1_decisions.csv", log[log["date"] == d])
         book_path = store / "s2_book.csv"
@@ -376,7 +414,8 @@ def add_days(store: Path, now: pd.Timestamp, refresh: bool = True) -> pd.DataFra
             _append(book_path, book)
     led = pd.DataFrame(rows) if not len(old) else (pd.concat([old[BASE], pd.DataFrame(rows)], ignore_index=True) if rows else old)
     if len(led):
-        led = portfolio(led.set_index("date"), s2.loc[s2.index < START, "net"], real.loc[real.index < START, "net"]).reset_index()
+        led = portfolio(led.set_index("date"), s2.loc[s2.index < START, "net"], real.loc[real.index < START, "net"],
+                        unlev.loc[unlev.index < START, "net"]).reset_index()
         if len(old) and not np.allclose(old["usd"].to_numpy(float), led["usd"].to_numpy(float)[:len(old)], equal_nan=True):
             raise RuntimeError("an earlier ledger row would change: the ledger only grows")
         led.to_csv(led_path, index=False)
