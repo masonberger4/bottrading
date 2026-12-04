@@ -1142,7 +1142,7 @@ Description (no new row):
   changed.
 - Not built: the index version (closed; S1 holds it), sector funds (need member-stock volumes by date).
 
-## TL1, the tax-loss rebound in municipal closed-end funds, scored once 2026-12-04 02:07 UTC (pre-registration cf1c605; builder 6219ab3 pushed before the run)
+## TL1, the tax-loss rebound in municipal closed-end funds, scored once 2026-12-04 01:43 UTC (pre-registration cf1c605 pushed 01:39; builder 6219ab3 pushed 01:43, before the run)
 Family 9 of the round 2 map. Rule: on the second-to-last trading day of December, sort the municipal closed-end funds
 on the year's price change; buy the lowest third at the close of the last trading day of December, equal dollars,
 sell at the close of the last trading day of January. One round trip a year, long-only, a cash account can do it.
