@@ -2,8 +2,8 @@
 
 Thread "Find new strategy ideas, round 3". The ranking below is research only: no return of any rule was computed for
 it and nothing is scored or counted. Rounds 1 and 2 are strategy_map_2026-12-03.md and
-strategy_map_round2_2026-12-03.md; nothing here repeats them. The first family is being tested in this thread
-(PREREG_DV1.md).
+strategy_map_round2_2026-12-03.md; nothing here repeats them. The first family was then tested in this thread
+(PREREG_DV1.md): NOT CONFIRMED and not replicated, see NOTE.md section DV1.
 
 ## 1. What the record says now
 
@@ -61,7 +61,7 @@ Notes on Tier 1:
 
 | fix | what changes | size |
 |---|---|---|
-| A. Run intraday momentum (S1) in SPY, QQQ and DIA instead of futures | The audit found S1 loses on micro futures (-1.68) because $2.25 a side is charged on a tenth of the size, and one E-mini needs $212k to $452k. The ETFs cost no commission and about 0.1 to 0.3 bp a side in spread, less than the E-mini all in. The $25,000 day-trading minimum was abolished: the SEC approved FINRA's change on 2026-04-15, effective 2026-06-04, and Schwab stopped counting day trades on 2026-06-08. The paper itself (Zarattini, Aziz, Barbon) is on SPY. | S1 would sit between 0.41 (E-mini all in) and 0.64 (registered) for ANY account size. A cost row on the futures bars we already use; no sealed file is opened. Recommended to the audit or paper thread today. |
+| A. Run intraday momentum (S1) in SPY, QQQ and DIA instead of futures | The audit found S1 loses on micro futures (-1.68) because $2.25 a side is charged on a tenth of the size, and one E-mini needs $212k to $452k. The ETFs cost no commission and about 0.1 to 0.3 bp a side in spread, less than the E-mini all in. The $25,000 day-trading minimum was abolished: the SEC approved FINRA's change on 2026-04-15, effective 2026-06-04, and Schwab stopped counting day trades on 2026-06-08. The paper itself (Zarattini, Aziz, Barbon) is on SPY. | DONE the same day by the audit thread (PR #428, AUDIT.md part 6): the ETF form gives back the registered figure, Sharpe 0.64 to 0.67 over 12 years, for ANY account size (0.17 at twice the cost); the pair with S2 unlevered is 1.13 (t 2.9) on the choosing years and 0.70 (t 1.6) on 2014-18. |
 | B. Never borrow from Schwab for the trend book (S2) | Schwab's margin loan costs 11.825%; an index or Treasury future carries the same exposure at about the bill rate. | About 6 to 7% a year on every borrowed dollar. Use futures for the levered part where one contract fits, otherwise run S2 without borrowing. |
 | C. Park idle cash in a money fund or bills | The bond fund rule, month-end Treasuries and Kalshi all sit in cash most days. A sweep account pays almost nothing; a money fund or Treasury bills pay the bill rate, and bill interest is free of state tax. | The bill rate on the idle balance, certain. |
 | D. Put each rule in the right account | Roth at Vanguard (stocks, ETFs and funds only; no margin, shorting, futures or leveraged funds): month-end Treasuries, the dividend rule if it passes, the Vanguard bond fund book. All their gains are short-term, taxed as ordinary income in a taxable account and not at all in the Roth. Taxable at Schwab: futures (60% of gains taxed as long-term whatever the hold), muni bond funds (income free of federal tax), Kalshi (ordinary income, treatment not settled). General rules, not tax advice. | A short-term rule keeps about a quarter to a third more of its gain in the Roth. |
@@ -92,10 +92,10 @@ bonuses (1 to 3% of assets moved, when offered), reverse splits that round a fra
 
 ## 3. Recommended next 3 lanes (the coordinator decides)
 
-1. **Dividend calendar price pressure (family 1).** Started in this thread: PREREG_DV1.md, choosing 2016-21 on the
-   survivor-free Alpaca bars, 2022 on sealed for this lane.
-2. **Cost fix A: S1 in the ETFs.** One cost row on the bars we already use; it may put the pair back as a lead for a
-   small account. Best done by the audit or paper thread, which own the S1 cost code.
+1. **Dividend calendar price pressure (family 1).** TESTED in this thread and closed: the pay-date effect is gone in
+   2016-21 (-2.7 bp a basket day before costs, Newey-West t -3.26 after costs; PREREG_DV1.md, NOTE.md).
+2. **Cost fix A: S1 in the ETFs.** Done on 2026-12-04 by the audit thread (PR #428): the pair is back at its
+   registered size for a small account. What is left is the coordinator's ruling on which cost row the last look uses.
 3. **Kalshi running-tally contracts (family 2).** TSA first. Best in the Kalshi model thread once its weather and
    index rows are in, since it reuses that scorer; it needs only the tape of these series.
 
