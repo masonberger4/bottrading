@@ -725,3 +725,419 @@ Reading it:
 
 Counts: 6 look rows BL0001-BL0006 (shared count +6). 2014-18 is now SPENT for these 47 futures; 2023 on untouched
 (the free files end 2024-03-28). Nothing bought.
+
+## MF1: a trend rule on stale-priced bond mutual funds, bought and sold at NAV (PREREG_MF1.md at effc0b6; code at 7d7e8bb before the run; scored once; SURVIVORS ONLY)
+97 funds from Yahoo (45 high-yield, 15 bank-loan, 24 muni, 13 emerging-debt; 27 no-load). Rule R21: in a fund when its
+own excess total return of the last 21 days is above zero, else in bills; the order uses NAVs up to yesterday, fills at
+today's NAV and earns from tomorrow. Hold rule: no sale for 30 days after a purchase, no re-purchase for 30 days after
+a sale. No leverage, no spread, no commission. Judged on 2010-13 + 2019-22 (2,014 days).
+
+RESULT: THE JUDGED ROW PASSED all six written checks. It is a LEAD, not a claim of profit: t 3.03 against the counted
+bar of 4.14, survivors only, eight years.
+
+Stale NAVs smooth the daily series (the daily Sharpe of the judged row is 2.10, the monthly one 1.05), so every figure
+below is the honest one: monthly Sharpe, Newey-West t with 20 lags, dollars with the monthly risk set to $1,000 a day.
+
+| row (2010-13 + 2019-22) | monthly Sharpe | NW t | % a year over bills | $ a year | drawdown | alpha over holding, % a year (t) |
+|---|---|---|---|---|---|---|
+| Held: the funds, always in | 0.52 | 1.38 | 3.82 | 8,305 | 46,993 | |
+| R21, no hold rule (not allowed) | 1.55 | 4.32 | 5.58 | 24,694 | 23,178 | 4.65 (4.69) |
+| **R21, hold 30 / block 30 (JUDGED)** | **1.05** | **3.03** | 3.86 | 16,628 | 40,716 | 2.82 (2.81) |
+| R21, hold 60 | 1.09 | 2.98 | 4.27 | 17,257 | 35,732 | 3.11 (2.70) |
+| R21, hold 90 | 1.23 | 3.47 | 5.26 | 19,582 | 35,097 | 3.91 (3.17) |
+| R21, hold 30, no re-buy block | 0.94 | 2.63 | 4.47 | 14,907 | 31,112 | 2.81 (3.36) |
+| R5, hold 30 | 1.03 | 2.77 | 3.90 | 16,388 | 40,328 | 2.14 (3.52) |
+| R63, hold 30 | 1.16 | 3.28 | 3.87 | 18,378 | 26,582 | 3.03 (3.40) |
+| Judged row paying 1% on sales inside 90 days | 0.32 | 0.90 | 1.28 | 5,010 | 53,228 | 0.19 (0.17) |
+| ETF signal (close of t-1), hold 30 | 0.93 | 2.79 | 3.61 | 14,705 | 49,509 | 2.64 (2.37) |
+| ETF signal, same-day close (upper bound) | 0.90 | 2.64 | 3.76 | 14,364 | 45,571 | 2.39 (2.65) |
+| The same rule on HYG, BKLN, MUB, EMB at traded prices, after costs | 0.25 | 0.75 | 1.06 | 3,925 | 54,693 | |
+| Judged rule, the 27 no-load funds only | 0.91 | 2.64 | 3.32 | 14,469 | 42,560 | |
+| Judged rule: high-yield alone | 0.67 | 1.96 | 3.20 | 10,566 | 40,890 | |
+| Judged rule: bank loans alone | 1.61 | 4.54 | 4.16 | 25,506 | 27,455 | |
+| Judged rule: munis alone | 1.05 | 3.21 | 4.43 | 16,718 | 29,296 | |
+| Judged rule: emerging debt alone | 0.53 | 1.54 | 3.63 | 8,363 | 49,273 | |
+| S2 + judged rule at equal risk (holds a seen sleeve) | 0.97 | 2.81 | | 15,750 | 33,417 | |
+
+| early rows (not judged) | monthly Sharpe | NW t | % a year over bills | alpha over holding (t) |
+|---|---|---|---|---|
+| 2000-04 held / R21 no rule / R21 hold 30 | 1.09 / 2.47 / 2.16 | 2.40 / 5.34 / 4.75 | 5.29 / 7.12 / 6.20 | - / 4.68 (6.24) / 3.61 (4.96) |
+| 2005-09 held / R21 no rule / R21 hold 30 | 0.22 / 1.75 / 1.35 | 0.48 / 3.93 / 3.00 | 2.18 / 8.31 / 6.31 | - / 7.70 (4.63) / 5.62 (3.81) |
+
+The six checks: (a) NW t 3.03 >= 2; (b) both periods positive (monthly Sharpe 1.55 in 2010-13, 0.68 in 2019-22);
+(c) alpha over holding 2.82% a year, t 2.81; (d) alpha over S2 (same day and five lags) 3.60% a year, t 2.71, and
+S2 + rule 0.97 against S2 alone 0.66 on the same 1,894 days; (e) hold 60 and hold 90 positive with positive alphas;
+(f) no-load funds positive. By year, judged row against held, % over bills: 2010 7.2 / 9.2, 2011 1.8 / 5.0,
+2012 9.2 / 13.2, 2013 1.5 / 0.3, 2019 4.9 / 8.5, 2020 10.2 / 4.2, 2021 1.7 / 3.2, 2022 -5.6 / -13.0.
+
+Reading it:
+- It adds to S2 and is not S2. Correlation with S2 0.04 daily, -0.06 monthly; with P -0.03. Held funds have no
+  significant alpha over S2 (t 1.09); the rule has (t 2.71).
+- The edge is the stale price, not credit trend. The same rule on the ETFs at traded prices makes 1.06% a year
+  (t 0.75); on the funds at NAV it makes 2.79% a year more (t 4.14). An ETF signal is no better than the fund's own
+  NAV. The funds are as stale as ever: first-order autocorrelation of the median fund 0.33 / 0.02 / 0.29 / 0.20
+  (HY / loans / muni / EM) in 2000-04, 0.37 / 0.35 / 0.50 / 0.36 in 2010-13, 0.33 / 0.40 / 0.57 / 0.27 in 2019-22;
+  the ETF of the day before predicts the fund with a slope of 0.2 to 0.5. Fair-value pricing after 2004 did not
+  remove it in bond funds. Yahoo's NAV dates line up with ETF dates (same-day correlation 0.64 to 0.73 is the
+  largest; the fund never leads the ETF), so the result is not a date-stamp error.
+- The hold rule costs about 40% of the raw effect (alpha 4.65% without it, 2.82% with it) and longer holds did not
+  hurt: hold 90 made the most (5.26% a year) and never sells inside 90 days, so it pays no Schwab fee and no
+  redemption fee. A 1% fee on short sales wipes the hold-30 form out (alpha 0.19%). Hold 90 was a reported row,
+  not the judged one; choosing it now would be choosing on seen years.
+- Bank loans and munis carry it (1.61 and 1.05); high-yield and emerging debt are weaker (0.67, 0.53).
+- It decayed: alpha over holding 3.6% (2000-04), 5.6% (2005-09), 2.8% (judged years); monthly Sharpe 1.55 in
+  2010-13 and 0.68 in 2019-22. It lost 5.6% in 2022 (held lost 13.0%).
+- The size is small for a small account. No leverage is possible, so $1,000 of honest daily risk needs about $431,000
+  in the funds; on $25,000 the judged row is about $965 a year over bills (3.86%), with a worst fall of about 9.4%
+  of capital. Trades: 3.5 round trips a fund a year (2.2 at hold 90), about 64% of days invested.
+
+Limits: survivors only (funds that exist today and came to mind); Yahoo's distribution records were not checked
+against the funds' own (a missed capital-gain payout reads as a loss; 635 distributions were treated as special);
+funds can refuse a frequent trader whatever the stated rule; fund minimums ($1,000 to $3,000 each) limit how many a
+small account can hold; two of the three papers were read as abstracts only. Power at the planned size was 28% to
+61%, so a pass this size is more likely than usual to be flattered by luck.
+
+What the written rule earns: a request to the coordinator for this lane's own look at 2014-18 (never read for
+these funds), the broker question for Mase, and a paper test. Nothing is re-tuned.
+
+Counts: 24 rows MF0001-MF0024 (shared count +24: 1,573 to 1,597 if no other lane merged between). 2014-18 and
+2023 on untouched for these funds. Nothing bought.
+
+## MF1, the lane's own look at 2014-18 (coordinator's approval 2026-12-03 22:44 UTC; module pushed at 4784255 before the run; run once; outside the five holdout looks)
+Integrity first: the rows rebuilt on the look's path equal the registered run on every open day (difference 1e-16).
+Pass rule written before the run: the judged row positive over bills with Newey-West t >= 1; its alpha over holding
+the funds positive with t >= 1; its mean above the same rule on the ETFs at traded prices.
+RESULT: LOOK PASSED, on all three, with room.
+
+| row (2014-18, 1,258 days) | monthly Sharpe | NW t | % a year over bills | $ a year | drawdown | alpha over holding (t) | by year, % |
+|---|---|---|---|---|---|---|---|
+| Held: the funds, always in | 0.87 | 2.02 | 2.98 | 13,877 | 25,930 | | +4.5, -0.7, +8.6, +6.3, -3.9 |
+| R21, no hold rule (not allowed) | 1.82 | 4.33 | 3.98 | 28,901 | 9,267 | 2.93 (5.06) | +5.0, +1.5, +9.7, +4.4, -0.6 |
+| **R21, hold 30 / block 30 (the look's row)** | **1.35** | **3.26** | 3.04 | 21,532 | 15,504 | 1.74 (3.20) | +3.5, +1.2, +7.0, +3.9, -0.4 |
+| R21, hold 90 | 1.03 | 2.51 | 2.83 | 16,362 | 16,855 | 0.91 (1.79) | +4.5, +1.0, +6.4, +4.1, -1.9 |
+| The look's row, 27 no-load funds only | 1.20 | 2.96 | 2.73 | 19,040 | 15,414 | 1.46 (2.62) | +2.7, +0.9, +7.1, +3.5, -0.5 |
+| Same rule on the ETFs at traded prices, after costs | 0.39 | 0.93 | 0.92 | 6,152 | 29,278 | | +1.8, -0.8, +3.1, +1.5, -1.1 |
+
+Dollars are at the honest size (monthly risk = $1,000 a day). The rule beat the ETF form by 2.12% a year (t 4.28).
+
+Reading it:
+- The rule held up on years it had never seen: the same return as holding the funds (3.0% a year over bills) on
+  about 60% of the risk, one small losing year in five, and the alpha over holding did not fade to nothing
+  (1.74% a year against 2.82% on the judged years; t 3.20).
+- The edge is again the stale NAV: the identical rule on the ETFs made 0.92% (t 0.93).
+- Hold 90 was the best form on the judged years and the weakest here (alpha 0.91%, t 1.79). Had the rule been
+  switched to hold 90 after the first run it would have looked worse now; the registered hold 30 stands.
+- All 13 scored years together: eleven winning years, two losers (2018 -0.4%, 2022 -5.6%). Still not a claim of profit: every
+  figure is on funds that exist today, the size is 3% to 4% a year over bills on money that cannot be levered, and
+  the test that counts for a rule traded by hand through fund companies is whether the orders are accepted.
+
+What a small account can really do (checked today at the source unless marked):
+- Vanguard: no purchase back into a fund for 30 calendar days after selling it, any amount (fund filings). Minimum
+  $3,000 a fund (memory).
+- T. Rowe Price: the same 30-day block after a sale, but trades of $5,000 or less are exempt (fund filings).
+  Minimum $2,500 a fund (memory).
+- Fidelity's own funds: a round trip is a sale inside 30 days of the purchase; two in one fund in 90 days block
+  that fund for 85 days (fund filings). No minimum (FFRHX shows $0). At a Fidelity brokerage account, other
+  families' no-fee funds cost $49.95 when sold inside 60 days; Fidelity's own funds are exempt (Fidelity fee page).
+- Schwab: $49.95 on a no-fee fund sold after 90 days or less (Schwab pricing page).
+- Fund redemption fees (1% to 2% inside 30 to 90 days) were common until about 2016-19; whether any of the 27 funds
+  still has one was NOT checked fund by fund. The fee row shows what one does: it removes the edge.
+- So the registered rule (hold more than 30 days, no re-purchase for 30) is inside the stated rules at Vanguard,
+  T. Rowe Price and Fidelity for their own funds. Fidelity's seven (SPHIX, FAGIX, FHIFX high-yield; FFRHX loans;
+  FTABX, FHIGX munis; FNMIX emerging debt) cover all four groups with no minimum; that subset was not scored.
+- Every prospectus also lets the fund refuse any buyer it judges a frequent trader, whatever the stated rule.
+  About 3.5 round trips a fund a year is light, but only real orders show whether it is accepted.
+
+What the look's written rule earns: a forward paper test on the no-load funds and the broker question for Mase.
+2023 on stays sealed for one last check before money.
+
+Counts: 6 look rows ML0001-ML0006 (look rows are not counted). 2014-18 is now SPENT for these funds; 2023 on
+untouched. Nothing bought.
+## MF1 at Mase's brokers: Schwab, and a Roth IRA at Vanguard (2026-12-04; `mf1_broker_fit.py` pushed at 9f4f3ea before it ran; AFTER THE FACT, not a test)
+Mase (2026-12-04 00:12 UTC): Schwab is his broker; he also has a Roth IRA at Vanguard. What that changes:
+
+Schwab (its public fund pages, read for all 97 funds on 2026-12-04; table `mf1_schwab_funds.csv`):
+- 67 of the 97 are in Mutual Fund OneSource: no load (the A shares are load-waived there), no transaction fee, minimum
+  $1. Schwab charges $49.95 when a OneSource fund is sold 90 days or less after its purchase.
+- The other no-load funds we had counted on (Vanguard's four, Fidelity's seven, Northeast, Payden, Osterweis) are
+  transaction-fee funds at Schwab: up to $74.95 on every purchase. Not usable for this rule in a small account.
+- Fund redemption fees as Schwab shows them: 0.00% for 96 funds, 2.00% for PAXHX. So NHFIX and USHYX, left out of the
+  hold-30 paper book for doubt, show no fee today.
+- So at Schwab the registered hold-30 rule costs about 2.7 sales a year inside 90 days x $49.95 = about $136 a year a
+  fund position (5.5% a year on $2,500 a fund, 1.4% on $10,000, 0.5% on $25,000): it removes the edge in a small
+  account. THE FORM THAT FITS SCHWAB IS HOLD 90: no fee at all, and 63 funds qualify (HY 27, LOAN 14, MUNI 17, EM 5;
+  less PRHYX closed, LBHYX bad data, PAXHX fee, and the $100,000-minimum classes). The loan group goes from one
+  no-load fund to 14.
+
+Vanguard (fund filings and its fee page, read 2026-12-03/04):
+- Vanguard's own funds: no purchase back into a fund for 30 days after selling it; no fee. The registered hold-30
+  rule fits. Only four of the 97 are Vanguard's: VWEHX (high-yield), VWAHX, VWLTX, VWITX (municipal). $3,000 minimum
+  each. Municipal funds in a Roth give up their tax exemption for nothing, so the Roth book is really VWEHX plus
+  three funds one would not otherwise put there.
+- Other families' no-fee funds at Vanguard Brokerage cost $50 when sold inside 60 days; hold 90 clears that. Which of
+  the 63 are on Vanguard's no-fee list was NOT checked.
+- The Roth's advantage: every switch is tax-free. In a taxable account the income is ordinary income and every gain
+  on a hold under a year is short-term.
+
+Scored once, after the fact (both windows already seen for the full list; these rows cannot pass or fail anything):
+
+| Book | Window | Funds | Monthly Sharpe | NW t | % a year over bills | Holding the same funds | Alpha over holding (t) | $ a year at $1k honest daily risk | Worst drawdown |
+|---|---|---|---|---|---|---|---|---|---|
+| Schwab, hold 90, OneSource | 2010-13 + 2019-22 | 63 | 1.19 | 3.34 | 5.06 | 3.66 | 3.78 (3.07) | $18,841 | $35,387 |
+| Schwab, hold 90, OneSource | 2014-18 | 63 | 1.07 | 2.61 | 2.90 | 2.89 | 1.10 (2.08) | $17,091 | $16,713 |
+| Vanguard, hold 30, own four | 2010-13 + 2019-22 | 4 | 0.52 | 1.44 | 2.34 | 3.99 | 0.22 (0.19) | $8,194 | $43,832 |
+| Vanguard, hold 30, own four | 2014-18 | 4 | 1.44 | 3.44 | 3.07 | 3.24 | 1.70 (2.85) | $22,924 | $16,144 |
+
+- Schwab book by year: 2010 +9.2, 2011 +2.7, 2012 +11.0, 2013 +1.9, 2014 +4.7, 2015 +1.3, 2016 +6.5, 2017 +3.9,
+  2018 -1.8, 2019 +6.7, 2020 +12.9, 2021 +3.0, 2022 -6.9 (percent over bills). It is the registered hold-90 row
+  (5.26% and 2.83%) on two thirds of the funds, and it reads the same. On $25,000: about $1,265 a year over bills on
+  the judged years, about $725 on 2014-18, before tax.
+- Vanguard book: on the judged years it made LESS than holding the four funds (2.34% against 3.99%) with no alpha;
+  on 2014-18 it had alpha. Four funds, three of them municipal, is too thin to carry the rule. Not a book to fund.
+- Limits: survivors only; Schwab's list is as of today (a fund can leave OneSource); a fund may refuse a frequent
+  trader whatever the stated rule; the review's honest Sharpe of about 0.9 for the lane still stands.
+
+Paper: two books added before any order was written (`runs/paper_p1/PREREG_PAPER_MF1.md`, "the broker books"):
+`schwab` (hold 90, the 63 funds) and `vanguard` (hold 30, the four), beside the two existing books.
+Counts: MF0025, MF0026 counted (shared count +2); ML0007, ML0008 are look rows, not counted. No slot, no look used.
+
+## F1, ETF flow reversal on tight-spread ETFs (2026-12-03; PREREG_F1.md at 593e560, pushed before any return was read; scored once; ids FL0001-FL0009)
+Brown, Davies, Ringgenberg (2021): hold the ETFs with the largest redemptions, short those with the largest
+creations, one month. Daily shares outstanding from the public files of iShares, SPDR and ProShares (837 funds
+LISTED TODAY; closed funds are missing), prices from Yahoo. Coverage counted first: 63 to 87 funds a month pass the
+tight-spread rule (price $20+, $25 million a day) in 2007-13 and 130 to 182 in 2019-22, 9 to 22 of them geared.
+Window 2007-07..2013 + 2019-22, 125 months, 2,625 days. Dry run on random returns first, then the one run.
+
+RESULT: NOT CONFIRMED (judged row t 1.11 against the written t >= 2; negative in 2019-22; the ungeared row loses).
+
+| row | Sharpe | t | t at 2x costs | $ a year | drawdown | before 2010 / 2010-13 / 2019-22 |
+|---|---|---|---|---|---|---|
+| 1 paper's sample, tenths, BEFORE costs (replication) | 0.50 | 1.60 | | 7,873 | 33,218 | 0.74 / 0.69 / 0.23 |
+| 2 paper's sample, ungeared only, before costs | 0.02 | 0.06 | | 279 | 46,460 | 0.24 / -0.29 / 0.11 |
+| 3 tight funds, fifths, before costs | 0.41 | 1.33 | | 6,528 | 33,338 | 0.61 / 0.65 / 0.05 |
+| **4 tight funds, after costs and borrow (JUDGED)** | **0.35** | **1.11** | 0.90 | 5,479 | 33,759 | 0.57 / 0.53 / -0.07 |
+| 5 tight ungeared only, after costs | -0.29 | -0.95 | -1.43 | -4,668 | 91,181 | -0.10 / -0.78 / -0.05 |
+| 6 tight geared only (thirds), after costs | 0.46 | 1.50 | 1.32 | 7,367 | 34,219 | 0.95 / 0.86 / -0.18 |
+| 7 tight ungeared, redeemed fifth minus all (long-only tilt) | -0.32 | -1.03 | -1.31 | -5,080 | 81,615 | -0.26 / -0.58 / -0.15 |
+| 8 tight ungeared, all minus created fifth (short side) | -0.18 | -0.56 | -1.07 | -2,778 | 71,122 | 0.08 / -0.77 / 0.05 |
+| 9 tight ungeared, WEEKLY, after costs | -0.18 | -0.57 | -2.06 | -2,790 | 49,542 | 0.16 / -0.25 / -0.48 |
+
+Dollars are with one day's standard deviation = $1,000. Row 4 by year, $k: 2007 0, 2008 +22, 2009 +18, 2010 +7,
+2011 +8, 2012 +5, 2013 -1, 2019 +3, 2020 +5, 2021 -1, 2022 -9. $1,000 a day needs about $51,000 on each side
+(10.8% a year on that at 31% volatility). Costs and borrow take 2.1% a year. Correlation with P 0.01.
+
+The five written checks on row 4: (a) t >= 2 NO (1.11); (b) every sub-period positive NO (2019-22 -0.07);
+(c) positive at twice the costs yes; (d) intercept on SPY, EFA, IEF, GLD with Newey-West t >= 2 NO (14.7% a year,
+t 1.72; the book ran short stocks and bonds on average, betas -0.35 and -0.44); (e) ungeared row positive NO.
+
+Reading it:
+- The paper's effect is in this data only where the paper says most of it is: geared funds. With geared funds in,
+  the paper's own sort made 13.8% a year before costs (the published low end is about 10%), though at t 1.60, not
+  the published 3 to 4. Without them there is nothing at all, before any cost: 0.15% a year in the paper's sample
+  (published: 2.3%), and a loss in the tight funds. So for plain ETFs the flow carries no signal here.
+- The geared part is two crash years. 2008 and 2009 are 70% of row 4's dollars. It is a bet against whichever
+  leveraged funds people piled into, on about 5 to 7 funds a side, at 69% volatility, and it needs shorting geared
+  funds, which a small account can rarely borrow.
+- After the paper's sample ends it is gone: every tight row is flat to negative in 2019-22, and the paper's own
+  sort drops to 0.23. This is the first reading after 2016 that we know of, and it says the effect has faded.
+- Weekly is worse than monthly (the costs triple). The long-only tilt and the short side each lose alone.
+- Limits: funds listed today only; three issuers (no Vanguard, Invesco, Direxion); the power line was 12% to 31%,
+  so the miss on row 4 alone would be weak evidence. What makes the close firm is rows 2 and 5 together with
+  2019-22: the size is not there before costs in the funds a small account can trade.
+- The Alpaca spread check (quoted half-spread at 15:50 of the 223 funds eligible in 2019-22, measured by the
+  opening-breakout lane, which holds the key): NOT DONE. The request was queued behind that lane's own four-hour
+  download and was cancelled on 2026-12-04 00:27 UTC by the coordinator's decision, because it cannot change this
+  verdict: row 3 fails before any cost is charged. This is a departure from PREREG_F1.md, which listed the check
+  as a description. So the 2.5 bp a side stays an assumption, checked only by arithmetic (the median tight fund
+  trades at $60 and $113 million a day, where one cent is 1.7 bp wide, 0.8 bp a side). If this family is ever
+  reopened, measure the spreads first (the fund list is etf_flows/eligible_2019_22.csv).
+
+By the written rule the miss closes monthly and weekly flow reversal on tight funds from these three issuers.
+Nothing is re-tuned. No look at 2014-18 is asked for. Not built: newly launched theme ETFs (small and wide for
+their first years; a different universe and cost).
+Counts: 9 rows FL0001-FL0009 (shared count +9: 1,597 to 1,606 if no other lane merged between). Nothing bought. 2014-18 and 2023 on untouched for these funds.
+
+## FM1, strategies traders post on forums, scored once 2026-12-04 (PREREG_FM1.md at d07683a; builders e118f53 pushed before the run; exploratory, no slot, no look)
+Asked by Mase ("what about people posting trading strategies on forums like reddit"). Searched r/algotrading,
+r/Daytrading, r/LETFs, r/thetagang, QuantConnect, Elite Trader, TradingView, Composer. No post was found with both a
+broker-verified record and its rules: the posts with live results keep the rules, the posts with rules show a
+backtest. Ten candidates ranked in PREREG_FM1.md; five were complete, new here and testable on free data.
+ETF rules: CHOOSE = to 2013 and 2019-22, fills at the signal close, costs 2 to 10 bp a side. Gap short: Alpaca daily
+bars 2016-21 with dead tickers. Dollars with one day's standard deviation = $1,000.
+
+| id | row (after costs) | days | Sharpe | t | t at 2x costs | t a day late | alpha t over holding the fund | first period | 2019-22 | $ a year | drawdown |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| FM0001 | A1 QQQ dip-buy as posted | 4,735 | 0.83 | 3.61 | 3.49 | 1.94 | 3.55 | 0.88 | 0.64 | 13,212 | 23,968 |
+| FM0002 | **A2 QQQ dip-buy, 300-day exit (lead row)** | 4,735 | 0.75 | 3.23 | 3.03 | 2.05 | 2.97 | 0.84 | 0.34 | 11,820 | 24,927 |
+| FM0003 | **B In & Out (lead row)** | 2,478 | 1.23 | 3.84 | 3.81 | 3.95 | 3.48 | 1.65 | 0.58 | 19,451 | 38,038 |
+| FM0004 | B after it was posted, 2020-11..2022-12 | 545 | -0.72 | -1.05 | -1.07 | -1.06 | 0.10 | | -0.72 | -11,382 | 42,206 |
+| FM0005 | **C TQQQ For The Long Term (lead row)** | 1,571 | 2.29 | 5.72 | 5.62 | 2.66 | 5.33 | 1.39 | 2.68 | 36,374 | 16,166 |
+| FM0006 | **D Connors RSI(2) on SPY (lead row)** | 6,044 | 0.73 | 3.57 | 3.35 | 3.07 | 3.04 | 0.76 | 0.58 | 11,564 | 37,925 |
+| FM0007 | D after the book, 2009..2013 + 2019-22 | 2,266 | 0.46 | 1.39 | 1.27 | 1.51 | 0.62 | 0.39 | 0.58 | 7,353 | 34,468 |
+| FM0008 | **E1 short 50%+ gap-ups at the open, day volume $2M+ (lead row)** | 1,511 | 1.07 | 2.61 | -1.73 | | | 0.63 | 1.37 | 16,914 | 17,216 |
+| FM0009 | E2 the same, prior 20-day volume $200k+ | 1,511 | 1.27 | 3.12 | -0.72 | | | 1.08 | 1.47 | 20,195 | 16,064 |
+(E rows: periods are 2016-18 and 2019-21.)
+
+By the written test (t >= 2, each period positive, positive at twice the costs, alpha t >= 2 over holding the fund,
+positive after publication where there are such days): **A2, C and D are LEADS; B and E1 are not.**
+
+Reading it, rule by rule:
+- **Every one of them replicates its post.** A1 makes 15.1% a year (posted 14.6%); B 18.7% (posted 20.2%); C 164% a
+  year at 72% volatility (Composer shows 155%). So the posters did not invent their backtests. What a backtest of
+  the poster's own years cannot say is whether the rule was fitted to them.
+- **B (In & Out) is the one rule with years after its post inside CHOOSE, and it failed them.** Posted 2020-10 with
+  Sharpe 1.62; since then -9.8% a year, Sharpe -0.72, and 2022 alone lost $33k at $1k risk: its "out" side is long
+  Treasuries, which fell with stocks. Out of stocks 62% of days, 87 switches. Not a lead; closed.
+- **D (RSI(2), book of 2008) is the same lesson, milder.** Whole sample 0.73 and alpha t 3.04; after the book 0.46,
+  t 1.39, alpha t 0.62 (1.4% a year). It kept making a little money; nothing separates it from luck. It holds SPY
+  10% of days. A lead by the letter (positive after the book), a weak one.
+- **A2 (QQQ dip-buy)**: the posted "2.11 Sharpe" counts only the days it holds QQQ (we get 2.01 that way). On all
+  days it is 0.75, alpha 8.7% a year over holding QQQ at a beta of 0.23, in the market 15% of days. 2019-22 is
+  0.34 against 0.84 before 2014; losing years 2012, 2019, 2022. A day late it halves (t 2.05): it needs the fill
+  at the signal close. Posted 2024-05, so every scored year was in the poster's sample. Correlation with D 0.39.
+- **C (TQQQ For The Long Term)**: t 5.72, above the counted bar of 4.14, and that is exactly why it is not
+  believed yet: a tree with seven thresholds fitted on 2011-22 and scored on 6.2 of those same years. 84% of days
+  it simply holds TQQQ (which made 57% a year here); the rest is 4% of days in UVXY, 5% in SQQQ, 3% in each of TLT
+  and TECL, and those few days carry the alpha. A day late t falls from 5.72 to 2.66. Its only honest test is the
+  time since it was posted (2023 on, sealed). Composer's own page claims about 62% a year out of sample from
+  2023-01-24 at Sharpe about 1.1 with a 57% drawdown; not checked by us.
+- **E (shorting small-cap gap-ups)**: the edge before costs is the largest in this lane: 1,835 trades, +5.3% a
+  trade, t 6.9, positive every year (3.7% to 6.0%). 74% of trades are not stopped and make 15% on average; 26% hit
+  the 30% stop. After the post's own costs (1% in, 1% out, 2% on a stop, 1% borrow: 3.3% a trade) it keeps 2.0% a
+  trade, t 2.61; at twice those costs it loses (t -1.73). So it fails the written test on costs, and the true cost
+  is the part no backtest has: whether the shares can be borrowed and at what fee. These are liquid on the day
+  (median day volume $159M, median open $4.97), so the 1% fills may be harsh; the 1% borrow is probably kind.
+  E2, which uses nothing from the day itself, agrees (t 3.12, -0.72 at twice the costs). 2020 is 37% of the trades
+  and half the dollars. Not a lead; closed as a backtest. What is left is a measurement, not a re-tune (below).
+
+What follows (recommendations; the coordinator decides):
+1. D: ask for this lane's own look at 2014-18. It is after the book, so it is a real test of the oldest forum
+   rule. Written pass line: positive after costs with t >= 1 and alpha over SPY positive.
+2. C and A2: their only real test is the years after their posts (2023 on for C, 2024-06 on for A2), which are
+   sealed. A look there reads daily closes of QQQ and the leveraged funds only (no futures file, no minute file).
+   If the coordinator rules that out, the alternative is a forward paper book, which costs nothing and takes months.
+   Power is thin for A2 (2.5 years) and fair for C (3.9 years).
+3. E: measure the borrow before anything else. Interactive Brokers publishes a free file of shortable shares and
+   indicative fees; a forward paper log of the day's 50%+ gappers against that file would answer the one open
+   question. No re-test on 2016-21.
+4. Not tested and why: 3x funds above the 200-day average (the trend family we hold as S2 and S3); HFEA (borrowed
+   buy-and-hold); 0DTE condors and the wheel (options lane closed, chains are paid); Turnaround Tuesday, Double 7s,
+   IBS (same family as A and D); the regime-based overnight post (rules not given).
+
+Limits: the TQQQ tree's thresholds are recalled, not re-read today (Composer's page confirms the eight funds and
+daily trading; our 164% a year against Composer's 155% says the tree is close). In & Out is filled at the close of
+the day the port trades 75 minutes after the open. E has no pre-market volume (two stand-ins), no halts, no locate
+list. Reddit was read through search summaries and reposts.
+Counts: 9 rows FM0001-FM0009 (shared count +9: 1,606 to 1,615 if no other lane merged between). Nothing bought.
+2014-18 and 2023 on untouched for these funds; 2022 on untouched for single stocks.
+
+## FM1, the lane's own looks (coordinator's approval 2026-12-04 00:36 UTC; module pushed at 5f57465 before the run; run once; outside the five holdout looks)
+Integrity first: the three rules rebuilt on the look's path equal the registered daily file on every CHOOSE day
+(4,735, 1,571 and 6,044 days). Pass lines were written in `look_fm1.py` before the run. Only daily Yahoo bars of the
+funds these rules trade were read; no other statistic was formed on 2023 on.
+
+| id | row (after costs) | days | Sharpe | t | t at 2x costs | t a day late | alpha a year over holding the fund (t) | $ a year | drawdown | verdict |
+|---|---|---|---|---|---|---|---|---|---|---|
+| FK0001 | D Connors RSI(2) on SPY, 2014-18 | 1,258 | 0.35 | 0.79 | 0.65 | 0.24 | 0.4% (0.17) | 5,579 | 24,225 | LOOK FAILED |
+| FK0002 | **C TQQQ For The Long Term, 2023-01..2026-12-03** | 984 | **1.04** | **2.06** | 2.00 | 1.90 | 13.0% (0.72) | 16,515 | 15,699 | **LOOK PASSED** |
+| FK0003 | A2 QQQ dip-buy, 300-day exit, 2023-01..2026-12-03 | 984 | 0.49 | 0.97 | 0.88 | 1.25 | -1.1% (-0.22) | 7,804 | 16,667 | LOOK FAILED |
+| FK0004 | A2 after it was posted (2024-05-21 on) | 637 | 0.30 | 0.47 | 0.41 | 0.81 | -1.1% (-0.16) | 4,733 | 14,448 | |
+
+Reading it:
+- **D (RSI(2)) is closed.** After its book it made 2.6% a year in a plain account with nothing over holding SPY
+  (alpha 0.4% a year, t 0.17), and a day late it is zero. Together with the 2009-13 and 2019-22 reading (alpha t 0.62)
+  that is fourteen years after publication without an edge.
+- **A2 (the "2.11 Sharpe" QQQ dip-buy) is closed.** 0.49 on 2023 on and 0.30 since its post, t under 1, and its alpha
+  over holding QQQ is below zero in both. It made 10% a year in a plain account only because QQQ rose and it holds
+  QQQ 17% of days. (Power was 42%, so the miss alone is weak evidence; the negative alpha is what settles it.)
+- **C (TQQQ For The Long Term) passed its line, and what passed is mostly TQQQ.** After its post it made Sharpe 1.04
+  (t 2.06, 2.00 at twice the costs, 1.90 a day late): less than half of the 2.29 it showed on its own fitting years,
+  and close to what Composer's page claims (about 62% a year, Sharpe about 1.1, 57% drawdown; we get 65.5% a year,
+  1.04, 50.8%), so that claim is honest. But it holds TQQQ 90% of days, its beta to TQQQ is 0.84, and its alpha over
+  simply holding TQQQ is 13% a year with t 0.72: not distinguishable from zero. The rule's own contribution (the
+  UVXY, SQQQ, TLT and TECL days, 10% of days) is unproven. What the look shows is that a 3x Nasdaq fund made a lot
+  in 2023-25 and that the tree did not hurt.
+- All four forum rules whose posters' years we could get behind lost most or all of their edge after posting
+  (B -0.72, D 0.35, A2 0.30 to 0.49, C 2.29 to 1.04). The backtests were honest; the rules were fitted.
+
+C priced for a small account (the audit's terms, PR #401):
+- No margin and no borrow: it is 100% in one fund at a time, bought with cash; the 3x funds' own financing and fees
+  are inside their prices, so they are already in these returns.
+- Costs: charged 5 bp a side on the 3x funds and 10 bp on UVXY, which is above their usual quoted half-spread (about
+  1 to 2 bp on TQQQ and SQQQ, 3 to 5 bp on UVXY); 61 switches in 3.9 years (16 a year). Still t 2.00 at twice that.
+- Execution: the signal must be read a few minutes before the close and filled at the close. A full day late it
+  keeps most of it (t 1.90), so it is not fragile to the fill the way S1 is.
+- Size: in a plain account it is 63% volatility with a 51% drawdown (2023 +204%, 2024 +69%, 2025 +63%, 2026 -14% to
+  date). $1,000 of daily risk is about $25,000 fully invested: $16,515 a year at that size with a worst fall of
+  $15,699 on the daily-sum measure, and half the account on the compounded measure. A slice sized for a 15%
+  account drawdown is about 30% of the account.
+- Tax: every gain is short-term. In a taxable account that is ordinary income on about 16 round trips a year (and
+  wash-sale bookkeeping); in a Roth IRA it is tax-free. Leveraged and volatility funds can be bought in an IRA at
+  Schwab and Fidelity; Vanguard has not accepted purchases of leveraged or inverse funds since 2019 (to be confirmed
+  at the broker before any money).
+
+What follows (recommendations; the coordinator decides):
+1. C earns a forward paper book, as its pass line says: the signal read at 15:50 New York from live prices, the
+   fill at that day's close, against holding TQQQ. It is not an edge to add to P: it is a 3x Nasdaq position with an
+   unproven overlay, so it would be judged on its alpha over TQQQ, and it is highly correlated with stocks.
+2. A2, B and D are closed as posted. Nothing is re-tuned.
+3. E (gap-up short): the forward borrow log; see the next section when it is set up.
+Counts: 4 look rows FK0001-FK0004 (not counted). 2014-18 is now SPENT for FM-D; 2023-01..2026-12-03 is SPENT for
+FM-C and FM-A2 (these rules only; nothing else was read there). The five holdout looks stay 4 of 5.
+
+## FM-E forward borrow log (set up 2026-12-04; coordinator's ruling 00:36 UTC; `runs/paper_gap/`)
+The gap-up short is closed as a backtest; what it lacks is whether the shares could be borrowed at the open.
+Interactive Brokers publishes shares available and the indicative fee for every US stock, free, but by FTP only,
+which the cloud container cannot reach (HTTPS only; the one HTTPS mirror tried did not answer). So the snapshots are
+taken on the laptop by Windows Task Scheduler ("IBKR borrow snapshot", every 15 minutes, standard library only, no
+Claude session, no key): four files a weekday (before the open, the open in summer and in winter time, near the
+close) plus Nasdaq's end-of-day screener, in C:\Users\mason\bottrading\data\ibkr_short\ (not in git, about 3 MB
+a day). `PREREG_PAPER_GAP.md` holds the one reading, after 60 trading days (about 2027-03-05), and its line: closed
+for good if fewer than half the gap-ups show 1,000 shares at the open; a broker paper book only if at least half do
+and their forward return after the posted fills is above zero with t >= 1. The day's gap-ups come later from Alpaca
+daily bars (through the thread that holds the key). Not a re-test: 2016-21 stays closed.
+Status 2026-12-04 00:47 UTC: the script works on the laptop (20,019 rows from ftp2; ftp3 does not answer there). The
+Task Scheduler job itself is waiting on Mase's go-ahead, since it is a standing job on his laptop.
+
+## L1, leveraged-fund rebalancing on single stocks, scored once 2026-12-04 01:28 UTC (pre-registration 29d49cd, PR #394)
+Family 5 of the round 2 map. Rule: at 15:30 New York, when the forced closing trade of a stock's leveraged and inverse
+funds (L(L-1) x fund size x the day's move) is 1% or more of the stock's normal daily volume, go WITH the move to the
+close (leg M), then AGAINST it to the next open (leg F); at most five positions a day. Window 2022-08..2025-12 (849
+days; the line is first cleared in 2024, so in effect 2024-25); 2026 sealed and not read. SCREEN: funds listed today,
+fund size taken from dollar volume (no free asset history). Dollars with one day's standard deviation = $1,000.
+
+| row | Sharpe | t | t at 2x costs | first half | second half | $ a year | drawdown |
+|---|---|---|---|---|---|---|---|
+| LR0001 M, before costs | 1.00 | 1.83 | | 0.40 | 2.03 | 15,788 | 23,923 |
+| LR0002 M, after costs | 0.35 | 0.64 | -0.56 | 0.03 | 0.86 | 5,512 | 27,623 |
+| LR0003 F, before costs | -0.15 | -0.27 | | -0.99 | 0.97 | -2,371 | 45,708 |
+| LR0004 F, after costs | -0.29 | -0.52 | -0.77 | -1.08 | 0.74 | -4,536 | 48,067 |
+| **LR0005 M then F, after costs (JUDGED)** | **-0.17** | **-0.31** | -0.86 | -0.97 | 0.92 | -2,667 | 50,279 |
+| LR0006 control (3%+ move, little forced trading), before costs | -0.78 | -1.43 | | -0.43 | -1.46 | -12,342 | 59,420 |
+| LR0007 decided at 15:50, M then F, after costs | -0.03 | -0.05 | -0.63 | -0.83 | 1.01 | -432 | 46,664 |
+| LR0008 pressure of 2%+, M then F, after costs | 0.04 | 0.08 | -0.37 | -0.96 | 1.17 | 676 | 38,998 |
+
+NOT CONFIRMED: row 5 fails t >= 2, both halves positive, twice the costs and without-its-best-stock; only the control
+check holds (mean event before costs 3.3 bp against the control's -12.6 bp). Neither leg alone reaches t 2, so no lead
+under the written rule. The single-stock version is closed at this line and this size proxy. Counted bar: -0.31
+against 4.14.
+
+Description (no new row):
+- 1,393 events on 400 days (2024: 311, 2025: 1,082), 32 stocks; MSTR 254, COIN 241, TSLA 184, SMCI 127, NVDA 112,
+  IONQ 98, RGTI 80. Median move at 15:30 5.0%; median forced trade read as 2.9% of a day's volume; 53% up moves.
+- The push into the close is there but small: 6.6 bp an event before costs (median 10.6 bp, 53.8% right, t by day
+  1.77), against -0.1 bp for the control. It comes from down days (+14.3 bp; up days -0.3 bp). Costs of 3 to 6 bp
+  take most of it: 1.9% a year on the book after costs.
+- There is NO give-back overnight: -3.3 bp an event. These stocks rose about 40 bp overnight whatever the day did
+  (fading up moves -40.8 bp, fading down moves +38.4 bp), so leg F is a coin flip on the overnight drift and carries
+  nearly all of the book's risk (18.5% a year against 5.5% for leg M).
+- Decided at 15:50, the last ten minutes continue the move by 7.1 bp an event before costs (57.2% right, t by day
+  2.96). It is one of several cuts read after the run and is not a row; at the charged costs (3 bp in the largest
+  names, 6 bp elsewhere) about half or less is left. A test of it would be new: its own written rule on the sealed
+  2026 months with measured spreads (the coordinator decides).
+- The power line said the test could see 20 bp an event; what is there is about 7 bp before costs.
+- Book for $1,000 a day: $78,694. Judged row by year at that size: 2024 -$3,047, 2025 -$5,940.
+- The spread check was not delivered (the Alpaca queue was full). The judged row is negative before costs too, so it
+  does not bear on the verdict. One description field (share of up moves) was corrected by hand after the run; no row
+  changed.
+- Not built: the index version (closed; S1 holds it), sector funds (need member-stock volumes by date).

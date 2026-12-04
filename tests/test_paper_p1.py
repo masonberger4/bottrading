@@ -117,7 +117,7 @@ def test_a_day_waits_for_its_closes_and_its_bars(tmp_path, start):
 
 def test_no_broker_code():
     text = (ROOT / "runs" / "paper_p1" / "paper_p1.py").read_text().lower()
-    for word in ("schwab", "place_order", "submit("):
+    for word in ("schwab_broker", "import schwab", "schwabdev", "place_order", "submit("):   # Schwab's COSTS are booked; nothing talks to it
         assert word not in text.replace("no broker code", "")
 
 
@@ -163,3 +163,34 @@ def test_month_end_ledger_only_grows(tmp_path, start):
     assert len(b) == len(a) + 1
     pd.testing.assert_frame_equal(b.iloc[:-1], a)
     assert "Month-end Treasuries" in R.report_s4(b)
+
+
+def test_the_real_cost_etf_sleeve(tmp_path, start):
+    store = _store(tmp_path, DAYS)
+    s2, w, e, close = R.s2_all(store, refresh=False)
+    cash = (R.DD.closes((R.DD.CASH,))[R.DD.CASH] / 100.0 / 252.0).shift(1)
+    free = R.s2_real(w, e, cash, cap=np.inf, spread_yr=0.0)     # no cap, no spread: the registered net less the bills lost on shorts
+    assert np.allclose(free["net"] + free["fin"], s2["net"]) and np.allclose(free["lev"], s2["lev"]) and (free["k"] == 1).all()
+    real = R.s2_real(w, e, cash)
+    assert real["lev"].max() <= R.S2_GROSS_CAP + 1e-12 and s2["lev"].max() > R.S2_GROSS_CAP    # the registered book is over 2
+    assert (real["fin"] >= 0).all() and real["fin"].sum() > 0
+    capped = real["k"] < 1
+    assert capped.any() and np.allclose(real.loc[capped, "lev"], R.S2_GROSS_CAP)
+    led = R.add_days(store, pd.Timestamp("2026-11-20 17:30", tz=NY), refresh=False)
+    assert {"s2_real", "s2_real_lev", "s2_fin", "usd_real"} <= set(led.columns) and led["usd_real"].notna().all()
+    assert np.allclose(led.set_index("date")["s2_real"], real["net"].reindex(led["date"]))
+    text = R.report(led, pd.Timestamp("2026-11-20 17:30", tz=NY))
+    assert "SCHWAB, MICROS" in text and "after April 2024" in text
+    assert {"s1_schwab_emini", "s1_schwab_micro", "usd_schwab_emini", "usd_schwab_micro"} <= set(led.columns)
+    assert (led["usd_schwab_micro"] <= led["usd_schwab_emini"] + 1e-9).all()
+
+
+def test_schwab_costs():
+    assert R.schwab_side("ES", False) == pytest.approx(9.90) and R.schwab_side("NQ", False) == pytest.approx(6.15)
+    assert R.schwab_side("ES", True) == pytest.approx(32.45) and R.schwab_side("YM", True) == pytest.approx(28.70)
+    df = _minute_bars(DAYS, seed=3)
+    df["adj"] = 0.0
+    sim, _, _ = R.s1_market(df, "ES")
+    cost = sim["gross"] - sim["net"]                            # the registered $5 a side
+    assert np.allclose(sim["gross"] - sim["net_schwab_emini"], cost * 9.90 / 5.0)
+    assert np.allclose(sim["gross"] - sim["net_schwab_micro"], cost * 32.45 / 5.0)

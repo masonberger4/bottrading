@@ -1,0 +1,115 @@
+{
+ "S1 Sharpe": {
+  "backtest: $5 a side": {
+   "2010-13": -0.119,
+   "2014-18": 0.826,
+   "2019-22": 1.048,
+   "all 12 years": 0.639,
+   "t": 2.22,
+   "$ a year at $1k daily risk": 10141,
+   "round trip $ ES / NQ / YM": [
+    10.0,
+    10.0,
+    10.0
+   ]
+  },
+  "Schwab commission only ($4.50 round trip), no fees, no spread": {
+   "2010-13": 0.295,
+   "2014-18": 1.091,
+   "2019-22": 1.171,
+   "all 12 years": 0.901,
+   "t": 3.13,
+   "$ a year at $1k daily risk": 14296,
+   "round trip $ ES / NQ / YM": [
+    4.5,
+    4.5,
+    4.5
+   ]
+  },
+  "Schwab commission + exchange fees ($7.30 round trip), no spread": {
+   "2010-13": 0.084,
+   "2014-18": 0.956,
+   "2019-22": 1.108,
+   "all 12 years": 0.767,
+   "t": 2.67,
+   "$ a year at $1k daily risk": 12180,
+   "round trip $ ES / NQ / YM": [
+    7.3,
+    7.3,
+    7.3
+   ]
+  },
+  "Schwab E-mini all in: commission + fees + half the spread": {
+   "2010-13": -0.464,
+   "2014-18": 0.596,
+   "2019-22": 0.94,
+   "all 12 years": 0.414,
+   "t": 1.44,
+   "$ a year at $1k daily risk": 6580,
+   "round trip $ ES / NQ / YM": [
+    19.8,
+    12.3,
+    12.3
+   ]
+  },
+  "Schwab micros, commission + fees, no spread (in E-mini terms)": {
+   "2010-13": -3.2,
+   "2014-18": -1.19,
+   "2019-22": 0.101,
+   "all 12 years": -1.346,
+   "t": -4.68,
+   "$ a year at $1k daily risk": -21373,
+   "round trip $ ES / NQ / YM": [
+    52.4,
+    52.4,
+    52.4
+   ]
+  },
+  "Schwab micros all in (in E-mini terms)": {
+   "2010-13": -3.7,
+   "2014-18": -1.539,
+   "2019-22": -0.066,
+   "all 12 years": -1.683,
+   "t": -5.85,
+   "$ a year at $1k daily risk": -26721,
+   "round trip $ ES / NQ / YM": [
+    64.9,
+    57.4,
+    57.4
+   ]
+  }
+ },
+ "size": {
+  "account for $1k daily risk in S1 alone (2019-22)": 131235,
+  "ES": {
+   "mean leverage": 2.31,
+   "E-mini notional, 2022 median $": 202300,
+   "E-minis wanted: median / 10th / 90th percentile": [
+    0.5,
+    0.25,
+    1.08
+   ],
+   "account at which the median size is one E-mini $": 264003
+  },
+  "NQ": {
+   "mean leverage": 1.81,
+   "E-mini notional, 2022 median $": 249342,
+   "E-minis wanted: median / 10th / 90th percentile": [
+    0.29,
+    0.15,
+    0.76
+   ],
+   "account at which the median size is one E-mini $": 451739
+  },
+  "YM": {
+   "mean leverage": 2.4,
+   "E-mini notional, 2022 median $": 165155,
+   "E-minis wanted: median / 10th / 90th percentile": [
+    0.62,
+    0.36,
+    1.19
+   ],
+   "account at which the median size is one E-mini $": 212094
+  }
+ }
+}

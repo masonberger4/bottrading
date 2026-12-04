@@ -63,3 +63,45 @@ builder: market matrices, signals, the book engine), `portfolio_x1.py` (scores o
 (Sharpe 0.82, t 2.32 before costs; 0.30, t 0.84 after costs with the hold rule; a loss at twice the costs); month
 reversal and calendar-month seasonality are gone; same-weekday and overnight effects exist before costs (0.62 and
 1.00) and cannot pay for their trading (break-even under 1 bp a side). X1 added 15 rows: shared count 1,557 with the closed-end-fund and crypto rows merged before it.
+MF1 (2026-12-03, stale-priced bond mutual funds; ids MF0001-MF0024): `PREREG_MF1.md`; `mf_data.py` (free daily NAVs and
+distributions of 97 high-yield, bank-loan, muni and emerging-debt mutual funds from Yahoo, raw at
+/mnt/project-files/mentorship/data/bond_funds/; survivors only; its own seal: judged 2010-13 + 2019-22, early rows
+2000-09, sealed 2014-18 and 2023 on), `mf_trend.py` (total returns from NAVs and distributions, the signal, the hold
+rule, the book), `portfolio_mf1.py` (scores once; `--dry` checks the plumbing on random returns; do not run again to
+choose), `results/mf1_*`, `tests/test_profit_mf1.py`. Result: the judged row (21-day trend, hold 30 days, no
+re-purchase for 30) PASSED its six written checks: monthly Sharpe 1.05, Newey-West t 3.03, alpha over holding the
+funds 2.82% a year (t 2.81), alpha over S2 t 2.71, correlation with S2 0.04. A lead (t under the counted bar of 4.14,
+survivors only); it earns a request for the lane's own 2014-18 look. Daily Sharpes of these rows are inflated by stale
+NAVs: use the monthly ones. MF1 added 24 rows.
+MF1 look (2026-12-03): `look_mf1.py` (the lane's own look at 2014-18, coordinator-approved, run once; do not run
+again), `results/look_mf1_result.json`, rows ML0001-ML0006. LOOK PASSED: monthly Sharpe 1.35, Newey-West t 3.26,
+3.04% a year over bills, alpha over holding 1.74% (t 3.20), 2.12% a year above the ETF form (t 4.28). 2014-18 is
+spent for these funds; 2023 on is sealed. Next: a forward paper test on the no-load funds.
+MF1 broker fit (2026-12-04): `mf1_broker_fit.py` scores, after the fact, the hold-90 rule on the 63 funds Schwab lets a
+small account trade with no fee and the hold-30 rule on Vanguard's own four (`mf1_schwab_funds.csv` is Schwab's fee
+class of all 97 funds); results `results/mf1_broker_fit.json`; rows MF0025, MF0026 (counted), ML0007, ML0008 (look rows).
+
+F1 (2026-12-03, ETF flow reversal; ids FL0001-FL0009): `PREREG_F1.md` (Brown, Davies, Ringgenberg 2021 on funds that
+trade a cent wide: hold the most redeemed fifth, short the most created fifth, monthly; the paper's own sample
+beside it as a replication); `flow_data.py` (daily shares outstanding and NAV from the public files of iShares, SPDR
+and ProShares, 837 funds listed today, and their Yahoo bars; raw files under /mnt/project-files/mentorship/data/ in
+the folder that module names), `flow_rules.py` (the builder), `portfolio_f1.py` (`--count` coverage, `--dry` random
+returns, then scores once; do not run again to choose), `results/f1_*`, `tests/test_profit_f1.py`.
+Result: NOT CONFIRMED and closed. Judged row (tight funds after costs) Sharpe 0.35, t 1.11, negative in 2019-22; the
+effect is only in geared funds and in 2008-09; ungeared funds show nothing before costs. F1 added 9 rows.
+
+FM1 (2026-12-04, forum strategies; ids FM0001-FM0009): `PREREG_FM1.md` (ten candidates from Reddit, QuantConnect,
+Elite Trader, TradingView and Composer ranked; five tested as posted); `forum_data.py` (Yahoo daily OHLC and its
+loader, raw at /mnt/project-files/mentorship/data/forum/raw/), `fm_rules.py` (QQQ dip-buy, In & Out, TQQQ For The
+Long Term, Connors RSI(2), gap-up short on the Alpaca daily file), `portfolio_fm1.py` (scores once; `--dry` checks
+the plumbing on random returns and random events; do not run again to choose), `results/fm1_*`. Leads: A2, C, D
+(all on the posters' own years). In & Out failed after its post; the gap short fails at twice the costs.
+`look_fm1.py`: the lane's own looks (run once 2026-12-04; do not run again): FM-D on 2014-18 failed, FM-A2 on 2023 on
+failed, FM-C on 2023 on passed (Sharpe 1.04, but alpha over holding TQQQ t 0.72). `results/look_fm1_result.json`.
+K1, Kalshi favorites as a maker (2026-12-04, thread "Test Kalshi favorites strategy"): `kalshi/PREREG_K1.md`,
+`kalshi/kalshi_data.py` (public tape and market records; raw files at /mnt/project-files/mentorship/data/kalshi/),
+`kalshi/score_k1.py` (scored once; do not run `score` again to choose), `kalshi/NOTE_K1.md`, `kalshi/results/`.
+Verdict QUEUE-DEPENDENT, not a lead: a resting bid filled only when traded through loses 3.75% a position (t -27);
+the first resting fill earns 1.32% (t 13). 2026 sealed and unread. Registry rows KF0001-KF0033 (own prefix; 33 rows
+to add to the shared count).
+
