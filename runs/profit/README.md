@@ -105,3 +105,9 @@ Verdict QUEUE-DEPENDENT, not a lead: a resting bid filled only when traded throu
 the first resting fill earns 1.32% (t 13). 2026 sealed and unread. Registry rows KF0001-KF0033 (own prefix; 33 rows
 to add to the shared count).
 
+
+TL1, tax-loss rebound in municipal closed-end funds (2026-12-04): `PREREG_TL1.md`, `tl_rules.py`, `portfolio_tl1.py`
+(scored once; do not run again to choose), `results/tl1_*`. Buy the year's losers at the last close of December, sell
+at the last close of January. NOT CONFIRMED by the written rule: 2.80% a January after costs, event t 2.21, 17 of 21
+positive, but negative in 2020-22 and the rebound against NAV has t 1.83. Survivors only. The Januaries of 2014-19 and
+2023-26 are sealed and unread. Registry rows TL0001-TL0012.

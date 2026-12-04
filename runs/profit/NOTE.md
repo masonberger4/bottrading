@@ -1141,3 +1141,58 @@ Description (no new row):
   does not bear on the verdict. One description field (share of up moves) was corrected by hand after the run; no row
   changed.
 - Not built: the index version (closed; S1 holds it), sector funds (need member-stock volumes by date).
+
+## TL1, the tax-loss rebound in municipal closed-end funds, scored once 2026-12-04 02:07 UTC (pre-registration cf1c605; builder 6219ab3 pushed before the run)
+Family 9 of the round 2 map. Rule: on the second-to-last trading day of December, sort the municipal closed-end funds
+on the year's price change; buy the lowest third at the close of the last trading day of December, equal dollars,
+sell at the close of the last trading day of January. One round trip a year, long-only, a cash account can do it.
+Costs 30 bp a side (60 bp for funds trading under $1M a day; the baskets averaged 55 bp a side, 1.1% a round trip).
+Window: the Januaries of 1995-2013 and 2020-22 (21 scored; 1999 had 14 eligible funds, one short of the line). SEALED
+AND NOT READ: the Januaries of 2014-19 and 2023-26. SCREEN ON SURVIVORS: 68 municipal funds listed today (34 with
+prices in the 1990s; baskets of 5 to 9 funds before 2005, 12 to 17 after). The unit is the event: one basket a year.
+
+| row | events | mean a January | sd | event t | positive | worst | 1995-2004 | 2005-13 | 2020-22 |
+|---|---|---|---|---|---|---|---|---|---|
+| TL0001 all muni funds, before costs, over bills | 21 | 3.07% | 4.48% | 3.14 | 17 | -7.5% | 3.63% | 3.94% | -1.22% |
+| TL0002 all muni funds, after costs | 21 | 1.98% | 4.47% | 2.04 | 17 | -8.5% | 2.51% | 2.86% | -2.22% |
+| **TL0003 losers, after costs, over bills (JUDGED)** | 21 | **2.80%** | 5.79% | **2.21** | 17 | -6.9% | 2.89% | 3.98% | **-1.03%** |
+| TL0004 losers, price minus own NAV, after costs | 17 | 1.75% | 3.94% | **1.83** | 10 | -3.2% | 2.55% | 2.29% | -1.19% |
+| TL0005 losers minus winners, before costs | 21 | 1.77% | 3.25% | 2.50 | 19 | -1.8% | 0.93% | 2.46% | 2.25% |
+| TL0006 losers hedged with MUB, after costs | 8 | 2.80% | 9.01% | 0.88 | 6 | -6.1% | | 5.20% | -1.20% |
+| TL0007 bought ten trading days earlier | 21 | 4.89% | 11.27% | 1.99 | 18 | -6.8% | 4.27% | 7.28% | -0.45% |
+| TL0008 sold on the 10th trading day of January | 21 | 1.64% | 4.54% | 1.66 | 16 | -6.5% | 2.06% | 2.06% | -0.85% |
+| TL0009 taxable and stock funds, losers, price minus NAV, after costs | 17 | 2.21% | 3.51% | 2.60 | 10 | -2.0% | 3.36% | 2.65% | -1.00% |
+| TL0010 taxable and stock funds, losers minus winners, before costs | 21 | 2.21% | 3.52% | 2.88 | 16 | -1.8% | 2.90% | 2.41% | -0.45% |
+| TL0011 control: the other eleven months, 12-month losers, price minus NAV, after costs | 201 months | -1.06% a month | 1.80% | -8.35 | 55 | -7.2% | | | |
+| TL0012 down years only (the median fund fell) | 6 | 6.46% | 9.22% | 1.72 | 5 | -2.7% | 4.67% | 7.36% | |
+
+NOT CONFIRMED by the written rule: row 3 holds four of the six conditions (event t 2.21; positive at twice the costs,
+mean 1.70%, t 1.34; January above the other months; 17 of 21 events positive) and fails two: (b) the 2020-22 events
+lose 1.03% on average (January 2022, -6.9%, when the municipal market fell with rates), and (d) the rebound against
+the funds' own NAV has t 1.83, under 2. Counted bar: 2.21 against 4.14. By the guard (decisions item 27 b) no look at
+the sealed events is asked for this row, and nothing is re-tuned on the seen events.
+
+What the run does show (description, no new row):
+- The effect is in the data before costs: the average municipal fund made 3.07% over bills in January (t 3.14; the
+  papers: 2.21% in 1990-2000), and the other eleven months show nothing (row 11 is about zero before its 1.1% of
+  costs). The year's losers beat the year's winners in 19 of 21 Januaries.
+- Costs take over a quarter of it (3.90% before, 2.80% after). January 2009 alone is 23.96%; without it the judged
+  row is 1.74% a January, sd 3.26%, t 2.39 on 20 events (after the fact, from the saved event table).
+- The losers' discount narrowed in 16 of 17 Januaries (on average from -5.6% to -3.1%). The basket is still a
+  leveraged bond fund for a month: in January 2022 the losers' NAVs fell 3.8% and their discount widened too.
+- The same rebound against NAV is at least as large in taxable and stock funds (rows 9 and 10, t 2.6 and 2.9); it
+  was not the judged row, so it is a finding to test, not a result.
+- The three most recent choosing events are the weakest (2020: +2.6%, 2021: +1.3%, 2022: -6.9%). Whether the effect
+  has faded is exactly what the 10 sealed events would say.
+- Money. Per $10,000 bought each December: +$280 a year on average (median +$205, best +$2,396, worst -$695), $170 at
+  twice the costs; $5,876 over the 21 events. At one day's standard deviation = $1,000: $3,784 a year, worst drawdown
+  $11,073, on a book of about $144,000 held one month a year.
+- Power line said 14% to 46% at half the published size; the effect came in at the full published size, and the
+  rule still missed on its recent-years and NAV conditions.
+
+Open, for the coordinator: (1) a forward paper record of this December's basket (formed 2026-12-30, bought 12-31,
+sold 2027-01-29) costs nothing and is the only survivor-free evidence; (2) whether the lane's one look at its 10
+sealed events may be used for a NEW written row (for example all closed-end fund losers, rows 3 and 9 as one basket)
+is a ruling, not a re-run: this file does not ask for it.
+Files: `PREREG_TL1.md`, `tl_rules.py`, `portfolio_tl1.py` (do not run again to choose), `results/tl1_*`,
+`tests/test_profit_tl1.py` (12). Registry TL0001-TL0012 (12 rows to add to the shared count).
