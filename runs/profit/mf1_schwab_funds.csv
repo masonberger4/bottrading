@@ -1,0 +1,98 @@
+sym,group,no_load,schwab_name,onesource,tag,schwab_str_fee,str_days,fund_redemption_fee,front_load,back_load,min_basic,min_ira,cutoff,min_basic_usd,min_ira_usd
+VWEHX,HY,True,Vanguard High-Yield Corporate Fund Investor Shares VWEHX,False,,No,,0.00%,--,--,"$3,000","$3,000",4:00 PM EST,3000.0,3000.0
+PRHYX,HY,True,T. Rowe Price High Yield Fund PRHYX Schwab Mutual Fund OneSource (no-l,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+SPHIX,HY,True,Fidelity High Income Fund SPHIX,False,,No,,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+FAGIX,HY,True,Fidelity Capital & Income Fund FAGIX,False,,No,,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+FHIFX,HY,True,Fidelity Focused High Income Fund FHIFX,False,,No,,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+NTHEX,HY,True,Northeast Investors Trust NTHEX,False,,No,,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+NHFIX,HY,True,Northern High Yield Fixed Income Fund NHFIX Schwab Mutual Fund OneSour,True,Schwab Mutual Fund OneSource Select List,Yes,90.0,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+JAHYX,HY,True,Janus Henderson High-Yield Fund Class T JAHYX Schwab Mutual Fund OneSo,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+MWHYX,HY,True,TCW MetWest High Yield Bond Fund Class M MWHYX Schwab Mutual Fund OneS,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+NHINX,HY,True,Neuberger High Income Bond Fund Investor Class NHINX Schwab Mutual Fun,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+BUFHX,HY,True,"Buffalo High Yield Fund BUFHX Schwab Mutual Fund OneSource (no-load, n",True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+PYHRX,HY,True,Payden High Income Fund Investor Class PYHRX,False,,No,,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+USHYX,HY,True,"Victory High Income Fund USHYX Schwab Mutual Fund OneSource (no-load, ",True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+TIHYX,HY,False,Nuveen High Yield Fund (R6) TIHYX,False,,No,,0.00%,--,--,"$100,000","$100,000",4:00 PM EST,100000.0,100000.0
+LSHIX,HY,False,Loomis Sayles Institutional High Income Fund LSHIX,False,,Yes,90.0,0.00%,--,--,"$100,000","$100,000",4:00 PM EST,100000.0,100000.0
+PHIYX,HY,False,PIMCO High Yield Fund Institutional Class PHIYX,False,,No,,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+BHYIX,HY,False,BlackRock High Yield Portfolio Fund Institutional Shares BHYIX,False,,Yes,90.0,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+EVIBX,HY,False,Eaton Vance Income Fund of Boston Class A EVIBX Schwab Mutual Fund One,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+FHIIX,HY,False,Federated Hermes Sustainable High Yield Bond Fund Class A Shares FHIIX,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+OHYFX,HY,False,JPMorgan High Yield Fund Class I OHYFX Schwab Mutual Fund OneSource (n,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,--,--,"$100,000","$100,000",4:00 PM EST,100000.0,100000.0
+MHCAX,HY,False,NYLIM MacKay High Yield Corporate Bond Class A MHCAX Schwab Mutual Fun,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+WAHYX,HY,False,Western Asset High Yield Fund Class I WAHYX Schwab Mutual Fund OneSour,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+FIHBX,HY,False,Federated Hermes Institutional High Yield Bond Fund Institutional Shar,False,,No,,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+LHYAX,HY,False,Lord Abbett High Yield Fund Class A LHYAX Schwab Mutual Fund OneSource,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+AMHYX,HY,False,Invesco High Yield Fund Class A AMHYX Schwab Mutual Fund OneSource (no,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+PAXHX,HY,True,Impax High Yield Bond Fund Investor Class PAXHX Schwab Mutual Fund One,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,2.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+INEAX,HY,False,Columbia High Yield Bond Fund Class A INEAX Schwab Mutual Fund OneSour,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+AIOAX,HY,False,Columbia Income Opportunities Fund Class A AIOAX Schwab Mutual Fund On,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+MHITX,HY,False,MFS High Income Fund Class A MHITX Schwab Mutual Fund OneSource (no-lo,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+TAHYX,HY,False,Victory Pioneer High Yield Fund Class A TAHYX Schwab Mutual Fund OneSo,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+PBHAX,HY,False,PGIM High Yield Fund- Class A PBHAX Schwab Mutual Fund OneSource (no-l,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+DPLTX,HY,False,BNY Mellon High Yield Fund - Class A DPLTX Schwab Mutual Fund OneSourc,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+EKHAX,HY,False,Allspring High Yield Bond Fund - Class A EKHAX Schwab Mutual Fund OneS,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+CPHYX,HY,False,Principal High Yield Fund Class A CPHYX Schwab Mutual Fund OneSource (,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+FAHCX,HY,False,Fidelity Advisor Capital & Income Fund - Class I FAHCX,False,,No,,0.00%,--,--,"$100,000","$100,000",4:00 PM EST,100000.0,100000.0
+KHYAX,HY,False,DWS High Income Fund - Class A KHYAX Schwab Mutual Fund OneSource (no-,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+GSHAX,HY,False,Goldman Sachs High Yield Fund Class A GSHAX Schwab Mutual Fund OneSour,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+SAMHX,HY,False,Virtus Seix High Yield Fund Class I SAMHX Schwab Mutual Fund OneSource,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+LBHYX,HY,False,Thrivent High Yield Fund Class A LBHYX Schwab Mutual Fund OneSource (n,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,4.50%,--,$1,$1,4:00 PM EST,1.0,1.0
+IHIYX,HY,False,Transamerica High Yield Bond A IHIYX Schwab Mutual Fund OneSource (no-,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+ETHIX,HY,False,Eaton Vance High Income Opportunities Fund Class A ETHIX Schwab Mutual,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+OSTIX,HY,True,Osterweis Strategic Income Fund OSTIX,False,,No,,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+WHIYX,HY,False,Nomura High Income Fund Class Y WHIYX Schwab Mutual Fund OneSource (no,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+FFRHX,LOAN,True,Fidelity Floating Rate High Income Fund FFRHX,False,,No,,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+OOSAX,LOAN,False,Invesco Senior Floating Rate Fund Class A OOSAX Schwab Mutual Fund One,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+LFRAX,LOAN,False,Lord Abbett Floating Rate Fund Class A LFRAX Schwab Mutual Fund OneSou,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+SAMBX,LOAN,False,Virtus Seix Floating Rate High Income Fund Class I SAMBX Schwab Mutual,True,Schwab Mutual Fund OneSource Select List,Yes,90.0,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+HFLAX,LOAN,False,Hartford Floating Rate Fund Class A HFLAX Schwab Mutual Fund OneSource,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+FAFRX,LOAN,False,Franklin Floating Rate Daily Access Fund Class A FAFRX Schwab Mutual F,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+AFRAX,LOAN,False,Invesco Floating Rate ESG Fund Class A AFRAX Schwab Mutual Fund OneSou,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+BFRAX,LOAN,False,BlackRock Floating Rate Income Portfolio Investor A Shares BFRAX Schwa,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,"$1,000","$1,000",4:00 PM EST,1000.0,1000.0
+JFIAX,LOAN,False,John Hancock Funds Floating Rate Income Fund Class A JFIAX Schwab Mutu,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+FLARX,LOAN,False,Victory Pioneer Floating Rate Fund Class A FLARX Schwab Mutual Fund On,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+EAFAX,LOAN,False,Eaton Vance Floating-Rate Advantage Fund Class A EAFAX Schwab Mutual F,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+EVFHX,LOAN,False,Eaton Vance Floating-Rate & High Income Fund Class A EVFHX Schwab Mutu,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+RFRAX,LOAN,False,Columbia Floating Rate Fund Class A RFRAX Schwab Mutual Fund OneSource,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+PFLRX,LOAN,False,Putnam Floating Rate Income Fund Class A PFLRX Schwab Mutual Fund OneS,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+PSFRX,LOAN,False,Virtus Newfleet Senior Floating Rate Fund Class A PSFRX Schwab Mutual ,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+VWAHX,MUNI,True,Vanguard High-Yield Tax-Exempt Fund VWAHX,False,,No,,0.00%,--,--,"$3,000","$3,000",4:00 PM EST,3000.0,3000.0
+NHMAX,MUNI,False,Nuveen High Yield Municipal Bond Fund Class A NHMAX Schwab Mutual Fund,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+ORNAX,MUNI,False,Invesco Rochester® Municipal Opportunities Fund Class A ORNAX Schwab M,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+ABHYX,MUNI,True,American Century High Yield Municipal Fund Investor Class ABHYX Schwab,True,Schwab Mutual Fund OneSource Select List,Yes,90.0,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+FRHIX,MUNI,False,Franklin High Yield Tax Free Income Fund Class A1 FRHIX Schwab Mutual ,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+MMHYX,MUNI,False,MFS Municipal High Income Fund Class A MMHYX,False,,No,,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+STXAX,MUNI,False,Western Asset Municipal High Income Fund Class A STXAX Schwab Mutual F,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+AMHIX,MUNI,False,American High-Income Municipal Bond Fund® Class A AMHIX,False,,No,,0.00%,3.75%,--,$1,$1,4:00 PM EST,1.0,1.0
+GHYAX,MUNI,False,Goldman Sachs High Yield Municipal Fund Class A GHYAX Schwab Mutual Fu,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+PYMAX,MUNI,False,PIMCO High Yield Municipal Bond Fund Class A PYMAX Schwab Mutual Fund ,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+ETHYX,MUNI,False,Eaton Vance High-Yield Municipal Income Fund Class A ETHYX Schwab Mutu,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+ACTHX,MUNI,False,Invesco High Yield Municipal Fund Class A ACTHX Schwab Mutual Fund One,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+CXHYX,MUNI,False,Nomura National High Yield Municipal Bond Fund Class A CXHYX Schwab Mu,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+HYMAX,MUNI,False,Lord Abbett High Income Municipal Bond Fund Class A HYMAX Schwab Mutua,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+FMOAX,MUNI,False,Federated Hermes Municipal High Yield Advantage Fund Class A Shares FM,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+DHYAX,MUNI,False,BNY Mellon High Yield Municipal Bond Fund - Class A DHYAX Schwab Mutua,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+VWLTX,MUNI,True,Vanguard Long-Term Tax-Exempt Fund VWLTX,False,,No,,0.00%,--,--,"$3,000","$3,000",4:00 PM EST,3000.0,3000.0
+FTABX,MUNI,True,Fidelity Tax-Free Bond Fund FTABX,False,,No,,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+FHIGX,MUNI,True,Fidelity Municipal Income Fund FHIGX,False,,No,,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+PRTAX,MUNI,True,T. Rowe Price Core Municipal Bond Fund PRTAX Schwab Mutual Fund OneSou,True,Schwab Mutual Fund OneSource Select List,Yes,90.0,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+USTEX,MUNI,False,Victory Tax Exempt Long-Term Fund USTEX Schwab Mutual Fund OneSource S,True,Schwab Mutual Fund OneSource Select List,Yes,90.0,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+PREMX,EM,True,T. Rowe Price Emerging Markets Bond Fund PREMX Schwab Mutual Fund OneS,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+FNMIX,EM,True,Fidelity New Markets Income Fund FNMIX,False,,No,,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+PEBIX,EM,False,PIMCO Emerging Markets Bond Fund Institutional Class PEBIX,False,,No,,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+GSDAX,EM,False,Goldman Sachs Emerging Markets Debt Fund Class A GSDAX Schwab Mutual F,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+MEDAX,EM,False,MFS Emerging Markets Debt Fund Class A MEDAX Schwab Mutual Fund OneSou,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+TGEIX,EM,False,TCW Emerging Markets Income Fund Class Institutional TGEIX,False,,No,,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+PYEMX,EM,True,Payden Emerging Markets Bond Fund Investor Class PYEMX,False,,No,,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+JEMDX,EM,False,JPMorgan Emerging Markets Debt Fund Class I JEMDX,False,,No,,0.00%,--,--,"$100,000","$100,000",4:00 PM EST,100000.0,100000.0
+FEMDX,EM,False,Franklin Emerging Market Debt Opportunities Fund FEMDX,False,,No,,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+SITEX,EM,False,SEI Institutional International Trust Emerging Markets Debt Fund Class,False,,No,,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+SZEAX,EM,False,DWS Emerging Markets Fixed Income Fund - Class A SZEAX Schwab Mutual F,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+REBAX,EM,False,Columbia Emerging Markets Bond Fund Class A REBAX Schwab Mutual Fund O,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+AHITX,HY,False,American Funds American High-Income Trust® Class A AHITX,False,,No,,0.00%,3.75%,--,$1,$1,4:00 PM EST,1.0,1.0
+FHYTX,HY,False,Federated Hermes Opportunistic High Yield Bond Fund Service Shares FHY,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+PRFHX,MUNI,True,T. Rowe Price High Yield Municipal Bond Fund PRFHX Schwab Mutual Fund ,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,--,--,$1,$1,4:00 PM EST,1.0,1.0
+PIMAX,MUNI,False,Victory High Income Municipal Fund Class A PIMAX Schwab Mutual Fund On,True,"Schwab Mutual Fund OneSource (no-load, no-transaction-fee)",Yes,90.0,0.00%,?,?,$1,$1,4:00 PM EST,1.0,1.0
+VWITX,MUNI,True,Vanguard Intermediate-Term Tax-Exempt Fund Investor Shares VWITX,False,,No,,0.00%,--,--,"$3,000","$3,000",4:00 PM EST,3000.0,3000.0
+SHMDX,EM,False,Virtus Stone Harbor Emerging Markets Debt Income Fund I Class SHMDX,False,,No,,0.00%,--,--,"$100,000","$100,000",4:00 PM EST,100000.0,100000.0

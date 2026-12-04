@@ -10,6 +10,26 @@ The review (`/mnt/project-files/mentorship/model_reviews/mf1_review_2026-12-03.m
 the section "The two books and their funds" below holds them. Where it differs from the text written earlier today,
 the new section wins. No order had been written and no forward number existed when this was added.
 
+## Amended 2026-12-04 00:35 UTC, still before the first order: the broker books
+Mase named his brokers (2026-12-04 00:12 UTC): Schwab, and a Roth IRA at Vanguard. Two books are ADDED; the two books
+below are unchanged. No order of any book had been written and no forward number existed when this was added.
+- **Schwab** (`mf1/schwab/`): R21, sold only after more than 90 days, no re-purchase for 30. Funds: the registered
+  funds that Schwab's own fund pages (read 2026-12-04, `runs/profit/mf1_schwab_funds.csv`) show in Mutual Fund
+  OneSource (no load, no transaction fee) with no fund redemption fee and a minimum of $3,000 or less, less PRHYX
+  (closed), LBHYX (bad payouts) and PAXHX (2% fund fee): 63 funds (HY 27, LOAN 14, MUNI 17, EM 5), minimum $1 each.
+  Hold 90 because Schwab charges $49.95 when a OneSource fund is sold 90 days or less after its purchase. Measured
+  against broker-fit row MF0025: 5.06% a year over bills on the judged years, 2.90% on 2014-18.
+- **Vanguard Roth** (`mf1/vanguard/`): R21, hold more than 30 days, no re-purchase for 30 (Vanguard's own rule is the
+  30-day re-purchase block), on Vanguard's own four registered funds: VWEHX (high-yield), VWAHX, VWLTX, VWITX
+  (municipal). Two groups only; the basket is the mean of the two, so the one high-yield fund is half of it. Measured
+  against broker-fit row MF0026: 2.34% a year on the judged years (alpha over holding 0.22%, t 0.19: no more than
+  owning the funds there), 3.07% on 2014-18.
+- Both yardsticks were scored AFTER THE FACT on years already seen (`runs/profit/mf1_broker_fit.py`, pushed at 9f4f3ea
+  before it ran); they are a description of what these books would have made, not a test.
+- Dollars use the registered $435,331 for these books too (the broker-fit capital for $1,000 of honest daily risk is
+  $372,387 for Schwab and $350,508 for Vanguard on the judged years).
+- The evening run now downloads the union of the four books' funds (78).
+
 ## The two books and their funds
 Two books run side by side from the same evening run, each with its own order log, clocks and ledger. Neither is P.
 - **Hold 30** (`mf1/h30/`): the registered rule (R21, hold more than 30 days, no re-purchase for 30), only on funds

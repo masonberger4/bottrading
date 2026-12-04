@@ -853,6 +853,54 @@ What the look's written rule earns: a forward paper test on the no-load funds an
 
 Counts: 6 look rows ML0001-ML0006 (look rows are not counted). 2014-18 is now SPENT for these funds; 2023 on
 untouched. Nothing bought.
+## MF1 at Mase's brokers: Schwab, and a Roth IRA at Vanguard (2026-12-04; `mf1_broker_fit.py` pushed at 9f4f3ea before it ran; AFTER THE FACT, not a test)
+Mase (2026-12-04 00:12 UTC): Schwab is his broker; he also has a Roth IRA at Vanguard. What that changes:
+
+Schwab (its public fund pages, read for all 97 funds on 2026-12-04; table `mf1_schwab_funds.csv`):
+- 67 of the 97 are in Mutual Fund OneSource: no load (the A shares are load-waived there), no transaction fee, minimum
+  $1. Schwab charges $49.95 when a OneSource fund is sold 90 days or less after its purchase.
+- The other no-load funds we had counted on (Vanguard's four, Fidelity's seven, Northeast, Payden, Osterweis) are
+  transaction-fee funds at Schwab: up to $74.95 on every purchase. Not usable for this rule in a small account.
+- Fund redemption fees as Schwab shows them: 0.00% for 96 funds, 2.00% for PAXHX. So NHFIX and USHYX, left out of the
+  hold-30 paper book for doubt, show no fee today.
+- So at Schwab the registered hold-30 rule costs about 2.7 sales a year inside 90 days x $49.95 = about $136 a year a
+  fund position (5.5% a year on $2,500 a fund, 1.4% on $10,000, 0.5% on $25,000): it removes the edge in a small
+  account. THE FORM THAT FITS SCHWAB IS HOLD 90: no fee at all, and 63 funds qualify (HY 27, LOAN 14, MUNI 17, EM 5;
+  less PRHYX closed, LBHYX bad data, PAXHX fee, and the $100,000-minimum classes). The loan group goes from one
+  no-load fund to 14.
+
+Vanguard (fund filings and its fee page, read 2026-12-03/04):
+- Vanguard's own funds: no purchase back into a fund for 30 days after selling it; no fee. The registered hold-30
+  rule fits. Only four of the 97 are Vanguard's: VWEHX (high-yield), VWAHX, VWLTX, VWITX (municipal). $3,000 minimum
+  each. Municipal funds in a Roth give up their tax exemption for nothing, so the Roth book is really VWEHX plus
+  three funds one would not otherwise put there.
+- Other families' no-fee funds at Vanguard Brokerage cost $50 when sold inside 60 days; hold 90 clears that. Which of
+  the 63 are on Vanguard's no-fee list was NOT checked.
+- The Roth's advantage: every switch is tax-free. In a taxable account the income is ordinary income and every gain
+  on a hold under a year is short-term.
+
+Scored once, after the fact (both windows already seen for the full list; these rows cannot pass or fail anything):
+
+| Book | Window | Funds | Monthly Sharpe | NW t | % a year over bills | Holding the same funds | Alpha over holding (t) | $ a year at $1k honest daily risk | Worst drawdown |
+|---|---|---|---|---|---|---|---|---|---|
+| Schwab, hold 90, OneSource | 2010-13 + 2019-22 | 63 | 1.19 | 3.34 | 5.06 | 3.66 | 3.78 (3.07) | $18,841 | $35,387 |
+| Schwab, hold 90, OneSource | 2014-18 | 63 | 1.07 | 2.61 | 2.90 | 2.89 | 1.10 (2.08) | $17,091 | $16,713 |
+| Vanguard, hold 30, own four | 2010-13 + 2019-22 | 4 | 0.52 | 1.44 | 2.34 | 3.99 | 0.22 (0.19) | $8,194 | $43,832 |
+| Vanguard, hold 30, own four | 2014-18 | 4 | 1.44 | 3.44 | 3.07 | 3.24 | 1.70 (2.85) | $22,924 | $16,144 |
+
+- Schwab book by year: 2010 +9.2, 2011 +2.7, 2012 +11.0, 2013 +1.9, 2014 +4.7, 2015 +1.3, 2016 +6.5, 2017 +3.9,
+  2018 -1.8, 2019 +6.7, 2020 +12.9, 2021 +3.0, 2022 -6.9 (percent over bills). It is the registered hold-90 row
+  (5.26% and 2.83%) on two thirds of the funds, and it reads the same. On $25,000: about $1,265 a year over bills on
+  the judged years, about $725 on 2014-18, before tax.
+- Vanguard book: on the judged years it made LESS than holding the four funds (2.34% against 3.99%) with no alpha;
+  on 2014-18 it had alpha. Four funds, three of them municipal, is too thin to carry the rule. Not a book to fund.
+- Limits: survivors only; Schwab's list is as of today (a fund can leave OneSource); a fund may refuse a frequent
+  trader whatever the stated rule; the review's honest Sharpe of about 0.9 for the lane still stands.
+
+Paper: two books added before any order was written (`runs/paper_p1/PREREG_PAPER_MF1.md`, "the broker books"):
+`schwab` (hold 90, the 63 funds) and `vanguard` (hold 30, the four), beside the two existing books.
+Counts: MF0025, MF0026 counted (shared count +2); ML0007, ML0008 are look rows, not counted. No slot, no look used.
+
 ## F1, ETF flow reversal on tight-spread ETFs (2026-12-03; PREREG_F1.md at 593e560, pushed before any return was read; scored once; ids FL0001-FL0009)
 Brown, Davies, Ringgenberg (2021): hold the ETFs with the largest redemptions, short those with the largest
 creations, one month. Daily shares outstanding from the public files of iShares, SPDR and ProShares (837 funds
