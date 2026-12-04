@@ -1,4 +1,4 @@
-# 2026 lecture model outline: progress and handoff (updated 2026-12-04 21:12 UTC)
+# 2026 lecture model outline: progress and handoff (updated 2026-12-04 22:49 UTC)
 
 Asked by Mase 2026-12-04 19:27 and 19:28 UTC (thread "Outline an ICT model from the 2026 lectures",
 cmsg_01FAHERC1Lsrg2bYtrKuRHmPKDm2CUjt7mQ5Yuk7PWG2Ww). Read `README.md` in this folder first: scope, sources,
@@ -7,8 +7,8 @@ extract format, layer tags, batch table.
 ## Steps
 1. Find transcripts and frames: DONE (144 transcripts in the repo; frames for 001-143 on the laptop; 144 has none).
 2. Set up the review: DONE (README, `scripts/ict2026_tx.py`, `sheet.py`, extract format).
-3. Review every video, one extract each: 23 of 144 done (B01 = 143-139, B02 = 138-129, B03 = 128-121). NEXT: batch B04 =
-   videos 120-115, oldest first (120, then 119 ... 115). Batch table in README. Batches run ONE AT A TIME, each in a fresh thread
+3. Review every video, one extract each: 29 of 144 done (B01 = 143-139, B02 = 138-129, B03 = 128-121, B04 = 120-115). NEXT: batch
+   B05 = videos 114-107, oldest first (114, then 113 ... 107). Batch table in README. Batches run ONE AT A TIME, each in a fresh thread
    (coordinator's ruling 19:41 UTC: no parallel threads; Mase's usage and one-laptop-writer rules).
 4. Write `OUTLINE.md` from the extracts (collate by layer tag, then write; later videos replace earlier ones
    where he changes a rule, and both are cited).
@@ -47,6 +47,17 @@ extract format, layer tags, batch table.
    `_outline_sheets` (B03's are `b03_report_NNN.txt`). Ask it to hover or zoom on order markers: at 1280x720 the
    "1 @ price" labels are mostly unreadable, tooltips are readable. Stop the Remote Control session when the batch's
    frames are done.
+   B04 LESSONS: a reader session's context fills after about 45 frame images and it then asks for a fresh session,
+   so run ONE reader session per video (two for a video over 90 minutes): wait for its report, call
+   stop_remote_control, then start_remote_control with the next question set. Each took 10 to 20 minutes. Put these
+   rules in every instruction: frames only; do NOT open price-data files (2023-26 index data is sealed) or
+   transcripts; no sections of its own (the first B04 reader added a "what is missing" list and proposed opening
+   price files); stop when the report is sent. The readers' notes are in `_outline_sheets`: `b04_handoff.txt`
+   (method), `b04_frame_lists.txt` (every saved frame time for 120-115; ask the first reader of a batch for the same
+   list), `b04_report_NNN.txt`. Fastest order of work: draft all the batch's extracts from the transcripts first with
+   `[chart TBD]` marks, write one numbered question set per video from those marks, then fill each extract as its
+   report arrives. Charts of markets the model does not trade (FX, metals, crude, bitcoin) were skipped and are
+   marked `[chart shown, not read]`.
 4. What to hunt for, beyond the layer list: every trade or dated call with entry, stop, partials, exit and
    clock times (the fidelity anchor); every mention, even in passing, of day of week, news or calendar, Fed and
    rates, DXY, bonds or yields, other markets; every "I would not trade when"; every place he says a rule is
@@ -74,6 +85,16 @@ daily read beside EURUSD and GBPUSD (132, 131, 127, 125, 122, 121; its one rule,
 to short currency pairs), never tied to an NQ entry; bond yields and Fed policy have not appeared as rules; his
 spoken clock times and day names slip against the frames (128, 125, 124, 123), so take times from the frames;
 saved frames are sparse on some videos (128, 123) and 121 shows no order markers at all.
+`extracts/BATCH_B04.md` (17 to 28 Mar 2026): ten rules (the first hour's dealing range and its projection, the one-sided
+morning and its shallow break, the inversion gap in order, the half rule for every gap, stand-aside conditions, time
+distortion, Friday rules, exits in this climate, continuous-contract levels, the lunch macro's early start), eight
+conflicts, the tally, one trade with fills (116: Wed 25 Mar MNQ short, sold 24,448.00, added 24,408.50, out at
+24,348.25) and the differences from the old notes (117's date was wrong: Wed 25 Mar, not Thu 26). More standing
+warnings: check the chart header for a contract month before reading a level (120 and 119 are on the June contract,
+117, 116 and 115 on the continuous chart, 118 flips between them); the continuous chart shows the old front months'
+own prices, about 200 points under the June contract's for early March; the button he toggles to show or hide daily
+volume imbalances is SET (settlement), not back-adjust; his "first presented gap" box is not always the three-candle
+gap (116: 09:30 close to 09:32 open), so record the box as drawn.
 
 ## Open decisions
 - None.
