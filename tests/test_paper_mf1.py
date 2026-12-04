@@ -173,3 +173,29 @@ def test_no_broker_code():
         text = (ROOT / "runs" / "paper_p1" / f).read_text().lower()
         for word in ("schwab_broker", "place_order", "submit("):
             assert word not in text
+
+
+def test_the_broker_books(tmp_path, no_payouts):
+    """Schwab: hold 90 on the OneSource funds (the same list the broker-fit row scored). Vanguard Roth: hold 30 on
+    Vanguard's own four. A book with two of the four groups runs, and its basket is the mean of the groups it has."""
+    sys.path.insert(0, str(ROOT / "runs" / "profit"))
+    import mf1_broker_fit as BF
+    books = MF.book_funds()
+    assert list(books) == ["h30", "h90", "schwab", "vanguard"] and len(books["h30"]) == 23 and len(books["h90"]) == 26
+    sch, van = books["schwab"], books["vanguard"]
+    assert sorted(sch.index) == sorted(BF.schwab_list()) and len(sch) == 63
+    assert sch["group"].value_counts().to_dict() == {"HY": 27, "MUNI": 17, "LOAN": 14, "EM": 5}
+    assert not set(sch.index) & {"PRHYX", "LBHYX", "PAXHX", "VWEHX", "FAGIX"}       # closed, bad data, 2% fee, transaction-fee funds
+    assert tuple(van.index) == MF.VANGUARD == BF.VANGUARD and set(van["group"]) == {"HY", "MUNI"}
+    assert (MF.VARIANTS["schwab"]["H"], MF.VARIANTS["vanguard"]["H"]) == (90, 30)
+    two = FUNDS.loc[["A", "D", "E"]]                                                # one high-yield, two municipal
+    nav, div = _data(income=False)
+    days = CAL[(CAL >= FIRST) & (CAL <= pd.Timestamp("2026-06-12"))]
+    for d in days:
+        text = MF.evening(tmp_path, nav[two.index][:d], div[two.index][:d], RF, two,
+                          d.tz_localize(NY) + pd.Timedelta(hours=18, minutes=40), 30, 0.0234, "x", "Vanguard Roth")
+    led = pd.read_csv(tmp_path / "mf1_daily.csv")
+    assert "### Vanguard Roth (3 funds)" in text and len(led) > 60
+    assert led["LOAN"].isna().all() and led["EM"].isna().all() and led["ALL"].notna().all()
+    assert np.allclose(led["ALL"], led[["HY", "MUNI"]].mean(axis=1))
+    MF.check_broker_rules(MF.read_orders(tmp_path), 30)
