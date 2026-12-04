@@ -51,11 +51,9 @@ FIRST_ID = {"index": 16, "coin": 23}
 
 def build_structure() -> pd.DataFrame:
     rows = {}
-    with gzip.open(S.META, "rt") as f:
-        for line in f:
-            m = json.loads(line)
-            if S._series_of(m.get("ticker", "")) in SERIES:
-                rows[m["ticker"]] = {k: m.get(k) for k in S.STRUCT_FIELDS}
+    for m in S._records(S.STRUCT_FIELDS):
+        if S._series_of(m.get("ticker") or "") in SERIES:
+            rows[m["ticker"]] = m
     d = pd.DataFrame(list(rows.values()))
     d["series"] = d["ticker"].map(S._series_of)
     d["und"] = d["series"].map(SERIES)
@@ -100,18 +98,7 @@ def load_structure() -> pd.DataFrame:
 
 
 def build_tape() -> pd.DataFrame:
-    frames = []
-    for p in sorted((S.KDATA / "trades").glob("*/*.parquet")):
-        df = pd.read_parquet(p)
-        if not len(df):
-            continue
-        t = df["ticker"].astype(str)
-        keep = t.str.split("-", n=1).str[0].isin(SERIES) & ~df["block"].astype(bool)
-        if keep.any():
-            frames.append(df.loc[keep, ["ticker", "ts", "yes_price", "count", "taker_yes"]].assign(ticker=t[keep]))
-    d = pd.concat(frames, ignore_index=True)
-    d["ts"] = pd.to_datetime(d["ts"], utc=True)
-    d = d[d["ts"] < S.SEAL_FROM].sort_values(["ticker", "ts"], kind="stable").reset_index(drop=True)
+    d = S.slice_tape(set(SERIES))
     WORK.mkdir(parents=True, exist_ok=True)
     d.to_parquet(WORK / "tape.parquet", index=False)
     print("trades of the universe:", len(d), "markets:", d["ticker"].nunique(), "from", d["ts"].min(), "to", d["ts"].max())

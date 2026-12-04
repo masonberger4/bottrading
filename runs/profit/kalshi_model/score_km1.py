@@ -75,6 +75,30 @@ ROWS = [
 
 
 # ---------------------------------------------------------------- market records -> ranges (no results)
+def _records(fields):
+    """Records of the shared market file (an appended gzip; a cut last member is tolerated), reduced to `fields`
+    as they are read, so a caller that does not ask for the result never holds it."""
+    import zlib
+    raw = META.read_bytes()
+    out, pos = bytearray(), 0
+    while pos < len(raw):
+        d = zlib.decompressobj(31)
+        try:
+            out += d.decompress(raw[pos:])
+        except zlib.error:
+            break
+        if not d.eof:
+            break
+        pos = len(raw) - len(d.unused_data)
+    for line in out.split(b"\n"):
+        if line:
+            try:
+                m = json.loads(line)
+            except ValueError:
+                continue
+            yield {k: m.get(k) for k in fields}
+
+
 def _series_of(ticker: str) -> str:
     return ticker.split("-", 1)[0]
 
@@ -136,11 +160,9 @@ def _whole(x) -> bool:
 def build_structure() -> pd.DataFrame:
     """One row per market of the universe: city, day, lo, hi, open and close time. Reads only STRUCT_FIELDS."""
     rows = {}
-    with gzip.open(META, "rt") as f:
-        for line in f:
-            m = json.loads(line)
-            if _series_of(m.get("ticker", "")) in SERIES:
-                rows[m["ticker"]] = {k: m.get(k) for k in STRUCT_FIELDS}
+    for m in _records(STRUCT_FIELDS):
+        if _series_of(m.get("ticker") or "") in SERIES:
+            rows[m["ticker"]] = m
     d = pd.DataFrame(list(rows.values()))
     d["series"] = d["ticker"].map(_series_of)
     d["city"] = d["series"].map(SERIES)
@@ -188,19 +210,28 @@ def load_structure() -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------- shared tape -> this lane's trades
-def build_tape() -> pd.DataFrame:
+def slice_tape(series: set) -> pd.DataFrame:
+    """Trades of the given series out of the shared daily files (block trades dropped), sorted by market and time."""
     frames = []
     for p in sorted((KDATA / "trades").glob("*/*.parquet")):
         df = pd.read_parquet(p)
         if not len(df):
             continue
-        t = df["ticker"].astype(str)
-        keep = t.str.split("-", n=1).str[0].isin(SERIES) & ~df["block"].astype(bool)
+        tk = df["ticker"].astype("category")
+        cats = pd.Index(tk.cat.categories.astype(str))
+        ok_cat = cats.str.split("-", n=1).str[0].isin(series)
+        keep = ok_cat[tk.cat.codes.to_numpy()] & ~df["block"].to_numpy(dtype=bool)
         if keep.any():
-            frames.append(df.loc[keep, ["ticker", "ts", "yes_price", "count", "taker_yes"]].assign(ticker=t[keep]))
+            sub = df.loc[keep, ["ts", "yes_price", "count", "taker_yes"]].copy()
+            sub.insert(0, "ticker", tk[keep].astype(str).to_numpy())
+            frames.append(sub)
     d = pd.concat(frames, ignore_index=True)
     d["ts"] = pd.to_datetime(d["ts"], utc=True)
-    d = d[d["ts"] < SEAL_FROM].sort_values(["ticker", "ts"], kind="stable").reset_index(drop=True)
+    return d[d["ts"] < SEAL_FROM].sort_values(["ticker", "ts"], kind="stable").reset_index(drop=True)
+
+
+def build_tape() -> pd.DataFrame:
+    d = slice_tape(set(SERIES))
     WORK.mkdir(parents=True, exist_ok=True)
     d.to_parquet(WORK / "tape.parquet", index=False)
     print("trades of the universe:", len(d), "markets:", d["ticker"].nunique(),
@@ -293,16 +324,14 @@ def load_outcomes(tickers) -> pd.Series:
     """Kalshi's own result as the value of YES (1, 0, or the settlement value). Sealed markets are refused."""
     want = set(tickers)
     out = {}
-    with gzip.open(META, "rt") as f:
-        for line in f:
-            m = json.loads(line)
-            if m.get("ticker") in want:
-                if not (pd.Timestamp(m["close_time"]) < SEAL_FROM):
-                    raise SystemExit("sealed market asked for: " + m["ticker"])
-                r = m.get("result")
-                v = 1.0 if r == "yes" else 0.0 if r == "no" else pd.to_numeric(m.get("settlement_value_dollars"),
-                                                                              errors="coerce")
-                out[m["ticker"]] = v
+    for m in _records(RESULT_FIELDS):
+        if m.get("ticker") in want:
+            if not (pd.Timestamp(m["close_time"]) < SEAL_FROM):
+                raise SystemExit("sealed market asked for: " + m["ticker"])
+            r = m.get("result")
+            v = 1.0 if r == "yes" else 0.0 if r == "no" else pd.to_numeric(m.get("settlement_value_dollars"),
+                                                                          errors="coerce")
+            out[m["ticker"]] = v
     return pd.Series(out, dtype="float64")
 
 
