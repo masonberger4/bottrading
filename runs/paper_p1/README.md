@@ -99,6 +99,19 @@ before the first counted row was written.
 - Not done here: real fills. The audit finds a third of the intraday edge in the first minute after the decision;
   only a broker's paper account or tick data can measure that.
 
+**Schwab's costs** (Mase, 2026-12-04 01:07 UTC: "e-mini should be $4.5 round trip. we're on charles schwab"; audit
+addendum `runs/profit/audit_2026-12-04/a5_schwab.py`), before the first counted row.
+- $4.50 a round trip is Schwab's commission ($2.25 a contract a side, read on Schwab's futures page). On top come
+  the exchange and regulatory fees (about $1.40 a side on an E-mini, $0.37 on a micro; the audit's figures, not
+  re-read at CME) and half the spread a market order crosses (ES $6.25, NQ and YM $2.50).
+- Two columns lead the report, both with the real-cost ETF sleeve: `usd_schwab_micro` (ten micros to an E-mini: ES
+  $32.45 a side, NQ / YM $28.70) and `usd_schwab_emini` (ES $9.90, NQ / YM $6.15). `s1_days.csv` has each market-day's
+  net at both.
+- At $1k of daily risk the rule wants about half an E-mini, so a small account can only use micros, and Schwab's
+  flat $2.25 on a micro is ten times the cost per dollar traded. The audit's backtest of the intraday sleeve at
+  these costs: Sharpe 0.41 on E-minis over 12 years (0.94 in 2019-22), -1.68 on micros.
+- The $13.50 column (`usd_real`) stays as "micros at a broker that prices them by size", and the registered one too.
+
 **Limits.**
 - This is a simulation on new bars, not an execution test. It assumes the fill at the next minute's open, as the
   backtest does. Real slippage needs a broker's paper account.
