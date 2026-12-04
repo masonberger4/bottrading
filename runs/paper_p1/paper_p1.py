@@ -36,6 +36,13 @@ first counted row): the HEADLINE is what a small account pays, not the registere
   * P "real" = S1 at micro costs and that S2, each divided by its own previous 126 days, half each. The registered P
     stays beside it, unchanged.
 
+Schwab's costs (Mase, 2026-12-04 01:07 UTC: "e-mini should be $4.5 round trip. we're on charles schwab"; audit addendum
+a5_schwab.py), before the first counted row: every S1 day is also booked at what Schwab charges, all in: commission
+$2.25 a contract a side (E-mini and micro alike), exchange and regulatory fees ($1.40 E-mini, $0.37 micro) and half the
+usual spread (ES $6.25, NQ and YM $2.50). In E-mini terms a side: E-minis ES $9.90, NQ / YM $6.15; micros (ten of
+them) ES $32.45, NQ / YM $28.70. The two Schwab columns lead the report; the $13.50 column stays as "a broker that
+prices micros by size".
+
 The ledger (STORE/daily.csv) only grows: a day is added once, when its ETF closes and its 16:00 futures bars are stored,
 and is never rewritten. Nothing dated before START is printed, saved or scored (2023 on is sealed for the search; the
 days from START are new days that did not exist when the rule was fixed, so they are not one of the five looks).
@@ -79,10 +86,20 @@ EXPECT_REAL = {"2014-18 at real costs (Sharpe 0.15)": 0.15, "choosing years at r
 S2_GROSS_CAP = 2.0                                                   # audit: a Reg T account allows 2 times gross
 MARGIN_SPREAD_YR = 0.015                                             # audit: bills + 1.5% a year on borrowed money
 BACKTEST_FILLS = 1.76                                                # S1 fills a market-day, registered run
-BASE = ["date", "s1", "s2", "s1_micro", "s1_markets", "s1_fills", "s1_lev", "s1_short_days", "s2_etfs", "s2_lev",
+BASE = ["date", "s1", "s2", "s1_micro", "s1_schwab_emini", "s1_schwab_micro", "s1_markets", "s1_fills", "s1_lev", "s1_short_days", "s2_etfs", "s2_lev",
         "s2_real", "s2_real_lev", "s2_fin", "added"]
 PAPER_MIN_BARS = 370                                                 # review finding 1: a halt day is traded
 MICRO_SIDE_USD = 13.5                                                # review finding 3: a side, in ES terms, on micros
+SCHWAB_COMM = 2.25                                                   # a contract a side, E-mini and micro alike (Schwab's futures page)
+EXCH_FEES = {"emini": 1.40, "micro": 0.37}                           # exchange + NFA a side (the audit's figures, from memory)
+HALF_SPREAD = {"ES": 6.25, "NQ": 2.50, "YM": 2.50}                   # half the usual spread, in E-mini dollars
+
+
+def schwab_side(sym: str, micro: bool) -> float:
+    """Schwab's all-in cost a side in E-mini terms: commission + fees (ten micros make one E-mini) + half the spread."""
+    return (10 if micro else 1) * (SCHWAB_COMM + EXCH_FEES["micro" if micro else "emini"]) + HALF_SPREAD[sym]
+
+
 S4_STD = 0.0015861                                                   # std of S4's daily return, registered run (p2_daily.csv)
 S4_SHARPE = 0.92                                                     # S4 on the choosing years (PR0011); its sealed years are unread
 
@@ -187,6 +204,8 @@ def s1_market(df: pd.DataFrame, sym: str, min_bars: int = PAPER_MIN_BARS) -> tup
     cb = FH.cost_bp(sym, m["open"][:, 0])
     sim = S1.simulate(m, cb)
     sim["net_micro"] = S1.simulate(m, cb, cost_mult=MICRO_SIDE_USD / FH.SIDE_USD)["net"]
+    sim["net_schwab_emini"] = S1.simulate(m, cb, cost_mult=schwab_side(sym, False) / FH.SIDE_USD)["net"]
+    sim["net_schwab_micro"] = S1.simulate(m, cb, cost_mult=schwab_side(sym, True) / FH.SIDE_USD)["net"]
     mod = np.asarray(df.index.hour * 60 + df.index.minute) - 570
     reg = df.index[(mod >= 0) & (mod < S1.N_MIN)]
     sim["bars"] = pd.Series(reg.tz_localize(None).normalize()).value_counts().reindex(sim.index).to_numpy()
@@ -296,6 +315,9 @@ def portfolio(led: pd.DataFrame, s2_hist: pd.Series, s2_real_hist: pd.Series | N
     if s2_real_hist is not None and "s2_real" in led:
         sdr = divisor(s2_real_hist.tail(WIN), led.loc[both, "s2_real"])
         led["usd_real"] = (led.loc[both, "s1_micro"] / sd["s1"] + led.loc[both, "s2_real"] / sdr) / 2 * RISK_USD / P_STD
+        for k in ("schwab_emini", "schwab_micro"):
+            if f"s1_{k}" in led:
+                led[f"usd_{k}"] = (led.loc[both, f"s1_{k}"] / sd["s1"] + led.loc[both, "s2_real"] / sdr) / 2 * RISK_USD / P_STD
     return led
 
 
@@ -336,6 +358,8 @@ def add_days(store: Path, now: pd.Timestamp, refresh: bool = True) -> pd.DataFra
             raise RuntimeError(f"S2 book and the registered rule differ on {d.date()}")
         rows.append(dict(date=d, s1=mk["net"].mean() if len(mk) else np.nan, s2=s2.at[d, "net"],
                          s1_micro=mk["net_micro"].mean() if len(mk) else np.nan,
+                         s1_schwab_emini=mk["net_schwab_emini"].mean() if len(mk) else np.nan,
+                         s1_schwab_micro=mk["net_schwab_micro"].mean() if len(mk) else np.nan,
                          s1_markets=len(mk), s1_fills=int(mk["fills"].sum()) if len(mk) else 0,
                          s1_lev=mk["lev"].mean() if len(mk) else np.nan,
                          s1_short_days=int((mk["bars"] < S1.MIN_BARS).sum()) if len(mk) else 0,
@@ -429,28 +453,37 @@ def report(led: pd.DataFrame, now: pd.Timestamp) -> str:
     if n == 0:
         out.append(f"No counted day yet ({len(led)} day(s) logged without both sleeves).")
         return "\n".join(out) + "\n"
-    cum, cum2, cum3 = x["usd"].sum(), x["usd_micro"].sum(), x["usd_real"].sum()
-    eq, eq3 = x["usd"].cumsum(), x["usd_real"].cumsum()
-    dd, dd3 = (float((q - q.cummax().clip(lower=0)).min()) for q in (eq, eq3))
+    cum, cum3 = x["usd"].sum(), x["usd_real"].sum()
+    cols = [("usd_schwab_micro", "SCHWAB, MICROS (a small account)"), ("usd_schwab_emini", "SCHWAB, E-MINIS (needs whole contracts)"),
+            ("usd_real", "micros at a broker that prices them by size"), ("usd", "registered ($5 a side, no margin interest)")]
+    eqs = {c: x[c].cumsum() for c, _ in cols}
+    dds = {c: float((q - q.cummax().clip(lower=0)).min()) for c, q in eqs.items()}
+    eq, eq3 = eqs["usd"], eqs["usd_schwab_micro"]
     out += [f"**{n} counted day(s), {x['date'].iloc[0].date()} to {x['date'].iloc[-1].date()}.** "
             f"Dollars at one day's risk = $1,000. Every one of these days is after April 2024, the end of the sample of "
             f"the paper the intraday rule comes from.", "",
-            "**Headline: what a small account pays** (micro contracts at $13.50 a side in ES terms; the ETF sleeve at "
-            "most 2 times gross, with margin interest of bills + 1.5% on borrowed money and nothing earned on short proceeds).", "",
-            "| | HEADLINE: real costs | micro costs only | registered ($5 a side, no margin interest) |", "|---|---|---|---|",
-            f"| total | ${cum3:,.0f} | ${cum2:,.0f} | ${cum:,.0f} |",
-            f"| last day | ${x['usd_real'].iloc[-1]:,.0f} | ${x['usd_micro'].iloc[-1]:,.0f} | ${x['usd'].iloc[-1]:,.0f} |",
-            f"| worst drawdown | ${dd3:,.0f} | | ${dd:,.0f} |", "",
+            "**Headline: what Mase's broker charges.** Schwab, all in, a side in E-mini terms: E-minis ES $9.90, NQ and YM "
+            "$6.15 ($2.25 commission + $1.40 fees + half the spread, $6.25 on ES and $2.50 on NQ / YM); micros ES $32.45, NQ "
+            "and YM $28.70 (ten micros: $22.50 commission + $3.70 fees + the same half spread). At $1k of daily risk the "
+            "rule wants about half an E-mini, so a small account can only use micros, and whole E-minis need roughly "
+            "$250k or more. Every column but the registered one holds the ETF sleeve at most 2 times gross with margin "
+            "interest (bills + 1.5% on borrowed money, nothing earned on short proceeds).", "",
+            "| | " + " | ".join(name for _, name in cols) + " |", "|---|" + "---|" * len(cols),
+            "| total | " + " | ".join(f"${x[c].sum():,.0f}" for c, _ in cols) + " |",
+            "| last day | " + " | ".join(f"${x[c].iloc[-1]:,.0f}" for c, _ in cols) + " |",
+            "| worst drawdown | " + " | ".join(f"${dds[c]:,.0f}" for c, _ in cols) + " |", "",
+            "The audit's backtest of the intraday sleeve alone at Schwab's costs, 12 years: Sharpe 0.41 on E-minis (0.94 in "
+            "2019-22) and -1.68 on micros (-0.07 in 2019-22), against 0.64 registered. Expect the micro column to lose.", "",
             "| expectation | expected so far | paper minus expected | in standard errors |", "|---|---|---|---|"]
     for exp_set, tot in ((EXPECT_REAL, cum3), (EXPECT, cum)):
         for name, sh in exp_set.items():
             exp = sh / np.sqrt(252) * RISK_USD * n
             out.append(f"| {name} | ${exp:,.0f} | ${tot - exp:,.0f} | {(tot - exp) / (RISK_USD * np.sqrt(n)):+.2f} |")
-    out += ["", "The real-cost rows are measured against the audit's figures (micros and margin interest, ETF sleeve not capped); "
+    out += ["", "The real-cost rows measure the third column (micros priced by size) against the audit's figures (ETF sleeve not capped); "
             "the last two rows are the registered P against the registered backtests."]
-    sd = x["usd_real"].std(ddof=1) if n > 1 else np.nan
-    out += ["", f"Day-to-day swing so far (real costs): ${sd:,.0f} a day against $1,000 planned"
-            + (f"; forward Sharpe {x['usd_real'].mean() / sd * np.sqrt(252):.2f} (means little before a year of days)." if n >= 20 else
+    sd = x["usd_schwab_emini"].std(ddof=1) if n > 1 else np.nan
+    out += ["", f"Day-to-day swing so far (Schwab, E-minis): ${sd:,.0f} a day against $1,000 planned"
+            + (f"; forward Sharpe {x['usd_schwab_emini'].mean() / sd * np.sqrt(252):.2f} (means little before a year of days)." if n >= 20 else
                " (too few days to mean anything)."),
             f"Sleeves at registered costs: intraday momentum ${(x['s1_sc'] / 2 * RISK_USD / P_STD).sum():,.0f}, "
             f"ETF trend ${(x['s2_sc'] / 2 * RISK_USD / P_STD).sum():,.0f}.",
@@ -462,10 +495,11 @@ def report(led: pd.DataFrame, now: pd.Timestamp) -> str:
             f"{x['s2_real_lev'].iloc[-1]:.2f} in the real-cost book; margin interest so far {x['s2_fin'].sum() * 1e4:.1f} bp of the book.", ""]
     if len(led) > n:
         out.append(f"{len(led) - n} logged day(s) had only one sleeve (a half day or missing bars) and are not counted.\n")
-    out += ["## Last 10 days", "", "| date | intraday momentum (micro costs) | ETF trend (real) | P $ real | P $ registered | total $ real |", "|---|---|---|---|---|---|"]
+    out += ["## Last 10 days", "", "| date | intraday, Schwab micros | intraday, Schwab E-minis | ETF trend (real) | P $ Schwab micros | P $ Schwab E-minis | P $ registered | total $ Schwab micros |", "|---|---|---|---|---|---|---|---|"]
     t = x.assign(cum=eq3).tail(10)
     for _, r in t.iterrows():
-        out.append(f"| {r['date'].date()} | {r['s1_micro'] * 100:+.2f}% | {r['s2_real'] * 100:+.2f}% | {r['usd_real']:,.0f} | {r['usd']:,.0f} | {r['cum']:,.0f} |")
+        out.append(f"| {r['date'].date()} | {r['s1_schwab_micro'] * 100:+.2f}% | {r['s1_schwab_emini'] * 100:+.2f}% | {r['s2_real'] * 100:+.2f}% | "
+                   f"{r['usd_schwab_micro']:,.0f} | {r['usd_schwab_emini']:,.0f} | {r['usd']:,.0f} | {r['cum']:,.0f} |")
     out += ["", "A day's $ is noise: at the registered Sharpe 0.69 the expected day is +$43 against a $1,000 swing, and at the "
             "audit's real-cost Sharpe 0.15 it is +$9. The forward days alone need about 8 years to reach t 2 even at 0.69. What this test can show sooner: the code misbehaving, the fills a day "
             "drifting from the backtest, or the pair failing badly (more than 2 standard errors below expected)."]
