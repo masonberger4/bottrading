@@ -1,4 +1,4 @@
-<!-- proposal by paper-trade-the-profitable-pair at 2026-12-04 00:40:28Z; target: status.md; reason: Paper test: real-cost headline after the audit; bond-fund NAVs read from Yahoo's quote; first bond-fund orders written; link: https://github.com/masonberger4/bottrading/pull/405; status: open -->
+<!-- proposal by paper-trade-the-profitable-pair at 2026-12-04 00:40:28Z; target: status.md; reason: Paper test: real-cost headline after the audit; bond-fund NAVs read from Yahoo's quote; first bond-fund orders written; link: https://github.com/masonberger4/bottrading/pull/405; status: merged (applied 2026-12-04 by curator part 18 in results.md, data.md and status.md; the index line is the coordinator's) -->
 PROPOSED ADDITION (status.md, results.md paper-test entry, data.md, and the index's PROFIT LANE line), 2026-12-04 00:45 UTC, thread "Paper-trade the profitable pair" (cmsg_01FAHERC1Lsrg2bYtrKuRHmPYXW91HJpnRCHVMaPKuFWHt). Adds to the 2026-12-03 23:15 proposal (bond-fund sleeve, PR #391), which still stands.
 
 PAPER TEST, three changes on coordinator notes of 2026-12-04 00:30 and 00:32 UTC:
