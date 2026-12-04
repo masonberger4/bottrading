@@ -9,7 +9,7 @@ and it does not re-open 2016-21. Coordinator's ruling 2026-12-04 00:36 UTC: run 
 `borrow_snapshot.py` on the laptop (Windows Task Scheduler, every 15 minutes, no Claude session): Interactive
 Brokers' public shortable-shares file (shares available and indicative fee rate for every US stock) at four times a
 weekday (before the open, at the open in summer time, at the open in winter time, near the close), and Nasdaq's
-public end-of-day screener. Files in `C:\Users\mason\bottrading\data\ibkr_short\` (not in git; about 1.5 MB a day).
+public end-of-day screener. Files in `C:\Users\mason\bottrading\data\ibkr_short\` (not in git; about 3 MB a day).
 
 ## What is read from it, once, after 60 trading days of snapshots (about 2027-03-05)
 The day's gap-ups by FM-E's own definition (open at least 50% and at most 500% above the prior close in today's
@@ -32,3 +32,12 @@ Interactive Brokers' availability is one broker's inventory and is indicative: a
 order arrives, and a share not shown may be found by a broker that sells locates. Halts are still not modelled. The
 laptop must be on; a missed slot is a missing day, not an error. The summer or winter open is chosen at read time
 from the calendar, not by the script.
+
+## Set-up status (2026-12-04 00:47 UTC)
+The script is on the laptop and works: a manual snapshot saved 20,019 rows (721 KB) from ftp2.interactivebrokers.com
+(ftp3 does not answer from the laptop; the script tries ftp2 first). The every-15-minutes Task Scheduler job is NOT
+created yet: a new standing job on the laptop needs Mase's own go-ahead, asked in the thread. The command:
+
+    schtasks /Create /TN "IBKR borrow snapshot" /TR "\"C:\Users\mason\bottrading\.venv\Scripts\pythonw.exe\" \"C:\Users\mason\bottrading\runs\paper_gap\borrow_snapshot.py\"" /SC MINUTE /MO 15 /F
+
+To remove it: `schtasks /Delete /TN "IBKR borrow snapshot" /F`. The 60 trading days count from the first scheduled snapshot.

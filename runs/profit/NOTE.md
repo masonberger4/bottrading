@@ -1091,8 +1091,10 @@ Interactive Brokers publishes shares available and the indicative fee for every 
 which the cloud container cannot reach (HTTPS only; the one HTTPS mirror tried did not answer). So the snapshots are
 taken on the laptop by Windows Task Scheduler ("IBKR borrow snapshot", every 15 minutes, standard library only, no
 Claude session, no key): four files a weekday (before the open, the open in summer and in winter time, near the
-close) plus Nasdaq's end-of-day screener, in C:\Users\mason\bottrading\data\ibkr_short\ (not in git, about 1.5 MB
+close) plus Nasdaq's end-of-day screener, in C:\Users\mason\bottrading\data\ibkr_short\ (not in git, about 3 MB
 a day). `PREREG_PAPER_GAP.md` holds the one reading, after 60 trading days (about 2027-03-05), and its line: closed
 for good if fewer than half the gap-ups show 1,000 shares at the open; a broker paper book only if at least half do
 and their forward return after the posted fills is above zero with t >= 1. The day's gap-ups come later from Alpaca
 daily bars (through the thread that holds the key). Not a re-test: 2016-21 stays closed.
+Status 2026-12-04 00:47 UTC: the script works on the laptop (20,019 rows from ftp2; ftp3 does not answer there). The
+Task Scheduler job itself is waiting on Mase's go-ahead, since it is a standing job on his laptop.
