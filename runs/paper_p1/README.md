@@ -35,6 +35,13 @@ Backtests: choosing years Sharpe 1.24; sealed 2014-18 Sharpe 0.69, about $11k a 
   before its code; code `paper_tl1.py`. Its fund files are refreshed only from 2026-12-21 until the event closes.
   Replayed on the seen January of 2022 it gives the lane's own figures (53 eligible, 17 in the basket, -6.95%).
 
+- A separate record, not part of P, added 2026-12-04 on the coordinator's ruling (02:17 UTC): S1E, the registered
+  intraday rule run on the 1-minute bars of SPY, QQQ and DIA themselves, at Schwab's ETF costs, each ETF at most 3.33
+  times. The ETF column of P prices the FUTURES' signal at ETF costs; this record shows whether the ETFs' own bars
+  trade the same. Paper rules `PREREG_PAPER_S1E.md`, written before its code and before any ETF minute bar was
+  fetched; code `paper_s1e.py`. The bars before its first counted day are the rule's 14-day warm-up only. Not a
+  counted try and no pass rule.
+
 **How it runs.** In the cloud, once each weekday evening (after 18:00 New York, when the funds' NAVs are out). No laptop, no paid data, and nothing of the Silver
 Bullet paper bot is touched (that bot reads SPY bars from Schwab, which has no futures history, so its feed could not be
 reused; the futures bars are free Yahoo 1-minute bars through `runs/paper_h0080/feed.py`).
@@ -54,6 +61,8 @@ reused; the futures bars are free Yahoo 1-minute bars through `runs/paper_h0080/
 | `fmc/snap.csv`, `fmc/decisions.csv` | TQQQ book: each fund's 15:50 price as first read, and the fund decided each day with its indicators (only grow) |
 | `fmc/fmc_daily.csv` | TQQQ book: one row a day, only grows: fund held, net and gross return over bills, cost, TQQQ over bills |
 | `tl1/basket.csv`, `tl1/tl1_daily.csv`, `tl1/event.csv` | tax-loss record: the funds listed on 12-30 (written once), one row a hold day (only grows), and the event's result at the exit (written once) |
+| `etf/s1e_daily.csv`, `etf/s1e_days.csv`, `etf/s1e_decisions.csv` | ETF own-bars record: one row a day (only grows), one row an ETF a day, every half-hour decision |
+| `etf/raw/`, `etf/divs.csv` | the ETFs' stored 1-minute bars (a stored bar keeps its first reading) and each dividend as first read |
 | `mf1/h30/`, `mf1/h90/` | bond funds, one folder a book (hold 30, hold 90), each with: |
 | `.../orders.csv`, `.../runs.csv` | every order with the time it was written, and one row an evening run (only grow) |
 | `.../mf1_daily.csv` | one row a FINAL day (group and basket return over bills, funds held, $); runs up to a month behind |
