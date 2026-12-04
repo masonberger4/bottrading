@@ -956,3 +956,77 @@ By the written rule the miss closes monthly and weekly flow reversal on tight fu
 Nothing is re-tuned. No look at 2014-18 is asked for. Not built: newly launched theme ETFs (small and wide for
 their first years; a different universe and cost).
 Counts: 9 rows FL0001-FL0009 (shared count +9: 1,597 to 1,606 if no other lane merged between). Nothing bought. 2014-18 and 2023 on untouched for these funds.
+
+## FM1, strategies traders post on forums, scored once 2026-12-04 (PREREG_FM1.md at d07683a; builders e118f53 pushed before the run; exploratory, no slot, no look)
+Asked by Mase ("what about people posting trading strategies on forums like reddit"). Searched r/algotrading,
+r/Daytrading, r/LETFs, r/thetagang, QuantConnect, Elite Trader, TradingView, Composer. No post was found with both a
+broker-verified record and its rules: the posts with live results keep the rules, the posts with rules show a
+backtest. Ten candidates ranked in PREREG_FM1.md; five were complete, new here and testable on free data.
+ETF rules: CHOOSE = to 2013 and 2019-22, fills at the signal close, costs 2 to 10 bp a side. Gap short: Alpaca daily
+bars 2016-21 with dead tickers. Dollars with one day's standard deviation = $1,000.
+
+| id | row (after costs) | days | Sharpe | t | t at 2x costs | t a day late | alpha t over holding the fund | first period | 2019-22 | $ a year | drawdown |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| FM0001 | A1 QQQ dip-buy as posted | 4,735 | 0.83 | 3.61 | 3.49 | 1.94 | 3.55 | 0.88 | 0.64 | 13,212 | 23,968 |
+| FM0002 | **A2 QQQ dip-buy, 300-day exit (lead row)** | 4,735 | 0.75 | 3.23 | 3.03 | 2.05 | 2.97 | 0.84 | 0.34 | 11,820 | 24,927 |
+| FM0003 | **B In & Out (lead row)** | 2,478 | 1.23 | 3.84 | 3.81 | 3.95 | 3.48 | 1.65 | 0.58 | 19,451 | 38,038 |
+| FM0004 | B after it was posted, 2020-11..2022-12 | 545 | -0.72 | -1.05 | -1.07 | -1.06 | 0.10 | | -0.72 | -11,382 | 42,206 |
+| FM0005 | **C TQQQ For The Long Term (lead row)** | 1,571 | 2.29 | 5.72 | 5.62 | 2.66 | 5.33 | 1.39 | 2.68 | 36,374 | 16,166 |
+| FM0006 | **D Connors RSI(2) on SPY (lead row)** | 6,044 | 0.73 | 3.57 | 3.35 | 3.07 | 3.04 | 0.76 | 0.58 | 11,564 | 37,925 |
+| FM0007 | D after the book, 2009..2013 + 2019-22 | 2,266 | 0.46 | 1.39 | 1.27 | 1.51 | 0.62 | 0.39 | 0.58 | 7,353 | 34,468 |
+| FM0008 | **E1 short 50%+ gap-ups at the open, day volume $2M+ (lead row)** | 1,511 | 1.07 | 2.61 | -1.73 | | | 0.63 | 1.37 | 16,914 | 17,216 |
+| FM0009 | E2 the same, prior 20-day volume $200k+ | 1,511 | 1.27 | 3.12 | -0.72 | | | 1.08 | 1.47 | 20,195 | 16,064 |
+(E rows: periods are 2016-18 and 2019-21.)
+
+By the written test (t >= 2, each period positive, positive at twice the costs, alpha t >= 2 over holding the fund,
+positive after publication where there are such days): **A2, C and D are LEADS; B and E1 are not.**
+
+Reading it, rule by rule:
+- **Every one of them replicates its post.** A1 makes 15.1% a year (posted 14.6%); B 18.7% (posted 20.2%); C 164% a
+  year at 72% volatility (Composer shows 155%). So the posters did not invent their backtests. What a backtest of
+  the poster's own years cannot say is whether the rule was fitted to them.
+- **B (In & Out) is the one rule with years after its post inside CHOOSE, and it failed them.** Posted 2020-10 with
+  Sharpe 1.62; since then -9.8% a year, Sharpe -0.72, and 2022 alone lost $33k at $1k risk: its "out" side is long
+  Treasuries, which fell with stocks. Out of stocks 62% of days, 87 switches. Not a lead; closed.
+- **D (RSI(2), book of 2008) is the same lesson, milder.** Whole sample 0.73 and alpha t 3.04; after the book 0.46,
+  t 1.39, alpha t 0.62 (1.4% a year). It kept making a little money; nothing separates it from luck. It holds SPY
+  10% of days. A lead by the letter (positive after the book), a weak one.
+- **A2 (QQQ dip-buy)**: the posted "2.11 Sharpe" counts only the days it holds QQQ (we get 2.01 that way). On all
+  days it is 0.75, alpha 8.7% a year over holding QQQ at a beta of 0.23, in the market 15% of days. 2019-22 is
+  0.34 against 0.84 before 2014; losing years 2012, 2019, 2022. A day late it halves (t 2.05): it needs the fill
+  at the signal close. Posted 2024-05, so every scored year was in the poster's sample. Correlation with D 0.39.
+- **C (TQQQ For The Long Term)**: t 5.72, above the counted bar of 4.14, and that is exactly why it is not
+  believed yet: a tree with seven thresholds fitted on 2011-22 and scored on 6.2 of those same years. 84% of days
+  it simply holds TQQQ (which made 57% a year here); the rest is 4% of days in UVXY, 5% in SQQQ, 3% in each of TLT
+  and TECL, and those few days carry the alpha. A day late t falls from 5.72 to 2.66. Its only honest test is the
+  time since it was posted (2023 on, sealed). Composer's own page claims about 62% a year out of sample from
+  2023-01-24 at Sharpe about 1.1 with a 57% drawdown; not checked by us.
+- **E (shorting small-cap gap-ups)**: the edge before costs is the largest in this lane: 1,835 trades, +5.3% a
+  trade, t 6.9, positive every year (3.7% to 6.0%). 74% of trades are not stopped and make 15% on average; 26% hit
+  the 30% stop. After the post's own costs (1% in, 1% out, 2% on a stop, 1% borrow: 3.3% a trade) it keeps 2.0% a
+  trade, t 2.61; at twice those costs it loses (t -1.73). So it fails the written test on costs, and the true cost
+  is the part no backtest has: whether the shares can be borrowed and at what fee. These are liquid on the day
+  (median day volume $159M, median open $4.97), so the 1% fills may be harsh; the 1% borrow is probably kind.
+  E2, which uses nothing from the day itself, agrees (t 3.12, -0.72 at twice the costs). 2020 is 37% of the trades
+  and half the dollars. Not a lead; closed as a backtest. What is left is a measurement, not a re-tune (below).
+
+What follows (recommendations; the coordinator decides):
+1. D: ask for this lane's own look at 2014-18. It is after the book, so it is a real test of the oldest forum
+   rule. Written pass line: positive after costs with t >= 1 and alpha over SPY positive.
+2. C and A2: their only real test is the years after their posts (2023 on for C, 2024-06 on for A2), which are
+   sealed. A look there reads daily closes of QQQ and the leveraged funds only (no futures file, no minute file).
+   If the coordinator rules that out, the alternative is a forward paper book, which costs nothing and takes months.
+   Power is thin for A2 (2.5 years) and fair for C (3.9 years).
+3. E: measure the borrow before anything else. Interactive Brokers publishes a free file of shortable shares and
+   indicative fees; a forward paper log of the day's 50%+ gappers against that file would answer the one open
+   question. No re-test on 2016-21.
+4. Not tested and why: 3x funds above the 200-day average (the trend family we hold as S2 and S3); HFEA (borrowed
+   buy-and-hold); 0DTE condors and the wheel (options lane closed, chains are paid); Turnaround Tuesday, Double 7s,
+   IBS (same family as A and D); the regime-based overnight post (rules not given).
+
+Limits: the TQQQ tree's thresholds are recalled, not re-read today (Composer's page confirms the eight funds and
+daily trading; our 164% a year against Composer's 155% says the tree is close). In & Out is filled at the close of
+the day the port trades 75 minutes after the open. E has no pre-market volume (two stand-ins), no halts, no locate
+list. Reddit was read through search summaries and reposts.
+Counts: 9 rows FM0001-FM0009 (shared count +9: 1,606 to 1,615 if no other lane merged between). Nothing bought.
+2014-18 and 2023 on untouched for these funds; 2022 on untouched for single stocks.

@@ -89,3 +89,10 @@ the folder that module names), `flow_rules.py` (the builder), `portfolio_f1.py` 
 returns, then scores once; do not run again to choose), `results/f1_*`, `tests/test_profit_f1.py`.
 Result: NOT CONFIRMED and closed. Judged row (tight funds after costs) Sharpe 0.35, t 1.11, negative in 2019-22; the
 effect is only in geared funds and in 2008-09; ungeared funds show nothing before costs. F1 added 9 rows.
+
+FM1 (2026-12-04, forum strategies; ids FM0001-FM0009): `PREREG_FM1.md` (ten candidates from Reddit, QuantConnect,
+Elite Trader, TradingView and Composer ranked; five tested as posted); `forum_data.py` (Yahoo daily OHLC and its
+loader, raw at /mnt/project-files/mentorship/data/forum/raw/), `fm_rules.py` (QQQ dip-buy, In & Out, TQQQ For The
+Long Term, Connors RSI(2), gap-up short on the Alpaca daily file), `portfolio_fm1.py` (scores once; `--dry` checks
+the plumbing on random returns and random events; do not run again to choose), `results/fm1_*`. Leads: A2, C, D
+(all on the posters' own years). In & Out failed after its post; the gap short fails at twice the costs.
