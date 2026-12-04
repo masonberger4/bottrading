@@ -193,7 +193,7 @@ def close_event(store: Path, basket: pd.DataFrame, led: pd.DataFrame, d: dict, e
 
 def report(ev: dict, basket: pd.DataFrame, led: pd.DataFrame, event: pd.DataFrame, now: pd.Timestamp, note: str = "") -> str:
     out = ["", "## Tax-loss rebound in municipal closed-end funds (TL1), one event, a separate book, not part of P", ""]
-    when = f"basket formed {ev['s'].date()}, bought at the close of {ev['T'].date()}, sold at the close of {ev['E'].date()}"
+    when = f"the basket is formed on {ev['s'].date()}, bought at the close of {ev['T'].date()} and sold at the close of {ev['E'].date()}"
     if not len(basket):
         dropped = now.tz_localize(None).normalize() > DROP_AFTER
         out.append(("NO EVENT: no basket was formed in time (fewer than 15 eligible funds, or the runs were missed). "
