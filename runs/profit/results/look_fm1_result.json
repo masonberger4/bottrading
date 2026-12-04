@@ -1,0 +1,176 @@
+{
+ "rows": [
+  {
+   "name": "FM-D Connors RSI(2) on SPY, 2014-18  [LOOK 1]",
+   "days": 1258,
+   "years": 4.99,
+   "sharpe": 0.351,
+   "t": 0.79,
+   "t_nw": 0.99,
+   "usd_total": 27849,
+   "usd_year": 5579,
+   "dd": -24225,
+   "ann_ret_pct": 2.1,
+   "ann_vol_pct": 5.98,
+   "t_2x": 0.65,
+   "t_day_late": 0.24,
+   "alpha_t": 0.17,
+   "alpha_yr_pct": 0.4,
+   "betas": [
+    0.206
+   ],
+   "share_of_days_held": 0.122,
+   "plain_account": {
+    "years": 4.99,
+    "cagr_pct": 2.6,
+    "vol_pct": 6.0,
+    "max_drawdown_pct": -7.9,
+    "by_year_pct": {
+     "2014": 1.8,
+     "2015": 5.6,
+     "2016": 3.0,
+     "2017": 7.6,
+     "2018": -4.6
+    }
+   },
+   "first_day": "2014-01-02",
+   "last_day": "2018-12-31",
+   "verdict": "LOOK FAILED: closed as posted"
+  },
+  {
+   "name": "FM-C TQQQ For The Long Term, 2023 on  [LOOK 2]",
+   "days": 984,
+   "years": 3.9,
+   "sharpe": 1.04,
+   "t": 2.06,
+   "t_nw": 2.35,
+   "usd_total": 64488,
+   "usd_year": 16515,
+   "dd": -15699,
+   "ann_ret_pct": 65.69,
+   "ann_vol_pct": 63.14,
+   "t_2x": 2.0,
+   "t_day_late": 1.9,
+   "alpha_t": 0.72,
+   "alpha_yr_pct": 13.01,
+   "betas": [
+    0.839
+   ],
+   "share_of_days_held": 1.0,
+   "plain_account": {
+    "years": 3.9,
+    "cagr_pct": 65.5,
+    "vol_pct": 63.1,
+    "max_drawdown_pct": -50.8,
+    "by_year_pct": {
+     "2023": 203.9,
+     "2024": 68.6,
+     "2025": 62.8,
+     "2026": -14.2
+    }
+   },
+   "first_day": "2023-01-03",
+   "last_day": "2026-12-03",
+   "verdict": "LOOK PASSED"
+  },
+  {
+   "name": "FM-A2 QQQ dip-buy with the 300-day exit, 2023 on  [LOOK 2]",
+   "days": 984,
+   "years": 3.9,
+   "sharpe": 0.492,
+   "t": 0.97,
+   "t_nw": 1.16,
+   "usd_total": 30472,
+   "usd_year": 7804,
+   "dd": -16667,
+   "ann_ret_pct": 5.81,
+   "ann_vol_pct": 11.81,
+   "t_2x": 0.88,
+   "t_day_late": 1.25,
+   "alpha_t": -0.22,
+   "alpha_yr_pct": -1.11,
+   "betas": [
+    0.314
+   ],
+   "share_of_days_held": 0.172,
+   "plain_account": {
+    "years": 3.9,
+    "cagr_pct": 10.1,
+    "vol_pct": 11.8,
+    "max_drawdown_pct": -11.6,
+    "by_year_pct": {
+     "2023": 10.4,
+     "2024": 14.7,
+     "2025": 15.6,
+     "2026": -0.7
+    }
+   },
+   "first_day": "2023-01-03",
+   "last_day": "2026-12-03",
+   "verdict": "LOOK FAILED: closed as posted"
+  },
+  {
+   "name": "FM-A2 after it was posted (2024-05-21 on)",
+   "days": 637,
+   "years": 2.53,
+   "sharpe": 0.298,
+   "t": 0.47,
+   "t_nw": 0.57,
+   "usd_total": 11964,
+   "usd_year": 4733,
+   "dd": -14448,
+   "ann_ret_pct": 4.06,
+   "ann_vol_pct": 13.63,
+   "t_2x": 0.41,
+   "t_day_late": 0.81,
+   "alpha_t": -0.16,
+   "alpha_yr_pct": -1.09,
+   "betas": [
+    0.357
+   ],
+   "share_of_days_held": 0.174,
+   "plain_account": {
+    "years": 2.53,
+    "cagr_pct": 7.5,
+    "vol_pct": 13.6,
+    "max_drawdown_pct": -11.6,
+    "by_year_pct": {
+     "2024": 4.7,
+     "2025": 15.6,
+     "2026": -0.7
+    }
+   },
+   "first_day": "2024-05-21",
+   "last_day": "2026-12-03"
+  }
+ ],
+ "extra": {
+  "FM-C share of days in each fund, 2023 on": {
+   "TQQQ": 0.896,
+   "SQQQ": 0.036,
+   "UVXY": 0.035,
+   "TLT": 0.016,
+   "TECL": 0.016,
+   "UPRO": 0.001
+  },
+  "FM-C by year ($ at $1k risk a day)": {
+   "2023": 30259,
+   "2024": 15496,
+   "2025": 17160,
+   "2026": 1572
+  },
+  "FM-A2 by year ($ at $1k risk a day)": {
+   "2023": 6885,
+   "2024": 12492,
+   "2025": 15865,
+   "2026": -4770
+  },
+  "FM-D by year ($ at $1k risk a day)": {
+   "2014": 4937,
+   "2015": 14716,
+   "2016": 7289,
+   "2017": 17205,
+   "2018": -16298
+  }
+ }
+}

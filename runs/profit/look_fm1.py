@@ -1,5 +1,6 @@
-"""Profit lane FM1, THE LANE'S OWN LOOKS (approved by the coordinator 2026-12-04 00:36 UTC; written and pushed BEFORE
-they are run; each is run ONCE; outside the project's five holdout looks):
+"""Profit lane FM1, THE LANE'S OWN LOOKS (approved by the coordinator 2026-12-04 00:36 UTC; written and pushed at
+5f57465 BEFORE they were run; RUN ONCE on 2026-12-04: FM-D FAILED, FM-C PASSED, FM-A2 FAILED; do not run again;
+outside the project's five holdout looks):
 
   Look 1: FM-D (Connors RSI(2) on SPY) on 2014-01-01..2018-12-31. These years are after the 2008 book.
   Look 2: FM-C (TQQQ For The Long Term) and FM-A2 (QQQ dip-buy with the 300-day exit) on 2023-01-01 to the last bar
