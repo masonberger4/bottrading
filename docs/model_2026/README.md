@@ -73,7 +73,7 @@ says "you know this from before" without restating it, record it under "Left ope
 ## Batches (oldest first; about 70,000 words each)
 | Batch | Videos | Count | Status |
 |---|---|---|---|
-| B01 | 143-139 | 5 | in progress (this thread) |
+| B01 | 143-139 | 5 | DONE 2026-12-04 (extracts + BATCH_B01.md) |
 | B02 | 138-129 | 10 | |
 | B03 | 128-121 | 8 | |
 | B04 | 120-115 | 6 | |
