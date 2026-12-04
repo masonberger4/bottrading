@@ -66,7 +66,7 @@ differences from the old caption notes, which Mase asked for on 2026-12-04 20:16
 every later batch file). 140 and 139 are now cross-checked against the old notes.
 `extracts/BATCH_B03.md` (28 Feb to 13 Mar 2026): ten rules (the regular-hours opening range gap graded in eighths as the
 day's grid, first presented gap conditions, lunch and afternoon windows, immediate rebalance, event horizon, parent
-and propulsion order blocks, wick-midpoint closes), six conflicts, the tally, one trade with full fills (126, MES long)
+and propulsion order blocks, wick-midpoint closes), five conflicts, the tally, one trade with full fills (126, MES long)
 and marker-only trades in 124, 123 and 122, and the differences from the old notes (no date errors this batch).
 Standing warnings: the old notes' inferred dates were wrong for 141, 138, 136 and 135, so read the date tag and
 clock off a frame first; silent videos (137, 130 so far) can hold the most complete trades; DXY appears only as a
