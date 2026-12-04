@@ -22,7 +22,7 @@ import pandas as pd
 import requests
 
 RAW = Path(os.environ.get("KALSHI_WX_RAW", "/mnt/project-files/mentorship/data/kalshi_wx/"))
-LAST = "2025-12-31"                       # last local day read; 2026 is sealed
+LAST = os.environ.get("KM_LAST", "2025-12-31")   # last local day read; 2026 is sealed unless a look sets this
 MODELS = ("GFS", "NAM", "NBS")
 # city key -> (station, hours behind UTC in local STANDARD time; the climate day is midnight to midnight standard)
 CITIES = {
@@ -50,12 +50,15 @@ def _get(url: str, params: dict, tries: int = 60) -> requests.Response:
     raise RuntimeError(f"{url} {params}: gave up")
 
 
-def download_mos(first: str = "2020-07-01", pace: float = 4.0) -> None:
+def download_mos(first: str = "2020-07-01", pace: float = 4.0, models=("NBS", "GFS", "NAM")) -> None:
     """One csv.gz per station, model and half year. A file is written once, complete."""
     out = RAW / "mos"
     out.mkdir(parents=True, exist_ok=True)
-    edges = pd.date_range(first, "2026-01-01", freq="6MS")
-    for model in ("NBS", "GFS", "NAM"):                  # the blend first: it is the one the model uses
+    end = pd.Timestamp(LAST) + pd.Timedelta(days=1)
+    edges = list(pd.date_range(first, end, freq="6MS"))
+    if edges[-1] < end:
+        edges.append(end)                                    # a part half-year, only ever asked for by a look
+    for model in models:                                 # the blend first: it is the one the model uses
         for city, (st, _) in CITIES.items():
             for a, b in zip(edges[:-1], edges[1:]):
                 f = out / f"{st}_{model}_{a:%Y%m}.csv.gz"
@@ -84,10 +87,10 @@ def download_cli() -> None:
     out = RAW / "cli"
     out.mkdir(parents=True, exist_ok=True)
     for city, (st, _) in CITIES.items():
-        for year in range(2020, 2026):
+        for year in range(2020, int(LAST[:4]) + 1):
             f = out / f"{st}_{year}.json"
-            if f.exists():
-                continue
+            if f.exists() and year < int(LAST[:4]):
+                continue                                     # the last year is asked again (it may have grown)
             r = _get("https://mesonet.agron.iastate.edu/json/cli.py", {"station": st, "year": year})
             rows = [{"valid": x["valid"], "high": x.get("high"), "high_time": x.get("high_time"),
                      "low": x.get("low"), "product": x.get("product")} for x in r.json()["results"]

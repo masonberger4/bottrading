@@ -29,8 +29,9 @@ OUT = HERE / "results"
 KDATA = Path(os.environ.get("KALSHI_DATA", "/mnt/project-files/mentorship/data/kalshi/"))
 WORK = Path(os.environ.get("KM_WORK", "/home/user/km_work"))
 META = KDATA / "markets_by_ticker.jsonl.gz"
-SEAL_FROM = pd.Timestamp("2026-01-01T00:00:00Z")
-LAST_DAY = pd.Timestamp("2025-12-30")
+SEAL_FROM = pd.Timestamp(os.environ.get("KM_SEAL_FROM", "2026-01-01T00:00:00Z"))   # only a look moves these
+LAST_DAY = pd.Timestamp(os.environ.get("KM_LAST_DAY", "2025-12-30"))
+FIRST_DAY = pd.Timestamp(os.environ.get("KM_FIRST_DAY", "2000-01-01"))
 HALF_B = pd.Timestamp("2025-01-01")
 EPS = 1e-9
 DAY_USD = 1000.0
@@ -187,6 +188,7 @@ def build_structure() -> pd.DataFrame:
     d.loc[d["day"].isna() & (d["why"] == ""), "why"] = "no day in ticker"
     d.loc[(d["why"] == "") & ~(d["close_time"] < SEAL_FROM), "why"] = "closes in 2026 (sealed)"
     d.loc[(d["why"] == "") & (d["day"] > LAST_DAY), "why"] = "closes in 2026 (sealed)"
+    d.loc[(d["why"] == "") & (d["day"] < FIRST_DAY), "why"] = "before the window"
     WORK.mkdir(parents=True, exist_ok=True)
     d.to_parquet(WORK / "structure.parquet", index=False)
     print("markets of the universe:", len(d))

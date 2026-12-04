@@ -252,7 +252,7 @@ KM0005,2026-12-03,KM1,"A taker, margin 12c",2021-08-08..2025-12-30,1529,4.257,8.
 KM0006,2026-12-03,KM1,"A taker, margin 5c, YES bought only",2021-08-08..2025-12-30,1499,3.475,6.34,,,,,101106,444865,-17837,no,reported
 KM0007,2026-12-03,KM1,"A taker, margin 5c, NO bought only",2021-08-06..2025-12-30,1515,2.366,7.59,,,,,27083,119313,-23183,no,reported
 KM0008,2026-12-03,KM1,"A taker, margin 5c, band 2-98c",2021-08-06..2025-12-30,1594,3.64,7.46,,,,,79666,350965,-10727,no,reported
-KM0009,2026-12-03,KM1,"B resting bid 3c under the model, filled when traded through  [SECOND LEAD ROW]",2021-08-06..2025-12-30,1597,-5.271,-14.79,,,,,-42754,-188353,-194042,lead row,LEAD (taker row 1)
+KM0009,2026-12-03,KM1,"B resting bid 3c under the model, filled when traded through  [SECOND LEAD ROW]",2021-08-06..2025-12-30,1597,-5.271,-14.79,,,,,-42754,-188353,-194042,lead row,"FAILED (t -14.79); the file verdict LEAD rests on row KM0001 only"
 KM0010,2026-12-03,KM1,"B resting bid 3c under, filled at touch",2021-08-06..2025-12-30,1597,-4.597,-13.36,,,,,-37001,-163007,-169640,no,reported
 KM0011,2026-12-03,KM1,"B resting bid 5c under, traded through",2021-08-06..2025-12-30,1595,-3.512,-9.11,,,,,-31064,-136851,-148302,no,reported
 KM0012,2026-12-03,KM1,"B resting bid 5c under, touch",2021-08-06..2025-12-30,1595,-3.155,-7.76,,,,,-27389,-120660,-131192,no,reported
