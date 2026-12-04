@@ -897,8 +897,12 @@ Reading it:
   so the miss on row 4 alone would be weak evidence. What makes the close firm is rows 2 and 5 together with
   2019-22: the size is not there before costs in the funds a small account can trade.
 - The Alpaca spread check (quoted half-spread at 15:50 of the 223 funds eligible in 2019-22, measured by the
-  opening-breakout lane, which holds the key): added below when its file arrives. It cannot change this verdict:
-  row 3 fails before any cost is charged.
+  opening-breakout lane, which holds the key): NOT DONE. The request was queued behind that lane's own four-hour
+  download and was cancelled on 2026-12-04 00:27 UTC by the coordinator's decision, because it cannot change this
+  verdict: row 3 fails before any cost is charged. This is a departure from PREREG_F1.md, which listed the check
+  as a description. So the 2.5 bp a side stays an assumption, checked only by arithmetic (the median tight fund
+  trades at $60 and $113 million a day, where one cent is 1.7 bp wide, 0.8 bp a side). If this family is ever
+  reopened, measure the spreads first (the fund list is etf_flows/eligible_2019_22.csv).
 
 By the written rule the miss closes monthly and weekly flow reversal on tight funds from these three issuers.
 Nothing is re-tuned. No look at 2014-18 is asked for. Not built: newly launched theme ETFs (small and wide for
