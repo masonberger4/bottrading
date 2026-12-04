@@ -194,3 +194,36 @@ def test_schwab_costs():
     cost = sim["gross"] - sim["net"]                            # the registered $5 a side
     assert np.allclose(sim["gross"] - sim["net_schwab_emini"], cost * 9.90 / 5.0)
     assert np.allclose(sim["gross"] - sim["net_schwab_micro"], cost * 32.45 / 5.0)
+
+
+def test_the_etf_form(tmp_path, start):
+    """S1 priced in SPY / QQQ / DIA at Schwab, S2 unlevered, and the P of the two (coordinator, 2026-12-04)."""
+    assert R.etf_round_trip_bp("ES", 6800.0) == pytest.approx(0.01 / 680.0 * 1e4 + 0.22)        # a cent on $680 + the sale fees
+    assert R.etf_round_trip_bp("YM", 48000.0) == pytest.approx(0.02 / 480.0 * 1e4 + 0.22)       # DIA: two cents
+    assert R.etf_round_trip_bp("NQ", 24600.0, cents=1.0, fee_bp=0.0) == pytest.approx(0.01 / 600.0 * 1e4)
+    df = _minute_bars(DAYS, seed=3)
+    df["adj"] = 0.0
+    sim, _, _ = R.s1_market(df, "ES")
+    m = R.S1.day_matrix(df)
+    px = pd.Series(m["open"][:, 0], index=pd.DatetimeIndex(m["days"])).reindex(sim.index)
+    lev = np.minimum(sim["lev"], R.ETF_MAX_LEV)
+    want = lev * (sim["gross"] / sim["lev"] - sim["fills"] * 0.5 * R.etf_round_trip_bp("ES", px.to_numpy()) / 1e4)
+    assert np.allclose(sim["net_schwab_etf"], want)                                              # same fills, ETF cost, capped
+    assert (sim["net_schwab_etf"] >= sim["net_schwab_micro"] - 1e-12).all()                      # never dearer than Schwab's micros
+    store = _store(tmp_path, DAYS)
+    s2, w, e, close = R.s2_all(store, refresh=False)
+    cash = (R.DD.closes((R.DD.CASH,))[R.DD.CASH] / 100.0 / 252.0).shift(1)
+    un = R.s2_real(w, e, cash, cap=R.S2_UNLEV_CAP, spread_yr=0.0)
+    assert un["lev"].max() <= 1.0 + 1e-12
+    assert np.allclose(un["fin"], (un["k"] * (-w.fillna(0).clip(upper=0)).sum(axis=1) / w.notna().sum(axis=1) *
+                                   cash.reindex(w.index).ffill().fillna(0.0)).reindex(un.index))  # no loan: only the bills lost on shorts
+    now = pd.Timestamp("2026-11-20 17:30", tz=NY)
+    led = R.add_days(store, now, refresh=False)
+    assert {"s1_schwab_etf", "s2_unlev", "s2_unlev_lev", "usd_schwab_etf"} <= set(led.columns) and led["usd_schwab_etf"].notna().all()
+    assert np.allclose(led.set_index("date")["s2_unlev"], un["net"].reindex(led["date"]))
+    assert (led["s2_unlev_lev"] <= 1.0 + 1e-12).all()
+    text = R.report(led, now)
+    assert "SCHWAB, ETFs" in text and "ETF form (Sharpe 0.70)" in text and "nothing borrowed" in text
+    again = R.add_days(store, now, refresh=False)                                                 # a second run changes nothing
+    pd.testing.assert_frame_equal(again, pd.read_csv(store / "daily.csv", parse_dates=["date"]), check_dtype=False)
+    assert len(again) == len(led)
