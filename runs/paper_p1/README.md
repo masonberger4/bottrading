@@ -31,7 +31,7 @@ reused; the futures bars are free Yahoo 1-minute bars through `runs/paper_h0080/
 
 | output in `/mnt/project-files/mentorship/paper_p1/` | what |
 |---|---|
-| `daily.csv` | one row a day, only grows: each sleeve's return, P, $ at $1k risk a day, the same at micro-contract costs |
+| `daily.csv` | one row a day, only grows: each sleeve's return, P, $ at $1k risk a day at registered costs, at micro costs, and at real costs (`usd_real`, the headline) |
 | `s4_daily.csv` | month-end Treasuries, one row a day, only grows: return, held or not, $ at its own $1k risk a day |
 | `report.md` | totals against the backtest expectation, drawdown, fills a day, the last 10 days |
 | `s1_decisions.csv` | every half-hour decision: price, upper and lower band, VWAP, position before and after, fill |
@@ -73,6 +73,23 @@ of mid-2026 are in the store. Dollars use the registered run's own scale (P's st
 - Micro-contract costs are booked beside the registered $5 a side: $13.50 a side in ES terms ($1.35 a micro: exchange
   and broker fees of roughly $0.4 to $0.9 plus half a tick, $0.625 on MES; the review's $12 to $15, and it depends on
   the broker). The ETF costs are the same in both columns.
+
+**Changed after the audit of 2026-12-04** (`runs/profit/audit_2026-12-04/AUDIT.md`, PR #401; coordinator's ruling),
+before the first counted row was written.
+- The headline of the report and of the weekly summary is P at what a small account pays, not the registered P.
+  The registered columns stay in the ledger beside it, unchanged.
+- Intraday momentum: the micro-contract cost column ($13.50 a side in ES terms) is the headline.
+- ETF trend, real-cost book (`s2_real`, `s2_real_lev`, `s2_fin` in `daily.csv`): the registered weights scaled down
+  to at most 2 times gross (the registered book runs about 4, more than a Reg T account allows), the registered
+  trading and borrow costs, plus margin interest: bills + 1.5% a year on the longs above 1 times equity and nothing
+  earned on short proceeds. Its own previous 126 days set its half of P. On the years already seen (2010-22) the
+  capped, financed sleeve has Sharpe 0.20 against 0.38 registered; on 2014-18 -0.08 against 0.06.
+- Measured against the audit's figures for P on micros with margin interest: Sharpe 0.15 on 2014-18 and 0.77 on the
+  choosing years (the audit did not cap the ETF sleeve), about $2k and $12k a year at $1k risk a day.
+- Every forward day is after April 2024, the end of the sample of the paper the intraday rule comes from; the
+  report says so. The split of the last sealed look at May 2024 belongs to that look's own pass rule, not here.
+- Not done here: real fills. The audit finds a third of the intraday edge in the first minute after the decision;
+  only a broker's paper account or tick data can measure that.
 
 **Limits.**
 - This is a simulation on new bars, not an execution test. It assumes the fill at the next minute's open, as the
