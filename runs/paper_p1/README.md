@@ -28,6 +28,13 @@ Backtests: choosing years Sharpe 1.24; sealed 2014-18 Sharpe 0.69, about $11k a 
   TQQQ. Its paper rules are `PREREG_PAPER_FMC.md`, written before its code; code `paper_fmc.py`. First decision
   15:50 on 2026-12-04, first earning day 2026-12-07.
 
+- A one-event record, not part of P, added 2026-12-04 on the coordinator's ruling: TL1, the tax-loss rebound in
+  municipal closed-end funds (`runs/profit/PREREG_TL1.md`, row 3; not confirmed by the lane's rule). The year's
+  losers among the eligible funds are listed from the closes of 2026-12-30, bought at the close of 12-31 and sold at
+  the close of 2027-01-29, at 30 bp a side (60 bp for a thin fund). Paper rules `PREREG_PAPER_TL1.md`, written
+  before its code; code `paper_tl1.py`. Its fund files are refreshed only from 2026-12-21 until the event closes.
+  Replayed on the seen January of 2022 it gives the lane's own figures (53 eligible, 17 in the basket, -6.95%).
+
 **How it runs.** In the cloud, once each weekday evening (after 18:00 New York, when the funds' NAVs are out). No laptop, no paid data, and nothing of the Silver
 Bullet paper bot is touched (that bot reads SPY bars from Schwab, which has no futures history, so its feed could not be
 reused; the futures bars are free Yahoo 1-minute bars through `runs/paper_h0080/feed.py`).
@@ -46,6 +53,7 @@ reused; the futures bars are free Yahoo 1-minute bars through `runs/paper_h0080/
 | `raw/`, `daily/` | the stored 1-minute futures bars per contract and the paper's own copy of the daily ETF files |
 | `fmc/snap.csv`, `fmc/decisions.csv` | TQQQ book: each fund's 15:50 price as first read, and the fund decided each day with its indicators (only grow) |
 | `fmc/fmc_daily.csv` | TQQQ book: one row a day, only grows: fund held, net and gross return over bills, cost, TQQQ over bills |
+| `tl1/basket.csv`, `tl1/tl1_daily.csv`, `tl1/event.csv` | tax-loss record: the funds listed on 12-30 (written once), one row a hold day (only grows), and the event's result at the exit (written once) |
 | `mf1/h30/`, `mf1/h90/` | bond funds, one folder a book (hold 30, hold 90), each with: |
 | `.../orders.csv`, `.../runs.csv` | every order with the time it was written, and one row an evening run (only grow) |
 | `.../mf1_daily.csv` | one row a FINAL day (group and basket return over bills, funds held, $); runs up to a month behind |

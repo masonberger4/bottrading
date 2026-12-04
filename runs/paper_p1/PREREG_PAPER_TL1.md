@@ -1,4 +1,4 @@
-# Paper rules for the forward record of TL1, the tax-loss rebound in municipal closed-end funds (written 2026-12-04 01:55 UTC, before any code and four weeks before the basket)
+# Paper rules for the forward record of TL1, the tax-loss rebound in municipal closed-end funds (written 2026-12-04 01:48 UTC, before any code and four weeks before the basket)
 
 Asked by the coordinator 2026-12-04 01:46 UTC (lane TL1, PR #420, `runs/profit/PREREG_TL1.md`; handoff
 `/mnt/project-files/mentorship/handoff_taxloss_2026-12-04.md`). Paper only: no order is ever sent, there is no
