@@ -47,24 +47,35 @@ DIV_COLS = ["etf", "ex_date", "amount", "read_at", "late"]
 
 # ---------------------------------------------------------------------------------------------------------------------
 # data
-def fetch_bars(t: str, p1: int, p2: int) -> pd.DataFrame:
-    return feed.fetch(t, "1m", p1, p2)
-
-
-def fetch_events(t: str) -> tuple[list[tuple[pd.Timestamp, float]], list[pd.Timestamp]]:
-    """Yahoo's dividends (ex-date, amount a share) and split dates of the last three months."""
-    q = {"interval": "1d", "range": "3mo", "events": "div,splits"}
+def _yahoo(t: str, q: dict) -> dict:
     for k in range(4):
         try:
             r = requests.get(feed.URL.format(t=t), params=q, headers=feed.UA, timeout=30)
             if r.status_code == 200:
-                break
+                return (r.json()["chart"]["result"] or [{}])[0]
         except requests.RequestException:
             pass
         time.sleep(2 ** k)
-    else:
-        raise RuntimeError(f"Yahoo events fetch failed for {t}")
-    ev = (r.json()["chart"]["result"] or [{}])[0].get("events", {})
+    raise RuntimeError(f"Yahoo fetch failed for {t}")
+
+
+def fetch_bars(t: str, p1: int, p2: int) -> pd.DataFrame:
+    """Yahoo's 1-minute bars of the REGULAR session only (no pre- or post-market bar: on a half day the afternoon's
+    post-market bars would otherwise pass for session minutes)."""
+    res = _yahoo(t, {"interval": "1m", "includePrePost": "false", "period1": p1, "period2": p2})
+    if "timestamp" not in res:
+        return pd.DataFrame(columns=["open", "high", "low", "close", "volume"])
+    q0 = res["indicators"]["quote"][0]
+    df = pd.DataFrame({k: q0[k] for k in ("open", "high", "low", "close", "volume")},
+                      index=pd.to_datetime(res["timestamp"], unit="s", utc=True).tz_convert(NY))
+    df = df.dropna(subset=["open", "high", "low", "close"])
+    df = df[df.index.second == 0]                                    # the last row can be a live quote, not a bar
+    return df[~df.index.duplicated(keep="last")].sort_index()
+
+
+def fetch_events(t: str) -> tuple[list[tuple[pd.Timestamp, float]], list[pd.Timestamp]]:
+    """Yahoo's dividends (ex-date, amount a share) and split dates of the last three months."""
+    ev = _yahoo(t, {"interval": "1d", "range": "3mo", "events": "div,splits"}).get("events", {})
     day = lambda s: pd.Timestamp(int(s), unit="s", tz="UTC").tz_convert(NY).tz_localize(None).normalize()  # noqa: E731
     divs = [(day(v["date"]), float(v["amount"])) for v in ev.get("dividends", {}).values()]
     return sorted(divs), sorted(day(v["date"]) for v in ev.get("splits", {}).values())
