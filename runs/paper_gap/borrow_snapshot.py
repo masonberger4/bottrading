@@ -6,7 +6,7 @@ Runs on the LAPTOP from Windows Task Scheduler every 15 minutes (no Claude sessi
     python  runs\\paper_gap\\borrow_snapshot.py --force    # saves one now (slot "manual"), to test the connection
     python  runs\\paper_gap\\borrow_snapshot.py --status   # prints the log's last lines
 
-Why the laptop: the file is served by FTP only (ftp3.interactivebrokers.com, user "shortstock", no password, file
+Why the laptop: the file is served by FTP only (ftp2 / ftp3.interactivebrokers.com, user "shortstock", no password, file
 usa.txt: one row a US stock with the shares available to short and the indicative fee rate, refreshed about every 15
 minutes). The cloud container reaches HTTPS only. The file is perishable: yesterday's cannot be fetched tomorrow.
 
@@ -34,7 +34,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data" / "ibkr_short"
 LOG = OUT / "log.csv"
-HOST, USER, NAME = "ftp3.interactivebrokers.com", "shortstock", "usa.txt"
+HOSTS, USER, NAME = ("ftp2.interactivebrokers.com", "ftp3.interactivebrokers.com"), "shortstock", "usa.txt"
 NASDAQ = "https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=25000&offset=0"
 SLOTS = (("pre", 13 * 60, 13 * 60 + 29), ("o1", 13 * 60 + 30, 13 * 60 + 59), ("o2", 14 * 60 + 30, 14 * 60 + 59),
          ("c", 20 * 60 + 30, 20 * 60 + 59), ("eod", 21 * 60 + 30, 21 * 60 + 59))
@@ -57,11 +57,18 @@ def target(now: dt.datetime, slot: str) -> Path:
 
 
 def fetch_ibkr() -> bytes:
-    buf = io.BytesIO()
-    with ftplib.FTP(HOST, timeout=60) as f:
-        f.login(USER, "")
-        f.retrbinary(f"RETR {NAME}", buf.write)
-    return buf.getvalue()
+    """Tries each host in turn (IBKR's help page names ftp2; ftp3 is the older mirror)."""
+    err = None
+    for host in HOSTS:
+        try:
+            buf = io.BytesIO()
+            with ftplib.FTP(host, timeout=30) as f:
+                f.login(USER, "")
+                f.retrbinary(f"RETR {NAME}", buf.write)
+            return buf.getvalue()
+        except Exception as e:                                     # try the next host
+            err = e
+    raise err
 
 
 def fetch_nasdaq() -> bytes:
