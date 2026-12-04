@@ -98,3 +98,10 @@ the plumbing on random returns and random events; do not run again to choose), `
 (all on the posters' own years). In & Out failed after its post; the gap short fails at twice the costs.
 `look_fm1.py`: the lane's own looks (run once 2026-12-04; do not run again): FM-D on 2014-18 failed, FM-A2 on 2023 on
 failed, FM-C on 2023 on passed (Sharpe 1.04, but alpha over holding TQQQ t 0.72). `results/look_fm1_result.json`.
+K1, Kalshi favorites as a maker (2026-12-04, thread "Test Kalshi favorites strategy"): `kalshi/PREREG_K1.md`,
+`kalshi/kalshi_data.py` (public tape and market records; raw files at /mnt/project-files/mentorship/data/kalshi/),
+`kalshi/score_k1.py` (scored once; do not run `score` again to choose), `kalshi/NOTE_K1.md`, `kalshi/results/`.
+Verdict QUEUE-DEPENDENT, not a lead: a resting bid filled only when traded through loses 3.75% a position (t -27);
+the first resting fill earns 1.32% (t 13). 2026 sealed and unread. Registry rows KF0001-KF0033 (own prefix; 33 rows
+to add to the shared count).
+
