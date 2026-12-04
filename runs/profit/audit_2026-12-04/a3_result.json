@@ -1,0 +1,568 @@
+{
+ "quality by group (medians)": {
+  "EM": {
+   "nyse_days_missing": 0.0,
+   "off_calendar": 0.0,
+   "unchanged": 0.139,
+   "max_abs_move": 9.3,
+   "yld_med": 5.88
+  },
+  "HY": {
+   "nyse_days_missing": 0.0,
+   "off_calendar": 0.0,
+   "unchanged": 0.31,
+   "max_abs_move": 4.4,
+   "yld_med": 6.96
+  },
+  "LOAN": {
+   "nyse_days_missing": 0.0,
+   "off_calendar": 0.0,
+   "unchanged": 0.577,
+   "max_abs_move": 3.8,
+   "yld_med": 4.48
+  },
+  "MUNI": {
+   "nyse_days_missing": 0.0,
+   "off_calendar": 0.0,
+   "unchanged": 0.378,
+   "max_abs_move": 4.0,
+   "yld_med": 4.53
+  }
+ },
+ "funds with NYSE days missing > 5": {},
+ "funds with a year of no distribution": {
+  "LSHIX": 2,
+  "WAHYX": 1,
+  "PAXHX": 1,
+  "FFRHX": 2,
+  "MEDAX": 1,
+  "PYEMX": 1,
+  "FEMDX": 2
+ },
+ "funds with yield outside 1%..12% in some year": {
+  "MWHYX": {
+   "yld_min": 3.41,
+   "yld_max": 16.36,
+   "no_load": true
+  },
+  "BHYIX": {
+   "yld_min": 5.1,
+   "yld_max": 12.22,
+   "no_load": false
+  },
+  "EVIBX": {
+   "yld_min": 5.03,
+   "yld_max": 12.05,
+   "no_load": false
+  },
+  "MHCAX": {
+   "yld_min": 4.88,
+   "yld_max": 12.33,
+   "no_load": false
+  },
+  "WAHYX": {
+   "yld_min": 2.33,
+   "yld_max": 13.27,
+   "no_load": false
+  },
+  "FIHBX": {
+   "yld_min": 5.08,
+   "yld_max": 15.04,
+   "no_load": false
+  },
+  "AMHYX": {
+   "yld_min": 4.11,
+   "yld_max": 12.72,
+   "no_load": false
+  },
+  "INEAX": {
+   "yld_min": 4.51,
+   "yld_max": 22.89,
+   "no_load": false
+  },
+  "MHITX": {
+   "yld_min": 4.31,
+   "yld_max": 13.01,
+   "no_load": false
+  },
+  "TAHYX": {
+   "yld_min": 4.24,
+   "yld_max": 12.47,
+   "no_load": false
+  },
+  "KHYAX": {
+   "yld_min": 4.46,
+   "yld_max": 12.01,
+   "no_load": false
+  },
+  "GSHAX": {
+   "yld_min": 4.52,
+   "yld_max": 12.29,
+   "no_load": false
+  },
+  "SAMHX": {
+   "yld_min": 1.36,
+   "yld_max": 13.9,
+   "no_load": false
+  },
+  "LBHYX": {
+   "yld_min": 17.34,
+   "yld_max": 47.74,
+   "no_load": false
+  },
+  "ETHIX": {
+   "yld_min": 5.0,
+   "yld_max": 12.12,
+   "no_load": false
+  },
+  "WHIYX": {
+   "yld_min": 6.43,
+   "yld_max": 12.12,
+   "no_load": false
+  },
+  "HYMAX": {
+   "yld_min": 0.03,
+   "yld_max": 7.05,
+   "no_load": false
+  },
+  "PREMX": {
+   "yld_min": 4.47,
+   "yld_max": 13.54,
+   "no_load": true
+  },
+  "PEBIX": {
+   "yld_min": 4.28,
+   "yld_max": 15.73,
+   "no_load": false
+  },
+  "MEDAX": {
+   "yld_min": 3.93,
+   "yld_max": 12.85,
+   "no_load": false
+  },
+  "TGEIX": {
+   "yld_min": 4.3,
+   "yld_max": 28.92,
+   "no_load": false
+  },
+  "PYEMX": {
+   "yld_min": 1.66,
+   "yld_max": 17.08,
+   "no_load": true
+  },
+  "JEMDX": {
+   "yld_min": 3.89,
+   "yld_max": 21.94,
+   "no_load": false
+  },
+  "FEMDX": {
+   "yld_min": 0.72,
+   "yld_max": 8.75,
+   "no_load": false
+  },
+  "SITEX": {
+   "yld_min": 0.41,
+   "yld_max": 17.9,
+   "no_load": false
+  },
+  "PIMAX": {
+   "yld_min": 0.84,
+   "yld_max": 8.25,
+   "no_load": false
+  }
+ },
+ "funds with a one-day move over 5%": {
+  "FAGIX": {
+   "moves_over_5pct": 5,
+   "max_abs_move": 6.3
+  },
+  "JAHYX": {
+   "moves_over_5pct": 4,
+   "max_abs_move": 7.0
+  },
+  "MWHYX": {
+   "moves_over_5pct": 1,
+   "max_abs_move": 8.2
+  },
+  "LSHIX": {
+   "moves_over_5pct": 22,
+   "max_abs_move": 14.2
+  },
+  "MHCAX": {
+   "moves_over_5pct": 2,
+   "max_abs_move": 5.8
+  },
+  "WAHYX": {
+   "moves_over_5pct": 1,
+   "max_abs_move": 5.4
+  },
+  "FIHBX": {
+   "moves_over_5pct": 1,
+   "max_abs_move": 6.8
+  },
+  "LHYAX": {
+   "moves_over_5pct": 1,
+   "max_abs_move": 5.1
+  },
+  "EKHAX": {
+   "moves_over_5pct": 1,
+   "max_abs_move": 5.4
+  },
+  "FAHCX": {
+   "moves_over_5pct": 4,
+   "max_abs_move": 5.5
+  },
+  "SAMHX": {
+   "moves_over_5pct": 1,
+   "max_abs_move": 8.0
+  },
+  "NHMAX": {
+   "moves_over_5pct": 5,
+   "max_abs_move": 7.2
+  },
+  "ORNAX": {
+   "moves_over_5pct": 2,
+   "max_abs_move": 6.3
+  },
+  "DHYAX": {
+   "moves_over_5pct": 1,
+   "max_abs_move": 5.4
+  },
+  "PREMX": {
+   "moves_over_5pct": 3,
+   "max_abs_move": 6.0
+  },
+  "FNMIX": {
+   "moves_over_5pct": 3,
+   "max_abs_move": 6.0
+  },
+  "PEBIX": {
+   "moves_over_5pct": 1,
+   "max_abs_move": 9.8
+  },
+  "GSDAX": {
+   "moves_over_5pct": 4,
+   "max_abs_move": 6.2
+  },
+  "MEDAX": {
+   "moves_over_5pct": 4,
+   "max_abs_move": 12.4
+  },
+  "TGEIX": {
+   "moves_over_5pct": 6,
+   "max_abs_move": 22.0
+  },
+  "PYEMX": {
+   "moves_over_5pct": 1,
+   "max_abs_move": 10.6
+  },
+  "JEMDX": {
+   "moves_over_5pct": 6,
+   "max_abs_move": 14.6
+  },
+  "FEMDX": {
+   "moves_over_5pct": 9,
+   "max_abs_move": 9.3
+  },
+  "SITEX": {
+   "moves_over_5pct": 11,
+   "max_abs_move": 10.3
+  },
+  "SZEAX": {
+   "moves_over_5pct": 1,
+   "max_abs_move": 5.6
+  },
+  "REBAX": {
+   "moves_over_5pct": 1,
+   "max_abs_move": 5.1
+  },
+  "PIMAX": {
+   "moves_over_5pct": 2,
+   "max_abs_move": 12.7
+  },
+  "SHMDX": {
+   "moves_over_5pct": 5,
+   "max_abs_move": 7.3
+  }
+ },
+ "calendar-year total return %, Yahoo adjusted close": {
+  "VWEHX": {
+   "2010": 11.76,
+   "2011": 7.22,
+   "2012": 14.39,
+   "2013": 4.57,
+   "2014": 4.61,
+   "2015": -1.38,
+   "2016": 11.23,
+   "2017": 7.07,
+   "2018": -2.94,
+   "2019": 15.83,
+   "2020": 5.3,
+   "2021": 3.72,
+   "2022": -9.04
+  },
+  "PRHYX": {
+   "2010": 13.76,
+   "2011": 3.24,
+   "2012": 15.34,
+   "2013": 9.11,
+   "2014": 2.06,
+   "2015": -3.19,
+   "2016": 14.55,
+   "2017": 7.38,
+   "2018": -3.28,
+   "2019": 14.71,
+   "2020": 4.99,
+   "2021": 5.21,
+   "2022": -11.13
+  },
+  "FAGIX": {
+   "2010": 17.16,
+   "2011": -1.87,
+   "2012": 16.47,
+   "2013": 9.75,
+   "2014": 6.16,
+   "2015": -0.9,
+   "2016": 10.77,
+   "2017": 11.66,
+   "2018": -5.75,
+   "2019": 18.96,
+   "2020": 10.27,
+   "2021": 11.67,
+   "2022": -10.5
+  },
+  "FFRHX": {
+   "2010": 7.59,
+   "2011": 1.74,
+   "2012": 6.83,
+   "2013": 3.94,
+   "2014": 0.43,
+   "2015": -1.14,
+   "2016": 9.96,
+   "2017": 3.92,
+   "2018": 0.11,
+   "2019": 8.65,
+   "2020": 1.7,
+   "2021": 5.57,
+   "2022": -0.29
+  },
+  "VWAHX": {
+   "2010": 2.57,
+   "2011": 11.02,
+   "2012": 9.39,
+   "2013": -3.2,
+   "2014": 11.65,
+   "2015": 4.17,
+   "2016": 0.84,
+   "2017": 7.88,
+   "2018": 1.32,
+   "2019": 9.19,
+   "2020": 5.4,
+   "2021": 3.87,
+   "2022": -11.75
+  },
+  "PREMX": {
+   "2010": 12.74,
+   "2011": 3.53,
+   "2012": 19.69,
+   "2013": -7.14,
+   "2014": 3.24,
+   "2015": 0.65,
+   "2016": 14.69,
+   "2017": 9.03,
+   "2018": -7.21,
+   "2019": 11.34,
+   "2020": 4.62,
+   "2021": -2.44,
+   "2022": -17.3
+  }
+ },
+ "VWEHX by hand, 2010-13": [
+  {
+   "buy (fills at this day's NAV)": "2010-01-04",
+   "NAV": 5.48,
+   "signal used (21 days to the day before), %": 2.7,
+   "sell": "2010-02-05",
+   "NAV ": 5.45,
+   "calendar days": 32,
+   "total return while held %": 0.23
+  },
+  {
+   "buy (fills at this day's NAV)": "2010-03-08",
+   "NAV": 5.51,
+   "signal used (21 days to the day before), %": 1.02,
+   "sell": "2010-05-07",
+   "NAV ": 5.48,
+   "calendar days": 60,
+   "total return while held %": 0.38
+  },
+  {
+   "buy (fills at this day's NAV)": "2010-06-21",
+   "NAV": 5.47,
+   "signal used (21 days to the day before), %": 0.16,
+   "sell": "2010-08-24",
+   "NAV ": 5.58,
+   "calendar days": 64,
+   "total return while held %": 3.4
+  },
+  {
+   "buy (fills at this day's NAV)": "2010-09-24",
+   "NAV": 5.67,
+   "signal used (21 days to the day before), %": 2.19,
+   "sell": "2010-11-23",
+   "NAV ": 5.71,
+   "calendar days": 60,
+   "total return while held %": 1.92
+  },
+  {
+   "buy (fills at this day's NAV)": "2010-12-27",
+   "NAV": 5.68,
+   "signal used (21 days to the day before), %": 0.05,
+   "sell": "2011-06-08",
+   "NAV ": 5.82,
+   "calendar days": 163,
+   "total return while held %": 5.85
+  },
+  {
+   "buy (fills at this day's NAV)": "2011-07-11",
+   "NAV": 5.8,
+   "signal used (21 days to the day before), %": 0.4,
+   "sell": "2011-08-11",
+   "NAV ": 5.5,
+   "calendar days": 31,
+   "total return while held %": -4.56
+  },
+  {
+   "buy (fills at this day's NAV)": "2011-09-12",
+   "NAV": 5.58,
+   "signal used (21 days to the day before), %": 1.46,
+   "sell": "2011-10-13",
+   "NAV ": 5.5,
+   "calendar days": 31,
+   "total return while held %": -0.78
+  },
+  {
+   "buy (fills at this day's NAV)": "2011-11-14",
+   "NAV": 5.66,
+   "signal used (21 days to the day before), %": 3.46,
+   "sell": "2012-03-27",
+   "NAV ": 5.85,
+   "calendar days": 134,
+   "total return while held %": 5.94
+  },
+  {
+   "buy (fills at this day's NAV)": "2012-04-27",
+   "NAV": 5.86,
+   "signal used (21 days to the day before), %": 0.55,
+   "sell": "2012-05-29",
+   "NAV ": 5.78,
+   "calendar days": 32,
+   "total return while held %": -0.85
+  },
+  {
+   "buy (fills at this day's NAV)": "2012-06-29",
+   "NAV": 5.87,
+   "signal used (21 days to the day before), %": 1.89,
+   "sell": "2012-11-15",
+   "NAV ": 6.0,
+   "calendar days": 139,
+   "total return while held %": 4.62
+  },
+  {
+   "buy (fills at this day's NAV)": "2012-12-17",
+   "NAV": 6.11,
+   "signal used (21 days to the day before), %": 2.16,
+   "sell": "2013-02-07",
+   "NAV ": 6.09,
+   "calendar days": 52,
+   "total return while held %": 0.53
+  },
+  {
+   "buy (fills at this day's NAV)": "2013-03-11",
+   "NAV": 6.12,
+   "signal used (21 days to the day before), %": 0.99,
+   "sell": "2013-05-30",
+   "NAV ": 6.13,
+   "calendar days": 80,
+   "total return while held %": 1.42
+  },
+  {
+   "buy (fills at this day's NAV)": "2013-07-19",
+   "NAV": 6.03,
+   "signal used (21 days to the day before), %": 0.15,
+   "sell": "2013-08-19",
+   "NAV ": 5.92,
+   "calendar days": 31,
+   "total return while held %": -1.37
+  },
+  {
+   "buy (fills at this day's NAV)": "2013-09-19",
+   "NAV": 5.96,
+   "signal used (21 days to the day before), %": 0.65,
+   "sell": "2013-12-31",
+   "NAV ": 6.03,
+   "calendar days": 103,
+   "total return while held %": 2.8
+  }
+ ],
+ "VWEHX trades in the lane's code, 2010-13": [
+  [
+   "2010-01-04",
+   "2010-02-05"
+  ],
+  [
+   "2010-03-08",
+   "2010-05-07"
+  ],
+  [
+   "2010-06-21",
+   "2010-08-24"
+  ],
+  [
+   "2010-09-24",
+   "2010-11-23"
+  ],
+  [
+   "2010-12-27",
+   "2011-06-08"
+  ],
+  [
+   "2011-07-11",
+   "2011-08-11"
+  ],
+  [
+   "2011-09-12",
+   "2011-10-13"
+  ],
+  [
+   "2011-11-14",
+   "2012-03-27"
+  ],
+  [
+   "2012-04-27",
+   "2012-05-29"
+  ],
+  [
+   "2012-06-29",
+   "2012-11-15"
+  ],
+  [
+   "2012-12-17",
+   "2013-02-07"
+  ],
+  [
+   "2013-03-11",
+   "2013-05-30"
+  ],
+  [
+   "2013-07-19",
+   "2013-08-19"
+  ],
+  [
+   "2013-09-19",
+   "2013-12-31"
+  ]
+ ],
+ "VWEHX hand equals code": true,
+ "VWEHX kind in the code": "accrual"
+}
