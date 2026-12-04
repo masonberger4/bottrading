@@ -1,0 +1,10 @@
+name,days,sharpe,t,t_nw,t_2x,t_day_late,alpha_t,alpha_yr_pct,sharpe_2010_13,sharpe_2019_22,usd_year,usd_total,dd,share_of_days_held,verdict
+FM-A1 QQQ dip-buy as posted (posted Sharpe 1.83),4735,0.832,3.61,4.26,3.49,1.94,3.55,11.83,0.878,0.643,13212,248246,-23968,0.206,
+FM-A2 QQQ dip-buy with the 300-day exit (posted Sharpe 2.11)  [LEAD ROW],4735,0.745,3.23,3.57,3.03,2.05,2.97,8.69,0.844,0.342,11820,222094,-24927,0.148,LEAD (to the coordinator; not a confirmed result)
+"FM-B In & Out, SPY or TLT+IEF (posted Sharpe 1.62)  [LEAD ROW]",2478,1.225,3.84,4.34,3.81,3.95,3.48,14.55,1.649,0.584,19451,191268,-38038,1.0,not a lead: closed as posted
+FM-B after it was posted (2020-11..2022-12),545,-0.717,-1.05,-1.22,-1.07,-1.06,0.1,0.55,,-0.717,-11382,-24615,-42206,1.0,
+FM-C TQQQ For The Long Term (posted Sharpe 1.78)  [LEAD ROW],1571,2.291,5.72,5.05,5.62,2.66,5.33,144.32,1.394,2.676,36374,226757,-16166,1.0,LEAD (to the coordinator; not a confirmed result)
+FM-D Connors RSI(2) on SPY  [LEAD ROW],6044,0.728,3.57,4.3,3.35,3.07,3.04,3.84,0.759,0.578,11564,277348,-37925,0.097,LEAD (to the coordinator; not a confirmed result)
+FM-D after the book (2009..2013 + 2019-22),2266,0.463,1.39,1.63,1.27,1.51,0.62,1.39,0.385,0.578,7353,66123,-34468,0.101,
+"FM-E1 short gap-ups of 50%+ at the open, day volume $2M+ (periods: 2016-18, 2019-21)  [LEAD ROW]",1511,1.065,2.61,2.68,-1.73,,,,0.628,1.372,16914,101418,-17216,,not a lead: closed as posted
+"FM-E2 the same, prior 20-day volume $200k+ a day (periods: 2016-18, 2019-21)",1511,1.272,3.12,3.27,-0.72,,,,1.077,1.474,20195,121092,-16064,,
