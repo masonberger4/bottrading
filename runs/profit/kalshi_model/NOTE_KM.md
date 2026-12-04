@@ -100,7 +100,7 @@ it has 45 past errors of that same hour ("at least 45 past errors or no trade").
 those days simply have no position. The 3-hour availability lag was a guess for the old run hours and is
 unverified for the new ones.
 
-### Weather look at sealed 2026: made once, 2026-12-04 02:08 UTC (`results/km1_look.txt`)
+### Weather look at sealed 2026: made once, 2026-12-04 02:05 UTC (`results/km1_look.txt`)
 | row | positions | days | return per dollar | t by day | cents a contract | $/yr at $1k a day | drawdown |
 |---|---|---|---|---|---|---|---|
 | KML001 (KM0001 as written) | 9,223 | 296 | +5.2% | 1.90 | 1.9 | 12,476 | -12,171 |
@@ -118,3 +118,14 @@ It passes by the letter only:
   $1,233). By city in `results/km1_look_capacity.csv`; Los Angeles: +1.3% a dollar, capped -$267 a year at
   $1,000 a day (choosing years: -6.9%, capped -$99).
 So the rule is real on paper and too small to matter: the money it can actually reach is about $2k a year.
+
+### Where the lane stands (stopped 2026-12-04 19:01 UTC at Mase's request)
+- Weather (KM1): scored, 2026 look made once: passed by the letter, too small to trade (coordinator agreed).
+- Index (KM2): closed. Bitcoin (KM2): lead on the taker row; its 2026 look is NOT made. The rule is pushed
+  (`LOOK_KM2.md`), the code is `look_km2.py`, the 2026 Coinbase minutes are in `mentorship/data/kalshi_px/coinbase/`,
+  and the list of 319,761 traded 2026 bitcoin markets (2,208,676 untraded left out) is saved at
+  `mentorship/data/kalshi/km_slices/look_2026/km2_btc_markets_2026.jsonl.gz`. That file carries results; no
+  2026 bitcoin trade has been downloaded and no 2026 bitcoin result has been read or scored.
+- To finish the bitcoin look: copy that file to `/home/user/km_look2/kalshi/markets_by_ticker.jsonl.gz`, then
+  `python -m runs.profit.kalshi_model.look_km2 trades`, `build`, `score` (once).
+- Not started: round 3 family 2 (Kalshi contracts settled on public tallies).
