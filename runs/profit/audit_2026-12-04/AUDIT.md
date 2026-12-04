@@ -113,3 +113,28 @@ Sources for costs and the paper's sample: [IBKR margin rates](https://www.intera
 [Zarattini, Aziz, Barbon (SFI 24-97)](https://www.sfi.ch/de/publications/n-24-97-beat-the-market-an-effective-intraday-momentum-strategy-for-s-p500-etf-spy),
 [Vanguard VWEHX](https://investor.vanguard.com/mutual-funds/profile/portfolio/vwehx). Futures fees ($2.25 a side
 E-mini, $0.62 micro) are my figures from memory of IBKR's schedule, not looked up today.
+
+## Addendum, 2026-12-04 01:07 UTC: Schwab's costs (Mase: "e-mini should be $4.5 round trip. we're on charles schwab")
+`a5_schwab.py`. Schwab charges $2.25 a contract a side, so $4.50 a round trip is right for the COMMISSION. On top
+come the exchange and regulatory fees (about $1.40 a side on an E-mini, $0.37 on a micro; from memory, CME's schedule
+could not be fetched today) and the spread a market order crosses (one tick on ES is $12.50 a round trip; NQ and YM
+$5). Schwab charges the same $2.25 on a micro, which is a tenth of the size.
+
+| S1 Sharpe | round trip, ES / NQ / YM | 2010-13 | 2014-18 | 2019-22 | 12 years (t) | $ a year at $1k daily risk |
+|---|---|---|---|---|---|---|
+| backtest, $5 a side | $10 | -0.12 | 0.83 | 1.05 | 0.64 (2.2) | 10,141 |
+| Schwab commission only | $4.50 | 0.30 | 1.09 | 1.17 | 0.90 (3.1) | 14,296 |
+| commission + exchange fees | $7.30 | 0.08 | 0.96 | 1.11 | 0.77 (2.7) | 12,180 |
+| E-mini all in (with half the spread) | $19.80 / $12.30 / $12.30 | -0.46 | 0.60 | 0.94 | 0.41 (1.4) | 6,580 |
+| micros, commission + fees (E-mini terms) | $52.40 | -3.20 | -1.19 | 0.10 | -1.35 | -21,373 |
+| micros all in (E-mini terms) | $64.90 / $57.40 / $57.40 | -3.70 | -1.54 | -0.07 | -1.68 | -26,721 |
+
+- Schwab's fees alone are below the backtest's $10. The spread is the larger part, and with it the E-mini figure is
+  a little worse than the audit's first estimate (0.41 against 0.47).
+- **Micros at Schwab do not work**: the fixed $2.25 is ten times the cost per dollar traded.
+- **Size.** At $1k of daily risk S1 alone is a $131k account, and the rule then wants a median of 0.5 ES, 0.3 NQ and
+  0.6 YM contracts (2019-22 prices; fewer at today's higher index). One whole E-mini at the median size needs about
+  $264k (ES), $452k (NQ), $212k (YM), and following the rule's 1-to-4 times sizing in whole contracts needs several
+  times that. So a small account cannot hold E-minis for S1, and at Schwab its only other choice, micros, loses.
+  A broker that prices micros by size (about $0.25 to $0.60 a micro) is the audit's "micros" row: 0.17 on 12 years,
+  0.83 on 2019-22.
