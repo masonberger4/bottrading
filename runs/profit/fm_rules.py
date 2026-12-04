@@ -96,11 +96,15 @@ def inout(c: pd.DataFrame) -> pd.DataFrame:
 
 def ftlt(c: pd.DataFrame) -> pd.Series:
     """FM-C. c: closes of SPY, TQQQ, SPXL, UVXY, TECL, UPRO, SQQQ, TLT. Returns the fund held after each close."""
-    c = c.dropna()
-    r10 = {t: rsi(c[t], 10) for t in ("TQQQ", "SPXL", "SPY", "SQQQ", "TLT")}
-    sma200 = c["SPY"].rolling(200).mean()
+    own = lambda t: c[t].dropna()                                  # noqa: E731  each fund's own history
+    r10 = {t: rsi(own(t), 10) for t in ("TQQQ", "SPXL", "SPY", "SQQQ", "TLT")}
+    sma200 = own("SPY").rolling(200).mean()
+    tq20 = own("TQQQ").rolling(20).mean()
+    c = c.dropna()                                                 # trade only once every fund is listed
+    r10 = {t: v.reindex(c.index) for t, v in r10.items()}
+    sma200, tq20 = sma200.reindex(c.index), tq20.reindex(c.index)
     bull = c["SPY"] > sma200
-    below20 = c["TQQQ"] < c["TQQQ"].rolling(20).mean()
+    below20 = c["TQQQ"] < tq20
     out = []
     for i in range(len(c)):
         g = lambda t: r10[t].iloc[i]                               # noqa: E731

@@ -30,7 +30,7 @@ E_SPLIT = pd.Timestamp("2019-01-01")
 
 
 def ols_alpha(y: pd.Series, X: pd.DataFrame) -> dict:
-    df = pd.concat([y, X], axis=1).dropna()
+    df = pd.concat([y, X], axis=1, join="inner").dropna()
     A = np.c_[np.ones(len(df)), df.iloc[:, 1:].to_numpy()]
     b, *_ = np.linalg.lstsq(A, df.iloc[:, 0].to_numpy(), rcond=None)
     res = df.iloc[:, 0].to_numpy() - A @ b
