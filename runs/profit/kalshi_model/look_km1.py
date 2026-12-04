@@ -73,7 +73,11 @@ def download_markets() -> None:
 def _ticker_trades(job) -> list:
     ticker, max_ts = job
     rows, ids = [], set()
-    for path in ("/historical/trades", "/markets/trades"):
+    # the archive holds trades made before 2026-10-04, the live tier the later ones; near the cutoff ask both
+    cut = 1791072000                                             # 2026-10-04T00:00:00Z (GET /historical/cutoff)
+    paths = ("/historical/trades",) if max_ts < cut - 86400 else \
+        ("/markets/trades",) if max_ts > cut + 3 * 86400 else ("/historical/trades", "/markets/trades")
+    for path in paths:
         cursor = ""
         while True:
             p = {"ticker": ticker, "limit": 1000, "max_ts": max_ts}
@@ -101,7 +105,7 @@ def download_trades(workers: int = 6) -> None:
     d["city"] = d["ticker"].map(S._series_of).map(S.SERIES)
     off = d["city"].map({c: v[1] for c, v in wd.CITIES.items()})
     start = (d["day"] + pd.to_timedelta(off, unit="h")).dt.tz_localize("UTC")
-    d["max_ts"] = (start.astype("int64") // 10 ** 9 + 60).astype(int)
+    d["max_ts"] = ((start - pd.Timestamp("1970-01-01", tz="UTC")) // pd.Timedelta(seconds=1) + 60).astype(int)
     total = 0
     with ThreadPoolExecutor(workers) as ex:
         for day, g in d.groupby("day"):

@@ -1,5 +1,5 @@
 # KM1, the lane's own look at sealed 2026: rule written before anything dated 2026 was read
-(written 2026-12-04 about 01:55 UTC; the coordinator ruled at 01:42 UTC to take the look)
+(written 2026-12-04 01:43 UTC; the coordinator ruled at 01:42 UTC to take the look)
 
 What is looked at: row KM0001 of `PREREG_KM1.md` exactly as written and as scored on the choosing years
 (day-ahead taker, model minus price minus fee >= 5 cents, price paid 0.05 to 0.95, first qualifying trade of a

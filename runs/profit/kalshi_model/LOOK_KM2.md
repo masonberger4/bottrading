@@ -1,5 +1,5 @@
 # KM2 bitcoin, the lane's own look at sealed 2026: rule written before anything dated 2026 was read for it
-(written 2026-12-04 about 02:10 UTC; the coordinator ruled at 01:47 UTC to take the look after the weather look)
+(written 2026-12-04 01:53 UTC; the coordinator ruled at 01:47 UTC to take the look after the weather look)
 
 What is looked at: row KM0023 of `PREREG_KM2.md` exactly as written and as scored on the choosing years (bitcoin
 hourly and daily ranges and levels, series BTC, BTCD, KXBTC, KXBTCD; taker, model minus price minus fee >= 5

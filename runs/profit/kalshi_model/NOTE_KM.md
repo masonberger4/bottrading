@@ -4,7 +4,7 @@ Thread "Price Kalshi contracts with forecast models". Pre-registrations: `PREREG
 (S&P 500, Nasdaq-100, bitcoin). Both were pushed before any Kalshi price, record or result was in the container.
 Public data only, no account, no orders. Choosing period to 2025-12-30; 2026 sealed and unopened.
 
-## KM1: daily city high temperature (scored once, 2026-12-04 01:45 UTC)
+## KM1: daily city high temperature (scored once, 2026-12-04 about 01:40 UTC)
 
 Data: 5,288,694 trades in 32,728 markets of the eight cities (2021-08..2025-12); ranges read for 32,633 markets
 from subtitle and strikes without the result fields (6 dropped for no day in the ticker, 5 unreadable, 84 sealed).
@@ -49,3 +49,43 @@ What weakens it, from the same run:
 
 Limits: fills are inferred from the trade tape, not from the order book; a real order needs depth beyond the
 taker's own trade. The forecast availability lag (3 hours) was a cautious guess, not measured per run.
+
+## KM2: S&P 500, Nasdaq-100 and bitcoin ranges (scored once per class, 2026-12-04 about 01:44 UTC)
+
+Data: 8,500,451 trades of the index and bitcoin range series; underlying from SPY and QQQ minutes (variance
+inputs only, coordinator's ruling), Yahoo index closes and Coinbase BTC-USD minutes. Our ES/NQ files stayed
+unopened. Counts and the dry run: `results/km2_counts_dry.txt`. THE RUN: `results/km2_run.txt`, `results/km2_rows.csv`.
+
+| row | what | positions | days | return per dollar | t by day | to 2024 | 2025 | $/yr at $1k a day | drawdown |
+|---|---|---|---|---|---|---|---|---|---|
+| KM0016 | index: taker, margin 5c (LEAD ROW) | 15,084 | 483 | +0.6% | 0.31 | -0.0% | +0.7% | -6,307 | -21,859 |
+| KM0017 | index: same, one cent worse | 15,084 | 483 | -2.4% | -1.31 | | | -14,537 | -30,328 |
+| KM0020 | index: resting bid 3c under, traded through (SECOND LEAD ROW) | 30,414 | 484 | -7.8% | -6.78 | | | -15,739 | -39,282 |
+| KM0023 | bitcoin: taker, margin 5c (LEAD ROW) | 30,420 | 569 | +4.9% | 4.45 | +17.8% (t 4.5) | +3.7% (t 3.3) | 26,211 | -4,345 |
+| KM0024 | bitcoin: same, one cent worse | 30,420 | 569 | +1.6% | 1.61 | +13.1% | +0.6% | 15,156 | -8,667 |
+| KM0026 | bitcoin: margin 8c | 18,429 | 548 | +7.1% | 5.10 | +23.2% | | 40,257 | -5,245 |
+| KM0027 | bitcoin: resting bid 3c under, traded through (SECOND LEAD ROW) | 83,326 | 575 | -2.2% | -4.42 | +2.3% | -2.6% | -4,505 | -11,434 |
+
+Verdicts by the written rule (section 9, bar 2.5): index CLOSED. Bitcoin LEAD on the taker row; its resting-order
+route failed.
+
+What weakens the bitcoin row, from the same run:
+- 27,053 of the 30,420 positions are entered 30 to 60 minutes before the expiry, where the model's price is up to
+  a minute old. The takers we buy alongside are most likely fast traders lifting a stale quote; a slower order
+  would not get their price. Fill is the open question.
+- It fades: 2024 +17.8%, 2025 +3.7% (1.8 cents a contract); one cent worse, 2025 is +0.6%.
+- t clustered by month is 2.62 against 4.45 by day.
+- The tape's own takers in the window lose 9.1% a trade (t -17.3). The model beats the first traded price as a
+  forecaster here (Brier 0.1058 against 0.1111; slope on model minus price 0.83, t 52.6), which again points at
+  stale prices more than at a better model.
+- Capacity is better than weather: the trade behind an entry covers a $1,000-a-day order in 42% of positions and
+  a $100-a-day order in 80%.
+
+For the index the model adds little to the price (slope 0.17, Brier 0.1385 against the price's 0.1353).
+
+## Looks at sealed 2026
+Weather: `LOOK_KM1.md` (rule pushed 01:43 UTC, before any 2026 data). Bitcoin: `LOOK_KM2.md` (rule pushed 01:53
+UTC). Results are added below when each look has been made once.
+
+Storage: the shared trade tape was deleted on 2026-12-04 at the coordinator's request (it is public and can be
+downloaded again; it is not on GitHub). This lane's slices are in `mentorship/data/kalshi/km_slices/`.
