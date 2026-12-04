@@ -99,10 +99,34 @@ def book_funds() -> dict:
     return out
 
 
-def download(store: Path, syms) -> list:
+def quote_nav(sym: str):
+    """(date, NAV, distribution dated that day or 0) of Yahoo's quote of the fund, or None. Yahoo stamps the day's NAV on the quote the same evening
+    (about 18:50 New York) but adds the day to the daily history only hours later, so the evening run reads both."""
+    try:
+        res = MD._get(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=5d&interval=1d&events=div")["chart"]["result"][0]
+        m = res["meta"]
+        at = pd.Timestamp(m["regularMarketTime"], unit="s", tz="UTC").tz_convert(NY)
+        px = float(m["regularMarketPrice"])
+    except Exception:
+        return None
+    if not np.isfinite(px) or px <= 0 or at.hour < 16:                # a NAV is struck at the close: an earlier stamp is not one
+        return None
+    day = at.tz_localize(None).normalize()
+    paid = 0.0
+    for e in ((res.get("events") or {}).get("dividends") or {}).values():
+        if pd.Timestamp(e["date"], unit="s", tz="UTC").tz_convert(NY).tz_localize(None).normalize() == day:
+            paid += float(e["amount"])
+    return day, px, paid
+
+
+def download(store: Path, syms, now: pd.Timestamp | None = None) -> list:
+    """The paper's own copy of each fund's daily history; when the history stops before the quote's date, the quote's
+    NAV is added as that day's row (and logged in raw/_quotes.csv, so it can be compared with the history later)."""
     raw = store / "raw"
     raw.mkdir(parents=True, exist_ok=True)
-    failed = []
+    today = (now if now is not None else pd.Timestamp.now(tz=NY)).tz_localize(None).normalize()
+    days = PP.nyse_days(today - pd.Timedelta(days=10), today)
+    failed, quotes = [], []
     for s in syms:
         try:
             r = MD._chart(s)
@@ -111,9 +135,37 @@ def download(store: Path, syms) -> list:
         if r is None or not len(r[1]):
             failed.append(s)
         else:
-            r[1].to_csv(raw / f"{s}.csv")
+            df = r[1]
+            q = quote_nav(s)
+            if q is not None and q[0] in days and q[0] > df.index[-1] and q[0] == days[days > df.index[-1]][0]:
+                row = {c: 0.0 for c in df.columns}
+                row.update(close=q[1], adjclose=q[1], div=q[2])
+                df = pd.concat([df, pd.DataFrame(row, index=pd.DatetimeIndex([q[0]], name=df.index.name))])
+                quotes.append(dict(sym=s, date=q[0].date(), nav=q[1], div=q[2], read_at=pd.Timestamp.now(tz=NY).strftime("%Y-%m-%d %H:%M")))
+            df.to_csv(raw / f"{s}.csv")
         time.sleep(MD.SLEEP)
+    if quotes:
+        PP._append(raw / "_quotes.csv", pd.DataFrame(quotes))
     return failed
+
+
+def quote_check(store: Path, now: pd.Timestamp) -> str:
+    """The quotes used so far against the daily history as it stands now (a line for the report)."""
+    f = store / "raw" / "_quotes.csv"
+    if not f.exists():
+        return ""
+    q = pd.read_csv(f, parse_dates=["date"]).drop_duplicates(["sym", "date"], keep="first")
+    seen = differ = 0
+    for s, g in q.groupby("sym"):
+        if not (store / "raw" / f"{s}.csv").exists():
+            continue
+        h = pd.read_csv(store / "raw" / f"{s}.csv", index_col=0, parse_dates=True)["close"]
+        g = g[g["read_at"].str[:10] < now.strftime("%Y-%m-%d")]       # a row read today may still be the quote itself
+        both = g[g["date"].isin(h.index)]
+        seen += len(both)
+        differ += int((np.abs(h.reindex(both["date"]).to_numpy() - both["nav"].to_numpy()) > 0.006).sum())
+    return (f"NAVs read from Yahoo's quote the same evening (the daily history is hours behind): {len(q)} so far, "
+            f"{differ} of the {seen} checked against the later history differ by more than half a cent.\n")
 
 
 def load(store: Path, syms) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -431,7 +483,7 @@ def run_all(store: Path, now: pd.Timestamp, fetch: bool = True) -> str:
     books = book_funds()
     syms = sorted(set().union(*[set(b.index) for b in books.values()]) | set(fund_list().index))
     store.mkdir(parents=True, exist_ok=True)
-    failed = download(store, syms) if fetch else []
+    failed = download(store, syms, now) if fetch else []
     nav, div = load(store, syms)
     rf = bills()
     text = "\n## Bond-fund trend (funds bought and sold at NAV), four books logged apart from P\n"
@@ -442,6 +494,7 @@ def run_all(store: Path, now: pd.Timestamp, fetch: bool = True) -> str:
              "a fund refusing a frequent trader are not modelled. The loan group is one fund (FFRHX) in the two no-load books "
              "and 14 funds in the Schwab book; the Vanguard book holds one high-yield and three municipal funds only. The two "
              "broker books are measured against rows scored after the fact, on years already seen.\n")
+    text += quote_check(store, now)
     if failed:
         text += f"Download failed tonight for: {', '.join(failed)} (their stored NAVs were used).\n"
     (store / "report_mf1.md").write_text(text)

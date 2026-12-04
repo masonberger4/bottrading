@@ -199,3 +199,27 @@ def test_the_broker_books(tmp_path, no_payouts):
     assert led["LOAN"].isna().all() and led["EM"].isna().all() and led["ALL"].notna().all()
     assert np.allclose(led["ALL"], led[["HY", "MUNI"]].mean(axis=1))
     MF.check_broker_rules(MF.read_orders(tmp_path), 30)
+
+
+def test_the_evening_quote_fills_the_day_the_history_lacks(tmp_path, monkeypatch):
+    days = MF.PP.nyse_days(pd.Timestamp("2026-11-02"), pd.Timestamp("2026-12-03"))
+    hist = pd.DataFrame({"close": 10.0, "adjclose": 10.0, "div": 0.0, "split": 0.0}, index=days[:-1].rename("date"))
+    monkeypatch.setattr(MF.MD, "_chart", lambda s: ({}, hist.copy()))
+    monkeypatch.setattr(MF.MD, "SLEEP", 0)
+    now = pd.Timestamp("2026-12-03 20:23", tz=NY)
+    quote = {"A": (days[-1], 10.05, 0.0),                       # tonight's NAV: added
+             "B": (days[-2], 10.0, 0.0),                        # the quote is yesterday's: nothing to add
+             "C": None,                                         # no quote
+             "D": (pd.Timestamp("2026-12-04"), 9.0, 0.0)}       # a date after today: refused
+    monkeypatch.setattr(MF, "quote_nav", lambda s: quote[s])
+    assert MF.download(tmp_path, list(quote), now) == []
+    nav, div = MF.load(tmp_path, list(quote))
+    assert nav.index[-1] == days[-1] and nav.loc[days[-1], "A"] == 10.05 and nav.loc[days[-1], ["B", "C", "D"]].isna().all()
+    q = pd.read_csv(tmp_path / "raw" / "_quotes.csv")
+    assert list(q["sym"]) == ["A"] and "1 so far, 0 of the 0 checked" in MF.quote_check(tmp_path, now)
+    hist2 = pd.concat([hist, pd.DataFrame({"close": 10.2, "adjclose": 10.2, "div": 0.0, "split": 0.0}, index=days[-1:])])
+    monkeypatch.setattr(MF.MD, "_chart", lambda s: ({}, hist2.copy()))          # later the history has the day, another NAV
+    monkeypatch.setattr(MF, "quote_nav", lambda s: (days[-1], 10.05, 0.0))
+    MF.download(tmp_path, ["A"], now + pd.Timedelta(days=1))
+    assert MF.load(tmp_path, ["A"])[0].loc[days[-1], "A"] == 10.2               # the history wins once it has the day
+    assert "1 of the 1 checked" in MF.quote_check(tmp_path, pd.Timestamp.now(tz=NY) + pd.Timedelta(days=1))
