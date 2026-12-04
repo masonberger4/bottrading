@@ -853,7 +853,7 @@ What the look's written rule earns: a forward paper test on the no-load funds an
 
 Counts: 6 look rows ML0001-ML0006 (look rows are not counted). 2014-18 is now SPENT for these funds; 2023 on
 untouched. Nothing bought.
-## MF1 at Mase's brokers: Schwab, and a Roth IRA at Vanguard (2026-12-04; `mf1_broker_fit.py` pushed at 91d0c7a before it ran; AFTER THE FACT, not a test)
+## MF1 at Mase's brokers: Schwab, and a Roth IRA at Vanguard (2026-12-04; `mf1_broker_fit.py` pushed at 9f4f3ea before it ran; AFTER THE FACT, not a test)
 Mase (2026-12-04 00:12 UTC): Schwab is his broker; he also has a Roth IRA at Vanguard. What that changes:
 
 Schwab (its public fund pages, read for all 97 funds on 2026-12-04; table `mf1_schwab_funds.csv`):

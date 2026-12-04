@@ -24,7 +24,7 @@ below are unchanged. No order of any book had been written and no forward number
   (municipal). Two groups only; the basket is the mean of the two, so the one high-yield fund is half of it. Measured
   against broker-fit row MF0026: 2.34% a year on the judged years (alpha over holding 0.22%, t 0.19: no more than
   owning the funds there), 3.07% on 2014-18.
-- Both yardsticks were scored AFTER THE FACT on years already seen (`runs/profit/mf1_broker_fit.py`, pushed at 91d0c7a
+- Both yardsticks were scored AFTER THE FACT on years already seen (`runs/profit/mf1_broker_fit.py`, pushed at 9f4f3ea
   before it ran); they are a description of what these books would have made, not a test.
 - Dollars use the registered $435,331 for these books too (the broker-fit capital for $1,000 of honest daily risk is
   $372,387 for Schwab and $350,508 for Vanguard on the judged years).
