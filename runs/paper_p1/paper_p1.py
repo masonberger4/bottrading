@@ -27,6 +27,15 @@ Two things follow the independent review of P1 (runs/profit/review_p1/REVIEW.md,
   * beside the registered $5 a side, every S1 day is also booked at micro-contract costs: $13.50 a side in ES terms
     (fees plus half a tick on MES / MNQ / MYM; the review's $12 to $15).
 
+Three things follow the audit of 2026-12-04 (runs/profit/audit_2026-12-04/AUDIT.md; coordinator's ruling, before the
+first counted row): the HEADLINE is what a small account pays, not the registered costs.
+  * S1 at micro-contract costs is the headline S1.
+  * S2 is also booked as a small margin account could hold it (`s2_real`): the same weights scaled down, when needed,
+    to 2 times gross (the registered book runs about 4), with margin interest on top of the registered costs:
+    bills + 1.5% a year on borrowed money (longs above 1 times equity), nothing earned on short proceeds.
+  * P "real" = S1 at micro costs and that S2, each divided by its own previous 126 days, half each. The registered P
+    stays beside it, unchanged.
+
 The ledger (STORE/daily.csv) only grows: a day is added once, when its ETF closes and its 16:00 futures bars are stored,
 and is never rewritten. Nothing dated before START is printed, saved or scored (2023 on is sealed for the search; the
 days from START are new days that did not exist when the rule was fixed, so they are not one of the five looks).
@@ -65,8 +74,13 @@ P_STD = 0.7307                                                       # std of P 
 RISK_USD = 1000.0
 # what the backtests say a day should look like at $1k risk a day
 EXPECT = {"sealed 2014-18 (Sharpe 0.69)": 0.69, "choosing years (Sharpe 1.24)": 1.24}
+# the audit's figures for P on micros with margin interest (its S2 was not capped at 2 times gross)
+EXPECT_REAL = {"2014-18 at real costs (Sharpe 0.15)": 0.15, "choosing years at real costs (Sharpe 0.77)": 0.77}
+S2_GROSS_CAP = 2.0                                                   # audit: a Reg T account allows 2 times gross
+MARGIN_SPREAD_YR = 0.015                                             # audit: bills + 1.5% a year on borrowed money
 BACKTEST_FILLS = 1.76                                                # S1 fills a market-day, registered run
-BASE = ["date", "s1", "s2", "s1_micro", "s1_markets", "s1_fills", "s1_lev", "s1_short_days", "s2_etfs", "s2_lev", "added"]
+BASE = ["date", "s1", "s2", "s1_micro", "s1_markets", "s1_fills", "s1_lev", "s1_short_days", "s2_etfs", "s2_lev",
+        "s2_real", "s2_real_lev", "s2_fin", "added"]
 PAPER_MIN_BARS = 370                                                 # review finding 1: a halt day is traded
 MICRO_SIDE_USD = 13.5                                                # review finding 3: a side, in ES terms, on micros
 S4_STD = 0.0015861                                                   # std of S4's daily return, registered run (p2_daily.csv)
@@ -230,6 +244,29 @@ def s2_weights(close: pd.DataFrame, cash: pd.Series) -> tuple[pd.DataFrame, pd.D
     return S2._held((np.sign(mom) * S2.VOL_TARGET / vol).where(mom.notna() & vol.notna())), e
 
 
+def s2_real(w: pd.DataFrame, e: pd.DataFrame, cash: pd.Series, cap: float = S2_GROSS_CAP,
+            spread_yr: float = MARGIN_SPREAD_YR) -> pd.DataFrame:
+    """S2 as a small margin account could hold it: the registered weights scaled by k = min(1, cap / gross), the
+    registered trading and borrow costs on the scaled weights, and margin interest: `spread_yr` over bills on the
+    longs above 1 times equity, and the bill rate lost on the shorts (short proceeds earn nothing). `e` is already
+    over bills, so only these two lines are added. With no cap and no interest it is `tsmom`'s net (tested)."""
+    live = w.notna()
+    n = live.sum(axis=1)
+    n = n.where(n > 0)
+    wf = w.fillna(0.0)
+    long_, short = wf.clip(lower=0).sum(axis=1) / n, (-wf.clip(upper=0)).sum(axis=1) / n
+    k = (cap / (long_ + short)).clip(upper=1.0).fillna(1.0)
+    wk = wf.mul(k, axis=0)
+    gross = (wk * e).where(live).sum(axis=1) / n
+    bp = pd.Series(DD.SIDE_BP).reindex(w.columns).to_numpy()
+    trade = (wk.diff().abs() * bp / 1e4).sum(axis=1) / n
+    borrow = (-wk.clip(upper=0)).sum(axis=1) * DD.BORROW_YR / 252 / n
+    c = cash.reindex(w.index).ffill().fillna(0.0)
+    fin = (k * long_ - 1).clip(lower=0) * spread_yr / 252 + k * short * c
+    out = pd.DataFrame({"net": gross - trade - borrow - fin, "lev": k * (long_ + short), "fin": fin, "k": k})
+    return out[n.notna()]
+
+
 # ---------------------------------------------------------------------------------------------------------------------
 # P and the ledger
 def history() -> pd.Series:
@@ -245,9 +282,10 @@ def divisor(hist: pd.Series, fwd: pd.Series) -> pd.Series:
     return pd.Series(sd.to_numpy()[len(hist):], index=fwd.index)
 
 
-def portfolio(led: pd.DataFrame, s2_hist: pd.Series) -> pd.DataFrame:
-    """Adds s1_sc, s2_sc, P, usd to a ledger of s1 / s2 daily returns, and usd_micro: the same with S1 at micro-contract
-    costs (same divisors; the ETF costs do not change). `s2_hist`: S2's daily returns before START (sizing input only)."""
+def portfolio(led: pd.DataFrame, s2_hist: pd.Series, s2_real_hist: pd.Series | None = None) -> pd.DataFrame:
+    """Adds s1_sc, s2_sc, P, usd to a ledger of s1 / s2 daily returns, usd_micro: the same with S1 at micro-contract
+    costs (same divisors; the ETF costs do not change), and usd_real: S1 at micro costs with `s2_real`, which has its
+    own divisor. `s2_hist`, `s2_real_hist`: the daily returns before START (sizing input only)."""
     led = led.copy()
     both = led["s1"].notna() & led["s2"].notna()
     sd = {a: divisor(hist, led.loc[both, a]) for a, hist in (("s1", history()), ("s2", s2_hist.tail(WIN)))}
@@ -255,6 +293,9 @@ def portfolio(led: pd.DataFrame, s2_hist: pd.Series) -> pd.DataFrame:
     led["P"] = (led["s1_sc"] + led["s2_sc"]) / 2
     led["usd"] = led["P"] * RISK_USD / P_STD
     led["usd_micro"] = (led.loc[both, "s1_micro"] / sd["s1"] + led["s2_sc"]) / 2 * RISK_USD / P_STD
+    if s2_real_hist is not None and "s2_real" in led:
+        sdr = divisor(s2_real_hist.tail(WIN), led.loc[both, "s2_real"])
+        led["usd_real"] = (led.loc[both, "s1_micro"] / sd["s1"] + led.loc[both, "s2_real"] / sdr) / 2 * RISK_USD / P_STD
     return led
 
 
@@ -283,6 +324,7 @@ def add_days(store: Path, now: pd.Timestamp, refresh: bool = True) -> pd.DataFra
         update_1m(store, now)
     per, log, last_bar = s1_all(store)
     s2, w, e, close = s2_all(store, refresh)
+    real = s2_real(w, e, (DD.closes((DD.CASH,))[DD.CASH] / 100.0 / 252.0).shift(1))
     led_path = store / "daily.csv"
     old = pd.read_csv(led_path, parse_dates=["date"]) if led_path.exists() else pd.DataFrame(columns=["date"])
     new_days = ready_days(s2, close, last_bar, now, set(pd.DatetimeIndex(old["date"])))
@@ -297,7 +339,8 @@ def add_days(store: Path, now: pd.Timestamp, refresh: bool = True) -> pd.DataFra
                          s1_markets=len(mk), s1_fills=int(mk["fills"].sum()) if len(mk) else 0,
                          s1_lev=mk["lev"].mean() if len(mk) else np.nan,
                          s1_short_days=int((mk["bars"] < S1.MIN_BARS).sum()) if len(mk) else 0,
-                         s2_etfs=int(s2.at[d, "n"]), s2_lev=s2.at[d, "lev"], added=now.strftime("%Y-%m-%d %H:%M")))
+                         s2_etfs=int(s2.at[d, "n"]), s2_lev=s2.at[d, "lev"], s2_real=real.at[d, "net"],
+                         s2_real_lev=real.at[d, "lev"], s2_fin=real.at[d, "fin"], added=now.strftime("%Y-%m-%d %H:%M")))
         _append(store / "s1_days.csv", mk)
         _append(store / "s1_decisions.csv", log[log["date"] == d])
         book_path = store / "s2_book.csv"
@@ -309,7 +352,7 @@ def add_days(store: Path, now: pd.Timestamp, refresh: bool = True) -> pd.DataFra
             _append(book_path, book)
     led = pd.DataFrame(rows) if not len(old) else (pd.concat([old[BASE], pd.DataFrame(rows)], ignore_index=True) if rows else old)
     if len(led):
-        led = portfolio(led.set_index("date"), s2.loc[s2.index < START, "net"]).reset_index()
+        led = portfolio(led.set_index("date"), s2.loc[s2.index < START, "net"], real.loc[real.index < START, "net"]).reset_index()
         if len(old) and not np.allclose(old["usd"].to_numpy(float), led["usd"].to_numpy(float)[:len(old)], equal_nan=True):
             raise RuntimeError("an earlier ledger row would change: the ledger only grows")
         led.to_csv(led_path, index=False)
@@ -386,38 +429,45 @@ def report(led: pd.DataFrame, now: pd.Timestamp) -> str:
     if n == 0:
         out.append(f"No counted day yet ({len(led)} day(s) logged without both sleeves).")
         return "\n".join(out) + "\n"
-    cum, cum2 = x["usd"].sum(), x["usd_micro"].sum()
-    eq = x["usd"].cumsum()
-    dd = float((eq - eq.cummax().clip(lower=0)).min())
+    cum, cum2, cum3 = x["usd"].sum(), x["usd_micro"].sum(), x["usd_real"].sum()
+    eq, eq3 = x["usd"].cumsum(), x["usd_real"].cumsum()
+    dd, dd3 = (float((q - q.cummax().clip(lower=0)).min()) for q in (eq, eq3))
     out += [f"**{n} counted day(s), {x['date'].iloc[0].date()} to {x['date'].iloc[-1].date()}.** "
-            f"Dollars at one day's risk = $1,000.", "",
-            "| | registered costs ($5 a side) | micro-contract costs ($13.50 a side in ES terms) |", "|---|---|---|",
-            f"| total | ${cum:,.0f} | ${cum2:,.0f} |",
-            f"| last day | ${x['usd'].iloc[-1]:,.0f} | ${x['usd_micro'].iloc[-1]:,.0f} |",
-            f"| worst drawdown | ${dd:,.0f} | |", "",
+            f"Dollars at one day's risk = $1,000. Every one of these days is after April 2024, the end of the sample of "
+            f"the paper the intraday rule comes from.", "",
+            "**Headline: what a small account pays** (micro contracts at $13.50 a side in ES terms; the ETF sleeve at "
+            "most 2 times gross, with margin interest of bills + 1.5% on borrowed money and nothing earned on short proceeds).", "",
+            "| | HEADLINE: real costs | micro costs only | registered ($5 a side, no margin interest) |", "|---|---|---|---|",
+            f"| total | ${cum3:,.0f} | ${cum2:,.0f} | ${cum:,.0f} |",
+            f"| last day | ${x['usd_real'].iloc[-1]:,.0f} | ${x['usd_micro'].iloc[-1]:,.0f} | ${x['usd'].iloc[-1]:,.0f} |",
+            f"| worst drawdown | ${dd3:,.0f} | | ${dd:,.0f} |", "",
             "| expectation | expected so far | paper minus expected | in standard errors |", "|---|---|---|---|"]
-    for name, sh in EXPECT.items():
-        exp = sh / np.sqrt(252) * RISK_USD * n
-        out.append(f"| {name} | ${exp:,.0f} | ${cum - exp:,.0f} | {(cum - exp) / (RISK_USD * np.sqrt(n)):+.2f} |")
-    sd = x["usd"].std(ddof=1) if n > 1 else np.nan
-    out += ["", f"Day-to-day swing so far: ${sd:,.0f} a day against $1,000 planned"
-            + (f"; forward Sharpe {x['usd'].mean() / sd * np.sqrt(252):.2f} (means little before a year of days)." if n >= 20 else
+    for exp_set, tot in ((EXPECT_REAL, cum3), (EXPECT, cum)):
+        for name, sh in exp_set.items():
+            exp = sh / np.sqrt(252) * RISK_USD * n
+            out.append(f"| {name} | ${exp:,.0f} | ${tot - exp:,.0f} | {(tot - exp) / (RISK_USD * np.sqrt(n)):+.2f} |")
+    out += ["", "The real-cost rows are measured against the audit's figures (micros and margin interest, ETF sleeve not capped); "
+            "the last two rows are the registered P against the registered backtests."]
+    sd = x["usd_real"].std(ddof=1) if n > 1 else np.nan
+    out += ["", f"Day-to-day swing so far (real costs): ${sd:,.0f} a day against $1,000 planned"
+            + (f"; forward Sharpe {x['usd_real'].mean() / sd * np.sqrt(252):.2f} (means little before a year of days)." if n >= 20 else
                " (too few days to mean anything)."),
-            f"Sleeves: intraday momentum ${(x['s1_sc'] / 2 * RISK_USD / P_STD).sum():,.0f}, "
+            f"Sleeves at registered costs: intraday momentum ${(x['s1_sc'] / 2 * RISK_USD / P_STD).sum():,.0f}, "
             f"ETF trend ${(x['s2_sc'] / 2 * RISK_USD / P_STD).sum():,.0f}.",
             f"Intraday momentum: {x['s1_fills'].sum() / x['s1_markets'].sum():.2f} fills a market-day "
             f"(backtest {BACKTEST_FILLS}), mean leverage {x['s1_lev'].mean():.2f}, "
             f"{int(3 * n - x['s1_markets'].sum())} market-day(s) skipped for missing bars, "
             f"{int(x['s1_short_days'].sum())} traded with 370 to 379 minutes (a halt or a small hole; outside the registered test).",
-            f"ETF trend: {int(x['s2_etfs'].iloc[-1])} ETFs held, gross leverage {x['s2_lev'].iloc[-1]:.2f} per ETF on average.", ""]
+            f"ETF trend: {int(x['s2_etfs'].iloc[-1])} ETFs held, gross leverage {x['s2_lev'].iloc[-1]:.2f} as registered and "
+            f"{x['s2_real_lev'].iloc[-1]:.2f} in the real-cost book; margin interest so far {x['s2_fin'].sum() * 1e4:.1f} bp of the book.", ""]
     if len(led) > n:
         out.append(f"{len(led) - n} logged day(s) had only one sleeve (a half day or missing bars) and are not counted.\n")
-    out += ["## Last 10 days", "", "| date | intraday momentum | ETF trend | P $ | P $ at micro costs | total $ |", "|---|---|---|---|---|---|"]
-    t = x.assign(cum=eq).tail(10)
+    out += ["## Last 10 days", "", "| date | intraday momentum (micro costs) | ETF trend (real) | P $ real | P $ registered | total $ real |", "|---|---|---|---|---|---|"]
+    t = x.assign(cum=eq3).tail(10)
     for _, r in t.iterrows():
-        out.append(f"| {r['date'].date()} | {r['s1'] * 100:+.2f}% | {r['s2'] * 100:+.2f}% | {r['usd']:,.0f} | {r['usd_micro']:,.0f} | {r['cum']:,.0f} |")
-    out += ["", "A day's $ is noise: at Sharpe 0.69 the expected day is +$43 against a $1,000 swing. The forward days alone "
-            "need about 8 years to reach t 2. What this test can show sooner: the code misbehaving, the fills a day "
+        out.append(f"| {r['date'].date()} | {r['s1_micro'] * 100:+.2f}% | {r['s2_real'] * 100:+.2f}% | {r['usd_real']:,.0f} | {r['usd']:,.0f} | {r['cum']:,.0f} |")
+    out += ["", "A day's $ is noise: at the registered Sharpe 0.69 the expected day is +$43 against a $1,000 swing, and at the "
+            "audit's real-cost Sharpe 0.15 it is +$9. The forward days alone need about 8 years to reach t 2 even at 0.69. What this test can show sooner: the code misbehaving, the fills a day "
             "drifting from the backtest, or the pair failing badly (more than 2 standard errors below expected)."]
     return "\n".join(out) + "\n"
 
