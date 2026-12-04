@@ -244,3 +244,18 @@ LR0005,2026-12-04,L1 (29d49cd),"Pressure events: with the move to the close, the
 LR0006,2026-12-04,L1 (29d49cd),"Control (move of 3%+, pressure under half the line): with then against, BEFORE costs [funds listed today; size from volume]",2022-08..2025-12,849,-0.777,-1.43,-1.59,,,,-12342,-41581,-59420,no,reported
 LR0007,2026-12-04,L1 (29d49cd),"Pressure events decided at 15:50 instead of 15:30: with then against, after costs [funds listed today; size from volume]",2022-08..2025-12,849,-0.027,-0.05,-0.06,-0.63,,,-432,-1456,-46664,no,reported
 LR0008,2026-12-04,L1 (29d49cd),"Pressure of twice the line or more: with then against, after costs [funds listed today; size from volume]",2022-08..2025-12,849,0.043,0.08,0.09,-0.37,,,676,2277,-38998,no,reported
+KM0001,2026-12-03,KM1,"A taker, margin 5c, band 5-95c  [LEAD ROW]",2021-08-06..2025-12-30,1594,4.114,7.6,,,,,64265,283120,-10727,lead row,LEAD (taker row 1)
+KM0002,2026-12-03,KM1,"A taker, margin 5c, paying one cent more",2021-08-06..2025-12-30,1594,3.244,4.87,,,,,46572,205174,-11304,no,reported
+KM0003,2026-12-03,KM1,"A taker, margin 3c",2021-08-06..2025-12-30,1595,3.75,6.46,,,,,55354,243860,-9489,no,reported
+KM0004,2026-12-03,KM1,"A taker, margin 8c",2021-08-07..2025-12-30,1582,4.186,8.29,,,,,73814,324983,-11674,no,reported
+KM0005,2026-12-03,KM1,"A taker, margin 12c",2021-08-08..2025-12-30,1529,4.257,8.78,,,,,99055,435840,-12488,no,reported
+KM0006,2026-12-03,KM1,"A taker, margin 5c, YES bought only",2021-08-08..2025-12-30,1499,3.475,6.34,,,,,101106,444865,-17837,no,reported
+KM0007,2026-12-03,KM1,"A taker, margin 5c, NO bought only",2021-08-06..2025-12-30,1515,2.366,7.59,,,,,27083,119313,-23183,no,reported
+KM0008,2026-12-03,KM1,"A taker, margin 5c, band 2-98c",2021-08-06..2025-12-30,1594,3.64,7.46,,,,,79666,350965,-10727,no,reported
+KM0009,2026-12-03,KM1,"B resting bid 3c under the model, filled when traded through  [SECOND LEAD ROW]",2021-08-06..2025-12-30,1597,-5.271,-14.79,,,,,-42754,-188353,-194042,lead row,LEAD (taker row 1)
+KM0010,2026-12-03,KM1,"B resting bid 3c under, filled at touch",2021-08-06..2025-12-30,1597,-4.597,-13.36,,,,,-37001,-163007,-169640,no,reported
+KM0011,2026-12-03,KM1,"B resting bid 5c under, traded through",2021-08-06..2025-12-30,1595,-3.512,-9.11,,,,,-31064,-136851,-148302,no,reported
+KM0012,2026-12-03,KM1,"B resting bid 5c under, touch",2021-08-06..2025-12-30,1595,-3.155,-7.76,,,,,-27389,-120660,-131192,no,reported
+KM0013,2026-12-03,KM1,"B resting bid 8c under, traded through",2021-08-06..2025-12-30,1590,-1.514,-2.7,,,,,-14748,-64972,-74566,no,reported
+KM0014,2026-12-03,KM1,"B resting bid 3c under, traded through, YES bids only",2021-08-08..2025-12-30,1543,-3.859,-11.72,,,,,-54894,-241535,-278509,no,reported
+KM0015,2026-12-03,KM1,"B resting bid 3c under, traded through, NO bids only",2021-08-06..2025-12-30,1556,-4.525,-17.51,,,,,-31524,-138879,-140777,no,reported
