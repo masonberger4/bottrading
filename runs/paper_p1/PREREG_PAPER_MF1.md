@@ -55,6 +55,15 @@ Two books run side by side from the same evening run, each with its own order lo
   The loan group is one fund (FFRHX) in both books and carries a quarter of the basket.
 - Dollars for both books use the registered $435,331 of capital for $1,000 of honest daily risk.
 
+## Amended 2026-12-04 00:40 UTC (19:40 New York on 2026-12-03), still before the first order: where the evening's NAV is read
+Found on the first evening: Yahoo stamps the day's NAV on the fund's quote at about 18:50 New York but adds the day
+to the daily history only hours later, so an evening run that reads the history alone would wait every night. The
+run now reads both: when the history stops before the quote's date, the quote's NAV (and a distribution dated that
+day, if Yahoo shows one) is taken as that day's row. Only a quote stamped at or after 16:00 on the next trading day
+after the history's last day is used. Every quote used is logged (`mf1/raw/_quotes.csv`), the history replaces it
+as soon as it has the day, and the report counts quotes that differ from the later history by more than half a cent.
+Same information, same rule: orders from NAVs to the day before the fill.
+
 ## What is traded
 - The 27 no-load funds of `mf_data.funds()` (HY 15, LOAN 1, MUNI 8, EM 3), less the ones named above. Long or flat, no leverage.
 - Book as registered: a group's return is the equal-weight mean over its funds of position x excess return; the basket is
