@@ -259,3 +259,17 @@ KM0012,2026-12-03,KM1,"B resting bid 5c under, touch",2021-08-06..2025-12-30,159
 KM0013,2026-12-03,KM1,"B resting bid 8c under, traded through",2021-08-06..2025-12-30,1590,-1.514,-2.7,,,,,-14748,-64972,-74566,no,reported
 KM0014,2026-12-03,KM1,"B resting bid 3c under, traded through, YES bids only",2021-08-08..2025-12-30,1543,-3.859,-11.72,,,,,-54894,-241535,-278509,no,reported
 KM0015,2026-12-03,KM1,"B resting bid 3c under, traded through, NO bids only",2021-08-06..2025-12-30,1556,-4.525,-17.51,,,,,-31524,-138879,-140777,no,reported
+KM0016,2026-12-04,KM2,"index: taker, margin 5c, band 5-95c  [LEAD ROW]",2024-01-19..2025-12-30,483,-0.632,0.31,,,,,-6307,-12303,-21859,lead row,CLOSED
+KM0017,2026-12-04,KM2,"index: taker, margin 5c, paying one cent more",2024-01-19..2025-12-30,483,-1.565,-1.31,,,,,-14537,-28357,-30328,no,reported
+KM0018,2026-12-04,KM2,"index: taker, margin 3c",2024-01-19..2025-12-30,483,-0.794,-0.4,,,,,-7759,-15134,-26542,no,reported
+KM0019,2026-12-04,KM2,"index: taker, margin 8c",2024-01-19..2025-12-30,469,0.394,1.65,,,,,4860,9480,-15073,no,reported
+KM0020,2026-12-04,KM2,"index: resting bid 3c under the model, filled when traded through  [SECOND LEAD ROW]",2023-08-07..2025-12-30,484,-3.107,-6.78,,,,,-15739,-37817,-39282,lead row,CLOSED
+KM0021,2026-12-04,KM2,"index: resting bid 3c under, filled at touch",2023-08-07..2025-12-30,484,-2.71,-5.3,,,,,-12987,-31205,-32168,no,reported
+KM0022,2026-12-04,KM2,"index: resting bid 5c under, traded through",2023-08-07..2025-12-30,484,-2.023,-4.51,,,,,-11908,-28611,-31334,no,reported
+KM0023,2026-12-04,KM2,"coin: taker, margin 5c, band 5-95c  [LEAD ROW]",2024-03-20..2025-12-30,569,3.135,4.45,,,,,26211,46750,-4345,lead row,LEAD (taker row)
+KM0024,2026-12-04,KM2,"coin: taker, margin 5c, paying one cent more",2024-03-20..2025-12-30,569,1.986,1.61,,,,,15156,27032,-8667,no,reported
+KM0025,2026-12-04,KM2,"coin: taker, margin 3c",2024-03-18..2025-12-30,574,1.845,1.95,,,,,13123,23477,-7741,no,reported
+KM0026,2026-12-04,KM2,"coin: taker, margin 8c",2024-03-20..2025-12-30,548,2.609,5.1,,,,,40257,71801,-5245,no,reported
+KM0027,2026-12-04,KM2,"coin: resting bid 3c under the model, filled when traded through  [SECOND LEAD ROW]",2024-03-18..2025-12-30,575,-1.477,-4.42,,,,,-4505,-8060,-11434,lead row,"FAILED (t -4.42); the coin verdict LEAD rests on row KM0023 only"
+KM0028,2026-12-04,KM2,"coin: resting bid 3c under, filled at touch",2024-03-18..2025-12-30,575,0.128,-1.3,,,,,389,696,-6004,no,reported
+KM0029,2026-12-04,KM2,"coin: resting bid 5c under, traded through",2024-03-18..2025-12-30,575,1.947,1.99,,,,,8290,14830,-4435,no,reported
