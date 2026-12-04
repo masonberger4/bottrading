@@ -1084,3 +1084,17 @@ What follows (recommendations; the coordinator decides):
 3. E (gap-up short): the forward borrow log; see the next section when it is set up.
 Counts: 4 look rows FK0001-FK0004 (not counted). 2014-18 is now SPENT for FM-D; 2023-01..2026-12-03 is SPENT for
 FM-C and FM-A2 (these rules only; nothing else was read there). The five holdout looks stay 4 of 5.
+
+## FM-E forward borrow log (set up 2026-12-04; coordinator's ruling 00:36 UTC; `runs/paper_gap/`)
+The gap-up short is closed as a backtest; what it lacks is whether the shares could be borrowed at the open.
+Interactive Brokers publishes shares available and the indicative fee for every US stock, free, but by FTP only,
+which the cloud container cannot reach (HTTPS only; the one HTTPS mirror tried did not answer). So the snapshots are
+taken on the laptop by Windows Task Scheduler ("IBKR borrow snapshot", every 15 minutes, standard library only, no
+Claude session, no key): four files a weekday (before the open, the open in summer and in winter time, near the
+close) plus Nasdaq's end-of-day screener, in C:\Users\mason\bottrading\data\ibkr_short\ (not in git, about 3 MB
+a day). `PREREG_PAPER_GAP.md` holds the one reading, after 60 trading days (about 2027-03-05), and its line: closed
+for good if fewer than half the gap-ups show 1,000 shares at the open; a broker paper book only if at least half do
+and their forward return after the posted fills is above zero with t >= 1. The day's gap-ups come later from Alpaca
+daily bars (through the thread that holds the key). Not a re-test: 2016-21 stays closed.
+Status 2026-12-04 00:47 UTC: the script works on the laptop (20,019 rows from ftp2; ftp3 does not answer there). The
+Task Scheduler job itself is waiting on Mase's go-ahead, since it is a standing job on his laptop.
