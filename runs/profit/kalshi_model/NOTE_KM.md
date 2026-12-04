@@ -99,3 +99,22 @@ Blend text runs move from 01/07/13/19 UTC to 00/06/12/18 UTC, and the frozen mod
 it has 45 past errors of that same hour ("at least 45 past errors or no trade"). The rule is left as written;
 those days simply have no position. The 3-hour availability lag was a guess for the old run hours and is
 unverified for the new ones.
+
+### Weather look at sealed 2026: made once, 2026-12-04 02:08 UTC (`results/km1_look.txt`)
+| row | positions | days | return per dollar | t by day | cents a contract | $/yr at $1k a day | drawdown |
+|---|---|---|---|---|---|---|---|
+| KML001 (KM0001 as written) | 9,223 | 296 | +5.2% | 1.90 | 1.9 | 12,476 | -12,171 |
+| KML002 (one cent worse) | 9,223 | 296 | +0.2% | 0.08 | 0.9 | -3,339 | -16,870 |
+
+By the written rule: PASSED (positive, t >= 1.5, and the return per dollar one cent worse is still above zero).
+It passes by the letter only:
+- One cent worse the mean return per dollar is +0.2% (t 0.08) and the dollar line is negative (-$3.3k a year).
+- By quarter: 2026 Q1 +6.3% (t 1.3), Q2 +24.7% (t 3.6, 51 days), Q3 -0.5%, Q4 -9.9% (t -1.7). The gain comes from
+  the old 07 UTC run (+22%, t 3.9, to 5 May). On the new run hours (from mid June) the rule loses: 06 UTC -2.1%,
+  12 UTC -9.4% (t -2.0), 00 UTC -33%, 18 UTC +18%.
+- Capped by the contracts actually traded behind each entry (information only): $1,917 a year at $1,000 a day and
+  $638 a year at $100 a day. The trade covers a $1,000-a-day order in 2.0% of entries and a $100-a-day order in
+  26%. Choosing years, same cap: $2,782 a year at $1,000 a day, $2,068 at $100 a day (2025 alone: $2,665 and
+  $1,233). By city in `results/km1_look_capacity.csv`; Los Angeles: +1.3% a dollar, capped -$267 a year at
+  $1,000 a day (choosing years: -6.9%, capped -$99).
+So the rule is real on paper and too small to matter: the money it can actually reach is about $2k a year.
