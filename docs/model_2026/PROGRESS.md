@@ -1,4 +1,4 @@
-# 2026 lecture model outline: progress and handoff (updated 2026-12-05 05:50 UTC)
+# 2026 lecture model outline: progress and handoff (updated 2026-12-05 06:25 UTC)
 
 Asked by Mase 2026-12-04 19:27 and 19:28 UTC (thread "Outline an ICT model from the 2026 lectures",
 cmsg_01FAHERC1Lsrg2bYtrKuRHmPKDm2CUjt7mQ5Yuk7PWG2Ww). Read `README.md` in this folder first: scope, sources,
@@ -7,8 +7,8 @@ extract format, layer tags, batch table.
 ## Steps
 1. Find transcripts and frames: DONE (144 transcripts in the repo; frames for 001-143 on the laptop; 144 has none).
 2. Set up the review: DONE (README, `scripts/ict2026_tx.py`, `sheet.py`, extract format).
-3. Review every video, one extract each: 45 of 144 done (B01 = 143-139, B02 = 138-129, B03 = 128-121, B04 = 120-115, B05 = 114-107,
-   B06 = 106-099). NEXT: batch B07 = videos 098-089, oldest first (098, then 097 ... 089). Batch table in README. Batches ran ONE AT A
+3. Review every video, one extract each: 63 of 144 done (B01 = 143-139, B02 = 138-129, B03 = 128-121, B04 = 120-115, B05 = 114-107,
+   B06 = 106-099, and B09 = 073-056, run in the cloud on 2026-12-05 while B07 and B08 ran in parallel threads). NEXT: batch B07 = videos 098-089, oldest first (098, then 097 ... 089). Batch table in README. Batches ran ONE AT A
    TIME, each in a fresh thread (coordinator's ruling 19:41 UTC: no parallel threads; Mase's usage and one-laptop-writer rules). From
    B07 the project memory index says frames are being copied per batch to `/mnt/project-files/mentorship/model_2026/frames/` so that
    batches can run in the cloud two or three at once (Mase 2026-12-05 04:45 UTC; thread "Draft upcoming lecture batches from
@@ -82,6 +82,11 @@ extract format, layer tags, batch table.
    before the frames is often wrong (103's "no gap", 104's exit sizes, 099's "sold into 26,711"), so re-read the
    transcript passage against each report before filling. B06's reports are `b06_report_NNN.txt` (106 a and b,
    103 a, b and c) and `b06_frame_lists.txt`.
+   B09 LESSONS (cloud, no laptop): unpack the batch tar to /tmp/frames, then per video two `sheet.py sheet` contact
+   sheets (six frames each, read with the Read tool) and one to three enlargements of order notices, position tags and
+   marks (crop the 1152x720 frame, scale x3). The position line plus an open P&L tag
+   gives the average entry and every stop level by arithmetic (P&L / contracts / $20 from the price label). Two review
+   videos (062, 056) open with a silent sped-up clip of the trade before the speech starts; 061 is silent throughout.
 4. What to hunt for, beyond the layer list: every trade or dated call with entry, stop, partials, exit and
    clock times (the fidelity anchor); every mention, even in passing, of day of week, news or calendar, Fed and
    rates, DXY, bonds or yields, other markets; every "I would not trade when"; every place he says a rule is
@@ -151,6 +156,20 @@ Buyside Liquidity" 26,812.50. The bolo is defined at 099 0:18:00-0:20:00 and is 
 candles it runs from the 09:47 and 09:48 bodies (~26,659.5) to the midpoint of the 09:48 lower wick (~26,646), and
 the same construction is drawn on the 10:20 wick (26,741.25 to 26,699.00, midpoint 26,720.25). Entry drills are in
 103 and 101.
+
+`extracts/BATCH_B09.md` (29 Jun to 20 Jul 2026: the holiday week, the CPI and PPI week, Mon 20 Jul): nine rules (the week
+framed from the daily chart with the opening gap as the premium draw and daily equal lows as the discount draw, release
+weeks, day-of-week rules incl. holiday Monday and Friday's time limit, T.G.I.F. measured, grading daily arrays and the
+order block trigger, body tests and the three-failure top, event horizon uses, clocks incl. midnight open and the
+regular-hours gap, reclaimed gaps, management), six conflicts, the tally, eleven trades in nine videos (E-mini
+shorts with no paper label in 073, 072, 067, 064, 062, 061 and 056; paper in 071 and 066) and the differences from the old notes.
+More standing warnings: his dollar totals differ from the marks (064, 058); the lunch macro has four clocks across
+batches; 062 says no more trades that week and 061 is the next morning's trade; DXY only as a daily read, no yields.
+Notes for B10 (055-041): by the old notes 054 is Tue 21 Jul and 055 Wed 22 Jul (check date tags). Levels carried in
+from Mon 20 Jul: 09:30 open 29,045.00 ('RTH ORG High'), Fri 17 Jul settlement 28,738.50, gap midpoint 28,892.50 (reached
+10:55), the 'Wednesday 12pm ET 60min BISI' from 15 Jul (~29,225 to ~29,330, low 29,224.50), old high 29,109.25, equal
+highs at 29,537.75 called "sus" in 060, 'Buyside Liquidity' 30,077.75 (Wed 15 Jul high), daily equal lows 28,512.00
+(met Fri 17 Jul); open calls: full gap closure to ~28,738.50 then the equal highs above (056).
 
 ## Open decisions
 - None.
