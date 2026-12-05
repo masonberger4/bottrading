@@ -81,7 +81,7 @@ says "you know this from before" without restating it, record it under "Left ope
 | B06 | 106-099 | 8 | DONE 2026-12-05 (extracts + BATCH_B06.md) |
 | B07 | 098-089 | 10 | |
 | B08 | 088-074 | 15 | |
-| B09 | 073-056 | 18 | |
+| B09 | 073-056 | 18 | DONE 2026-12-05 (extracts + BATCH_B09.md; frames read in the cloud) |
 | B10 | 055-041 | 15 | |
 | B11 | 040-026 | 15 | |
 | B12 | 025-017 | 9 | |
