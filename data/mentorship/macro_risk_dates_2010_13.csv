@@ -1,0 +1,299 @@
+# Macro risk dates, 2010-2013, for the 2026 engine's early choose years. Built 2026-12-05 by runs/model2026/build_cal_2010_13.py (sources and the one-per-month rule are in its docstring).
+date,time_et,event,tag,ref_period,status,note
+2010-01-08,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-01-15,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-01-20,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-01-27,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2010-02-05,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-02-18,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-02-19,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-03-05,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-03-15,,futures roll week (quarterly expiry 2010-03-19),roll_week,expiry 2010-03-19,rule_derived,Mon-Fri of expiry week
+2010-03-16,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2010-03-16,,futures roll week (quarterly expiry 2010-03-19),roll_week,expiry 2010-03-19,rule_derived,Mon-Fri of expiry week
+2010-03-17,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-03-17,,futures roll week (quarterly expiry 2010-03-19),roll_week,expiry 2010-03-19,rule_derived,Mon-Fri of expiry week
+2010-03-18,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-03-18,,futures roll week (quarterly expiry 2010-03-19),roll_week,expiry 2010-03-19,rule_derived,Mon-Fri of expiry week
+2010-03-19,,futures roll week (quarterly expiry 2010-03-19),roll_week,expiry 2010-03-19,rule_derived,Mon-Fri of expiry week
+2010-04-02,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-04-14,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-04-22,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-04-28,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2010-05-07,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-05-18,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-05-19,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-06-04,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-06-14,,futures roll week (quarterly expiry 2010-06-18),roll_week,expiry 2010-06-18,rule_derived,Mon-Fri of expiry week
+2010-06-15,,futures roll week (quarterly expiry 2010-06-18),roll_week,expiry 2010-06-18,rule_derived,Mon-Fri of expiry week
+2010-06-16,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-06-16,,futures roll week (quarterly expiry 2010-06-18),roll_week,expiry 2010-06-18,rule_derived,Mon-Fri of expiry week
+2010-06-17,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-06-17,,futures roll week (quarterly expiry 2010-06-18),roll_week,expiry 2010-06-18,rule_derived,Mon-Fri of expiry week
+2010-06-18,,futures roll week (quarterly expiry 2010-06-18),roll_week,expiry 2010-06-18,rule_derived,Mon-Fri of expiry week
+2010-06-23,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2010-07-02,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-07-15,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-07-16,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-08-06,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-08-10,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2010-08-11,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2010-08-13,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-08-17,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-09-03,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-09-08,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2010-09-13,,futures roll week (quarterly expiry 2010-09-17),roll_week,expiry 2010-09-17,rule_derived,Mon-Fri of expiry week
+2010-09-14,,futures roll week (quarterly expiry 2010-09-17),roll_week,expiry 2010-09-17,rule_derived,Mon-Fri of expiry week
+2010-09-15,,futures roll week (quarterly expiry 2010-09-17),roll_week,expiry 2010-09-17,rule_derived,Mon-Fri of expiry week
+2010-09-16,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-09-16,,futures roll week (quarterly expiry 2010-09-17),roll_week,expiry 2010-09-17,rule_derived,Mon-Fri of expiry week
+2010-09-17,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-09-17,,futures roll week (quarterly expiry 2010-09-17),roll_week,expiry 2010-09-17,rule_derived,Mon-Fri of expiry week
+2010-09-21,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2010-10-07,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2010-10-08,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-10-14,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-10-15,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-11-03,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2010-11-05,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-11-09,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2010-11-16,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-11-17,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-12-03,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-12-07,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2010-12-13,,futures roll week (quarterly expiry 2010-12-17),roll_week,expiry 2010-12-17,rule_derived,Mon-Fri of expiry week
+2010-12-14,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2010-12-14,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-12-14,,futures roll week (quarterly expiry 2010-12-17),roll_week,expiry 2010-12-17,rule_derived,Mon-Fri of expiry week
+2010-12-15,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2010-12-15,,futures roll week (quarterly expiry 2010-12-17),roll_week,expiry 2010-12-17,rule_derived,Mon-Fri of expiry week
+2010-12-16,,futures roll week (quarterly expiry 2010-12-17),roll_week,expiry 2010-12-17,rule_derived,Mon-Fri of expiry week
+2010-12-17,,futures roll week (quarterly expiry 2010-12-17),roll_week,expiry 2010-12-17,rule_derived,Mon-Fri of expiry week
+2011-01-07,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-01-11,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2011-01-13,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-01-14,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-01-26,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2011-02-04,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-02-08,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2011-02-16,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-02-17,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-03-04,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-03-11,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2011-03-14,,futures roll week (quarterly expiry 2011-03-18),roll_week,expiry 2011-03-18,rule_derived,Mon-Fri of expiry week
+2011-03-15,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2011-03-15,,futures roll week (quarterly expiry 2011-03-18),roll_week,expiry 2011-03-18,rule_derived,Mon-Fri of expiry week
+2011-03-16,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-03-16,,futures roll week (quarterly expiry 2011-03-18),roll_week,expiry 2011-03-18,rule_derived,Mon-Fri of expiry week
+2011-03-17,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-03-17,,futures roll week (quarterly expiry 2011-03-18),roll_week,expiry 2011-03-18,rule_derived,Mon-Fri of expiry week
+2011-03-18,,futures roll week (quarterly expiry 2011-03-18),roll_week,expiry 2011-03-18,rule_derived,Mon-Fri of expiry week
+2011-04-01,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-04-13,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2011-04-14,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-04-15,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-04-27,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2011-05-06,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-05-11,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2011-05-12,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-05-13,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-06-03,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-06-07,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2011-06-13,,futures roll week (quarterly expiry 2011-06-17),roll_week,expiry 2011-06-17,rule_derived,Mon-Fri of expiry week
+2011-06-14,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-06-14,,futures roll week (quarterly expiry 2011-06-17),roll_week,expiry 2011-06-17,rule_derived,Mon-Fri of expiry week
+2011-06-15,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-06-15,,futures roll week (quarterly expiry 2011-06-17),roll_week,expiry 2011-06-17,rule_derived,Mon-Fri of expiry week
+2011-06-16,,futures roll week (quarterly expiry 2011-06-17),roll_week,expiry 2011-06-17,rule_derived,Mon-Fri of expiry week
+2011-06-17,,futures roll week (quarterly expiry 2011-06-17),roll_week,expiry 2011-06-17,rule_derived,Mon-Fri of expiry week
+2011-06-22,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2011-07-08,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-07-12,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2011-07-14,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-07-15,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-08-05,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-08-09,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2011-08-10,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2011-08-17,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-08-18,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-09-02,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-09-07,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2011-09-12,,futures roll week (quarterly expiry 2011-09-16),roll_week,expiry 2011-09-16,rule_derived,Mon-Fri of expiry week
+2011-09-13,,futures roll week (quarterly expiry 2011-09-16),roll_week,expiry 2011-09-16,rule_derived,Mon-Fri of expiry week
+2011-09-14,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-09-14,,futures roll week (quarterly expiry 2011-09-16),roll_week,expiry 2011-09-16,rule_derived,Mon-Fri of expiry week
+2011-09-15,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-09-15,,futures roll week (quarterly expiry 2011-09-16),roll_week,expiry 2011-09-16,rule_derived,Mon-Fri of expiry week
+2011-09-16,,futures roll week (quarterly expiry 2011-09-16),roll_week,expiry 2011-09-16,rule_derived,Mon-Fri of expiry week
+2011-09-21,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2011-10-07,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-10-12,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2011-10-18,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-10-19,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-11-02,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2011-11-04,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-11-08,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2011-11-15,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-11-16,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-12-02,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-12-12,,futures roll week (quarterly expiry 2011-12-16),roll_week,expiry 2011-12-16,rule_derived,Mon-Fri of expiry week
+2011-12-13,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2011-12-13,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2011-12-13,,futures roll week (quarterly expiry 2011-12-16),roll_week,expiry 2011-12-16,rule_derived,Mon-Fri of expiry week
+2011-12-14,,futures roll week (quarterly expiry 2011-12-16),roll_week,expiry 2011-12-16,rule_derived,Mon-Fri of expiry week
+2011-12-15,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-12-15,,futures roll week (quarterly expiry 2011-12-16),roll_week,expiry 2011-12-16,rule_derived,Mon-Fri of expiry week
+2011-12-16,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2011-12-16,,futures roll week (quarterly expiry 2011-12-16),roll_week,expiry 2011-12-16,rule_derived,Mon-Fri of expiry week
+2012-01-06,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-01-10,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2012-01-18,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-01-19,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-01-25,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2012-02-03,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-02-07,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2012-02-16,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-02-17,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-03-09,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-03-12,,futures roll week (quarterly expiry 2012-03-16),roll_week,expiry 2012-03-16,rule_derived,Mon-Fri of expiry week
+2012-03-13,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2012-03-13,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2012-03-13,,futures roll week (quarterly expiry 2012-03-16),roll_week,expiry 2012-03-16,rule_derived,Mon-Fri of expiry week
+2012-03-14,,futures roll week (quarterly expiry 2012-03-16),roll_week,expiry 2012-03-16,rule_derived,Mon-Fri of expiry week
+2012-03-15,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-03-15,,futures roll week (quarterly expiry 2012-03-16),roll_week,expiry 2012-03-16,rule_derived,Mon-Fri of expiry week
+2012-03-16,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-03-16,,futures roll week (quarterly expiry 2012-03-16),roll_week,expiry 2012-03-16,rule_derived,Mon-Fri of expiry week
+2012-04-06,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-04-10,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2012-04-12,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-04-13,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-04-25,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2012-05-04,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-05-08,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2012-05-11,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-05-15,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-06-01,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-06-11,,futures roll week (quarterly expiry 2012-06-15),roll_week,expiry 2012-06-15,rule_derived,Mon-Fri of expiry week
+2012-06-12,,futures roll week (quarterly expiry 2012-06-15),roll_week,expiry 2012-06-15,rule_derived,Mon-Fri of expiry week
+2012-06-13,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-06-13,,futures roll week (quarterly expiry 2012-06-15),roll_week,expiry 2012-06-15,rule_derived,Mon-Fri of expiry week
+2012-06-14,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-06-14,,futures roll week (quarterly expiry 2012-06-15),roll_week,expiry 2012-06-15,rule_derived,Mon-Fri of expiry week
+2012-06-15,,futures roll week (quarterly expiry 2012-06-15),roll_week,expiry 2012-06-15,rule_derived,Mon-Fri of expiry week
+2012-06-19,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2012-06-20,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2012-07-06,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-07-10,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2012-07-13,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-07-17,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-08-01,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2012-08-03,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-08-07,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2012-08-14,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-08-15,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-09-07,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-09-11,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2012-09-13,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2012-09-13,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-09-14,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-09-17,,futures roll week (quarterly expiry 2012-09-21),roll_week,expiry 2012-09-21,rule_derived,Mon-Fri of expiry week
+2012-09-18,,futures roll week (quarterly expiry 2012-09-21),roll_week,expiry 2012-09-21,rule_derived,Mon-Fri of expiry week
+2012-09-19,,futures roll week (quarterly expiry 2012-09-21),roll_week,expiry 2012-09-21,rule_derived,Mon-Fri of expiry week
+2012-09-20,,futures roll week (quarterly expiry 2012-09-21),roll_week,expiry 2012-09-21,rule_derived,Mon-Fri of expiry week
+2012-09-21,,futures roll week (quarterly expiry 2012-09-21),roll_week,expiry 2012-09-21,rule_derived,Mon-Fri of expiry week
+2012-10-05,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-10-10,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2012-10-12,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-10-16,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-10-24,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2012-11-02,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-11-06,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2012-11-14,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-11-15,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-12-07,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-12-11,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2012-12-12,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2012-12-13,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-12-14,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2012-12-17,,futures roll week (quarterly expiry 2012-12-21),roll_week,expiry 2012-12-21,rule_derived,Mon-Fri of expiry week
+2012-12-18,,futures roll week (quarterly expiry 2012-12-21),roll_week,expiry 2012-12-21,rule_derived,Mon-Fri of expiry week
+2012-12-19,,futures roll week (quarterly expiry 2012-12-21),roll_week,expiry 2012-12-21,rule_derived,Mon-Fri of expiry week
+2012-12-20,,futures roll week (quarterly expiry 2012-12-21),roll_week,expiry 2012-12-21,rule_derived,Mon-Fri of expiry week
+2012-12-21,,futures roll week (quarterly expiry 2012-12-21),roll_week,expiry 2012-12-21,rule_derived,Mon-Fri of expiry week
+2013-01-04,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-01-10,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2013-01-15,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-01-16,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-01-30,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2013-02-01,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-02-12,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2013-02-20,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-02-21,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-03-08,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-03-11,,futures roll week (quarterly expiry 2013-03-15),roll_week,expiry 2013-03-15,rule_derived,Mon-Fri of expiry week
+2013-03-12,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2013-03-12,,futures roll week (quarterly expiry 2013-03-15),roll_week,expiry 2013-03-15,rule_derived,Mon-Fri of expiry week
+2013-03-13,,futures roll week (quarterly expiry 2013-03-15),roll_week,expiry 2013-03-15,rule_derived,Mon-Fri of expiry week
+2013-03-14,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-03-14,,futures roll week (quarterly expiry 2013-03-15),roll_week,expiry 2013-03-15,rule_derived,Mon-Fri of expiry week
+2013-03-15,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-03-15,,futures roll week (quarterly expiry 2013-03-15),roll_week,expiry 2013-03-15,rule_derived,Mon-Fri of expiry week
+2013-03-20,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2013-04-05,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-04-09,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2013-04-12,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-04-16,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-05-01,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2013-05-03,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-05-07,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2013-05-15,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-05-16,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-06-07,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-06-11,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2013-06-14,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-06-17,,futures roll week (quarterly expiry 2013-06-21),roll_week,expiry 2013-06-21,rule_derived,Mon-Fri of expiry week
+2013-06-18,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-06-18,,futures roll week (quarterly expiry 2013-06-21),roll_week,expiry 2013-06-21,rule_derived,Mon-Fri of expiry week
+2013-06-19,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2013-06-19,,futures roll week (quarterly expiry 2013-06-21),roll_week,expiry 2013-06-21,rule_derived,Mon-Fri of expiry week
+2013-06-20,,futures roll week (quarterly expiry 2013-06-21),roll_week,expiry 2013-06-21,rule_derived,Mon-Fri of expiry week
+2013-06-21,,futures roll week (quarterly expiry 2013-06-21),roll_week,expiry 2013-06-21,rule_derived,Mon-Fri of expiry week
+2013-07-05,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-07-09,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2013-07-12,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-07-16,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-07-31,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2013-08-02,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-08-06,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2013-08-14,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-08-15,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-09-06,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-09-10,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2013-09-13,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-09-16,,futures roll week (quarterly expiry 2013-09-20),roll_week,expiry 2013-09-20,rule_derived,Mon-Fri of expiry week
+2013-09-17,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-09-17,,futures roll week (quarterly expiry 2013-09-20),roll_week,expiry 2013-09-20,rule_derived,Mon-Fri of expiry week
+2013-09-18,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2013-09-18,,futures roll week (quarterly expiry 2013-09-20),roll_week,expiry 2013-09-20,rule_derived,Mon-Fri of expiry week
+2013-09-19,,futures roll week (quarterly expiry 2013-09-20),roll_week,expiry 2013-09-20,rule_derived,Mon-Fri of expiry week
+2013-09-20,,futures roll week (quarterly expiry 2013-09-20),roll_week,expiry 2013-09-20,rule_derived,Mon-Fri of expiry week
+2013-10-22,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-10-24,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2013-10-29,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-10-30,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-10-30,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2013-11-08,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-11-20,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-11-21,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-11-22,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2013-12-06,08:30,Employment Situation (NFP),nfp,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-12-10,10:00,JOLTS,jolts,,alfred,ALFRED release dates
+2013-12-13,08:30,PPI,ppi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-12-16,,futures roll week (quarterly expiry 2013-12-20),roll_week,expiry 2013-12-20,rule_derived,Mon-Fri of expiry week
+2013-12-17,08:30,CPI,cpi,,alfred_rule,"ALFRED release dates, one per month by rule"
+2013-12-17,,futures roll week (quarterly expiry 2013-12-20),roll_week,expiry 2013-12-20,rule_derived,Mon-Fri of expiry week
+2013-12-18,14:15,FOMC decision,fomc,,official,federalreserve.gov fomchistorical page
+2013-12-18,,futures roll week (quarterly expiry 2013-12-20),roll_week,expiry 2013-12-20,rule_derived,Mon-Fri of expiry week
+2013-12-19,,futures roll week (quarterly expiry 2013-12-20),roll_week,expiry 2013-12-20,rule_derived,Mon-Fri of expiry week
+2013-12-20,,futures roll week (quarterly expiry 2013-12-20),roll_week,expiry 2013-12-20,rule_derived,Mon-Fri of expiry week

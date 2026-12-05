@@ -54,8 +54,23 @@ def test_calendar_tags():
     assert {"fomc", "roll_week"} <= t(dt.date(2021, 3, 17)) and "fomc_eve" in t(dt.date(2021, 3, 16))
     assert "cpi" in t(dt.date(2021, 11, 10)) and "heavy_eve" in t(dt.date(2021, 11, 9))
     assert "holy_week" in t(dt.date(2021, 3, 29)) and "ppi" in t(dt.date(2021, 3, 12))
-    with pytest.raises(ValueError):
-        t(dt.date(2013, 5, 1))
+    for d in (dt.date(2015, 5, 1), dt.date(2014, 1, 2), dt.date(2009, 5, 1)):   # no calendar: refuse, never guess
+        with pytest.raises(ValueError):
+            t(d)
+
+
+def test_calendar_early_years():
+    """2010-13 (data/mentorship/macro_risk_dates_2010_13.csv): spot checks against dates known from the releases."""
+    t = calmod.Calendar().tags
+    assert "cpi" in t(dt.date(2012, 5, 15)) and "heavy_eve" in t(dt.date(2012, 5, 14))
+    assert "cpi" in t(dt.date(2010, 2, 19)) and "cpi" not in t(dt.date(2010, 2, 17))     # the revision date is dropped
+    assert "nfp" in t(dt.date(2013, 10, 22))                                             # delayed by the shutdown
+    assert "nfp" in t(dt.date(2012, 12, 7)) and "nfp" not in t(dt.date(2012, 12, 12))
+    assert "fomc" in t(dt.date(2011, 8, 9)) and "fomc_eve" in t(dt.date(2011, 8, 8))
+    assert "roll_week" in t(dt.date(2012, 3, 12)) and "roll_week" in t(dt.date(2012, 3, 16))
+    assert "bank_holiday" in t(dt.date(2011, 7, 4)) and "holy_week" in t(dt.date(2013, 3, 25))
+    n = {k: sum(1 for d in calmod.Calendar().ev[k] if 2010 <= d.year <= 2013) for k in ("cpi", "ppi", "nfp", "fomc")}
+    assert n == {"cpi": 48, "ppi": 48, "nfp": 48, "fomc": 32}
 
 
 def test_calendar_gates():
@@ -104,6 +119,25 @@ def test_runs_and_logs_every_gate(study):
     assert set(tr["reason"]) <= {"stop", "be_stop", "target", "target2", "time_test", "flat"}
     assert (tr["t_in"] >= 420).all() and (tr["t_out"] <= Config().flat_time).all()
     assert (tr["d0"] > 0).all() and (tr["n_micros"].between(1, 3)).all()
+    assert (((tr["entry"] - tr["stop"]) * tr["side"]) > 0).all()        # never filled on the wrong side of its stop
+
+
+def test_s5_close_entry_is_a_market_order_at_the_next_open(frame):
+    """s5_entry="close": the order goes in on a close back through the open of the candle at the level and fills
+    at the next bar's open, one tick worse. Nothing inside a bar is guessed."""
+    cfg = study_config().with_(s5_entry="close", setups=("S5",))
+    b = Bars(frame)
+    tr = Engine(b, cfg).run().trades
+    assert len(tr) >= 5
+    for r in tr.itertuples():
+        d = b.days[b.by_date[r.date]]
+        t = b.t[d.i0:d.i1]
+        i = d.i0 + int(np.searchsorted(t, r.t_in))
+        assert r.t_in > r.t_signal
+        assert r.entry == pytest.approx(b.o[i] + r.side * cfg.tick)
+        assert (b.c[i - 1] - r.stop) * r.side > 0
+    old = Engine(b, study_config().with_(setups=("S5",))).run().trades
+    assert not old.equals(tr)
 
 
 def test_accounting(study):

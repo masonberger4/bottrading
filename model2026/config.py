@@ -119,6 +119,12 @@ class Config:
                                        #   29,000; OURS the middle figure: midpoint 30 handles away = a gap of 0.2%]
     s5_window: tuple = (9 * 60 + 30, 10 * 60)
     s5_ttl: int = 10                   # [OURS] the reversal must trigger within 10 minutes of the raid's extreme
+    s5_entry: str = "stop"             # [ICT R9.2 "a market or stop order"] "stop" = a resting stop order one tick through
+                                       #   the open of the candle at the level (v0.1). On 1-minute bars a fill and a
+                                       #   new extreme inside one bar cannot be put in order, and v0.1 books those as
+                                       #   losses. "close" = wait for a 1-minute CLOSE back through that open [R9.10 an
+                                       #   up-close candle off the level], then a market order at the next open: nothing
+                                       #   inside a bar has to be guessed.
     s11_windows: tuple = ((9 * 60 + 30, 11 * 60 + 30), (13 * 60 + 30, 15 * 60 + 30))
     s11_purge_lookback: int = 30       # [OURS] the gap "just before" the purge formed within 30 minutes of it
     s20_window: tuple = (9 * 60, 10 * 60)

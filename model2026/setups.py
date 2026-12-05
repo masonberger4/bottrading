@@ -19,7 +19,7 @@ from .context import DayCtx
 class Signal:
     setup: str
     side: int                 # +1 long, -1 short
-    kind: str                 # "limit" or "stop" (entry order type) [ICT R9.2]
+    kind: str                 # "limit", "stop" or "market" (entry order type) [ICT R9.2]
     px: float                 # order price
     stop: float
     targets: list             # [first, best case] or [only]
@@ -105,7 +105,7 @@ class S5:
     def __init__(self, ctx, A, t, cfg):
         self.ctx, self.A, self.t, self.cfg = ctx, A, t, cfg
         self.i930 = int(np.searchsorted(t, 570))
-        self.ext, self.j, self.done = np.nan, -1, False
+        self.ext, self.j, self.done, self.sent = np.nan, -1, False, -2
 
     def on_bar(self, i: int):
         cfg, ctx, A, t = self.cfg, self.ctx, self.A, int(self.t[i])
@@ -116,9 +116,21 @@ class S5:
         new = np.isnan(self.ext) or (ext_i > self.ext if b < 0 else ext_i < self.ext)
         if new:
             self.ext, self.j = float(ext_i), i
+        raided = [p for p in ctx.pools if p.side == -b and p.t_known <= 570 and 570 <= p.taken_t <= t]
+        if cfg.s5_entry == "close":
+            # one market order per extreme, on the first close back through the open of the candle that made it
+            o_lvl = float(A.o[self.j])
+            back = A.c[i] > o_lvl if b > 0 else A.c[i] < o_lvl
+            if self.sent == self.j or i - self.j > cfg.s5_ttl or not back or not raided or t >= cfg.s5_window[1]:
+                return None
+            self.sent = self.j
+            px, stop = float(A.c[i]), self.ext - b * cfg.tick
+            tg = [p.px for p in nearest_pools(ctx, t, b, px)][:2]
+            return Signal("S5", b, "market", px, stop, tg, (self.ext, self.ext), 1, cfg.s5_window[1], cfg.flat_time,
+                          True, False, dict(raided=raided[0].name, raid_depth=abs(self.ext - raided[0].px),
+                                            disp=np.nan, broke=True, bars_from_extreme=i - self.j))
         if not new or i - self.j > cfg.s5_ttl:
             return None
-        raided = [p for p in ctx.pools if p.side == -b and p.t_known <= 570 and 570 <= p.taken_t <= t]
         if not raided:
             return None
         trig = float(A.o[i]) + b * cfg.tick          # back through the open of the candle at the level
