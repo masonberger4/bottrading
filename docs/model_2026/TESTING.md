@@ -359,3 +359,43 @@ Scored runs in this thread: 10 (ledger rows 11 to 20), which join the shared cou
    do not reach their targets more often than chance at that distance.
 4. What is left untested is what he does after the entry. That is where the losing trades point.
 5. Nothing here opens 2014-18 or 2023 on, and nothing here asks to.
+
+## 13. Written before v0.5 is run (the management layer)
+
+2026-12-05, new thread ("Add trade management to the engine"). The coordinator chose to go on to v0.5: section 12
+item 4, what he does after the entry. The rules and every number are in ENGINE.md, "The management layer added in
+v0.5": an early partial (R11.8), the stop to cost on the first close through a short-term high or low (R10.18), the
+stop behind the start of each later leg (R12.3, R12.5), and the stop to cost after any partial (R12.2). They were
+written and committed before a bar of market data went through the layer. With the layer off the engine must
+reproduce all twenty stored runs before anything new is run.
+
+Nothing here is out of sample. Both periods are choose years, v0.4 was chosen on them, and the layer was built
+because of what section 11 found in them (22% to 30% of stop-outs had been ahead by one stop first).
+
+Runs, each a ledger row, on 2019-22 and then on 2010-13:
+1. Study v0.4: v0.4's setups, context gates logged only, the layer off. The baseline for run 2. It has not been run
+   before (the v0.3 study runs include S23).
+2. Study v0.5: the same with the layer on. The large sample.
+3. Strict v0.5: v0.4's gates with the layer on.
+4. Strict v0.5b: every gate enforced, with the layer on.
+
+Judged:
+- As before: mean R a trade before costs and after Schwab costs (E-mini, micro, micro at NQ 25,000), with a
+  day-clustered t over every session.
+- What the layer itself does: each session's R with the layer minus the same session's R without it, and the t of
+  that difference over every session (study v0.5 against study v0.4; strict v0.5 against the stored strict v0.4;
+  v0.5b against v0.4b). `runs/model2026/layer_effect.py`.
+- The rule of section 9 item 5, unchanged: only if strict v0.5 is above zero in each period alone, before costs and
+  after E-mini costs, is the coordinator asked which unseen data a pre-registered model may use. Otherwise the
+  answer is "no edge shown" and the engine lane stops there (the coordinator's instruction for this thread).
+- No number of the layer is changed after these runs, whatever they show.
+
+Known in advance:
+- On 1-minute bars the stop is taken before a target inside one bar. A stop moved closer is hit more often under
+  that rule than it would be on a tape, so the layer will add small exits and cut some winners short. The question
+  is whether what it saves on the trades that came back is more than that.
+- Fewer stop-outs at the first stop means the after-stop rule (L16e) and the count of failed arrays (R13.14) trip
+  less often, so v0.5 can take trades v0.4 did not. The session-by-session difference includes those.
+- The early partial needs the trade halfway to its first target, a median two stops away. Section 11 counted 9% to
+  15% of stop-outs that far ahead. The first step of the stop needs only a close through a short-term high or low
+  beyond the entry.

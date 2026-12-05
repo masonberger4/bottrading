@@ -104,7 +104,8 @@ and S9 (adds, with L16d) in v0.3. Every gate in the table above is scored on eve
 
 Not built: the [M] and [L] setups (S2, S13, S17, S25; S3, S7, S8, S10, S16, S24); S11's two-touch form; the second
 forms of S6 (trend day), S22 (the Judas run after 09:30) and S21 (the opening gap's -2 projection); ES and NQ
-divergence (R1.6); structure-based stop trails (R12.3); entries at a wick's midpoint (R9.8); the evening session.
+divergence (R1.6); entries at a wick's midpoint (R9.8); the evening session. Structure-based stop trails (R12.3)
+are built in v0.5, below.
 
 ## The nine setups added in v0.3 (2026-12-05)
 
@@ -145,6 +146,55 @@ of TESTING.md section 9 (S23 as built set aside; v0.4 logs L04 side, L04 bias an
 python -m model2026 run --mode strict --model v0.4 --period late  --out runs/model2026/strict_v04_2019_22
 python runs/model2026/regress.py                                   # the stored v0.1 / v0.2 runs still reproduce
 python runs/model2026/pooled_cuts.py study_v03_2019_22 study_v03_2010_13
+```
+
+## The management layer added in v0.5 (2026-12-05)
+
+Written before any of it was run on market data. Through v0.4 the engine did nothing between the fill and the
+first target: the stop stayed where it was set, half came off at the first target, and only then did the stop move,
+to the entry. v0.5 adds what he does after the entry, from three [H] rules: bank something after a fast run or when
+a session high or low is cleared (R11.8), move the stop on closes one step at a time (R10.18), and trail on
+structure (R12.3, R12.5). `Config.manage` switches the layer on. With it off the engine is v0.4 to the trade.
+
+Everything is decided at the close of a 1-minute candle, starting with the candle after the fill, and takes effect
+on the next candle. A stop is never moved back: "never never never want to pull the stop back" (R12.2).
+
+| Rule | His words | What the engine does | Ours |
+|---|---|---|---|
+| Early partial (R11.8, R12.27) | "three quarters of the gap delivered in a few minutes ... something should have been banked because it can always have a retracement"; "you would want to take something off here because we have done a run on Asian session high" (140); "I just don't want to take a partial below halfway" (041); "Halfway is always always a really good general rule of thumb. Take a partial" (075) | Once a trade, before the first target has traded: a candle closes at or past halfway from the entry to the first target, and either that candle is one of the first five after the fill, or a marked pool beyond the entry on the trade's side has traded since the fill. A third of the position is closed at that close, one tick given up | "a few minutes" = five candles (`fast_run_bars`); a third (`early_partial_frac`: "one of three at each of three levels", 088; three micros is the student's most, R14.3); "session high or low" = any pool the engine marks (the prior day's, the overnight, the pre-market and the first hour's high and low, overnight equal highs and lows) |
+| After a partial, move the stop (R12.2, R12.21) | "Roll it. Don't give it any more room to come back" (142); "Put your stop in a position where it covers costs" (043); "Don't just go to break even" (001) | After the early partial, and after the first-target partial, the stop goes to cost if that is tighter. Through v0.4 it went to the entry price, after the first target only | cost = the entry plus the Schwab micro round trip in points with NQ at 25,000 (2.62 points, 0.0105% of price), scaled to the price of the day and rounded up to a tick. No new number: it comes from `comm_side`, `fee_side_micro`, `usd_pt_micro` and `ref_px_now` |
+| The stop moved on a close, first step (R10.18) | "if we get a close above that on this candlestick, I'm going to bring the uh risk to positive now, so I'm I get something if I'm knocked out" (024); "to cost after a close over the short-term high" (040); "then to cover commission" (126) | The first 1-minute close through a short-term high (a low for a short) that lies beyond the entry: the stop goes to cost | short-term high = the engine's three-candle swing high: the latest one beyond the entry that no candle has closed through since it formed, looked for in the last 90 candles as the displacement test does |
+| Structure trail, every later step (R12.3, R12.5) | "each time a swing low is taken or an elongated candle breaks one, lower the stop"; "Never let a stop loss go stale"; "It doesn't mean strangle it" (142); the stop goes "above the high of the candle that began that leg" (129) | Each later close through another short-term high (low): the stop goes one tick beyond the low (high) that the leg which broke it started from, if that is tighter | the leg's start = the lowest low (highest high) from the candle after the swing to the candle that closed through it; the long side is the mirror of the short he gives (7d item 10) |
+
+How the layer is scored and where it stops:
+- One step for each close. The first step is to cost; every later one is to structure. A stop is moved only to a
+  price at least one tick away from that close on the losing side (a stop cannot rest through the market). If it
+  cannot be, that step waits for the next such close.
+- R is counted on the first stop distance, as before. The legs: a third at the early partial when there is one; at
+  the first target half of what is left when the setup has two targets (`partial_frac`, unchanged: half of the
+  whole when no early partial was taken) and all that is left when it has one; the rest at the last exit.
+- On whole micros (`usd_micro`): one micro comes off early when the position has two or three. With one micro
+  there is no partial (R12.5); it is "managed through the stop loss" (066).
+- A stop-out after the stop has been moved is logged `trail_stop` (`be_stop` once the first target has traded, as
+  before). It is at cost or better, so it is not counted as a stop-out of the idea (L16e) or as a failed array
+  (R13.14). A stop-out at the first stop is `stop`, as before.
+- An S9 add takes no partial (one micro, R12.5). Its stop steps by the same two rules from its own entry, and it
+  still leaves when the position leaves.
+- The fills stay unkind: inside one bar the stop is taken before a target, and every stop and market exit gives up
+  a tick. A closer stop is therefore hit more often here than on a tape.
+- New columns in `trades.csv`: `m_early` (an early partial was taken), `m_early_px`, `m_early_t`, `m_steps` (stop
+  steps taken), `m_stop` (where the stop was at the exit).
+
+Still not built from L12: the clock's effect on the trail (R12.6, R12.7, both [M]); the three-candle trail at the
+end of a run (R12.11); one off on a wrong-way close (R12.13), a stall near the target (R12.24), a partial at every
+new extreme near the target (R12.23), the "cookie" (R12.31) and the tiered cuts (R12.26), which he judges by eye;
+three arrays giving way while in a trade (R12.18); covering costs when the first pool is only touched (R12.21's
+trigger; its place for the stop is used above). His own stop handling beyond this is withheld (R12.10).
+
+```
+python -m model2026 run --mode strict --model v0.5 --period late  --out runs/model2026/strict_v05_2019_22
+python runs/model2026/regress.py        # with the layer off, all twenty stored runs of v0.1 to v0.4b still reproduce
+python runs/model2026/layer_effect.py strict_v04_2019_22 strict_v05_2019_22   # the layer's own effect, day by day
 ```
 
 ## Run it
