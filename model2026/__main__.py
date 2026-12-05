@@ -102,7 +102,7 @@ def main(argv=None):
     r.add_argument("--out", required=True)
     r.add_argument("--note", default="")
     r.add_argument("--label", default="")
-    r.add_argument("--model", choices=("v0.1", "v0.2", "v0.2b"), default="v0.1")
+    r.add_argument("--model", choices=("v0.1", "v0.2", "v0.2b", "v0.3", "v0.3s"), default="v0.1")
     r.add_argument("--set", action="append", default=[], metavar="FIELD=VALUE",
                    help="override a Config field, e.g. --set s5_entry=close --set setups=('S1','S11')")
     a = ap.parse_args(argv)
