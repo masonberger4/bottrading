@@ -1,4 +1,4 @@
-# 2026 lecture model outline: progress and handoff (updated 2026-12-05 06:55 UTC)
+# 2026 lecture model outline: progress and handoff (updated 2026-12-05 07:07 UTC, B11 done)
 
 Asked by Mase 2026-12-04 19:27 and 19:28 UTC (thread "Outline an ICT model from the 2026 lectures",
 cmsg_01FAHERC1Lsrg2bYtrKuRHmPKDm2CUjt7mQ5Yuk7PWG2Ww). Read `README.md` in this folder first: scope, sources,
@@ -7,9 +7,9 @@ extract format, layer tags, batch table.
 ## Steps
 1. Find transcripts and frames: DONE (144 transcripts in the repo; frames for 001-143 on the laptop; 144 has none).
 2. Set up the review: DONE (README, `scripts/ict2026_tx.py`, `sheet.py`, extract format).
-3. Review every video, one extract each: 88 of 144 done (B01 = 143-139, B02 = 138-129, B03 = 128-121, B04 = 120-115, B05 = 114-107,
-   B06 = 106-099, B07 = 098-089, B08 = 088-074 and B09 = 073-056; B07, B08 and B09 were read in the cloud on 2026-12-05). NEXT:
-   B10 = 055-041 and B11 = 040-026, which can run in parallel from their tars. Batch table in README. Batches ran ONE AT A
+3. Review every video, one extract each: 103 of 144 done (B01 = 143-139, B02 = 138-129, B03 = 128-121, B04 = 120-115, B05 = 114-107,
+   B06 = 106-099, B07 = 098-089, B08 = 088-074, B09 = 073-056 and B11 = 040-026; B07 to B09 and B11 were read in the cloud on
+   2026-12-05). B10 = 055-041 runs in its own thread (add its 15 when it merges: 118). NEXT: B12 = 025-017 (frames not copied yet). Batch table in README. Batches ran ONE AT A
    TIME, each in a fresh thread (coordinator's ruling 19:41 UTC: no parallel threads; Mase's usage and one-laptop-writer rules). From
    B07 the project memory index says frames are being copied per batch to `/mnt/project-files/mentorship/model_2026/frames/` so that
    batches can run in the cloud two or three at once (Mase 2026-12-05 04:45 UTC; thread "Draft upcoming lecture batches from
@@ -204,6 +204,16 @@ from Mon 20 Jul: 09:30 open 29,045.00 ('RTH ORG High'), Fri 17 Jul settlement 28
 10:55), the 'Wednesday 12pm ET 60min BISI' from 15 Jul (~29,225 to ~29,330, low 29,224.50), old high 29,109.25, equal
 highs at 29,537.75 called "sus" in 060, 'Buyside Liquidity' 30,077.75 (Wed 15 Jul high), daily equal lows 28,512.00
 (met Fri 17 Jul); open calls: full gap closure to ~28,738.50 then the equal highs above (056).
+`extracts/BATCH_B11.md` (Mon 10 Aug to Tue 25 Aug 2026: CPI/PPI week, 17-22 Aug, Jackson Hole week): ten items (the 07:00 to
+09:00 rule stated as a rule with its caveats, grading that range and anchoring arrays to its octants, the -0.5/-1 projection,
+the Monday New Week Opening Gap framework and 08:30 expansion, Obsidian, the gap life cycle and its four grades, management
+incl. the buy-stop partial, clocks, daily early warnings, part 1's release-week items), five conflicts, the tally, and the
+trades (E-mini shorts with no paper label in 033, 032, 030, 027, 026; 040 paper; 029 and 028 none). Standing warnings: his
+dollar totals differ from the fills again (027, 026); 031 reviews 033's trade; 029's short is a market-replay demo, not a trade.
+Notes for B12 (025-017): starts Wed 26 Aug 2026 or later (Jackson Hole week; check date tags). Levels carried in from Tue 25 Aug:
+'NWOG' ~29,373 to ~29,394, 'Sellside Liquidity' 29,304.00 (027 target, not reached by 09:01), 026's low ~29,21x at ~10:24, daily
+BISI midpoint 29,211.25 and '0.75 (29,051.50)' (028), the 6 August low 29,241.25 (taken Fri 21 Aug); open calls: the daily
+volume imbalance at the BISI's low and a run below it (028 C2), a late-August seasonal pull lower (028).
 
 ## Open decisions
 - None.
