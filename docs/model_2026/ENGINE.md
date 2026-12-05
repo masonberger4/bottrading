@@ -138,7 +138,14 @@ order at the same gap the older setup is the one filled and named.
 
 Regression: `runs/model2026/regress.py` re-runs all ten stored runs of v0.1, v0.2 and v0.2b with the changed engine.
 Every trade, price, exit and gate matches. `model_config("v0.3")` is v0.2's gates with all fourteen setups;
-`model_config("v0.3s")` enforces every gate.
+`model_config("v0.3s")` enforces every gate. `model_config("v0.4")` and `"v0.4b"` are the versions chosen by the rule
+of TESTING.md section 9 (S23 as built set aside; v0.4 logs L04 side, L04 bias and L03 calendar only).
+
+```
+python -m model2026 run --mode strict --model v0.4 --period late  --out runs/model2026/strict_v04_2019_22
+python runs/model2026/regress.py                                   # the stored v0.1 / v0.2 runs still reproduce
+python runs/model2026/pooled_cuts.py study_v03_2019_22 study_v03_2010_13
+```
 
 ## Run it
 

@@ -309,3 +309,53 @@ t of 2 or more the wrong way (L04 side is at 1.95).
 
 S23 is set aside as built, not as taught: 40 of its 60 trades were stopped on the bar they filled, behind a stop of
 half a point to 11.5 points. A stop where he put his, well above the array, is a different rule and would need unseen data.
+
+## 11. v0.4 strict on both periods, and what the losing trades share
+
+In-sample: v0.4's rules were chosen on these years.
+
+| Run | Years | Trades | Winners | R before costs (t) | R, E-mini (t) | R, micro | R, micro at NQ 25,000 (t) |
+|---|---|---|---|---|---|---|---|
+| Strict v0.4 | 2019-22 | 137 | 24% | +0.00 (0.0) | -0.05 (-0.3) | -0.38 | -0.17 (-0.9) |
+| Strict v0.4b (every gate) | 2019-22 | 88 | 20% | -0.23 (-1.2) | -0.28 (-1.5) | -0.59 | -0.39 (-2.0) |
+| Strict v0.4 | 2010-13 | 201 | 23% | -0.03 (-0.2) | -0.30 (-1.6) | -1.98 | -0.24 (-1.3) |
+| Strict v0.4b (every gate) | 2010-13 | 128 | 20% | -0.16 (-1.0) | -0.42 (-2.5) | -2.01 | -0.36 (-2.2) |
+
+In dollars at $1,000 risked a trade, strict v0.4: 2019-22 -$7,300 after E-mini costs (worst drawdown $33,400) and
+-$52,700 after micro costs (drawdown $71,200); 2010-13 -$60,400 after E-mini costs (drawdown $65,400).
+
+By rule 5 of section 9 the answer is: the fuller model shows no edge. With all fourteen setups it is at zero before
+costs under the chosen gates, below zero with every gate enforced, and below zero after Schwab costs in both
+periods on either contract. It does not earn a look at unseen data. Strict v0.4's five best trades add up to +40 R
+in 2019-22 and +45 R in 2010-13 against totals of 0 and -6 R.
+
+What the losing trades share, in both periods and in both the study and the strict runs:
+- They are stop-outs that come at once. About half of all stop-outs are within two minutes of the fill and a fifth
+  to a quarter are on the fill bar. The stop behind candle one is a few points, inside the noise of the minute.
+- They were often right first. 26% to 32% of stop-outs had been ahead by the size of the stop or more, and 9% to
+  15% by twice it, before coming back. The first target is a median four stops away, and the engine moves nothing
+  until that target trades. His own management does: a partial after a fast run (R11.8), the stop moved on closes
+  one step at a time (R10.18), trailing on structure (R12.3). That layer, L12 beyond the first stop, is the part of
+  the model the series withholds (section 7b of the outline) and the engine has not built.
+- Winners are rare and large: 17% to 25% of trades, about +3 R to +3.5 R each. The result rests on a few trades.
+- The calendar marks the worse days (section 10). The setup, the clock, the side and the level gates do not
+  separate losers from winners in both periods.
+- Costs: on an E-mini 0.05 R a trade in 2019-22; on micros 0.4 R. In 2010-13 a micro round trip cost more than the stop.
+
+Leads, not results (each found after the fact on these years, each needs unseen data):
+- S11 against the daily bias: +0.13 R (132 trades) and -0.20 R (114) in the study runs against -0.34 R (103) and
+  -0.87 R (80) with it. The same lead as section 6, on mostly the same trades.
+- S6, the first hour's range: +0.01 R (37) and +0.56 R (43). Its five best trades carry it.
+- A management layer in his words (the second bullet above). It would be built and written down first, then run
+  whole, as a v0.5.
+
+Scored runs in this thread: 10 (ledger rows 11 to 20), which join the shared count.
+
+## 12. Where this leaves the model
+
+1. All fourteen of his [H] setups are built and tested whole on both choose periods.
+2. No version makes money after costs in either period. The best, strict v0.4, is at zero before costs.
+3. His calendar and regime layers still do real work as filters. His entries, as we read them onto 1-minute bars,
+   do not reach their targets more often than chance at that distance.
+4. What is left untested is what he does after the entry. That is where the losing trades point.
+5. Nothing here opens 2014-18 or 2023 on, and nothing here asks to.
