@@ -9,7 +9,7 @@ extract format, layer tags, batch table.
 2. Set up the review: DONE (README, `scripts/ict2026_tx.py`, `sheet.py`, extract format).
 3. Review every video, one extract each: 118 of 144 done (B01 = 143-139, B02 = 138-129, B03 = 128-121, B04 = 120-115, B05 = 114-107,
    B06 = 106-099, B07 = 098-089, B08 = 088-074, B09 = 073-056, B10 = 055-041 and B11 = 040-026; B07 to B11 were read in the cloud on
-   2026-12-05). NEXT: B12 = 025-017 (frames not copied yet). Batch table in README. Batches ran ONE AT A
+   2026-12-05). NEXT: B12 = 025-017 and B13 = 016-001 (frames_B12.tar and frames_B13.tar copied 2026-12-05 06:58 UTC; they can run in the cloud in parallel). Batch table in README. Batches ran ONE AT A
    TIME, each in a fresh thread (coordinator's ruling 19:41 UTC: no parallel threads; Mase's usage and one-laptop-writer rules). From
    B07 the project memory index says frames are being copied per batch to `/mnt/project-files/mentorship/model_2026/frames/` so that
    batches can run in the cloud two or three at once (Mase 2026-12-05 04:45 UTC; thread "Draft upcoming lecture batches from
