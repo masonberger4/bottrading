@@ -332,8 +332,8 @@ in 2019-22 and +45 R in 2010-13 against totals of 0 and -6 R.
 What the losing trades share, in both periods and in both the study and the strict runs:
 - They are stop-outs that come at once. About half of all stop-outs are within two minutes of the fill and a fifth
   to a quarter are on the fill bar. The stop behind candle one is a few points, inside the noise of the minute.
-- They were often right first. 26% to 32% of stop-outs had been ahead by the size of the stop or more, and 9% to
-  15% by twice it, before coming back. The first target is a median four stops away, and the engine moves nothing
+- They were often right first. 22% to 30% of stop-outs had been ahead by the size of the stop or more, and 9% to
+  15% by twice it, before coming back (counted on the bars before the one that stopped them). The first target is a median four stops away, and the engine moves nothing
   until that target trades. His own management does: a partial after a fast run (R11.8), the stop moved on closes
   one step at a time (R10.18), trailing on structure (R12.3). That layer, L12 beyond the first stop, is the part of
   the model the series withholds (section 7b of the outline) and the engine has not built.
