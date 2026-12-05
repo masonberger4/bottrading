@@ -1,8 +1,9 @@
 """L03 calendar: the tags each trading day carries, and the three calendar gates (L03, L13 calendar, L16a).
 
 Sources: data/mentorship/macro_risk_dates.csv (official pages, 2016 on: payrolls, CPI, FOMC, PPI 2016-18, 10:00
-releases, roll weeks), the PPI list of mentorship/calendar.py for 2019 on, and US holidays by rule.
-The engine refuses dates before 2016 because CPI, PPI and payroll dates are not in the repo for them.
+releases, roll weeks), the PPI list of mentorship/calendar.py for 2019 on, US holidays by rule, and for the early
+choose years data/mentorship/macro_risk_dates_2010_13.csv (built by runs/model2026/build_cal_2010_13.py from ALFRED
+release dates and the Fed's FOMC history pages). The engine refuses 2014-15 and anything before 2010: no calendar.
 """
 from __future__ import annotations
 
@@ -12,7 +13,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CSV = ROOT / "data" / "mentorship" / "macro_risk_dates.csv"
-FIRST_YEAR = 2016
+CSV_EARLY = ROOT / "data" / "mentorship" / "macro_risk_dates_2010_13.csv"
+FIRST_YEAR = 2010
+NO_CALENDAR = (2014, 2015)             # sealed years: no release dates in the repo, and none are needed
 
 
 def easter(y: int) -> dt.date:
@@ -67,11 +70,12 @@ def _next_weekday(d: dt.date) -> dt.date:
 class Calendar:
     def __init__(self, years=range(FIRST_YEAR, 2028)):
         self.ev: dict[str, set] = {k: set() for k in ("cpi", "ppi", "nfp", "fomc", "news10", "roll_week")}
-        with open(CSV, newline="") as f:
-            rows = [r for r in csv.reader(x for x in f if not x.startswith("#"))]
-        hdr = rows[0]
-        for r in rows[1:]:
-            row = dict(zip(hdr, r))
+        recs = []
+        for path in (CSV_EARLY, CSV):
+            with open(path, newline="") as f:
+                rows = [r for r in csv.reader(x for x in f if not x.startswith("#"))]
+            recs += [dict(zip(rows[0], r)) for r in rows[1:]]
+        for row in recs:
             d = dt.date.fromisoformat(row["date"])
             tag = row["tag"]
             if tag in ("cpi", "ppi", "nfp", "fomc", "roll_week"):
@@ -101,8 +105,8 @@ class Calendar:
             self.nfp_week |= {mon + dt.timedelta(k) for k in range(5)}
 
     def tags(self, d: dt.date) -> frozenset:
-        if d.year < FIRST_YEAR:
-            raise ValueError(f"no release calendar before {FIRST_YEAR}: {d}")
+        if d.year < FIRST_YEAR or d.year in NO_CALENDAR:
+            raise ValueError(f"no release calendar for {d.year}: {d}")
         t = {k for k, s in self.ev.items() if d in s}
         if d in self.fomc_eve:
             t.add("fomc_eve")

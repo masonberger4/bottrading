@@ -239,11 +239,16 @@ class Engine:
                     if sig.kind == "limit":
                         hit = (l[i] <= sig.px - thr) if side > 0 else (h[i] >= sig.px + thr)
                         px = (min(sig.px, o[i]) if side > 0 else max(sig.px, o[i])) if hit else None
+                    elif sig.kind == "market":                          # sent at the last close: fills at this open
+                        hit, px = True, o[i] + side * slip
                     else:
                         hit = (h[i] >= sig.px) if side > 0 else (l[i] <= sig.px)
                         px = ((max(sig.px, o[i]) if side > 0 else min(sig.px, o[i])) + side * slip) if hit else None
                     if not hit:
                         continue
+                    if (px <= sig.stop) if side > 0 else (px >= sig.stop):
+                        orders.remove(od)                               # the bar opened beyond the stop: the setup is
+                        continue                                        # gone before it could fill, so no trade
                     ok3, why = calmod.gate_l03(ctx.tags, ti, cfg)       # the fill minute must be allowed too
                     if not ok3:
                         od.gates["L03_calendar"] = (False, why)

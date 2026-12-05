@@ -16,7 +16,7 @@ from pathlib import Path
 import pandas as pd
 
 from . import report
-from .config import Config, study_config
+from .config import Config, model_config
 from .data import ROOT, Bars, load_frame
 from .engine import Engine
 
@@ -45,10 +45,11 @@ def write_run(res, out: Path, label: str, period: str, note: str = "") -> dict:
         md += ["", "## By setup (R after Schwab micro costs)", "", report.md_table(report.by(res.trades, "setup"), FMT),
                "", "## By exit", "", report.md_table(report.by(res.trades, "reason"), FMT),
                "", "## By year", "", report.md_table(report.by(res.trades, "year"), FMT)]
-        ls = report.loss_study(res.trades)
-        ls.to_csv(out / "loss_study.csv", index=False)
+        report.loss_study(res.trades).to_csv(out / "loss_study.csv", index=False)       # after micro costs
+        ls = report.loss_study(res.trades, "R_gross")                                  # before costs: what price did
+        ls.to_csv(out / "loss_study_gross.csv", index=False)
         if len(ls):
-            md += ["", "## Loss study: cuts whose trades did worst against the rest (day-clustered t, worst first)", "",
+            md += ["", "## Loss study on R before costs: cuts whose trades did worst against the rest (day-clustered t, worst first)", "",
                    f"{len(ls)} cuts were tried, so a few |t| above 2 are expected by chance alone.", "",
                    report.md_table(ls.head(25), FMT), "", "## Cuts that did best", "",
                    report.md_table(ls.tail(10).iloc[::-1], FMT)]
@@ -73,6 +74,23 @@ def write_run(res, out: Path, label: str, period: str, note: str = "") -> dict:
     return s
 
 
+def parse_sets(pairs) -> dict:
+    """FIELD=VALUE pairs into Config overrides. Values are Python literals; a bare word is a string."""
+    import ast
+    out = {}
+    for p in pairs:
+        k, v = p.split("=", 1)
+        if k not in Config.__dataclass_fields__:
+            raise SystemExit(f"unknown Config field {k!r}")
+        try:
+            out[k] = ast.literal_eval(v)
+        except (ValueError, SyntaxError):
+            out[k] = v
+        if k == "soft":
+            out[k] = frozenset(out[k])
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="model2026")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -83,13 +101,18 @@ def main(argv=None):
     r.add_argument("--end")
     r.add_argument("--out", required=True)
     r.add_argument("--note", default="")
+    r.add_argument("--label", default="")
+    r.add_argument("--model", choices=("v0.1", "v0.2", "v0.2b"), default="v0.1")
+    r.add_argument("--set", action="append", default=[], metavar="FIELD=VALUE",
+                   help="override a Config field, e.g. --set s5_entry=close --set setups=('S1','S11')")
     a = ap.parse_args(argv)
-    cfg = study_config() if a.mode == "study" else Config()
+    cfg = model_config(a.model, study=a.mode == "study")
+    cfg = cfg.with_(**parse_sets(a.set))
     bars = Bars(load_frame(cfg.symbol, a.period))
     eng = Engine(bars, cfg)
     res = eng.run(dt.date.fromisoformat(a.start) if a.start else None, dt.date.fromisoformat(a.end) if a.end else None)
     period = f"{a.start or res.days['date'].min()} to {a.end or res.days['date'].max()}"
-    s = write_run(res, Path(a.out), a.mode, period, a.note)
+    s = write_run(res, Path(a.out), a.label or f"{a.mode} {a.model}", period, a.note)
     print(json.dumps(s, indent=1, default=str))
 
 
