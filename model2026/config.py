@@ -197,6 +197,7 @@ def study_config(base: Config | None = None) -> Config:
 # for a close so nothing inside a 1-minute bar is guessed. No number is re-tuned.
 V02_SOFT = frozenset({"L04_side", "L03_calendar", "L01_january"})
 V02B_SOFT = frozenset({"L04_side"})        # sensitivity: his stated calendar and January rules stay enforced
+V04_SOFT = frozenset({"L04_side", "L04_bias", "L03_calendar"})   # wrong way in both periods on the v0.3 study runs
 
 
 def model_config(model: str = "v0.1", study: bool = False) -> Config:
@@ -208,6 +209,11 @@ def model_config(model: str = "v0.1", study: bool = False) -> Config:
     elif model in ("v0.3", "v0.3s"):
         # v0.3 = v0.2's gates with all fourteen setups; v0.3s = the same setups with EVERY gate enforced (MODEL.md as stacked)
         cfg = Config(s5_entry="close", setups=ALL_SETUPS, soft=V02_SOFT if model == "v0.3" else frozenset())
+    elif model in ("v0.4", "v0.4b"):
+        # chosen by the rule of TESTING.md section 9 from the v0.3 study runs of both periods: S23 as built is set
+        # aside; v0.4 logs L04 side, L04 bias and L03 calendar only; v0.4b enforces every gate.
+        cfg = Config(s5_entry="close", setups=tuple(x for x in ALL_SETUPS if x != "S23"),
+                     soft=V04_SOFT if model == "v0.4" else frozenset())
     else:
         raise ValueError(f"unknown model {model!r}")
     return cfg.with_(soft=STUDY_SOFT) if study else cfg

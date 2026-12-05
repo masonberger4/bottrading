@@ -249,3 +249,63 @@ gate he states whose pooled t the wrong way is under 2.
 
 Runs on 2010-13, same code and numbers: study v0.3, strict v0.3, strict v0.3s. Then strict v0.4 and v0.4b on both
 periods.
+
+## 10. 2010-13 with all fourteen setups, and v0.4 by the rule of section 9
+
+| Run | Years | Trades | Winners | R before costs (t) | R, E-mini (t) | R, micro at NQ 25,000 (t) |
+|---|---|---|---|---|---|---|
+| Study v0.3 | 2010-13 | 1,243 | 18% | -0.32 (-4.6) | -0.59 (-8.3) | -0.53 (-7.4) |
+| Strict v0.3 | 2010-13 | 183 | 21% | -0.07 (-0.4) | -0.35 (-1.8) | -0.28 (-1.5) |
+| Strict v0.3s | 2010-13 | 130 | 20% | -0.18 (-1.2) | -0.45 (-2.7) | -0.39 (-2.4) |
+
+By setup, study run, R before costs (trades), 2019-22 then 2010-13:
+
+| Setup | 2019-22 | 2010-13 | Setup | 2019-22 | 2010-13 |
+|---|---|---|---|---|---|
+| S1 | +0.04 (161) | -0.52 (136) | S12 lunch macro | -0.02 (93) | +0.05 (78) |
+| S4 | -0.07 (74) | -0.06 (91) | S6 first hour's range | +0.01 (37) | +0.56 (43) |
+| S5 | -0.40 (318) | -0.34 (227) | S21 daily array | -0.07 (46) | -0.61 (66) |
+| S11 | -0.08 (235) | -0.47 (198) | S18 last hour | -0.18 (35) | -0.34 (39) |
+| S20 | -0.53 (171) | -0.32 (134) | S23 macro trap | -1.05 (23) | -0.86 (37) |
+| S9 adds | +0.07 (123) | -0.23 (163) | S19 release morning | -0.31 (14) | -0.23 (15) |
+| S15 old high | -0.10 (5) | -0.01 (9) | S22 Monday week gap | +2.61 (6) | -1.31 (7) |
+
+Only S6 is above zero in both periods (+0.01 and +0.56 on 80 trades; pooled t +2.4 against the rest, one of 74
+cuts checked across both periods, so it is a lead and not a result). S12 is at zero in both. Every other setup is
+below zero in at least one period.
+
+The frozen cuts of 9b on 2010-13 (`runs/model2026/pooled_cuts_v03.csv`; pooled t with each period's mean removed):
+
+| Cut | 2019-22: in the cut / the rest | 2010-13: in the cut / the rest | Same sign | Pooled t | Rule 1 |
+|---|---|---|---|---|---|
+| Setup S23 | -1.05 / -0.17 | -0.86 / -0.30 | yes | -2.1 | set aside |
+| Setup S20 | -0.53 / -0.14 | -0.32 / -0.32 | no difference | -1.9 | stays |
+| Entered 09:30 to 09:59 | -0.31 / -0.02 | -0.35 / -0.29 | yes | -1.8 | stays |
+| Setup S5 | -0.40 / -0.12 | -0.34 / -0.31 | yes | -1.7 | stays |
+| Bank holiday | -0.60 / -0.17 | -0.53 / -0.31 | yes | -2.2 | already out (L03) |
+| Thursday | -0.42 / -0.13 | -0.16 / -0.36 | no | -0.5 | not his rule |
+| Shorts | -0.01 / -0.34 | -0.36 / -0.28 | no | +1.5 | not his rule |
+| Second or later trade of the day | -0.06 / -0.30 | -0.04 / -0.61 | yes | +4.6 | see below |
+
+The calendar layers hold again on the wider model: Holy Week (pooled t -2.9), the eve of a big release (-2.3) and
+his poor-calendar days as a set, L16a (-2.1). The second-or-later cut is the adds: an add exists only once the
+first entry is working, so it starts from a better place. Among first entries the order in the day shows nothing
+(first -0.19, later -0.25 in 2019-22; -0.40 and -0.24 in 2010-13).
+
+Gates, rule 2 (failing trades against the rest, 2019-22 then 2010-13):
+- L04 side: +0.30 and +0.14 better, the wrong way in both (pooled t +1.95). Logged only.
+- L04 bias: +0.13 and +0.02, the wrong way in both. Logged only.
+- L03 calendar: +0.02 and +0.14, the wrong way in both. Logged only.
+- L01 January: better in 2019-22, slightly worse in 2010-13. No longer the wrong way in both, so it is enforced again.
+- L16d (the pyramid rule): the table of 9a compared adds past the equilibrium with every other trade, which is the
+  wrong yardstick for a gate that scores only adds. Among adds: 0.00 against +0.10 in 2019-22 (the right way) and
+  +0.11 against -0.37 in 2010-13 (the wrong way). Not the wrong way in both, so it stays enforced. This corrects the
+  line in 9b.
+- L13 calendar, L13 done, L01 regime, L16a, L16b, L16e, L06: not the wrong way in both. Enforced.
+
+v0.4 (`model_config("v0.4")`): S23 as built set aside; L04 side, L04 bias and L03 calendar logged only; every other
+gate enforced; no number changed. v0.4b: S23 set aside and every gate enforced, because no stated gate has a pooled
+t of 2 or more the wrong way (L04 side is at 1.95).
+
+S23 is set aside as built, not as taught: 40 of its 60 trades were stopped on the bar they filled, behind a stop of
+half a point to 11.5 points. A stop where he put his, well above the array, is a different rule and would need unseen data.
