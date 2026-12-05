@@ -1,0 +1,148 @@
+"""Every switch and number of the engine, in one place.
+
+Tags in the comments: [ICT Rx.y] = stated in the 2026 lectures (rule id in docs/model_2026/OUTLINE.md);
+[OURS] = our interpretation of a term he judges by eye or never gives (MODEL.md, "If this is ever built").
+Fractions "of price" are of the TRADED price (bar price minus the back-adjustment), so one setting scales
+across years: 0.0004 of 25,000 is his "10 handles".
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from dataclasses import asdict, dataclass, field, replace
+
+# Gates in the order MODEL.md stacks them. A trade needs every ENFORCED gate to pass. A gate listed in
+# `Config.soft` is still scored and logged on every trade but does not block it (used by the loss study).
+GATES = (
+    "L01_regime",    # high resistance: the last daily candles share each other's range        [ICT R1.4]
+    "L01_january",   # January is not traded with real money                                    [ICT R1.1]
+    "L03_calendar",  # release, FOMC and holiday no-trade windows                               [ICT R3.3, R3.5, R3.6, R3.11, R3.23]
+    "L13_calendar",  # rollover week and the days after Palm Sunday                             [ICT R13.4]
+    "L04_bias",      # a daily bias with a draw exists                                          [ICT R4.3]
+    "L04_side",      # the trade is on the bias side                                            [ICT R4.8]
+    "L06_level",     # the entry is at a level marked before the session, not "no man's land"   [ICT R8.3]
+    "L08_array",     # the gap came from displacement through a short-term high or low          [ICT R8.1]
+    "L10_stop",      # the structural stop is neither too small nor too wide                    [ICT R10.5, R10.11]
+    "L11_target",    # a pool or inefficiency is left in range                                  [ICT R11.1]
+    "L13_done",      # done after the day's target, or after the third failed array             [ICT R13.14, R13.22]
+    "L14_size",      # at least one micro fits the risk budget                                  [ICT R14.1, R14.4]
+    "L16a_calendar", # loss filter (a): his poor-calendar days as a hard filter (student scope)
+    "L16b_level",    # loss filter (b): entry at a projection, daily array, gap grade, week gap or range extreme
+    "L16e_after_stop",  # loss filter (e): after a stop-out stand aside, or take the other side once
+)
+# L05 (clock), L07 (setup), L09 (entry) are the detectors themselves, not gates. L12 is management.
+# L16c is L13_done. L16d (adds) waits for S9. L16f is the `stop_mode` switch below.
+
+
+@dataclass(frozen=True)
+class Config:
+    # ---- L00 scope ----
+    symbol: str = "NQ"                 # [ICT R0.1]
+    tick: float = 0.25
+    flat_time: int = 15 * 60 + 55      # [ICT R0.6] intraday only; [OURS] the minute everything is closed
+    setups: tuple = ("S1", "S4", "S5", "S11", "S20")
+    soft: frozenset = frozenset()      # gates that are logged but not enforced
+
+    # ---- costs: Schwab (decisions.md items 45, 46) ----
+    comm_side: float = 2.25            # per contract per side, mini or micro
+    fee_side_micro: float = 0.37       # exchange + NFA per side (the audit's figure, unconfirmed)
+    fee_side_mini: float = 1.40
+    slip_ticks: int = 1                # [OURS] market and stop orders give up one tick
+    limit_through_ticks: int = 1       # [OURS] a limit fills only when price trades one tick THROUGH it
+    usd_pt_micro: float = 2.0
+    usd_pt_mini: float = 20.0
+    ref_px_now: float = 25_000.0       # [OURS] NQ's level in the 2026 lectures (24,800 to 30,100), low end. The flat
+                                       #   $ fee is a bigger share of a trade when the index is lower, so R_micro_now
+                                       #   restates the micro cost for the same percentage stop at this price.
+
+    # ---- L01 long-horizon context ----
+    hr_days: int = 3                   # [OURS] high resistance = the last 3 daily ranges overlap ...
+    hr_overlap: float = 0.60           # [OURS] ... by 60% or more (shared range / combined range)
+    skip_january: bool = True          # [ICT R1.1]
+
+    # ---- L03 calendar ----
+    fomc_mode: str = "out"             # [ICT R3.6, C14] "out" = student rule (decision day and the day before);
+                                       #   "first_hour" = his own (entries 09:30-10:30 on the day, day before out)
+    print_wait_until: int = 9 * 60 + 30  # [ICT R3.5; C4 open] on CPI, PPI, payroll days no entry before 09:30
+    news10_block: tuple = (-5, 1)      # [OURS for R3.11] no new entry from 09:55 to 10:01 on a 10:00 release day
+
+    # ---- L04 daily bias ----
+    bias_max_age: int = 10             # [OURS] a bias older than 10 sessions is stale: "both sides can be argued"
+    daily_lookback: int = 60           # [ICT R6.1] 20 / 40 / 60 day look-back
+    draw_min_frac: float = 0.002       # [OURS] a draw must be at least 0.2% of price away
+
+    # ---- L06 levels ----
+    level_tol_frac: float = 0.0002     # [OURS] "on a level" = within 0.02% of price (5 points at 25,000)
+    org_keep_days: int = 5             # [ICT R2.2] opening gaps kept at least five trading days
+    eq_tol_frac: float = 0.00012       # [OURS] relative equal highs or lows: within 0.012% of price (3 pts at 25,000)
+
+    # ---- L08 array qualification ----
+    disp_k: float = 2.0                # [OURS] displacement: the gap's middle candle is >= 2x the median 1-minute
+    disp_window: int = 30              #        range of the 30 minutes before it
+    gap_min_frac: float = 0.00008      # [OURS] ignore gaps under 0.008% of price (2 points at 25,000)
+
+    # ---- L09 entry ----
+    entry_depth: float = 0.25          # [ICT R9.1, C1] in the near half of the gap; [OURS] a quarter of the way in
+    order_ttl: int = 20                # [OURS] an unfilled order is cancelled after 20 minutes
+    far_half_cancel: bool = True       # [ICT R8.6] a body closing in the far half cancels the order
+
+    # ---- L10 stop ----
+    stop_mode: str = "candle_one"      # [ICT R10.1] one tick beyond candle one; "structure" = L16f (behind the swing)
+    stop_min_frac: float = 0.0002      # [OURS for R10.5] under 0.02% of price the stop is widened to this
+    stop_max_frac: float = 0.0020      # [OURS from R10.16: 48.5 points at about 25,000] wider than this: no trade
+
+    # ---- L11 targets ----
+    min_rr: float = 1.0                # [OURS] the first target must be at least 1x the stop distance away
+    partial_frac: float = 0.5          # [OURS; R11.11 gives a quarter to two thirds] share closed at the first target
+
+    # ---- L12 management ----
+    be_after_t1: bool = True           # [ICT R12.2 "after a partial, move the stop"; OURS: to the entry price]
+    max_candles_in_gap: int = 5        # [ICT R12.25 "no more than five"] 0 switches the time test off
+    done_after_target: bool = True     # [ICT R13.22 / L16c]
+    max_failed_arrays: int = 3         # [ICT R13.14] done for the morning after the third failed array
+
+    # ---- L14 risk and size ----
+    account_usd: float = 25_000.0      # [OURS] he gives no account size; used only to count micros
+    risk_frac: float = 0.005           # [ICT R14.1] a quarter to a half of one percent
+    max_micros: int = 3                # [ICT R14.3] one to three micros
+    min_micros_for_partial: int = 2    # [ICT R12.5] with one contract there is no partial
+
+    # ---- L16 loss filter ----
+    l16a_mondays: bool = True          # [ICT R2.13] Mondays out unless it is payroll week
+    after_stop_mode: str = "other_side_once"   # [ICT R12.30 / L16e] or "stand_aside"
+
+    # ---- setup numbers ----
+    s1_window: tuple = (7 * 60, 9 * 60 + 29)
+    s1_exit: int = 9 * 60 + 29         # [ICT R5.5] pre-market trades run to the bell; [OURS] flat at 09:29
+    s4_window: tuple = (9 * 60 + 31, 10 * 60)
+    s4_min_gap_frac: float = 0.0020    # [ICT C37: 15, 20-30 or 30-40 handles from the open to the midpoint, at about
+                                       #   29,000; OURS the middle figure: midpoint 30 handles away = a gap of 0.2%]
+    s5_window: tuple = (9 * 60 + 30, 10 * 60)
+    s5_ttl: int = 10                   # [OURS] the reversal must trigger within 10 minutes of the raid's extreme
+    s11_windows: tuple = ((9 * 60 + 30, 11 * 60 + 30), (13 * 60 + 30, 15 * 60 + 30))
+    s11_purge_lookback: int = 30       # [OURS] the gap "just before" the purge formed within 30 minutes of it
+    s20_window: tuple = (9 * 60, 10 * 60)
+    s20_stop_frac: float = 0.25        # [OURS; "Stop: not shown"] a quarter of the range beyond the projection
+
+    def with_(self, **kw) -> "Config":
+        return replace(self, **kw)
+
+    def enforced(self, gate: str) -> bool:
+        return gate not in self.soft
+
+    def key(self) -> str:
+        d = asdict(self)
+        d["soft"] = sorted(d["soft"])
+        return hashlib.sha1(json.dumps(d, sort_keys=True, default=str).encode()).hexdigest()[:10]
+
+
+# The loss-study configuration: the detectors and the structural gates stay on; every context gate is logged
+# only, so the trades each one WOULD have blocked are in the log beside the ones it lets through.
+STUDY_SOFT = frozenset({
+    "L01_regime", "L01_january", "L03_calendar", "L13_calendar", "L04_bias", "L04_side", "L06_level",
+    "L13_done", "L16a_calendar", "L16b_level", "L16e_after_stop",
+})
+
+
+def study_config(base: Config | None = None) -> Config:
+    return (base or Config()).with_(soft=STUDY_SOFT)
