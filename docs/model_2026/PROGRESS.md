@@ -1,4 +1,4 @@
-# 2026 lecture model outline: progress and handoff (updated 2026-12-04 22:49 UTC)
+# 2026 lecture model outline: progress and handoff (updated 2026-12-05 01:40 UTC)
 
 Asked by Mase 2026-12-04 19:27 and 19:28 UTC (thread "Outline an ICT model from the 2026 lectures",
 cmsg_01FAHERC1Lsrg2bYtrKuRHmPKDm2CUjt7mQ5Yuk7PWG2Ww). Read `README.md` in this folder first: scope, sources,
@@ -7,8 +7,8 @@ extract format, layer tags, batch table.
 ## Steps
 1. Find transcripts and frames: DONE (144 transcripts in the repo; frames for 001-143 on the laptop; 144 has none).
 2. Set up the review: DONE (README, `scripts/ict2026_tx.py`, `sheet.py`, extract format).
-3. Review every video, one extract each: 29 of 144 done (B01 = 143-139, B02 = 138-129, B03 = 128-121, B04 = 120-115). NEXT: batch
-   B05 = videos 114-107, oldest first (114, then 113 ... 107). Batch table in README. Batches run ONE AT A TIME, each in a fresh thread
+3. Review every video, one extract each: 37 of 144 done (B01 = 143-139, B02 = 138-129, B03 = 128-121, B04 = 120-115, B05 = 114-107). NEXT: batch
+   B06 = videos 106-099, oldest first (106, then 105 ... 099). Batch table in README. Batches run ONE AT A TIME, each in a fresh thread
    (coordinator's ruling 19:41 UTC: no parallel threads; Mase's usage and one-laptop-writer rules).
 4. Write `OUTLINE.md` from the extracts (collate by layer tag, then write; later videos replace earlier ones
    where he changes a rule, and both are cited).
@@ -58,6 +58,14 @@ extract format, layer tags, batch table.
    `[chart TBD]` marks, write one numbered question set per video from those marks, then fill each extract as its
    report arrives. Charts of markets the model does not trade (FX, metals, crude, bitcoin) were skipped and are
    marked `[chart shown, not read]`.
+   B05 LESSONS: the reader has no transcript and cannot match a spoken phrase to a frame, so every question must
+   say what to look for on the chart (which candle, box or line) inside a video time window, and should give the
+   levels from the previous report for the same trading day. Say "write ONE file only": a B05 reader still saved a
+   "what is missing" file on the side. 51 to 105 saved frames fit one reader (8 to 15 minutes); 113 (531 saved,
+   2:10 long) and 107 (117 saved) took two. A live candle's header values change until it closes, so take OHLC
+   from a later hover or from the review video (110's 09:30 low read 25,185.75 live and 25,178.00 closed in 109).
+   A reader's report reaches the thread only after the thread's turn ends, so end the turn to receive it. B05's
+   reports are `b05_report_NNN.txt` (113 and 107 have `a` and `b` parts).
 4. What to hunt for, beyond the layer list: every trade or dated call with entry, stop, partials, exit and
    clock times (the fidelity anchor); every mention, even in passing, of day of week, news or calendar, Fed and
    rates, DXY, bonds or yields, other markets; every "I would not trade when"; every place he says a rule is
@@ -95,6 +103,18 @@ warnings: check the chart header for a contract month before reading a level (12
 own prices, about 200 points under the June contract's for early March; the button he toggles to show or hide daily
 volume imbalances is SET (settlement), not back-adjust; his "first presented gap" box is not always the three-candle
 gap (116: 09:30 close to 09:32 open), so record the box as drawn.
+`extracts/BATCH_B05.md` (6 to 11 Apr 2026, one trading week): ten rules (the opening gap protocol as a daily procedure,
+the wick beside a gap, which gap inverts and the reclaimed gap, the one-target plan and protect-the-stop exit on an
+809-point gap, the event horizon's general form, time distortion, stand-aside conditions, exit tests, decoupling, the
+contract adjustment button), eight conflicts, the tally, one trade with marks (108: three 1-lot MNQ longs bought on
+Thu 9 Apr and sold on the CPI spike; the sell label is unreadable) and the differences from the old notes. More
+standing warnings: on the continuous chart the B-ADJ button ("Adjust for contract changes") moves every level before
+the March roll by 213.75 points, and he used both versions of one daily block in the same week (unadjusted on 8 Apr,
+adjusted on 10 Apr), so record which state every daily frame is in; in 107 the button he toggles is B-ADJ, not SET;
+the 16 to 17 Mar daily gap he uses as a level in 111 and 110 is the roll itself; the half gap "70% in the first 30
+minutes" came inside 30 minutes on one of the four mornings with frames; evening streams exist (113 runs 18:39 to
+20:49 ET, 111 from 20:18), so take the clock offset from the first frame before mapping his words to candles; bond
+yields again not mentioned, the Fed only as a guess about a new chair in May, DXY only as a daily read.
 
 ## Open decisions
 - None.

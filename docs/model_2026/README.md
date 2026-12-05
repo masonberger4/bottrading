@@ -77,7 +77,7 @@ says "you know this from before" without restating it, record it under "Left ope
 | B02 | 138-129 | 10 | DONE 2026-12-04 (extracts + BATCH_B02.md) |
 | B03 | 128-121 | 8 | DONE 2026-12-04 (extracts + BATCH_B03.md) |
 | B04 | 120-115 | 6 | DONE 2026-12-04 (extracts + BATCH_B04.md) |
-| B05 | 114-107 | 8 | |
+| B05 | 114-107 | 8 | DONE 2026-12-05 (extracts + BATCH_B05.md) |
 | B06 | 106-099 | 8 | |
 | B07 | 098-089 | 10 | |
 | B08 | 088-074 | 15 | |
