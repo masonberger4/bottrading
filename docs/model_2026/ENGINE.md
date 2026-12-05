@@ -125,7 +125,20 @@ blocked it), `days.csv`, `summary.md` (score, tables, loss study) and `loss_stud
 Judged on mean R per trade after Schwab micro costs with a day-clustered t over every session, with the E-mini row
 beside it. No pass or fail is declared from these years.
 
-## What has been run (2026-12-05)
+## What has been run since (2026-12-05, later)
+
+Mase lifted the pause. `TESTING.md` holds the engine check, every run on 2019-22 and 2010-13, the loss cuts and how
+v0.2 was chosen. Changes to the engine since v0.1: the 2010-13 release calendar (`cal.py` now reads
+`data/mentorship/macro_risk_dates_2010_13.csv`, so the early choose years run); `s5_entry` ("stop" in v0.1, "close"
+in v0.2); an order that would fill on a bar opening beyond its stop is cancelled; `model_config("v0.1" | "v0.2" |
+"v0.2b")` names the versions; the CLI takes `--model`, `--period early` and `--set FIELD=VALUE`.
+
+```
+python -m model2026 run --mode strict --model v0.2 --period late  --out runs/model2026/strict_v02_2019_22
+python -m model2026 run --mode strict --model v0.2 --period early --out runs/model2026/strict_v02_2010_13
+```
+
+## What had been run before the pause was lifted (2026-12-05)
 
 - The study run was made once, right after the commit that fixed the numbers above (4cadb2d). It is in
   `runs/model2026/study_2019_22/` and in the ledger. 999 trades over 971 sessions, 16% winners, -0.22 R a trade

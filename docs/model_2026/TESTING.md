@@ -83,3 +83,92 @@ The rule for v0.2, fixed now:
 4. `s5_entry="close"` is adopted whatever it scores, because it removes a guess inside a bar. Both forms are reported.
 5. v0.2 is then run strict on both periods. That score is in-sample: the rules were chosen on those years. It is not
    a claim, and any claim needs unseen data (the coordinator's call).
+
+## 5. 2010-13: the same cuts on years the engine had not seen
+
+Study v0.1 on 2010-13: 817 trades over 790 sessions, 15% winners, -0.41 R before costs (t -5.3). Strict v0.1: 95
+trades, -0.28 R before costs (t -1.6). The level is lower than 2019-22 for the reason given in advance: the median
+stop was 2 points, eight ticks, so the one-tick fills alone cost about 0.15 R a trade.
+
+Each cut of section 3, R before costs, with the pooled day-clustered t (each period's mean removed first):
+
+| Cut | 2019-22: in the cut / the rest | 2010-13: in the cut / the rest | Same sign | Pooled t |
+|---|---|---|---|---|
+| Eve of CPI, PPI or payrolls | -0.54 / -0.17 | -0.66 / -0.37 | yes | -3.1 |
+| Fails L01 regime (high resistance) | -0.62 / -0.20 | -0.79 / -0.39 | yes | -2.7 |
+| Fails L16a (his poor-calendar days) | -0.38 / -0.13 | -0.54 / -0.33 | yes | -2.3 |
+| Fails L13 calendar (roll week, Holy Week) | -0.39 / -0.20 | -0.69 / -0.37 | yes | -2.1 |
+| Setup S5 | -0.40 / -0.12 | -0.46 / -0.38 | yes | -1.9 |
+| Entered 09:30 to 09:59 | -0.32 / +0.06 | -0.42 / -0.38 | yes | -1.9 |
+| Long | -0.36 / -0.04 | -0.42 / -0.40 | yes | -1.9 |
+| Setup S20 | -0.53 / -0.16 | -0.38 / -0.41 | no | -1.7 |
+| Fails L16e (after a stop-out) | -0.26 / -0.21 | -0.63 / -0.35 | yes | -1.3 |
+| Bank holiday | -0.70 / -0.20 | -0.16 / -0.41 | no | -1.1 |
+| Fails L13 done | -0.27 / -0.15 | -0.45 / -0.38 | yes | -0.9 |
+| Fails L04 bias (no daily bias) | -0.16 / -0.22 | -0.71 / -0.37 | no | -0.7 |
+| Fails L16b (no pre-marked level) | -0.30 / -0.14 | -0.38 / -0.42 | no | -0.7 |
+| Fails L06 (between levels) | -0.28 / -0.19 | -0.21 / -0.47 | no | +0.5 |
+| Fails L01 January | -0.02 / -0.23 | -0.40 / -0.41 | yes, the wrong way | +0.6 |
+| Fails L03 calendar | -0.13 / -0.23 | -0.30 / -0.42 | yes, the wrong way | +0.7 |
+| Fails L04 side (against the daily bias) | -0.05 / -0.28 | -0.22 / -0.49 | yes, the wrong way | +2.0 |
+
+What holds in both periods: his calendar and regime layers mark worse days. Trades on the eve of a big release, in
+a high-resistance stretch, on his poor-calendar days and in roll or Holy week lose more than the rest, in years
+the cuts were not drawn from. Twenty cuts were checked, so only the first (t -3.1) clears a strict bar for that
+many tries; the next three are support, not proof. All four are already gates of the model, so they stay as they are.
+
+What does not hold: the setup and clock cuts (S20, S5, the first half hour, longs) were strong in 2019-22 and weak
+or reversed in 2010-13. The level gates (L06, L16b) and the daily bias gate show nothing either way.
+
+What points the wrong way in both: trading with the daily bias (L04 side). Trades against it lost less in both
+periods. The bias here is our reading (the newest daily gap, held or flipped at its midpoint), so this says that
+reading carries no information, not that his does.
+
+## 6. v0.2, by the rule of section 4
+
+- Rule 1 adds nothing new: the four cuts that pass are gates already enforced.
+- Rule 2 makes three gates logged-only: L04 side, L03 calendar, L01 January. For the last two the evidence is thin
+  (pooled t under 1), and they are among his firmest stated rules, so a second form, v0.2b, keeps them enforced and
+  drops only L04 side. He says of the bias himself that it "filters trades; it does not forbid the other side" (R4.8).
+- Rule 4: S5 enters on a close back through the open of the candle at the level.
+- No number changed. `model_config("v0.2")` in `model2026/config.py`.
+
+Strict runs, every other layer enforced. In-sample: these rules were chosen on these years.
+
+| Run | Years | Trades | Winners | R before costs (t) | R, E-mini (t) | R, micro | R, micro at NQ 25,000 (t) |
+|---|---|---|---|---|---|---|---|
+| Strict v0.1 | 2019-22 | 80 | 20% | -0.16 (-0.7) | -0.20 (-0.9) | -0.46 | -0.29 (-1.2) |
+| Strict v0.2 | 2019-22 | 96 | 26% | +0.22 (+0.9) | +0.17 (+0.7) | -0.13 | +0.06 (+0.3) |
+| Strict v0.2b | 2019-22 | 81 | 22% | +0.13 (+0.5) | +0.08 (+0.3) | -0.23 | -0.03 (-0.1) |
+| Strict v0.1 | 2010-13 | 95 | 19% | -0.28 (-1.6) | -0.53 (-2.9) | -2.04 | -0.48 (-2.6) |
+| Strict v0.2 | 2010-13 | 134 | 23% | +0.03 (+0.1) | -0.25 (-1.1) | -1.93 | -0.18 (-0.8) |
+| Strict v0.2b | 2010-13 | 111 | 24% | +0.04 (+0.2) | -0.22 (-1.0) | -1.85 | -0.16 (-0.8) |
+
+In dollars at $1,000 risked a trade, strict v0.2 on 2019-22: +$16,200 over four years after E-mini costs with a
+worst drawdown of $14,300, and -$12,700 after micro costs with a worst drawdown of $37,000. On 2010-13: -$33,100
+after E-mini costs (drawdown $38,000). The micro rows for 2010-13 are not meaningful for today: a micro round trip
+then cost more than the whole stop.
+
+How to read it:
+- No row is distinguishable from zero. The best, +0.22 R on 96 trades, has t 0.9 and was picked on its own years.
+  Its five best trades add up to +40 R against a total of +21 R.
+- After Schwab costs only the E-mini row for 2019-22 is above zero. One E-mini with these stops needs an account
+  far above the $25,000 the engine sizes for; on micros the model loses in both periods.
+- The change from v0.1 to v0.2 comes almost entirely from S11 once it may trade against the daily bias: against
+  the bias +1.68 R (17 trades) in 2019-22 and +0.81 R (29) in 2010-13; with the bias -0.82 R (10) and -1.22 R (12).
+  That is a purge of a pool on the bias side followed by a reversal. Forty-six trades found after the fact is a
+  lead to test on unseen data, not a result.
+
+## 7. Where this leaves the model
+
+1. The engine is sound, and the first run's poor score was not a fault.
+2. As built (5 of his 14 setups, our numbers for every term he judges by eye), the model does not make money on
+   2019-22 or 2010-13 before costs with the layers off, and is at zero with them on.
+3. His calendar and regime layers do real work as filters. They cut losses; they do not make the entries profitable.
+4. The entries are the weak part: a return into a 1-minute gap with a stop behind candle one reaches its first
+   target about as often as a coin flip would at that distance.
+5. Not yet done: the other nine setups (S19, S12, S22, S6, S21, S23, S18, S9, S15); the fidelity check on his 2026
+   example days (entries only, decisions item 25h; the coordinator's call because it touches sealed dates); any look
+   at unseen data. Nothing here earns a look at sealed years.
+
+Scored runs in this thread: 9 (ledger rows 2 to 10). The first row is the earlier thread's.

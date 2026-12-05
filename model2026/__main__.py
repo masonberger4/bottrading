@@ -16,7 +16,7 @@ from pathlib import Path
 import pandas as pd
 
 from . import report
-from .config import Config, study_config
+from .config import Config, model_config
 from .data import ROOT, Bars, load_frame
 from .engine import Engine
 
@@ -102,16 +102,17 @@ def main(argv=None):
     r.add_argument("--out", required=True)
     r.add_argument("--note", default="")
     r.add_argument("--label", default="")
+    r.add_argument("--model", choices=("v0.1", "v0.2", "v0.2b"), default="v0.1")
     r.add_argument("--set", action="append", default=[], metavar="FIELD=VALUE",
                    help="override a Config field, e.g. --set s5_entry=close --set setups=('S1','S11')")
     a = ap.parse_args(argv)
-    cfg = study_config() if a.mode == "study" else Config()
+    cfg = model_config(a.model, study=a.mode == "study")
     cfg = cfg.with_(**parse_sets(a.set))
     bars = Bars(load_frame(cfg.symbol, a.period))
     eng = Engine(bars, cfg)
     res = eng.run(dt.date.fromisoformat(a.start) if a.start else None, dt.date.fromisoformat(a.end) if a.end else None)
     period = f"{a.start or res.days['date'].min()} to {a.end or res.days['date'].max()}"
-    s = write_run(res, Path(a.out), a.label or a.mode, period, a.note)
+    s = write_run(res, Path(a.out), a.label or f"{a.mode} {a.model}", period, a.note)
     print(json.dumps(s, indent=1, default=str))
 
 

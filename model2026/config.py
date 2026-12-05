@@ -152,3 +152,21 @@ STUDY_SOFT = frozenset({
 
 def study_config(base: Config | None = None) -> Config:
     return (base or Config()).with_(soft=STUDY_SOFT)
+
+
+# ---- v0.2 (2026-12-05): chosen by the rule written in docs/model_2026/TESTING.md section 4 before 2010-13 was run ----
+# Gates whose failing trades did BETTER than the rest in both 2019-22 and 2010-13 are logged only; the S5 entry waits
+# for a close so nothing inside a 1-minute bar is guessed. No number is re-tuned.
+V02_SOFT = frozenset({"L04_side", "L03_calendar", "L01_january"})
+V02B_SOFT = frozenset({"L04_side"})        # sensitivity: his stated calendar and January rules stay enforced
+
+
+def model_config(model: str = "v0.1", study: bool = False) -> Config:
+    """The named model versions. `study` logs every context gate without enforcing it."""
+    if model == "v0.1":
+        cfg = Config()
+    elif model in ("v0.2", "v0.2b"):
+        cfg = Config(s5_entry="close", soft=V02_SOFT if model == "v0.2" else V02B_SOFT)
+    else:
+        raise ValueError(f"unknown model {model!r}")
+    return cfg.with_(soft=STUDY_SOFT) if study else cfg
