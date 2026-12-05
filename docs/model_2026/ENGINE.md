@@ -169,7 +169,9 @@ on the next candle. A stop is never moved back: "never never never want to pull 
 How the layer is scored and where it stops:
 - One step for each close. The first step is to cost; every later one is to structure. A stop is moved only to a
   price at least one tick away from that close on the losing side (a stop cannot rest through the market). If it
-  cannot be, that step waits for the next such close.
+  cannot be, that step waits for the next such close; after an early partial the stop is then left to the next
+  step. After the first-target partial the stop goes to cost at once, as it went to the entry before (to the entry
+  still, in the rare case that cost is not a tick short of that target).
 - R is counted on the first stop distance, as before. The legs: a third at the early partial when there is one; at
   the first target half of what is left when the setup has two targets (`partial_frac`, unchanged: half of the
   whole when no early partial was taken) and all that is left when it has one; the rest at the last exit.
