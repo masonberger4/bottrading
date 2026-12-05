@@ -84,5 +84,5 @@ says "you know this from before" without restating it, record it under "Left ope
 | B09 | 073-056 | 18 | DONE 2026-12-05 (extracts + BATCH_B09.md; frames read in the cloud) |
 | B10 | 055-041 | 15 | DONE 2026-12-05 (extracts + BATCH_B10.md; frames read in the cloud) |
 | B11 | 040-026 | 15 | DONE 2026-12-05 (extracts + BATCH_B11.md; frames read in the cloud; two parts, PR 453 and this one) |
-| B12 | 025-017 | 9 | |
+| B12 | 025-017 | 9 | DONE 2026-12-05 (extracts + BATCH_B12.md; frames read in the cloud) |
 | B13 | 016-001 and 144 | 17 | |
