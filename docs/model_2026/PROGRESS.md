@@ -1,4 +1,4 @@
-# 2026 lecture model outline: progress and handoff (updated 2026-12-05 08:45 UTC, all 13 batches done: 144 of 144)
+# 2026 lecture model outline: progress and handoff (updated 2026-12-05, all 13 batches done: 144 of 144; synthesis v1.0 done, the work is complete)
 
 Asked by Mase 2026-12-04 19:27 and 19:28 UTC (thread "Outline an ICT model from the 2026 lectures",
 cmsg_01FAHERC1Lsrg2bYtrKuRHmPKDm2CUjt7mQ5Yuk7PWG2Ww). Read `README.md` in this folder first: scope, sources,
@@ -10,15 +10,15 @@ extract format, layer tags, batch table.
 3. Review every video, one extract each: DONE, 144 of 144 (B01 = 143-139, B02 = 138-129, B03 = 128-121, B04 = 120-115, B05 = 114-107,
    B06 = 106-099, B07 = 098-089, B08 = 088-074, B09 = 073-056, B10 = 055-041, B11 = 040-026, B12 = 025-017 and B13 =
    016-001 and 144 (two parts, PR 459 and the part 2 PR; 144 from its transcript only, it has no frames); B07 to B13 were read
-   in the cloud on 2026-12-05). NEXT: steps 4 to 6 in the synthesis thread the coordinator starts. Batch table in README. Batches ran ONE AT A
+   in the cloud on 2026-12-05). Steps 4 to 6 are DONE (v1.0). Batch table in README. Batches ran ONE AT A
    TIME, each in a fresh thread (coordinator's ruling 19:41 UTC: no parallel threads; Mase's usage and one-laptop-writer rules). From
    B07 the project memory index says frames are being copied per batch to `/mnt/project-files/mentorship/model_2026/frames/` so that
    batches can run in the cloud two or three at once (Mase 2026-12-05 04:45 UTC; thread "Draft upcoming lecture batches from
    transcripts"); ask the coordinator which way your batch runs before starting a laptop reader.
-4. Write `OUTLINE.md` from the extracts (collate by layer tag, then write; later videos replace earlier ones
+4. DONE: `OUTLINE.md`, v0.1 to v0.11 one batch at a time (PRs 434 to 468), then the final synthesis v1.0, with `MODEL.md` as its short form in layered rules. Write `OUTLINE.md` from the extracts (collate by layer tag, then write; later videos replace earlier ones
    where he changes a rule, and both are cited).
-5. Section on what the series leaves out (built from every extract's "Left open" list plus the layers no video fills).
-6. Trade list `trades.csv` from every extract's "Trades and dated calls" block; final delivery to Mase.
+5. DONE: section 7 of `OUTLINE.md`, final in v1.0. Section on what the series leaves out (built from every extract's "Left open" list plus the layers no video fills).
+6. DONE: `trades.csv`, 395 rows; the losing-trade finding is in section 4 of `OUTLINE.md` and in `MODEL.md`. Trade list `trades.csv` from every extract's "Trades and dated calls" block; final delivery to Mase.
 
 ## How a batch thread works (one batch per thread, one thread at a time)
 1. Work on your own branch off `mentorship`. Write `docs/model_2026/extracts/NNN.md` for your videos and
