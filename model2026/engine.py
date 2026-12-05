@@ -1,8 +1,9 @@
 """The simulator: one session at a time, one 1-minute bar at a time.
 
 Order of work on each bar: (1) mark pools taken and the daily draw met, (2) manage the open position (stop first,
-then targets, then the time test), (3) try to fill resting orders, (4) let the detectors read the closed bar and
-place orders for the next one, (5) close anything still open at its exit minute.
+then targets, then the time test, then with `Config.manage` the L12 layer on the bar's close: the early partial and
+the stop's next step), (3) try to fill resting orders, (4) let the detectors read the closed bar and place orders
+for the next one, (5) close anything still open at its exit minute.
 
 Fills are deliberately unkind: a limit fills only when price trades THROUGH it, a stop order gives up a tick, when a
 bar touches both the stop and a target the stop is taken, and a position can be stopped on the bar it was opened.
@@ -51,6 +52,12 @@ class Position:
     mae: float = 0.0
     is_add: bool = False           # an S9 add riding on the open position
     n_adds: int = 0                # adds placed on this position (filled or resting)
+    legs: list = field(default_factory=list)   # (share of the position, exit price) of each partial already taken
+    rem: float = 1.0               # share still open
+    early_px: float | None = None  # [L12 v0.5] exit price of the early partial
+    early_i: int = -1
+    steps: int = 0                 # [L12 v0.5] stop steps taken on closes
+    moved: bool = False            # [L12 v0.5] the stop has left its first place
 
 
 @dataclass
@@ -84,6 +91,14 @@ class Engine:
         self.trades: list[dict] = []
         self.signals: list[dict] = []
         self.dayrows: list[dict] = []
+
+    def cover_pts(self, px: float) -> float:
+        """[L12 v0.5; ICT R12.21 "covers commissions"] Points beyond the entry at which a stop-out pays the round
+        trip: the Schwab micro round trip in points with NQ at `ref_px_now`, scaled to the day's price `px` and
+        rounded up to a tick. 2.75 points at 25,000."""
+        cfg = self.cfg
+        pts = 2 * (cfg.comm_side + cfg.fee_side_micro) / cfg.usd_pt_micro * px / cfg.ref_px_now
+        return max(math.ceil(pts / cfg.tick - 1e-9), 1) * cfg.tick
 
     # ------------------------------------------------------------------ gates
     def _gates(self, sig: Signal, ctx: DayCtx, t: int, st: DayState):
@@ -148,6 +163,7 @@ class Engine:
         i_start = int(np.searchsorted(t, START_T))
         st = DayState()
         slip, thr = cfg.slip_ticks * cfg.tick, cfg.limit_through_ticks * cfg.tick
+        cover = self.cover_pts(ctx.px)
         # pools and the draw before 07:00: a pool marked earlier can already be gone
         for p in ctx.pools:
             a = int(np.searchsorted(t, p.t_known))
@@ -169,16 +185,20 @@ class Engine:
             nonlocal pos
             od, sig = P.od, P.od.sig
             side = sig.side
+            rr = lambda x: (x - P.entry) * side / P.d0
             leg1 = P.t1_px if P.t1_px is not None else px
-            r1, r2 = (leg1 - P.entry) * side / P.d0, (px - P.entry) * side / P.d0
+            r1, r2 = rr(leg1), rr(px)
             two = len(sig.targets) > 1
-            pf = cfg.partial_frac if two else 1.0
-            rg = pf * r1 + (1 - pf) * r2
+            rg = sum(f * rr(x) for f, x in P.legs) + P.rem * r2    # every partial already taken, then what is left
             cm = 2 * (cfg.comm_side + cfg.fee_side_micro) / cfg.usd_pt_micro / P.d0
             ci = 2 * (cfg.comm_side + cfg.fee_side_mini) / cfg.usd_pt_mini / P.d0
             nn = od.n
-            n1 = nn if (not two or nn < cfg.min_micros_for_partial) else int(nn * cfg.partial_frac + 0.5)
-            usd = (n1 * r1 + (nn - n1) * r2) * P.d0 * cfg.usd_pt_micro - nn * 2 * (cfg.comm_side + cfg.fee_side_micro)
+            # whole micros: one off at the early partial when there are two or three [ICT R12.5: none with one]
+            n0 = 1 if (P.early_px is not None and nn >= cfg.min_micros_for_partial) else 0
+            m = nn - n0
+            n1 = m if (not two or m < cfg.min_micros_for_partial) else int(m * cfg.partial_frac + 0.5)
+            usd = ((n0 * rr(P.early_px) if n0 else 0.0) + n1 * r1 + (m - n1) * r2) * P.d0 * cfg.usd_pt_micro \
+                - nn * 2 * (cfg.comm_side + cfg.fee_side_micro)
             rec = dict(date=day.date, setup=sig.setup, side=side, t_signal=int(t[od.i]), t_in=int(t[P.i_in]),
                        t_out=int(t[i]), entry=P.entry, stop=P.entry - side * P.d0, d0=P.d0,
                        d0_frac=P.d0 / ctx.px, t1=sig.targets[0], t2=sig.targets[1] if two else np.nan,
@@ -187,7 +207,9 @@ class Engine:
                        weekday=ctx.weekday, month=day.date.month, year=day.date.year, bias=ctx.bias,
                        bias_age=ctx.bias_age, with_bias=side == ctx.bias, hr_overlap=ctx.hr_overlap,
                        draw=ctx.draw_name, tags="|".join(sorted(ctx.tags)), stops_before=st.stops,
-                       trade_no=len(self.trades) - n_tr0 + 1)
+                       trade_no=len(self.trades) - n_tr0 + 1,
+                       m_early=P.early_px is not None, m_early_px=P.early_px if P.early_px is not None else np.nan,
+                       m_early_t=int(t[P.early_i]) if P.early_px is not None else -1, m_steps=P.steps, m_stop=P.stop)
             rec.update({f"f_{a}": v for a, v in {**sig.feat, **od.feat}.items()})
             rec.update({f"g_{a}": bool(v[0]) for a, v in od.gates.items()})
             self.trades.append(rec)
@@ -203,21 +225,34 @@ class Engine:
             else:
                 pos = None
 
+        def move_stop(P, level):
+            """Tighten only: "never never never want to pull the stop back" [ICT R12.2]."""
+            side = P.od.sig.side
+            if (level - P.stop) * side > 0:
+                P.stop, P.moved = level, True
+
         def manage(P, i):
-            """One open position on bar `i`: the stop first, then the targets, then the time test."""
+            """One open position on bar `i`: the stop first, then the targets, then the time test; with `cfg.manage`
+            the L12 layer then reads the bar's close (early partial, the stop's next step) for the next bar."""
             sig, side = P.od.sig, P.od.sig.side
             P.mfe = max(P.mfe, (h[i] - P.entry) if side > 0 else (P.entry - l[i]))
             P.mae = max(P.mae, (P.entry - l[i]) if side > 0 else (h[i] - P.entry))
             if (l[i] <= P.stop) if side > 0 else (h[i] >= P.stop):
                 px = (min(P.stop, o[i]) if side > 0 else max(P.stop, o[i])) - side * slip
-                close(P, i, px, "be_stop" if P.t1_px is not None else "stop")
+                close(P, i, px, "be_stop" if P.t1_px is not None else ("trail_stop" if P.moved else "stop"))
                 return
             tg = sig.targets
+            cost = P.entry + side * cover
             reach = lambda T: (h[i] >= T + thr) if side > 0 else (l[i] <= T - thr)
             if P.t1_px is None and tg and reach(tg[0]):
                 if len(tg) > 1:
                     P.t1_px = tg[0]
-                    if cfg.be_after_t1:
+                    f = P.rem * cfg.partial_frac
+                    P.legs.append((f, tg[0]))
+                    P.rem -= f
+                    if cfg.manage:                              # [ICT R12.2, R12.21] after a partial, to cost
+                        move_stop(P, cost if (tg[0] - cost) * side >= cfg.tick else P.entry)
+                    elif cfg.be_after_t1:
                         P.stop = P.entry
                 else:
                     close(P, i, tg[0], "target")
@@ -230,6 +265,34 @@ class Engine:
                     P.in_gap += 1
                     if P.in_gap > cfg.max_candles_in_gap:
                         close(P, i, c[i] - side * slip, "time_test")
+                        return
+            if not cfg.manage:
+                return
+            # ---- L12 layer, on this bar's close, in force from the next bar ----
+            room = lambda level: (c[i] - level) * side >= cfg.tick   # a stop cannot rest through the market
+            # the early partial [ICT R11.8, R12.27; not below halfway, 041]
+            if not P.is_add and P.t1_px is None and P.early_px is None and tg and (tg[0] - P.entry) * side > 0:
+                way = (c[i] - P.entry) / (tg[0] - P.entry)
+                if way >= cfg.early_partial_min_way:
+                    fast = i - P.i_in <= cfg.fast_run_bars
+                    cleared = any(p.side == side and (p.px - P.entry) * side > 0 and t[P.i_in] < p.taken_t <= t[i]
+                                  for p in ctx.pools)
+                    if fast or cleared:
+                        P.early_px, P.early_i = c[i] - side * slip, i
+                        P.legs.append((cfg.early_partial_frac, P.early_px))
+                        P.rem -= cfg.early_partial_frac
+                        if room(cost):                          # [ICT R12.2, R12.21] after a partial, to cost
+                            move_stop(P, cost)
+            # the stop's next step [ICT R10.18 on closes, one step at a time; R12.3 / R12.5 on structure]
+            got = A.swing_unclosed(i, side, P.entry)
+            if got is not None and (c[i] - got[1]) * side > 0:
+                if P.steps == 0:
+                    if room(cost):                              # first step: "bring the risk to positive"
+                        P.steps = 1
+                        move_stop(P, cost)
+                else:                                           # later steps: behind the start of the leg
+                    P.steps += 1
+                    move_stop(P, A.leg_start(got[0], i, side) - side * cfg.tick)
 
         def fill_price(od, i, ti):
             """What bar `i` does to a resting order: ("drop", None), ("wait", None) or ("fill", price)."""

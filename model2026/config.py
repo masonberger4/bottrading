@@ -31,7 +31,7 @@ GATES = (
     "L16e_after_stop",  # loss filter (e): after a stop-out stand aside, or take the other side once
     "L16d_add_half",    # loss filter (d): an add only in the entry-side half of the run (always true for a first entry)  [ICT R12.34]
 )
-# L05 (clock), L07 (setup), L09 (entry) are the detectors themselves, not gates. L12 is management.
+# L05 (clock), L07 (setup), L09 (entry) are the detectors themselves, not gates. L12 is management (`manage`).
 # L16c is L13_done. L16d applies to S9 adds only. L16f is the `stop_mode` switch below.
 
 BASE_SETUPS = ("S1", "S4", "S5", "S11", "S20")                      # built in v0.1
@@ -106,6 +106,16 @@ class Config:
     done_after_target: bool = True     # [ICT R13.22 / L16c]
     max_failed_arrays: int = 3         # [ICT R13.14] done for the morning after the third failed array
 
+    # ---- L12 management layer, v0.5 (docs/model_2026/ENGINE.md, "The management layer added in v0.5") ----
+    manage: bool = False               # the layer's switch. Off = v0.1 to v0.4 to the trade
+    early_partial_frac: float = 1 / 3  # [OURS; "one of three at each of three levels" (088), three micros at most R14.3]
+    early_partial_min_way: float = 0.5  # [ICT 041 "I just don't want to take a partial below halfway"; R12.27]
+    fast_run_bars: int = 5             # [OURS for R11.8 "delivered in a few minutes"] the halfway close comes within
+                                       #   five 1-minute candles of the fill
+    # With `manage` on: the stop goes to cost after any partial [ICT R12.2, R12.21], to cost on the first close
+    # through a short-term high or low beyond the entry [ICT R10.18], and behind the start of each later leg
+    # [ICT R12.3, R12.5]. "Cost" is `Engine.cover_pts`: the micro round trip at `ref_px_now`, scaled to the day's price.
+
     # ---- L14 risk and size ----
     account_usd: float = 25_000.0      # [OURS] he gives no account size; used only to count micros
     risk_frac: float = 0.005           # [ICT R14.1] a quarter to a half of one percent
@@ -177,8 +187,13 @@ class Config:
     def key(self) -> str:
         d = asdict(self)
         d["soft"] = sorted(d["soft"])
+        if not self.manage:                # the keys of v0.1 to v0.4b stay what the ledger holds
+            for k in MANAGE_FIELDS:
+                d.pop(k)
         return hashlib.sha1(json.dumps(d, sort_keys=True, default=str).encode()).hexdigest()[:10]
 
+
+MANAGE_FIELDS = ("manage", "early_partial_frac", "early_partial_min_way", "fast_run_bars")
 
 # The loss-study configuration: the detectors and the structural gates stay on; every context gate is logged
 # only, so the trades each one WOULD have blocked are in the log beside the ones it lets through.
@@ -214,6 +229,10 @@ def model_config(model: str = "v0.1", study: bool = False) -> Config:
         # aside; v0.4 logs L04 side, L04 bias and L03 calendar only; v0.4b enforces every gate.
         cfg = Config(s5_entry="close", setups=tuple(x for x in ALL_SETUPS if x != "S23"),
                      soft=V04_SOFT if model == "v0.4" else frozenset())
+    elif model in ("v0.5", "v0.5b"):
+        # v0.4 and v0.4b with the L12 management layer on (TESTING.md section 13). No other change.
+        cfg = Config(s5_entry="close", setups=tuple(x for x in ALL_SETUPS if x != "S23"),
+                     soft=V04_SOFT if model == "v0.5" else frozenset(), manage=True)
     else:
         raise ValueError(f"unknown model {model!r}")
     return cfg.with_(soft=STUDY_SOFT) if study else cfg
