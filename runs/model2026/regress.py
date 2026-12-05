@@ -1,5 +1,5 @@
-"""Regression: the refactored engine must reproduce every stored run of v0.1 / v0.2 trade for trade. No ledger row:
-nothing new is scored, the stored results are only re-derived."""
+"""Regression: the changed engine, with the v0.5 management layer off, must reproduce every stored run of v0.1 to
+v0.4b trade for trade (twenty runs). No ledger row: nothing new is scored, the stored results are only re-derived."""
 import sys, time
 import numpy as np, pandas as pd
 sys.path.insert(0, ".")
@@ -12,7 +12,13 @@ RUNS = [("study_2019_22", "v0.1", True, "late"), ("strict_2019_22", "v0.1", Fals
         ("strict_v02b_2019_22", "v0.2b", False, "late"),
         ("study_2010_13", "v0.1", True, "early"), ("strict_2010_13", "v0.1", False, "early"),
         ("study_v02_2010_13", "v0.2", True, "early"), ("strict_v02_2010_13", "v0.2", False, "early"),
-        ("strict_v02b_2010_13", "v0.2b", False, "early")]
+        ("strict_v02b_2010_13", "v0.2b", False, "early"),
+        ("study_v03_2019_22", "v0.3", True, "late"), ("strict_v03_2019_22", "v0.3", False, "late"),
+        ("strict_v03s_2019_22", "v0.3s", False, "late"), ("strict_v04_2019_22", "v0.4", False, "late"),
+        ("strict_v04b_2019_22", "v0.4b", False, "late"),
+        ("study_v03_2010_13", "v0.3", True, "early"), ("strict_v03_2010_13", "v0.3", False, "early"),
+        ("strict_v03s_2010_13", "v0.3s", False, "early"), ("strict_v04_2010_13", "v0.4", False, "early"),
+        ("strict_v04b_2010_13", "v0.4b", False, "early")]
 bars = {}
 bad = 0
 for name, model, study, period in RUNS:
@@ -25,7 +31,7 @@ for name, model, study, period in RUNS:
     same_n = len(old) == len(new)
     ok = same_n
     if same_n and len(old):
-        for c in ("entry", "stop", "exit", "R_gross", "R_micro", "t_in", "t_out"):
+        for c in ("entry", "stop", "exit", "R_gross", "R_micro", "R_mini", "usd_micro", "t_in", "t_out"):
             ok &= bool(np.allclose(old[c].to_numpy(float), new[c].to_numpy(float), atol=1e-9))
         ok &= list(old["setup"]) == list(new["setup"]) and list(old["reason"]) == list(new["reason"])
         gcols = [c for c in old.columns if c.startswith("g_")]

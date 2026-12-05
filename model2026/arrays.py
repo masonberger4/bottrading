@@ -75,6 +75,28 @@ class DayArrays:
         return np.nan
 
 
+    def swing_unclosed(self, j: int, d: int, beyond: float, back: int = 90):
+        """[L12, v0.5] The latest swing high (d=+1) or low (d=-1) confirmed before bar `j` (so at a candle <= j - 2)
+        that lies beyond the price `beyond` in direction `d` and that no candle before `j` has CLOSED through.
+        Returns (candle, level) or None. The stop is moved on closes [ICT R10.18], so a wick through does not count."""
+        sw = self.sh if d > 0 else self.sl
+        k = int(np.searchsorted(sw, j - 1, side="left")) - 1
+        while k >= 0 and j - sw[k] <= back:
+            s = int(sw[k])
+            lv = float(self.h[s] if d > 0 else self.l[s])
+            if (lv - beyond) * d > 0:
+                seg = self.c[s + 1:j]
+                if not len(seg) or (seg.max() <= lv if d > 0 else seg.min() >= lv):
+                    return s, lv
+            k -= 1
+        return None
+
+    def leg_start(self, s: int, i: int, d: int) -> float:
+        """[L12, v0.5; ICT R12.5 "the candle that began that leg"] The low (d=+1) or high (d=-1) the leg that broke
+        the swing at candle `s` started from: the extreme from the candle after the swing to the breaking candle `i`."""
+        return float(self.l[s + 1:i + 1].min() if d > 0 else self.h[s + 1:i + 1].max())
+
+
 def five_min(h, l, t, t0: int, t_now: int):
     """5-minute candles on the clock from `t0`, only those complete at the close of the 1-minute bar at `t_now`
     (start + 4 <= t_now). Returns (start minute, high, low, index of the candle's last 1-minute bar) as arrays."""
