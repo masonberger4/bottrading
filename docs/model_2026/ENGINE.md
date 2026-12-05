@@ -124,3 +124,15 @@ blocked it), `days.csv`, `summary.md` (score, tables, loss study) and `loss_stud
 
 Judged on mean R per trade after Schwab micro costs with a day-clustered t over every session, with the E-mini row
 beside it. No pass or fail is declared from these years.
+
+## What has been run (2026-12-05)
+
+- The study run was made once, right after the commit that fixed the numbers above (4cadb2d). It is in
+  `runs/model2026/study_2019_22/` and in the ledger. 999 trades over 971 sessions, 16% winners, -0.22 R a trade
+  before costs (day-clustered t -3.0), -0.27 R after E-mini costs, -0.61 R after micro costs. As section 1 above
+  says, this run takes trades the model's own layers forbid, so it is not the model's score.
+- It has NOT been examined: no trade was checked by hand, the loss study table was not read, and a 16% win rate
+  has not been ruled out as a fault in the engine or its unkind fill rules.
+- The strict run has NOT been made. After the study run finished, the coordinator ruled that Mase's pause on
+  strategy testing (decisions.md items 49 and 51) still stands and covers 2019-22, so no further run on market data
+  is made until Mase says so.

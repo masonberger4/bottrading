@@ -1,0 +1,2 @@
+utc,commit,config,label,period,soft,trades,mean_R_micro,t_R_micro,mean_R_mini,t_R_mini,note
+2026-12-05 18:33,4cadb2d,3e138411a3,study,2019-03-29 to 2022-12-30,L01_january|L01_regime|L03_calendar|L04_bias|L04_side|L06_level|L13_calendar|L13_done|L16a_calendar|L16b_level|L16e_after_stop,999,-0.6082,-8.02,-0.2715,-3.78,"first study run, prereg commit 4cadb2d"
