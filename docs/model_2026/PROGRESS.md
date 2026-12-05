@@ -1,4 +1,4 @@
-# 2026 lecture model outline: progress and handoff (updated 2026-12-05 06:25 UTC)
+# 2026 lecture model outline: progress and handoff (updated 2026-12-05 06:50 UTC)
 
 Asked by Mase 2026-12-04 19:27 and 19:28 UTC (thread "Outline an ICT model from the 2026 lectures",
 cmsg_01FAHERC1Lsrg2bYtrKuRHmPKDm2CUjt7mQ5Yuk7PWG2Ww). Read `README.md` in this folder first: scope, sources,
@@ -7,8 +7,9 @@ extract format, layer tags, batch table.
 ## Steps
 1. Find transcripts and frames: DONE (144 transcripts in the repo; frames for 001-143 on the laptop; 144 has none).
 2. Set up the review: DONE (README, `scripts/ict2026_tx.py`, `sheet.py`, extract format).
-3. Review every video, one extract each: 63 of 144 done (B01 = 143-139, B02 = 138-129, B03 = 128-121, B04 = 120-115, B05 = 114-107,
-   B06 = 106-099, and B09 = 073-056, run in the cloud on 2026-12-05 while B07 and B08 ran in parallel threads). NEXT: batch B07 = videos 098-089, oldest first (098, then 097 ... 089). Batch table in README. Batches ran ONE AT A
+3. Review every video, one extract each: 73 of 144 done (B01 = 143-139, B02 = 138-129, B03 = 128-121, B04 = 120-115, B05 = 114-107,
+   B06 = 106-099, B07 = 098-089 and B09 = 073-056; B07 and B09 were read in the cloud on 2026-12-05). NEXT: B08 = 088-074 (in its own
+   thread), then B10 = 055-041 and B11 = 040-026, which can run in parallel from their tars. Batch table in README. Batches ran ONE AT A
    TIME, each in a fresh thread (coordinator's ruling 19:41 UTC: no parallel threads; Mase's usage and one-laptop-writer rules). From
    B07 the project memory index says frames are being copied per batch to `/mnt/project-files/mentorship/model_2026/frames/` so that
    batches can run in the cloud two or three at once (Mase 2026-12-05 04:45 UTC; thread "Draft upcoming lecture batches from
@@ -87,6 +88,15 @@ extract format, layer tags, batch table.
    marks (crop the 1152x720 frame, scale x3). The position line plus an open P&L tag
    gives the average entry and every stop level by arithmetic (P&L / contracts / $20 from the price label). Two review
    videos (062, 056) open with a silent sped-up clip of the trade before the speech starts; 061 is silent throughout.
+   B07 LESSONS (cloud): draft every extract from the transcript with `[chart TBD ...]` marks first, then read frames per
+   video: contact sheets, a few full frames, zoom strips of one region at several times (crop, scale x3, stack), a grid of
+   one crop across many times (to follow a stop or position tag), and a stack of every dark order notice (bottom left)
+   across the saved frames, duplicates skipped: the notices give exact fills, the tags give the rest. Fill the TBD marks
+   by exact-substring replacement and fail if any remain. Take the date from the time-axis tag or taskbar, and the clock
+   offset (video time to ET) from the chart clock per video: recorded reviews and silent clips run on their own clock.
+   Quote on-screen text only inside `[chart ...]`; the quote checker strips those and fails on quotes it cannot find in
+   the transcript. Record disagreements between videos as open items rather than force them (091 and 092 on the 28 Apr
+   open; 091 and 093 on Friday's box). The browser layout varies (091's clock sits elsewhere), so find the clock first.
 4. What to hunt for, beyond the layer list: every trade or dated call with entry, stop, partials, exit and
    clock times (the fidelity anchor); every mention, even in passing, of day of week, news or calendar, Fed and
    rates, DXY, bonds or yields, other markets; every "I would not trade when"; every place he says a rule is
@@ -149,7 +159,7 @@ and "September 30th" in 100 is 30 October; one target can have three prices (Jun
 in the first minute on 16 Apr and never on 17 Apr; DXY and bond yields not mentioned, the Fed only as the new chair
 in May.
 Notes for B07 (098-089): 099 was recorded Sat 18 Apr and he says he is back "Tuesday", so 098 is probably Tue 21 Apr
-2026 (check the date tag). Levels carried in: daily lines 26,859.00 and 26,562.75 (B-ADJ on); Fri 17 Apr daily
+2026 (check the date tag; the frames say Mon 20 Apr). Levels carried in: daily lines 26,859.00 and 26,562.75 (B-ADJ on); Fri 17 Apr daily
 O 26,464.25 H 26,883.00 L 26,443.25 C 26,825.50, last 1-minute price 26,842.00; Thu 16:14 close 26,456.75 and Fri
 09:30 open 26,692.75 (gap 236.00, half 26,574.75, never reached); the 09:20 gap ~26,756.75 to ~26,773.0; "Minor
 Buyside Liquidity" 26,812.50. The bolo is defined at 099 0:18:00-0:20:00 and is not drawn on any frame; by the
@@ -157,6 +167,16 @@ candles it runs from the 09:47 and 09:48 bodies (~26,659.5) to the midpoint of t
 the same construction is drawn on the 10:20 wick (26,741.25 to 26,699.00, midpoint 26,720.25). Entry drills are in
 103 and 101.
 
+`extracts/BATCH_B07.md` (Mon 20 Apr to Wed 13 May 2026): ten rules (trading at all-time highs with the contract
+adjustment and the longest wick, TGIF carried into Monday, three days of opening gaps as the grid, wicks and gaps graded
+by bodies incl. the gray pool, first utilization and inversion, defensive arrays, management in a hand-driven tape, time
+tests, re-entry, stand-aside days incl. FOMC), seven conflicts, the tally, trades with fills in 098, 097, 095, 094/093,
+092 (MNQ and a US 100 CFD side by side), 090 and 089 (a stop-out and a re-entry, about $4,317 net by arithmetic), and
+no trade in 096 and 091. The old caption notes have no dates; all ten dates come from the frames. More standing warnings:
+the playlist jumps from 29 Apr (091) to 11 May (090); 094 and 090 are silent clips; his spoken price drops the thousands.
+Notes for B08 (088-074): by the frames 089 is Wed 13 May, so 088 is that date or later (check the tag). Levels carried
+in from 11 to 13 May: Mon high pool 29,414.50 and 'Sellside Liquidity' 29,279.25 (090); Wed 08:30 candle high 29,361.25,
+event horizon 29,336.50, T2 re-entry average ~29,138.2 (089).
 `extracts/BATCH_B09.md` (29 Jun to 20 Jul 2026: the holiday week, the CPI and PPI week, Mon 20 Jul): nine rules (the week
 framed from the daily chart with the opening gap as the premium draw and daily equal lows as the discount draw, release
 weeks, day-of-week rules incl. holiday Monday and Friday's time limit, T.G.I.F. measured, grading daily arrays and the
