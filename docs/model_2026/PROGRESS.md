@@ -1,4 +1,4 @@
-# 2026 lecture model outline: progress and handoff (updated 2026-12-05 07:09 UTC, B10 and B11 done)
+# 2026 lecture model outline: progress and handoff (updated 2026-12-05 07:30 UTC, B10, B11 and B12 done, B13 part 1 merged)
 
 Asked by Mase 2026-12-04 19:27 and 19:28 UTC (thread "Outline an ICT model from the 2026 lectures",
 cmsg_01FAHERC1Lsrg2bYtrKuRHmPKDm2CUjt7mQ5Yuk7PWG2Ww). Read `README.md` in this folder first: scope, sources,
@@ -7,9 +7,10 @@ extract format, layer tags, batch table.
 ## Steps
 1. Find transcripts and frames: DONE (144 transcripts in the repo; frames for 001-143 on the laptop; 144 has none).
 2. Set up the review: DONE (README, `scripts/ict2026_tx.py`, `sheet.py`, extract format).
-3. Review every video, one extract each: 118 of 144 done (B01 = 143-139, B02 = 138-129, B03 = 128-121, B04 = 120-115, B05 = 114-107,
-   B06 = 106-099, B07 = 098-089, B08 = 088-074, B09 = 073-056, B10 = 055-041 and B11 = 040-026; B07 to B11 were read in the cloud on
-   2026-12-05). NEXT: B12 = 025-017 and B13 = 016-001 (frames_B12.tar and frames_B13.tar copied 2026-12-05 06:58 UTC; they can run in the cloud in parallel). Batch table in README. Batches ran ONE AT A
+3. Review every video, one extract each: 136 of 144 done (B01 = 143-139, B02 = 138-129, B03 = 128-121, B04 = 120-115, B05 = 114-107,
+   B06 = 106-099, B07 = 098-089, B08 = 088-074, B09 = 073-056, B10 = 055-041, B11 = 040-026, B12 = 025-017 and B13 part 1 =
+   016-008; B07 to B13 were read in the cloud on 2026-12-05). NEXT: B13 part 2 = 007-001 and 144 (its own handoff:
+   /mnt/project-files/mentorship/handoff_model2026_B13_2026-12-05.md). Batch table in README. Batches ran ONE AT A
    TIME, each in a fresh thread (coordinator's ruling 19:41 UTC: no parallel threads; Mase's usage and one-laptop-writer rules). From
    B07 the project memory index says frames are being copied per batch to `/mnt/project-files/mentorship/model_2026/frames/` so that
    batches can run in the cloud two or three at once (Mase 2026-12-05 04:45 UTC; thread "Draft upcoming lecture batches from
@@ -218,6 +219,19 @@ Notes for B12 (025-017): starts Wed 26 Aug 2026 or later (Jackson Hole week; che
 'NWOG' ~29,373 to ~29,394, 'Sellside Liquidity' 29,304.00 (027 target, not reached by 09:01), 026's low ~29,21x at ~10:24, daily
 BISI midpoint 29,211.25 and '0.75 (29,051.50)' (028), the 6 August low 29,241.25 (taken Fri 21 Aug); open calls: the daily
 volume imbalance at the BISI's low and a run below it (028 C2), a late-August seasonal pull lower (028).
+
+`extracts/BATCH_B12.md` (Tue 25 Aug to Fri 4 Sep 2026: Jackson Hole week 025-022, payroll week before Labor Day 021-017;
+025 is Tue 25 Aug evening, the review of 026; 021 is a back-translated caption, paraphrase only): ten items (Jackson Hole week and
+seek and destroy; the Fed chair's 10:00 speech cutting a live trade (022, the first Fed event to do so); payroll-week rules, with
+his own Thursday and Friday trades and a first-hour wait on a holiday Friday; layouts kept off the execution chart (monthly macro
+keys, new week gaps, Monday and Friday first presented gaps, the regular-hours gap drawn as a 'calculation' line, "five pillars");
+the 09:31 first presented gap; -0.5 projections of wicks and bodies; the pyramid rule and stop moves; clocks (10:30, named macros
+vs 021's generic ones); arrays (wick grading, inversion validated by closes, shadow, cork, entry drill); the market maker sell
+model's second stage as his model; T.G.I.F. 20/25/30% from the week's high), six conflicts, the tally (no DXY, yields or other
+markets), trades (E-mini, no paper label: 025 = 026's trade, 024, 022, 018, 017; 021 and 020 hypothetical; 019 a lecture) and
+differences from the old notes (018 is Thu 3 Sep; 017 was half covered by a limit, +$15,390 not ~$6.5k; 024's exits). Standing
+warnings: 025's fills give exactly his posted $31,150 for 026 (026's tags hid a 4-lot add and a buy-back); his spoken figures
+differ from the marks again (018 "$135", 017 "6470").
 
 ## Open decisions
 - None.
