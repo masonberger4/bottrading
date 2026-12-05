@@ -209,4 +209,43 @@ The rule is section 4's, unchanged:
 5. Only if strict v0.4 is above zero in each period alone, before costs and after E-mini costs, is the coordinator
    asked which unseen data a pre-registered model may use. Otherwise the answer is that the fuller model shows no edge.
 
-The 2019-22 cuts that this rule will be applied to are listed below, once those runs are in.
+### 9a. The 2019-22 runs of v0.3 (ledger rows 11 to 13)
+
+| Run | Trades | Winners | R before costs (t) | R, E-mini (t) | R, micro (t) | R, micro at NQ 25,000 |
+|---|---|---|---|---|---|---|
+| Study v0.3 (context layers logged only) | 1,341 | 17% | -0.19 (-2.9) | -0.24 (-3.7) | -0.59 (-8.8) | -0.36 |
+| Strict v0.3 (v0.2's gates) | 119 | 25% | +0.12 (+0.5) | +0.06 (+0.3) | -0.26 (-1.2) | -0.05 |
+| Strict v0.3s (every gate enforced) | 89 | 20% | -0.24 (-1.3) | -0.30 (-1.6) | -0.62 (-3.0) | -0.40 |
+
+By setup, study run, R before costs (trades): S1 +0.04 (161), S11 -0.08 (235), S4 -0.07 (74), S5 -0.40 (318), S20 -0.53
+(171); new: S12 -0.02 (93), S21 -0.07 (46), S6 +0.01 (37), S18 -0.18 (35), S23 -1.05 (23), S19 -0.31 (14), S22 +2.61
+(6, one trade of +18.4 R), S15 -0.10 (5), S9 adds +0.07 (123).
+
+S23 lost on all 23 trades, 17 of them on the bar it was filled. The cause is our stop, one tick beyond a 1-minute
+gap, 1.5 to 6 points in these years. His stop on 20 Aug was about 17 points beyond the gap. That reading of "stop
+over it" was fixed before the run, so it stays, and S23 as built goes through the rule below like any other cut.
+
+### 9b. The cuts the rule is applied to (fixed before 2010-13 is run with the new setups)
+
+78 cuts were tried on the 2019-22 study run, so about four |t| of 2 or more are expected by chance. Eleven have it.
+
+Did worse than the rest: setup S23 (t -11.1), setup S20 (-2.8), bank holiday (-2.8), March (-2.7), Thursday (-2.2),
+setup S5 (-2.2), entered 09:30 to 09:59 (-2.1).
+Did better than the rest: shorts (+2.5), the lowest third by displacement (+2.4), the second or later trade of the
+day (+2.1), 2021 (+2.1).
+
+Which of these can be said in the lectures' own words, and so can become a rule if 2010-13 agrees (rule 1):
+- S23, S20 or S5 set aside.
+- No entry in the first half hour after the bell: "its first 30 minutes raid the near pools on both sides, then the
+  real move starts" (R5.8), and the next start after a poor pre-market is 10:00 (R5.9).
+- Bank holidays are already out (L03).
+March, Thursday, the side, the year, the displacement third and the trade's number in the day are not his rules and
+cannot become ours from two periods of choose years. They are reported, not acted on.
+
+Gates (rule 2). In 2019-22 the failing trades did better than the rest for L04 side (+1.9), L01 January (+1.3),
+L16d (+0.8), L04 bias (+0.7), L13 calendar (+0.4), L13 done (+0.2) and L03 calendar (+0.1). Each that also points
+the wrong way in 2010-13 becomes logged-only in v0.4. As in section 6, a second form, v0.4b, keeps enforced every
+gate he states whose pooled t the wrong way is under 2.
+
+Runs on 2010-13, same code and numbers: study v0.3, strict v0.3, strict v0.3s. Then strict v0.4 and v0.4b on both
+periods.
