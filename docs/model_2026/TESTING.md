@@ -172,3 +172,41 @@ How to read it:
    at unseen data. Nothing here earns a look at sealed years.
 
 Scored runs in this thread: 9 (ledger rows 2 to 10). The first row is the earlier thread's.
+
+## 8. Written before the fuller model is run (v0.3, all fourteen setups)
+
+2026-12-05, new thread ("Add the missing engine setups"). The nine setups of section 7 item 5 are built; their
+rules and every number of ours are in ENGINE.md, "The nine setups added in v0.3". 22 synthetic-bar tests pass, and
+the changed engine reproduces all ten stored runs trade for trade. No bar of market data has been through any of
+the nine. The coordinator ruled: no fidelity check on his 2026 example days (2023-26 stays sealed), and every
+scored run joins the shared count.
+
+Runs on 2019-22, in this order, each a ledger row:
+1. Study v0.3: all fourteen setups, every context gate logged only. The input to the loss review.
+2. Strict v0.3: v0.2's gates (L04 side, L03 calendar, L01 January logged only).
+3. Strict v0.3s: every gate enforced, the model as MODEL.md stacks it.
+
+Judged as before: mean R a trade before costs and after Schwab costs (E-mini and micro rows), day-clustered t over
+every session, by setup. No pass or fail is declared from choose years.
+
+Loss review on the 2019-22 study run, by Mase's method (what the losers share, then a layer, then the whole model
+again; nothing tested in isolation): every gate, every setup, the adds, the clock, the side, the day tags. Each cut
+is its trades against the rest, R before costs, day-clustered t. The cuts with |t| of 2 or more are written down in
+section 9 before 2010-13 is run with the new setups.
+
+Known in advance: S15 needs 250 sessions of history, so it cannot trade in 2019 or before late 2011. An add counts
+as a trade of its own, so a day with adds carries more than one unit of risk.
+
+## 9. Written after 2019-22 and before 2010-13: how v0.4 will be chosen
+
+The rule is section 4's, unchanged:
+1. A cut from the 2019-22 review becomes a rule change only if its difference has the same sign in 2010-13, the
+   pooled day-clustered |t| over both periods is 2 or more, and the change can be said in the lectures' own words.
+   For a setup that means: set aside, as he sets aside what is not working "for now".
+2. A gate that points the wrong way in both periods becomes logged-only.
+3. No number in `Config` is re-tuned.
+4. v0.4 is then run strict on both periods. That score is in-sample and is not a claim.
+5. Only if strict v0.4 is above zero in each period alone, before costs and after E-mini costs, is the coordinator
+   asked which unseen data a pre-registered model may use. Otherwise the answer is that the fuller model shows no edge.
+
+The 2019-22 cuts that this rule will be applied to are listed below, once those runs are in.
