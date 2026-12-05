@@ -20,9 +20,13 @@ from .arrays import DayArrays
 from .config import GATES, Config
 from .context import NARROW, Context, DayCtx, near_levels
 from .data import Bars
-from .setups import SETUPS, Signal
+from .setups import SETUPS, Signal, add_signal
 
 START_T = 420        # [ICT R5.4] 07:00 is the start
+# Gates an S9 add takes from the position it is added to: the idea, its day and its level are the parent's. The add's
+# own array (L08), stop (L10), target (L11), size (L14), fill minute (L03) and half of the run (L16d) are scored anew.
+ADD_INHERITS = ("L01_regime", "L01_january", "L13_calendar", "L04_bias", "L04_side", "L06_level", "L13_done",
+                "L16a_calendar", "L16b_level", "L16e_after_stop")
 
 
 @dataclass
@@ -45,6 +49,8 @@ class Position:
     in_gap: int = 0
     mfe: float = 0.0
     mae: float = 0.0
+    is_add: bool = False           # an S9 add riding on the open position
+    n_adds: int = 0                # adds placed on this position (filled or resting)
 
 
 @dataclass
@@ -92,7 +98,7 @@ class Engine:
         g["L04_bias"] = (bool(ctx.bias) and not math.isnan(ctx.draw), ctx.draw_name)
         g["L04_side"] = (sig.side == ctx.bias, "")
         lv = near_levels(ctx.levels_at(t), sig.zone[0], sig.zone[1], tol)
-        own = {"S20": {"proj"}}.get(sig.setup, set())          # a level cannot vouch for itself
+        own = {"S20": {"proj"}}.get(sig.setup, set()) | set(sig.own)   # a level cannot vouch for itself
         lv = [x for x in lv if x.kind not in own]
         g["L06_level"] = (bool(lv), lv[0].name if lv else "")
         nar = [x for x in lv if x.kind in NARROW]
@@ -116,6 +122,7 @@ class Engine:
         else:
             ok = False
         g["L16e_after_stop"] = (ok, "")
+        g["L16d_add_half"] = (True, "")                        # set by the engine for an S9 add
         feat = dict(n_levels=len(lv), level=lv[0].name if lv else "", level_kinds="|".join(sorted({x.kind for x in lv})),
                     rr1=rr, in_macro=(t % 60 >= 50 or t % 60 <= 10))
         return g, max(1, min(n, cfg.max_micros)), feat
@@ -150,31 +157,33 @@ class Engine:
                     p.taken_t = int(t[a + hit[0]])
         if ctx.bias and not math.isnan(ctx.draw) and i_start > 0:
             st.draw_met = bool(h[:i_start].max() >= ctx.draw) if ctx.bias > 0 else bool(l[:i_start].min() <= ctx.draw)
-        setups = [SETUPS[x](ctx, A, t, cfg) for x in cfg.setups]
+        setups = [SETUPS[x](ctx, A, t, cfg) for x in cfg.setups if x != "S9"]
+        do_adds = "S9" in cfg.setups
         orders: list[Order] = []
         pos: Position | None = None
+        adds: list[Position] = []          # S9 adds riding on `pos`
+        add_orders: list[Order] = []
         n_tr0 = len(self.trades)
 
-        def close(i, px, reason, runner_px=None):
+        def close(P, i, px, reason):
             nonlocal pos
-            od, sig = pos.od, pos.od.sig
+            od, sig = P.od, P.od.sig
             side = sig.side
-            leg1 = pos.t1_px if pos.t1_px is not None else px
-            run = px if runner_px is None else runner_px
-            r1, r2 = (leg1 - pos.entry) * side / pos.d0, (run - pos.entry) * side / pos.d0
+            leg1 = P.t1_px if P.t1_px is not None else px
+            r1, r2 = (leg1 - P.entry) * side / P.d0, (px - P.entry) * side / P.d0
             two = len(sig.targets) > 1
             pf = cfg.partial_frac if two else 1.0
             rg = pf * r1 + (1 - pf) * r2
-            cm = 2 * (cfg.comm_side + cfg.fee_side_micro) / cfg.usd_pt_micro / pos.d0
-            ci = 2 * (cfg.comm_side + cfg.fee_side_mini) / cfg.usd_pt_mini / pos.d0
+            cm = 2 * (cfg.comm_side + cfg.fee_side_micro) / cfg.usd_pt_micro / P.d0
+            ci = 2 * (cfg.comm_side + cfg.fee_side_mini) / cfg.usd_pt_mini / P.d0
             nn = od.n
             n1 = nn if (not two or nn < cfg.min_micros_for_partial) else int(nn * cfg.partial_frac + 0.5)
-            usd = (n1 * r1 + (nn - n1) * r2) * pos.d0 * cfg.usd_pt_micro - nn * 2 * (cfg.comm_side + cfg.fee_side_micro)
-            rec = dict(date=day.date, setup=sig.setup, side=side, t_signal=int(t[od.i]), t_in=int(t[pos.i_in]),
-                       t_out=int(t[i]), entry=pos.entry, stop=pos.entry - side * pos.d0, d0=pos.d0,
-                       d0_frac=pos.d0 / ctx.px, t1=sig.targets[0], t2=sig.targets[1] if two else np.nan,
-                       exit=px, reason=reason, hit_t1=pos.t1_px is not None, R_gross=rg, R_micro=rg - cm,
-                       R_mini=rg - ci, R_micro_now=rg - cm * ctx.px / cfg.ref_px_now, n_micros=nn, usd_micro=usd, mfe_R=pos.mfe / pos.d0, mae_R=pos.mae / pos.d0,
+            usd = (n1 * r1 + (nn - n1) * r2) * P.d0 * cfg.usd_pt_micro - nn * 2 * (cfg.comm_side + cfg.fee_side_micro)
+            rec = dict(date=day.date, setup=sig.setup, side=side, t_signal=int(t[od.i]), t_in=int(t[P.i_in]),
+                       t_out=int(t[i]), entry=P.entry, stop=P.entry - side * P.d0, d0=P.d0,
+                       d0_frac=P.d0 / ctx.px, t1=sig.targets[0], t2=sig.targets[1] if two else np.nan,
+                       exit=px, reason=reason, hit_t1=P.t1_px is not None, R_gross=rg, R_micro=rg - cm,
+                       R_mini=rg - ci, R_micro_now=rg - cm * ctx.px / cfg.ref_px_now, n_micros=nn, usd_micro=usd, mfe_R=P.mfe / P.d0, mae_R=P.mae / P.d0,
                        weekday=ctx.weekday, month=day.date.month, year=day.date.year, bias=ctx.bias,
                        bias_age=ctx.bias_age, with_bias=side == ctx.bias, hr_overlap=ctx.hr_overlap,
                        draw=ctx.draw_name, tags="|".join(sorted(ctx.tags)), stops_before=st.stops,
@@ -183,12 +192,74 @@ class Engine:
             rec.update({f"g_{a}": bool(v[0]) for a, v in od.gates.items()})
             self.trades.append(rec)
             if reason == "stop":
-                st.stops += 1
-                st.last_stop_side = side
                 st.fails += 1
+                if not P.is_add:                                # an add stopped inside a live run is a failed array,
+                    st.stops += 1                               # not a stop-out of the idea (L16e reads the parent)
+                    st.last_stop_side = side
             if reason in ("target", "target2"):
                 st.target_met = True
-            pos = None
+            if P.is_add:
+                adds.remove(P)
+            else:
+                pos = None
+
+        def manage(P, i):
+            """One open position on bar `i`: the stop first, then the targets, then the time test."""
+            sig, side = P.od.sig, P.od.sig.side
+            P.mfe = max(P.mfe, (h[i] - P.entry) if side > 0 else (P.entry - l[i]))
+            P.mae = max(P.mae, (P.entry - l[i]) if side > 0 else (h[i] - P.entry))
+            if (l[i] <= P.stop) if side > 0 else (h[i] >= P.stop):
+                px = (min(P.stop, o[i]) if side > 0 else max(P.stop, o[i])) - side * slip
+                close(P, i, px, "be_stop" if P.t1_px is not None else "stop")
+                return
+            tg = sig.targets
+            reach = lambda T: (h[i] >= T + thr) if side > 0 else (l[i] <= T - thr)
+            if P.t1_px is None and tg and reach(tg[0]):
+                if len(tg) > 1:
+                    P.t1_px = tg[0]
+                    if cfg.be_after_t1:
+                        P.stop = P.entry
+                else:
+                    close(P, i, tg[0], "target")
+                    return
+            if P.t1_px is not None and reach(tg[1]):
+                close(P, i, tg[1], "target2")
+                return
+            if sig.gap_rules and cfg.max_candles_in_gap and P.t1_px is None:
+                if sig.zone[0] <= c[i] <= sig.zone[1]:
+                    P.in_gap += 1
+                    if P.in_gap > cfg.max_candles_in_gap:
+                        close(P, i, c[i] - side * slip, "time_test")
+
+        def fill_price(od, i, ti):
+            """What bar `i` does to a resting order: ("drop", None), ("wait", None) or ("fill", price)."""
+            sig, side = od.sig, od.sig.side
+            if i - od.i > sig.ttl or ti > sig.t_last:
+                return "drop", None
+            if sig.kind == "limit":
+                hit = (l[i] <= sig.px - thr) if side > 0 else (h[i] >= sig.px + thr)
+                px = (min(sig.px, o[i]) if side > 0 else max(sig.px, o[i])) if hit else None
+            elif sig.kind == "market":                          # sent at the last close: fills at this open
+                hit, px = True, o[i] + side * slip
+            else:
+                hit = (h[i] >= sig.px) if side > 0 else (l[i] <= sig.px)
+                px = ((max(sig.px, o[i]) if side > 0 else min(sig.px, o[i])) + side * slip) if hit else None
+            if not hit:
+                return "wait", None
+            if (px <= sig.stop) if side > 0 else (px >= sig.stop):
+                return "drop", None                             # the bar opened beyond the stop: the setup is gone
+            ok3, why = calmod.gate_l03(ctx.tags, ti, cfg)       # the fill minute must be allowed too
+            if not ok3:
+                od.gates["L03_calendar"] = (False, why)
+                if cfg.enforced("L03_calendar"):
+                    return "drop", None
+            return "fill", px
+
+        def drop_adds(i, side):
+            """The position is gone: its adds go with it at this bar's close, and nothing more is added."""
+            for P in list(adds):
+                close(P, i, c[i] - side * slip, "parent")
+            add_orders.clear()
 
         for i in range(i_start, n):
             ti = int(t[i])
@@ -203,80 +274,64 @@ class Engine:
             if ctx.bias and not math.isnan(ctx.draw) and not st.draw_met:
                 st.draw_met = bool(h[i] >= ctx.draw) if ctx.bias > 0 else bool(l[i] <= ctx.draw)
 
-            # (2) the open position
-            if pos is not None and i > pos.i_in:
-                sig, side = pos.od.sig, pos.od.sig.side
-                pos.mfe = max(pos.mfe, (h[i] - pos.entry) if side > 0 else (pos.entry - l[i]))
-                pos.mae = max(pos.mae, (pos.entry - l[i]) if side > 0 else (h[i] - pos.entry))
-                if (l[i] <= pos.stop) if side > 0 else (h[i] >= pos.stop):
-                    px = (min(pos.stop, o[i]) if side > 0 else max(pos.stop, o[i])) - side * slip
-                    close(i, px, "be_stop" if pos.t1_px is not None else "stop")
-                else:
-                    tg = sig.targets
-                    reach = lambda T: (h[i] >= T + thr) if side > 0 else (l[i] <= T - thr)
-                    if pos.t1_px is None and tg and reach(tg[0]):
-                        if len(tg) > 1:
-                            pos.t1_px = tg[0]
-                            if cfg.be_after_t1:
-                                pos.stop = pos.entry
-                        else:
-                            close(i, tg[0], "target")
-                    if pos is not None and pos.t1_px is not None and reach(tg[1]):
-                        close(i, tg[1], "target2")
-                    if pos is not None and sig.gap_rules and cfg.max_candles_in_gap and pos.t1_px is None:
-                        if sig.zone[0] <= c[i] <= sig.zone[1]:
-                            pos.in_gap += 1
-                            if pos.in_gap > cfg.max_candles_in_gap:
-                                close(i, c[i] - side * slip, "time_test")
+            # (2) the open position, its adds first (their stops are the closer ones)
+            if pos is not None:
+                side0 = pos.od.sig.side
+                for P in list(adds):
+                    if i > P.i_in:
+                        manage(P, i)
+                if i > pos.i_in:
+                    manage(pos, i)
+                if pos is None:
+                    drop_adds(i, side0)
 
             # (3) resting orders
             if pos is None and orders:
                 for od in list(orders):
-                    sig, side = od.sig, od.sig.side
-                    if i - od.i > sig.ttl or ti > sig.t_last:
+                    what, px = fill_price(od, i, ti)
+                    if what == "drop":
                         orders.remove(od)
+                    if what != "fill":
                         continue
-                    if sig.kind == "limit":
-                        hit = (l[i] <= sig.px - thr) if side > 0 else (h[i] >= sig.px + thr)
-                        px = (min(sig.px, o[i]) if side > 0 else max(sig.px, o[i])) if hit else None
-                    elif sig.kind == "market":                          # sent at the last close: fills at this open
-                        hit, px = True, o[i] + side * slip
-                    else:
-                        hit = (h[i] >= sig.px) if side > 0 else (l[i] <= sig.px)
-                        px = ((max(sig.px, o[i]) if side > 0 else min(sig.px, o[i])) + side * slip) if hit else None
-                    if not hit:
-                        continue
-                    if (px <= sig.stop) if side > 0 else (px >= sig.stop):
-                        orders.remove(od)                               # the bar opened beyond the stop: the setup is
-                        continue                                        # gone before it could fill, so no trade
-                    ok3, why = calmod.gate_l03(ctx.tags, ti, cfg)       # the fill minute must be allowed too
-                    if not ok3:
-                        od.gates["L03_calendar"] = (False, why)
-                        if cfg.enforced("L03_calendar"):
-                            orders.remove(od)
-                            continue
                     if st.stops:
                         st.reversal_used = True                         # [L16e] the one try after a stop-out is spent
-                    pos = Position(od, i, px, sig.stop, abs(px - sig.stop))
                     orders.clear()
                     for su in setups:
-                        if su.name == sig.setup and hasattr(su, "filled"):
+                        if su.name == od.sig.setup and hasattr(su, "filled"):
                             su.filled()
-                    if pos.d0 <= 0 or ((l[i] <= pos.stop) if side > 0 else (h[i] >= pos.stop)):
-                        pos.d0 = max(pos.d0, cfg.tick)
-                        pos.mae = pos.d0
-                        close(i, pos.stop - side * slip, "stop")
+                    P = Position(od, i, px, od.sig.stop, abs(px - od.sig.stop))
+                    pos = P
+                    side = od.sig.side
+                    if P.d0 <= 0 or ((l[i] <= P.stop) if side > 0 else (h[i] >= P.stop)):
+                        P.d0 = max(P.d0, cfg.tick)
+                        P.mae = P.d0
+                        close(P, i, P.stop - side * slip, "stop")
                     break
+            elif pos is not None and add_orders:                        # (3b) S9: resting adds
+                for od in list(add_orders):
+                    what, px = fill_price(od, i, ti)
+                    if what != "wait":
+                        add_orders.remove(od)
+                    if what != "fill":
+                        continue
+                    side = od.sig.side
+                    P = Position(od, i, px, od.sig.stop, abs(px - od.sig.stop), is_add=True)
+                    adds.append(P)
+                    if P.d0 <= 0 or ((l[i] <= P.stop) if side > 0 else (h[i] >= P.stop)):
+                        P.d0 = max(P.d0, cfg.tick)
+                        P.mae = P.d0
+                        close(P, i, P.stop - side * slip, "stop")
 
             # order upkeep on the closed bar: [ICT R8.6] far-half body, [ICT R9.5] do not chase
-            for od in list(orders):
-                sig, side = od.sig, od.sig.side
-                mid = (sig.zone[0] + sig.zone[1]) / 2
-                if sig.gap_rules and cfg.far_half_cancel and ((c[i] < mid) if side > 0 else (c[i] > mid)) and i > od.i:
-                    orders.remove(od)
-                    st.fails += 1
-                elif sig.chase_cancel and sig.targets and ((h[i] >= sig.targets[0]) if side > 0 else (l[i] <= sig.targets[0])):
-                    orders.remove(od)
+            for book in (orders, add_orders):
+                for od in list(book):
+                    sig, side = od.sig, od.sig.side
+                    mid = (sig.zone[0] + sig.zone[1]) / 2
+                    if sig.gap_rules and cfg.far_half_cancel and ((c[i] < mid) if side > 0 else (c[i] > mid)) and i > od.i:
+                        book.remove(od)
+                        st.fails += 1
+                    elif sig.chase_cancel and sig.targets and ((h[i] >= sig.targets[0]) if side > 0 else (l[i] <= sig.targets[0])):
+                        book.remove(od)
 
             # (4) detectors on the closed bar
             if ti < cfg.flat_time:
@@ -300,11 +355,37 @@ class Engine:
                     orders[:] = [x for x in orders if x.sig.setup != sig.setup]
                     orders.append(Order(sig, i, g, nn, feat))
 
+                # (4b) S9: an add inside the open position's unfinished run [ICT S9, R9.6, R12.34]
+                if do_adds and pos is not None and not pos.is_add:
+                    got = add_signal(pos.od.sig.side, pos.entry, pos.entry - pos.od.sig.side * pos.d0, pos.stop,
+                                     pos.od.sig, pos.i_in, pos.n_adds, A, i, cfg)
+                    if got is not None:
+                        sig, half_ok = got
+                        dmin = cfg.stop_min_frac * ctx.px
+                        if abs(sig.px - sig.stop) < dmin:
+                            sig.stop = sig.px - sig.side * dmin
+                        _to_ticks(sig, cfg.tick)
+                        g, nn, feat = self._gates(sig, ctx, ti, st)
+                        for k_ in ADD_INHERITS:                         # the idea is the parent's
+                            g[k_] = pos.od.gates[k_]
+                        g["L16d_add_half"] = (half_ok, "")
+                        blocked = self._blocked(sig, g)
+                        self.signals.append(dict(date=day.date, t=ti, setup="S9", side=sig.side, placed=not blocked,
+                                                 in_position=True, blocked_by="|".join(blocked),
+                                                 **{f"g_{a}": bool(v[0]) for a, v in g.items()}))
+                        if not blocked:
+                            pos.n_adds += 1
+                            add_orders[:] = [Order(sig, i, g, 1, feat)]   # one micro, one resting add at a time
+
             # (5) exit minute
             if pos is not None and ti >= min(pos.od.sig.t_exit, cfg.flat_time):
-                close(i, c[i] - pos.od.sig.side * slip, "flat")
+                side0 = pos.od.sig.side
+                close(pos, i, c[i] - side0 * slip, "flat")
+                drop_adds(i, side0)
         if pos is not None:                                              # session ended early (half day)
-            close(n - 1, c[n - 1] - pos.od.sig.side * slip, "flat")
+            side0 = pos.od.sig.side
+            close(pos, n - 1, c[n - 1] - side0 * slip, "flat")
+            drop_adds(n - 1, side0)
         day_tr = self.trades[n_tr0:]
         self.dayrows.append(dict(date=day.date, weekday=ctx.weekday, bias=ctx.bias, hr=ctx.hr,
                                  tags="|".join(sorted(ctx.tags)), n_trades=len(day_tr),

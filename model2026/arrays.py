@@ -73,3 +73,46 @@ class DayArrays:
                 return float(self.l[s])
             k -= 1
         return np.nan
+
+
+def five_min(h, l, t, t0: int, t_now: int):
+    """5-minute candles on the clock from `t0`, only those complete at the close of the 1-minute bar at `t_now`
+    (start + 4 <= t_now). Returns (start minute, high, low, index of the candle's last 1-minute bar) as arrays."""
+    m = (t >= t0) & (t <= t_now)
+    idx = np.flatnonzero(m)
+    if not len(idx):
+        z = np.array([])
+        return z.astype(int), z, z, z.astype(int)
+    b = (t[idx] - t0) // 5
+    u = np.unique(b)
+    u = u[t0 + u * 5 + 4 <= t_now]
+    st = (t0 + u * 5).astype(int)
+    hh = np.array([h[idx[b == x]].max() for x in u])
+    ll = np.array([l[idx[b == x]].min() for x in u])
+    last = np.array([idx[b == x][-1] for x in u], int)
+    return st, hh, ll, last
+
+
+def swing_points(v: np.ndarray, top: bool) -> np.ndarray:
+    """Positions of three-candle swing highs (top) or lows in `v`; every one is confirmed by the candle after it."""
+    if len(v) < 3:
+        return np.array([], int)
+    if top:
+        return np.flatnonzero((v[1:-1] > v[:-2]) & (v[1:-1] >= v[2:])) + 1
+    return np.flatnonzero((v[1:-1] < v[:-2]) & (v[1:-1] <= v[2:])) + 1
+
+
+def smooth_groups(vals: np.ndarray, pos: np.ndarray, tol: float, top: bool) -> list:
+    """Relative equal highs (lows): groups of two or more swing points within `tol`. Returns (level, last position)
+    per group; the level is the group's highest high (lowest low), where the stops rest beyond."""
+    out = []
+    order = np.argsort(-vals if top else vals)
+    used = np.zeros(len(vals), bool)
+    for a in order:
+        if used[a]:
+            continue
+        grp = [b for b in order if not used[b] and abs(vals[b] - vals[a]) <= tol]
+        if len(grp) >= 2:
+            out.append((float(vals[a]), int(max(pos[b] for b in grp))))
+            used[grp] = True
+    return out

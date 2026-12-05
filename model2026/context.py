@@ -53,6 +53,12 @@ class DayCtx:
     tags: frozenset = frozenset()
     levels: list = field(default_factory=list)
     pools: list = field(default_factory=list)
+    # ---- read by the setups added in v0.3 only ----
+    darrays: list = field(default_factory=list)   # live daily arrays near price: dicts {lo, hi, dir, k}        (S21)
+    zones: list = field(default_factory=list)     # (lo, hi, kind, name): week gap, earlier opening gaps, daily arrays (S19)
+    nwog: tuple = ()                              # (prior week's last close, this week's first print)          (S22)
+    old_high: float = float("nan")                # highest high of the last s15_high_days sessions            (S15)
+    up_days: int = 0                              # up closes among the last seven sessions                     (S15)
 
     def levels_at(self, t: int):
         return [x for x in self.levels if x.t_known <= t]
@@ -119,6 +125,14 @@ class Context:
         self.days = bars.days
         self._bias = _daily_arrays(self.days, cfg)
         self.fpg_prev: dict[int, tuple] = {}      # day index -> (lo, hi) of that day's first presented gap (engine fills it)
+        hs = np.array([d.h for d in self.days], float)
+        cs = np.array([d.c for d in self.days], float)
+        n, w = len(hs), cfg.s15_high_days
+        self._old_high = np.full(n, np.nan)       # [OURS, S15] known before day k: sessions k - w .. k - 1
+        for k in range(w, n):
+            self._old_high[k] = hs[k - w:k].max()
+        up = np.concatenate([[0.0], (np.diff(cs) > 0).astype(float)])
+        self._up_days = np.array([int(up[max(0, k - 7):k].sum()) for k in range(n)])
 
     def _five(self, day: Day, t0: int, t1: int):
         """5-minute highs and lows of the session between clock minutes [t0, t1)."""
@@ -156,9 +170,13 @@ class Context:
         if not np.isnan(prev.rth_h):
             L += [Level(prev.rth_h, "pd_hl", "pdh", -360), Level(prev.rth_l, "pd_hl", "pdl", -360)]
             P += [Pool(prev.rth_h, 1, "pdh", -360), Pool(prev.rth_l, -1, "pdl", -360)]
+        Z: list[tuple] = []                                # arrays with two edges, for S19
+        near: list[dict] = []
         for a in arrays:                                   # daily arrays with their quarter grades [ICT R6.9]
             if abs((a["lo"] + a["hi"]) / 2 - prev.c) > 0.03 * px:
                 continue
+            near.append(a)
+            Z.append((a["lo"], a["hi"], "daily_array", f"dfvg{a['k']}"))
             for q in range(5):
                 L.append(Level(a["lo"] + (a["hi"] - a["lo"]) * q / 4, "daily_array", f"dfvg{a['k']}_{q}", -360))
         # opening range gaps of earlier days: high, low, midpoint [ICT R6.5]
@@ -167,12 +185,16 @@ class Context:
             if not (np.isnan(dj.open930) or np.isnan(pj.rth_close)):
                 for q, nm in ((0, "base"), (0.5, "mid"), (1, "open")):
                     L.append(Level(pj.rth_close + (dj.open930 - pj.rth_close) * q, "org_prev", f"org{k - j}_{nm}", -360))
+                Z.append((min(pj.rth_close, dj.open930), max(pj.rth_close, dj.open930), "org_prev", f"org{k - j}"))
         # new week opening gap: last close of the prior week to the first print of this week [ICT R2.2]
         j = k
         while j > 0 and days[j].date.isocalendar()[1] == day.date.isocalendar()[1]:
             j -= 1
+        nwog = ()
         if j >= 0 and j + 1 <= k:
             a0, a1 = days[j].c, days[j + 1].o
+            nwog = (float(a0), float(a1))
+            Z.append((min(a0, a1), max(a0, a1), "nwog", "nwog"))
             for q, nm in ((0, "close"), (0.5, "mid"), (1, "open")):
                 L.append(Level(a0 + (a1 - a0) * q, "nwog", f"nwog_{nm}", -360))
         if k - 1 in self.fpg_prev:                         # yesterday's first presented gap [ICT R6.6]
@@ -237,7 +259,8 @@ class Context:
             if cands:
                 draw, dname = min(cands, key=lambda z: abs(z[0] - ref))
         return DayCtx(k, day, day.date.weekday(), px, bias, age, draw, dname, ov >= cfg.hr_overlap, ov,
-                      org, base, pm, pm_end, tags, L, P)
+                      org, base, pm, pm_end, tags, L, P, darrays=near, zones=Z, nwog=nwog,
+                      old_high=float(self._old_high[k]), up_days=int(self._up_days[k]))
 
 
 def near_levels(levels, lo: float, hi: float, tol: float):
