@@ -6,6 +6,8 @@ A quote is text between straight double quotes; it is split on " ... " and on
 bracketed insertions like [encroachment], and every piece of four words or more
 must occur in the transcript (case and punctuation ignored). Every h:mm:ss in
 the extract must be a block start in the transcript, or lie inside the video.
+Text inside [chart ...] brackets is skipped: it holds on-screen labels and frame
+times, which are not spoken, so keep quoted on-screen text inside those brackets.
 """
 import re, sys, os
 
@@ -30,6 +32,7 @@ def main():
         starts = re.findall(r'^\[(\d:\d\d:\d\d)\]', raw, flags=re.M)
         tx = norm(re.sub(r'^\[\d:\d\d:\d\d\]', ' ', raw, flags=re.M))
         body = open(f, encoding='utf-8').read().split('<!-- DRAFT ONLY')[0]
+        body = re.sub(r'\[chart[^\]\n]*\]', ' ', body)
         nq = nb = 0
         for q in re.findall(r'"([^"\n]*)"', body):
             for piece in re.split(r'\s*\.\.\.\s*|\[[^\]]*\]', q):
