@@ -1,4 +1,4 @@
-# 2026 lecture model outline: progress and handoff (updated 2026-12-05 01:40 UTC)
+# 2026 lecture model outline: progress and handoff (updated 2026-12-05 05:50 UTC)
 
 Asked by Mase 2026-12-04 19:27 and 19:28 UTC (thread "Outline an ICT model from the 2026 lectures",
 cmsg_01FAHERC1Lsrg2bYtrKuRHmPKDm2CUjt7mQ5Yuk7PWG2Ww). Read `README.md` in this folder first: scope, sources,
@@ -7,9 +7,12 @@ extract format, layer tags, batch table.
 ## Steps
 1. Find transcripts and frames: DONE (144 transcripts in the repo; frames for 001-143 on the laptop; 144 has none).
 2. Set up the review: DONE (README, `scripts/ict2026_tx.py`, `sheet.py`, extract format).
-3. Review every video, one extract each: 37 of 144 done (B01 = 143-139, B02 = 138-129, B03 = 128-121, B04 = 120-115, B05 = 114-107). NEXT: batch
-   B06 = videos 106-099, oldest first (106, then 105 ... 099). Batch table in README. Batches run ONE AT A TIME, each in a fresh thread
-   (coordinator's ruling 19:41 UTC: no parallel threads; Mase's usage and one-laptop-writer rules).
+3. Review every video, one extract each: 45 of 144 done (B01 = 143-139, B02 = 138-129, B03 = 128-121, B04 = 120-115, B05 = 114-107,
+   B06 = 106-099). NEXT: batch B07 = videos 098-089, oldest first (098, then 097 ... 089). Batch table in README. Batches ran ONE AT A
+   TIME, each in a fresh thread (coordinator's ruling 19:41 UTC: no parallel threads; Mase's usage and one-laptop-writer rules). From
+   B07 the project memory index says frames are being copied per batch to `/mnt/project-files/mentorship/model_2026/frames/` so that
+   batches can run in the cloud two or three at once (Mase 2026-12-05 04:45 UTC; thread "Draft upcoming lecture batches from
+   transcripts"); ask the coordinator which way your batch runs before starting a laptop reader.
 4. Write `OUTLINE.md` from the extracts (collate by layer tag, then write; later videos replace earlier ones
    where he changes a rule, and both are cited).
 5. Section on what the series leaves out (built from every extract's "Left open" list plus the layers no video fills).
@@ -66,6 +69,19 @@ extract format, layer tags, batch table.
    from a later hover or from the review video (110's 09:30 low read 25,185.75 live and 25,178.00 closed in 109).
    A reader's report reaches the thread only after the thread's turn ends, so end the turn to receive it. B05's
    reports are `b05_report_NNN.txt` (113 and 107 have `a` and `b` parts).
+   B06 LESSONS: eleven reader runs, one at a time (106 took two, 103 three, the others one each: 45 to 115 saved
+   frames, 17 to 25 minutes). Ask for EVERY saved frame at full size and name every-frame windows around orders.
+   TradingView prints exact prices in order notices ("Market order executed ... Sell 1 at ..."), in position, stop
+   and limit tags, in execution marks ("N @ price"; a price ending .11 or .13 is an average of several fills) and in
+   the hover header (O H L C), so ask for those by name; live Fib labels are unreadable at 720p, so get the anchors
+   and do the arithmetic. A paper account can let price pass a stop or a limit without executing (103). Recorded
+   reviews run on their own clock (104 at 18:13, 102 at 08:41 two days later, 099 at 11:51 the next day), so give
+   the offset and the traded day. Much of what he names is never drawn (the bolo in 099, stops, the second gap in
+   100): ask for the candle prices around the place and rebuild it, marked "my reading". Put "no extra sections,
+   one message" in every instruction (the 105 reader still sent a second message). A draft assumption written
+   before the frames is often wrong (103's "no gap", 104's exit sizes, 099's "sold into 26,711"), so re-read the
+   transcript passage against each report before filling. B06's reports are `b06_report_NNN.txt` (106 a and b,
+   103 a, b and c) and `b06_frame_lists.txt`.
 4. What to hunt for, beyond the layer list: every trade or dated call with entry, stop, partials, exit and
    clock times (the fidelity anchor); every mention, even in passing, of day of week, news or calendar, Fed and
    rates, DXY, bonds or yields, other markets; every "I would not trade when"; every place he says a rule is
@@ -115,6 +131,26 @@ the 16 to 17 Mar daily gap he uses as a level in 111 and 110 is the roll itself;
 minutes" came inside 30 minutes on one of the four mornings with frames; evening streams exist (113 runs 18:39 to
 20:49 ET, 111 from 20:18), so take the clock offset from the first frame before mapping his words to candles; bond
 yields again not mentioned, the Fed only as a guess about a new chair in May, DXY only as a daily read.
+`extracts/BATCH_B06.md` (13 to 18 Apr 2026, one trading week): ten rules (the opening gap sets the side and its three
+draws, what drops the half-gap draw, the lunch macro and its evening twin, no re-entry after targets, TGIF and TGIF
+deferred, which gap, the "bolo", handling a real position, the paper drills, event horizon levels), six conflicts,
+the tally, real trades with marks in 104 (30 micros short), 102 (35 micros short, 21:50 to 21:54) and 099 (13 then 10
+micros long on Fri 17 Apr, about +$3,150 as marked), paper drills in 103 and 101, and the differences from the old
+notes. More standing warnings: his account of a trade can differ from the execution marks (099: "tapped off two" is a
+buy of six on the chart, the final "stop-out" is a sale at the high), so record the marks; the week's daily targets
+26,562.75 and 26,859.00 are B-ADJ-on prices of the 28 Jan 2026 and 30 Oct 2025 highs (off: 26,349.00 and 26,399.50),
+and "September 30th" in 100 is 30 October; one target can have three prices (June contract 25,715.00, continuous
+25,497.25 off and 25,708.75 on); two "event horizons" were used on 17 Apr (26,711 and 26,835.75); the half gap came
+in the first minute on 16 Apr and never on 17 Apr; DXY and bond yields not mentioned, the Fed only as the new chair
+in May.
+Notes for B07 (098-089): 099 was recorded Sat 18 Apr and he says he is back "Tuesday", so 098 is probably Tue 21 Apr
+2026 (check the date tag). Levels carried in: daily lines 26,859.00 and 26,562.75 (B-ADJ on); Fri 17 Apr daily
+O 26,464.25 H 26,883.00 L 26,443.25 C 26,825.50, last 1-minute price 26,842.00; Thu 16:14 close 26,456.75 and Fri
+09:30 open 26,692.75 (gap 236.00, half 26,574.75, never reached); the 09:20 gap ~26,756.75 to ~26,773.0; "Minor
+Buyside Liquidity" 26,812.50. The bolo is defined at 099 0:18:00-0:20:00 and is not drawn on any frame; by the
+candles it runs from the 09:47 and 09:48 bodies (~26,659.5) to the midpoint of the 09:48 lower wick (~26,646), and
+the same construction is drawn on the 10:20 wick (26,741.25 to 26,699.00, midpoint 26,720.25). Entry drills are in
+103 and 101.
 
 ## Open decisions
 - None.
