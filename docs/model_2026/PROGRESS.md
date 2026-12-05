@@ -1,4 +1,4 @@
-# 2026 lecture model outline: progress and handoff (updated 2026-12-05 07:30 UTC, B10, B11 and B12 done, B13 part 1 merged)
+# 2026 lecture model outline: progress and handoff (updated 2026-12-05 08:45 UTC, all 13 batches done: 144 of 144)
 
 Asked by Mase 2026-12-04 19:27 and 19:28 UTC (thread "Outline an ICT model from the 2026 lectures",
 cmsg_01FAHERC1Lsrg2bYtrKuRHmPKDm2CUjt7mQ5Yuk7PWG2Ww). Read `README.md` in this folder first: scope, sources,
@@ -7,10 +7,10 @@ extract format, layer tags, batch table.
 ## Steps
 1. Find transcripts and frames: DONE (144 transcripts in the repo; frames for 001-143 on the laptop; 144 has none).
 2. Set up the review: DONE (README, `scripts/ict2026_tx.py`, `sheet.py`, extract format).
-3. Review every video, one extract each: 136 of 144 done (B01 = 143-139, B02 = 138-129, B03 = 128-121, B04 = 120-115, B05 = 114-107,
-   B06 = 106-099, B07 = 098-089, B08 = 088-074, B09 = 073-056, B10 = 055-041, B11 = 040-026, B12 = 025-017 and B13 part 1 =
-   016-008; B07 to B13 were read in the cloud on 2026-12-05). NEXT: B13 part 2 = 007-001 and 144 (its own handoff:
-   /mnt/project-files/mentorship/handoff_model2026_B13_2026-12-05.md). Batch table in README. Batches ran ONE AT A
+3. Review every video, one extract each: DONE, 144 of 144 (B01 = 143-139, B02 = 138-129, B03 = 128-121, B04 = 120-115, B05 = 114-107,
+   B06 = 106-099, B07 = 098-089, B08 = 088-074, B09 = 073-056, B10 = 055-041, B11 = 040-026, B12 = 025-017 and B13 =
+   016-001 and 144 (two parts, PR 459 and the part 2 PR; 144 from its transcript only, it has no frames); B07 to B13 were read
+   in the cloud on 2026-12-05). NEXT: steps 4 to 6 in the synthesis thread the coordinator starts. Batch table in README. Batches ran ONE AT A
    TIME, each in a fresh thread (coordinator's ruling 19:41 UTC: no parallel threads; Mase's usage and one-laptop-writer rules). From
    B07 the project memory index says frames are being copied per batch to `/mnt/project-files/mentorship/model_2026/frames/` so that
    batches can run in the cloud two or three at once (Mase 2026-12-05 04:45 UTC; thread "Draft upcoming lecture batches from
@@ -232,6 +232,18 @@ markets), trades (E-mini, no paper label: 025 = 026's trade, 024, 022, 018, 017;
 differences from the old notes (018 is Thu 3 Sep; 017 was half covered by a limit, +$15,390 not ~$6.5k; 024's exits). Standing
 warnings: 025's fills give exactly his posted $31,150 for 026 (026's tags hid a 4-lot add and a buy-back); his spoken figures
 differ from the marks again (018 "$135", 017 "6470").
+
+`extracts/BATCH_B13.md` (Fri 4 Sep to Wed 28 Oct 2026, plus the 28 Nov lecture 144; 010, 009 and 003 silent; 003 is the
+execution video of 004's payroll short and completes its fills): eight items (the new-student pillars and, for beginners, all
+intraday positions closed by 10:30 (144); the 07:00-09:00 range labelled and projected, 07:00-08:30 on 08:30 news days; first,
+displacement and reflection gaps, and two weeks of Monday/Friday gaps kept; event horizon as partial and as entry where a -2.5
+projection meets it (004); wick rules and the settlement toggle by widest imbalance or longest wick; news fades for advanced
+students only, never holding into payroll, CPI or PPI, FOMC 14:40-14:50; T.G.I.F. carried to Monday, quarterly shifts, the Q4
+seasonal low, the pre-election "fluff up", NQ/ES/YM divergence on the front-month
+contracts as the sign of a quarterly shift (144); "double tap" exits and defensive arrays (006)), five conflicts, the tally (no DXY, no yields), fourteen trades and
+the differences from the old notes (007 is Tue 29 Sep, not Thanksgiving week; 004's event horizon is 31,216.00, not 31,146.75).
+Standing warnings: his figures differ from the fills again (004 "just less than $25,000", fills ~$23,000; 144 "No losses" after
+a stop-out); 144 dates his midterm call to 27 Oct while 001 was recorded 28 Oct.
 
 ## Open decisions
 - None.
