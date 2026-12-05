@@ -399,3 +399,80 @@ Known in advance:
 - The early partial needs the trade halfway to its first target, a median two stops away. Section 11 counted 9% to
   15% of stop-outs that far ahead. The first step of the stop needs only a close through a short-term high or low
   beyond the entry.
+
+## 14. v0.5 on both periods (ledger rows 21 to 28)
+
+In-sample, as section 13 says. The layer's rules were committed (f638c3d) before the first run, and with the layer
+off the engine reproduced all twenty stored runs trade for trade. 15 synthetic tests cover the layer (49 in all).
+
+| Run | Years | Trades | Winners | R before costs (t) | R, E-mini (t) | R, micro | R, micro at NQ 25,000 (t) |
+|---|---|---|---|---|---|---|---|
+| Study v0.4 (layer off) | 2019-22 | 1,319 | 17% | -0.17 (-2.6) | -0.23 (-3.4) | -0.57 | -0.34 (-5.1) |
+| Study v0.5 | 2019-22 | 1,265 | 36% | -0.16 (-3.5) | -0.22 (-4.7) | -0.56 | -0.33 (-7.1) |
+| Strict v0.5 | 2019-22 | 139 | 36% | +0.04 (+0.3) | -0.01 (-0.1) | -0.34 | -0.12 (-0.8) |
+| Strict v0.5b (every gate) | 2019-22 | 90 | 33% | -0.12 (-0.7) | -0.17 (-0.9) | -0.48 | -0.27 (-1.5) |
+| Study v0.4 (layer off) | 2010-13 | 1,206 | 18% | -0.30 (-4.3) | -0.56 (-7.9) | -2.17 | -0.50 (-7.1) |
+| Study v0.5 | 2010-13 | 1,139 | 31% | -0.28 (-5.4) | -0.55 (-10.0) | -2.19 | -0.48 (-9.0) |
+| Strict v0.5 | 2010-13 | 197 | 37% | -0.21 (-2.0) | -0.49 (-4.2) | -2.19 | -0.43 (-3.7) |
+| Strict v0.5b (every gate) | 2010-13 | 122 | 34% | -0.28 (-2.5) | -0.54 (-4.3) | -2.17 | -0.49 (-4.0) |
+
+In dollars at $1,000 risked a trade, strict v0.5: 2019-22 +$6,100 before costs, -$1,400 after E-mini costs (worst
+drawdown $17,300) and -$47,500 after micro costs (drawdown $54,500); 2010-13 -$41,700 before costs and -$96,000
+after E-mini costs (drawdown $96,000).
+
+By the rule of section 13 the answer is: no edge shown. Strict v0.5 is below zero in 2010-13 before costs (t -2.0)
+and below zero after E-mini costs in both periods. It does not earn a look at unseen data, and the engine lane
+stops here. No number of the layer is changed.
+
+The layer's own effect, session by session (`runs/model2026/layer_effect_v05.csv`):
+
+| Pair | Years | Total R before costs, layer off to on | t of the daily difference |
+|---|---|---|---|
+| Study v0.4 to v0.5 | 2019-22 | -227 to -203 | +0.4 |
+| Strict v0.4 to v0.5 | 2019-22 | +0.1 to +6.1 | +0.5 |
+| Strict v0.4b to v0.5b | 2019-22 | -20.4 to -10.4 | +0.9 |
+| Study v0.4 to v0.5 | 2010-13 | -365 to -319 | +0.8 |
+| Strict v0.4 to v0.5 | 2010-13 | -5.7 to -41.7 | -1.4 |
+| Strict v0.4b to v0.5b | 2010-13 | -20.9 to -34.4 | -0.9 |
+
+No pair is distinguishable from zero, and the strict pairs point opposite ways in the two periods.
+
+What the layer did, in both periods:
+- It did what his words say. Exits at the first stop fell from 71% to 74% of trades to 59% (study runs), winners
+  rose from 17% and 18% to 36% and 31%, and a stop-out after the stop had moved paid +0.7 R on average (336 and 292
+  trades). Of the first-stop exits that remain, 18% and 14% had been ahead by one stop (32% and 27% before) and 4%
+  and 3% by two (15% and 13%). The trades section 11 pointed at were saved.
+- It paid for that out of the winners. Trades of +3 R or more fell from 99 to 63 in 2019-22 (their total from
+  +623 R to +345 R) and from 79 to 54 in 2010-13 (+486 R to +267 R); the average winner fell from about +3.3 R to
+  +1.4 R. A stop at cost, or behind the start of the last leg, is taken by an ordinary pullback on a 1-minute chart
+  before the target is reached.
+- The two cancel: +24 R on 1,300 trades in 2019-22 and +45 R in 2010-13 in the study runs.
+- It cannot reach the trades that lose at once. Of the first-stop exits that remain, 62% to 65% come within two
+  minutes of the fill and about a quarter on the fill bar. That is the entry and the stop behind candle one, not
+  management.
+- Drawdown after E-mini costs is smaller with the layer in 2019-22 ($17,300 against $33,400 at $1,000 risk) and
+  larger in 2010-13 ($96,000 against $65,400).
+- Adds: far fewer are taken (52 and 72 against 123 and 162), because the position is often out at cost before a
+  new gap forms.
+- By setup with the layer on, study runs, R before costs (trades), 2019-22 then 2010-13: S1 -0.04 (161), -0.51
+  (136); S4 -0.26 (74), -0.13 (93); S5 -0.28 (318), -0.21 (228); S11 -0.02 (242), -0.40 (212); S20 -0.43 (177),
+  -0.40 (135); S12 -0.07 (96), -0.30 (80); S6 -0.02 (38), +0.40 (46); S21 +0.16 (47), -0.45 (66); S18 +0.02 (35),
+  -0.35 (40); S19 -0.30 (14), -0.29 (15); S22 +2.46 (6), -0.20 (7); S15 -0.26 (5), 0.00 (9); S9 adds -0.32 (52),
+  +0.09 (72). No setup is above zero in both periods.
+
+Scored runs in this thread: 8 (ledger rows 21 to 28), which join the shared count.
+
+## 15. Where this leaves the model
+
+1. All fourteen of his [H] setups and his three [H] management rules (the partial after a fast run, the stop moved
+   on closes, the structure trail) are built and tested whole on both choose periods. 28 scored runs.
+2. No version makes money after costs in either period. Management changes the shape of the result (more small
+   wins, fewer full stop-outs, fewer large wins) and not the total.
+3. The loss sits where section 11 put it: the entry, and a stop behind candle one on a 1-minute chart. Most
+   stop-outs come within two minutes, before anything can be managed.
+4. The engine lane stops here with "no edge shown" (the coordinator's instruction for this thread). Nothing is
+   re-tuned. The leads of section 11 (S11 against the daily bias; S6) are still leads found after the fact; the
+   layer did not strengthen them, and S6 is no longer above zero in both periods.
+5. What is left of L12 he judges by eye or withholds (R12.10, R12.11, R12.13, R12.23, R12.24, R12.26, R12.31).
+6. Nothing here opens 2014-18 or 2023 on, and nothing here asks to.
+

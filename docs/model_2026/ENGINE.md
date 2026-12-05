@@ -199,6 +199,11 @@ python runs/model2026/regress.py        # with the layer off, all twenty stored 
 python runs/model2026/layer_effect.py strict_v04_2019_22 strict_v05_2019_22   # the layer's own effect, day by day
 ```
 
+What it showed (TESTING.md sections 13 to 15): v0.5 was run whole on 2019-22 and 2010-13 after these rules were
+committed. Strict v0.5: +0.04 R a trade before costs (t 0.3) and -0.01 R after E-mini costs in 2019-22; -0.21 R
+(t -2.0) in 2010-13. The layer saves the trades that came back and shortens the winners by about as much. No edge
+shown.
+
 ## Run it
 
 ```
