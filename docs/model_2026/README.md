@@ -80,7 +80,7 @@ says "you know this from before" without restating it, record it under "Left ope
 | B05 | 114-107 | 8 | DONE 2026-12-05 (extracts + BATCH_B05.md) |
 | B06 | 106-099 | 8 | DONE 2026-12-05 (extracts + BATCH_B06.md) |
 | B07 | 098-089 | 10 | DONE 2026-12-05 (extracts + BATCH_B07.md; frames read in the cloud) |
-| B08 | 088-074 | 15 | |
+| B08 | 088-074 | 15 | DONE 2026-12-05 (extracts + BATCH_B08.md; frames read in the cloud) |
 | B09 | 073-056 | 18 | DONE 2026-12-05 (extracts + BATCH_B09.md; frames read in the cloud) |
 | B10 | 055-041 | 15 | |
 | B11 | 040-026 | 15 | |

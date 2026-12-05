@@ -1,4 +1,4 @@
-# 2026 lecture model outline: progress and handoff (updated 2026-12-05 06:50 UTC)
+# 2026 lecture model outline: progress and handoff (updated 2026-12-05 06:55 UTC)
 
 Asked by Mase 2026-12-04 19:27 and 19:28 UTC (thread "Outline an ICT model from the 2026 lectures",
 cmsg_01FAHERC1Lsrg2bYtrKuRHmPKDm2CUjt7mQ5Yuk7PWG2Ww). Read `README.md` in this folder first: scope, sources,
@@ -7,9 +7,9 @@ extract format, layer tags, batch table.
 ## Steps
 1. Find transcripts and frames: DONE (144 transcripts in the repo; frames for 001-143 on the laptop; 144 has none).
 2. Set up the review: DONE (README, `scripts/ict2026_tx.py`, `sheet.py`, extract format).
-3. Review every video, one extract each: 73 of 144 done (B01 = 143-139, B02 = 138-129, B03 = 128-121, B04 = 120-115, B05 = 114-107,
-   B06 = 106-099, B07 = 098-089 and B09 = 073-056; B07 and B09 were read in the cloud on 2026-12-05). NEXT: B08 = 088-074 (in its own
-   thread), then B10 = 055-041 and B11 = 040-026, which can run in parallel from their tars. Batch table in README. Batches ran ONE AT A
+3. Review every video, one extract each: 88 of 144 done (B01 = 143-139, B02 = 138-129, B03 = 128-121, B04 = 120-115, B05 = 114-107,
+   B06 = 106-099, B07 = 098-089, B08 = 088-074 and B09 = 073-056; B07, B08 and B09 were read in the cloud on 2026-12-05). NEXT:
+   B10 = 055-041 and B11 = 040-026, which can run in parallel from their tars. Batch table in README. Batches ran ONE AT A
    TIME, each in a fresh thread (coordinator's ruling 19:41 UTC: no parallel threads; Mase's usage and one-laptop-writer rules). From
    B07 the project memory index says frames are being copied per batch to `/mnt/project-files/mentorship/model_2026/frames/` so that
    batches can run in the cloud two or three at once (Mase 2026-12-05 04:45 UTC; thread "Draft upcoming lecture batches from
@@ -97,6 +97,10 @@ extract format, layer tags, batch table.
    Quote on-screen text only inside `[chart ...]`; the quote checker strips those and fails on quotes it cannot find in
    the transcript. Record disagreements between videos as open items rather than force them (091 and 092 on the 28 Apr
    open; 091 and 093 on Friday's box). The browser layout varies (091's clock sits elsewhere), so find the clock first.
+   B08 LESSONS (cloud): the same method. Frames are 1152x720 (sheet cell 768 wide, so crop at x1.5). Evening and weekend
+   recordings (086, 084, 078, 080, 074) need the clock offset from a frame before his words are mapped to candles. When
+   he opens a Fib's settings, the Coordinates tab prints both anchors (074 0:46:15); otherwise two Fib labels give the
+   anchors by arithmetic (074: 0.5 and 1.25 labels gave 101.005 and 101.356).
 4. What to hunt for, beyond the layer list: every trade or dated call with entry, stop, partials, exit and
    clock times (the fidelity anchor); every mention, even in passing, of day of week, news or calendar, Fed and
    rates, DXY, bonds or yields, other markets; every "I would not trade when"; every place he says a rule is
@@ -177,6 +181,16 @@ the playlist jumps from 29 Apr (091) to 11 May (090); 094 and 090 are silent cli
 Notes for B08 (088-074): by the frames 089 is Wed 13 May, so 088 is that date or later (check the tag). Levels carried
 in from 11 to 13 May: Mon high pool 29,414.50 and 'Sellside Liquidity' 29,279.25 (090); Wed 08:30 candle high 29,361.25,
 event horizon 29,336.50, T2 re-entry average ~29,138.2 (089).
+`extracts/BATCH_B08.md` (14 May to 28 Jun 2026: late May, the payroll week, 7 to 9 Jun, 18 to 28 Jun): nine rules (event
+horizon and nested horizons, the unrealized dealing range projected 1.25 with a low-hanging-fruit and an extreme anchor,
+bodies against a midpoint and wick over order block, inversion-gap validation by close and volume imbalances turned
+balanced ranges, the B-ADJ toggle for volume imbalances, targets and SMT, the previous day's range rule, clocks incl.
+opening range to 10:00 and evening macros, sell-stop entry on refusal, management and risk), seven conflicts, the tally,
+fourteen trades in twelve videos (NQ shorts and longs 088 to 075, one ES long 087, one crude short 086, paper in 076 and
+074) and the differences from the old notes (dates fixed for 088, 077, 075 and 074). More standing warnings: three
+videos are daily-only reviews (080, 077, 074); the dollar index is read for currencies, crude and metals only, and
+074's "all the other markets" is its widest form; the Fed appears only as the new chair and a headline; no yields; the
+B-ADJ tooltip reads Adjust for contract changes (075, 074), and he uses it to find SMT (074 0:41:30 to 0:49:00).
 `extracts/BATCH_B09.md` (29 Jun to 20 Jul 2026: the holiday week, the CPI and PPI week, Mon 20 Jul): nine rules (the week
 framed from the daily chart with the opening gap as the premium draw and daily equal lows as the discount draw, release
 weeks, day-of-week rules incl. holiday Monday and Friday's time limit, T.G.I.F. measured, grading daily arrays and the
