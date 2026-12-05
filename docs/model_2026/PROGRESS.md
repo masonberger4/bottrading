@@ -1,4 +1,4 @@
-# 2026 lecture model outline: progress and handoff (updated 2026-12-05 07:07 UTC, B11 done)
+# 2026 lecture model outline: progress and handoff (updated 2026-12-05 07:09 UTC, B10 and B11 done)
 
 Asked by Mase 2026-12-04 19:27 and 19:28 UTC (thread "Outline an ICT model from the 2026 lectures",
 cmsg_01FAHERC1Lsrg2bYtrKuRHmPKDm2CUjt7mQ5Yuk7PWG2Ww). Read `README.md` in this folder first: scope, sources,
@@ -7,9 +7,9 @@ extract format, layer tags, batch table.
 ## Steps
 1. Find transcripts and frames: DONE (144 transcripts in the repo; frames for 001-143 on the laptop; 144 has none).
 2. Set up the review: DONE (README, `scripts/ict2026_tx.py`, `sheet.py`, extract format).
-3. Review every video, one extract each: 103 of 144 done (B01 = 143-139, B02 = 138-129, B03 = 128-121, B04 = 120-115, B05 = 114-107,
-   B06 = 106-099, B07 = 098-089, B08 = 088-074, B09 = 073-056 and B11 = 040-026; B07 to B09 and B11 were read in the cloud on
-   2026-12-05). B10 = 055-041 runs in its own thread (add its 15 when it merges: 118). NEXT: B12 = 025-017 (frames not copied yet). Batch table in README. Batches ran ONE AT A
+3. Review every video, one extract each: 118 of 144 done (B01 = 143-139, B02 = 138-129, B03 = 128-121, B04 = 120-115, B05 = 114-107,
+   B06 = 106-099, B07 = 098-089, B08 = 088-074, B09 = 073-056, B10 = 055-041 and B11 = 040-026; B07 to B11 were read in the cloud on
+   2026-12-05). NEXT: B12 = 025-017 (frames not copied yet). Batch table in README. Batches ran ONE AT A
    TIME, each in a fresh thread (coordinator's ruling 19:41 UTC: no parallel threads; Mase's usage and one-laptop-writer rules). From
    B07 the project memory index says frames are being copied per batch to `/mnt/project-files/mentorship/model_2026/frames/` so that
    batches can run in the cloud two or three at once (Mase 2026-12-05 04:45 UTC; thread "Draft upcoming lecture batches from
@@ -199,11 +199,15 @@ regular-hours gap, reclaimed gaps, management), six conflicts, the tally, eleven
 shorts with no paper label in 073, 072, 067, 064, 062, 061 and 056; paper in 071 and 066) and the differences from the old notes.
 More standing warnings: his dollar totals differ from the marks (064, 058); the lunch macro has four clocks across
 batches; 062 says no more trades that week and 061 is the next morning's trade; DXY only as a daily read, no yields.
-Notes for B10 (055-041): by the old notes 054 is Tue 21 Jul and 055 Wed 22 Jul (check date tags). Levels carried in
-from Mon 20 Jul: 09:30 open 29,045.00 ('RTH ORG High'), Fri 17 Jul settlement 28,738.50, gap midpoint 28,892.50 (reached
-10:55), the 'Wednesday 12pm ET 60min BISI' from 15 Jul (~29,225 to ~29,330, low 29,224.50), old high 29,109.25, equal
-highs at 29,537.75 called "sus" in 060, 'Buyside Liquidity' 30,077.75 (Wed 15 Jul high), daily equal lows 28,512.00
-(met Fri 17 Jul); open calls: full gap closure to ~28,738.50 then the equal highs above (056).
+`extracts/BATCH_B10.md` (Tue 21 Jul to Fri 7 Aug 2026: 21-24 Jul, the FOMC week with the Saturday lecture 044/043, NFP
+week 042/041): seven items (time-based ranges as the data set with the 07:00 to 09:00 -0.5 projection and the tethering rule,
+the 08:30 cut on news days; the regular-hours opening range gap graded with half gap by 10:00 and -0.2/-0.5/-1; the first full
+management plan in 043; daily chain of custody and three-day clusters; which gap to pick; management incl. the one-contract
+probe and the cookie partial; clocks), eleven conflicts, the tally, fifteen trades in nine videos (E-mini with no paper label
+in 055, 053, 052, 051, 050, 048, 045, 042; 041 demo) and the differences from the old notes (055 is Tue 21 Jul; 052 and 048
+silent with no notes). Standing warnings: captions misstate chart levels (044 28,400.75 is 28,480.75; 041 -2.05 is -2.5);
+he trades NFP Thursday and Friday against his beginner rule; no DXY, yields or Fed-rate rule; 042 says bonds and index
+futures have no fundamental driver. B11 was already done, so no levels are carried forward.
 `extracts/BATCH_B11.md` (Mon 10 Aug to Tue 25 Aug 2026: CPI/PPI week, 17-22 Aug, Jackson Hole week): ten items (the 07:00 to
 09:00 rule stated as a rule with its caveats, grading that range and anchoring arrays to its octants, the -0.5/-1 projection,
 the Monday New Week Opening Gap framework and 08:30 expansion, Obsidian, the gap life cycle and its four grades, management
