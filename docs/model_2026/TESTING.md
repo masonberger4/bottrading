@@ -172,3 +172,190 @@ How to read it:
    at unseen data. Nothing here earns a look at sealed years.
 
 Scored runs in this thread: 9 (ledger rows 2 to 10). The first row is the earlier thread's.
+
+## 8. Written before the fuller model is run (v0.3, all fourteen setups)
+
+2026-12-05, new thread ("Add the missing engine setups"). The nine setups of section 7 item 5 are built; their
+rules and every number of ours are in ENGINE.md, "The nine setups added in v0.3". 22 synthetic-bar tests pass, and
+the changed engine reproduces all ten stored runs trade for trade. No bar of market data has been through any of
+the nine. The coordinator ruled: no fidelity check on his 2026 example days (2023-26 stays sealed), and every
+scored run joins the shared count.
+
+Runs on 2019-22, in this order, each a ledger row:
+1. Study v0.3: all fourteen setups, every context gate logged only. The input to the loss review.
+2. Strict v0.3: v0.2's gates (L04 side, L03 calendar, L01 January logged only).
+3. Strict v0.3s: every gate enforced, the model as MODEL.md stacks it.
+
+Judged as before: mean R a trade before costs and after Schwab costs (E-mini and micro rows), day-clustered t over
+every session, by setup. No pass or fail is declared from choose years.
+
+Loss review on the 2019-22 study run, by Mase's method (what the losers share, then a layer, then the whole model
+again; nothing tested in isolation): every gate, every setup, the adds, the clock, the side, the day tags. Each cut
+is its trades against the rest, R before costs, day-clustered t. The cuts with |t| of 2 or more are written down in
+section 9 before 2010-13 is run with the new setups.
+
+Known in advance: S15 needs 250 sessions of history, so it cannot trade in 2019 or before late 2011. An add counts
+as a trade of its own, so a day with adds carries more than one unit of risk.
+
+## 9. Written after 2019-22 and before 2010-13: how v0.4 will be chosen
+
+The rule is section 4's, unchanged:
+1. A cut from the 2019-22 review becomes a rule change only if its difference has the same sign in 2010-13, the
+   pooled day-clustered |t| over both periods is 2 or more, and the change can be said in the lectures' own words.
+   For a setup that means: set aside, as he sets aside what is not working "for now".
+2. A gate that points the wrong way in both periods becomes logged-only.
+3. No number in `Config` is re-tuned.
+4. v0.4 is then run strict on both periods. That score is in-sample and is not a claim.
+5. Only if strict v0.4 is above zero in each period alone, before costs and after E-mini costs, is the coordinator
+   asked which unseen data a pre-registered model may use. Otherwise the answer is that the fuller model shows no edge.
+
+### 9a. The 2019-22 runs of v0.3 (ledger rows 11 to 13)
+
+| Run | Trades | Winners | R before costs (t) | R, E-mini (t) | R, micro (t) | R, micro at NQ 25,000 |
+|---|---|---|---|---|---|---|
+| Study v0.3 (context layers logged only) | 1,341 | 17% | -0.19 (-2.9) | -0.24 (-3.7) | -0.59 (-8.8) | -0.36 |
+| Strict v0.3 (v0.2's gates) | 119 | 25% | +0.12 (+0.5) | +0.06 (+0.3) | -0.26 (-1.2) | -0.05 |
+| Strict v0.3s (every gate enforced) | 89 | 20% | -0.24 (-1.3) | -0.30 (-1.6) | -0.62 (-3.0) | -0.40 |
+
+By setup, study run, R before costs (trades): S1 +0.04 (161), S11 -0.08 (235), S4 -0.07 (74), S5 -0.40 (318), S20 -0.53
+(171); new: S12 -0.02 (93), S21 -0.07 (46), S6 +0.01 (37), S18 -0.18 (35), S23 -1.05 (23), S19 -0.31 (14), S22 +2.61
+(6, one trade of +18.4 R), S15 -0.10 (5), S9 adds +0.07 (123).
+
+S23 lost on all 23 trades, 17 of them on the bar it was filled. The cause is our stop, one tick beyond a 1-minute
+gap, 1.5 to 6 points in these years. His stop on 20 Aug was about 17 points beyond the gap. That reading of "stop
+over it" was fixed before the run, so it stays, and S23 as built goes through the rule below like any other cut.
+
+### 9b. The cuts the rule is applied to (fixed before 2010-13 is run with the new setups)
+
+78 cuts were tried on the 2019-22 study run, so about four |t| of 2 or more are expected by chance. Eleven have it.
+
+Did worse than the rest: setup S23 (t -11.1), setup S20 (-2.8), bank holiday (-2.8), March (-2.7), Thursday (-2.2),
+setup S5 (-2.2), entered 09:30 to 09:59 (-2.1).
+Did better than the rest: shorts (+2.5), the lowest third by displacement (+2.4), the second or later trade of the
+day (+2.1), 2021 (+2.1).
+
+Which of these can be said in the lectures' own words, and so can become a rule if 2010-13 agrees (rule 1):
+- S23, S20 or S5 set aside.
+- No entry in the first half hour after the bell: "its first 30 minutes raid the near pools on both sides, then the
+  real move starts" (R5.8), and the next start after a poor pre-market is 10:00 (R5.9).
+- Bank holidays are already out (L03).
+March, Thursday, the side, the year, the displacement third and the trade's number in the day are not his rules and
+cannot become ours from two periods of choose years. They are reported, not acted on.
+
+Gates (rule 2). In 2019-22 the failing trades did better than the rest for L04 side (+1.9), L01 January (+1.3),
+L16d (+0.8), L04 bias (+0.7), L13 calendar (+0.4), L13 done (+0.2) and L03 calendar (+0.1). Each that also points
+the wrong way in 2010-13 becomes logged-only in v0.4. As in section 6, a second form, v0.4b, keeps enforced every
+gate he states whose pooled t the wrong way is under 2.
+
+Runs on 2010-13, same code and numbers: study v0.3, strict v0.3, strict v0.3s. Then strict v0.4 and v0.4b on both
+periods.
+
+## 10. 2010-13 with all fourteen setups, and v0.4 by the rule of section 9
+
+| Run | Years | Trades | Winners | R before costs (t) | R, E-mini (t) | R, micro at NQ 25,000 (t) |
+|---|---|---|---|---|---|---|
+| Study v0.3 | 2010-13 | 1,243 | 18% | -0.32 (-4.6) | -0.59 (-8.3) | -0.53 (-7.4) |
+| Strict v0.3 | 2010-13 | 183 | 21% | -0.07 (-0.4) | -0.35 (-1.8) | -0.28 (-1.5) |
+| Strict v0.3s | 2010-13 | 130 | 20% | -0.18 (-1.2) | -0.45 (-2.7) | -0.39 (-2.4) |
+
+By setup, study run, R before costs (trades), 2019-22 then 2010-13:
+
+| Setup | 2019-22 | 2010-13 | Setup | 2019-22 | 2010-13 |
+|---|---|---|---|---|---|
+| S1 | +0.04 (161) | -0.52 (136) | S12 lunch macro | -0.02 (93) | +0.05 (78) |
+| S4 | -0.07 (74) | -0.06 (91) | S6 first hour's range | +0.01 (37) | +0.56 (43) |
+| S5 | -0.40 (318) | -0.34 (227) | S21 daily array | -0.07 (46) | -0.61 (66) |
+| S11 | -0.08 (235) | -0.47 (198) | S18 last hour | -0.18 (35) | -0.34 (39) |
+| S20 | -0.53 (171) | -0.32 (134) | S23 macro trap | -1.05 (23) | -0.86 (37) |
+| S9 adds | +0.07 (123) | -0.23 (163) | S19 release morning | -0.31 (14) | -0.23 (15) |
+| S15 old high | -0.10 (5) | -0.01 (9) | S22 Monday week gap | +2.61 (6) | -1.31 (7) |
+
+Only S6 is above zero in both periods (+0.01 and +0.56 on 80 trades; pooled t +2.4 against the rest, one of 74
+cuts checked across both periods, so it is a lead and not a result). S12 is at zero in both. Every other setup is
+below zero in at least one period.
+
+The frozen cuts of 9b on 2010-13 (`runs/model2026/pooled_cuts_v03.csv`; pooled t with each period's mean removed):
+
+| Cut | 2019-22: in the cut / the rest | 2010-13: in the cut / the rest | Same sign | Pooled t | Rule 1 |
+|---|---|---|---|---|---|
+| Setup S23 | -1.05 / -0.17 | -0.86 / -0.30 | yes | -2.1 | set aside |
+| Setup S20 | -0.53 / -0.14 | -0.32 / -0.32 | no difference | -1.9 | stays |
+| Entered 09:30 to 09:59 | -0.31 / -0.02 | -0.35 / -0.29 | yes | -1.8 | stays |
+| Setup S5 | -0.40 / -0.12 | -0.34 / -0.31 | yes | -1.7 | stays |
+| Bank holiday | -0.60 / -0.17 | -0.53 / -0.31 | yes | -2.2 | already out (L03) |
+| Thursday | -0.42 / -0.13 | -0.16 / -0.36 | no | -0.5 | not his rule |
+| Shorts | -0.01 / -0.34 | -0.36 / -0.28 | no | +1.5 | not his rule |
+| Second or later trade of the day | -0.06 / -0.30 | -0.04 / -0.61 | yes | +4.6 | see below |
+
+The calendar layers hold again on the wider model: Holy Week (pooled t -2.9), the eve of a big release (-2.3) and
+his poor-calendar days as a set, L16a (-2.1). The second-or-later cut is the adds: an add exists only once the
+first entry is working, so it starts from a better place. Among first entries the order in the day shows nothing
+(first -0.19, later -0.25 in 2019-22; -0.40 and -0.24 in 2010-13).
+
+Gates, rule 2 (failing trades against the rest, 2019-22 then 2010-13):
+- L04 side: +0.30 and +0.14 better, the wrong way in both (pooled t +1.95). Logged only.
+- L04 bias: +0.13 and +0.02, the wrong way in both. Logged only.
+- L03 calendar: +0.02 and +0.14, the wrong way in both. Logged only.
+- L01 January: better in 2019-22, slightly worse in 2010-13. No longer the wrong way in both, so it is enforced again.
+- L16d (the pyramid rule): the table of 9a compared adds past the equilibrium with every other trade, which is the
+  wrong yardstick for a gate that scores only adds. Among adds: 0.00 against +0.10 in 2019-22 (the right way) and
+  +0.11 against -0.37 in 2010-13 (the wrong way). Not the wrong way in both, so it stays enforced. This corrects the
+  line in 9b.
+- L13 calendar, L13 done, L01 regime, L16a, L16b, L16e, L06: not the wrong way in both. Enforced.
+
+v0.4 (`model_config("v0.4")`): S23 as built set aside; L04 side, L04 bias and L03 calendar logged only; every other
+gate enforced; no number changed. v0.4b: S23 set aside and every gate enforced, because no stated gate has a pooled
+t of 2 or more the wrong way (L04 side is at 1.95).
+
+S23 is set aside as built, not as taught: 40 of its 60 trades were stopped on the bar they filled, behind a stop of
+half a point to 11.5 points. A stop where he put his, well above the array, is a different rule and would need unseen data.
+
+## 11. v0.4 strict on both periods, and what the losing trades share
+
+In-sample: v0.4's rules were chosen on these years.
+
+| Run | Years | Trades | Winners | R before costs (t) | R, E-mini (t) | R, micro | R, micro at NQ 25,000 (t) |
+|---|---|---|---|---|---|---|---|
+| Strict v0.4 | 2019-22 | 137 | 24% | +0.00 (0.0) | -0.05 (-0.3) | -0.38 | -0.17 (-0.9) |
+| Strict v0.4b (every gate) | 2019-22 | 88 | 20% | -0.23 (-1.2) | -0.28 (-1.5) | -0.59 | -0.39 (-2.0) |
+| Strict v0.4 | 2010-13 | 201 | 23% | -0.03 (-0.2) | -0.30 (-1.6) | -1.98 | -0.24 (-1.3) |
+| Strict v0.4b (every gate) | 2010-13 | 128 | 20% | -0.16 (-1.0) | -0.42 (-2.5) | -2.01 | -0.36 (-2.2) |
+
+In dollars at $1,000 risked a trade, strict v0.4: 2019-22 -$7,300 after E-mini costs (worst drawdown $33,400) and
+-$52,700 after micro costs (drawdown $71,200); 2010-13 -$60,400 after E-mini costs (drawdown $65,400).
+
+By rule 5 of section 9 the answer is: the fuller model shows no edge. With all fourteen setups it is at zero before
+costs under the chosen gates, below zero with every gate enforced, and below zero after Schwab costs in both
+periods on either contract. It does not earn a look at unseen data. Strict v0.4's five best trades add up to +40 R
+in 2019-22 and +45 R in 2010-13 against totals of 0 and -6 R.
+
+What the losing trades share, in both periods and in both the study and the strict runs:
+- They are stop-outs that come at once. About half of all stop-outs are within two minutes of the fill and a fifth
+  to a quarter are on the fill bar. The stop behind candle one is a few points, inside the noise of the minute.
+- They were often right first. 22% to 30% of stop-outs had been ahead by the size of the stop or more, and 9% to
+  15% by twice it, before coming back (counted on the bars before the one that stopped them). The first target is a median four stops away, and the engine moves nothing
+  until that target trades. His own management does: a partial after a fast run (R11.8), the stop moved on closes
+  one step at a time (R10.18), trailing on structure (R12.3). That layer, L12 beyond the first stop, is the part of
+  the model the series withholds (section 7b of the outline) and the engine has not built.
+- Winners are rare and large: 17% to 25% of trades, about +3 R to +3.5 R each. The result rests on a few trades.
+- The calendar marks the worse days (section 10). The setup, the clock, the side and the level gates do not
+  separate losers from winners in both periods.
+- Costs: on an E-mini 0.05 R a trade in 2019-22; on micros 0.4 R. In 2010-13 a micro round trip cost more than the stop.
+
+Leads, not results (each found after the fact on these years, each needs unseen data):
+- S11 against the daily bias: +0.13 R (132 trades) and -0.20 R (114) in the study runs against -0.34 R (103) and
+  -0.87 R (80) with it. The same lead as section 6, on mostly the same trades.
+- S6, the first hour's range: +0.01 R (37) and +0.56 R (43). Its five best trades carry it.
+- A management layer in his words (the second bullet above). It would be built and written down first, then run
+  whole, as a v0.5.
+
+Scored runs in this thread: 10 (ledger rows 11 to 20), which join the shared count.
+
+## 12. Where this leaves the model
+
+1. All fourteen of his [H] setups are built and tested whole on both choose periods.
+2. No version makes money after costs in either period. The best, strict v0.4, is at zero before costs.
+3. His calendar and regime layers still do real work as filters. His entries, as we read them onto 1-minute bars,
+   do not reach their targets more often than chance at that distance.
+4. What is left untested is what he does after the entry. That is where the losing trades point.
+5. Nothing here opens 2014-18 or 2023 on, and nothing here asks to.

@@ -29,9 +29,14 @@ GATES = (
     "L16a_calendar", # loss filter (a): his poor-calendar days as a hard filter (student scope)
     "L16b_level",    # loss filter (b): entry at a projection, daily array, gap grade, week gap or range extreme
     "L16e_after_stop",  # loss filter (e): after a stop-out stand aside, or take the other side once
+    "L16d_add_half",    # loss filter (d): an add only in the entry-side half of the run (always true for a first entry)  [ICT R12.34]
 )
 # L05 (clock), L07 (setup), L09 (entry) are the detectors themselves, not gates. L12 is management.
-# L16c is L13_done. L16d (adds) waits for S9. L16f is the `stop_mode` switch below.
+# L16c is L13_done. L16d applies to S9 adds only. L16f is the `stop_mode` switch below.
+
+BASE_SETUPS = ("S1", "S4", "S5", "S11", "S20")                      # built in v0.1
+NEW_SETUPS = ("S19", "S12", "S22", "S6", "S21", "S23", "S18", "S15", "S9")   # built in v0.3 (S9 = adds, handled by the engine)
+ALL_SETUPS = BASE_SETUPS + NEW_SETUPS
 
 
 @dataclass(frozen=True)
@@ -130,6 +135,39 @@ class Config:
     s20_window: tuple = (9 * 60, 10 * 60)
     s20_stop_frac: float = 0.25        # [OURS; "Stop: not shown"] a quarter of the range beyond the projection
 
+    # ---- the nine setups added in v0.3 (docs/model_2026/ENGINE.md, "The nine setups added in v0.3") ----
+    # S19 release morning [ICT S19, R3.3, R3.8]
+    s19_start: int = 8 * 60 + 45       # [ICT R3.4 "about 15 minutes"; C4 open] the earliest minute an order may rest
+    s19_reach_until: int = 10 * 60 + 30  # [OURS] the print must reach one of the two marked arrays by 10:30
+    s19_last: int = 11 * 60            # [OURS] last minute the order may fill (his fills: 08:55 to 10:21)
+    s19_min_dist_frac: float = 0.001   # [OURS] a marked array is at least 0.1% of price from the 08:29 close
+    # S12 lunch macro [ICT S12, R5.11, R11.13]
+    s12_window: tuple = (10 * 60 + 30, 13 * 60 + 30)   # [ICT R5.11] 11:30 to 13:30, starting no earlier than 10:30
+    # S22 Monday run to the new week opening gap [ICT S22]
+    s22_window: tuple = (8 * 60 + 30, 9 * 60)          # [ICT S22 "at 08:30"; OURS the gap must form by 09:00]
+    s22_last: int = 9 * 60 + 29        # [OURS] the order may fill until the bell
+    s22_untouched_from: int = -240     # [OURS] "never traded to it": no trade back into the gap from 20:00 Sunday on
+    s22_min_dist_frac: float = 0.0015  # [OURS] price has moved at least 0.15% of price away from the gap ...
+    s22_max_dist_frac: float = 0.010   # [OURS for "some crazy runaway", 7c item 42] ... and no more than 1%
+    # S6 first hour's dealing range [ICT S6]
+    s6_window: tuple = (10 * 60 + 30, 12 * 60)         # [ICT S6 "at 10:30"; OURS to 12:00, his fills 10:54 to 12:00]
+    # S21 inside a graded daily array [ICT S21]
+    s21_window: tuple = (7 * 60, 11 * 60 + 30)         # [OURS] his fills run 07:13 to 11:21
+    s21_min_array_frac: float = 0.0032  # [OURS] the daily array is at least 16 level-tolerances high, so that its
+                                        #   eighths are two tolerances apart and "on an octant" means something
+    # S23 macro trap [ICT S23, R5.7, R13.25]
+    s23_windows: tuple = ((9 * 60 + 50, 10 * 60 + 10), (10 * 60 + 50, 11 * 60 + 10), (13 * 60 + 50, 14 * 60 + 10))
+    s23_trend_eff: float = 0.6         # [OURS for "trending" 07:00-09:00, R5.19] net move / range; logged, not required
+    # S18 last hour [ICT S18, R5.13]
+    s18_window: tuple = (15 * 60 + 15, 15 * 60 + 45)
+    # S15 short near the all-time high [ICT S15, R6.21, R4.20]
+    s15_window: tuple = (7 * 60, 11 * 60 + 30)         # [OURS] his four shorts: 08:16 to 10:51
+    s15_high_days: int = 250           # [OURS] the "old high" is the highest high of the last 250 sessions
+    s15_near_frac: float = 0.01        # [OURS] "near": the prior close is within 1% of it
+    s15_up_days: int = 5               # [OURS for "a long run of up-close days"] 5 of the last 7 closes were up
+    # S9 adds [ICT S9, R9.6, R12.34]
+    s9_max_adds: int = 3               # [ICT 122 "a position of four micro contracts"] three adds at most, one micro each
+
     def with_(self, **kw) -> "Config":
         return replace(self, **kw)
 
@@ -146,7 +184,7 @@ class Config:
 # only, so the trades each one WOULD have blocked are in the log beside the ones it lets through.
 STUDY_SOFT = frozenset({
     "L01_regime", "L01_january", "L03_calendar", "L13_calendar", "L04_bias", "L04_side", "L06_level",
-    "L13_done", "L16a_calendar", "L16b_level", "L16e_after_stop",
+    "L13_done", "L16a_calendar", "L16b_level", "L16e_after_stop", "L16d_add_half",
 })
 
 
@@ -159,6 +197,7 @@ def study_config(base: Config | None = None) -> Config:
 # for a close so nothing inside a 1-minute bar is guessed. No number is re-tuned.
 V02_SOFT = frozenset({"L04_side", "L03_calendar", "L01_january"})
 V02B_SOFT = frozenset({"L04_side"})        # sensitivity: his stated calendar and January rules stay enforced
+V04_SOFT = frozenset({"L04_side", "L04_bias", "L03_calendar"})   # wrong way in both periods on the v0.3 study runs
 
 
 def model_config(model: str = "v0.1", study: bool = False) -> Config:
@@ -167,6 +206,14 @@ def model_config(model: str = "v0.1", study: bool = False) -> Config:
         cfg = Config()
     elif model in ("v0.2", "v0.2b"):
         cfg = Config(s5_entry="close", soft=V02_SOFT if model == "v0.2" else V02B_SOFT)
+    elif model in ("v0.3", "v0.3s"):
+        # v0.3 = v0.2's gates with all fourteen setups; v0.3s = the same setups with EVERY gate enforced (MODEL.md as stacked)
+        cfg = Config(s5_entry="close", setups=ALL_SETUPS, soft=V02_SOFT if model == "v0.3" else frozenset())
+    elif model in ("v0.4", "v0.4b"):
+        # chosen by the rule of TESTING.md section 9 from the v0.3 study runs of both periods: S23 as built is set
+        # aside; v0.4 logs L04 side, L04 bias and L03 calendar only; v0.4b enforces every gate.
+        cfg = Config(s5_entry="close", setups=tuple(x for x in ALL_SETUPS if x != "S23"),
+                     soft=V04_SOFT if model == "v0.4" else frozenset())
     else:
         raise ValueError(f"unknown model {model!r}")
     return cfg.with_(soft=STUDY_SOFT) if study else cfg

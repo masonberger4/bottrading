@@ -1,4 +1,4 @@
-# The engine built from the 2026 lecture model (v0.1)
+# The engine built from the 2026 lecture model (v0.1 to v0.3)
 
 2026-12-05. Asked by Mase: "Let's move forward with building the trading engine based on the outline."
 Code: `model2026/`. Tests: `tests/test_model2026.py`. Source of every rule: `MODEL.md` v1.0 and `OUTLINE.md` v1.0
@@ -81,7 +81,7 @@ C47 intraday only.
   audit's figures, not re-confirmed). `R_micro` is after micro costs at the price of the day; `R_mini` after E-mini
   costs; `R_micro_now` restates the micro cost for the same percentage stop with NQ at 25,000, because the flat fee
   was a much bigger share of a trade when the index was at 7,000; `usd_micro` is dollars on whole micros.
-- One position at a time. No adds (S9 is not built).
+- One position at a time. From v0.3 it can carry up to three S9 adds, one micro each.
 
 ## Data and honesty rules
 
@@ -99,19 +99,60 @@ C47 intraday only.
 
 ## Built and not built
 
-Built: S1, S4, S5, S11 (simple form), S20, with every gate in the table above.
+Built: all fourteen [H] setups. S1, S4, S5, S11 (simple form), S20 in v0.1; S19, S12, S22, S6, S21, S23, S18, S15
+and S9 (adds, with L16d) in v0.3. Every gate in the table above is scored on every trade.
 
-Not built yet, in the order I would add them: S19 release morning; S12 lunch macro; S22 Monday run to the new week
-opening gap; S6 first hour's range; S21 inside a graded daily array; S23 macro trap; S18 last hour; S9 adds (with
-L16d); S15 short near the all-time high. Also not built: ES and NQ divergence (R1.6), structure-based stop trails
-(R12.3), the evening session, the 2010-13 calendar.
+Not built: the [M] and [L] setups (S2, S13, S17, S25; S3, S7, S8, S10, S16, S24); S11's two-touch form; the second
+forms of S6 (trend day), S22 (the Judas run after 09:30) and S21 (the opening gap's -2 projection); ES and NQ
+divergence (R1.6); structure-based stop trails (R12.3); entries at a wick's midpoint (R9.8); the evening session.
+
+## The nine setups added in v0.3 (2026-12-05)
+
+Written before any of them was run on market data. Each row is one entry, stop and target rule, as MODEL.md asks.
+"Ours" marks what the lectures leave to the eye. The numbers are fields of `Config`.
+
+| Setup | When it forms | Entry | Stop | Targets | Ours |
+|---|---|---|---|---|---|
+| S19 release morning | CPI, PPI or payroll day. After 08:30 price trades to one of two marked arrays, one above and one below the 08:29 close, by 10:30. Both in one bar, or a close beyond the array's far edge, ends it | from 08:45, a limit a quarter of the way into the array reached, placed while price is short of it; may fill to 11:00 | one tick beyond the array's far edge | the low (high) the run started from, then the other marked array | the arrays are the nearest two-edged ones known before the session (week gap, an opening gap of the last five days, a daily gap), at least 0.1% of price away and at least one minimum stop high |
+| S12 lunch macro | 10:30 to 13:30. A bar takes the regular session's high (low); the newest 1-minute gap of that run (within 30 minutes) is then closed out through | a limit a quarter into that gap from the other side, as S11 | beyond the candle that closed through it | the first low (high) made after 10:00, else the first hour's midpoint; no target, no trade | "first after 10:00" is the earliest 5-minute swing from 10:00 on that nothing has traded through; one signal a day |
+| S22 Monday run to the week gap | Monday. From 20:00 Sunday to 08:30 price never traded back to the new week opening gap, and at 08:29 it is 0.15% to 1% of price away | the first 1-minute gap toward the week gap whose displacement candle prints 08:30 to 09:00, a quarter in; may fill to 09:29 | one tick beyond candle one | the week gap's near edge | the distance band (his "crazy runaway" has no size); a long from below mirrors the short he shows |
+| S6 first hour's range | 10:30 to 12:00, with a daily bias. The 09:30 to 10:30 range is graded in quarters | the first displacing 1-minute gap in the bias direction lying on a grade of the matching half (midpoint and up when bullish, midpoint and down when bearish) | candle one | the nearest two pools | quarters as the grades; the window's end; his trend-day form is not built |
+| S21 inside a daily array | 07:00 to 11:30. A daily gap at least 0.32% of price high, graded in eighths | the first displacing 1-minute gap inside it that lies on an octant: sold in the array's upper half, bought in its lower half | candle one (C3), not a wick's midpoint | the first octant at least one stop away, then the array's far edge | the minimum height (so that eighths are two level-tolerances apart); the first-target rule |
+| S23 macro trap | 09:50 to 10:10, 10:50 to 11:10 or 13:50 to 14:10, with a daily bias. A bar takes a pool against the bias and reaches an unfilled 1-minute gap of the bias direction left earlier in the session, without closing in its far half | a limit at that gap's midpoint; lives 20 minutes, to the macro's end | one tick beyond the gap | the nearest two pools on the bias side | any pool the engine marks (he says relative equal highs); the three macros are the ones his fills show; "trending 07:00 to 09:00" (net move over range of 0.6 or more) is logged, not required |
+| S18 last hour | 15:15 to 15:45. At 15:15 exactly one side has a smooth, untaken pool: two or more 5-minute swing points of the regular session within 0.012% of price | the first displacing 1-minute gap toward it formed inside the window, a quarter in | candle one | the pool | "smooth" and "untouched" as numbers; both sides smooth means no trade |
+| S15 short near the old high | the prior close is within 1% of the highest high of the last 250 sessions, 5 of the last 7 closes were up, and the session has traded above the prior session's high. 07:00 to 11:30 | the first displacing 1-minute gap down after that run, a quarter in | one tick above the day's high so far | the nearest two pools below | all three numbers; the engine needs 250 sessions of history, so S15 is off for the first year of each period. He says this one is not for inexperienced traders |
+| S9 adds | a position is open. A new 1-minute gap in its direction forms after the fill, between the entry and the position's last target | a limit a quarter in, one micro, at most three adds a position, one resting at a time | its own candle one, or the position's stop if that is closer | the position's last target | an add is its own row in the trade log (setup S9); it leaves when the position leaves |
+
+How the adds are scored: an add takes the position's context gates (regime, calendar, bias, level, done, after-stop)
+and is scored anew on its own array, stop, target, size and fill minute. `L16d_add_half` is the pyramid rule
+(R12.34): the add's price must be in the entry-side half of the range from the position's first stop to its last
+target. It is always true for a first entry. An add stopped inside a live run counts as a failed array (R13.14) and
+not as a stop-out of the idea (L16e).
+
+"A level cannot vouch for itself": at L06 and L16b the level a setup is built on is left out, so the gate asks
+whether a second pre-marked level agrees (S20 its projection, S19 the array it sells, S6 the first hour's grades,
+S21 the daily array).
+
+Order of the setups in a session: the five of v0.1 first, then the new ones, so that when two setups rest an
+order at the same gap the older setup is the one filled and named.
+
+Regression: `runs/model2026/regress.py` re-runs all ten stored runs of v0.1, v0.2 and v0.2b with the changed engine.
+Every trade, price, exit and gate matches. `model_config("v0.3")` is v0.2's gates with all fourteen setups;
+`model_config("v0.3s")` enforces every gate. `model_config("v0.4")` and `"v0.4b"` are the versions chosen by the rule
+of TESTING.md section 9 (S23 as built set aside; v0.4 logs L04 side, L04 bias and L03 calendar only).
+
+```
+python -m model2026 run --mode strict --model v0.4 --period late  --out runs/model2026/strict_v04_2019_22
+python runs/model2026/regress.py                                   # the stored v0.1 / v0.2 runs still reproduce
+python runs/model2026/pooled_cuts.py study_v03_2019_22 study_v03_2010_13
+```
 
 ## Run it
 
 ```
 python -m model2026 run --mode study  --out runs/model2026/study_2019_22     # context gates logged only
 python -m model2026 run --mode strict --out runs/model2026/strict_2019_22    # every gate enforced
-python -m pytest tests/test_model2026.py -q
+python -m pytest tests/test_model2026.py tests/test_model2026_setups.py -q
 ```
 Each run writes `trades.csv` (one row per trade with every gate and feature), `signals.csv` (every signal and what
 blocked it), `days.csv`, `summary.md` (score, tables, loss study) and `loss_study.csv`.
