@@ -1,0 +1,41 @@
+# Tuesday-to-Wednesday ES hold (Mase's rule, 2026-12-23): not shown to make money
+
+Buy one contract at 15:59 New York on Tuesday, sell at 15:59 on Wednesday, no stop. Rule and pass test: `PREREG.md`,
+pushed before the run (442b536; sizing changed to contracts before the run on Mase's word). `python3 runs/tuewed/tuewed.py`.
+
+374 trades, 2010-09..2013 and 2019-22. 2014-18 and 2023 on were not read. Schwab costs: $19.80 a round trip on ES, $6.49 on MES.
+
+| after costs | total | a trade | wins | worst trade | largest drawdown |
+|---|---|---|---|---|---|
+| one ES | $23,082 | $62 (t 0.70) | 55% | -$7,957 | -$17,367 |
+| one ES, 2010-13 | -$6,414 | -$38 | 52% | -$2,595 | -$14,439 |
+| one ES, 2019-22 | $29,496 | $143 | 58% | -$7,957 | -$17,367 |
+| one MES | $621 | $2 (t 0.19) | 52% | -$800 | -$2,285 |
+
+MES did not trade before May 2019; earlier MES figures are ES prices at MES size and cost.
+A year ends up or down on one ES as: 2010 (from Sept) $3,488, 2011 -$6,330, 2012 -$1,995, 2013 -$1,577, 2019 $4,172,
+2020 $10,858, 2021 $5,633, 2022 $8,833.
+
+**The written test fails on all three counts:** t after MES costs is -0.38 in percent terms (needs 2); 2010-13 is negative; and the
+hold makes less than the average of the other weekdays (3.9 bp a trade against 7.0, before costs).
+
+| hold, bp a trade before costs | ES 2010-13 | ES 2019-22 | both (t) | SPY less bills 1993-2010 (t) |
+|---|---|---|---|---|
+| Mon-Tue | 16.7 | 15.4 | 16.0 (2.47) | 5.1 (1.16) |
+| **Tue-Wed** | -1.9 | 8.7 | **3.9 (0.64)** | 3.1 (0.78) |
+| Wed-Thu | 13.5 | -1.9 | 5.0 (0.73) | -2.1 (-0.51) |
+| Thu-Fri | 11.9 | 5.5 | 8.4 (1.40) | -1.5 (-0.39) |
+| Fri-Mon | -2.8 | -0.3 | -1.5 (-0.19) | 6.2 (1.23) |
+
+Monday to Tuesday is the best of five, seen after the fact, so its t of 2.47 overstates it. It is not a tested rule. The
+Thu-Fri control leaves out 30 contract-roll days.
+
+Description only: the 50 Fed-decision Wednesdays made 18.7 bp a trade (t 1.05), the other 324 made 1.7 (t 0.25).
+
+Checks: the trades correlate 0.996 with SPY's own Tuesday-to-Wednesday returns (3.9 bp against 3.8). Of 383 Tuesdays, 9
+are skipped, each for a full closure on one of the two days: 2012-07-03, 2012-10-30 (storm), 2012-12-25, 2013-01-01,
+2013-12-24, 2013-12-31, 2019-01-01, 2019-12-24, 2019-12-31. Two trades end on a 13:00 close.
+The limit of the test: with 374 trades only an edge of about 12 bp a trade would stand out, so this is "not shown", not
+"proved absent".
+
+Counts: 7 rows TW0001-TW0007 (shared count 1,741 to 1,748). No look, no confirmatory slot.

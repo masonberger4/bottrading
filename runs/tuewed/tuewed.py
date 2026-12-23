@@ -148,7 +148,7 @@ def main() -> None:
                 verdict=("PASS" if out["passes"] else "not shown") if j == "yes" else "reported") for i, n, v, j in rows]
     (HERE / "results").mkdir(exist_ok=True)
     pd.DataFrame(reg).to_csv(HERE / "registry.csv", index=False)
-    tw.drop(columns="hold").round(6).to_csv(HERE / "results/trades.csv", index=False)
+    tw.drop(columns="hold").to_csv(HERE / "results/trades.csv", index=False, float_format="%.6g")
     (HERE / "results/result.json").write_text(json.dumps(out, indent=1, default=float) + "\n")
     print(json.dumps(out, indent=1, default=float))
 
