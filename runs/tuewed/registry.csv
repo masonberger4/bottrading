@@ -6,3 +6,5 @@ TW0004,2026-12-23,"control Mon-Tue ES, no costs",343,15.97,2.47,16.7,15.37,no,re
 TW0005,2026-12-23,"control Wed-Thu ES, no costs",369,5.04,0.73,13.47,-1.93,no,reported
 TW0006,2026-12-23,"control Thu-Fri ES, no costs",331,8.4,1.4,11.86,5.51,no,reported
 TW0007,2026-12-23,"control Fri-Mon ES, no costs",333,-1.45,-0.19,-2.79,-0.32,no,reported
+TW0008,2026-12-23,"Fri-Mon SHORT ES, Schwab E-mini all in (asked after TW0007 was seen)",333,-0.47,-0.06,,,no,reported
+TW0009,2026-12-23,"Fri-Mon SHORT ES, Schwab micro all in (asked after TW0007 was seen)",333,-4.86,-0.63,,,no,reported

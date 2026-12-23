@@ -39,3 +39,18 @@ The limit of the test: with 374 trades only an edge of about 12 bp a trade would
 "proved absent".
 
 Counts: 7 rows TW0001-TW0007 (shared count 1,741 to 1,748). No look, no confirmatory slot.
+
+## Follow-up: short Friday close to Monday close (Mase, 2026-12-23): nothing
+
+`frimon_short.py`, same prices, years and costs. Asked after the Fri-Mon control above was seen. 333 trades.
+
+| after costs | total | a trade | wins | worst trade | largest drawdown |
+|---|---|---|---|---|---|
+| one ES | $3,044 | $9 (t 0.09) | 47% | -$9,032 | -$49,074 |
+| one ES, 2010-13 | $383 | $3 | 48% | -$1,982 | -$4,783 |
+| one ES, 2019-22 | $2,661 | $15 | 46% | -$9,032 | -$49,074 |
+| one MES | -$1,197 | -$4 (t -0.34) | 44% | -$908 | -$5,201 |
+
+The trade entered 2020-03-13 made $14,718, more than the whole total. In percent terms the short loses after costs
+(-0.5 bp a trade on ES), and SPY less bills rose 6.2 bp a trade over the same hold in 1993-2010.
+Two more rows, TW0008 and TW0009 (shared count 1,748 to 1,750). `tuewed.py` rewrites `registry.csv` with its own seven rows only.
