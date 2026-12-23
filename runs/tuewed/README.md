@@ -54,3 +54,21 @@ Counts: 7 rows TW0001-TW0007 (shared count 1,741 to 1,748). No look, no confirma
 The trade entered 2020-03-13 made $14,718, more than the whole total. In percent terms the short loses after costs
 (-0.5 bp a trade on ES), and SPY less bills rose 6.2 bp a trade over the same hold in 1993-2010.
 Two more rows, TW0008 and TW0009 (shared count 1,748 to 1,750). `tuewed.py` rewrites `registry.csv` with its own seven rows only.
+
+## Follow-up: short Fri-Mon, long Tue-Wed, long Thu-Fri (Mase, 2026-12-23): no edge shown
+
+`combo.py`, same prices, years and costs; the 30 Thursday-Friday holds that span a contract roll are kept here. 1,068 trades.
+
+| after costs | total | a trade | wins | worst trade | largest drawdown |
+|---|---|---|---|---|---|
+| one ES | $55,966 | $52 (t 0.95) | 54% | -$9,032 | -$38,507 |
+| one ES, 2010-13 | $4,065 | $8 (t 0.28) | 54% | -$2,595 | -$11,614 |
+| one ES, 2019-22 | $51,901 | $89 (t 0.91) | 53% | -$9,032 | -$38,507 |
+| one MES | $780 | $1 (t 0.13) | 51% | -$908 | -$4,473 |
+
+By leg on one ES: Thu-Fri long $29,840, Tue-Wed long $23,082, Fri-Mon short $3,044. Holding one ES through the same years
+made about $110,825 before roll costs ($42,212 and $68,612), with a largest drawdown of $60,338.
+
+The legs were picked after their results in these years were seen. On SPY less bills in 1993-02..2010-08, which did not
+suggest the mix, it lost 1.3 bp a trade before costs (t -0.54, 2,544 trades).
+Three more rows, TW0010 to TW0012 (shared count 1,750 to 1,753).
