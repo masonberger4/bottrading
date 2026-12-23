@@ -1,0 +1,8 @@
+id,date,name,trades,mean_bp,t,mean_bp_2010-13,mean_bp_2019-22,judged,verdict
+TW0001,2026-12-23,"Tue-Wed ES, Schwab E-mini all in",374,2.01,0.33,-4.82,7.59,no,reported
+TW0002,2026-12-23,"Tue-Wed ES, Schwab micro all in",374,-2.34,-0.38,-11.37,5.02,yes,not shown
+TW0003,2026-12-23,"Tue-Wed SPY less bills, 1993-02..2010-08, no costs",900,3.08,0.78,,,no,reported
+TW0004,2026-12-23,"control Mon-Tue ES, no costs",343,15.97,2.47,16.7,15.37,no,reported
+TW0005,2026-12-23,"control Wed-Thu ES, no costs",369,5.04,0.73,13.47,-1.93,no,reported
+TW0006,2026-12-23,"control Thu-Fri ES, no costs",331,8.4,1.4,11.86,5.51,no,reported
+TW0007,2026-12-23,"control Fri-Mon ES, no costs",333,-1.45,-0.19,-2.79,-0.32,no,reported
