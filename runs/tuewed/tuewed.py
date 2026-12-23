@@ -19,7 +19,6 @@ sys.path[:0] = [str(ROOT / "runs/loop"), str(ROOT / "runs/profit")]
 
 COST = {"ES": 4.50 + 2.80 + 12.50, "MES": 4.50 + 0.74 + 1.25}    # $ a round trip at Schwab
 POINT = {"ES": 50.0, "MES": 5.0}
-STAKE = 1000.0
 HOLDS = {(0, 1): "Mon-Tue", (1, 2): "Tue-Wed", (2, 3): "Wed-Thu", (3, 4): "Thu-Fri", (4, 0): "Fri-Mon"}
 PERIODS = {"2010-13": ("2010", "2013"), "2019-22": ("2019", "2022")}
 
@@ -109,19 +108,19 @@ def main() -> None:
 
     bp = lambda x: summary(x * 1e4)
     out["bp"] = {c: {"all": bp(tw[c]), **{p: bp(per(tw[c], tw["exit"], p)) for p in PERIODS}} for c in ("ret", "net_ES", "net_MES")}
-    out["usd"] = {"$1,000 a trade, before costs": summary(tw["ret"] * STAKE), "$1,000 a trade, at MES cost rate": summary(tw["net_MES"] * STAKE),
-                  "one MES": summary(tw["usd_MES"]), "one ES": summary(tw["usd_ES"])}
+    out["points"] = summary(tw["points"])
+    out["usd"] = {"one ES": summary(tw["usd_ES"]), "one MES": summary(tw["usd_MES"])}
     out["usd_by_period"] = {p: {c: summary(per(tw[f"usd_{c}"], tw["exit"], p)) for c in COST} for p in PERIODS}
     out["holds_bp"] = {n: {"all": bp(g["ret"]), **{p: bp(per(g["ret"], g["exit"], p)) for p in PERIODS}} for n, g in h.groupby("hold")}
     out["against_other_days"] = {"other mean bp": float(rest["ret"].mean() * 1e4), "t of difference": welch(tw["ret"], rest["ret"])}
 
     y = tw.groupby(tw["exit"].dt.year)
-    out["by_year"] = {int(k): dict(n=len(g), mean_bp=float(g["ret"].mean() * 1e4), usd_1000=float(g["ret"].sum() * STAKE),
+    out["by_year"] = {int(k): dict(n=len(g), mean_bp=float(g["ret"].mean() * 1e4), points=float(g["points"].sum()),
                                    usd_MES=float(g["usd_MES"].sum()), usd_ES=float(g["usd_ES"].sum())) for k, g in y}
     fed = tw["exit"].isin(fomc_days())
     out["fed_wednesdays_bp"] = {"fed": bp(tw.loc[fed, "ret"]), "not fed": bp(tw.loc[~fed, "ret"]),
                                 **{f"{k} {p}": bp(per(tw.loc[m, "ret"], tw.loc[m, "exit"], p)) for k, m in (("fed", fed), ("not fed", ~fed)) for p in PERIODS}}
-    out["worst_five"] = [dict(entry=f"{r.entry:%Y-%m-%d}", pct=r.ret * 100, usd_1000=r.ret * STAKE, usd_MES=r.usd_MES, usd_ES=r.usd_ES)
+    out["worst_five"] = [dict(entry=f"{r.entry:%Y-%m-%d}", pct=r.ret * 100, points=r.points, usd_MES=r.usd_MES, usd_ES=r.usd_ES)
                          for r in tw.nsmallest(5, "ret").itertuples()]
     out["early_close_trades"] = int(tw["early"].sum())
 

@@ -8,8 +8,8 @@ trades" and "This trade has no stop loss".
 the 15:59 one-minute bar, traded (unadjusted) prices. Skip the week if Tuesday or Wednesday is a full NYSE closure. On a
 13:00 early close the 12:59 bar stands in. "Close" is read as the 16:00 stock close, not the 17:00 futures halt.
 
-**Size.** "$1k trades" is read as $1,000 put into each trade (price return x $1,000), not $1,000 of risk: with no stop
-there is no fixed risk. One MES and one ES are shown beside it, since ES cannot be bought in $1,000 pieces.
+**Size.** One contract every trade: one ES ($50 a point) and, apart, one MES ($5 a point). Changed before the run on
+Mase's word (08:18 UTC): "Do the trades in terms of number of contracts bought not dollar amount like $1,000".
 
 **Costs, a round trip at Schwab** (audit_2026-12-04 addendum): ES $4.50 commission + $2.80 fees + $12.50 spread = $19.80;
 MES $4.50 + $0.74 + $1.25 = $6.49.
