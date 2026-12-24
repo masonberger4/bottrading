@@ -72,3 +72,40 @@ made about $110,825 before roll costs ($42,212 and $68,612), with a largest draw
 The legs were picked after their results in these years were seen. On SPY less bills in 1993-02..2010-08, which did not
 suggest the mix, it lost 1.3 bp a trade before costs (t -0.54, 2,544 trades).
 Three more rows, TW0010 to TW0012 (shared count 1,750 to 1,753).
+
+## All years, and at 3:00 PM (Mase, 2026-12-24): the combo fails on the years it was not picked on; holding wins
+
+`allyears.py`, method `PREREG_ALLYEARS.md` (pushed at 5843ee4 before any sealed year was read). Every ES session from
+2010-09-01 to 2026-10-16, the sealed years opened on Mase's word for this test. 2014-18 and 2023-26 are now SEEN for ES
+weekday holds and for holding ES. Same trades, costs and early-close rule; version B uses the 15:00 bar for every entry and
+exit. Check passed first: this path rebuilds combo.py's 1,068 trades, $55,966 and -$38,507 trade by trade.
+
+One ES, after Schwab costs ($19.80 a round trip; the hold pays it at each of its 65 rolls):
+
+| one ES | 15:59 total | 15:59 largest drawdown | 15:00 total | 15:00 largest drawdown |
+|---|---|---|---|---|
+| combo, all years (2,339 trades) | $8,888 (t 0.10) | -$66,856 (2025-05-07 to 2026-10-16, not made back) | -$40,862 | -$74,203 (2020-02-24 to 2026-03-27) |
+| combo, seen 2010-13 + 2019-22 | $55,966 | -$38,507 | $14,054 | -$56,611 |
+| combo, unseen 2014-18 + 2023-26 | **-$47,078** | -$66,856 | -$54,916 | -$71,720 |
+| short Fri-Mon, all years | -$106,904 (t -2.20) | -$125,562 | -$130,816 | -$134,450 |
+| long Tue-Wed, all years | $71,674 (t 1.32) | -$29,984 | $92,974 (t 1.91) | -$19,721 |
+| long Thu-Fri, all years | $44,117 (t 0.83) | -$27,344 | -$3,020 | -$37,904 |
+| **hold one ES, all years** | **$297,631** | **-$60,477** (2024-12-06 to 2025-04-08, back 2025-07-02) | $296,893 | -$60,297 (2021-12-30 to 2022-10-11) |
+
+By period at 15:59 (combo / hold): 2010-13 $4,065 / $41,916; 2014-18 -$1,615 / $36,229; 2019-22 $51,901 / $68,983;
+2023-26 -$45,463 / $150,503. One MES: combo -$9,660 (15:59) and -$14,635 (15:00); hold $29,465.
+
+Holding one ES, largest drawdowns on the 15:59 marks: 2025 -$60,477 (Dec 2024 peak to 2025-04-08), 2022 -$60,397
+(2021-12-29 to 2022-10-12), 2018 -$29,220, 2011 -$12,765. From 1-minute highs to later lows: -$69,825 (2024-12-06 to the
+2025-04-06 Sunday open), 2022 -$65,775, 2018 -$31,725. Drawdowns are on back-adjusted prices, so they include the roll cost
+of carry the holder really paid. Seen-years hold before roll costs is $111,512 here against $110,825 before: the old figure
+left out the moves over holidays.
+
+**Judged (Schwab micro costs):** A, the 15:59 combo on the unseen years: -4.0 bp a trade, t -1.59: **not shown** (needs t 2,
+positive). B, the 15:00 combo: -3.8 bp, t -1.82 on all years, -4.5 bp on the unseen years: **not shown**. Before costs the
+15:59 combo made 5.1 bp a trade on the seen years and 0.4 on the unseen ones. The short Fri-Mon leg is what broke: it lost
+$101,111 in 2023-26 alone (t -3.46), when weekends were strongly up. Five holds were dropped for vendor holes
+(2014-06-12/13, 09-23..25, 12-31); 34 sessions were 13:00 early closes.
+
+Rows: TW0013-14 (15:59, unseen years, a look: not counted) and TW0015-19 (15:00, counted). Shared count 1,753 to 1,758.
+Trades: `results/allyears_trades.csv`; totals `results/allyears.json`.
