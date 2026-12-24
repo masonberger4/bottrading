@@ -11,3 +11,10 @@ TW0009,2026-12-23,"Fri-Mon SHORT ES, Schwab micro all in (asked after TW0007 was
 TW0010,2026-12-23,"Short Fri-Mon + long Tue-Wed + long Thu-Fri ES, Schwab E-mini all in (legs picked after their results were seen)",1068,3.16,0.83,,,no,reported
 TW0011,2026-12-23,"Short Fri-Mon + long Tue-Wed + long Thu-Fri ES, Schwab micro all in (legs picked after their results were seen)",1068,-1.21,-0.32,,,no,reported
 TW0012,2026-12-23,"Short Fri-Mon + long Tue-Wed + long Thu-Fri SPY less bills, 1993-02..2010-08, no costs",2544,-1.34,-0.54,,,no,reported
+TW0013,2026-12-24,"15:59 combo ES, Schwab E-mini all in, unseen years 2014-18 + 2023-26 (look, not counted)",1271,-0.97,-0.39,,,no,reported
+TW0014,2026-12-24,"15:59 combo ES, Schwab micro all in, unseen years 2014-18 + 2023-26 (look, not counted)",1271,-3.99,-1.59,,,yes,not shown
+TW0015,2026-12-24,"15:00 combo ES, Schwab E-mini all in, 2010-09..2026-10",2339,-0.18,-0.09,,,no,reported
+TW0016,2026-12-24,"15:00 combo ES, Schwab micro all in, 2010-09..2026-10",2339,-3.82,-1.82,,,yes,not shown
+TW0017,2026-12-24,"15:00 SHORT Fri-Mon ES, Schwab E-mini all in, 2010-09..2026-10",730,-8.7,-2.25,,,no,reported
+TW0018,2026-12-24,"15:00 Tue-Wed ES, Schwab E-mini all in, 2010-09..2026-10",822,6.52,1.89,,,no,reported
+TW0019,2026-12-24,"15:00 Thu-Fri ES, Schwab E-mini all in, 2010-09..2026-10",787,0.72,0.2,,,no,reported
